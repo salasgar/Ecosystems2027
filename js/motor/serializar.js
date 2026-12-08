@@ -1,0 +1,116 @@
+// Guardar y restaurar una simulación completa (mundo y estadísticas), de modo
+// que al reanudarla continúe exactamente igual que si no se hubiera parado.
+//
+// Formato del archivo: «ECO1», longitud de la cabecera (uint32), cabecera en
+// JSON y, a continuación, los arrays tipados en binario. En la cabecera, cada
+// array aparece como { __array: tipo, desde, n }.
+
+import { crearMundo, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
+import { Registro } from './estadisticas.js';
+
+const TIPOS = {
+  Float64Array, Float32Array, Int32Array, Uint8Array,
+};
+const MAGIA = 'ECO1';
+
+/** Estado del mundo como objeto plano con copias de los arrays. */
+export function estadoDeMundo(mundo) {
+  const e = {
+    p: { ...mundo.p },
+    semilla: mundo.semilla,
+    t: mundo.t,
+    N: mundo.N,
+    diaVisto: mundo.diaVisto,
+    cont: { ...mundo.cont },
+    azar: mundo.azar.slice(),
+    campos: {},
+  };
+  for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
+  for (const c of CAMPOS_ENTEROS) e.campos[c] = mundo[c].slice(0, mundo.N);
+  return e;
+}
+
+/** Reconstruye un mundo a partir de su estado. */
+export function mundoDeEstado(e) {
+  const mundo = crearMundo(e.p, e.semilla);
+  mundo.t = e.t;
+  mundo.N = e.N;
+  mundo.diaVisto = e.diaVisto;
+  mundo.cont = { ...mundo.cont, ...e.cont };
+  mundo.azar.set(e.azar);
+  for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) mundo[c].set(e.campos[c]);
+  for (let i = 0; i < mundo.N; i++) mundo.rejilla[mundo.celda[i]] = i;
+  return mundo;
+}
+
+/** Empaqueta un árbol de objetos con arrays tipados en un único ArrayBuffer. */
+export function empaquetar(objeto) {
+  const trozos = [];
+  let desde = 0;
+  const cabecera = JSON.stringify(objeto, (clave, valor) => {
+    if (ArrayBuffer.isView(valor)) {
+      const tipo = valor.constructor.name;
+      if (!TIPOS[tipo]) throw new Error(`Tipo de array no previsto: ${tipo}`);
+      const bytes = new Uint8Array(valor.buffer, valor.byteOffset, valor.byteLength);
+      const ref = { __array: tipo, desde, n: valor.length };
+      trozos.push(bytes);
+      desde += Math.ceil(bytes.length / 8) * 8; // alineado a 8 bytes
+      return ref;
+    }
+    if (valor === Infinity) return { __infinito: 1 };
+    if (valor === -Infinity) return { __infinito: -1 };
+    return valor;
+  });
+  const cab = new TextEncoder().encode(cabecera);
+  const inicioDatos = Math.ceil((8 + cab.length) / 8) * 8;
+  const salida = new Uint8Array(inicioDatos + desde);
+  salida.set(new TextEncoder().encode(MAGIA), 0);
+  new DataView(salida.buffer).setUint32(4, cab.length, true);
+  salida.set(cab, 8);
+  let pos = inicioDatos;
+  for (const bytes of trozos) {
+    salida.set(bytes, pos);
+    pos += Math.ceil(bytes.length / 8) * 8;
+  }
+  return salida.buffer;
+}
+
+/** Operación inversa de `empaquetar`. */
+export function desempaquetar(buffer) {
+  const bytes = new Uint8Array(buffer);
+  if (new TextDecoder().decode(bytes.subarray(0, 4)) !== MAGIA) {
+    throw new Error('El archivo no es una simulación guardada.');
+  }
+  const largo = new DataView(buffer).getUint32(4, true);
+  const inicioDatos = Math.ceil((8 + largo) / 8) * 8;
+  const cabecera = new TextDecoder().decode(bytes.subarray(8, 8 + largo));
+  return JSON.parse(cabecera, (clave, valor) => {
+    if (valor && typeof valor === 'object') {
+      if (valor.__array) {
+        const Tipo = TIPOS[valor.__array];
+        const desde = inicioDatos + valor.desde;
+        return new Tipo(buffer.slice(desde, desde + valor.n * Tipo.BYTES_PER_ELEMENT));
+      }
+      if (valor.__infinito) return valor.__infinito * Infinity;
+    }
+    return valor;
+  });
+}
+
+/** Simulación completa → ArrayBuffer. */
+export function guardarSimulacion(mundo, registro) {
+  return empaquetar({
+    version: 1,
+    mundo: estadoDeMundo(mundo),
+    registro: registro ? registro.estado() : null,
+  });
+}
+
+/** ArrayBuffer → { mundo, registro }. */
+export function cargarSimulacion(buffer) {
+  const datos = desempaquetar(buffer);
+  if (datos.version !== 1) throw new Error('Versión de archivo no reconocida.');
+  const mundo = mundoDeEstado(datos.mundo);
+  const registro = datos.registro ? Registro.deEstado(mundo, datos.registro) : new Registro(mundo);
+  return { mundo, registro };
+}

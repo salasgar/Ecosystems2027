@@ -1,0 +1,272 @@
+// Estado del mundo: tablero cilíndrico y organismos, en arrays tipados
+// (estructura de arrays). Sin DOM: funciona igual en el navegador y en Node.
+
+import { validar } from './parametros.js';
+import { crearAzar, uniforme, geometrica } from './azar.js';
+import { luzDelDia, diasDeSolsticio } from './astronomia.js';
+
+/** Arrays con un dato por organismo. Los que se copian al compactar. */
+export const CAMPOS_REALES = [
+  'x', 'y',            // posición en coma flotante; la casilla es su redondeo
+  'energia',           // reserva energética
+  'vel', 'cap', 'umbral', 'reserva', 'testigo', // genes
+  'gastoFijo',         // derivado: mantenimiento + b·capacidad
+  'kv3',               // derivado: k·velocidad³
+  'pesoFijo',          // derivado: a·capacidad + c
+  'candidato',         // próximo ciclo en que puede morir por azar
+  'nacimiento',        // ciclo en que nació
+  'yRef',              // posición y de su linaje en el último solsticio
+  'movAcum',           // desplazamiento en y por saltos de su linaje desde entonces
+];
+export const CAMPOS_ENTEROS = ['celda', 'fila', 'col'];
+
+/** Partidas de la contabilidad de energía y contadores de sucesos. */
+export function contabilidadVacia() {
+  return {
+    pasos: 0,            // pasos de organismo (organismos × ciclos)
+    ingreso: 0,          // energía realmente almacenada
+    desperdicio: 0,      // luz que no cupo por el tope de capacidad
+    gastoFijo: 0,        // mantenimiento + capacidad
+    gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
+    movimiento: 0,       // coste de los saltos
+    reproduccion: 0,     // coste de reproducirse (sin contar lo que recibe la cría)
+    recorteCria: 0,      // reserva dada que no cupo en la cría
+    energiaMuertos: 0,   // energía que tenían al morir (negativa si fue por inanición)
+    nacimientos: 0,
+    muertesInanicion: 0,
+    muertesAzar: 0,
+    saltos: 0,           // saltos dados (velocidad > 0)
+    cambiosIntentados: 0, // saltos que caían en otra casilla (o fuera del tablero)
+    cambiosLogrados: 0,   // de ellos, los que encontraron la casilla libre
+  };
+}
+
+/** Crea un mundo vacío con los parámetros y la semilla dados. */
+export function crearMundo(parametros, semilla = 1) {
+  const p = validar(parametros);
+  const n = p.columnas;
+  const m = p.filas;
+  const capacidad = 2 * n * m; // los muertos del ciclo conviven con las crías
+  const mundo = {
+    p, n, m, capacidad,
+    semilla: semilla >>> 0,
+    t: p.diaInicial * p.ciclosPorDia, // ciclo de reloj actual
+    N: 0,                             // número de organismos
+    rejilla: new Int32Array(n * m).fill(-1), // índice del ocupante o -1
+    muertos: new Int32Array(capacidad),
+    azar: crearAzar(semilla),
+    // Luz
+    semiancho: new Float64Array(m),
+    senSen: new Float64Array(m),
+    cosCos: new Float64Array(m),
+    distCol: new Float64Array(n),
+    cosHora: new Float64Array(n),
+    diaLuz: -1,        // día para el que está calculada la luz
+    diaVisto: -1,      // último día cuyos sucesos (solsticios) se han atendido
+    declinacion: 0,
+    cont: contabilidadVacia(),
+  };
+  for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
+  for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
+  return mundo;
+}
+
+/** Calcula los valores derivados del organismo i a partir de sus genes. */
+export function derivar(mundo, i) {
+  const p = mundo.p;
+  const v = mundo.vel[i];
+  mundo.gastoFijo[i] = p.mantenimiento + p.costeCapacidad * mundo.cap[i];
+  mundo.kv3[i] = p.costeMovimiento * v * v * v;
+  mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + p.pesoBase;
+}
+
+/** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
+export function recalcularDerivados(mundo) {
+  for (let i = 0; i < mundo.N; i++) derivar(mundo, i);
+}
+
+/** Vuelve a sortear el próximo ciclo candidato a muerte por azar de todos. */
+export function resortearCandidatos(mundo) {
+  const p8 = 8 * mundo.p.mortalidad;
+  for (let i = 0; i < mundo.N; i++) {
+    mundo.candidato[i] = mundo.t - 1 + geometrica(mundo.azar, p8);
+  }
+}
+
+/** Recalcula la luz por fila para el día dado. */
+export function recalcularLuz(mundo, dia) {
+  mundo.declinacion = luzDelDia(dia, mundo.p, mundo.semiancho, mundo.senSen, mundo.cosCos);
+  mundo.diaLuz = dia;
+}
+
+/**
+ * Sucesos de principio de día. En cada solsticio se reinicia la referencia de
+ * los linajes: a partir de ahí, y − yRef es lo que se ha desplazado cada línea.
+ */
+export function alEmpezarDia(mundo, dia) {
+  mundo.diaVisto = dia;
+  const delAnio = dia % mundo.p.diasPorAnio;
+  const [junio, diciembre] = diasDeSolsticio(mundo.p.diasPorAnio);
+  if (delAnio === junio || delAnio === diciembre) {
+    for (let i = 0; i < mundo.N; i++) {
+      mundo.yRef[i] = mundo.y[i];
+      mundo.movAcum[i] = 0;
+    }
+  }
+}
+
+/**
+ * Coloca un organismo nuevo en una casilla libre. `genes` = {vel, cap, umbral,
+ * reserva, testigo}; `energia` se recorta a su capacidad. Devuelve su índice, o
+ * -1 si la casilla está ocupada.
+ */
+export function colocar(mundo, fila, col, genes, energia) {
+  const { n } = mundo;
+  const celda = fila * n + col;
+  if (mundo.rejilla[celda] !== -1) return -1;
+  const i = mundo.N++;
+  mundo.rejilla[celda] = i;
+  mundo.celda[i] = celda;
+  mundo.fila[i] = fila;
+  mundo.col[i] = col;
+  mundo.x[i] = col + uniforme(mundo.azar) - 0.5;
+  mundo.y[i] = fila + uniforme(mundo.azar) - 0.5;
+  mundo.vel[i] = genes.vel;
+  mundo.cap[i] = genes.cap;
+  mundo.umbral[i] = genes.umbral;
+  mundo.reserva[i] = genes.reserva;
+  mundo.testigo[i] = genes.testigo ?? genes.vel;
+  mundo.energia[i] = Math.min(energia, genes.cap);
+  mundo.nacimiento[i] = mundo.t;
+  mundo.yRef[i] = mundo.y[i];
+  mundo.movAcum[i] = 0;
+  mundo.candidato[i] = mundo.t - 1 + geometrica(mundo.azar, 8 * mundo.p.mortalidad);
+  derivar(mundo, i);
+  return i;
+}
+
+/**
+ * Población inicial: cada casilla se ocupa con probabilidad `densidadInicial`.
+ * La velocidad (y el gen testigo) se sortean uniformes en su rango; los otros
+ * genes, uniformes en escala logarítmica. Cada organismo empieza con la energía
+ * de su umbral de reproducción (o su capacidad, si es menor).
+ */
+export function sembrar(mundo) {
+  const p = mundo.p;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  for (let f = 0; f < mundo.m; f++) {
+    for (let c = 0; c < mundo.n; c++) {
+      if (uniforme(s) >= p.densidadInicial) continue;
+      const genes = {
+        vel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
+        umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
+        reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
+        testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+      };
+      colocar(mundo, f, c, genes, genes.umbral);
+    }
+  }
+  return mundo.N;
+}
+
+/** Suma de las reservas de todos los organismos. */
+export function energiaTotal(mundo) {
+  let suma = 0;
+  for (let i = 0; i < mundo.N; i++) suma += mundo.energia[i];
+  return suma;
+}
+
+/**
+ * Comprueba la coherencia interna del estado. Devuelve la lista de fallos
+ * (vacía si todo está bien). Para tests y depuración; no se usa en el bucle.
+ */
+export function comprobarInvariantes(mundo) {
+  const fallos = [];
+  const { n, m, N, rejilla } = mundo;
+  let ocupadas = 0;
+  for (let c = 0; c < n * m; c++) {
+    const i = rejilla[c];
+    if (i === -1) continue;
+    ocupadas++;
+    if (i < 0 || i >= N) fallos.push(`casilla ${c}: índice ${i} fuera de 0..${N - 1}`);
+    else if (mundo.celda[i] !== c) fallos.push(`casilla ${c}: el organismo ${i} dice estar en ${mundo.celda[i]}`);
+  }
+  if (ocupadas !== N) fallos.push(`hay ${ocupadas} casillas ocupadas y ${N} organismos`);
+  for (let i = 0; i < N && fallos.length < 20; i++) {
+    const c = mundo.celda[i];
+    if (c < 0 || c >= n * m) { fallos.push(`organismo ${i}: casilla ${c}`); continue; }
+    if (rejilla[c] !== i) fallos.push(`organismo ${i}: su casilla ${c} tiene a ${rejilla[c]}`);
+    if (mundo.fila[i] * n + mundo.col[i] !== c) fallos.push(`organismo ${i}: fila y columna no coinciden con su casilla`);
+    if (Math.floor(mundo.x[i] + 0.5) !== mundo.col[i] || Math.floor(mundo.y[i] + 0.5) !== mundo.fila[i]) {
+      fallos.push(`organismo ${i}: su posición (${mundo.x[i]}, ${mundo.y[i]}) no redondea a su casilla`);
+    }
+    for (const campo of CAMPOS_REALES) {
+      if (Number.isNaN(mundo[campo][i])) fallos.push(`organismo ${i}: ${campo} es NaN`);
+    }
+    if (mundo.energia[i] < 0) fallos.push(`organismo ${i}: energía negativa`);
+    if (mundo.energia[i] > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: energía por encima de su capacidad`);
+    if (mundo.vel[i] < 0) fallos.push(`organismo ${i}: velocidad negativa`);
+  }
+  return fallos;
+}
+
+/**
+ * Cambia parámetros con la simulación en marcha. Devuelve las claves aplicadas
+ * y las que no se pueden aplicar sin crear un mundo nuevo.
+ */
+export function cambiarParametros(mundo, cambios, definiciones) {
+  const aplicados = [];
+  const requierenReinicio = [];
+  const candidata = validar({ ...mundo.p, ...cambios });
+  const tipos = new Set();
+  for (const d of definiciones) {
+    if (!(d.clave in cambios) || candidata[d.clave] === mundo.p[d.clave]) continue;
+    if (d.cambio === 'reiniciar') { requierenReinicio.push(d.clave); continue; }
+    mundo.p[d.clave] = candidata[d.clave];
+    aplicados.push(d.clave);
+    tipos.add(d.cambio);
+  }
+  if (tipos.has('derivados')) recalcularDerivados(mundo);
+  if (tipos.has('mortalidad')) resortearCandidatos(mundo);
+  if (tipos.has('luz')) mundo.diaLuz = -1;
+  return { aplicados, requierenReinicio };
+}
+
+/** Magnitudes que se pueden pintar en el mapa. */
+export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad'];
+
+/**
+ * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
+ * pedida: un gen, 'llenado' (energía / capacidad) o 'edad' (en días).
+ */
+export function campo(mundo, modo, salida) {
+  const { N, celda } = mundo;
+  salida.fill(NaN);
+  if (modo === 'llenado') {
+    for (let i = 0; i < N; i++) salida[celda[i]] = mundo.energia[i] / mundo.cap[i];
+  } else if (modo === 'edad') {
+    const D = mundo.p.ciclosPorDia;
+    for (let i = 0; i < N; i++) salida[celda[i]] = (mundo.t - mundo.nacimiento[i]) / D;
+  } else {
+    const origen = mundo[MODOS_DE_CAMPO.includes(modo) ? modo : 'vel'];
+    for (let i = 0; i < N; i++) salida[celda[i]] = origen[i];
+  }
+  return salida;
+}
+
+/** Datos del organismo que ocupa una casilla, o null si está vacía. */
+export function organismoEn(mundo, celda) {
+  const i = mundo.rejilla[celda];
+  if (i === undefined || i < 0) return null;
+  return {
+    fila: mundo.fila[i], col: mundo.col[i],
+    energia: mundo.energia[i],
+    vel: mundo.vel[i], cap: mundo.cap[i], umbral: mundo.umbral[i],
+    reserva: mundo.reserva[i], testigo: mundo.testigo[i],
+    edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
+    gastoFijo: mundo.gastoFijo[i],
+  };
+}

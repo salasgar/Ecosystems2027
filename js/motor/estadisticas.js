@@ -1,0 +1,298 @@
+// Estadísticas de la simulación: una muestra por día simulado, guardada en
+// series de memoria acotada. Sin DOM.
+
+import { avanzar } from './ciclo.js';
+import { SerieDiezmada, SerieReciente } from './serie.js';
+
+/** Número de intervalos de los histogramas de genes. */
+export const INTERVALOS = 44;
+
+/**
+ * Genes y la escala (logarítmica) de su histograma. Lo que cae fuera se cuenta
+ * en el intervalo extremo: en la velocidad, el de abajo recoge a los inmóviles.
+ */
+export const GENES = [
+  { clave: 'vel', nombre: 'Velocidad', min: 1e-3, max: 3 },
+  { clave: 'cap', nombre: 'Capacidad de almacenamiento', min: 10, max: 1e5 },
+  { clave: 'umbral', nombre: 'Umbral de reproducción', min: 10, max: 1e5 },
+  { clave: 'reserva', nombre: 'Reserva al nacer', min: 1, max: 1e4 },
+  { clave: 'testigo', nombre: 'Gen testigo (sin efecto)', min: 1e-3, max: 3 },
+];
+
+/** Canales de la serie de escalares, en orden. */
+export const ESCALARES = [
+  'poblacion',        // número de organismos
+  'ocupacion',        // fracción de casillas ocupadas
+  'nacimientos',      // por día
+  'muertesInanicion', // por día
+  'muertesAzar',      // por día
+  'exitoSaltos',      // fracción de los saltos a otra casilla que la encontraron libre
+  'declinacion',      // latitud subsolar (grados)
+  'latitudMedia',     // latitud media de la población (grados)
+  'desplTotal',       // desplazamiento medio de los linajes desde el solsticio (grados hacia el norte)
+  'desplSaltos',      // la parte de ese desplazamiento debida a saltos
+  'velMedia', 'velMediana', 'capMediana', 'umbralMediana', 'reservaMediana',
+  'testigoMedia', 'testigoMediana',
+  'inmoviles',        // fracción con velocidad exactamente 0
+  'casiInmoviles',    // fracción con velocidad menor que 0,01
+  'llenado',          // media de energía / capacidad
+  // Presupuesto de energía, por organismo y ciclo:
+  'ingreso', 'desperdicio', 'gastoBase', 'gastoCapacidad', 'movimiento',
+  'reproduccion', 'recorteCria', 'energiaMuertos',
+];
+const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
+
+/** Lado del histograma 2D velocidad–capacidad. */
+export const LADO_2D = 32;
+
+function intervalo(valor, lnMin, factor, total) {
+  if (!(valor > 0)) return 0;
+  const k = Math.floor((Math.log(valor) - lnMin) * factor);
+  return k < 0 ? 0 : k >= total ? total - 1 : k;
+}
+
+/** Cuantil q de un histograma de frecuencias, interpolado en escala log. */
+function cuantil(hist, q, gen) {
+  const total = hist.length;
+  let acum = 0;
+  for (let k = 0; k < total; k++) {
+    if (acum + hist[k] >= q && hist[k] > 0) {
+      const dentro = (q - acum) / hist[k];
+      const lnMin = Math.log(gen.min);
+      const ancho = (Math.log(gen.max) - lnMin) / total;
+      return Math.exp(lnMin + (k + dentro) * ancho);
+    }
+    acum += hist[k];
+  }
+  return NaN;
+}
+
+/** Registro de estadísticas de un mundo. */
+export class Registro {
+  constructor(mundo, opciones = {}) {
+    const m = mundo.m;
+    this.bandas = Math.min(m, 64);
+    this.filasPorBanda = m / this.bandas;
+    this.diaPrimera = Math.floor(mundo.t / mundo.p.ciclosPorDia);
+    this.muestras = 0;
+    this.cicloMuestra = -1; // ciclo de la última muestra, para no repetirla
+    this.contAnterior = { ...mundo.cont };
+
+    const cap = opciones.capacidad ?? 1024;
+    this.escalares = new SerieDiezmada(ESCALARES.length, 2 * cap);
+    this.genes = {};
+    for (const g of GENES) this.genes[g.clave] = new SerieDiezmada(INTERVALOS, cap);
+    const reciente = Math.min(2 * mundo.p.diasPorAnio, 1024);
+    this.latitud = {};
+    this.reciente = {};
+    for (const clave of ['densidad', 'vel', 'cap']) {
+      this.latitud[clave] = new SerieDiezmada(this.bandas, cap);
+      this.reciente[clave] = new SerieReciente(this.bandas, reciente);
+    }
+    this.hist2d = new Float32Array(LADO_2D * LADO_2D);
+
+    // Memoria de trabajo.
+    this._esc = new Float32Array(ESCALARES.length);
+    this._hist = GENES.map(() => new Float32Array(INTERVALOS));
+    this._cuenta = new Float64Array(this.bandas);
+    this._sumaVel = new Float64Array(this.bandas);
+    this._sumaLnCap = new Float64Array(this.bandas);
+    this._banda = [new Float32Array(this.bandas), new Float32Array(this.bandas), new Float32Array(this.bandas)];
+  }
+
+  /** Toma una muestra del estado actual. Se llama una vez por día simulado. */
+  muestrear(mundo) {
+    const { N, n, m, p } = mundo;
+    const esc = this._esc;
+    const B = this.bandas;
+    const gradosPorFila = 180 / m;
+
+    // --- Histogramas de genes, bandas de latitud e histograma 2D.
+    const escalas = GENES.map((g) => ({
+      lnMin: Math.log(g.min),
+      factor: INTERVALOS / (Math.log(g.max) - Math.log(g.min)),
+    }));
+    for (const h of this._hist) h.fill(0);
+    this._cuenta.fill(0);
+    this._sumaVel.fill(0);
+    this._sumaLnCap.fill(0);
+    this.hist2d.fill(0);
+    const eVel = { lnMin: Math.log(GENES[0].min), factor: LADO_2D / (Math.log(GENES[0].max) - Math.log(GENES[0].min)) };
+    const eCap = { lnMin: Math.log(GENES[1].min), factor: LADO_2D / (Math.log(GENES[1].max) - Math.log(GENES[1].min)) };
+
+    let sumaVel = 0, sumaTestigo = 0, sumaLlenado = 0, sumaFila = 0;
+    let sumaDespl = 0, sumaSaltos = 0, ceros = 0, casiCeros = 0;
+    const arrays = GENES.map((g) => mundo[g.clave]);
+    for (let i = 0; i < N; i++) {
+      for (let k = 0; k < GENES.length; k++) {
+        this._hist[k][intervalo(arrays[k][i], escalas[k].lnMin, escalas[k].factor, INTERVALOS)]++;
+      }
+      const v = mundo.vel[i];
+      const C = mundo.cap[i];
+      const b = Math.min(B - 1, Math.floor(mundo.fila[i] / this.filasPorBanda));
+      this._cuenta[b]++;
+      this._sumaVel[b] += v;
+      this._sumaLnCap[b] += Math.log(C);
+      // 2D: capacidad en horizontal; velocidad en vertical, la mayor arriba.
+      const cx = intervalo(C, eCap.lnMin, eCap.factor, LADO_2D);
+      const fy = LADO_2D - 1 - intervalo(v, eVel.lnMin, eVel.factor, LADO_2D);
+      this.hist2d[cx * LADO_2D + fy]++;
+
+      sumaVel += v;
+      sumaTestigo += mundo.testigo[i];
+      sumaLlenado += mundo.energia[i] / C;
+      sumaFila += mundo.fila[i];
+      sumaDespl += mundo.y[i] - mundo.yRef[i];
+      sumaSaltos += mundo.movAcum[i];
+      if (v === 0) ceros++;
+      if (v < 0.01) casiCeros++;
+    }
+    if (N > 0) {
+      for (const h of this._hist) for (let k = 0; k < INTERVALOS; k++) h[k] /= N;
+      for (let k = 0; k < this.hist2d.length; k++) this.hist2d[k] /= N;
+    }
+
+    // --- Escalares.
+    const c = mundo.cont;
+    const a = this.contAnterior;
+    const pasos = c.pasos - a.pasos;
+    const porPaso = (clave) => (pasos > 0 ? (c[clave] - a[clave]) / pasos : NaN);
+    const intentados = c.cambiosIntentados - a.cambiosIntentados;
+    const sinPoblacion = N === 0 ? NaN : 1;
+
+    esc[IDX.poblacion] = N;
+    esc[IDX.ocupacion] = N / (n * m);
+    esc[IDX.nacimientos] = c.nacimientos - a.nacimientos;
+    esc[IDX.muertesInanicion] = c.muertesInanicion - a.muertesInanicion;
+    esc[IDX.muertesAzar] = c.muertesAzar - a.muertesAzar;
+    esc[IDX.exitoSaltos] = intentados > 0 ? (c.cambiosLogrados - a.cambiosLogrados) / intentados : NaN;
+    esc[IDX.declinacion] = p.inclinacion * Math.sin((2 * Math.PI * (mundo.t / p.ciclosPorDia)) / p.diasPorAnio);
+    esc[IDX.latitudMedia] = sinPoblacion * (90 - (sumaFila / N + 0.5) * gradosPorFila);
+    // La fila crece hacia el sur: el desplazamiento hacia el norte es −Δy.
+    esc[IDX.desplTotal] = sinPoblacion * (-sumaDespl / N) * gradosPorFila;
+    esc[IDX.desplSaltos] = sinPoblacion * (-sumaSaltos / N) * gradosPorFila;
+    esc[IDX.velMedia] = sinPoblacion * (sumaVel / N);
+    esc[IDX.velMediana] = cuantil(this._hist[0], 0.5, GENES[0]);
+    esc[IDX.capMediana] = cuantil(this._hist[1], 0.5, GENES[1]);
+    esc[IDX.umbralMediana] = cuantil(this._hist[2], 0.5, GENES[2]);
+    esc[IDX.reservaMediana] = cuantil(this._hist[3], 0.5, GENES[3]);
+    esc[IDX.testigoMedia] = sinPoblacion * (sumaTestigo / N);
+    esc[IDX.testigoMediana] = cuantil(this._hist[4], 0.5, GENES[4]);
+    esc[IDX.inmoviles] = sinPoblacion * (ceros / N);
+    esc[IDX.casiInmoviles] = sinPoblacion * (casiCeros / N);
+    esc[IDX.llenado] = sinPoblacion * (sumaLlenado / N);
+    esc[IDX.ingreso] = porPaso('ingreso');
+    esc[IDX.desperdicio] = porPaso('desperdicio');
+    esc[IDX.gastoCapacidad] = porPaso('gastoCapacidad');
+    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad)) / pasos : NaN;
+    esc[IDX.movimiento] = porPaso('movimiento');
+    esc[IDX.reproduccion] = porPaso('reproduccion');
+    esc[IDX.recorteCria] = porPaso('recorteCria');
+    esc[IDX.energiaMuertos] = porPaso('energiaMuertos');
+    this.contAnterior = { ...c };
+
+    // --- A las series.
+    this.escalares.agregar(esc);
+    GENES.forEach((g, k) => this.genes[g.clave].agregar(this._hist[k]));
+    const casillasPorBanda = this.filasPorBanda * n;
+    const [dens, vel, cap] = this._banda;
+    for (let b = 0; b < B; b++) {
+      const cuenta = this._cuenta[b];
+      dens[b] = cuenta / casillasPorBanda;
+      vel[b] = cuenta > 0 ? this._sumaVel[b] / cuenta : NaN;
+      cap[b] = cuenta > 0 ? Math.exp(this._sumaLnCap[b] / cuenta) : NaN;
+    }
+    this.latitud.densidad.agregar(dens);
+    this.latitud.vel.agregar(vel);
+    this.latitud.cap.agregar(cap);
+    this.reciente.densidad.agregar(dens);
+    this.reciente.vel.agregar(vel);
+    this.reciente.cap.agregar(cap);
+    this.muestras++;
+  }
+
+  /**
+   * Copia de lo pedido para enviarla al hilo principal. `partes` puede incluir
+   * 'escalares', 'genes', 'latitud', 'reciente' y 'hist2d'.
+   */
+  exportar(partes = ['escalares', 'genes', 'latitud', 'reciente', 'hist2d']) {
+    const salida = {
+      diaPrimera: this.diaPrimera,
+      muestras: this.muestras,
+      bandas: this.bandas,
+      intervalos: INTERVALOS,
+      lado2d: LADO_2D,
+    };
+    if (partes.includes('escalares')) salida.escalares = this.escalares.copia();
+    if (partes.includes('genes')) {
+      salida.genes = {};
+      for (const g of GENES) salida.genes[g.clave] = this.genes[g.clave].copia();
+    }
+    for (const parte of ['latitud', 'reciente']) {
+      if (!partes.includes(parte)) continue;
+      salida[parte] = {};
+      for (const clave of ['densidad', 'vel', 'cap']) salida[parte][clave] = this[parte][clave].copia();
+    }
+    if (partes.includes('hist2d')) salida.hist2d = this.hist2d.slice();
+    return salida;
+  }
+
+  /** Estado completo, para guardar la simulación. */
+  estado() {
+    const e = {
+      bandas: this.bandas, diaPrimera: this.diaPrimera, muestras: this.muestras,
+      cicloMuestra: this.cicloMuestra,
+      contAnterior: { ...this.contAnterior },
+      escalares: this.escalares.estado(), genes: {}, latitud: {}, reciente: {},
+      hist2d: this.hist2d.slice(),
+    };
+    for (const g of GENES) e.genes[g.clave] = this.genes[g.clave].estado();
+    for (const clave of ['densidad', 'vel', 'cap']) {
+      e.latitud[clave] = this.latitud[clave].estado();
+      e.reciente[clave] = this.reciente[clave].estado();
+    }
+    return e;
+  }
+
+  static deEstado(mundo, e) {
+    const r = new Registro(mundo);
+    r.diaPrimera = e.diaPrimera;
+    r.muestras = e.muestras;
+    r.cicloMuestra = e.cicloMuestra;
+    r.contAnterior = { ...e.contAnterior };
+    r.escalares = SerieDiezmada.deEstado(e.escalares);
+    for (const g of GENES) r.genes[g.clave] = SerieDiezmada.deEstado(e.genes[g.clave]);
+    for (const clave of ['densidad', 'vel', 'cap']) {
+      r.latitud[clave] = SerieDiezmada.deEstado(e.latitud[clave]);
+      r.reciente[clave] = SerieReciente.deEstado(e.reciente[clave]);
+    }
+    r.hist2d.set(e.hist2d);
+    return r;
+  }
+}
+
+/** Índice de un escalar por su nombre. */
+export function indiceEscalar(nombre) {
+  return IDX[nombre];
+}
+
+/**
+ * Avanza `nCiclos` ciclos tomando una muestra cada vez que empieza un día.
+ * Devuelve cuántos ciclos ha avanzado (menos de los pedidos si se extingue).
+ */
+export function avanzarConRegistro(mundo, registro, nCiclos) {
+  const D = mundo.p.ciclosPorDia;
+  let quedan = nCiclos;
+  while (quedan > 0) {
+    if (mundo.t % D === 0 && registro.cicloMuestra !== mundo.t) {
+      registro.muestrear(mundo);
+      registro.cicloMuestra = mundo.t;
+    }
+    if (mundo.N === 0) break;
+    const hastaElDia = D - (mundo.t % D);
+    const tramo = quedan < hastaElDia ? quedan : hastaElDia;
+    avanzar(mundo, tramo);
+    quedan -= tramo;
+  }
+  return nCiclos - quedan;
+}
