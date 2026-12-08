@@ -2,6 +2,7 @@
 // El cilindro se dibuja desplegado: norte arriba, la longitud da la vuelta.
 
 import { tablaDeColor } from './paletas.js';
+import { ESPECIES } from '../motor/mundo.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
@@ -12,6 +13,9 @@ const ATENUACION_NOCHE = 0.5; // los organismos de noche se oscurecen
  * Escalas con las que se colorea cada magnitud. `log`: escala logarítmica.
  * La edad se mide en años; su máximo se fija al dibujar.
  */
+/** Colores fijos de las especies (Okabe-Ito: distinguibles con daltonismo, sobre día y noche). */
+export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73'];
+
 export const ESCALAS = {
   vel: { nombre: 'Velocidad', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
   cap: { nombre: 'Capacidad', min: 30, max: 30000, log: true, paleta: 'secuencial' },
@@ -20,6 +24,8 @@ export const ESCALAS = {
   reserva: { nombre: 'Reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
   testigo: { nombre: 'Gen testigo', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
+  // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.
+  especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
 };
 
 export class Mapa {
@@ -42,6 +48,20 @@ export class Mapa {
     this.imagen = this.ctx.createImageData(n, m);
   }
 
+  /** Tabla RGBA con un color por categoría. */
+  tablaCategorias(categorias) {
+    const clave = categorias.map((c) => c.color).join('|');
+    if (!this.tablas.has(clave)) {
+      const tabla = new Uint8ClampedArray(categorias.length * 4);
+      categorias.forEach((c, i) => {
+        for (let k = 0; k < 3; k++) tabla[i * 4 + k] = parseInt(c.color.slice(1 + 2 * k, 3 + 2 * k), 16);
+        tabla[i * 4 + 3] = 255;
+      });
+      this.tablas.set(clave, tabla);
+    }
+    return this.tablas.get(clave);
+  }
+
   tabla(paleta) {
     if (!this.tablas.has(paleta)) this.tablas.set(paleta, tablaDeColor(paleta, NIVELES));
     return this.tablas.get(paleta);
@@ -56,7 +76,8 @@ export class Mapa {
     const { n, m } = this;
     if (!this.imagen || valores.length !== n * m) return;
     const px = this.imagen.data;
-    const tabla = this.tabla(escala.paleta);
+    const categorias = escala.categorias;
+    const tabla = categorias ? this.tablaCategorias(categorias) : this.tabla(escala.paleta);
     const lnMin = escala.log ? Math.log(escala.min) : 0;
     const factor = escala.log
       ? (NIVELES - 1) / (Math.log(escala.max) - lnMin)
@@ -82,10 +103,13 @@ export class Mapa {
         if (v !== v) {
           [r, g, b] = dia ? VACIO_DIA : VACIO_NOCHE;
         } else {
-          let nivel = escala.log
+          let nivel = categorias
+            ? Math.round(v)
+            : escala.log
             ? (v > 0 ? (Math.log(v) - lnMin) * factor : 0)
             : (v - escala.min) * factor;
-          nivel = nivel < 0 ? 0 : nivel > NIVELES - 1 ? NIVELES - 1 : nivel | 0;
+          const tope = categorias ? categorias.length - 1 : NIVELES - 1;
+          nivel = nivel < 0 ? 0 : nivel > tope ? tope : nivel | 0;
           const t = nivel * 4;
           r = tabla[t];
           g = tabla[t + 1];

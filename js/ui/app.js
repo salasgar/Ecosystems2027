@@ -3,7 +3,8 @@
 
 import { DEFINICIONES, definicion, porDefecto, validar, avisos } from '../motor/parametros.js';
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
-import { Mapa, ESCALAS } from './mapa.js';
+import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
+import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes } from './controles.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -177,6 +178,21 @@ function pintarMapa() {
 function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
+  const categorica = Boolean(escala.categorias);
+  for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
+  $('leyenda-categorias').hidden = !categorica;
+  if (categorica) {
+    const caja = $('leyenda-categorias');
+    caja.textContent = '';
+    for (const { nombre, color } of escala.categorias) {
+      const elemento = document.createElement('span');
+      const muestra = document.createElement('i');
+      muestra.style.background = color;
+      elemento.append(muestra, nombre);
+      caja.append(elemento);
+    }
+    return;
+  }
   $('leyenda-min').textContent = cifras(escala.min);
   $('leyenda-max').textContent = cifras(escala.max);
   mapa.dibujarLeyenda($('leyenda-barra'), escala);
@@ -199,8 +215,17 @@ function mostrarFicha({ celda, datos }) {
   const fila = Math.floor(celda / n);
   const latitud = 90 - ((fila + 0.5) * 180) / enMundo.filas;
   const lugar = `Fila ${fila}, columna ${celda % n} (latitud ${cifras(latitud, 2)}°)`;
+  const PUNTOS = ['E', 'SE', 'S', 'SO', 'O', 'NO', 'N', 'NE']; // desde 0 rad = este, hacia el sur
+  let especie = '';
+  if (datos && datos.especie > 0) {
+    const grados = ((datos.rumbo * 180) / Math.PI % 360 + 360) % 360;
+    especie = `especie ${ESPECIES[datos.especie]} · rumbo ${cifras(grados, 3)}° (${PUNTOS[Math.round(grados / 45) % 8]})`;
+    if (datos.especie === 2) especie += ` · fidelidad ${new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(datos.fidelidad)}`;
+  } else if (datos) {
+    especie = `especie ${ESPECIES[0]}`;
+  }
   $('ficha').textContent = datos
-    ? `${lugar}: velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -213,6 +238,7 @@ const PARTES = {
   migracion: ['escalares'],
   energia: ['escalares'],
   estrategias: ['hist2d'],
+  especies: ['escalares'],
 };
 
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
@@ -391,6 +417,36 @@ function dibujarPestana() {
     });
   }
 
+  if (pestana === 'especies' && esc) {
+    const [cE, cR, cH] = COLORES_ESPECIES;
+    const nombres = ESPECIES;
+    // Una especie que nunca ha existido no aporta línea (ni entrada en la leyenda).
+    const poblaciones = ['poblacionErrantes', 'poblacionRumbo', 'poblacionHerederos'].map(e);
+    const presentes = poblaciones.map((p) => p.some((v) => v > 0));
+    const velocidades = ['velMediaErrantes', 'velMediaRumbo', 'velMediaHerederos'].map(e);
+    const colores = [cE, cR, cH];
+    const elegir = (ys) => ys.map((y, i) => ({ nombre: nombres[i], y, color: colores[i] })).filter((_, i) => presentes[i]);
+    const fidelidad = e('fidelidadMedia');
+    dibujarLineas($('g-esp-poblacion'), {
+      x, series: elegir(poblaciones),
+      etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Organismos de cada especie',
+    });
+    dibujarLineas($('g-esp-velocidad'), {
+      x, series: elegir(velocidades),
+      etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad media de cada especie',
+    });
+    dibujarLineas($('g-esp-fidelidad'), {
+      x,
+      series: presentes[2]
+        ? [
+          { nombre: 'Fidelidad media de los herederos', y: fidelidad, color: cH },
+          { nombre: 'Referencia (0,5)', y: new Float32Array(x.length).fill(0.5), color: '#8a8f98', discontinua: true },
+        ]
+        : [],
+      etiquetaX: X, etiquetaY: 'Fidelidad', minY: 0, maxY: 1, titulo: 'Fidelidad media de los herederos',
+    });
+  }
+
   if (pestana === 'estrategias' && s.hist2d) {
     const datos = Float32Array.from(s.hist2d, (v) => (v > 0 ? v : NaN));
     dibujarMapaCalor($('g-estrategias'), {
@@ -514,6 +570,25 @@ $('s-color').addEventListener('change', () => {
 });
 $('b-reiniciar').addEventListener('click', crearMundo);
 $('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
+
+// Cargar un experimento: pone los parámetros y la semilla de su ficha
+// (experimentos/<carpeta>/parametros.json) y reinicia.
+$('s-experimento').addEventListener('change', async () => {
+  const carpeta = $('s-experimento').value;
+  $('s-experimento').value = '';
+  if (!carpeta) return;
+  try {
+    const respuesta = await fetch(`experimentos/${carpeta}/parametros.json`);
+    if (!respuesta.ok) throw new Error(respuesta.statusText);
+    const datos = await respuesta.json();
+    $('i-semilla').value = datos.semilla;
+    ponerParametros(datos.parametros);
+    crearMundo();
+    mostrarError('');
+  } catch {
+    mostrarError('No se ha podido cargar ese experimento.');
+  }
+});
 $('s-periodo').addEventListener('change', dibujarPestana);
 $('c-normalizar').addEventListener('change', dibujarPestana);
 

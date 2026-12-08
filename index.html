@@ -10,7 +10,7 @@
   <header class="cabecera">
     <div class="titulo">
       <h1>Ecosystems 2027</h1>
-      <p>Experimento 1 · El coste de moverse</p>
+      <p>El coste de moverse · tres especies</p>
     </div>
     <dl class="marcador" aria-live="off">
       <div><dt>Fecha</dt><dd id="m-fecha">—</dd></div>
@@ -33,6 +33,7 @@
           <span class="leyenda-extremo" id="leyenda-min"></span>
           <canvas id="leyenda-barra" width="256" height="10"></canvas>
           <span class="leyenda-extremo" id="leyenda-max"></span>
+          <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
           <span class="leyenda-nota">Lo sombreado es de noche.</span>
         </div>
         <p class="ficha" id="ficha">Pulsa en una casilla para ver el organismo que la ocupa.</p>
@@ -58,6 +59,7 @@
               <option value="reserva">Reserva al nacer</option>
               <option value="testigo">Gen testigo</option>
               <option value="edad">Edad</option>
+              <option value="especie">Especie</option>
             </select>
           </label>
         </div>
@@ -71,6 +73,7 @@
           <button role="tab" data-pestana="migracion" aria-selected="false" type="button">Migración</button>
           <button role="tab" data-pestana="energia" aria-selected="false" type="button">Energía</button>
           <button role="tab" data-pestana="estrategias" aria-selected="false" type="button">Estrategias</button>
+          <button role="tab" data-pestana="especies" aria-selected="false" type="button">Especies</button>
         </div>
 
         <div class="hoja" data-hoja="poblacion">
@@ -121,6 +124,13 @@
           <p class="nota">Reparto actual de la población según su velocidad y su capacidad. Dos manchas separadas serían dos estrategias: almacenar o moverse.</p>
           <canvas class="grafica cuadrada" id="g-estrategias"></canvas>
         </div>
+
+        <div class="hoja" data-hoja="especies" hidden>
+          <p class="nota">Las tres especies solo se distinguen en cómo se mueven. Si no hay organismos de alguna (o ninguno es heredero), su línea no aparece.</p>
+          <canvas class="grafica" id="g-esp-poblacion"></canvas>
+          <canvas class="grafica" id="g-esp-velocidad"></canvas>
+          <canvas class="grafica" id="g-esp-fidelidad"></canvas>
+        </div>
       </div>
     </section>
 
@@ -128,6 +138,14 @@
       <h2>Parámetros</h2>
       <ul class="avisos" id="avisos" hidden></ul>
       <p class="nota error" id="mensaje-error" role="status" hidden></p>
+      <label class="fila-experimento">Experimento
+        <select id="s-experimento">
+          <option value="">Cargar un experimento…</option>
+          <option value="01-coste-de-moverse">1 · El coste de moverse</option>
+          <option value="02-dos-especies">2 · Dos especies</option>
+          <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
+        </select>
+      </label>
       <div class="fila-semilla">
         <label>Semilla <input type="number" id="i-semilla" value="1" min="0" step="1"></label>
         <button id="b-reiniciar" type="button" class="principal">Reiniciar</button>
