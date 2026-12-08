@@ -275,7 +275,7 @@ summary:focus-visible {
   max-width: 75ch;
 }
 
-.nota.error { color: var(--error); }
+.nota.error { color: var(--error); font-weight: 600; margin-bottom: 10px; }
 
 .opciones-hoja {
   display: flex;

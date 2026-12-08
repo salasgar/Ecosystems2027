@@ -5,7 +5,6 @@
   "type": "module",
   "description": "Simulador de ecosistemas. Experimento 1: el coste de moverse",
   "author": "Juan Luis Salas García",
-  "license": "MIT",
   "scripts": {
     "test": "node --test",
     "servir": "python3 -m http.server 8027"
