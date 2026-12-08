@@ -10,7 +10,11 @@ El modelo completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
 
 ## Cómo se usa
 
-Hace falta un servidor local, porque los módulos de JavaScript no cargan desde `file://`:
+La app está publicada en <https://salasgar.github.io/Ecosystems2027/>: se abre desde
+cualquier navegador, sin instalar nada.
+
+Para ejecutarla en local hace falta un servidor, porque los módulos de JavaScript no cargan
+desde `file://`:
 
 ```
 npm run servir
