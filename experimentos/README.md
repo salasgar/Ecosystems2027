@@ -1,0 +1,79 @@
+# Experimentos
+
+Cada experimento tiene su carpeta, con todo lo necesario para repetirlo sin tocar el código:
+
+| Archivo | Qué es |
+|---|---|
+| `EXPERIMENTO.md` | La ficha: la pregunta, en qué cambia el modelo, las órdenes exactas, los resultados y los hallazgos. |
+| `parametros.json` | Todos los parámetros del modelo y la semilla, en el formato que exporta e importa la app. |
+| `resultados/` | La salida, tal cual, de las órdenes de la ficha. |
+
+Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia de uno a otro
+son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
+
+| Nº | Experimento | Pregunta | Etiqueta de git |
+|---|---|---|---|
+| 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
+| 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
+| 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
+
+Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md).
+
+## Cómo repetir un experimento
+
+**En la app.** En el panel de parámetros, el selector «Experimento» carga el `parametros.json`
+de la ficha (parámetros y semilla) y reinicia. También vale «Importar parámetros» con ese
+archivo y después «Reiniciar». La app enseña una sola simulación; las cifras de las fichas
+salen de varias semillas, con las herramientas de abajo.
+
+**Sin interfaz.** Cada ficha da sus órdenes. Todas tienen esta forma:
+
+```
+node herramientas/<herramienta>.mjs --parametros experimentos/<carpeta>/parametros.json \
+     --semillas 1,2,3 --anios 50 [clave=valor ...]
+```
+
+- `--parametros` lee el archivo de la ficha. Como lleva **todos** los parámetros, el
+  resultado no depende de los valores por defecto del programa, que pueden cambiar.
+- Los `clave=valor` de detrás cambian parámetros sueltos sobre ese archivo. Así se hacen
+  las variantes de cada experimento.
+- La salida estándar es el informe que está guardado en `resultados/`; por la de errores va
+  el seguimiento año a año.
+
+Hace falta Node 22 o posterior y nada más: no hay dependencias.
+
+## Hasta qué punto sale lo mismo
+
+- **Mismos parámetros, misma semilla y mismo código dan exactamente la misma simulación**,
+  número a número. El azar sale de un generador con semilla (sfc32) y el motor no usa nada
+  que dependa del reloj ni del orden de los hilos. Cada semilla se simula entera en su hilo.
+- **El código de cada experimento está marcado con una etiqueta de git** (la de la tabla).
+  Para repetirlo con el código exacto: `git checkout experimento-2`.
+- **El motor nuevo repite los experimentos anteriores.** Con `fraccionConRumbo = 0` y
+  `fraccionHerederos = 0` hace lo mismo, número a número, que el motor de antes de que
+  hubiera especies. `tests/replicabilidad.test.js` lo vigila: ejecuta un rato cada
+  experimento en un tablero pequeño y compara el resultado con el que se apuntó al
+  guardarlo (el del experimento 1, calculado con el motor antiguo). Si un cambio futuro
+  altera un experimento ya hecho, ese test falla.
+- **Entre versiones de Node puede variar el último decimal.** El motor usa `Math.exp`,
+  `Math.log`, `Math.sin` y `Math.cos`, que no están obligadas a dar el mismo último bit en
+  todos los motores de JavaScript. Si difieren, la simulación deja de coincidir número a
+  número, pero las medias de varias semillas (que es lo que cuentan las fichas) no cambian
+  de forma apreciable. Las cifras guardadas se obtuvieron con Node 26.5.0 en macOS (ARM).
+- **Lo que tarda.** Con el tablero por defecto (128 × 64), entre 6 y 25 segundos por año
+  simulado y semilla en un portátil de 2024, según lo ocupada que esté la máquina. Las
+  semillas se reparten entre los hilos (`--hilos`).
+
+## Cómo añadir un experimento
+
+1. Si hace falta un mecanismo nuevo, se añade al motor como una opción que **no cambie nada
+   cuando está apagada**, y se comprueba que los experimentos anteriores dan lo mismo.
+2. Carpeta nueva `NN-nombre/` con su `parametros.json` completo (lo exporta la app, o
+   `validar()` de `js/motor/parametros.js`) y su ficha.
+3. Las órdenes de la ficha se ejecutan y su salida se guarda en `resultados/` sin retocar.
+4. Los hallazgos se apuntan en la ficha y en [HALLAZGOS.md](HALLAZGOS.md), cada uno con la
+   cifra que lo sostiene y el archivo donde está.
+5. Una opción más en el selector «Experimento» de `index.html` y una etiqueta de git.
+
+`tests/experimentos.test.js` comprueba que cada carpeta tiene su ficha y que su
+`parametros.json` está completo y es válido.

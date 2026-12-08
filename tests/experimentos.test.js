@@ -1,0 +1,40 @@
+// Las fichas de los experimentos tienen que poder repetirse tal cual: cada
+// parametros.json lleva todos los parámetros, con valores válidos.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { DEFINICIONES, validar } from '../js/motor/parametros.js';
+
+const raiz = new URL('../experimentos/', import.meta.url);
+const carpetas = readdirSync(raiz, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+
+test('experimentos: hay una carpeta por experimento, con su ficha y sus parámetros', () => {
+  assert.ok(carpetas.length >= 3);
+  for (const carpeta of carpetas) {
+    assert.ok(existsSync(new URL(`${carpeta}/parametros.json`, raiz)), `${carpeta}/parametros.json`);
+    assert.ok(existsSync(new URL(`${carpeta}/EXPERIMENTO.md`, raiz)), `${carpeta}/EXPERIMENTO.md`);
+  }
+});
+
+for (const carpeta of carpetas) {
+  test(`experimentos: ${carpeta}/parametros.json está completo y es válido`, () => {
+    const datos = JSON.parse(readFileSync(new URL(`${carpeta}/parametros.json`, raiz), 'utf8'));
+    assert.ok(Number.isInteger(datos.semilla) && datos.semilla >= 0, 'semilla');
+    // Todos los parámetros, ni uno más ni uno menos: así no depende de los valores por defecto.
+    assert.deepEqual(Object.keys(datos.parametros).sort(), DEFINICIONES.map((d) => d.clave).sort());
+    // Ninguno se sale de su rango: validar no cambia nada.
+    assert.deepEqual(validar(datos.parametros), datos.parametros);
+  });
+}
+
+test('experimentos: el 1 solo tiene errantes y el 2 no tiene herederos', () => {
+  const leer = (carpeta) => JSON.parse(readFileSync(new URL(`${carpeta}/parametros.json`, raiz), 'utf8')).parametros;
+  const uno = leer('01-coste-de-moverse');
+  assert.equal(uno.fraccionConRumbo, 0);
+  assert.equal(uno.fraccionHerederos, 0);
+  const dos = leer('02-dos-especies');
+  assert.ok(dos.fraccionConRumbo > 0 && dos.fraccionConRumbo < 1);
+  assert.equal(dos.fraccionHerederos, 0);
+  const tres = leer('03-herencia-del-rumbo');
+  assert.ok(tres.fraccionConRumbo > 0 && tres.fraccionHerederos > 0 && tres.fraccionConRumbo + tres.fraccionHerederos < 1);
+});
