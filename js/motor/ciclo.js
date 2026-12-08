@@ -16,11 +16,41 @@
 // la mitad de las veces. Las crías se añaden al final y no actúan en el ciclo
 // en que nacen.
 
-import { TABLA_NORMAL } from './azar.js';
+import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia } from './mundo.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
+
+// Dos normales exactas (Box–Muller) para las mutaciones; quedan en Z[0] y Z[1].
+const Z = new Float64Array(2);
+function dosNormales(est) {
+  const u1 = (entero32(est) + 1) / (DOS32 + 1);
+  const u2 = entero32(est) / DOS32;
+  const radio = Math.sqrt(-2 * Math.log(u1));
+  Z[0] = radio * Math.cos(DOS_PI * u2);
+  Z[1] = radio * Math.sin(DOS_PI * u2);
+}
+
+// Desplazamientos (fila, columna) de las casillas del cuadrado de radio R,
+// sin la central. Se calculan una vez por radio.
+const VECINDADES = new Map();
+function vecindad(R) {
+  let v = VECINDADES.get(R);
+  if (!v) {
+    const lado = 2 * R + 1;
+    const df = [];
+    const dc = [];
+    for (let a = -R; a <= R; a++) {
+      for (let b = -R; b <= R; b++) {
+        if (a !== 0 || b !== 0) { df.push(a); dc.push(b); }
+      }
+    }
+    v = { df: Int32Array.from(df), dc: Int32Array.from(dc), total: lado * lado - 1 };
+    VECINDADES.set(R, v);
+  }
+  return v;
+}
 
 /** Avanza el mundo `nCiclos` ciclos de reloj. Devuelve el mundo. */
 export function avanzar(mundo, nCiclos) {
@@ -45,42 +75,21 @@ export function avanzar(mundo, nCiclos) {
   const cPeso = p.pesoBase;
   const costeFijo = p.costeCriaFijo;
   const costeProp = p.costeCriaProporcional;
-  const R = p.radioCria;
-  const lado = 2 * R + 1;
-  const nVecinas = lado * lado - 1;
-  const centro = nVecinas / 2; // posición de la propia casilla en el cuadrado
+  const { df: vecDf, dc: vecDc, total: nVecinas } = vecindad(p.radioCria);
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
   const p8 = 8 * p.mortalidad;
-  const lnQ = p8 > 0 && p8 < 1 ? Math.log(1 - p8) : 0;
   const mitad = n / 2;
   const dosPiSobreN = DOS_PI / n;
 
-  // Estado del generador sfc32 en variables locales (mismas cuentas que azar.js).
+  // Estado del generador sfc32 en variables locales. En los dos puntos calientes
+  // (salto y sondeo de casilla) las cuentas van escritas en línea, sin llamadas:
+  // así no se captura ninguna variable y el compilador las deja en registros.
+  // En los caminos raros (muerte al azar, nacimiento) se vuelca el estado en
+  // `est`, se usan las funciones de azar.js y se vuelve a cargar.
   const est = mundo.azar;
   let ra = est[0], rb = est[1], rc = est[2], rd = est[3];
-  const r32 = () => {
-    const tt = (((ra + rb) | 0) + rd) | 0;
-    rd = (rd + 1) | 0;
-    ra = rb ^ (rb >>> 9);
-    rb = (rc + (rc << 3)) | 0;
-    rc = (rc << 21) | (rc >>> 11);
-    rc = (rc + tt) | 0;
-    return tt >>> 0;
-  };
-  let z0 = 0, z1 = 0;
-  const dosNormales = () => {
-    const u1 = (r32() + 1) / (DOS32 + 1);
-    const u2 = r32() / DOS32;
-    const radio = Math.sqrt(-2 * Math.log(u1));
-    z0 = radio * Math.cos(DOS_PI * u2);
-    z1 = radio * Math.sin(DOS_PI * u2);
-  };
-  const espera = () => {
-    if (!(p8 > 0)) return Infinity;
-    if (p8 >= 1) return 1;
-    return 1 + Math.floor(Math.log((r32() + 1) / (DOS32 + 1)) / lnQ);
-  };
+  let tt = 0;
 
   // Contabilidad en variables locales.
   let cPasos = 0, cIngreso = 0, cDesperdicio = 0, cGastoFijo = 0, cGastoCap = 0;
@@ -111,8 +120,10 @@ export function avanzar(mundo, nCiclos) {
     const N0 = N;
     if (N0 === 0) { t++; continue; }
     cPasos += N0;
-    let i = Math.floor((r32() / DOS32) * N0);
-    const sentido = (r32() & 1) === 1 ? 1 : -1;
+    est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+    let i = Math.floor((entero32(est) / DOS32) * N0);
+    const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
+    ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
 
     for (let q = 0; q < N0; q++) {
@@ -181,12 +192,14 @@ export function avanzar(mundo, nCiclos) {
           if (rejilla[b2 + cl] >= 0) k++;
           if (rejilla[b2 + este] >= 0) k++;
         }
-        if (r32() < k * 536870912) { // k/8 de 2^32
+        est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+        if (entero32(est) < k * 536870912) { // k/8 de 2^32
           vivo = false;
           cAzar++;
         } else {
-          candidato[i] = t + espera();
+          candidato[i] = t + geometrica(est, p8);
         }
+        ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
       }
 
       if (!vivo) {
@@ -199,14 +212,19 @@ export function avanzar(mundo, nCiclos) {
         let ff = f;
         let cc = cl;
         if (k3 > 0) {
-          const r = r32();
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
           const v = vel[i];
-          const dy = v * TABLA_NORMAL[r & 0xffff];
+          const dy = v * TABLA_NORMAL[tt & 0xffff];
           const ny = y[i] + dy;
           const nf = Math.floor(ny + 0.5);
           cSaltos++;
           if (nf >= 0 && nf < m) {
-            let nx = x[i] + v * TABLA_NORMAL[r >>> 16];
+            let nx = x[i] + v * TABLA_NORMAL[tt >>> 16];
             if (nx < -0.5 || nx >= n - 0.5) nx -= n * Math.floor((nx + 0.5) / n);
             let nc = Math.floor(nx + 0.5);
             if (nc >= n) { nc = 0; nx -= n; }
@@ -244,33 +262,45 @@ export function avanzar(mundo, nCiclos) {
           const coste = costeFijo + costeProp * dada;
           if (E >= dada + coste) {
             // Se sondea una casilla al azar del cuadrado de radio R.
-            let idx = Math.floor((r32() / DOS32) * nVecinas);
-            if (idx >= centro) idx++;
-            const hf = ff + Math.floor(idx / lado) - R;
+            tt = (((ra + rb) | 0) + rd) | 0;
+            rd = (rd + 1) | 0;
+            ra = rb ^ (rb >>> 9);
+            rb = (rc + (rc << 3)) | 0;
+            rc = (rc << 21) | (rc >>> 11);
+            rc = (rc + tt) | 0;
+            const idx = (tt >>> 1) % nVecinas; // 31 bits: módulo entero, sin pasar a coma flotante
+            const hf = ff + vecDf[idx];
             if (hf >= 0 && hf < m) {
-              let hc = (cc + (idx % lado) - R) % n;
+              let hc = cc + vecDc[idx];
               if (hc < 0) hc += n;
+              else if (hc >= n) hc -= n;
+              if (hc < 0 || hc >= n) hc = ((hc % n) + n) % n; // radios mayores que el tablero
               const destino = hf * n + hc;
               if (rejilla[destino] < 0) {
                 const j = N++;
-                dosNormales();
-                let hv = vel[i] + sigmaV * z0;
+                est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+                dosNormales(est);
+                let hv = vel[i] + sigmaV * Z[0];
                 if (hv < 0) hv = 0;
-                const hC = C * Math.exp(sigmaLog * z1);
-                dosNormales();
-                const hUmbral = umbral[i] * Math.exp(sigmaLog * z0);
-                const hReserva = dada * Math.exp(sigmaLog * z1);
-                dosNormales();
-                let hTestigo = testigo[i] + sigmaV * z0;
+                const hC = C * Math.exp(sigmaLog * Z[1]);
+                dosNormales(est);
+                const hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
+                const hReserva = dada * Math.exp(sigmaLog * Z[1]);
+                dosNormales(est);
+                let hTestigo = testigo[i] + sigmaV * Z[0];
                 if (hTestigo < 0) hTestigo = 0;
                 const hE = dada > hC ? hC : dada;
+                const hx = hc + entero32(est) / DOS32 - 0.5;
+                const hy = hf + entero32(est) / DOS32 - 0.5;
+                const hCandidato = t + geometrica(est, p8);
+                ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rejilla[destino] = j;
                 celda[j] = destino;
                 fila[j] = hf;
                 col[j] = hc;
-                x[j] = hc + r32() / DOS32 - 0.5;
-                y[j] = hf + r32() / DOS32 - 0.5;
+                x[j] = hx;
+                y[j] = hy;
                 energia[j] = hE;
                 vel[j] = hv;
                 cap[j] = hC;
@@ -280,7 +310,7 @@ export function avanzar(mundo, nCiclos) {
                 gastoFijo[j] = mant + bCap * hC;
                 kv3[j] = kMov * hv * hv * hv;
                 pesoFijo[j] = aPeso * hC + cPeso;
-                candidato[j] = t + espera();
+                candidato[j] = hCandidato;
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
                 movAcum[j] = movAcum[i];

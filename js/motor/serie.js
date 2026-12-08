@@ -26,8 +26,11 @@ export class SerieDiezmada {
       const v = muestra[c];
       if (v === v) { this.suma[c] += v; this.cuenta[c]++; }
     }
-    if (++this.pendientes < this.paso) return;
-    if (this.longitud === this.capacidad) this.diezmar();
+    this.pendientes++;
+    // Si no cabe otro punto, se resume lo guardado; el paso se duplica y lo
+    // pendiente tiene que esperar a completar un punto del paso nuevo.
+    if (this.pendientes >= this.paso && this.longitud === this.capacidad) this.diezmar();
+    if (this.pendientes < this.paso) return;
     const base = this.longitud * k;
     for (let c = 0; c < k; c++) {
       this.datos[base + c] = this.cuenta[c] > 0 ? this.suma[c] / this.cuenta[c] : NaN;
