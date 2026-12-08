@@ -3,14 +3,25 @@
 Simulador de ecosistemas en el navegador. Organismos con genes sujetos a mutación y
 selección natural viven sobre un tablero cilíndrico con días, noches y estaciones.
 
-**Experimento 1: el coste de moverse.** Todos los organismos viven de la luz. Moverse
-cuesta energía, y almacenarla para el invierno también. ¿Cuándo compensa cada cosa?
+Todos los organismos viven de la luz. Moverse cuesta energía, y almacenarla para el invierno
+también. ¿Cuándo compensa cada cosa? Hay tres experimentos, y un solo motor los ejecuta
+todos cambiando parámetros:
 
-El modelo completo está en [ESPECIFICACION.md](ESPECIFICACION.md).
+1. **El coste de moverse.** Una sola especie, que salta a ciegas.
+2. **Dos especies.** Se añade otra que avanza en línea recta. ¿Se extingue una?
+3. **Herencia del rumbo.** Una tercera puede heredar el rumbo de su progenitor. ¿Cuál gana?
+
+El modelo completo está en [ESPECIFICACION.md](ESPECIFICACION.md). Las fichas de los
+experimentos, con sus parámetros exactos, las órdenes para repetirlos y lo que se ha
+encontrado, están en [experimentos/](experimentos/).
 
 ## Cómo se usa
 
-Hace falta un servidor local, porque los módulos de JavaScript no cargan desde `file://`:
+La app está publicada en <https://salasgar.github.io/Ecosystems2027/>: se abre desde
+cualquier navegador, sin instalar nada.
+
+Para ejecutarla en local hace falta un servidor, porque los módulos de JavaScript no cargan
+desde `file://`:
 
 ```
 npm run servir
@@ -18,8 +29,11 @@ npm run servir
 
 y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
 
+- **Experimento.** El selector «Experimento» carga los parámetros y la semilla de la ficha
+  elegida y reinicia: es la forma rápida de repetir uno.
 - **Mapa.** Un píxel por casilla, con el norte arriba. Lo sombreado es de noche. El color
-  muestra la magnitud elegida en «Color». Al pulsar una casilla se ve su organismo.
+  muestra la magnitud elegida en «Color» (también la especie). Al pulsar una casilla se ve
+  su organismo.
 - **Parámetros.** Casi todos se pueden cambiar con la simulación en marcha. Los del
   tablero y la población inicial se aplican al pulsar «Reiniciar».
 - **Semilla.** La misma semilla con los mismos parámetros repite exactamente la misma
@@ -31,6 +45,8 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
   - Migración: la población frente al sol, y cuánto se desplazan los linajes.
   - Energía: en qué se gasta.
   - Estrategias: velocidad frente a capacidad en el momento actual.
+  - Especies: organismos y velocidad media de cada especie, y fidelidad al rumbo de los
+    herederos.
 - **Archivos.** Se pueden exportar e importar los parámetros (JSON), exportar las series
   (CSV con `;` y coma decimal, para hoja de cálculo en español) y guardar o cargar la
   simulación entera (`.eco`) para continuarla otro día.
@@ -72,6 +88,21 @@ cambian de hemisferio con las estaciones y cuánto tardan en atravesar la zona t
 node herramientas/linajes.mjs --calentamiento 10 --anios 10 --muestras 16 ganancia=2.1
 ```
 
+### Especies y desplazamiento
+
+```
+node herramientas/especies.mjs --parametros experimentos/03-herencia-del-rumbo/parametros.json
+node herramientas/desplazamiento.mjs --parametros experimentos/01-coste-de-moverse/parametros.json
+```
+
+`especies.mjs` enfrenta a las especies en varias semillas a la vez y sigue, año a año,
+cuántos organismos quedan de cada una, su velocidad, hacia dónde apuntan sus rumbos y cómo
+se reparte el gen de fidelidad; para cuando solo queda una. `desplazamiento.mjs` sigue a
+cada organismo desde que nace hasta que muere y resume cuánto se ha movido en vida.
+
+Las dos admiten `--parametros archivo.json` (el formato que exporta la app) y, detrás,
+cambios sueltos `clave=valor`.
+
 ## Estructura
 
 ```
@@ -87,8 +118,9 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
 tests/           node --test
-herramientas/    rendimiento, calibración, lotes y linajes
-resultados/      CSV de los experimentos hechos
+herramientas/    rendimiento, calibración, lotes, linajes, especies y desplazamiento
+experimentos/    una ficha por experimento: parámetros, órdenes, resultados y hallazgos
+resultados/      CSV y análisis sueltos del experimento 1
 ```
 
 Sin dependencias y sin compilación. Requiere Node 22 o posterior para los tests.
