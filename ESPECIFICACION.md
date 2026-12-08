@@ -3,11 +3,20 @@
 Este documento describe el modelo tal como está implementado en `js/motor/`. Si el código
 y este texto no coinciden, es un fallo: avisa o corrige uno de los dos.
 
-## Experimento 1: el coste de moverse
+## Los experimentos
 
-Pregunta: ¿qué costes compensa pagar por poder desplazarse? Se busca ver bajo qué
-condiciones los organismos evolucionan para resistir el invierno (almacenar energía) y bajo
-cuáles para seguir al verano.
+Un solo motor sirve para todos: cada experimento es un juego de parámetros. Las fichas, con
+los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado, están en
+[experimentos/](experimentos/).
+
+1. **El coste de moverse.** ¿Qué costes compensa pagar por poder desplazarse? Se busca ver
+   bajo qué condiciones los organismos evolucionan para resistir el invierno (almacenar
+   energía) y bajo cuáles para seguir al verano. Una sola especie, que salta a ciegas.
+2. **Dos especies.** A la anterior se le añade otra que avanza en línea recta. ¿Se extingue
+   una de las dos?
+3. **Herencia del rumbo.** Una tercera especie puede heredar el rumbo de su progenitor, con
+   una probabilidad que es un gen. ¿Cuál de las tres tiene más éxito y hacia qué valor
+   evoluciona ese gen?
 
 Todos los organismos son autótrofos: viven de la luz. No se comen ni se matan entre ellos.
 Solo compiten por el sitio.
@@ -64,6 +73,27 @@ Genes (constantes durante su vida):
 El gen testigo muta igual que la velocidad pero no interviene en nada. Si la velocidad
 cambia igual que él, es deriva; si se separan, es selección.
 
+## Las especies
+
+Hay tres especies. Son iguales en todo salvo en cómo se mueven. La especie se hereda sin
+cambios: una cría es siempre de la especie de su progenitor.
+
+| Especie | Cómo se mueve | Qué tiene de más |
+|---|---|---|
+| **errante** (0) | salta a ciegas: una normal en cada eje | nada |
+| **con rumbo** (1) | avanza siempre en la misma dirección | `rumbo`, fijo de por vida y sorteado al nacer |
+| **heredero** (2) | igual que la anterior | `rumbo` y el gen `fidelidad` |
+
+- El **rumbo** es un ángulo `θ` en radianes: `0` es el este (columnas crecientes) y `π/2` el
+  sur (filas crecientes). No es un gen: no muta. O se hereda exacto o se sortea, uniforme
+  entre `0` y `2π`.
+- La **fidelidad** es un gen entre 0 y 1: la probabilidad de que el heredero nazca con el
+  mismo rumbo que su progenitor. Si no, se le sortea. Un heredero con fidelidad 0 se
+  comporta exactamente como uno con rumbo.
+
+Con `fraccionConRumbo = 0` y `fraccionHerederos = 0` solo hay errantes, y el motor hace
+exactamente lo mismo que antes de que existieran las otras especies, número a número.
+
 ## Un ciclo de reloj
 
 Cada ciclo actúan todos los organismos, uno detrás de otro. El orden se sortea en cada
@@ -81,7 +111,12 @@ El turno de un organismo, en este orden:
 5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de
    casillas ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5). Un
    organismo sin vecinos no muere por azar.
-6. **Salto.** Si `v > 0`, su posición candidata es `(x + v·N(0,1), y + v·N(0,1))`.
+6. **Salto.** Si `v > 0`, su posición candidata es:
+   - errante: `(x + v·N(0,1), y + v·N(0,1))`;
+   - con rumbo y heredero: `(x + v·cos θ, y + v·sen θ)`, sin azar. Avanza `v` casillas por
+     ciclo, siempre igual.
+
+   Para todos:
    - Si cae en su misma casilla, se mueve dentro de ella.
    - Si cae en otra casilla y está libre, se cambia.
    - Si está ocupada, o se sale por un polo, se queda donde estaba. El coste ya está pagado.
@@ -100,6 +135,13 @@ Los genes de la cría son los del progenitor con una pequeña variación:
 - velocidad y testigo: se les suma `sigmaVelocidad · N(0,1)`; si el resultado es negativo,
   queda en 0. Así el 0 se puede alcanzar y abandonar.
 - capacidad, umbral y reserva al nacer: se multiplican por `e^(sigmaLog · N(0,1))`.
+- fidelidad (solo herederos): se le suma `sigmaFidelidad · N(0,1)`; lo que se salga de 0 o
+  de 1 rebota hacia dentro (−0,02 queda en 0,02 y 1,02 en 0,98). Con este rebote, si el gen
+  no sirviera para nada acabaría repartido por igual entre 0 y 1, con media 0,5: lo que se
+  aparte de eso es selección.
+
+El rumbo de la cría se decide después de mutar: la cría de un heredero nace con el rumbo de
+su progenitor con probabilidad igual a **su propia** fidelidad (la ya mutada).
 
 ## Población inicial
 
@@ -107,8 +149,19 @@ Cada casilla se ocupa con probabilidad `densidadInicial`. La velocidad y el test
 sortean uniformes en su rango; los otros tres genes, uniformes en escala logarítmica. Cada
 organismo empieza con una energía igual a su umbral (o a su capacidad, si es menor).
 
+Cada organismo sembrado es con rumbo con probabilidad `fraccionConRumbo`, heredero con
+probabilidad `fraccionHerederos` y errante en otro caso. A los que no son errantes se les
+sortea el rumbo, y a los herederos la fidelidad, uniforme entre `fidelidadInicialMin` y
+`fidelidadInicialMax`. Si las dos fracciones suman más de 1, se recorta la de herederos.
+
 ## Detalles de implementación que afectan a los resultados
 
+- **Sin coste no hay salto.** El salto solo se da si su coste es mayor que 0. Con
+  `costeMovimiento = 0` nadie se mueve, tenga la velocidad que tenga. Para probar un salto
+  casi gratis hay que poner un coste ínfimo pero no nulo (por ejemplo, `1e-9`).
+- **Con rumbo, el avance es exacto.** Un organismo con rumbo que no puede dar su paso
+  (casilla ocupada o fuera del tablero) se queda donde está, paga igual y lo vuelve a
+  intentar en el ciclo siguiente. Uno que apunta a un polo acaba pegado a él.
 - **Normales del salto.** Salen de una tabla de 65 536 cuantiles de N(0, 1) reescalada a
   varianza 1. La cola queda cortada en ±4,3σ. Las mutaciones usan normales exactas.
 - **Muerte al azar.** No se tira un dado por organismo y ciclo. A cada organismo se le
@@ -157,6 +210,13 @@ sus puntos de dos en dos y siguen, así que cubren toda la historia sin crecer.
   Anotando la fila de todos en instantes sucesivos, cada organismo vivo acaba con la
   trayectoria en latitud de su línea de antepasados. No altera la simulación ni se guarda
   con ella. No dice nada de los linajes extinguidos ni distingue antepasados entre sí.
+
+- **Las especies.** Organismos y velocidad media de cada una, y fidelidad media de los
+  herederos.
+- **Seguimiento de vida** (opcional, para análisis; `activarSeguimiento` en `mundo.js`). De
+  cada organismo se acumula lo que se mueve él mismo desde que nace: desplazamiento neto,
+  camino recorrido y cambios de casilla. Al morir se avisa con sus datos. No altera la
+  simulación ni se guarda con ella.
 
 Con el salto a ciegas, ningún individuo puede seguir al sol a propósito. Lo que se observa
 es migración de linaje: sobreviven y se reproducen los que casualmente fueron hacia la luz.

@@ -38,7 +38,8 @@ export function mundoDeEstado(e) {
   mundo.diaVisto = e.diaVisto;
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
-  for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) mundo[c].set(e.campos[c]);
+  // Un archivo anterior a las dos especies no trae sus campos: se quedan a 0 (errantes).
+  for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (e.campos[c]) mundo[c].set(e.campos[c]);
   for (let i = 0; i < mundo.N; i++) mundo.rejilla[mundo.celda[i]] = i;
   return mundo;
 }

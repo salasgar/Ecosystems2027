@@ -17,7 +17,23 @@ export const CAMPOS_REALES = [
   'nacimiento',        // ciclo en que nació
   'yRef',              // posición y de su linaje en el último solsticio
   'movAcum',           // desplazamiento en y por saltos de su linaje desde entonces
+  'especie',           // 0 = errante, 1 = con rumbo, 2 = heredero (ver ESPECIES)
+  'rumbo',             // ángulo de su dirección, en radianes (0 = este, π/2 = sur); 0 en los errantes
+  'pasoX', 'pasoY',    // derivado: su avance por ciclo, velocidad·(cos rumbo, sen rumbo)
+  'fidelidad',         // gen de los herederos: probabilidad de heredar el rumbo del progenitor
 ];
+
+/**
+ * Las especies. Solo se distinguen en cómo se mueven:
+ *   errante    salta a ciegas, con una normal en cada eje;
+ *   con rumbo  avanza siempre en la dirección con la que nació, sorteada al nacer;
+ *   heredero   como el anterior, pero su gen `fidelidad` es la probabilidad de
+ *              nacer con el mismo rumbo que su progenitor en vez de uno al azar.
+ */
+export const ERRANTE = 0;
+export const CON_RUMBO = 1;
+export const HEREDERO = 2;
+export const ESPECIES = ['Errantes', 'Con rumbo', 'Herederos'];
 export const CAMPOS_ENTEROS = ['celda', 'fila', 'col'];
 
 /** Partidas de la contabilidad de energía y contadores de sucesos. */
@@ -68,6 +84,9 @@ export function crearMundo(parametros, semilla = 1) {
     // Rastro de linaje (opcional, para análisis): ver activarRastro.
     rastro: null,
     rastroLargo: 0,
+    // Seguimiento de vida (opcional, para análisis): ver activarSeguimiento.
+    vida: null,
+    alMorir: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -81,6 +100,9 @@ export function derivar(mundo, i) {
   mundo.gastoFijo[i] = p.mantenimiento + p.costeCapacidad * mundo.cap[i];
   mundo.kv3[i] = p.costeMovimiento * v * v * v;
   mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + p.pesoBase;
+  const conRumbo = mundo.especie[i] !== ERRANTE;
+  mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
+  mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
 }
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
@@ -120,8 +142,9 @@ export function alEmpezarDia(mundo, dia) {
 
 /**
  * Coloca un organismo nuevo en una casilla libre. `genes` = {vel, cap, umbral,
- * reserva, testigo}; `energia` se recorta a su capacidad. Devuelve su índice, o
- * -1 si la casilla está ocupada.
+ * reserva, testigo} y, si no es un errante, {especie, rumbo} (y `fidelidad` en los
+ * herederos); sin `especie` es un errante. `energia` se recorta a su capacidad.
+ * Devuelve su índice, o -1 si la casilla está ocupada.
  */
 export function colocar(mundo, fila, col, genes, energia) {
   const { n } = mundo;
@@ -139,12 +162,16 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.umbral[i] = genes.umbral;
   mundo.reserva[i] = genes.reserva;
   mundo.testigo[i] = genes.testigo ?? genes.vel;
+  mundo.especie[i] = genes.especie === CON_RUMBO || genes.especie === HEREDERO ? genes.especie : ERRANTE;
+  mundo.rumbo[i] = mundo.especie[i] === ERRANTE ? 0 : (genes.rumbo ?? 0);
+  mundo.fidelidad[i] = mundo.especie[i] === HEREDERO ? (genes.fidelidad ?? 0) : 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
   mundo.nacimiento[i] = mundo.t;
   mundo.yRef[i] = mundo.y[i];
   mundo.movAcum[i] = 0;
   mundo.candidato[i] = mundo.t - 1 + geometrica(mundo.azar, 8 * mundo.p.mortalidad);
   if (mundo.rastro) mundo.rastro.fill(-1, i * mundo.rastroLargo, (i + 1) * mundo.rastroLargo);
+  if (mundo.vida) mundo.vida.fill(0, 4 * i, 4 * i + 4);
   derivar(mundo, i);
   return i;
 }
@@ -160,6 +187,20 @@ export function activarRastro(mundo, largo) {
   mundo.rastro = new Int16Array(mundo.capacidad * largo).fill(-1);
 }
 
+/**
+ * Activa el seguimiento de vida: de cada organismo se acumula lo que se mueve él
+ * mismo desde que nace, en `mundo.vida` (cuatro valores por organismo: Δx y Δy
+ * netos sin dar la vuelta al cilindro, camino recorrido sumando todos sus saltos
+ * y número de cambios de casilla). Cada vez que muere uno se llama a
+ * `alMorir(i, t, porInanicion)` con sus datos todavía en su sitio (salvo la
+ * energía, que es la del ciclo anterior). No altera la simulación ni se guarda
+ * con ella.
+ */
+export function activarSeguimiento(mundo, alMorir = null) {
+  mundo.vida = new Float64Array(mundo.capacidad * 4);
+  mundo.alMorir = alMorir;
+}
+
 /** Anota en la posición `s` del rastro la fila actual de cada organismo. */
 export function anotarRastro(mundo, s) {
   const { rastro, rastroLargo, fila, N } = mundo;
@@ -170,7 +211,11 @@ export function anotarRastro(mundo, s) {
  * Población inicial: cada casilla se ocupa con probabilidad `densidadInicial`.
  * La velocidad (y el gen testigo) se sortean uniformes en su rango; los otros
  * genes, uniformes en escala logarítmica. Cada organismo empieza con la energía
- * de su umbral de reproducción (o su capacidad, si es menor).
+ * de su umbral de reproducción (o su capacidad, si es menor). Con probabilidad
+ * `fraccionConRumbo` es de la especie con rumbo y con probabilidad
+ * `fraccionHerederos` es un heredero; en los dos casos, con un rumbo al azar, y
+ * el heredero con una fidelidad uniforme en su rango. Si las dos fracciones son
+ * 0 no se sortea nada más: la siembra es la del experimento 1.
  */
 export function sembrar(mundo) {
   const p = mundo.p;
@@ -187,6 +232,17 @@ export function sembrar(mundo) {
         reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
         testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
       };
+      if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
+        const u = uniforme(s);
+        if (u < p.fraccionConRumbo) {
+          genes.especie = CON_RUMBO;
+          genes.rumbo = 2 * Math.PI * uniforme(s);
+        } else if (u < p.fraccionConRumbo + p.fraccionHerederos) {
+          genes.especie = HEREDERO;
+          genes.rumbo = 2 * Math.PI * uniforme(s);
+          genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
+        }
+      }
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
@@ -257,7 +313,7 @@ export function cambiarParametros(mundo, cambios, definiciones) {
 }
 
 /** Magnitudes que se pueden pintar en el mapa. */
-export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad'];
+export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie'];
 
 /**
  * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
@@ -287,6 +343,7 @@ export function organismoEn(mundo, celda) {
     energia: mundo.energia[i],
     vel: mundo.vel[i], cap: mundo.cap[i], umbral: mundo.umbral[i],
     reserva: mundo.reserva[i], testigo: mundo.testigo[i],
+    especie: mundo.especie[i], rumbo: mundo.rumbo[i], fidelidad: mundo.fidelidad[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
   };

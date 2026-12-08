@@ -58,6 +58,8 @@ export const DEFINICIONES = [
     ayuda: 'La cría nace en una casilla libre a esta distancia como mucho. Con 1 son las 8 vecinas.' },
   { clave: 'sigmaVelocidad', grupo: 'reproduccion', nombre: 'Mutación de la velocidad (σ)', defecto: 0.03, min: 0, max: 10, cambio: 'nada',
     ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. El gen testigo muta igual.' },
+  { clave: 'sigmaFidelidad', grupo: 'reproduccion', nombre: 'Mutación de la fidelidad al rumbo (σ)', defecto: 0.03, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Solo en los herederos. Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro.' },
   { clave: 'sigmaLog', grupo: 'reproduccion', nombre: 'Mutación de los otros genes (σ logarítmica)', defecto: 0.1, min: 0, max: 5, cambio: 'nada',
     ayuda: 'Capacidad, umbral y reserva al nacer se multiplican por e elevado a una normal de esta desviación.' },
 
@@ -68,6 +70,10 @@ export const DEFINICIONES = [
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Fracción del tablero.' },
+  { clave: 'fraccionConRumbo', grupo: 'siembra', nombre: 'Organismos con rumbo al empezar', defecto: 0.33, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Fracción de la población inicial que es de la especie con rumbo. Los que no son de esta ni de los herederos son errantes.' },
+  { clave: 'fraccionHerederos', grupo: 'siembra', nombre: 'Herederos del rumbo al empezar', defecto: 0.33, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Fracción de la población inicial que es de la especie que puede heredar el rumbo. Con las dos fracciones a 0 solo hay errantes: es el experimento 1.' },
   { clave: 'diaInicial', grupo: 'siembra', nombre: 'Día del año al empezar', defecto: 0, min: 0, max: 10000, entero: true, cambio: 'reiniciar',
     ayuda: 'El día 0 es el equinoccio de marzo.' },
   { clave: 'velocidadInicialMin', grupo: 'siembra', nombre: 'Velocidad: mínimo', defecto: 0, min: 0, max: 100, cambio: 'reiniciar' },
@@ -78,6 +84,8 @@ export const DEFINICIONES = [
   { clave: 'umbralInicialMax', grupo: 'siembra', nombre: 'Umbral de reproducción: máximo', defecto: 400, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
   { clave: 'reservaInicialMin', grupo: 'siembra', nombre: 'Reserva al nacer: mínimo', defecto: 30, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
   { clave: 'reservaInicialMax', grupo: 'siembra', nombre: 'Reserva al nacer: máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'fidelidadInicialMin', grupo: 'siembra', nombre: 'Fidelidad al rumbo: mínimo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
+  { clave: 'fidelidadInicialMax', grupo: 'siembra', nombre: 'Fidelidad al rumbo: máximo', defecto: 1, min: 0, max: 1, cambio: 'reiniciar' },
 ];
 
 const POR_CLAVE = new Map(DEFINICIONES.map((d) => [d.clave, d]));
@@ -118,11 +126,13 @@ export function validar(entrada = {}) {
   for (const d of DEFINICIONES) {
     p[d.clave] = d.clave in entrada ? valorValido(d.clave, entrada[d.clave]) : d.defecto;
   }
-  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva']) {
+  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad']) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
   }
+  // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
+  if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
   p.diaInicial = p.diaInicial % p.diasPorAnio;
   return p;
 }

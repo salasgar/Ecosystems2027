@@ -39,6 +39,10 @@ export const ESCALARES = [
   // Presupuesto de energía, por organismo y ciclo:
   'ingreso', 'desperdicio', 'gastoBase', 'gastoCapacidad', 'movimiento',
   'reproduccion', 'recorteCria', 'energiaMuertos',
+  // Las especies (van al final para no mover los índices anteriores):
+  'poblacionErrantes', 'poblacionRumbo', 'poblacionHerederos', // organismos de cada una
+  'velMediaErrantes', 'velMediaRumbo', 'velMediaHerederos',    // velocidad media de cada una
+  'fidelidadMedia',    // media del gen de fidelidad al rumbo entre los herederos
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -124,6 +128,9 @@ export class Registro {
 
     let sumaVel = 0, sumaTestigo = 0, sumaLlenado = 0, sumaFila = 0;
     let sumaDespl = 0, sumaSaltos = 0, ceros = 0, casiCeros = 0;
+    const cuentaEsp = [0, 0, 0];
+    const velEsp = [0, 0, 0];
+    let sumaFidelidad = 0;
     const arrays = GENES.map((g) => mundo[g.clave]);
     for (let i = 0; i < N; i++) {
       for (let k = 0; k < GENES.length; k++) {
@@ -141,6 +148,10 @@ export class Registro {
       this.hist2d[cx * LADO_2D + fy]++;
 
       sumaVel += v;
+      const esp = mundo.especie[i];
+      cuentaEsp[esp]++;
+      velEsp[esp] += v;
+      if (esp === 2) sumaFidelidad += mundo.fidelidad[i];
       sumaTestigo += mundo.testigo[i];
       sumaLlenado += mundo.energia[i] / C;
       sumaFila += mundo.fila[i];
@@ -191,6 +202,13 @@ export class Registro {
     esc[IDX.reproduccion] = porPaso('reproduccion');
     esc[IDX.recorteCria] = porPaso('recorteCria');
     esc[IDX.energiaMuertos] = porPaso('energiaMuertos');
+    esc[IDX.poblacionErrantes] = cuentaEsp[0];
+    esc[IDX.poblacionRumbo] = cuentaEsp[1];
+    esc[IDX.poblacionHerederos] = cuentaEsp[2];
+    esc[IDX.velMediaErrantes] = cuentaEsp[0] > 0 ? velEsp[0] / cuentaEsp[0] : NaN;
+    esc[IDX.velMediaRumbo] = cuentaEsp[1] > 0 ? velEsp[1] / cuentaEsp[1] : NaN;
+    esc[IDX.velMediaHerederos] = cuentaEsp[2] > 0 ? velEsp[2] / cuentaEsp[2] : NaN;
+    esc[IDX.fidelidadMedia] = cuentaEsp[2] > 0 ? sumaFidelidad / cuentaEsp[2] : NaN;
     this.contAnterior = { ...c };
 
     // --- A las series.

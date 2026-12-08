@@ -8,7 +8,7 @@
 //   3. coste del salto (k·v³·peso², con el peso ya actualizado)
 //   4. muere si la reserva queda por debajo de 0
 //   5. muerte al azar: probabilidad μ·(vecinas ocupadas)
-//   6. salto a ciegas
+//   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
 //   7. reproducción
 //
 // Orden entre organismos: cada ciclo se recorre la lista desde un punto al azar
@@ -59,11 +59,14 @@ export function avanzar(mundo, nCiclos) {
   const m = mundo.m;
   const {
     x, y, energia, vel, cap, umbral, reserva, testigo, gastoFijo, kv3, pesoFijo,
-    candidato, nacimiento, yRef, movAcum, celda, fila, col, rejilla, muertos,
+    candidato, nacimiento, yRef, movAcum, especie, rumbo, pasoX, pasoY, fidelidad,
+    celda, fila, col, rejilla, muertos,
     semiancho, senSen, cosCos, distCol, cosHora, cont,
   } = mundo;
   const rastro = mundo.rastro || null; // rastro de linaje, si está activado
   const largoRastro = mundo.rastroLargo || 0;
+  const vida = mundo.vida || null;       // seguimiento de vida, si está activado
+  const alMorir = mundo.alMorir || null;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
@@ -80,6 +83,7 @@ export function avanzar(mundo, nCiclos) {
   const { df: vecDf, dc: vecDc, total: nVecinas } = vecindad(p.radioCria);
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
+  const sigmaFid = p.sigmaFidelidad;
   const p8 = 8 * p.mortalidad;
   const mitad = n / 2;
   const dosPiSobreN = DOS_PI / n;
@@ -206,27 +210,37 @@ export function avanzar(mundo, nCiclos) {
 
       if (!vivo) {
         cEnergiaMuertos += E;
+        if (alMorir !== null) alMorir(i, t, E < 0);
         rejilla[celda[i]] = -1;
         celda[i] = -1;
         muertos[nMuertos++] = i;
       } else {
-        // 6. Salto a ciegas.
+        // 6. Salto: a ciegas (errante) o un paso fijo en su rumbo (con rumbo).
         let ff = f;
         let cc = cl;
         if (k3 > 0) {
-          tt = (((ra + rb) | 0) + rd) | 0;
-          rd = (rd + 1) | 0;
-          ra = rb ^ (rb >>> 9);
-          rb = (rc + (rc << 3)) | 0;
-          rc = (rc << 21) | (rc >>> 11);
-          rc = (rc + tt) | 0;
-          const v = vel[i];
-          const dy = v * TABLA_NORMAL[tt & 0xffff];
+          let dx;
+          let dy;
+          if (especie[i] === 0) {
+            tt = (((ra + rb) | 0) + rd) | 0;
+            rd = (rd + 1) | 0;
+            ra = rb ^ (rb >>> 9);
+            rb = (rc + (rc << 3)) | 0;
+            rc = (rc << 21) | (rc >>> 11);
+            rc = (rc + tt) | 0;
+            const v = vel[i];
+            dy = v * TABLA_NORMAL[tt & 0xffff];
+            dx = v * TABLA_NORMAL[tt >>> 16];
+          } else {
+            // Sin azar: siempre el mismo paso. Si no puede darlo, lo intenta al ciclo siguiente.
+            dx = pasoX[i];
+            dy = pasoY[i];
+          }
           const ny = y[i] + dy;
           const nf = Math.floor(ny + 0.5);
           cSaltos++;
           if (nf >= 0 && nf < m) {
-            let nx = x[i] + v * TABLA_NORMAL[tt >>> 16];
+            let nx = x[i] + dx;
             if (nx < -0.5 || nx >= n - 0.5) nx -= n * Math.floor((nx + 0.5) / n);
             let nc = Math.floor(nx + 0.5);
             if (nc >= n) { nc = 0; nx -= n; }
@@ -235,6 +249,7 @@ export function avanzar(mundo, nCiclos) {
               x[i] = nx;
               y[i] = ny;
               movAcum[i] += dy;
+              if (vida !== null) { vida[4 * i] += dx; vida[4 * i + 1] += dy; vida[4 * i + 2] += Math.sqrt(dx * dx + dy * dy); }
             } else {
               cIntentados++;
               const destino = nf * n + nc;
@@ -247,6 +262,7 @@ export function avanzar(mundo, nCiclos) {
                 x[i] = nx;
                 y[i] = ny;
                 movAcum[i] += dy;
+                if (vida !== null) { vida[4 * i] += dx; vida[4 * i + 1] += dy; vida[4 * i + 2] += Math.sqrt(dx * dx + dy * dy); vida[4 * i + 3]++; }
                 ff = nf;
                 cc = nc;
                 cLogrados++;
@@ -291,10 +307,26 @@ export function avanzar(mundo, nCiclos) {
                 dosNormales(est);
                 let hTestigo = testigo[i] + sigmaV * Z[0];
                 if (hTestigo < 0) hTestigo = 0;
+                const zFid = Z[1]; // la otra normal de la pareja: para la fidelidad de los herederos
                 const hE = dada > hC ? hC : dada;
                 const hx = hc + entero32(est) / DOS32 - 0.5;
                 const hy = hf + entero32(est) / DOS32 - 0.5;
                 const hCandidato = t + geometrica(est, p8);
+                // La cría es de la especie del progenitor. Con rumbo: el suyo se
+                // sortea. Heredero: su fidelidad (la del progenitor, mutada, rebotando
+                // en 0 y en 1) es la probabilidad de nacer con el rumbo del progenitor;
+                // si no, se le sortea uno.
+                const hEspecie = especie[i];
+                let hRumbo = 0;
+                let hFidelidad = 0;
+                if (hEspecie === 1) {
+                  hRumbo = (DOS_PI * entero32(est)) / DOS32;
+                } else if (hEspecie === 2) {
+                  hFidelidad = fidelidad[i] + sigmaFid * zFid;
+                  hFidelidad -= 2 * Math.floor(hFidelidad / 2);
+                  if (hFidelidad > 1) hFidelidad = 2 - hFidelidad;
+                  hRumbo = entero32(est) < hFidelidad * DOS32 ? rumbo[i] : (DOS_PI * entero32(est)) / DOS32;
+                }
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rejilla[destino] = j;
@@ -316,7 +348,13 @@ export function avanzar(mundo, nCiclos) {
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
                 movAcum[j] = movAcum[i];
+                especie[j] = hEspecie;
+                rumbo[j] = hRumbo;
+                fidelidad[j] = hFidelidad;
+                pasoX[j] = hEspecie === 0 ? 0 : hv * Math.cos(hRumbo);
+                pasoY[j] = hEspecie === 0 ? 0 : hv * Math.sin(hRumbo);
                 if (rastro !== null) rastro.copyWithin(j * largoRastro, i * largoRastro, (i + 1) * largoRastro);
+                if (vida !== null) vida.fill(0, 4 * j, 4 * j + 4);
 
                 E -= dada + coste;
                 cReproduccion += coste;
@@ -346,8 +384,11 @@ export function avanzar(mundo, nCiclos) {
         gastoFijo[hueco] = gastoFijo[u]; kv3[hueco] = kv3[u]; pesoFijo[hueco] = pesoFijo[u];
         candidato[hueco] = candidato[u]; nacimiento[hueco] = nacimiento[u];
         yRef[hueco] = yRef[u]; movAcum[hueco] = movAcum[u];
+        especie[hueco] = especie[u]; rumbo[hueco] = rumbo[u];
+        pasoX[hueco] = pasoX[u]; pasoY[hueco] = pasoY[u]; fidelidad[hueco] = fidelidad[u];
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
+        if (vida !== null) vida.copyWithin(4 * hueco, 4 * u, 4 * u + 4);
         rejilla[celda[hueco]] = hueco;
         N--;
       }
