@@ -46,6 +46,21 @@ node herramientas/calibrar.mjs --semillas 1,2,3 --anios 20 ganancia=2.1
 `calibrar.mjs` ejecuta la simulación sin dibujar y resume cada año en una línea. Acepta
 cualquier parámetro como `clave=valor`; las claves están en `js/motor/parametros.js`.
 
+### Lotes de experimentos
+
+`barrido.mjs` ejecuta muchas simulaciones en paralelo variando parámetros y resume cada una
+en una fila de un CSV (media de los últimos años):
+
+```
+node herramientas/barrido.mjs --varia costeCapacidad=5e-6,2e-5,8e-5 \
+     --semillas 1,2,3 --anios 15 --media 5 --salida resultados/capacidad.csv
+```
+
+Varias listas `--varia` van emparejadas: la primera simulación usa el primer valor de cada
+una, la segunda el segundo, y así. Sirve para mover dos parámetros a la vez; por ejemplo,
+alargar el día acortando el número de días para que el año dure lo mismo en ciclos de reloj.
+Los resultados de los experimentos hechos están en `resultados/`.
+
 ## Estructura
 
 ```
@@ -61,7 +76,8 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
 tests/           node --test
-herramientas/    rendimiento y calibración
+herramientas/    rendimiento, calibración y lotes
+resultados/      CSV de los experimentos hechos
 ```
 
 Sin dependencias y sin compilación. Requiere Node 22 o posterior para los tests.

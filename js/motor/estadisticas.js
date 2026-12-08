@@ -78,8 +78,10 @@ export class Registro {
     this.cicloMuestra = -1; // ciclo de la última muestra, para no repetirla
     this.contAnterior = { ...mundo.cont };
 
+    // `capacidad`: puntos de las series de genes y latitud; `capacidadEscalares`:
+    // puntos de la serie de escalares (por defecto, el doble).
     const cap = opciones.capacidad ?? 1024;
-    this.escalares = new SerieDiezmada(ESCALARES.length, 2 * cap);
+    this.escalares = new SerieDiezmada(ESCALARES.length, opciones.capacidadEscalares ?? 2 * cap);
     this.genes = {};
     for (const g of GENES) this.genes[g.clave] = new SerieDiezmada(INTERVALOS, cap);
     const reciente = Math.min(2 * mundo.p.diasPorAnio, 1024);
