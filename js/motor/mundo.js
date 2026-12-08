@@ -65,6 +65,9 @@ export function crearMundo(parametros, semilla = 1) {
     diaVisto: -1,      // último día cuyos sucesos (solsticios) se han atendido
     declinacion: 0,
     cont: contabilidadVacia(),
+    // Rastro de linaje (opcional, para análisis): ver activarRastro.
+    rastro: null,
+    rastroLargo: 0,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -141,8 +144,26 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.yRef[i] = mundo.y[i];
   mundo.movAcum[i] = 0;
   mundo.candidato[i] = mundo.t - 1 + geometrica(mundo.azar, 8 * mundo.p.mortalidad);
+  if (mundo.rastro) mundo.rastro.fill(-1, i * mundo.rastroLargo, (i + 1) * mundo.rastroLargo);
   derivar(mundo, i);
   return i;
+}
+
+/**
+ * Activa el rastro de linaje: cada organismo lleva `largo` anotaciones que sus
+ * crías heredan tal cual. Anotando la fila de todos en instantes sucesivos
+ * (anotarRastro), cada organismo acaba sabiendo por qué filas pasó su línea de
+ * antepasados. No altera la simulación ni se guarda con ella.
+ */
+export function activarRastro(mundo, largo) {
+  mundo.rastroLargo = largo;
+  mundo.rastro = new Int16Array(mundo.capacidad * largo).fill(-1);
+}
+
+/** Anota en la posición `s` del rastro la fila actual de cada organismo. */
+export function anotarRastro(mundo, s) {
+  const { rastro, rastroLargo, fila, N } = mundo;
+  for (let i = 0; i < N; i++) rastro[i * rastroLargo + s] = fila[i];
 }
 
 /**

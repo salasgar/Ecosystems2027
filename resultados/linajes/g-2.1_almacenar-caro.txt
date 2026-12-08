@@ -1,0 +1,45 @@
+# Linajes · semilla 1 · {"ganancia":2.1,"costeCapacidad":0.0002}
+Calentamiento 10 años, seguimiento 10 años, 16 anotaciones por año (una cada 22,3 días).
+Organismos vivos al final: 4300. Trópicos: ±23,44°.
+
+Hoy (equinoccio de marzo): 0,0 % al norte de los trópicos, 28,5 % entre los trópicos, 71,4 % al sur.
+
+## 1. ¿Hay líneas que se quedan siempre entre los trópicos?
+De los organismos vivos hoy, fracción cuya línea de antepasados, durante los últimos Y años…
+   Y   siempre entre trópicos   siempre fuera (norte)   siempre fuera (sur)   siempre en el mismo hemisferio   pisó los dos hemisferios
+   1             16,4 %                   0,0 %                 0,0 %                      5,6 %                      94,4 %
+   2             16,3 %                   0,0 %                 0,0 %                      3,0 %                      97,0 %
+   3             14,9 %                   0,0 %                 0,0 %                      2,2 %                      97,8 %
+   5             13,0 %                   0,0 %                 0,0 %                      1,5 %                      98,5 %
+  10              9,3 %                   0,0 %                 0,0 %                      0,0 %                     100,0 %
+
+## 2. ¿Cuánto se mueve cada línea en latitud?
+Recorrido en latitud (máximo − mínimo) de cada línea en el último año, y en todo el seguimiento:
+                    p10     p25  mediana     p75     p90  máximo
+  último año:     19,7°   50,6°   87,2°    107°    124°    138°
+  10 años:        39,4°   61,9°   92,8°    110°    127°    138°
+
+## 3. ¿Hay líneas que cambian de hemisferio con las estaciones?
+Una línea «sigue al verano» en un año si a finales del verano del norte está al norte del ecuador
+y a finales del verano del sur está al sur. «Va al revés» si hace lo contrario.
+   Y   sigue al verano todos los años   algún año   va al revés todos los años   nunca cruza el ecuador
+   1                     82,5 %          82,5 %                    0,7 %                      5,6 %
+   2                     70,5 %          85,5 %                    0,0 %                      3,0 %
+   3                      0,8 %          91,4 %                    0,0 %                      2,2 %
+   5                      0,0 %          93,8 %                    0,0 %                      1,5 %
+  10                      0,0 %          98,6 %                    0,0 %                      0,0 %
+
+## 4. ¿Hay líneas que atraviesan la zona tropical de un lado a otro? ¿Cuánto tardan?
+Organismos cuya línea ha atravesado los trópicos al menos una vez en 10 años: 76,5 %.
+Travesías por línea (entre las que tienen alguna): media 2,76; máximo 7.
+Tiempo dentro de los trópicos en cada travesía (días): p10 134, p25 134, mediana 134, p75 1200, p90 1510.
+Travesías «de un salto» (de un lado al otro entre dos anotaciones, 22,3 días): 0,0 %.
+Entradas a los trópicos que acabaron saliendo por el mismo lado: 1643 (por 9092 travesías completas).
+
+## 5. Genes de los vivos según lo que hizo su línea en el último año
+grupo                              organismos   velocidad   capacidad   umbral   reserva al nacer   (medianas)
+siempre entre trópicos                 16,4 %       0,027         182      158               55,6
+siempre fuera                           0,0 %           —           —        —                  —
+entra y sale de los trópicos           83,6 %       0,145         181      125               50,1
+cambió de hemisferio                   94,4 %       0,133         182      130                 51
+(«cambió de hemisferio» se solapa con los otros grupos.)

@@ -152,5 +152,11 @@ sus puntos de dos en dos y siguen, así que cubren toda la historia sin crecer.
   linajes supervivientes; la de `movAcum` es la parte debida a saltos; la diferencia se debe
   a dónde nacieron las crías. Ambas se reinician en cada solsticio.
 
+- **Rastro de linaje** (opcional, para análisis; `activarRastro` y `anotarRastro` en
+  `mundo.js`). Cada organismo lleva una tira de anotaciones que sus crías heredan tal cual.
+  Anotando la fila de todos en instantes sucesivos, cada organismo vivo acaba con la
+  trayectoria en latitud de su línea de antepasados. No altera la simulación ni se guarda
+  con ella. No dice nada de los linajes extinguidos ni distingue antepasados entre sí.
+
 Con el salto a ciegas, ningún individuo puede seguir al sol a propósito. Lo que se observa
 es migración de linaje: sobreviven y se reproducen los que casualmente fueron hacia la luz.

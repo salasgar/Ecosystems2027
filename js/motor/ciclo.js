@@ -62,6 +62,8 @@ export function avanzar(mundo, nCiclos) {
     candidato, nacimiento, yRef, movAcum, celda, fila, col, rejilla, muertos,
     semiancho, senSen, cosCos, distCol, cosHora, cont,
   } = mundo;
+  const rastro = mundo.rastro || null; // rastro de linaje, si está activado
+  const largoRastro = mundo.rastroLargo || 0;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
@@ -314,6 +316,7 @@ export function avanzar(mundo, nCiclos) {
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
                 movAcum[j] = movAcum[i];
+                if (rastro !== null) rastro.copyWithin(j * largoRastro, i * largoRastro, (i + 1) * largoRastro);
 
                 E -= dada + coste;
                 cReproduccion += coste;
@@ -344,6 +347,7 @@ export function avanzar(mundo, nCiclos) {
         candidato[hueco] = candidato[u]; nacimiento[hueco] = nacimiento[u];
         yRef[hueco] = yRef[u]; movAcum[hueco] = movAcum[u];
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
+        if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
         rejilla[celda[hueco]] = hueco;
         N--;
       }

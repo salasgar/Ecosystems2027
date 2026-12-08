@@ -61,6 +61,17 @@ una, la segunda el segundo, y así. Sirve para mover dos parámetros a la vez; p
 alargar el día acortando el número de días para que el año dure lo mismo en ciclos de reloj.
 Los resultados de los experimentos hechos están en `resultados/`.
 
+### Linajes
+
+`linajes.mjs` sigue la línea de antepasados de cada organismo: tras unos años de
+calentamiento, anota la fila de todos varias veces por año, y las crías heredan las
+anotaciones. Al final dice qué fracción de las líneas no sale de los trópicos, cuáles
+cambian de hemisferio con las estaciones y cuánto tardan en atravesar la zona tropical.
+
+```
+node herramientas/linajes.mjs --calentamiento 10 --anios 10 --muestras 16 ganancia=2.1
+```
+
 ## Estructura
 
 ```
@@ -76,7 +87,7 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
 tests/           node --test
-herramientas/    rendimiento, calibración y lotes
+herramientas/    rendimiento, calibración, lotes y linajes
 resultados/      CSV de los experimentos hechos
 ```
 
