@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo de gráficas</title>
+<style>
+  body { margin: 0; padding: 16px; font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; background: #f9f9f9; color: #191919; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.nota { margin: 0 0 16px; color: #666; }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .panel { padding: 8px; border-radius: 8px; background: var(--fondo-panel); }
+  .tema-claro  { --tinta: #191919; --tinta-suave: #666666; --rejilla: #e7e7e7; --fondo-panel: #ffffff; }
+  .tema-oscuro { --tinta: #efefef; --tinta-suave: #9c9c9c; --rejilla: #303030; --fondo-panel: #191919; }
+  canvas { display: block; width: 100%; height: 320px; }
+</style>
+</head>
+<body>
+<h1>Gráficas: demo con datos sintéticos</h1>
+<p class="nota">Izquierda, tema claro; derecha, tema oscuro. Pasa el ratón por encima para ver la lectura. <span id="tiempos"></span></p>
+<div id="contenedor"></div>
+
+<script type="module">
+import { dibujarLineas } from './lineas.js';
+import { dibujarApiladas } from './apiladas.js';
+import { dibujarMapaCalor } from './mapaCalor.js';
+import { activarLectura } from './ejes.js';
+
+// ── Datos sintéticos (generador pseudoaleatorio con semilla fija).
+let semilla = 12345;
+const azar = () => (semilla = (semilla * 1664525 + 1013904223) >>> 0) / 4294967296;
+
+const AÑOS = 600;
+const PASOS = 12;                       // pasos por año
+const N = AÑOS * PASOS;                 // 7 200 puntos
+const tiempo = new Float32Array(N);
+const presas = new Float32Array(N);
+const depredadores = new Float32Array(N);
+const temperatura = new Float32Array(N);
+for (let i = 0; i < N; i++) {
+  const t = i / PASOS;
+  tiempo[i] = t;
+  const estacion = Math.sin(2 * Math.PI * t);
+  presas[i] = 5000 + 2500 * Math.sin(t / 9) + 800 * estacion + 200 * (azar() - 0.5);
+  depredadores[i] = 400 + 250 * Math.sin(t / 9 - 1.2) + 40 * estacion + 20 * (azar() - 0.5);
+  temperatura[i] = 14 + 9 * estacion + 1.5 * (azar() - 0.5);
+}
+for (let i = 2400; i < 2700; i++) depredadores[i] = NaN;        // hueco
+for (let i = 0; i < N; i++) temperatura[i] = 14 + 6 * Math.sin(i / PASOS / 40) + 0.8 * (azar() - 0.5);
+const crecimiento = Float32Array.from(presas, (v, i) => 1e-3 * v * Math.exp(i / N * 6) * (0.9 + 0.2 * azar()));
+
+// Muchos puntos: 60 000 para probar la reducción mínimo-máximo.
+const M = 60000;
+const tM = new Float32Array(M), yM = new Float32Array(M);
+for (let i = 0; i < M; i++) { tM[i] = i / 100; yM[i] = 100 + 40 * Math.sin(i / 3000) + 30 * (azar() - 0.5) * (1 + i / M); }
+
+const inviernos = [];
+for (let a = 0; a < 40; a++) inviernos.push({ desde: a + 0.5, hasta: a + 0.9, color: 'rgba(120,150,200,0.18)' });
+
+// Composición (apiladas): especies con cuotas oscilantes.
+const nombresEsp = ['Hierba', 'Arbustos', 'Herbívoros', 'Carnívoros', 'Carroñeros'];
+const composicion = nombresEsp.map((nombre, k) => ({
+  nombre,
+  y: Float32Array.from({ length: N }, (_, i) => 200 + 150 * (k + 1) * (1 + Math.sin(i / PASOS / (6 + 3 * k) + k)) + 20 * azar()),
+}));
+
+// Mapa de calor 1: temperatura por latitud y año (filas de 90 a −90).
+const COL = 200, FIL = 90;
+const calor = new Float32Array(COL * FIL);
+const latSubsolar = new Float32Array(COL);
+for (let c = 0; c < COL; c++) {
+  const año = c * 3;
+  latSubsolar[c] = 23.4 * Math.sin(2 * Math.PI * año / 4.7);
+  for (let f = 0; f < FIL; f++) {
+    const lat = 90 - (f + 0.5) * 2;
+    calor[c * FIL + f] = 30 * Math.cos(lat * Math.PI / 180) - 10 + 3 * Math.sin(año / 40) + 2 * azar();
+    if (lat < -80 && c > 120) calor[c * FIL + f] = NaN;      // celdas sin dato
+  }
+}
+
+// Mapa de calor 2: frecuencia de un gen (eje y logarítmico, valores en escala log).
+const COL2 = 150, FIL2 = 60;
+const gen = new Float32Array(COL2 * FIL2);
+for (let c = 0; c < COL2; c++) for (let f = 0; f < FIL2; f++) {
+  const objetivo = 0.15 + 0.5 * (c / COL2);
+  gen[c * FIL2 + f] = 1e-4 + 1e4 * Math.exp(-((f / FIL2 - objetivo) ** 2) / 0.01) * (0.5 + azar());
+}
+
+// ── Configuración de cada gráfica (se redibujan al cambiar de tamaño).
+const graficas = [
+  { titulo: 'Poblaciones (dos series, hueco en depredadores, inviernos)', dibujar: c => dibujarLineas(c, {
+    x: tiempo, etiquetaX: 'Tiempo (años)', etiquetaY: 'Individuos', titulo: 'Presas y depredadores',
+    series: [{ nombre: 'Presas', y: presas }, { nombre: 'Depredadores', y: depredadores }],
+    bandas: inviernos }) },
+  { titulo: 'Eje derecho y serie discontinua', dibujar: c => dibujarLineas(c, {
+    x: tiempo, etiquetaX: 'Tiempo (años)', etiquetaY: 'Presas', etiquetaYDerecha: 'Temperatura (°C)',
+    titulo: 'Población y temperatura',
+    series: [{ nombre: 'Presas', y: presas }, { nombre: 'Temperatura', y: temperatura, discontinua: true, ejeDerecho: true }] }) },
+  { titulo: 'Escala logarítmica', dibujar: c => dibujarLineas(c, {
+    x: tiempo, etiquetaX: 'Tiempo (años)', etiquetaY: 'Biomasa (kg)', escalaY: 'log', titulo: 'Crecimiento exponencial',
+    series: [{ nombre: 'Biomasa', y: crecimiento }, { nombre: 'Depredadores', y: depredadores }] }) },
+  { titulo: '60 000 puntos (reducción mínimo-máximo)', dibujar: c => dibujarLineas(c, {
+    x: tM, etiquetaX: 'Tiempo (años)', etiquetaY: 'Energía media', titulo: '60 000 puntos',
+    series: [{ nombre: 'Energía', y: yM }] }) },
+  { titulo: 'Apiladas', dibujar: c => dibujarApiladas(c, {
+    x: tiempo, etiquetaX: 'Tiempo (años)', etiquetaY: 'Individuos', titulo: 'Composición del ecosistema',
+    series: composicion }) },
+  { titulo: 'Apiladas normalizadas', dibujar: c => dibujarApiladas(c, {
+    x: tiempo, etiquetaX: 'Tiempo (años)', etiquetaY: 'Cuota', titulo: 'Composición relativa',
+    series: composicion, normalizar: true }) },
+  { titulo: 'Mapa de calor con línea superpuesta y celdas sin dato', dibujar: c => dibujarMapaCalor(c, {
+    datos: calor, columnas: COL, filas: FIL, x0: 0, x1: COL * 3, y0: 90, y1: -90,
+    etiquetaX: 'Tiempo (años)', etiquetaY: 'Latitud (°)', etiquetaValor: 'Temperatura (°C)',
+    titulo: 'Temperatura por latitud', paleta: 'secuencialCalida',
+    lineas: [{ nombre: 'Latitud subsolar', y: latSubsolar, color: '#7fd1ff' }] }) },
+  { titulo: 'Mapa de calor: y logarítmico, valor en log, divergente', dibujar: c => dibujarMapaCalor(c, {
+    datos: gen, columnas: COL2, filas: FIL2, x0: 0, x1: 450, y0: 1000, y1: 0.01, escalaYLog: true,
+    etiquetaX: 'Tiempo (años)', etiquetaY: 'Valor del gen', etiquetaValor: 'Individuos',
+    titulo: 'Distribución de un gen', paleta: 'secuencial', valorLog: true }) },
+  { titulo: 'Mapa de calor con paleta divergente', dibujar: c => dibujarMapaCalor(c, {
+    datos: Float32Array.from(calor, v => v - 5), columnas: COL, filas: FIL, x0: 0, x1: COL * 3, y0: 90, y1: -90,
+    etiquetaX: 'Tiempo (años)', etiquetaY: 'Latitud (°)', etiquetaValor: 'Anomalía (°C)',
+    titulo: 'Anomalía de temperatura', paleta: 'divergente', minValor: -25, maxValor: 25 }) },
+  { titulo: 'Sin datos', dibujar: c => dibujarLineas(c, { x: [], series: [], etiquetaX: 'Tiempo (años)', etiquetaY: 'Individuos', titulo: 'Sin datos' }) },
+];
+
+const contenedor = document.getElementById('contenedor');
+const canvases = [];
+for (const g of graficas) {
+  const fila = document.createElement('div');
+  fila.className = 'fila';
+  for (const tema of ['tema-claro', 'tema-oscuro']) {
+    const panel = document.createElement('div');
+    panel.className = `panel ${tema}`;
+    const canvas = document.createElement('canvas');
+    panel.appendChild(canvas);
+    fila.appendChild(panel);
+    activarLectura(canvas);
+    canvases.push({ canvas, g });
+  }
+  contenedor.appendChild(fila);
+}
+
+function redibujar() {
+  const t0 = performance.now();
+  for (const { canvas, g } of canvases) g.dibujar(canvas);
+  document.getElementById('tiempos').textContent =
+    `Redibujo de las ${canvases.length} gráficas: ${(performance.now() - t0).toFixed(0)} ms.`;
+}
+let pendiente = false;
+addEventListener('resize', () => {
+  if (pendiente) return;
+  pendiente = true;
+  requestAnimationFrame(() => { pendiente = false; redibujar(); });
+});
+redibujar();
+window.__listo = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+// Aplicación: une el Worker de la simulación, el mapa, el panel de parámetros
+// y las gráficas.
+
+import { DEFINICIONES, definicion, porDefecto, validar, avisos } from '../motor/parametros.js';
+import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
+import { Mapa, ESCALAS } from './mapa.js';
+import { construirFormulario, rellenarFormulario, marcarPendientes } from './controles.js';
+import { dibujarLineas } from './graficas/lineas.js';
+import { dibujarApiladas } from './graficas/apiladas.js';
+import { dibujarMapaCalor } from './graficas/mapaCalor.js';
+import { activarLectura } from './graficas/ejes.js';
+
+const CLAVE = 'ecosystems2027.';
+const $ = (id) => document.getElementById(id);
+const numero = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+const cifras = (v, n = 3) => (Number.isFinite(v)
+  ? new Intl.NumberFormat('es-ES', { maximumSignificantDigits: n }).format(v)
+  : '—');
+
+// ---------------------------------------------------------------- Estado
+
+function leer(clave, reserva) {
+  try {
+    const texto = localStorage.getItem(CLAVE + clave);
+    return texto === null ? reserva : JSON.parse(texto);
+  } catch {
+    return reserva;
+  }
+}
+
+function guardar(clave, valor) {
+  try {
+    localStorage.setItem(CLAVE + clave, JSON.stringify(valor));
+  } catch {
+    // Sin almacenamiento (modo privado): se sigue sin recordar nada.
+  }
+}
+
+let parametros = validar(leer('parametros', porDefecto())); // lo que muestra el panel
+let enMundo = null;        // parámetros del mundo en marcha
+let enMarcha = false;
+let extinguida = false;
+let modoColor = leer('color', 'vel');
+let pestana = 'poblacion';
+let ultimoFotograma = null;
+let bufer = null;          // búfer del mapa, que va y vuelve del Worker
+let esperandoFotograma = false;
+let mapaSucio = true;
+let esperandoSeries = false;
+let seriesSucias = true;
+let ultimasSeries = null;
+let celdaElegida = null;
+let csvPendiente = false;
+
+const mapa = new Mapa($('mapa'));
+const trabajador = new Worker(new URL('../trabajador/simulador.js', import.meta.url), { type: 'module' });
+
+// ---------------------------------------------------------------- Worker
+
+function crearMundo() {
+  const semilla = Math.max(0, Math.round(Number($('i-semilla').value) || 0));
+  guardar('semilla', semilla);
+  ultimasSeries = null;
+  celdaElegida = null;
+  $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
+  trabajador.postMessage({ tipo: 'crear', parametros, semilla });
+  trabajador.postMessage({ tipo: 'ritmo', valor: Number($('s-ritmo').value) });
+}
+
+trabajador.onmessage = ({ data }) => {
+  switch (data.tipo) {
+    case 'creado':
+      enMundo = data.parametros;
+      if (data.restaurada) {
+        parametros = validar(data.parametros);
+        rellenarFormulario($('formulario'), parametros);
+        guardar('parametros', parametros);
+        $('i-semilla').value = data.semilla;
+      }
+      mapa.configurar(data.columnas, data.filas);
+      bufer = null;
+      esperandoFotograma = false;
+      actualizarEstado(data);
+      actualizarPanel();
+      break;
+    case 'estado':
+      actualizarEstado(data);
+      break;
+    case 'parametros':
+      enMundo = data.parametros;
+      actualizarPanel();
+      mapaSucio = true;
+      break;
+    case 'fotograma':
+      esperandoFotograma = false;
+      bufer = data.bufer;
+      ultimoFotograma = data;
+      enMarcha = data.enMarcha;
+      pintarMapa();
+      actualizarMarcador(data);
+      break;
+    case 'series':
+      esperandoSeries = false;
+      ultimasSeries = data;
+      if (csvPendiente && data.escalares) {
+        csvPendiente = false;
+        exportarCsv(data);
+      }
+      dibujarPestana();
+      break;
+    case 'organismo':
+      mostrarFicha(data);
+      break;
+    case 'guardado':
+      descargar(new Blob([data.buffer], { type: 'application/octet-stream' }), `simulacion-${sello()}.eco`);
+      break;
+    case 'error':
+      mostrarError(data.texto);
+      break;
+    default:
+  }
+};
+
+trabajador.onerror = (suceso) => mostrarError(`Fallo en la simulación: ${suceso.message}`);
+
+function actualizarEstado(data) {
+  enMarcha = data.enMarcha;
+  extinguida = data.extinguida;
+  mapaSucio = true;
+  seriesSucias = true;
+  const boton = $('b-reproducir');
+  boton.textContent = enMarcha ? 'Pausa' : 'Reproducir';
+  boton.disabled = extinguida;
+  $('b-ciclo').disabled = extinguida;
+  $('b-dia').disabled = extinguida;
+  if (extinguida) mostrarError('La población se ha extinguido. Cambia los parámetros y reinicia.');
+  else mostrarError('');
+  actualizarMarcador(data);
+}
+
+// ---------------------------------------------------------------- Marcador y mapa
+
+const ESTACIONES = ['primavera', 'verano', 'otoño', 'invierno'];
+
+function actualizarMarcador(data) {
+  if (!enMundo) return;
+  const D = enMundo.ciclosPorDia;
+  const A = enMundo.diasPorAnio;
+  const dia = Math.floor(data.t / D);
+  const delAnio = dia % A;
+  $('m-fecha').textContent = `año ${Math.floor(dia / A) + 1}, día ${delAnio + 1}`;
+  $('m-estacion').textContent = ESTACIONES[Math.min(3, Math.floor((4 * delAnio) / A))];
+  $('m-poblacion').textContent = numero.format(data.N);
+  const cps = data.ciclosPorSegundo;
+  $('m-ritmo').textContent = !enMarcha || !cps
+    ? 'en pausa'
+    : cps >= D
+      ? `${cifras(cps / D, 2)} días/s`
+      : `${cifras(cps, 2)} ciclos/s`;
+}
+
+function escalaActual() {
+  const escala = { ...ESCALAS[modoColor] };
+  if (modoColor === 'edad' && enMundo) escala.max = 2 * enMundo.diasPorAnio;
+  return escala;
+}
+
+function pintarMapa() {
+  const f = ultimoFotograma;
+  if (!f || !enMundo) return;
+  const D = enMundo.ciclosPorDia;
+  let colMediodia = mapa.n * (0.5 - (f.t % D) / D);
+  if (colMediodia < 0) colMediodia += mapa.n;
+  mapa.dibujar(f.bufer, f.semiancho, colMediodia, escalaActual());
+}
+
+function actualizarLeyenda() {
+  const escala = escalaActual();
+  $('leyenda-nombre').textContent = escala.nombre;
+  $('leyenda-min').textContent = cifras(escala.min);
+  $('leyenda-max').textContent = cifras(escala.max);
+  mapa.dibujarLeyenda($('leyenda-barra'), escala);
+}
+
+function fotogramas() {
+  requestAnimationFrame(fotogramas);
+  if (esperandoFotograma || !enMundo) return;
+  if (!enMarcha && !mapaSucio) return;
+  esperandoFotograma = true;
+  mapaSucio = false;
+  const transferir = bufer ? [bufer.buffer] : [];
+  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer }, transferir);
+  bufer = null;
+}
+
+function mostrarFicha({ celda, datos }) {
+  if (celda !== celdaElegida || !enMundo) return;
+  const n = enMundo.columnas;
+  const fila = Math.floor(celda / n);
+  const latitud = 90 - ((fila + 0.5) * 180) / enMundo.filas;
+  const lugar = `Fila ${fila}, columna ${celda % n} (latitud ${cifras(latitud, 2)}°)`;
+  $('ficha').textContent = datos
+    ? `${lugar}: velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días`
+    : `${lugar}: casilla vacía.`;
+}
+
+// ---------------------------------------------------------------- Gráficas
+
+const PARTES = {
+  poblacion: ['escalares'],
+  genes: ['escalares', 'genes'],
+  latitud: ['escalares', 'latitud', 'reciente'],
+  migracion: ['escalares'],
+  energia: ['escalares'],
+  estrategias: ['hist2d'],
+};
+
+const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
+
+/** Extrae un canal de una serie por columnas. */
+function canal(serie, k) {
+  const salida = new Float32Array(serie.longitud);
+  for (let j = 0; j < serie.longitud; j++) salida[j] = serie.datos[j * serie.canales + k];
+  return salida;
+}
+
+/** Tiempo (en años) del centro de cada punto de una serie. */
+function tiempos(serie, s) {
+  const x = new Float32Array(serie.longitud);
+  for (let j = 0; j < serie.longitud; j++) x[j] = (s.diaPrimera + (j + 0.5) * serie.paso) / s.diasPorAnio;
+  return x;
+}
+
+/** Lleva un canal de los escalares a la resolución de otra serie más gruesa. */
+function remuestrear(valores, pasoOrigen, columnas, pasoDestino) {
+  const razon = Math.max(1, Math.round(pasoDestino / pasoOrigen));
+  const salida = new Float32Array(columnas).fill(NaN);
+  for (let j = 0; j < columnas; j++) {
+    let suma = 0;
+    let cuenta = 0;
+    for (let i = j * razon; i < (j + 1) * razon && i < valores.length; i++) {
+      if (valores[i] === valores[i]) { suma += valores[i]; cuenta++; }
+    }
+    if (cuenta > 0) salida[j] = suma / cuenta;
+  }
+  return salida;
+}
+
+function dibujarPestana() {
+  const s = ultimasSeries;
+  if (!s) return;
+  const esc = s.escalares;
+  const x = esc ? tiempos(esc, s) : null;
+  const e = (nombre) => canal(esc, IDX[nombre]);
+  const X = 'Año';
+
+  if (pestana === 'poblacion' && esc) {
+    dibujarLineas($('g-poblacion'), {
+      x, series: [{ nombre: 'Organismos', y: e('poblacion') }],
+      etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Población',
+    });
+    dibujarLineas($('g-sucesos'), {
+      x,
+      series: [
+        { nombre: 'Nacimientos', y: e('nacimientos') },
+        { nombre: 'Muertes por inanición', y: e('muertesInanicion') },
+        { nombre: 'Muertes al azar', y: e('muertesAzar') },
+      ],
+      etiquetaX: X, etiquetaY: 'Por día', titulo: 'Nacimientos y muertes por día',
+    });
+  }
+
+  if (pestana === 'genes' && esc && s.genes) {
+    const medianas = { vel: 'velMediana', cap: 'capMediana', umbral: 'umbralMediana', reserva: 'reservaMediana', testigo: 'testigoMediana' };
+    for (const gen of GENES) {
+      const serie = s.genes[gen.clave];
+      // El histograma viene de menor a mayor; el mapa quiere el mayor arriba.
+      // Los intervalos sin nadie se dejan vacíos.
+      const datos = new Float32Array(serie.longitud * INTERVALOS);
+      for (let j = 0; j < serie.longitud; j++) {
+        for (let k = 0; k < INTERVALOS; k++) {
+          const v = serie.datos[j * INTERVALOS + k];
+          datos[j * INTERVALOS + (INTERVALOS - 1 - k)] = v > 0 ? v : NaN;
+        }
+      }
+      dibujarMapaCalor($(`g-gen-${gen.clave}`), {
+        datos, columnas: serie.longitud, filas: INTERVALOS,
+        x0: s.diaPrimera / s.diasPorAnio,
+        x1: (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio,
+        y0: gen.max, y1: gen.min, escalaYLog: true,
+        etiquetaX: X, etiquetaY: gen.nombre, etiquetaValor: 'Fracción de la población',
+        titulo: gen.nombre, valorLog: true,
+        lineas: [{ nombre: 'Mediana', y: remuestrear(e(medianas[gen.clave]), esc.paso, serie.longitud, serie.paso), color: '#ff5a5f' }],
+      });
+    }
+  }
+
+  if (pestana === 'latitud' && s.latitud && s.reciente) {
+    const periodo = $('s-periodo').value;
+    const grupo = s[periodo];
+    const serie = grupo.densidad;
+    const diaFinal = s.diaPrimera + s.muestras;
+    const x0 = periodo === 'reciente' ? (diaFinal - serie.longitud) / s.diasPorAnio : s.diaPrimera / s.diasPorAnio;
+    const x1 = periodo === 'reciente' ? diaFinal / s.diasPorAnio : (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio;
+    // Latitud subsolar: solo tiene sentido si cada columna resume pocos días.
+    let lineas;
+    if (enMundo && serie.paso * 8 <= s.diasPorAnio) {
+      const y = new Float32Array(serie.longitud);
+      for (let j = 0; j < serie.longitud; j++) {
+        const anio = x0 + ((j + 0.5) * (x1 - x0)) / serie.longitud;
+        y[j] = enMundo.inclinacion * Math.sin(2 * Math.PI * anio);
+      }
+      lineas = [{ nombre: 'Latitud subsolar', y, color: '#ff5a5f' }];
+    }
+    const comun = {
+      columnas: serie.longitud, filas: s.bandas, x0, x1, y0: 90, y1: -90,
+      etiquetaX: X, etiquetaY: 'Latitud (°)', lineas,
+    };
+    dibujarMapaCalor($('g-lat-densidad'), {
+      ...comun, datos: grupo.densidad.datos, etiquetaValor: 'Casillas ocupadas',
+      titulo: 'Ocupación por latitud', minValor: 0, maxValor: 1,
+    });
+    dibujarMapaCalor($('g-lat-vel'), {
+      ...comun, datos: grupo.vel.datos, etiquetaValor: 'Velocidad media',
+      titulo: 'Velocidad media por latitud', paleta: 'secuencialCalida',
+    });
+    dibujarMapaCalor($('g-lat-cap'), {
+      ...comun, datos: grupo.cap.datos, etiquetaValor: 'Capacidad',
+      titulo: 'Capacidad de almacenamiento por latitud (media geométrica)', paleta: 'secuencialFria', valorLog: true,
+    });
+  }
+
+  if (pestana === 'migracion' && esc) {
+    dibujarLineas($('g-mig-latitud'), {
+      x,
+      series: [
+        { nombre: 'Latitud media de la población', y: e('latitudMedia') },
+        { nombre: 'Latitud subsolar', y: e('declinacion'), discontinua: true },
+      ],
+      etiquetaX: X, etiquetaY: 'Latitud (°)', titulo: 'La población y el sol',
+    });
+    dibujarLineas($('g-mig-linaje'), {
+      x,
+      series: [
+        { nombre: 'Desplazamiento total', y: e('desplTotal') },
+        { nombre: 'Debido a saltos', y: e('desplSaltos') },
+      ],
+      etiquetaX: X, etiquetaY: 'Grados hacia el norte',
+      titulo: 'Desplazamiento de los linajes desde el último solsticio',
+    });
+    dibujarLineas($('g-mig-velocidad'), {
+      x,
+      series: [
+        { nombre: 'Velocidad (media)', y: e('velMedia') },
+        { nombre: 'Gen testigo (media)', y: e('testigoMedia'), discontinua: true },
+      ],
+      etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente al gen testigo',
+    });
+    dibujarLineas($('g-mig-fracciones'), {
+      x,
+      series: [
+        { nombre: 'Velocidad exactamente 0', y: e('inmoviles') },
+        { nombre: 'Velocidad menor que 0,01', y: e('casiInmoviles') },
+        { nombre: 'Saltos a otra casilla que la encuentran libre', y: e('exitoSaltos') },
+      ],
+      etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1, titulo: 'Inmóviles y éxito de los saltos',
+    });
+  }
+
+  if (pestana === 'energia' && esc) {
+    dibujarApiladas($('g-energia'), {
+      x,
+      series: [
+        { nombre: 'Seguir vivo', y: e('gastoBase') },
+        { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
+        { nombre: 'Moverse', y: e('movimiento') },
+        { nombre: 'Reproducirse', y: e('reproduccion') },
+        { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria') },
+        { nombre: 'Luz que no cupo (reserva llena)', y: e('desperdicio') },
+      ],
+      etiquetaX: X, etiquetaY: 'Energía por organismo y ciclo',
+      titulo: 'En qué se va la energía', normalizar: $('c-normalizar').checked,
+    });
+    dibujarLineas($('g-llenado'), {
+      x,
+      series: [
+        { nombre: 'Reserva media (energía / capacidad)', y: e('llenado') },
+        { nombre: 'Casillas ocupadas', y: e('ocupacion') },
+      ],
+      etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1, titulo: 'Reservas y ocupación',
+    });
+  }
+
+  if (pestana === 'estrategias' && s.hist2d) {
+    const datos = Float32Array.from(s.hist2d, (v) => (v > 0 ? v : NaN));
+    dibujarMapaCalor($('g-estrategias'), {
+      datos, columnas: LADO_2D, filas: LADO_2D,
+      x0: Math.log10(GENES[1].min), x1: Math.log10(GENES[1].max),
+      y0: GENES[0].max, y1: GENES[0].min, escalaYLog: true,
+      etiquetaX: 'Capacidad de almacenamiento (potencia de 10)', etiquetaY: 'Velocidad',
+      etiquetaValor: 'Fracción de la población', titulo: 'Velocidad y capacidad', valorLog: true,
+    });
+  }
+}
+
+function pedirSeries(partes = PARTES[pestana]) {
+  if (esperandoSeries || !enMundo) return;
+  esperandoSeries = true;
+  seriesSucias = false;
+  trabajador.postMessage({ tipo: 'series', partes });
+  if (celdaElegida !== null) trabajador.postMessage({ tipo: 'inspeccionar', celda: celdaElegida });
+}
+
+setInterval(() => {
+  if (enMarcha || seriesSucias) pedirSeries();
+}, 500);
+
+// ---------------------------------------------------------------- Panel
+
+function actualizarPanel() {
+  const lista = $('avisos');
+  const textos = avisos(parametros);
+  lista.textContent = '';
+  for (const texto of textos) {
+    const li = document.createElement('li');
+    li.textContent = texto;
+    lista.append(li);
+  }
+  lista.hidden = textos.length === 0;
+  const pendientes = marcarPendientes($('formulario'), parametros, enMundo);
+  $('nota-reinicio').hidden = pendientes === 0;
+  actualizarLeyenda();
+}
+
+function alCambiarParametro(clave, valor) {
+  parametros = validar({ ...parametros, [clave]: valor });
+  rellenarFormulario($('formulario'), parametros);
+  guardar('parametros', parametros);
+  if (definicion(clave).cambio !== 'reiniciar' && enMundo) {
+    trabajador.postMessage({ tipo: 'parametros', cambios: { [clave]: parametros[clave] } });
+  }
+  actualizarPanel();
+}
+
+function ponerParametros(nuevos) {
+  parametros = validar(nuevos);
+  rellenarFormulario($('formulario'), parametros);
+  guardar('parametros', parametros);
+  if (enMundo) {
+    const cambios = {};
+    for (const d of DEFINICIONES) {
+      if (d.cambio !== 'reiniciar') cambios[d.clave] = parametros[d.clave];
+    }
+    trabajador.postMessage({ tipo: 'parametros', cambios });
+  }
+  actualizarPanel();
+}
+
+function mostrarError(texto) {
+  const p = $('mensaje-error');
+  p.textContent = texto;
+  p.hidden = !texto;
+}
+
+// ---------------------------------------------------------------- Archivos
+
+function sello() {
+  const d = new Date();
+  const dos = (v) => String(v).padStart(2, '0');
+  return `${d.getFullYear()}${dos(d.getMonth() + 1)}${dos(d.getDate())}-${dos(d.getHours())}${dos(d.getMinutes())}`;
+}
+
+function descargar(blob, nombre) {
+  const enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(blob);
+  enlace.download = nombre;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+}
+
+/** CSV para hoja de cálculo en español: separador «;» y coma decimal. */
+function exportarCsv(s) {
+  const esc = s.escalares;
+  const filas = [['dia', 'anio', ...ESCALARES].join(';')];
+  for (let j = 0; j < esc.longitud; j++) {
+    const dia = s.diaPrimera + (j + 0.5) * esc.paso;
+    const celdas = [dia, dia / s.diasPorAnio];
+    for (let k = 0; k < esc.canales; k++) celdas.push(esc.datos[j * esc.canales + k]);
+    filas.push(celdas.map((v) => (Number.isFinite(v) ? String(v).replace('.', ',') : '')).join(';'));
+  }
+  descargar(new Blob([filas.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' }), `series-${sello()}.csv`);
+}
+
+// ---------------------------------------------------------------- Sucesos
+
+$('b-reproducir').addEventListener('click', () => {
+  trabajador.postMessage({ tipo: enMarcha ? 'pausa' : 'reproducir' });
+});
+$('b-ciclo').addEventListener('click', () => trabajador.postMessage({ tipo: 'paso', ciclos: 1 }));
+$('b-dia').addEventListener('click', () => {
+  if (enMundo) trabajador.postMessage({ tipo: 'paso', ciclos: enMundo.ciclosPorDia });
+});
+$('s-ritmo').addEventListener('change', () => {
+  guardar('ritmo', $('s-ritmo').value);
+  trabajador.postMessage({ tipo: 'ritmo', valor: Number($('s-ritmo').value) });
+});
+$('s-color').addEventListener('change', () => {
+  modoColor = $('s-color').value;
+  guardar('color', modoColor);
+  mapaSucio = true;
+  actualizarLeyenda();
+});
+$('b-reiniciar').addEventListener('click', crearMundo);
+$('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
+$('s-periodo').addEventListener('change', dibujarPestana);
+$('c-normalizar').addEventListener('change', dibujarPestana);
+
+$('mapa').addEventListener('click', (suceso) => {
+  const casilla = mapa.casillaEn(suceso);
+  if (!casilla) return;
+  celdaElegida = casilla.celda;
+  trabajador.postMessage({ tipo: 'inspeccionar', celda: celdaElegida });
+});
+
+$('pestanas').addEventListener('click', (suceso) => {
+  const boton = suceso.target.closest('[data-pestana]');
+  if (!boton) return;
+  pestana = boton.dataset.pestana;
+  for (const b of $('pestanas').querySelectorAll('[data-pestana]')) {
+    b.setAttribute('aria-selected', String(b === boton));
+  }
+  for (const hoja of document.querySelectorAll('[data-hoja]')) {
+    hoja.hidden = hoja.dataset.hoja !== pestana;
+  }
+  seriesSucias = true;
+  pedirSeries();
+});
+
+$('b-exportar-parametros').addEventListener('click', () => {
+  const contenido = JSON.stringify({ semilla: Number($('i-semilla').value), parametros }, null, 2);
+  descargar(new Blob([contenido], { type: 'application/json' }), `parametros-${sello()}.json`);
+});
+$('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
+$('f-parametros').addEventListener('change', async () => {
+  const archivo = $('f-parametros').files[0];
+  $('f-parametros').value = '';
+  if (!archivo) return;
+  try {
+    const datos = JSON.parse(await archivo.text());
+    if (datos.semilla !== undefined) $('i-semilla').value = datos.semilla;
+    ponerParametros(datos.parametros ?? datos);
+    mostrarError('');
+  } catch {
+    mostrarError('Ese archivo no contiene parámetros válidos.');
+  }
+});
+$('b-exportar-csv').addEventListener('click', () => {
+  if (!enMundo) return;
+  csvPendiente = true;
+  esperandoSeries = true;
+  trabajador.postMessage({ tipo: 'series', partes: ['escalares'] });
+});
+$('b-guardar').addEventListener('click', () => trabajador.postMessage({ tipo: 'guardar' }));
+$('b-cargar').addEventListener('click', () => $('f-simulacion').click());
+$('f-simulacion').addEventListener('change', async () => {
+  const archivo = $('f-simulacion').files[0];
+  $('f-simulacion').value = '';
+  if (!archivo) return;
+  const buffer = await archivo.arrayBuffer();
+  trabajador.postMessage({ tipo: 'cargar', buffer }, [buffer]);
+});
+
+window.addEventListener('resize', () => {
+  dibujarPestana();
+});
+
+// ---------------------------------------------------------------- Arranque
+
+$('i-semilla').value = leer('semilla', 1);
+$('s-ritmo').value = leer('ritmo', '0');
+$('s-color').value = modoColor in ESCALAS ? modoColor : 'vel';
+modoColor = $('s-color').value;
+construirFormulario($('formulario'), parametros, alCambiarParametro);
+for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
+crearMundo();
+requestAnimationFrame(fotogramas);

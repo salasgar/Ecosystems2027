@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecosystems 2027 · El coste de moverse</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="titulo">
+      <h1>Ecosystems 2027</h1>
+      <p>Experimento 1 · El coste de moverse</p>
+    </div>
+    <dl class="marcador" aria-live="off">
+      <div><dt>Fecha</dt><dd id="m-fecha">—</dd></div>
+      <div><dt>Estación en el norte</dt><dd id="m-estacion">—</dd></div>
+      <div><dt>Organismos</dt><dd id="m-poblacion">—</dd></div>
+      <div><dt>Velocidad</dt><dd id="m-ritmo">—</dd></div>
+    </dl>
+  </header>
+
+  <main class="disposicion">
+    <section class="columna-principal">
+      <div class="panel panel-mapa">
+        <div class="marco-mapa">
+          <canvas id="mapa" aria-label="Mapa del tablero: el norte está arriba y la longitud da la vuelta"></canvas>
+          <div class="rotulo-polo norte">N</div>
+          <div class="rotulo-polo sur">S</div>
+        </div>
+        <div class="leyenda-mapa">
+          <span id="leyenda-nombre">Velocidad</span>
+          <span class="leyenda-extremo" id="leyenda-min"></span>
+          <canvas id="leyenda-barra" width="256" height="10"></canvas>
+          <span class="leyenda-extremo" id="leyenda-max"></span>
+          <span class="leyenda-nota">Lo sombreado es de noche.</span>
+        </div>
+        <p class="ficha" id="ficha">Pulsa en una casilla para ver el organismo que la ocupa.</p>
+
+        <div class="mandos">
+          <button id="b-reproducir" class="principal" type="button">Reproducir</button>
+          <button id="b-ciclo" type="button" title="Avanza un ciclo de reloj">+1 ciclo</button>
+          <button id="b-dia" type="button" title="Avanza un día completo">+1 día</button>
+          <label>Ritmo
+            <select id="s-ritmo">
+              <option value="20">20 ciclos/s</option>
+              <option value="100">100 ciclos/s (1 día/s)</option>
+              <option value="1000">1 000 ciclos/s</option>
+              <option value="0" selected>Máximo</option>
+            </select>
+          </label>
+          <label>Color
+            <select id="s-color">
+              <option value="vel">Velocidad</option>
+              <option value="cap">Capacidad de almacenamiento</option>
+              <option value="llenado">Reserva (energía / capacidad)</option>
+              <option value="umbral">Umbral de reproducción</option>
+              <option value="reserva">Reserva al nacer</option>
+              <option value="testigo">Gen testigo</option>
+              <option value="edad">Edad</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel panel-graficas">
+        <div class="pestanas" role="tablist" id="pestanas">
+          <button role="tab" data-pestana="poblacion" aria-selected="true" type="button">Población</button>
+          <button role="tab" data-pestana="genes" aria-selected="false" type="button">Genes</button>
+          <button role="tab" data-pestana="latitud" aria-selected="false" type="button">Latitud</button>
+          <button role="tab" data-pestana="migracion" aria-selected="false" type="button">Migración</button>
+          <button role="tab" data-pestana="energia" aria-selected="false" type="button">Energía</button>
+          <button role="tab" data-pestana="estrategias" aria-selected="false" type="button">Estrategias</button>
+        </div>
+
+        <div class="hoja" data-hoja="poblacion">
+          <canvas class="grafica" id="g-poblacion"></canvas>
+          <canvas class="grafica" id="g-sucesos"></canvas>
+        </div>
+
+        <div class="hoja" data-hoja="genes" hidden>
+          <p class="nota">Cada columna es el reparto de la población en ese momento. El gen testigo no hace nada: si un gen se mueve igual que él, es deriva y no selección.</p>
+          <canvas class="grafica" id="g-gen-vel"></canvas>
+          <canvas class="grafica" id="g-gen-testigo"></canvas>
+          <canvas class="grafica" id="g-gen-cap"></canvas>
+          <canvas class="grafica" id="g-gen-umbral"></canvas>
+          <canvas class="grafica" id="g-gen-reserva"></canvas>
+        </div>
+
+        <div class="hoja" data-hoja="latitud" hidden>
+          <div class="opciones-hoja">
+            <label>Periodo
+              <select id="s-periodo">
+                <option value="reciente">Últimos dos años, día a día</option>
+                <option value="latitud">Toda la historia</option>
+              </select>
+            </label>
+          </div>
+          <canvas class="grafica" id="g-lat-densidad"></canvas>
+          <canvas class="grafica" id="g-lat-vel"></canvas>
+          <canvas class="grafica" id="g-lat-cap"></canvas>
+        </div>
+
+        <div class="hoja" data-hoja="migracion" hidden>
+          <p class="nota">Con el salto a ciegas nadie puede seguir al sol a propósito. Lo que se mide es cuánto se ha desplazado cada linaje desde el último solsticio, y cuánto de eso se debe a saltos y no a dónde nacen las crías.</p>
+          <canvas class="grafica" id="g-mig-latitud"></canvas>
+          <canvas class="grafica" id="g-mig-linaje"></canvas>
+          <canvas class="grafica" id="g-mig-velocidad"></canvas>
+          <canvas class="grafica" id="g-mig-fracciones"></canvas>
+        </div>
+
+        <div class="hoja" data-hoja="energia" hidden>
+          <div class="opciones-hoja">
+            <label><input type="checkbox" id="c-normalizar"> En porcentaje</label>
+          </div>
+          <canvas class="grafica alta" id="g-energia"></canvas>
+          <canvas class="grafica" id="g-llenado"></canvas>
+        </div>
+
+        <div class="hoja" data-hoja="estrategias" hidden>
+          <p class="nota">Reparto actual de la población según su velocidad y su capacidad. Dos manchas separadas serían dos estrategias: almacenar o moverse.</p>
+          <canvas class="grafica cuadrada" id="g-estrategias"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel panel-parametros">
+      <h2>Parámetros</h2>
+      <ul class="avisos" id="avisos" hidden></ul>
+      <div class="fila-semilla">
+        <label>Semilla <input type="number" id="i-semilla" value="1" min="0" step="1"></label>
+        <button id="b-reiniciar" type="button" class="principal">Reiniciar</button>
+      </div>
+      <p class="nota" id="nota-reinicio" hidden>Hay cambios que se aplicarán al reiniciar.</p>
+      <form id="formulario" autocomplete="off"></form>
+      <div class="botones-archivo">
+        <button id="b-defecto" type="button">Valores por defecto</button>
+        <button id="b-exportar-parametros" type="button">Exportar parámetros</button>
+        <button id="b-importar-parametros" type="button">Importar parámetros</button>
+        <button id="b-exportar-csv" type="button">Exportar series (CSV)</button>
+        <button id="b-guardar" type="button">Guardar simulación</button>
+        <button id="b-cargar" type="button">Cargar simulación</button>
+        <input type="file" id="f-parametros" accept="application/json,.json" hidden>
+        <input type="file" id="f-simulacion" accept=".eco" hidden>
+      </div>
+      <p class="nota error" id="mensaje-error" hidden></p>
+    </aside>
+  </main>
+
+  <footer class="pie">© 2026 Juan Luis Salas García</footer>
+
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>
