@@ -103,6 +103,17 @@ cada organismo desde que nace hasta que muere y resume cuánto se ha movido en v
 Las dos admiten `--parametros archivo.json` (el formato que exporta la app) y, detrás,
 cambios sueltos `clave=valor`.
 
+### Muertes y cría
+
+```
+node herramientas/muertes-y-cria.mjs --parametros experimentos/01-coste-de-moverse/parametros.json
+```
+
+`muertes-y-cria.mjs` separa la muerte al azar de la inanición (por organismo y año, y qué
+parte de las muertes es al azar) y mide qué parte de su energía gasta un organismo cada vez
+que cría. Para esto último simula con una copia temporal del motor que avisa al nacer cada
+cría; el motor del repositorio no se toca y la simulación es la misma.
+
 ## Estructura
 
 ```
@@ -118,7 +129,8 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
 tests/           node --test
-herramientas/    rendimiento, calibración, lotes, linajes, especies y desplazamiento
+herramientas/    rendimiento, calibración, lotes, linajes, especies, desplazamiento,
+                 muertes y cría
 experimentos/    una ficha por experimento: parámetros, órdenes, resultados y hallazgos
 resultados/      CSV y análisis sueltos del experimento 1
 ```
