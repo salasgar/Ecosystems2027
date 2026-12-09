@@ -14,7 +14,7 @@ const ATENUACION_NOCHE = 0.5; // los organismos de noche se oscurecen
  * La edad se mide en años; su máximo se fija al dibujar.
  */
 /** Colores fijos de las especies (Okabe-Ito: distinguibles con daltonismo, sobre día y noche). */
-export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73'];
+export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73', '#E69F00', '#CC79A7'];
 
 export const ESCALAS = {
   vel: { nombre: 'Velocidad', min: 0.003, max: 1, log: true, paleta: 'secuencial' },

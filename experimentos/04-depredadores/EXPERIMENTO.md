@@ -1,8 +1,10 @@
 # Experimento 4: plantas, herbívoros y carnívoros
 
-**Estado: diseño.** No hay motor ni resultados todavía. Esta ficha se escribió el 2026-12-08,
-antes de que el experimento 2 estuviera en `main`; el motor se construye sobre el de los
-experimentos 2 y 3 (especies errante y heredera, gen `fidelidad`).
+**Estado (2026-12-09): motor hecho, sin calibrar.** El motor tiene todo lo de esta ficha y
+pasa sus tests; los experimentos 1-3 siguen dando lo mismo, número a número. El
+`parametros.json` de esta carpeta es **provisional**: con él los herbívoros arrasan las plantas
+y se extinguen el primer año (ver «Primera prueba del motor»). Falta la calibración (fases 1 a
+3) y el experimento en sí.
 
 ## Pregunta e hipótesis
 
@@ -17,6 +19,7 @@ Preguntas secundarias, que salen del mismo montaje:
    plantas de semilla larga?
 3. ¿Cuánto músculo (`fuerza`) les compensa a los carnívoros, sabiendo que les hace más
    pesados?
+4. ¿Qué modalidad de movimiento prevalece sobre las otras, en herbívoros y en carnívoros?
 
 ## En qué cambia el modelo
 
@@ -26,18 +29,25 @@ En cada casilla caben **una planta y un animal** (herbívoro o carnívoro). Sin 
 herbívoro no podría ponerse encima de la planta que se come. Herbívoros y carnívoros
 compiten entre sí por el sitio en la capa animal; las plantas, entre ellas.
 
-### Cinco especies
+### Nueve especies
 
-| Nivel | Especie | Cómo se mueve | De qué vive |
-|---|---|---|---|
-| Planta | planta | no se mueve | luz |
-| Herbívoro | errante | salta a ciegas | plantas |
-| Herbívoro | heredero | en línea recta; hereda el rumbo con probabilidad `fidelidad` | plantas |
-| Carnívoro | errante | salta a ciegas | herbívoros |
-| Carnívoro | heredero | en línea recta; hereda el rumbo con probabilidad `fidelidad` | herbívoros |
+Las plantas, y cuatro modalidades de movimiento para los herbívoros y otras cuatro para los
+carnívoros. Las dos últimas las pidió Juan Luis el 2026-12-09, para ver qué modalidad de
+desplazamiento prevalece.
 
-La especie se hereda sin cambios. Un heredero con fidelidad 0 se comporta como la especie
-«con rumbo» del experimento 2.
+| Modalidad (`especie`) | Cómo se mueve | Gen propio |
+|---|---|---|
+| errante (0) | salta a ciegas: una normal de desviación `v` en cada eje | — |
+| heredero (2) | en línea recta; nace con el rumbo de su progenitor con probabilidad `fidelidad`, y si no, con uno al azar | `fidelidad` ∈ [0, 1] |
+| por tramos (3) | nace con un rumbo al azar; cada `tramo` ciclos sortea otro | `tramo` (ciclos); muta multiplicando, como la capacidad |
+| con giro (4) | en cada ciclo su rumbo gira un ángulo normal de desviación `giro` | `giro` (radianes por ciclo); muta sumando `sigmaGiro · N(0,1)` y no baja de 0 |
+
+Todas avanzan `v` casillas por ciclo (la errante, en promedio) y rebotan en los polos salvo la
+errante. Casos límite: un heredero con fidelidad 0, uno «por tramos» con tramo enorme y uno
+«con giro» con giro 0 se mueven igual que la especie «con rumbo» del experimento 2; con giro
+muy grande, el rumbo de cada ciclo es casi independiente del anterior. La especie se hereda
+sin cambios; la de cada animal sembrado se sortea con `fraccionHerederosAnimales`,
+`fraccionTramosAnimales` y `fraccionGiroAnimales` (el resto, errantes).
 
 ### Plantas
 
@@ -243,10 +253,13 @@ marcha**. El guardar y cargar ya existe.
 - **En contra:** un depredador también puede amplificar las oscilaciones de las presas hasta
   la extinción, sobre todo con mucho alimento («paradoja del enriquecimiento»).
 
-## Lo que hay que añadir al motor
+## Lo que se ha añadido al motor
 
 Cada mecanismo nuevo es una opción que, apagada, **no cambia nada**: los experimentos 1-3
-tienen que dar lo mismo, número a número (`tests/replicabilidad.test.js`).
+dan lo mismo, número a número (`tests/replicabilidad.test.js`). Hecho todo salvo el punto 9
+(la interfaz todavía no enseña las dos capas ni las especies nuevas) y, del 8, las series de
+la app: las medidas están en la herramienta `herramientas/cadena.mjs`. Tests en
+`tests/cadena.test.js`.
 
 1. Capa animal separada de la vegetal, y nivel trófico en cada organismo.
 2. Semilla a distancia `d`, con su coste, y que se pague aunque se pierda.
@@ -266,8 +279,47 @@ y algo más con la segunda capa. En 64 × 32 sería la cuarta parte.
 
 ## Órdenes
 
-Pendientes: se escriben cuando exista el motor.
+```
+# Una ejecución por semilla, año a año (censo de las 9 especies, genes, extinciones):
+node herramientas/cadena.mjs --parametros experimentos/04-depredadores/parametros.json \
+     --semillas 1,2,3,4,5,6 --anios 20 --salida cadena.csv
+# Diseño por parejas: calentamiento de Y años y dos ramas, sin y con carnívoros:
+node herramientas/cadena.mjs --parametros … --pareja-anio 10 --pareja-densidad 0.01 --anios 50
+```
 
 ## Resultados
 
-Ninguno todavía.
+### Primera prueba del motor (2026-12-09, parámetros provisionales)
+
+Tablero de 48 × 24, plantas al 50 % y herbívoros al 5 %, sin carnívoros, una semilla. En los
+primeros 100 ciclos los 55 herbívoros se comen 592 plantas (todas las que había y las que
+nacen) y tienen 324 crías; después mueren de hambre y en el ciclo 500 no queda ninguno. Las
+plantas solo se recuperan con las semillas de las supervivientes, así que una zona arrasada
+tarda en repoblarse. En el modelo de juguete esto no pasaba porque las casillas vacías se
+colonizaban solas. Es lo que tiene que resolver la calibración de la fase 2.
+
+### La fidelidad en herbívoros (modelo de juguete, 2026-12-09)
+
+En el modelo de juguete la fidelidad de los herbívoros herederos bajaba a ≈0,1, al revés que en
+los autótrofos del experimento 3 (que sube). Se investigó con 7 variantes × 8 semillas ×
+400 000 ciclos, con un gen testigo (muta igual y no hace nada) como control de deriva. Scripts y
+salida en [juguete/fidelidad/](juguete/fidelidad/) (`analiza.mjs` saca las cifras).
+
+| Variante | Fidelidad final | Testigo final | Hijos por cría: heredó / sorteó el rumbo |
+|---|---|---|---|
+| Base | 0,11 [0,09-0,13] | 0,40 [0,24-0,65] | 0,78 / 1,03 |
+| Sin atasco entre animales | 0,10 [0,07-0,15] | 0,35 [0,14-0,73] | 0,77 / 1,03 |
+| Comida que no se agota | 0,42 [0,31-0,52] | 0,53 [0,44-0,65] | 0,84 / 0,83 |
+
+(Media entre semillas y, entre corchetes, el rango.)
+
+- **Medido:** es selección, no deriva. La fidelidad cae a 0,07-0,15 en las 40 ejecuciones con
+  comida que se agota, mientras el testigo queda repartido entre 0,14 y 0,90. Dentro de cada
+  banda de fidelidad, la cría que hereda el rumbo deja entre un 15 y un 25 % menos hijos.
+- **Medido:** el atasco detrás de la madre no es la causa: quitarlo no cambia nada. Con comida
+  que no se agota, heredar y sortear dan lo mismo y la fidelidad deja de bajar.
+- **Hipótesis, sin medir directamente:** la cría que sigue el rumbo de su madre recorre una
+  franja pegada a la suya, donde la madre y las hermanas ya se han comido las plantas.
+- **Reservas:** un solo juego de parámetros; la variante de comida inagotable es otro régimen
+  (casi no hay muertes) y no es un control limpio; no se ha medido la comida que encuentra cada
+  cría. No explica por qué en los autótrofos la fidelidad sube. Falta repetirlo con el motor.

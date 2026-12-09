@@ -15,6 +15,7 @@ export const GRUPOS = [
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
   { clave: 'siembra', nombre: 'Población inicial' },
+  { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
 
 export const DEFINICIONES = [
@@ -43,7 +44,14 @@ export const DEFINICIONES = [
 
   // --- Desplazamiento
   { clave: 'costeMovimiento', grupo: 'movimiento', nombre: 'Coste del salto (k)', defecto: 5e-4, min: 0, max: 1000, cambio: 'derivados',
-    ayuda: 'Cada salto cuesta k · peso² · velocidad³.' },
+    ayuda: 'Cada salto cuesta k · peso^β · velocidad^α (α = 3 y β = 2 si no se cambian).' },
+  { clave: 'expVelocidad', grupo: 'movimiento', nombre: 'Exponente de la velocidad en el coste (α)', defecto: 3, min: 0.5, max: 6, cambio: 'derivados',
+    ayuda: 'Con α > 1 hay una velocidad óptima intermedia; con α = 1 el coste por casilla recorrida no depende de la velocidad.' },
+  { clave: 'expPeso', grupo: 'movimiento', nombre: 'Exponente del peso en el coste (β)', defecto: 2, min: 0, max: 4, cambio: 'nada',
+    ayuda: 'Cuánto castiga el peso al moverse.' },
+  { clave: 'rebotePolos', grupo: 'movimiento', nombre: 'Rebote en los polos', defecto: 'no', cambio: 'nada',
+    opciones: [['no', 'No: se quedan pegados'], ['si', 'Sí: el rumbo se refleja']],
+    ayuda: 'Para los que tienen rumbo. Si el paso se sale por un polo, se invierte la componente norte-sur del rumbo y lo da con el rumbo nuevo.' },
   { clave: 'pesoCapacidad', grupo: 'movimiento', nombre: 'Peso por unidad de capacidad (a)', defecto: 0.1, min: 0, max: 1000, cambio: 'derivados',
     ayuda: 'peso = energía + a · capacidad + c.' },
   { clave: 'pesoBase', grupo: 'movimiento', nombre: 'Peso base (c)', defecto: 10, min: 0, max: 1e6, cambio: 'derivados',
@@ -86,6 +94,49 @@ export const DEFINICIONES = [
   { clave: 'reservaInicialMax', grupo: 'siembra', nombre: 'Reserva al nacer: máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
   { clave: 'fidelidadInicialMin', grupo: 'siembra', nombre: 'Fidelidad al rumbo: mínimo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
   { clave: 'fidelidadInicialMax', grupo: 'siembra', nombre: 'Fidelidad al rumbo: máximo', defecto: 1, min: 0, max: 1, cambio: 'reiniciar' },
+  // --- Cadena trófica (experimento 4). Con «No», nada de esto se usa.
+  { clave: 'cadenaTrofica', grupo: 'cadena', nombre: 'Plantas, herbívoros y carnívoros', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: todos son autótrofos'], ['si', 'Sí']],
+    ayuda: 'Con «Sí», los organismos sembrados con la densidad inicial son plantas (no se mueven y lanzan semillas) y se añaden herbívoros y carnívoros en una segunda capa. El mantenimiento y el peso base de arriba son los de las plantas.' },
+  { clave: 'costeSemilla', grupo: 'cadena', nombre: 'Plantas: coste de lanzar la semilla (c)', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Cada semilla cuesta, además de lo de una cría, c · d^k, con d la distancia. Se paga aunque la semilla se pierda.' },
+  { clave: 'expSemilla', grupo: 'cadena', nombre: 'Plantas: exponente de la distancia (k)', defecto: 2, min: 0, max: 6, cambio: 'nada',
+    ayuda: 'Con k < 1 lanzar lejos sale relativamente barato; con k > 1, cada vez más caro.' },
+  { clave: 'mantenimientoHerbivoro', grupo: 'cadena', nombre: 'Herbívoros: gasto por seguir vivo', defecto: 1, min: 0, max: 1000, cambio: 'derivados' },
+  { clave: 'pesoBaseHerbivoro', grupo: 'cadena', nombre: 'Herbívoros: peso base', defecto: 10, min: 0, max: 1e6, cambio: 'derivados' },
+  { clave: 'eficienciaHerbivoro', grupo: 'cadena', nombre: 'Herbívoros: fracción aprovechada de la planta', defecto: 0.5, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Al comerse una planta gana esta fracción de la energía de la planta, sin pasar de su capacidad.' },
+  { clave: 'mantenimientoCarnivoro', grupo: 'cadena', nombre: 'Carnívoros: gasto por seguir vivo', defecto: 1, min: 0, max: 1000, cambio: 'derivados' },
+  { clave: 'pesoBaseCarnivoro', grupo: 'cadena', nombre: 'Carnívoros: peso base', defecto: 10, min: 0, max: 1e6, cambio: 'derivados' },
+  { clave: 'eficienciaCarnivoro', grupo: 'cadena', nombre: 'Carnívoros: fracción aprovechada de la presa', defecto: 0.8, min: 0, max: 1, cambio: 'nada' },
+  { clave: 'pesoMusculo', grupo: 'cadena', nombre: 'Carnívoros: peso por unidad de fuerza', defecto: 20, min: 0, max: 1e6, cambio: 'derivados',
+    ayuda: 'peso = energía + a · capacidad + peso base + este valor · fuerza.' },
+  { clave: 'costeAtaque', grupo: 'cadena', nombre: 'Carnívoros: coste de cada intento de caza', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Se paga en cada intento, con éxito o sin él. La probabilidad de éxito es F/(1+F), con F la fuerza.' },
+  { clave: 'sigmaFuerza', grupo: 'cadena', nombre: 'Carnívoros: mutación de la fuerza (σ)', defecto: 0.1, min: 0, max: 10, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0.' },
+  { clave: 'densidadHerbivoros', grupo: 'cadena', nombre: 'Herbívoros al empezar', defecto: 0.02, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Fracción de las casillas. Pocos: si se sueltan muchos sobre un campo lleno de plantas, la población explota y se hunde.' },
+  { clave: 'densidadCarnivoros', grupo: 'cadena', nombre: 'Carnívoros al empezar', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Fracción de las casillas que quedan libres en la capa animal. También se pueden añadir con la simulación en marcha.' },
+  { clave: 'fraccionHerederosAnimales', grupo: 'cadena', nombre: 'Herederos entre los animales al empezar', defecto: 0.5, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Herederos: rumbo fijo, que heredan con probabilidad igual a su fidelidad. Vale para herbívoros y carnívoros.' },
+  { clave: 'fraccionTramosAnimales', grupo: 'cadena', nombre: 'Animales «por tramos» al empezar', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Siguen un rumbo al azar durante n ciclos (n es el gen «tramo») y luego sortean otro.' },
+  { clave: 'fraccionGiroAnimales', grupo: 'cadena', nombre: 'Animales «con giro» al empezar', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Su rumbo gira en cada ciclo un ángulo normal de desviación igual a su gen «giro». El resto de los animales son errantes.' },
+  { clave: 'sigmaGiro', grupo: 'cadena', nombre: 'Animales: mutación del giro (σ)', defecto: 0.02, min: 0, max: 10, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; si sale negativo, queda en 0. El tramo muta como la capacidad (σ logarítmica).' },
+  { clave: 'distanciaInicialMin', grupo: 'cadena', nombre: 'Plantas: distancia de la semilla, mínimo', defecto: 1, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'distanciaInicialMax', grupo: 'cadena', nombre: 'Plantas: distancia de la semilla, máximo', defecto: 8, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'velocidadAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: velocidad, mínimo', defecto: 0, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'velocidadAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: velocidad, máximo', defecto: 1, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'tramoInicialMin', grupo: 'cadena', nombre: 'Animales: tramo (ciclos), mínimo', defecto: 10, min: 1, max: 1e7, cambio: 'reiniciar' },
+  { clave: 'tramoInicialMax', grupo: 'cadena', nombre: 'Animales: tramo (ciclos), máximo', defecto: 1000, min: 1, max: 1e7, cambio: 'reiniciar' },
+  { clave: 'giroInicialMin', grupo: 'cadena', nombre: 'Animales: giro (radianes por ciclo), mínimo', defecto: 0, min: 0, max: 10, cambio: 'reiniciar' },
+  { clave: 'giroInicialMax', grupo: 'cadena', nombre: 'Animales: giro (radianes por ciclo), máximo', defecto: 0.5, min: 0, max: 10, cambio: 'reiniciar' },
+  { clave: 'fuerzaInicialMin', grupo: 'cadena', nombre: 'Carnívoros: fuerza, mínimo', defecto: 0, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'fuerzaInicialMax', grupo: 'cadena', nombre: 'Carnívoros: fuerza, máximo', defecto: 3, min: 0, max: 1000, cambio: 'reiniciar' },
 ];
 
 const POR_CLAVE = new Map(DEFINICIONES.map((d) => [d.clave, d]));
@@ -126,13 +177,18 @@ export function validar(entrada = {}) {
   for (const d of DEFINICIONES) {
     p[d.clave] = d.clave in entrada ? valorValido(d.clave, entrada[d.clave]) : d.defecto;
   }
-  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad']) {
+  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'velocidadAnimal', 'fuerza', 'tramo', 'giro']) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
   }
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
+  // Lo mismo entre los animales: ceden las últimas.
+  if (p.fraccionHerederosAnimales + p.fraccionTramosAnimales > 1) p.fraccionTramosAnimales = 1 - p.fraccionHerederosAnimales;
+  if (p.fraccionHerederosAnimales + p.fraccionTramosAnimales + p.fraccionGiroAnimales > 1) {
+    p.fraccionGiroAnimales = 1 - p.fraccionHerederosAnimales - p.fraccionTramosAnimales;
+  }
   p.diaInicial = p.diaInicial % p.diasPorAnio;
   return p;
 }
