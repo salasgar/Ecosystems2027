@@ -63,6 +63,12 @@
     "tramoInicialMax": 1000,
     "giroInicialMin": 0,
     "giroInicialMax": 0.5,
+    "capacidadAnimalInicialMin": 80,
+    "capacidadAnimalInicialMax": 3000,
+    "umbralAnimalInicialMin": 80,
+    "umbralAnimalInicialMax": 400,
+    "reservaAnimalInicialMin": 30,
+    "reservaAnimalInicialMax": 150,
     "fuerzaInicialMin": 0,
     "fuerzaInicialMax": 3
   }

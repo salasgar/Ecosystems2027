@@ -342,9 +342,9 @@ function sembrarAnimales(mundo, nivel, densidad) {
       if (mundo.rejillaAnimal[f * mundo.n + c] !== -1 || uniforme(s) >= densidad) continue;
       const genes = {
         vel: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
-        cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
-        umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
-        reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
+        cap: entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax),
+        umbral: entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax),
+        reserva: entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax),
         testigo: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
         nivel,
         especie: ERRANTE,

@@ -138,6 +138,11 @@ comer (herbívoros) o atacar (carnívoros) → reproducción.
 | Las crías de los animales siguen la regla de ahora (se sondea una casilla; si está ocupada, no se paga nada) | Claude, revisable | Solo se cambia la regla en la semilla, que es lo que pidió Juan Luis |
 | Comer va después del salto y vale también sin moverse | Claude, revisable | Así una cría que nace encima de una planta puede comérsela |
 | Parámetros separados por nivel: mantenimiento, peso base, eficiencia | Claude, revisable | Es lo mínimo para que una planta gaste poco y un carnívoro pese más |
+| Sin estaciones ni ciclo día/noche (luz «uniforme»: g/2 en cada ciclo y casilla) en el experimento principal; las estaciones, como prueba de robustez | Juan Luis, 2026-12-09 | El invierno sería otra causa de extinción que se confundiría con la falta de carnívoros |
+| Se calibra solo con parámetros, sin reglas nuevas que estabilicen | Juan Luis, 2026-12-09 | La inestabilidad sin carnívoros es lo que la hipótesis dice que los carnívoros corrigen |
+| No hay que estabilizar el sistema sin carnívoros: interesa que tienda a la extinción | Juan Luis, 2026-12-09 | Para ver si los carnívoros lo estabilizan. Lo que sí hace falta es que el hundimiento no sea instantáneo, para que los carnívoros tengan tiempo de actuar |
+| Las parejas se separan en el instante 0 (misma siembra de plantas y herbívoros; carnívoros solo en una rama) | Claude, 2026-12-09, revisable | Un sistema que tiende a la extinción no aguanta un calentamiento |
+| Rangos iniciales propios para los genes de los animales | Claude, 2026-12-09 | Compartían con las plantas capacidades de hasta 3000, que los hacían demasiado pesados para moverse |
 
 ## Por qué el exponente 3
 
@@ -200,17 +205,34 @@ herbívoros.
 
 ### Medidas, fijadas antes de mirar resultados
 
-- **Principal:** si se extingue alguna de las **tres especies comunes** (planta, herbívoro
-  errante, herbívoro heredero) en los `T` años que siguen a la introducción de los
-  carnívoros. Las especies de carnívoros no cuentan: el tratamiento con carnívoros tiene
-  dos especies más que se pueden extinguir, y contarlas iría contra la hipótesis por la
-  forma de contar, no por la biología.
-- **Secundaria:** cuánto oscilan las poblaciones de las tres especies comunes, medido con el
+- **Principal (cambiada el 2026-12-09, decisión de Juan Luis):** cuántas de las **cuatro
+  especies de herbívoros** siguen vivas a los `T` años, comparado pareja a pareja (con y sin
+  carnívoros, misma semilla). La medida anterior, «si se extingue alguna de las especies
+  comunes», no distingue nada: los herbívoros errantes se extinguen en todas las ejecuciones
+  de la calibración, en las dos ramas, en 4-8 días. Las especies de carnívoros no cuentan: la
+  rama con carnívoros tiene más especies que se pueden extinguir, y contarlas iría contra la
+  hipótesis por la forma de contar, no por la biología.
+- **Secundaria:** si desaparecen todos los herbívoros.
+- **Secundaria:** cuánto oscilan las poblaciones de las especies comunes, medido con el
   coeficiente de variación del logaritmo de la población en los últimos años.
 - **Secundaria:** el tiempo hasta la primera extinción.
+- **Las extinciones se cuentan desde que acaba el arranque** (ver «Reposición en el arranque»).
 - **Se anota aparte:** si los carnívoros se extinguen en el tratamiento con carnívoros. Esas
   ejecuciones **no se quitan** del análisis, porque quitarlas también sesgaría el resultado.
   Se cuentan en su tratamiento y se informa de cuántas son.
+
+### Reposición en el arranque (decidida el 2026-12-09, sin implementar)
+
+Idea de Juan Luis: durante el arranque, el motor repone individuos de cualquier especie que
+baje de 10, para que ninguna se extinga antes de que el ecosistema eche a andar. Acordado así:
+
+- El arranque dura **unos 30 días** (parámetro). Los 100-200 ciclos de la idea original son 1-2
+  días, y en la calibración los errantes caen hacia el día 4-8 y los carnívoros hacia el 10-30.
+- Se aplica **igual en las dos ramas**: los herbívoros se reponen en las dos; los carnívoros,
+  solo en la suya.
+- Los repuestos llevan **genes nuevos al azar de los rangos iniciales**, como inmigrantes (no
+  copias de los supervivientes, que no sirven si la especie llega a 0).
+- Su energía se apunta en `cont.introducido`, como la de los animales añadidos en marcha.
 
 ### Diseño por parejas
 
@@ -277,6 +299,63 @@ la app: las medidas están en la herramienta `herramientas/cadena.mjs`. Tests en
 128 × 64. Las 40 parejas a 50 años, más el calentamiento, salen por unas 5 horas con 6 hilos,
 y algo más con la segunda capa. En 64 × 32 sería la cuarta parte.
 
+## Calibración (en curso)
+
+Tablero de 64 × 32, luz uniforme, plantas con mantenimiento 0,4 y densidad inicial 0,5, cuatro
+modalidades de movimiento a partes iguales. Archivos de trabajo fuera del repositorio hasta que
+haya parámetros definitivos.
+
+1. **Explosión y hundimiento muy rápidos.** Con eficiencia 0,2, diez herbívoros pasan a 116 en
+   200 ciclos (se comen 1356 plantas) y desaparecen antes del ciclo 600. Con eficiencias de
+   0,02 a 0,1 y mantenimientos de 0,5 a 2, los herbívoros se extinguen el primer año en 25 de
+   27 ejecuciones (3 semillas por punto).
+2. **Las plantas evolucionan hacia ser mala comida.** Con herbívoros (eficiencia 0,1,
+   mantenimiento 0,5, densidad 0,02), en 30 000 ciclos la mediana del umbral de las plantas
+   baja de 175 a 35, la de la reserva que dan a la semilla de 70 a 7 y la de la distancia de
+   la semilla de 4,3 a 2,2; la energía mediana de una planta, de 148 a 26. Sin herbívoros no
+   cambia nada de eso en 60 000 ciclos (energía mediana ≈ 119). Con plantas tan pobres, los
+   pocos herbívoros que quedan no llegan a su umbral y dejan de reproducirse. Una semilla.
+3. **Primera pareja (eficiencia 0,2, carnívoros al 1 %, 2 semillas):** en las dos ramas se
+   extingue todo animal entre el día 2 y el 10.
+4. **Escala de tiempo de los herbívoros** (parejas desde el instante 0, carnívoros al 2 %;
+   velocidad inicial máxima 0,1/0,2/0,5, umbral inicial 100-400 o 300-1000, eficiencia 0,2 o 0,5;
+   3 semillas): sin carnívoros, los errantes caen siempre en pocos días, pero a menudo quedan
+   restos de herbívoros de otras modalidades (1-43) a los 2 años. **Los carnívoros mueren en
+   todas las ejecuciones**, entre el día 2 y el 64.
+5. **Por qué mueren los carnívoros.** Cazan bien al principio (32 herbívoros en los primeros
+   100 ciclos) pero lo que cazan solo cubre su gasto (≈1 por ciclo) y no llegan a su umbral
+   de reproducción, sorteado en el mismo rango que el de los herbívoros (300-1000).
+6. **Parámetros propios de los carnívoros** (mantenimiento 0,2/0,4/0,7, coste del intento
+   0,1/0,5, densidad 0,005/0,02; rangos iniciales de los animales ampliados a umbral 50-1000 y
+   reserva 20-300; 3 semillas, 2 años). Con mantenimiento 0,2 los carnívoros acaban con los
+   herbívoros en pocos días y mueren después; con 0,7 mueren de hambre. **Con 0,4, en 3 de 12
+   ejecuciones con carnívoros conviven herbívoros y carnívoros a los 2 años**; en dos de ellas
+   (semilla 2) la rama sin carnívoros había perdido todos sus herbívoros antes del día 36.
+   Son 1 o 2 carnívoros supervivientes en un tablero de 64 × 32: manda el azar demográfico.
+7. **Tablero de 128 × 64, 6 semillas, 3 años**, parejas desde el instante 0 con carnívoros al
+   1 %; herbívoros al 2 %, eficiencia 0,5, velocidad inicial 0-0,2, umbral 50-1000, reserva
+   20-300. Configuración en `resultados/calibracion/base.json` más lo que dice cada archivo;
+   salida tal cual en `resultados/calibracion/` (un `.txt` de resumen y un `.csv` por punto).
+
+   | Mantenimiento carnívoros | Coste del intento | Semillas con carnívoros vivos a los 3 años |
+   |---|---|---|
+   | 0,3 | 0,1 | 1 de 6 |
+   | 0,3 | 0,5 | 3 de 6 |
+   | 0,4 | 0,1 | 2 de 6 |
+   | 0,4 | 0,5 | 2 de 6 |
+   | 0,5 | 0,1 | 5 de 6 |
+   | 0,5 | 0,5 | 5 de 6 (en una, solo 2 carnívoros) |
+
+   - Cuanto más gastan los carnívoros, más a menudo sobreviven: los que gastan poco se
+     multiplican deprisa, acaban con los herbívoros en 1-4 semanas y mueren después. Cuando
+     eso pasa, la rama con carnívoros pierde todos sus herbívoros **antes** que la rama sin
+     ellos.
+   - Sin carnívoros, a los 3 años quedan herbívoros en 5 de las 6 semillas (en una, uno solo);
+     casi siempre de una única modalidad, «con giro» o «por tramos».
+   - **Los errantes se extinguen en todas las ejecuciones, en las dos ramas, en 4-8 días**, y
+     de las cuatro modalidades de herbívoros se pierden casi siempre tres. Ver la pregunta
+     sobre la medida principal.
+
 ## Órdenes
 
 ```
@@ -284,7 +363,7 @@ y algo más con la segunda capa. En 64 × 32 sería la cuarta parte.
 node herramientas/cadena.mjs --parametros experimentos/04-depredadores/parametros.json \
      --semillas 1,2,3,4,5,6 --anios 20 --salida cadena.csv
 # Diseño por parejas: calentamiento de Y años y dos ramas, sin y con carnívoros:
-node herramientas/cadena.mjs --parametros … --pareja-anio 10 --pareja-densidad 0.01 --anios 50
+node herramientas/cadena.mjs --parametros … --pareja-anio 0 --pareja-densidad 0.01 --anios 50 --censo-dias 5
 ```
 
 ## Resultados

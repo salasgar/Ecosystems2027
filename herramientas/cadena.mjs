@@ -3,13 +3,17 @@
 // carnívoros de cada modalidad de movimiento) y cómo evolucionan sus genes.
 //
 //   node herramientas/cadena.mjs [--parametros archivo.json] [--semillas 1,2,3,4,5,6]
-//        [--anios 20] [--hilos 6] [--salida archivo.csv]
-//        [--pareja-anio 0] [--pareja-densidad 0.01] [clave=valor ...]
+//        [--anios 20] [--censo-dias 0] [--hilos 6] [--salida archivo.csv]
+//        [--pareja-anio -1] [--pareja-densidad 0.01] [clave=valor ...]
 //
-// Diseño por parejas (--pareja-anio Y > 0): cada semilla se simula Y años tal
+// Diseño por parejas (--pareja-anio Y ≥ 0): cada semilla se simula Y años tal
 // cual (sin carnívoros, si densidadCarnivoros = 0) y desde ese mismo estado
 // salen dos ramas de --anios años: «sin» sigue igual y «con» recibe carnívoros
-// con densidad --pareja-densidad. Las dos ramas parten del mismo mundo.
+// con densidad --pareja-densidad. Las dos ramas parten del mismo mundo. Con
+// Y = 0 se separan nada más sembrar.
+//
+// --censo-dias N: un censo cada N días (por defecto, uno al año). Las
+// extinciones se dan en días desde el principio.
 //
 // Por la salida de errores va el seguimiento año a año; por la estándar, el
 // resumen: en qué año se extingue cada especie, en cada semilla y rama.
@@ -71,42 +75,51 @@ function resumen(mundo) {
   });
 }
 
-/** Simula `anios` años más, apuntando un resumen al acabar cada uno. */
-function seguir(mundo, anios, cicloAnio, filas, etiqueta, desde) {
-  for (let a = 1; a <= anios; a++) {
-    avanzar(mundo, cicloAnio);
+/** Simula `anios` años más, con un censo cada `cicloCenso` ciclos. */
+function seguir(mundo, anios, cicloAnio, cicloCenso, filas, etiqueta) {
+  const D = mundo.p.ciclosPorDia;
+  const fin = mundo.t + anios * cicloAnio;
+  let proximoAviso = mundo.t + cicloAnio;
+  while (mundo.t < fin) {
+    avanzar(mundo, Math.min(cicloCenso, fin - mundo.t));
     const r = resumen(mundo);
-    filas.push({ rama: etiqueta, anio: desde + a, r, cont: { ...mundo.cont } });
-    parentPort.postMessage({
-      tipo: 'progreso',
-      texto: `semilla ${workerData.semilla} ${etiqueta} año ${desde + a}: ${r.map((x, k) => `${SEGUIDAS[k][2]} ${x.n}`).join(' · ')}`,
-    });
-    if (mundo.N === 0) break;
+    filas.push({ rama: etiqueta, dia: mundo.t / D, r, cont: { ...mundo.cont } });
+    if (mundo.t >= proximoAviso || mundo.t >= fin) {
+      proximoAviso += cicloAnio;
+      parentPort.postMessage({
+        tipo: 'progreso',
+        texto: `semilla ${workerData.semilla} ${etiqueta} día ${mundo.t / D}: ${r.map((x, k) => `${SEGUIDAS[k][2]} ${x.n}`).join(' · ')}`,
+      });
+    }
+    // Sin animales ya no puede cambiar nada de lo que se mide: se para.
+    if (r.slice(1).every((x) => x.n === 0)) break;
   }
 }
 
 if (!isMainThread) {
-  const { parametros, semilla, anios, parejaAnio, parejaDensidad } = workerData;
+  const { parametros, semilla, anios, parejaAnio, parejaDensidad, censoDias } = workerData;
   const p = validar(parametros);
   const cicloAnio = p.ciclosPorDia * p.diasPorAnio;
+  const cicloCenso = censoDias > 0 ? censoDias * p.ciclosPorDia : cicloAnio;
   const mundo = crearMundo(p, semilla);
   sembrar(mundo);
-  const filas = [{ rama: parejaAnio > 0 ? 'comun' : 'unica', anio: 0, r: resumen(mundo), cont: { ...mundo.cont } }];
-  if (parejaAnio > 0) {
-    seguir(mundo, parejaAnio, cicloAnio, filas, 'comun', 0);
+  const filas = [{ rama: parejaAnio >= 0 ? 'comun' : 'unica', dia: mundo.t / p.ciclosPorDia, r: resumen(mundo), cont: { ...mundo.cont } }];
+  if (parejaAnio >= 0) {
+    if (parejaAnio > 0) seguir(mundo, parejaAnio, cicloAnio, cicloCenso, filas, 'comun');
     const copia = mundoDeEstado(estadoDeMundo(mundo));
-    seguir(mundo, anios, cicloAnio, filas, 'sin', parejaAnio);
+    seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'sin');
     const introducidos = introducir(copia, CARNIVORO, parejaDensidad);
     parentPort.postMessage({ tipo: 'progreso', texto: `semilla ${semilla}: ${introducidos} carnívoros introducidos en el año ${parejaAnio}` });
-    seguir(copia, anios, cicloAnio, filas, 'con', parejaAnio);
+    filas.push({ rama: 'con', dia: copia.t / p.ciclosPorDia, r: resumen(copia), cont: { ...copia.cont } });
+    seguir(copia, anios, cicloAnio, cicloCenso, filas, 'con');
   } else {
-    seguir(mundo, anios, cicloAnio, filas, 'unica', 0);
+    seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'unica');
   }
   parentPort.postMessage({ tipo: 'fin', semilla, filas });
 } else {
   const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
     semillas: [1, 2, 3, 4, 5, 6], anios: 20, hilos: Math.max(1, availableParallelism() - 2),
-    salida: null, 'pareja-anio': 0, 'pareja-densidad': 0.01,
+    salida: null, 'pareja-anio': -1, 'pareja-densidad': 0.01, 'censo-dias': 0,
   });
   const p = validar({ cadenaTrofica: 'si', ...parametros });
   if (p.cadenaTrofica !== 'si') { console.error('Esta herramienta es para la cadena trófica (cadenaTrofica=si).'); process.exit(1); }
@@ -118,7 +131,10 @@ if (!isMainThread) {
       const semilla = cola.shift();
       if (semilla === undefined) { resolver(); return; }
       const w = new Worker(archivo, {
-        workerData: { parametros: p, semilla, anios: o.anios, parejaAnio: o['pareja-anio'], parejaDensidad: o['pareja-densidad'] },
+        workerData: {
+          parametros: p, semilla, anios: o.anios, parejaAnio: o['pareja-anio'],
+          parejaDensidad: o['pareja-densidad'], censoDias: o['censo-dias'],
+        },
       });
       w.on('message', (m) => {
         if (m.tipo === 'progreso') console.error(m.texto);
@@ -131,21 +147,22 @@ if (!isMainThread) {
   });
   await Promise.all(Array.from({ length: Math.min(o.hilos, o.semillas.length) }, lanzar));
 
-  // --- Resumen: año de extinción de cada especie que había al empezar (o al introducirla).
+  // --- Resumen: día de extinción de cada especie que había al empezar (o al introducirla).
+  const parejas = o['pareja-anio'] >= 0;
   console.log(`# ${JSON.stringify(parametros)}`);
-  console.log(`# años: ${o.anios}${o['pareja-anio'] > 0 ? `, por parejas desde el año ${o['pareja-anio']} (carnívoros ${o['pareja-densidad']})` : ''}`);
+  console.log(`# años: ${o.anios}${parejas ? `, por parejas desde el año ${o['pareja-anio']} (carnívoros ${o['pareja-densidad']})` : ''}`);
   console.log(['semilla', 'rama', ...SEGUIDAS.map((s) => s[2])].join('\t'));
   for (const semilla of o.semillas) {
     const filas = resultados.get(semilla);
     if (!filas) continue;
-    const ramas = o['pareja-anio'] > 0 ? ['sin', 'con'] : ['unica'];
+    const ramas = parejas ? ['sin', 'con'] : ['unica'];
     for (const rama of ramas) {
-      const serie = filas.filter((x) => x.rama === rama || x.rama === 'comun' || (rama === 'unica' && x.anio === 0));
+      const serie = filas.filter((x) => x.rama === rama || x.rama === 'comun');
       const celdas = SEGUIDAS.map((_, k) => {
         let presente = false;
         for (const x of serie) {
           if (x.r[k].n > 0) presente = true;
-          else if (presente) return `† ${x.anio}`;
+          else if (presente) return `† ${x.dia}`;
         }
         const ultimo = serie[serie.length - 1].r[k].n;
         return presente ? String(ultimo) : '—';
@@ -153,10 +170,10 @@ if (!isMainThread) {
       console.log([semilla, rama, ...celdas].join('\t'));
     }
   }
-  console.log('# † año: se extinguió ese año; un número: los que quedan al final; —: no la hubo nunca.');
+  console.log('# † d: se extinguió el día d (o antes, desde el censo anterior); un número: los que quedan al final; —: no la hubo nunca.');
 
   if (o.salida) {
-    const cab = ['semilla', 'rama', 'anio'];
+    const cab = ['semilla', 'rama', 'dia'];
     for (const [, , nombre] of SEGUIDAS) {
       cab.push(`${nombre} n`);
       if (nombre === 'plantas') { cab.push('plantas distancia'); continue; }
@@ -170,7 +187,7 @@ if (!isMainThread) {
     const lineas = [cab.join(';')];
     for (const semilla of o.semillas) {
       for (const x of resultados.get(semilla) ?? []) {
-        const fila = [semilla, x.rama, x.anio];
+        const fila = [semilla, x.rama, x.dia];
         x.r.forEach((g, k) => {
           const nombre = SEGUIDAS[k][2];
           fila.push(g.n);

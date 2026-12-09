@@ -33,8 +33,8 @@ export const DEFINICIONES = [
 
   // --- Energía
   { clave: 'modoLuz', grupo: 'energia', nombre: 'Luz', defecto: 'binaria', cambio: 'luz',
-    opciones: [['binaria', 'Todo o nada'], ['elevacion', 'Según la altura del sol']],
-    ayuda: 'Todo o nada: cada ciclo con luz da la misma energía. Según la altura del sol: más energía a mediodía y cerca del trópico.' },
+    opciones: [['binaria', 'Todo o nada'], ['elevacion', 'Según la altura del sol'], ['uniforme', 'Uniforme: sin día ni noche']],
+    ayuda: 'Todo o nada: cada ciclo con luz da la misma energía. Según la altura del sol: más energía a mediodía y cerca del trópico. Uniforme: g/2 en cada ciclo y en cada casilla, lo mismo al día que en el ecuador con todo o nada; sin noche ni estaciones.' },
   { clave: 'ganancia', grupo: 'energia', nombre: 'Energía por ciclo de luz (g)', defecto: 2.4, min: 0, max: 1000, cambio: 'nada',
     ayuda: 'Con luz todo o nada, cada latitud tiene luz la mitad del año: un sedentario necesita g/2 mayor que su gasto por ciclo.' },
   { clave: 'mantenimiento', grupo: 'energia', nombre: 'Gasto por seguir vivo', defecto: 1, min: 0, max: 1000, cambio: 'derivados',
@@ -135,6 +135,12 @@ export const DEFINICIONES = [
   { clave: 'tramoInicialMax', grupo: 'cadena', nombre: 'Animales: tramo (ciclos), máximo', defecto: 1000, min: 1, max: 1e7, cambio: 'reiniciar' },
   { clave: 'giroInicialMin', grupo: 'cadena', nombre: 'Animales: giro (radianes por ciclo), mínimo', defecto: 0, min: 0, max: 10, cambio: 'reiniciar' },
   { clave: 'giroInicialMax', grupo: 'cadena', nombre: 'Animales: giro (radianes por ciclo), máximo', defecto: 0.5, min: 0, max: 10, cambio: 'reiniciar' },
+  { clave: 'capacidadAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: capacidad, mínimo', defecto: 80, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'capacidadAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: capacidad, máximo', defecto: 3000, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'umbralAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: umbral de reproducción, mínimo', defecto: 80, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'umbralAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: umbral de reproducción, máximo', defecto: 400, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'reservaAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: reserva al nacer, mínimo', defecto: 30, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'reservaAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: reserva al nacer, máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
   { clave: 'fuerzaInicialMin', grupo: 'cadena', nombre: 'Carnívoros: fuerza, mínimo', defecto: 0, min: 0, max: 1000, cambio: 'reiniciar' },
   { clave: 'fuerzaInicialMax', grupo: 'cadena', nombre: 'Carnívoros: fuerza, máximo', defecto: 3, min: 0, max: 1000, cambio: 'reiniciar' },
 ];
@@ -177,7 +183,8 @@ export function validar(entrada = {}) {
   for (const d of DEFINICIONES) {
     p[d.clave] = d.clave in entrada ? valorValido(d.clave, entrada[d.clave]) : d.defecto;
   }
-  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'velocidadAnimal', 'fuerza', 'tramo', 'giro']) {
+  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'velocidadAnimal', 'fuerza', 'tramo', 'giro',
+    'capacidadAnimal', 'umbralAnimal', 'reservaAnimal']) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
@@ -198,7 +205,7 @@ export function avisos(p) {
   const lista = [];
   const noche = p.ciclosPorDia / 2;
   const gastoMin = p.mantenimiento + p.costeCapacidad * p.capacidadInicialMin;
-  if (p.modoLuz === 'binaria' && p.ganancia <= 2 * p.mantenimiento) {
+  if (p.modoLuz !== 'elevacion' && p.ganancia <= 2 * p.mantenimiento) {
     lista.push('Con g ≤ 2 × el gasto por seguir vivo, ningún organismo inmóvil cubre su año: solo aguantan los que siguen al verano.');
   }
   if (p.capacidadInicialMax < noche * gastoMin) {

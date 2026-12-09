@@ -78,6 +78,8 @@ export function avanzar(mundo, nCiclos) {
   const D = p.ciclosPorDia;
   const g = p.ganancia;
   const porElevacion = p.modoLuz === 'elevacion';
+  const luzUniforme = p.modoLuz === 'uniforme';
+  const gMitad = g / 2;
   const gElev = (g * Math.PI) / 2;
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
@@ -177,6 +179,8 @@ export function avanzar(mundo, nCiclos) {
       let gan = 0;
       if (nv !== PLANTA) {
         // Los animales no reciben luz.
+      } else if (luzUniforme) {
+        gan = gMitad;
       } else if (porElevacion) {
         const senElev = senSen[f] + cosCos[f] * cosHora[cl];
         if (senElev > 0) gan = gElev * senElev;

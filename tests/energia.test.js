@@ -100,3 +100,11 @@ test('energía: modo elevación no ingresa cuando el sol está bajo el horizonte
   assert.equal(m.energia[i], 100);
   assert.equal(m.cont.ingreso, 0);
 });
+
+test('energía: luz uniforme da g/2 en cada ciclo, de día y de noche, en cualquier fila', () => {
+  for (const [fila, dia] of [[0, 267], [8, 0], [15, 89]]) {
+    const m = mundoMudo({ ganancia: 3, mantenimiento: 0, modoLuz: 'uniforme', diaInicial: dia });
+    const i = colocar(m, fila, 5, genes({ cap: 1e6 }), 10);
+    for (let c = 0; c < 7; c++) { avanzar(m, 1); cerca(m.energia[i], 10 + 1.5 * (c + 1)); }
+  }
+});
