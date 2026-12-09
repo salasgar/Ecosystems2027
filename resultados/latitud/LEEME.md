@@ -1,6 +1,6 @@
 # Genes por latitud, inclinación del eje y genes testigo de pago
 
-Simulaciones del 8 de diciembre de 2026 para tres preguntas:
+Simulaciones del 8 y el 9 de diciembre de 2026 para tres preguntas:
 
 1. ¿Cómo cambian los genes con la latitud?
 2. Si el eje está menos inclinado, ¿cuánta superficie deja de vaciarse en invierno?
@@ -17,14 +17,15 @@ cada año, agrupada en 16 bandas de 5,625° de |latitud| (norte y sur juntos).
 | `un-testigo-gratis_incl-23.44_semilla-1.json`, `-2`, `-3` | Modelo anterior, eje a 23,44°, tres semillas. |
 | `un-testigo-gratis_incl-15_semilla-1.json`, `incl-10`, `incl-5` | Modelo anterior con el eje a 15°, 10° y 5°. Una semilla. |
 | `testigos-de-pago_incl-23.44_semilla-1.json`, `incl-10` | Modelo nuevo, con los cuatro testigos pagando. Una semilla. |
+| `testigos-gratis_incl-23.44_semilla-1.json`, `incl-10` | Modelo nuevo, con los cuatro testigos gratis (`costeTestigos=no`). Una semilla. |
 | `*.log` | El seguimiento de cada simulación: población al acabar cada año. |
-| `resumen_un-testigo-gratis.txt`, `resumen_testigos-de-pago.txt` | Tablas por latitud de los años 51 a 60 y evolución de las medianas. |
+| `resumen_un-testigo-gratis.txt`, `resumen_testigos-gratis.txt`, `resumen_testigos-de-pago.txt` | Tablas por latitud de los años 51 a 60 y evolución de las medianas. |
 | `resumen.csv` | Lo mismo para hoja de cálculo: una fila por simulación, periodo y banda. |
 | `capacidad-necesaria.txt` | Cuenta sin simulación: capacidad que hace falta para pasar el año en cada latitud. |
 
 «Modelo anterior» es el del commit `fc3ee28`: un solo gen testigo, el de la velocidad, que
 no costaba nada. «Modelo nuevo» es el de la rama `testigos-con-coste`: un testigo por gen,
-y cada uno paga lo que paga su gen (parámetro `costeTestigos = si`).
+y cada uno paga lo que paga su gen (parámetro `costeTestigos = si`) o nada (`no`).
 
 Cada `.json` lleva la semilla, los parámetros cambiados, y por periodo de 10 años y banda:
 los cuartiles de cada gen y de cada testigo, el percentil 2 de la capacidad, la mediana de
@@ -38,6 +39,8 @@ Modelo nuevo, desde la raíz del repositorio:
 ```
 node herramientas/latitud.mjs --salida resultados/latitud/testigos-de-pago_incl-23.44_semilla-1.json --semilla 1 --anios 60
 node herramientas/latitud.mjs --salida resultados/latitud/testigos-de-pago_incl-10_semilla-1.json --semilla 1 --anios 60 inclinacion=10
+node herramientas/latitud.mjs --salida resultados/latitud/testigos-gratis_incl-23.44_semilla-1.json --semilla 1 --anios 60 costeTestigos=no
+node herramientas/latitud.mjs --salida resultados/latitud/testigos-gratis_incl-10_semilla-1.json --semilla 1 --anios 60 costeTestigos=no inclinacion=10
 ```
 
 Modelo anterior: `herramientas/latitud.mjs` funciona tal cual con el código de entonces.
@@ -67,7 +70,8 @@ modelo nuevo y de dos del anterior, y un año de una tercera). No se han repetid
 
 **Los archivos del modelo anterior no se pueden repetir con el modelo nuevo**, ni con
 `costeTestigos=no`: al nacer se sortean ahora más mutaciones y la secuencia de azar ya no
-es la misma. Debería salir lo mismo en promedio, pero no se ha comprobado.
+es la misma. En promedio sí sale lo mismo: es lo que miden las simulaciones con los cuatro
+testigos gratis (más abajo).
 
 ## Lo medido
 
@@ -86,17 +90,37 @@ de invierno de cada hemisferio.
 «Llena» es ocupación de 0,95 o más; «vacía», de 0,01 o menos. Entre las dos hay una o dos
 bandas a medias.
 
-**Testigos de pago frente al modelo anterior:**
+**Testigos gratis frente a testigos de pago.** Entre barras, las tres semillas del modelo
+anterior; lo demás es de una semilla.
 
-| | Un testigo gratis | Testigos de pago |
-|---|---|---|
-| Eje a 23,44°: ocupación en invierno a 39–45° | 0,74 / 0,81 / 0,82 | 0,33 |
-| Eje a 23,44°: ocupación en invierno a 45–51° | 0,11 / 0,21 / 0,25 | 0,01 |
-| Eje a 23,44°: capacidad máxima | 1 009 / 1 122 / 1 168 | 820 |
-| Eje a 10°: ocupación en invierno a 62–68° | 0,69 | 0,36 |
-| Eje a 10°: capacidad máxima | 855 | 706 |
+| | Un testigo gratis (modelo anterior) | Cuatro testigos gratis | Cuatro testigos de pago |
+|---|---|---|---|
+| Eje a 23,44°: ocupación en invierno a 39–45° | 0,74 / 0,81 / 0,82 | 0,80 | 0,33 |
+| Eje a 23,44°: ocupación en invierno a 45–51° | 0,11 / 0,21 / 0,25 | 0,19 | 0,01 |
+| Eje a 23,44°: capacidad máxima | 1 009 / 1 122 / 1 168 | 1 111 | 820 |
+| Eje a 23,44°: velocidad en el polo (84–90°) | 0,147 / 0,137 / 0,135 | 0,142 | 0,137 |
+| Eje a 10°: ocupación en invierno a 62–68° | 0,69 | 0,79 | 0,36 |
+| Eje a 10°: ocupación en invierno a 68–73° | 0,08 | 0,11 | 0,01 |
+| Eje a 10°: capacidad máxima | 855 | 972 | 706 |
 
-Los testigos se llevan el 5,5 % de la energía almacenada con el eje a 23,44° y el 4,7 % a 10°.
+Con el eje a 23,44°, el modelo nuevo con los cuatro testigos gratis cae dentro de lo que
+dan las tres semillas del modelo anterior. Con testigos de pago queda muy fuera. O sea:
+lo que encoge la zona habitada en invierno y rebaja la capacidad es que los testigos
+paguen, no que haya cuatro en vez de uno.
+
+Con el eje a 10° va en el mismo sentido, pero ahí hay una sola semilla de cada variante y
+las dos gratis difieren entre sí (0,69 y 0,79; 855 y 972) sin que se sepa cuánto de eso es
+azar.
+
+Los testigos de pago se llevan el 5,5 % de la energía almacenada con el eje a 23,44° y el
+4,7 % a 10°. El movimiento se lleva el 8,4 % y el 4,3 % con testigos de pago, y el 10,6 % y
+el 6,1 % con testigos gratis.
+
+**Los testigos gratis no se quedan quietos.** Sin coste solo los mueve la deriva, y en 60
+años se nota: la mediana del testigo de la capacidad empezó hacia 500 y acaba entre 312 y
+488 según la banda con el eje a 23,44°, y entre 504 y 963 con el eje a 10°. El de pago acaba
+entre 120 y 191 en las dos. Un gen que se separe de su testigo gratis menos que eso no
+demuestra nada.
 
 **Cada gen frente a su testigo de pago** (eje a 23,44°, medianas):
 
@@ -112,8 +136,9 @@ El testigo del umbral no paga nada, porque el umbral tampoco tiene coste propio.
 
 - Casi todo es de **una sola semilla**. Solo el modelo anterior a 23,44° tiene tres, y entre
   ellas la ocupación de las bandas del borde varía bastante (de 0,11 a 0,25 a 45–51°).
-- La comparación entre testigos gratis y de pago mezcla dos cambios: que paguen y que haya
-  cuatro en vez de uno. Para separarlos falta simular el modelo nuevo con `costeTestigos=no`.
+- Con testigos de pago solo hay una semilla por inclinación. La diferencia con los gratis a
+  23,44° es mucho mayor que lo que varían las tres semillas del modelo anterior, pero no se
+  sabe cuánto varía el propio modelo de pago de una semilla a otra.
 - Las bandas juntan los dos hemisferios. La mediana de la capacidad por hemisferio está en
   los `.json` (`capN`, `capS`) y en el CSV.
 - En las bandas que se vacían en invierno, las medianas son de los que estaban allí en las
