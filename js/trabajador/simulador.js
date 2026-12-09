@@ -201,7 +201,7 @@ const ACCIONES = {
     const cargado = cargarSimulacion(buffer);
     mundo = cargado.mundo;
     registro = cargado.registro;
-    anunciarMundo({ restaurada: true });
+    anunciarMundo({ restaurada: true, avisoCarga: cargado.aviso });
   },
 };
 

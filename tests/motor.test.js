@@ -50,11 +50,12 @@ for (const modoLuz of ['binaria', 'elevacion']) {
       const e0 = energiaTotal(m);
       avanzar(m, 4000);
       const c = m.cont;
-      const esperado = e0 + c.ingreso - c.gastoFijo - c.movimiento - c.reproduccion - c.recorteCria - c.energiaMuertos;
+      const esperado = e0 + c.ingreso - c.gastoFijo - c.movimiento - c.testigos - c.reproduccion - c.recorteCria - c.energiaMuertos;
       const escala = Math.max(Math.abs(e0), c.ingreso, c.gastoFijo, c.movimiento, c.reproduccion, 1);
       assert.ok(Math.abs(energiaTotal(m) - esperado) / escala < 1e-6,
         `final ${energiaTotal(m)} esperado ${esperado}`);
       assert.ok(c.ingreso > 0 && c.gastoFijo > 0);
+      assert.ok(c.testigos > 0, 'la población sembrada lleva testigos y los paga');
       assert.ok(c.pasos > 0);
     }
   });

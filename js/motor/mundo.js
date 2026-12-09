@@ -9,16 +9,29 @@ import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 export const CAMPOS_REALES = [
   'x', 'y',            // posición en coma flotante; la casilla es su redondeo
   'energia',           // reserva energética
-  'vel', 'cap', 'umbral', 'reserva', 'testigo', // genes
+  'vel', 'cap', 'umbral', 'reserva', // genes
+  'testigoVel', 'testigoCap', 'testigoUmbral', 'testigoReserva', // un gen testigo por cada gen
   'gastoFijo',         // derivado: mantenimiento + b·capacidad
   'kv3',               // derivado: k·velocidad³
   'pesoFijo',          // derivado: a·capacidad + c
+  'gastoTestigo',      // derivado: b·(testigo de la capacidad)
+  'kv3Testigo',        // derivado: k·(testigo de la velocidad)³
+  'pesoTestigo',       // derivado: a·(testigo de la capacidad)
   'candidato',         // próximo ciclo en que puede morir por azar
   'nacimiento',        // ciclo en que nació
   'yRef',              // posición y de su linaje en el último solsticio
   'movAcum',           // desplazamiento en y por saltos de su linaje desde entonces
 ];
 export const CAMPOS_ENTEROS = ['celda', 'fila', 'col'];
+
+/**
+ * Gen testigo de cada gen. Un testigo muta igual que su gen y paga los mismos
+ * costes de energía, pero no hace nada: ni mueve, ni almacena, ni decide
+ * cuándo reproducirse, ni da reserva a la cría.
+ */
+export const TESTIGO_DE = {
+  vel: 'testigoVel', cap: 'testigoCap', umbral: 'testigoUmbral', reserva: 'testigoReserva',
+};
 
 /** Partidas de la contabilidad de energía y contadores de sucesos. */
 export function contabilidadVacia() {
@@ -29,6 +42,7 @@ export function contabilidadVacia() {
     gastoFijo: 0,        // mantenimiento + capacidad
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
     movimiento: 0,       // coste de los saltos
+    testigos: 0,         // lo que cuestan los genes testigo (capacidad, salto y cría)
     reproduccion: 0,     // coste de reproducirse (sin contar lo que recibe la cría)
     recorteCria: 0,      // reserva dada que no cupo en la cría
     energiaMuertos: 0,   // energía que tenían al morir (negativa si fue por inanición)
@@ -81,6 +95,13 @@ export function derivar(mundo, i) {
   mundo.gastoFijo[i] = p.mantenimiento + p.costeCapacidad * mundo.cap[i];
   mundo.kv3[i] = p.costeMovimiento * v * v * v;
   mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + p.pesoBase;
+  // Los testigos pagan lo mismo que pagaría su gen con ese valor, salvo que
+  // `costeTestigos` los haga gratis.
+  const paga = p.costeTestigos === 'si' ? 1 : 0;
+  const tv = mundo.testigoVel[i];
+  mundo.gastoTestigo[i] = paga * p.costeCapacidad * mundo.testigoCap[i];
+  mundo.kv3Testigo[i] = paga * p.costeMovimiento * tv * tv * tv;
+  mundo.pesoTestigo[i] = paga * p.pesoCapacidad * mundo.testigoCap[i];
 }
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
@@ -120,8 +141,9 @@ export function alEmpezarDia(mundo, dia) {
 
 /**
  * Coloca un organismo nuevo en una casilla libre. `genes` = {vel, cap, umbral,
- * reserva, testigo}; `energia` se recorta a su capacidad. Devuelve su índice, o
- * -1 si la casilla está ocupada.
+ * reserva} y, si se quiere, sus testigos {testigoVel, testigoCap, testigoUmbral,
+ * testigoReserva}; un testigo que no se da vale 0 y no cuesta nada. `energia`
+ * se recorta a su capacidad. Devuelve su índice, o -1 si la casilla está ocupada.
  */
 export function colocar(mundo, fila, col, genes, energia) {
   const { n } = mundo;
@@ -138,7 +160,10 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.cap[i] = genes.cap;
   mundo.umbral[i] = genes.umbral;
   mundo.reserva[i] = genes.reserva;
-  mundo.testigo[i] = genes.testigo ?? genes.vel;
+  mundo.testigoVel[i] = genes.testigoVel ?? 0;
+  mundo.testigoCap[i] = genes.testigoCap ?? 0;
+  mundo.testigoUmbral[i] = genes.testigoUmbral ?? 0;
+  mundo.testigoReserva[i] = genes.testigoReserva ?? 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
   mundo.nacimiento[i] = mundo.t;
   mundo.yRef[i] = mundo.y[i];
@@ -168,9 +193,10 @@ export function anotarRastro(mundo, s) {
 
 /**
  * Población inicial: cada casilla se ocupa con probabilidad `densidadInicial`.
- * La velocidad (y el gen testigo) se sortean uniformes en su rango; los otros
- * genes, uniformes en escala logarítmica. Cada organismo empieza con la energía
- * de su umbral de reproducción (o su capacidad, si es menor).
+ * La velocidad se sortea uniforme en su rango; los otros genes, uniformes en
+ * escala logarítmica. Cada testigo se sortea aparte, igual que su gen y en el
+ * mismo rango. Cada organismo empieza con la energía de su umbral de
+ * reproducción (o su capacidad, si es menor).
  */
 export function sembrar(mundo) {
   const p = mundo.p;
@@ -185,7 +211,10 @@ export function sembrar(mundo) {
         cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
         umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
         reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
-        testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        testigoCap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
+        testigoUmbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
+        testigoReserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
       };
       colocar(mundo, f, c, genes, genes.umbral);
     }
@@ -230,6 +259,9 @@ export function comprobarInvariantes(mundo) {
     if (mundo.energia[i] < 0) fallos.push(`organismo ${i}: energía negativa`);
     if (mundo.energia[i] > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: energía por encima de su capacidad`);
     if (mundo.vel[i] < 0) fallos.push(`organismo ${i}: velocidad negativa`);
+    for (const t of Object.values(TESTIGO_DE)) {
+      if (mundo[t][i] < 0) fallos.push(`organismo ${i}: ${t} negativo`);
+    }
   }
   return fallos;
 }
@@ -257,7 +289,10 @@ export function cambiarParametros(mundo, cambios, definiciones) {
 }
 
 /** Magnitudes que se pueden pintar en el mapa. */
-export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad'];
+export const MODOS_DE_CAMPO = [
+  'vel', 'cap', 'llenado', 'umbral', 'reserva',
+  'testigoVel', 'testigoCap', 'testigoUmbral', 'testigoReserva', 'edad',
+];
 
 /**
  * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
@@ -286,7 +321,9 @@ export function organismoEn(mundo, celda) {
     fila: mundo.fila[i], col: mundo.col[i],
     energia: mundo.energia[i],
     vel: mundo.vel[i], cap: mundo.cap[i], umbral: mundo.umbral[i],
-    reserva: mundo.reserva[i], testigo: mundo.testigo[i],
+    reserva: mundo.reserva[i],
+    testigoVel: mundo.testigoVel[i], testigoCap: mundo.testigoCap[i],
+    testigoUmbral: mundo.testigoUmbral[i], testigoReserva: mundo.testigoReserva[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
   };

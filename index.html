@@ -56,7 +56,10 @@
               <option value="llenado">Reserva (energía / capacidad)</option>
               <option value="umbral">Umbral de reproducción</option>
               <option value="reserva">Reserva al nacer</option>
-              <option value="testigo">Gen testigo</option>
+              <option value="testigoVel">Testigo de la velocidad</option>
+              <option value="testigoCap">Testigo de la capacidad</option>
+              <option value="testigoUmbral">Testigo del umbral</option>
+              <option value="testigoReserva">Testigo de la reserva al nacer</option>
               <option value="edad">Edad</option>
             </select>
           </label>
@@ -79,12 +82,15 @@
         </div>
 
         <div class="hoja" data-hoja="genes" hidden>
-          <p class="nota">Cada columna es el reparto de la población en ese momento. El gen testigo no hace nada: si un gen se mueve igual que él, es deriva y no selección.</p>
+          <p class="nota">Cada columna es el reparto de la población en ese momento. Debajo de cada gen va su testigo, que muta igual y paga los mismos costes pero no hace nada: lo que el gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta ni a la deriva. El umbral no cuesta nada, así que su testigo solo deriva.</p>
           <canvas class="grafica" id="g-gen-vel"></canvas>
-          <canvas class="grafica" id="g-gen-testigo"></canvas>
+          <canvas class="grafica" id="g-gen-testigoVel"></canvas>
           <canvas class="grafica" id="g-gen-cap"></canvas>
+          <canvas class="grafica" id="g-gen-testigoCap"></canvas>
           <canvas class="grafica" id="g-gen-umbral"></canvas>
+          <canvas class="grafica" id="g-gen-testigoUmbral"></canvas>
           <canvas class="grafica" id="g-gen-reserva"></canvas>
+          <canvas class="grafica" id="g-gen-testigoReserva"></canvas>
         </div>
 
         <div class="hoja" data-hoja="latitud" hidden>
@@ -128,6 +134,7 @@
       <h2>Parámetros</h2>
       <ul class="avisos" id="avisos" hidden></ul>
       <p class="nota error" id="mensaje-error" role="status" hidden></p>
+      <p class="nota" id="mensaje-carga" role="status" hidden></p>
       <div class="fila-semilla">
         <label>Semilla <input type="number" id="i-semilla" value="1" min="0" step="1"></label>
         <button id="b-reiniciar" type="button" class="principal">Reiniciar</button>

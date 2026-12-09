@@ -77,6 +77,9 @@ trabajador.onmessage = ({ data }) => {
         guardar('parametros', parametros);
         $('i-semilla').value = data.semilla;
       }
+      // Aviso de que el archivo cargado era de una versión anterior; se quita al reiniciar.
+      $('mensaje-carga').textContent = data.avisoCarga || '';
+      $('mensaje-carga').hidden = !data.avisoCarga;
       mapa.configurar(data.columnas, data.filas);
       bufer = null;
       esperandoFotograma = false;
@@ -200,7 +203,7 @@ function mostrarFicha({ celda, datos }) {
   const latitud = 90 - ((fila + 0.5) * 180) / enMundo.filas;
   const lugar = `Fila ${fila}, columna ${celda % n} (latitud ${cifras(latitud, 2)}°)`;
   $('ficha').textContent = datos
-    ? `${lugar}: velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días`
+    ? `${lugar}: velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · testigos ${cifras(datos.testigoVel)} / ${cifras(datos.testigoCap)} / ${cifras(datos.testigoUmbral)} / ${cifras(datos.testigoReserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -271,7 +274,7 @@ function dibujarPestana() {
   }
 
   if (pestana === 'genes' && esc && s.genes) {
-    const medianas = { vel: 'velMediana', cap: 'capMediana', umbral: 'umbralMediana', reserva: 'reservaMediana', testigo: 'testigoMediana' };
+    const medianas = Object.fromEntries(GENES.map((g) => [g.clave, `${g.clave}Mediana`]));
     for (const gen of GENES) {
       const serie = s.genes[gen.clave];
       // El histograma viene de menor a mayor; el mapa quiere el mayor arriba.
@@ -352,9 +355,9 @@ function dibujarPestana() {
       x,
       series: [
         { nombre: 'Velocidad (media)', y: e('velMedia') },
-        { nombre: 'Gen testigo (media)', y: e('testigoMedia'), discontinua: true },
+        { nombre: 'Su gen testigo (media)', y: e('testigoVelMedia'), discontinua: true },
       ],
-      etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente al gen testigo',
+      etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente a su gen testigo',
     });
     dibujarLineas($('g-mig-fracciones'), {
       x,
@@ -375,6 +378,7 @@ function dibujarPestana() {
         { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
         { nombre: 'Moverse', y: e('movimiento') },
         { nombre: 'Reproducirse', y: e('reproduccion') },
+        { nombre: 'Genes testigo', y: e('gastoTestigos') },
         { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria') },
         { nombre: 'Luz que no cupo (reserva llena)', y: e('desperdicio') },
       ],

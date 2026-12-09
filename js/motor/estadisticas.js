@@ -10,14 +10,19 @@ export const INTERVALOS = 44;
 /**
  * Genes y la escala (logarítmica) de su histograma. Lo que cae fuera se cuenta
  * en el intervalo extremo: en la velocidad, el de abajo recoge a los inmóviles.
+ * Cada testigo usa la escala de su gen (`testigoDe`), para compararlos a ojo.
  */
 export const GENES = [
   { clave: 'vel', nombre: 'Velocidad', min: 1e-3, max: 3 },
   { clave: 'cap', nombre: 'Capacidad de almacenamiento', min: 10, max: 1e5 },
   { clave: 'umbral', nombre: 'Umbral de reproducción', min: 10, max: 1e5 },
   { clave: 'reserva', nombre: 'Reserva al nacer', min: 1, max: 1e4 },
-  { clave: 'testigo', nombre: 'Gen testigo (sin efecto)', min: 1e-3, max: 3 },
+  { clave: 'testigoVel', nombre: 'Testigo de la velocidad', min: 1e-3, max: 3, testigoDe: 'vel' },
+  { clave: 'testigoCap', nombre: 'Testigo de la capacidad', min: 10, max: 1e5, testigoDe: 'cap' },
+  { clave: 'testigoUmbral', nombre: 'Testigo del umbral', min: 10, max: 1e5, testigoDe: 'umbral' },
+  { clave: 'testigoReserva', nombre: 'Testigo de la reserva al nacer', min: 1, max: 1e4, testigoDe: 'reserva' },
 ];
+const GEN = Object.fromEntries(GENES.map((g, k) => [g.clave, k]));
 
 /** Canales de la serie de escalares, en orden. */
 export const ESCALARES = [
@@ -32,13 +37,15 @@ export const ESCALARES = [
   'desplTotal',       // desplazamiento medio de los linajes desde el solsticio (grados hacia el norte)
   'desplSaltos',      // la parte de ese desplazamiento debida a saltos
   'velMedia', 'velMediana', 'capMediana', 'umbralMediana', 'reservaMediana',
-  'testigoMedia', 'testigoMediana',
+  'testigoVelMedia', 'testigoVelMediana',
+  'testigoCapMediana', 'testigoUmbralMediana', 'testigoReservaMediana',
   'inmoviles',        // fracción con velocidad exactamente 0
   'casiInmoviles',    // fracción con velocidad menor que 0,01
   'llenado',          // media de energía / capacidad
   // Presupuesto de energía, por organismo y ciclo:
   'ingreso', 'desperdicio', 'gastoBase', 'gastoCapacidad', 'movimiento',
   'reproduccion', 'recorteCria', 'energiaMuertos',
+  'gastoTestigos',    // lo que cuestan los genes testigo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -141,7 +148,7 @@ export class Registro {
       this.hist2d[cx * LADO_2D + fy]++;
 
       sumaVel += v;
-      sumaTestigo += mundo.testigo[i];
+      sumaTestigo += mundo.testigoVel[i];
       sumaLlenado += mundo.energia[i] / C;
       sumaFila += mundo.fila[i];
       sumaDespl += mundo.y[i] - mundo.yRef[i];
@@ -174,12 +181,10 @@ export class Registro {
     esc[IDX.desplTotal] = sinPoblacion * (-sumaDespl / N) * gradosPorFila;
     esc[IDX.desplSaltos] = sinPoblacion * (-sumaSaltos / N) * gradosPorFila;
     esc[IDX.velMedia] = sinPoblacion * (sumaVel / N);
-    esc[IDX.velMediana] = cuantil(this._hist[0], 0.5, GENES[0]);
-    esc[IDX.capMediana] = cuantil(this._hist[1], 0.5, GENES[1]);
-    esc[IDX.umbralMediana] = cuantil(this._hist[2], 0.5, GENES[2]);
-    esc[IDX.reservaMediana] = cuantil(this._hist[3], 0.5, GENES[3]);
-    esc[IDX.testigoMedia] = sinPoblacion * (sumaTestigo / N);
-    esc[IDX.testigoMediana] = cuantil(this._hist[4], 0.5, GENES[4]);
+    // Las medianas salen del histograma: lo que cae fuera de su escala se lee
+    // como el extremo (un testigo que se hunde por debajo del mínimo, como ese mínimo).
+    for (const g of GENES) esc[IDX[`${g.clave}Mediana`]] = cuantil(this._hist[GEN[g.clave]], 0.5, g);
+    esc[IDX.testigoVelMedia] = sinPoblacion * (sumaTestigo / N);
     esc[IDX.inmoviles] = sinPoblacion * (ceros / N);
     esc[IDX.casiInmoviles] = sinPoblacion * (casiCeros / N);
     esc[IDX.llenado] = sinPoblacion * (sumaLlenado / N);
@@ -191,6 +196,7 @@ export class Registro {
     esc[IDX.reproduccion] = porPaso('reproduccion');
     esc[IDX.recorteCria] = porPaso('recorteCria');
     esc[IDX.energiaMuertos] = porPaso('energiaMuertos');
+    esc[IDX.gastoTestigos] = porPaso('testigos');
     this.contAnterior = { ...c };
 
     // --- A las series.

@@ -59,10 +59,38 @@ Genes (constantes durante su vida):
 | capacidad `C` | tope de su reserva |
 | umbral | se reproduce cuando `E` lo supera |
 | reserva al nacer | energía que da a cada cría |
-| testigo | nada: es un gen de control |
 
-El gen testigo muta igual que la velocidad pero no interviene en nada. Si la velocidad
-cambia igual que él, es deriva; si se separan, es selección.
+### Genes testigo
+
+Cada gen tiene un **gen testigo**: muta igual que él y paga los mismos costes de energía,
+pero no hace nada. Son genes de control.
+
+| Testigo de | Qué paga | Qué no hace |
+|---|---|---|
+| la velocidad `v'` | cada ciclo, el coste de un salto de tamaño `v'` | no mueve al organismo |
+| la capacidad `C'` | cada ciclo, `costeCapacidad · C'`, y pesa `pesoCapacidad · C'` en los saltos | no deja almacenar más |
+| el umbral | nada, porque el umbral tampoco cuesta | no decide cuándo se reproduce |
+| la reserva al nacer `r'` | en cada nacimiento, `costeCriaProporcional · r'` | no da nada a la cría |
+
+La regla es una sola: cada término del modelo en el que un gen aparece multiplicado por un
+parámetro de coste se repite con su testigo. La reserva que recibe la cría no es un coste
+sino un traspaso, y el testigo no lo repite.
+
+Cómo se leen: un testigo sufre la misma deriva que su gen y la misma selección en contra
+por lo que cuesta. Lo que el gen se separe de su testigo se debe a lo que el gen hace. El
+testigo del umbral, que no cuesta nada, solo deriva.
+
+Los testigos no salen gratis para la población: lo que gastan se resta de la energía de
+cada organismo (partida `testigos` de la contabilidad). Por eso su coste se puede quitar con
+el parámetro `costeTestigos`:
+
+- `si` (por defecto): pagan como se ha dicho.
+- `no`: no pagan nada. Entonces solo derivan, como controles neutros, y el resto del modelo
+  queda exactamente como si no existieran. En las fórmulas de abajo, `v'`, `C'` y `r'` valen 0.
+
+Son dos preguntas distintas. Con testigos gratis, un gen que se separa de su testigo está
+bajo selección y no a la deriva. Con testigos de pago, un gen que se mantiene por encima de
+su testigo da un beneficio que compensa lo que cuesta.
 
 ## Un ciclo de reloj
 
@@ -74,9 +102,10 @@ en el ciclo en que nacen.
 El turno de un organismo, en este orden:
 
 1. **Luz.** Si tiene luz, `E` aumenta en la ganancia del ciclo, sin pasar de `C`.
-2. **Gasto fijo.** `E` disminuye en `mantenimiento + costeCapacidad · C`.
-3. **Coste del salto.** Si `v > 0`, `E` disminuye en `costeMovimiento · v³ · peso²`, con
-   `peso = E + pesoCapacidad · C + pesoBase` (la `E` ya actualizada).
+2. **Gasto fijo.** `E` disminuye en `mantenimiento + costeCapacidad · (C + C')`.
+3. **Coste del salto.** Si `v > 0` o `v' > 0`, `E` disminuye en
+   `costeMovimiento · (v³ + v'³) · peso²`, con
+   `peso = E + pesoCapacidad · (C + C') + pesoBase` (la `E` ya actualizada).
 4. **Inanición.** Si `E < 0`, muere.
 5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de
    casillas ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5). Un
@@ -86,10 +115,10 @@ El turno de un organismo, en este orden:
    - Si cae en otra casilla y está libre, se cambia.
    - Si está ocupada, o se sale por un polo, se queda donde estaba. El coste ya está pagado.
 7. **Reproducción.** Si `E > umbral` y además
-   `E ≥ reserva + costeCriaFijo + costeCriaProporcional · reserva`, sondea una casilla al azar
-   del cuadrado de radio `radioCria` a su alrededor (las 8 vecinas si el radio es 1).
-   - Si está libre, nace ahí una cría. El progenitor pierde la reserva dada más el coste; la
-     cría recibe la reserva dada, recortada a su propia capacidad.
+   `E ≥ reserva + costeCriaFijo + costeCriaProporcional · (reserva + r')`, sondea una casilla
+   al azar del cuadrado de radio `radioCria` a su alrededor (las 8 vecinas si el radio es 1).
+   - Si está libre, nace ahí una cría. El progenitor pierde la reserva dada más el coste,
+     incluido el del testigo; la cría recibe la reserva dada, recortada a su propia capacidad.
    - Si está ocupada o fuera del tablero, no pasa nada ni se cobra nada.
    - Como mucho una cría por ciclo.
 
@@ -97,14 +126,16 @@ El turno de un organismo, en este orden:
 
 Los genes de la cría son los del progenitor con una pequeña variación:
 
-- velocidad y testigo: se les suma `sigmaVelocidad · N(0,1)`; si el resultado es negativo,
-  queda en 0. Así el 0 se puede alcanzar y abandonar.
+- velocidad: se le suma `sigmaVelocidad · N(0,1)`; si el resultado es negativo, queda en 0.
+  Así el 0 se puede alcanzar y abandonar.
 - capacidad, umbral y reserva al nacer: se multiplican por `e^(sigmaLog · N(0,1))`.
+- cada testigo muta igual que su gen, con un número al azar distinto.
 
 ## Población inicial
 
-Cada casilla se ocupa con probabilidad `densidadInicial`. La velocidad y el testigo se
-sortean uniformes en su rango; los otros tres genes, uniformes en escala logarítmica. Cada
+Cada casilla se ocupa con probabilidad `densidadInicial`. La velocidad se sortea uniforme
+en su rango; los otros tres genes, uniformes en escala logarítmica. Cada testigo se sortea
+aparte, igual que su gen y en el mismo rango. Cada
 organismo empieza con una energía igual a su umbral (o a su capacidad, si es menor).
 
 ## Detalles de implementación que afectan a los resultados
@@ -127,13 +158,17 @@ organismo empieza con una energía igual a su umbral (o a su capacidad, si es me
 `mundo.cont` acumula cada partida. Siempre se cumple:
 
 ```
-energía total = energía inicial + ingreso − gastoFijo − movimiento
+energía total = energía inicial + ingreso − gastoFijo − movimiento − testigos
                 − reproduccion − recorteCria − energiaMuertos
 ```
 
 - `ingreso`: luz realmente almacenada. `desperdicio`: luz que no cupo.
 - `gastoFijo`: mantenimiento más capacidad. `gastoCapacidad`: la parte debida a la capacidad.
-- `reproduccion`: el coste de reproducirse, sin contar lo que recibe la cría.
+- `movimiento`: lo que costarían los saltos si no hubiera testigos.
+- `testigos`: todo lo que se paga por los genes testigo: el gasto del de la capacidad, el
+  salto del de la velocidad, el sobrecoste de los saltos por el peso del de la capacidad y
+  la parte del de la reserva en cada nacimiento.
+- `reproduccion`: el coste de reproducirse, sin contar lo que recibe la cría ni el testigo.
 - `recorteCria`: reserva dada que no cupo en la cría.
 - `energiaMuertos`: la energía que tenía cada organismo al morir (negativa en la inanición).
 

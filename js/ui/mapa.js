@@ -18,7 +18,10 @@ export const ESCALAS = {
   llenado: { nombre: 'Reserva (energía / capacidad)', min: 0, max: 1, log: false, paleta: 'secuencial' },
   umbral: { nombre: 'Umbral de reproducción', min: 30, max: 3000, log: true, paleta: 'secuencial' },
   reserva: { nombre: 'Reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
-  testigo: { nombre: 'Gen testigo', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
+  testigoVel: { nombre: 'Testigo de la velocidad', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
+  testigoCap: { nombre: 'Testigo de la capacidad', min: 30, max: 30000, log: true, paleta: 'secuencial' },
+  testigoUmbral: { nombre: 'Testigo del umbral', min: 30, max: 3000, log: true, paleta: 'secuencial' },
+  testigoReserva: { nombre: 'Testigo de la reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
 };
 

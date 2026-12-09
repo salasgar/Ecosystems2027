@@ -6,6 +6,8 @@
 //   1. ingreso de luz (con tope en su capacidad)
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v³·peso², con el peso ya actualizado)
+//      En 2, 3 y 7 cada gen testigo paga lo mismo que pagaría su gen con ese
+//      valor, sin hacer nada a cambio; va a la partida `testigos`.
 //   4. muere si la reserva queda por debajo de 0
 //   5. muerte al azar: probabilidad μ·(vecinas ocupadas)
 //   6. salto a ciegas
@@ -58,7 +60,8 @@ export function avanzar(mundo, nCiclos) {
   const n = mundo.n;
   const m = mundo.m;
   const {
-    x, y, energia, vel, cap, umbral, reserva, testigo, gastoFijo, kv3, pesoFijo,
+    x, y, energia, vel, cap, umbral, reserva, gastoFijo, kv3, pesoFijo,
+    testigoVel, testigoCap, testigoUmbral, testigoReserva, gastoTestigo, kv3Testigo, pesoTestigo,
     candidato, nacimiento, yRef, movAcum, celda, fila, col, rejilla, muertos,
     semiancho, senSen, cosCos, distCol, cosHora, cont,
   } = mundo;
@@ -77,6 +80,12 @@ export function avanzar(mundo, nCiclos) {
   const cPeso = p.pesoBase;
   const costeFijo = p.costeCriaFijo;
   const costeProp = p.costeCriaProporcional;
+  // Costes de los genes testigo: los de su gen, o 0 si son gratis.
+  const pagan = p.costeTestigos === 'si';
+  const bCapT = pagan ? bCap : 0;
+  const kMovT = pagan ? kMov : 0;
+  const aPesoT = pagan ? aPeso : 0;
+  const costePropT = pagan ? costeProp : 0;
   const { df: vecDf, dc: vecDc, total: nVecinas } = vecindad(p.radioCria);
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
@@ -95,7 +104,7 @@ export function avanzar(mundo, nCiclos) {
 
   // Contabilidad en variables locales.
   let cPasos = 0, cIngreso = 0, cDesperdicio = 0, cGastoFijo = 0, cGastoCap = 0;
-  let cMovimiento = 0, cReproduccion = 0, cRecorte = 0, cEnergiaMuertos = 0;
+  let cMovimiento = 0, cReproduccion = 0, cRecorte = 0, cEnergiaMuertos = 0, cTestigos = 0;
   let cNacimientos = 0, cInanicion = 0, cAzar = 0;
   let cSaltos = 0, cIntentados = 0, cLogrados = 0;
 
@@ -154,19 +163,27 @@ export function avanzar(mundo, nCiclos) {
         }
       }
 
-      // 2. Gasto fijo.
+      // 2. Gasto fijo: el suyo y el del testigo de la capacidad.
       const gf = gastoFijo[i];
-      E -= gf;
+      const gt = gastoTestigo[i];
+      E -= gf + gt;
       cGastoFijo += gf;
       cGastoCap += gf - mant;
+      cTestigos += gt;
 
-      // 3. Coste del salto.
+      // 3. Coste del salto. El testigo de la velocidad paga como si saltara, y
+      //    el de la capacidad pesa como ella. A `movimiento` va lo que costaría
+      //    el salto sin testigos; el resto, a `testigos`.
       const k3 = kv3[i];
-      if (k3 > 0) {
+      const k3t = kv3Testigo[i];
+      if (k3 > 0 || k3t > 0) {
         const peso = E + pesoFijo[i];
-        const coste = k3 * peso * peso;
+        const pesoTotal = peso + pesoTestigo[i];
+        const propio = k3 * peso * peso;
+        const coste = (k3 + k3t) * pesoTotal * pesoTotal;
         E -= coste;
-        cMovimiento += coste;
+        cMovimiento += propio;
+        cTestigos += coste - propio;
       }
 
       let vivo = true;
@@ -262,7 +279,9 @@ export function avanzar(mundo, nCiclos) {
         if (E > umbral[i]) {
           const dada = reserva[i];
           const coste = costeFijo + costeProp * dada;
-          if (E >= dada + coste) {
+          // El testigo de la reserva paga el coste proporcional, pero no da nada a la cría.
+          const costeT = costePropT * testigoReserva[i];
+          if (E >= dada + coste + costeT) {
             // Se sondea una casilla al azar del cuadrado de radio R.
             tt = (((ra + rb) | 0) + rd) | 0;
             rd = (rd + 1) | 0;
@@ -288,9 +307,14 @@ export function avanzar(mundo, nCiclos) {
                 dosNormales(est);
                 const hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
                 const hReserva = dada * Math.exp(sigmaLog * Z[1]);
+                // Cada testigo muta igual que su gen.
                 dosNormales(est);
-                let hTestigo = testigo[i] + sigmaV * Z[0];
-                if (hTestigo < 0) hTestigo = 0;
+                let hTVel = testigoVel[i] + sigmaV * Z[0];
+                if (hTVel < 0) hTVel = 0;
+                const hTCap = testigoCap[i] * Math.exp(sigmaLog * Z[1]);
+                dosNormales(est);
+                const hTUmbral = testigoUmbral[i] * Math.exp(sigmaLog * Z[0]);
+                const hTReserva = testigoReserva[i] * Math.exp(sigmaLog * Z[1]);
                 const hE = dada > hC ? hC : dada;
                 const hx = hc + entero32(est) / DOS32 - 0.5;
                 const hy = hf + entero32(est) / DOS32 - 0.5;
@@ -308,18 +332,25 @@ export function avanzar(mundo, nCiclos) {
                 cap[j] = hC;
                 umbral[j] = hUmbral;
                 reserva[j] = hReserva;
-                testigo[j] = hTestigo;
+                testigoVel[j] = hTVel;
+                testigoCap[j] = hTCap;
+                testigoUmbral[j] = hTUmbral;
+                testigoReserva[j] = hTReserva;
                 gastoFijo[j] = mant + bCap * hC;
                 kv3[j] = kMov * hv * hv * hv;
                 pesoFijo[j] = aPeso * hC + cPeso;
+                gastoTestigo[j] = bCapT * hTCap;
+                kv3Testigo[j] = kMovT * hTVel * hTVel * hTVel;
+                pesoTestigo[j] = aPesoT * hTCap;
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
                 movAcum[j] = movAcum[i];
                 if (rastro !== null) rastro.copyWithin(j * largoRastro, i * largoRastro, (i + 1) * largoRastro);
 
-                E -= dada + coste;
+                E -= dada + coste + costeT;
                 cReproduccion += coste;
+                cTestigos += costeT;
                 cRecorte += dada - hE;
                 cNacimientos++;
               }
@@ -342,8 +373,12 @@ export function avanzar(mundo, nCiclos) {
         const u = N - 1;
         x[hueco] = x[u]; y[hueco] = y[u]; energia[hueco] = energia[u];
         vel[hueco] = vel[u]; cap[hueco] = cap[u]; umbral[hueco] = umbral[u];
-        reserva[hueco] = reserva[u]; testigo[hueco] = testigo[u];
+        reserva[hueco] = reserva[u];
+        testigoVel[hueco] = testigoVel[u]; testigoCap[hueco] = testigoCap[u];
+        testigoUmbral[hueco] = testigoUmbral[u]; testigoReserva[hueco] = testigoReserva[u];
         gastoFijo[hueco] = gastoFijo[u]; kv3[hueco] = kv3[u]; pesoFijo[hueco] = pesoFijo[u];
+        gastoTestigo[hueco] = gastoTestigo[u]; kv3Testigo[hueco] = kv3Testigo[u];
+        pesoTestigo[hueco] = pesoTestigo[u];
         candidato[hueco] = candidato[u]; nacimiento[hueco] = nacimiento[u];
         yRef[hueco] = yRef[u]; movAcum[hueco] = movAcum[u];
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
@@ -367,6 +402,7 @@ export function avanzar(mundo, nCiclos) {
   cont.gastoFijo += cGastoFijo;
   cont.gastoCapacidad += cGastoCap;
   cont.movimiento += cMovimiento;
+  cont.testigos += cTestigos;
   cont.reproduccion += cReproduccion;
   cont.recorteCria += cRecorte;
   cont.energiaMuertos += cEnergiaMuertos;

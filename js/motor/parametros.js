@@ -40,6 +40,9 @@ export const DEFINICIONES = [
     ayuda: 'Unidades de energía por ciclo de reloj.' },
   { clave: 'costeCapacidad', grupo: 'energia', nombre: 'Gasto por unidad de capacidad (b)', defecto: 2e-5, min: 0, max: 10, cambio: 'derivados',
     ayuda: 'Gasto extra por ciclo, proporcional a la capacidad de almacenamiento.' },
+  { clave: 'costeTestigos', grupo: 'energia', nombre: 'Genes testigo', defecto: 'si', cambio: 'derivados',
+    opciones: [['si', 'Pagan lo mismo que su gen'], ['no', 'Gratis']],
+    ayuda: 'Con coste, lo que un gen se separe de su testigo se debe a lo que el gen hace. Gratis, los testigos solo derivan y no le quitan energía a nadie.' },
 
   // --- Desplazamiento
   { clave: 'costeMovimiento', grupo: 'movimiento', nombre: 'Coste del salto (k)', defecto: 5e-4, min: 0, max: 1000, cambio: 'derivados',
@@ -57,7 +60,7 @@ export const DEFINICIONES = [
   { clave: 'radioCria', grupo: 'reproduccion', nombre: 'Radio de nacimiento (casillas)', defecto: 1, min: 1, max: 50, entero: true, cambio: 'nada',
     ayuda: 'La cría nace en una casilla libre a esta distancia como mucho. Con 1 son las 8 vecinas.' },
   { clave: 'sigmaVelocidad', grupo: 'reproduccion', nombre: 'Mutación de la velocidad (σ)', defecto: 0.03, min: 0, max: 10, cambio: 'nada',
-    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. El gen testigo muta igual.' },
+    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. Su gen testigo muta igual.' },
   { clave: 'sigmaLog', grupo: 'reproduccion', nombre: 'Mutación de los otros genes (σ logarítmica)', defecto: 0.1, min: 0, max: 5, cambio: 'nada',
     ayuda: 'Capacidad, umbral y reserva al nacer se multiplican por e elevado a una normal de esta desviación.' },
 
