@@ -1,0 +1,8 @@
+{"columnas":128,"filas":64,"cadenaTrofica":"si","modoLuz":"uniforme","inclinacion":0,"rebotePolos":"si",
+ "mantenimiento":0.4,"densidadInicial":0.5,"densidadHerbivoros":0.02,"densidadCarnivoros":0,
+ "fraccionHerederosAnimales":0.25,"fraccionTramosAnimales":0.25,"fraccionGiroAnimales":0.25,
+ "velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":0.2,
+ "capacidadAnimalInicialMin":100,"capacidadAnimalInicialMax":600,
+ "umbralAnimalInicialMin":50,"umbralAnimalInicialMax":1000,
+ "reservaAnimalInicialMin":20,"reservaAnimalInicialMax":300,
+ "eficienciaHerbivoro":0.5,"diasArranque":30,"minimoArranque":10}

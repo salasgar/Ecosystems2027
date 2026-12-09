@@ -21,6 +21,7 @@ export function estadoDeMundo(mundo) {
     t: mundo.t,
     N: mundo.N,
     diaVisto: mundo.diaVisto,
+    finArranque: mundo.finArranque.slice(),
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     campos: {},
@@ -36,6 +37,7 @@ export function mundoDeEstado(e) {
   mundo.t = e.t;
   mundo.N = e.N;
   mundo.diaVisto = e.diaVisto;
+  if (e.finArranque) mundo.finArranque = e.finArranque.slice(); // no lo traen los archivos anteriores
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:

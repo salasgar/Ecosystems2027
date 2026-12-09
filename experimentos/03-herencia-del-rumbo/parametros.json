@@ -70,6 +70,8 @@
     "reservaAnimalInicialMin": 30,
     "reservaAnimalInicialMax": 150,
     "fuerzaInicialMin": 0,
-    "fuerzaInicialMax": 3
+    "fuerzaInicialMax": 3,
+    "diasArranque": 0,
+    "minimoArranque": 10
   }
 }

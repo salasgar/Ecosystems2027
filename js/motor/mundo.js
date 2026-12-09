@@ -77,6 +77,7 @@ export function contabilidadVacia() {
     ataque: 0,           // coste de los intentos de caza
     semillasPerdidas: 0, // reserva de las semillas que cayeron en mal sitio
     introducido: 0,      // energía de los organismos añadidos con la simulación en marcha
+    repuestos: 0,        // animales añadidos por la reposición del arranque
     plantasComidas: 0,
     ataques: 0,          // intentos de caza
     cazas: 0,            // intentos con éxito
@@ -113,6 +114,8 @@ export function crearMundo(parametros, semilla = 1) {
     diaVisto: -1,      // último día cuyos sucesos (solsticios) se han atendido
     declinacion: 0,
     cont: contabilidadVacia(),
+    // Reposición del arranque: ciclo hasta el que se repone cada nivel (-1: nunca).
+    finArranque: [-1, -1, -1],
     // Rastro de linaje (opcional, para análisis): ver activarRastro.
     rastro: null,
     rastroLargo: 0,
@@ -328,50 +331,59 @@ function sembrarCadena(mundo, entre, entreLog) {
   return mundo.N;
 }
 
-/** Animales nuevos en casillas libres de la capa animal. Devuelve cuántos y su energía. */
-function sembrarAnimales(mundo, nivel, densidad) {
+/**
+ * Genes de un animal nuevo, sorteados en los rangos iniciales de los parámetros.
+ * Sin `especie`, la modalidad de movimiento se sortea con las fracciones de los
+ * parámetros; con ella, es esa. Los sorteos van en el mismo orden en los dos casos.
+ */
+function genesAnimal(mundo, nivel, especie) {
   const p = mundo.p;
   const s = mundo.azar;
   const entre = (a, b) => a + (b - a) * uniforme(s);
   const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  const genes = {
+    vel: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
+    cap: entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax),
+    umbral: entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax),
+    reserva: entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax),
+    testigo: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
+    nivel,
+    especie: ERRANTE,
+  };
+  if (especie === undefined) {
+    const u = uniforme(s);
+    const fH = p.fraccionHerederosAnimales;
+    const fT = fH + p.fraccionTramosAnimales;
+    const fG = fT + p.fraccionGiroAnimales;
+    especie = u < fH ? HEREDERO : u < fT ? POR_TRAMOS : u < fG ? CON_GIRO : ERRANTE;
+  }
+  if (especie !== ERRANTE) {
+    genes.rumbo = 2 * Math.PI * uniforme(s);
+    genes.especie = especie;
+    if (especie === HEREDERO) genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
+    else if (especie === POR_TRAMOS) genes.tramo = entreLog(p.tramoInicialMin, p.tramoInicialMax);
+    else genes.giro = entre(p.giroInicialMin, p.giroInicialMax);
+  }
+  if (nivel === CARNIVORO) genes.fuerza = entre(p.fuerzaInicialMin, p.fuerzaInicialMax);
+  return genes;
+}
+
+/** Animales nuevos en casillas libres de la capa animal. Devuelve cuántos y su energía. */
+function sembrarAnimales(mundo, nivel, densidad) {
+  const s = mundo.azar;
   let cuantos = 0;
   let energia = 0;
   if (!(densidad > 0)) return { cuantos, energia };
   for (let f = 0; f < mundo.m; f++) {
     for (let c = 0; c < mundo.n; c++) {
       if (mundo.rejillaAnimal[f * mundo.n + c] !== -1 || uniforme(s) >= densidad) continue;
-      const genes = {
-        vel: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
-        cap: entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax),
-        umbral: entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax),
-        reserva: entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax),
-        testigo: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
-        nivel,
-        especie: ERRANTE,
-      };
-      const u = uniforme(s);
-      const fH = p.fraccionHerederosAnimales;
-      const fT = fH + p.fraccionTramosAnimales;
-      const fG = fT + p.fraccionGiroAnimales;
-      if (u < fG) {
-        genes.rumbo = 2 * Math.PI * uniforme(s);
-        if (u < fH) {
-          genes.especie = HEREDERO;
-          genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
-        } else if (u < fT) {
-          genes.especie = POR_TRAMOS;
-          genes.tramo = entreLog(p.tramoInicialMin, p.tramoInicialMax);
-        } else {
-          genes.especie = CON_GIRO;
-          genes.giro = entre(p.giroInicialMin, p.giroInicialMax);
-        }
-      }
-      if (nivel === CARNIVORO) genes.fuerza = entre(p.fuerzaInicialMin, p.fuerzaInicialMax);
+      const genes = genesAnimal(mundo, nivel);
       const i = colocar(mundo, f, c, genes, genes.umbral);
       cuantos++;
       energia += mundo.energia[i];
     }
   }
+  abrirArranque(mundo, nivel);
   return { cuantos, energia };
 }
 
@@ -379,13 +391,74 @@ function sembrarAnimales(mundo, nivel, densidad) {
  * Añade herbívoros o carnívoros a un mundo en marcha: ocupa cada casilla libre de
  * la capa animal con probabilidad `densidad`, con los rangos iniciales de los
  * parámetros. Su energía se apunta en `cont.introducido`, para que la
- * contabilidad siga cuadrando. Devuelve cuántos se han añadido.
+ * contabilidad siga cuadrando. Si hay días de arranque, desde ahora se reponen
+ * las especies de ese nivel durante ese tiempo. Devuelve cuántos se han añadido.
  */
 export function introducir(mundo, nivel, densidad) {
   if (nivel !== HERBIVORO && nivel !== CARNIVORO) throw new Error('Solo se pueden introducir herbívoros o carnívoros.');
   const { cuantos, energia } = sembrarAnimales(mundo, nivel, densidad);
   mundo.cont.introducido += energia;
   return cuantos;
+}
+
+/** Abre (o vuelve a abrir) el arranque de un nivel: desde ahora y durante `diasArranque` días. */
+function abrirArranque(mundo, nivel) {
+  const dias = mundo.p.diasArranque;
+  if (dias > 0) mundo.finArranque[nivel] = mundo.t + dias * mundo.p.ciclosPorDia;
+}
+
+/** Modalidades de movimiento que tienen los animales sembrados (fracción inicial mayor que 0). */
+export function modalidadesAnimales(p) {
+  const fH = p.fraccionHerederosAnimales;
+  const fT = p.fraccionTramosAnimales;
+  const fG = p.fraccionGiroAnimales;
+  const lista = [];
+  if (1 - fH - fT - fG > 1e-12) lista.push(ERRANTE);
+  if (fH > 0) lista.push(HEREDERO);
+  if (fT > 0) lista.push(POR_TRAMOS);
+  if (fG > 0) lista.push(CON_GIRO);
+  return lista;
+}
+
+/** Si algún nivel está todavía en su arranque. */
+export function enArranque(mundo) {
+  return mundo.t < mundo.finArranque[HERBIVORO] || mundo.t < mundo.finArranque[CARNIVORO];
+}
+
+/**
+ * Reposición del arranque: cada especie de animal (nivel y modalidad) de un nivel
+ * que siga en su arranque y tenga menos de `minimoArranque` individuos se repone
+ * hasta ese mínimo, en casillas libres de la capa animal elegidas al azar. Los
+ * repuestos llevan genes nuevos de los rangos iniciales, como los sembrados, y
+ * su energía se apunta en `cont.introducido`. El motor la llama al empezar cada
+ * día. Devuelve cuántos ha añadido.
+ */
+export function reponer(mundo) {
+  if (!enArranque(mundo)) return 0;
+  const p = mundo.p;
+  const s = mundo.azar;
+  const casillas = mundo.n * mundo.m;
+  const censo = censoCadena(mundo);
+  const modalidades = modalidadesAnimales(p);
+  let total = 0;
+  for (const nivel of [HERBIVORO, CARNIVORO]) {
+    if (!(mundo.t < mundo.finArranque[nivel])) continue;
+    for (const especie of modalidades) {
+      let faltan = p.minimoArranque - censo[nivel][especie];
+      // Casillas al azar hasta dar con libres; si la capa está casi llena, se desiste.
+      for (let intentos = 0; faltan > 0 && intentos < 100 * p.minimoArranque; intentos++) {
+        const k = Math.floor(uniforme(s) * casillas);
+        if (mundo.rejillaAnimal[k] !== -1) continue;
+        const genes = genesAnimal(mundo, nivel, especie);
+        const i = colocar(mundo, Math.floor(k / mundo.n), k % mundo.n, genes, genes.umbral);
+        mundo.cont.introducido += mundo.energia[i];
+        mundo.cont.repuestos++;
+        total++;
+        faltan--;
+      }
+    }
+  }
+  return total;
 }
 
 /**
@@ -468,15 +541,35 @@ export function cambiarParametros(mundo, cambios, definiciones) {
 }
 
 /** Magnitudes que se pueden pintar en el mapa. */
-export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie'];
+export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie', 'cadena'];
+
+/** Posición de cada modalidad de movimiento en el modo 'cadena' (la «con rumbo», con los herederos). */
+const MODALIDAD_EN_CADENA = [0, 1, 1, 2, 3];
 
 /**
  * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
- * pedida: un gen, 'llenado' (energía / capacidad) o 'edad' (en días).
+ * pedida: un gen, 'llenado' (energía / capacidad), 'edad' (en días) o 'cadena'
+ * (0: planta; 1-4: herbívoro errante, heredero, por tramos, con giro; 5-8: lo
+ * mismo en carnívoros). Con la cadena trófica, el animal tapa a la planta de su
+ * casilla.
  */
 export function campo(mundo, modo, salida) {
   const { N, celda } = mundo;
   salida.fill(NaN);
+  if (mundo.p.cadenaTrofica === 'si') {
+    // Dos pasadas: primero las plantas y después los animales, que quedan encima.
+    const { nivel, especie } = mundo;
+    for (const animales of [false, true]) {
+      for (let i = 0; i < N; i++) {
+        if ((nivel[i] !== PLANTA) !== animales) continue;
+        salida[celda[i]] = modo === 'cadena'
+          ? (nivel[i] === PLANTA ? 0 : 1 + 4 * (nivel[i] - 1) + MODALIDAD_EN_CADENA[especie[i]])
+          : valorDeCampo(mundo, modo, i);
+      }
+    }
+    return;
+  }
+  if (modo === 'cadena') return;
   if (modo === 'llenado') {
     for (let i = 0; i < N; i++) salida[celda[i]] = mundo.energia[i] / mundo.cap[i];
   } else if (modo === 'edad') {
@@ -487,6 +580,13 @@ export function campo(mundo, modo, salida) {
     for (let i = 0; i < N; i++) salida[celda[i]] = origen[i];
   }
   return salida;
+}
+
+/** Valor de la magnitud `modo` para el organismo i (lo mismo que `campo`, uno a uno). */
+function valorDeCampo(mundo, modo, i) {
+  if (modo === 'llenado') return mundo.energia[i] / mundo.cap[i];
+  if (modo === 'edad') return (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia;
+  return mundo[MODOS_DE_CAMPO.includes(modo) ? modo : 'vel'][i];
 }
 
 /**

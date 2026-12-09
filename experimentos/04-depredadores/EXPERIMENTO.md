@@ -1,10 +1,11 @@
 # Experimento 4: plantas, herbívoros y carnívoros
 
-**Estado (2026-12-09): motor hecho, sin calibrar.** El motor tiene todo lo de esta ficha y
-pasa sus tests; los experimentos 1-3 siguen dando lo mismo, número a número. El
-`parametros.json` de esta carpeta es **provisional**: con él los herbívoros arrasan las plantas
-y se extinguen el primer año (ver «Primera prueba del motor»). Falta la calibración (fases 1 a
-3) y el experimento en sí.
+**Estado (2026-12-09): motor hecho, con la reposición en el arranque; calibración en curso.**
+El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
+mismo, número a número. El `parametros.json` de esta carpeta es **provisional**: es la
+configuración del punto 8 de la calibración con los carnívoros a 0,5 y 0,5, al 1 % desde el
+principio y semilla 101, para poder verlo en la app (Juan Luis no ha fijado todavía los
+parámetros). Falta terminar la calibración y el experimento en sí.
 
 ## Pregunta e hipótesis
 
@@ -143,6 +144,9 @@ comer (herbívoros) o atacar (carnívoros) → reproducción.
 | No hay que estabilizar el sistema sin carnívoros: interesa que tienda a la extinción | Juan Luis, 2026-12-09 | Para ver si los carnívoros lo estabilizan. Lo que sí hace falta es que el hundimiento no sea instantáneo, para que los carnívoros tengan tiempo de actuar |
 | Las parejas se separan en el instante 0 (misma siembra de plantas y herbívoros; carnívoros solo en una rama) | Claude, 2026-12-09, revisable | Un sistema que tiende a la extinción no aguanta un calentamiento |
 | Rangos iniciales propios para los genes de los animales | Claude, 2026-12-09 | Compartían con las plantas capacidades de hasta 3000, que los hacían demasiado pesados para moverse |
+| Reposición en el arranque: ≈30 días, hasta 10 por especie, en las dos ramas, con genes nuevos de los rangos iniciales | Juan Luis, 2026-12-09 | Que ninguna especie se extinga por la siembra antes de que el ecosistema eche a andar |
+| Semillas del experimento: 201-240 (antes 1-40); las de calibración, 101 en adelante | Juan Luis, 2026-12-09 | La primera calibración usó por error las semillas 1-6. Así el experimento corre con semillas que no se han mirado |
+| La reposición se comprueba una vez al día; el arranque de los carnívoros añadidos en marcha cuenta desde que se añaden | Claude, 2026-12-09, revisable | Comprobarlo en cada ciclo costaría un censo por ciclo y no cambia la idea. Con las parejas desde el instante 0, las dos ventanas coinciden |
 
 ## Por qué el exponente 3
 
@@ -221,7 +225,7 @@ herbívoros.
   ejecuciones **no se quitan** del análisis, porque quitarlas también sesgaría el resultado.
   Se cuentan en su tratamiento y se informa de cuántas son.
 
-### Reposición en el arranque (decidida el 2026-12-09, sin implementar)
+### Reposición en el arranque (decidida e implementada el 2026-12-09)
 
 Idea de Juan Luis: durante el arranque, el motor repone individuos de cualquier especie que
 baje de 10, para que ninguna se extinga antes de que el ecosistema eche a andar. Acordado así:
@@ -233,6 +237,22 @@ baje de 10, para que ninguna se extinga antes de que el ecosistema eche a andar.
 - Los repuestos llevan **genes nuevos al azar de los rangos iniciales**, como inmigrantes (no
   copias de los supervivientes, que no sirven si la especie llega a 0).
 - Su energía se apunta en `cont.introducido`, como la de los animales añadidos en marcha.
+
+**Cómo está hecha** (parámetros `diasArranque`, 0 por defecto, y `minimoArranque`, 10):
+
+- Se comprueba **al empezar cada día** del arranque: cada especie (nivel × modalidad) con menos
+  de `minimoArranque` individuos se completa hasta ese número. Dentro de un día una especie
+  puede llegar a 0; a la mañana siguiente vuelve a tener 10.
+- Solo se reponen las modalidades que se siembran (fracción inicial mayor que 0) y los niveles
+  que hay en ese mundo: en la rama sin carnívoros no aparece ninguno.
+- El arranque de cada nivel cuenta desde que se siembra o, si se añade en marcha
+  (`introducir`), desde ese momento. En las parejas desde el instante 0 es el mismo para
+  herbívoros y carnívoros.
+- Los repuestos van a casillas libres de la capa animal elegidas al azar, con la energía de un
+  sembrado (su umbral, recortado a su capacidad), y actúan ya en ese ciclo. Se cuentan en
+  `cont.repuestos`.
+- `herramientas/cadena.mjs` no da por extinguida una especie mientras dure el arranque de su
+  nivel, y no para la simulación aunque se queden sin animales.
 
 ### Diseño por parejas
 
@@ -262,8 +282,9 @@ marcha**. El guardar y cargar ya existe.
 3. **Se añaden los carnívoros.** Solo se ajustan los parámetros propios de los carnívoros,
    con semillas de calibración, hasta que sobrevivan con frecuencia. **Lo fijado en la fase 2
    no se vuelve a tocar.**
-4. **El experimento.** Semillas de la 1 a la 40, por parejas, `T` = 50 años. Con 40 parejas
-   se distingue, por ejemplo, un 20 % de extinciones de un 50 %.
+4. **El experimento.** Semillas de la 201 a la 240 (ver la decisión sobre las semillas), por
+   parejas, `T` = 50 años. Con 40 parejas se distingue, por ejemplo, un 20 % de extinciones de
+   un 50 %.
 5. **Robustez.** Se repite en 3 o 4 puntos de parámetros (más o menos luz, carnívoros más o
    menos eficientes), porque el resultado puede depender de dónde se esté.
 
@@ -278,9 +299,10 @@ marcha**. El guardar y cargar ya existe.
 ## Lo que se ha añadido al motor
 
 Cada mecanismo nuevo es una opción que, apagada, **no cambia nada**: los experimentos 1-3
-dan lo mismo, número a número (`tests/replicabilidad.test.js`). Hecho todo salvo el punto 9
-(la interfaz todavía no enseña las dos capas ni las especies nuevas) y, del 8, las series de
-la app: las medidas están en la herramienta `herramientas/cadena.mjs`. Tests en
+dan lo mismo, número a número (`tests/replicabilidad.test.js`). Hecho todo salvo, del 8, las
+series y gráficas de la app (las medidas están en la herramienta `herramientas/cadena.mjs`) y,
+del 9, enseñar las plantas que hay debajo de los animales: el mapa tiene un modo de color
+«Cadena trófica» con un color por nivel y modalidad, y el animal tapa a la planta de su casilla. Tests en
 `tests/cadena.test.js`.
 
 1. Capa animal separada de la vegetal, y nivel trófico en cada organismo.
@@ -294,6 +316,7 @@ la app: las medidas están en la herramienta `herramientas/cadena.mjs`. Tests en
    `fuerza` y de la `fidelidad` de cada nivel, y las nuevas partidas de energía (comida,
    cazada, perdida por la eficiencia), para que la contabilidad siga cuadrando.
 9. Interfaz: el mapa tiene que enseñar las dos capas.
+10. Reposición en el arranque (`diasArranque`, `minimoArranque`; `reponer` en `mundo.js`).
 
 **Tiempo de cálculo estimado.** El experimento 2 tarda unos 25 s por año y semilla en
 128 × 64. Las 40 parejas a 50 años, más el calentamiento, salen por unas 5 horas con 6 hilos,
@@ -355,6 +378,39 @@ haya parámetros definitivos.
    - **Los errantes se extinguen en todas las ejecuciones, en las dos ramas, en 4-8 días**, y
      de las cuatro modalidades de herbívoros se pierden casi siempre tres. Ver la pregunta
      sobre la medida principal.
+
+8. **Tablero de 128 × 64 con reposición en el arranque** (30 días, hasta 10 por especie), 2026-12-09.
+   Semillas de calibración 101-106, 3 años, parejas desde el instante 0 con carnívoros al 1 %, censo
+   cada 2 días. Configuración en `resultados/calibracion-arranque/base.json` (la del punto 7 más el
+   arranque) y `barrido.sh`; salida en esa carpeta y resumen en `resumen.txt` (`resume.mjs`).
+
+   | Mantenimiento carnívoros | Coste del intento | Carnívoros vivos a los 3 años | De ellos, con 10 o más |
+   |---|---|---|---|
+   | 0,4 | 0,1 | 6 de 6 | 6 |
+   | 0,4 | 0,5 | 5 de 6 (en la otra se acaban los herbívoros el día 44) | 5 |
+   | 0,5 | 0,1 | 6 de 6 | 5 |
+   | 0,5 | 0,5 | 6 de 6 | 5 |
+   | 0,6 | 0,1 | 5 de 6 | 3 |
+   | 0,6 | 0,5 | 5 de 6 | 0 |
+   | 0,7 | 0,1 | 2 de 6 | 0 |
+   | 0,7 | 0,5 | 3 de 6 | 0 |
+
+   - **Medido:** sin carnívoros, a los 3 años quedan herbívoros en las 6 semillas, **siempre de
+     una sola modalidad** (con giro en 3, heredera en 2, por tramos en 1). Las otras tres se
+     extinguen entre el día 32 y el 54, es decir, en las tres semanas que siguen al arranque. Los
+     errantes, entre el 32 y el 36, en todas las ejecuciones y en las dos ramas.
+   - **Medido:** con carnívoros pasa lo mismo: en 47 de las 48 ejecuciones queda exactamente una
+     modalidad de herbívoros (en la otra, ninguna). En la medida principal, las 48 parejas dan
+     empate o pierde la rama con carnívoros (1 pareja).
+   - **Medido:** con mantenimiento 0,4, en la rama con carnívoros hay más plantas (3700-5050 frente
+     a 1870-2750 sin carnívoros, en las 6 semillas con coste 0,1): los carnívoros rebajan a los
+     herbívoros y las plantas se recuperan.
+   - **Hipótesis:** la reposición retrasa la exclusión entre modalidades, pero no la evita: en
+     cuanto se deja de reponer, gana una en pocos días, haya carnívoros o no. Un carnívoro que
+     ataca a un vecino al azar caza a cada modalidad en proporción a lo que abunda, así que no
+     tiene por qué frenar a la que gana (la depredación «clave» suele pedir que el depredador
+     prefiera a la presa abundante).
+   - **Reservas:** 6 semillas y 3 años; la medida principal se fijó para `T` = 50 años.
 
 ## Órdenes
 

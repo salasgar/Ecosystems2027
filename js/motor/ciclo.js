@@ -13,6 +13,9 @@
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla)
 //
+// Con la cadena trófica y días de arranque, al empezar cada día del arranque se
+// reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
+//
 // Con la cadena trófica un organismo puede morir en el turno de otro (comido o
 // cazado): si le llega el turno ya muerto, no hace nada.
 //
@@ -22,7 +25,7 @@
 // en que nacen.
 
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
-import { recalcularLuz, alEmpezarDia, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
+import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
@@ -137,7 +140,19 @@ export function avanzar(mundo, nCiclos) {
   for (let paso = 0; paso < nCiclos; paso++) {
     // --- Principio de día: sucesos y luz por fila.
     const dia = Math.floor(t / D);
-    if (dia !== mundo.diaVisto) alEmpezarDia(mundo, dia);
+    if (dia !== mundo.diaVisto) {
+      alEmpezarDia(mundo, dia);
+      // Reposición del arranque (cadena trófica): los repuestos entran al final de
+      // la lista, como las crías, y actúan ya en este ciclo.
+      if (cadena && (t < mundo.finArranque[HERBIVORO] || t < mundo.finArranque[CARNIVORO])) {
+        est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+        mundo.t = t;
+        mundo.N = N;
+        reponer(mundo);
+        N = mundo.N;
+        ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+      }
+    }
     if (dia !== mundo.diaLuz) recalcularLuz(mundo, dia);
 
     // --- Luz por columna: distancia de cada columna a la del mediodía.

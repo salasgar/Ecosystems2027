@@ -327,3 +327,105 @@ test('cadena: las crías de «por tramos» y «con giro» nacen con rumbo al aza
   assert.ok(giros.some((v) => v !== 0.2) && giros.every((v) => v >= 0 && v < 0.5));
   verificarEstado(m);
 });
+
+// --- Reposición en el arranque.
+
+/** Mundo mudo con animales estériles (la energía inicial, recortada a la capacidad, no llega al umbral). */
+const conArranque = (extra = {}, semilla = 1) => mudo({
+  densidadHerbivoros: 0.02, densidadCarnivoros: 0,
+  fraccionHerederosAnimales: 0.5, fraccionTramosAnimales: 0, fraccionGiroAnimales: 0.25,
+  capacidadAnimalInicialMin: 100, capacidadAnimalInicialMax: 600,
+  umbralAnimalInicialMin: 1e6, umbralAnimalInicialMax: 1e6,
+  diasArranque: 3, minimoArranque: 10, ...extra,
+}, semilla);
+
+test('cadena: apagada por defecto, la reposición no hace nada', () => {
+  assert.equal(porDefecto().diasArranque, 0);
+  const m = conArranque({ diasArranque: 0 });
+  sembrar(m);
+  const antes = censoCadena(m);
+  avanzar(m, 300);
+  assert.deepEqual(censoCadena(m), antes);
+  assert.equal(m.cont.repuestos, 0);
+  assert.deepEqual(m.finArranque, [-1, -1, -1]);
+});
+
+test('cadena: en el arranque, cada especie de animal por debajo del mínimo se repone hasta él', () => {
+  const m = conArranque();
+  sembrar(m);
+  const N0 = m.N;
+  const inicial = energiaTotal(m);
+  assert.ok(N0 < 30, `pocos sembrados: ${N0}`);
+  avanzar(m, 1);
+  const censo = censoCadena(m);
+  // Las modalidades sembradas (errantes, herederos y con giro), hasta 10; «por tramos», que no
+  // se sembró, no aparece; ni carnívoros, que no los hay.
+  assert.deepEqual(censo[HERBIVORO], [10, 0, 10, 0, 10]);
+  assert.deepEqual(censo[CARNIVORO], [0, 0, 0, 0, 0]);
+  assert.equal(m.cont.repuestos, 30 - N0);
+  // Su energía entra por `introducido`: en un mundo mudo, es lo único que cambia.
+  cerca(energiaTotal(m), inicial + m.cont.introducido, 1e-9);
+  // Genes nuevos de los rangos iniciales.
+  const p = m.p;
+  for (let i = N0; i < m.N; i++) {
+    assert.equal(m.nivel[i], HERBIVORO);
+    assert.ok(m.cap[i] >= 100 && m.cap[i] <= 600);
+    assert.ok(m.vel[i] >= p.velocidadAnimalInicialMin && m.vel[i] <= p.velocidadAnimalInicialMax);
+    if (m.especie[i] === HEREDERO) assert.ok(m.fidelidad[i] >= 0 && m.fidelidad[i] <= 1);
+    if (m.especie[i] === CON_GIRO) assert.ok(m.giro[i] >= p.giroInicialMin && m.giro[i] <= p.giroInicialMax);
+  }
+  // Por encima del mínimo no se toca nada.
+  avanzar(m, 299);
+  assert.equal(m.cont.repuestos, 30 - N0);
+  verificarEstado(m);
+});
+
+test('cadena: la reposición es al empezar cada día del arranque, y después ya no', () => {
+  // Mueren todos en el primer ciclo de cada día: cada día del arranque se reponen los 30.
+  const m = conArranque({ mantenimientoHerbivoro: 1e6 });
+  sembrar(m);
+  const N0 = m.N;
+  avanzar(m, 50);
+  assert.equal(m.N, 0);
+  avanzar(m, 250);
+  assert.equal(m.cont.repuestos, 3 * 30 - N0);
+  avanzar(m, 1000);
+  assert.equal(m.cont.repuestos, 3 * 30 - N0, 'el día 3 ya no se repone');
+  assert.equal(m.N, 0);
+});
+
+test('cadena: los carnívoros se reponen solo si los hay, desde que se introducen', () => {
+  const m = conArranque({ diasArranque: 2, fuerzaInicialMax: 0 }); // fuerza 0: no cazan
+  sembrar(m);
+  assert.deepEqual(m.finArranque, [-1, 200, -1]);
+  avanzar(m, 150);
+  assert.deepEqual(censoCadena(m)[CARNIVORO], [0, 0, 0, 0, 0]);
+  introducir(m, CARNIVORO, 1e-9); // abre su arranque aunque no añada ninguno
+  assert.deepEqual(m.finArranque, [-1, 200, 350]);
+  const herbivoros = censoCadena(m)[HERBIVORO];
+  avanzar(m, 100); // día 2: el arranque de los herbívoros ha acabado; el de los carnívoros, no
+  assert.deepEqual(censoCadena(m)[CARNIVORO], [10, 0, 10, 0, 10]);
+  assert.deepEqual(censoCadena(m)[HERBIVORO], herbivoros);
+  verificarEstado(m);
+});
+
+test('cadena: con reposición, la energía cuadra y guardar y cargar en pleno arranque continúa igual', () => {
+  const a = crearMundo(cadenaViva({ diasArranque: 10, minimoArranque: 40 }), 4);
+  sembrar(a);
+  const inicial = energiaTotal(a);
+  avanzar(a, 250);
+  const { mundo: b } = cargarSimulacion(guardarSimulacion(a, null));
+  assert.deepEqual(b.finArranque, a.finArranque);
+  for (let tanda = 0; tanda < 12; tanda++) {
+    avanzar(a, 100);
+    avanzar(b, 100);
+    verificarEstado(a, `tanda ${tanda}`);
+    const c = a.cont;
+    const esperada = inicial + c.introducido + c.ingreso + c.comida - c.gastoFijo - c.movimiento
+      - c.reproduccion - c.recorteCria - c.energiaMuertos - c.semillasPerdidas - c.ataque;
+    const total = energiaTotal(a);
+    assert.ok(Math.abs(total - esperada) <= 1e-7 * Math.max(1, Math.abs(total)), `tanda ${tanda}: ${total} ≠ ${esperada}`);
+  }
+  assert.ok(a.cont.repuestos > 0);
+  assert.deepEqual(instantanea(a), instantanea(b));
+});

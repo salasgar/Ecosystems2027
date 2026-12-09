@@ -143,6 +143,10 @@ export const DEFINICIONES = [
   { clave: 'reservaAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: reserva al nacer, máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
   { clave: 'fuerzaInicialMin', grupo: 'cadena', nombre: 'Carnívoros: fuerza, mínimo', defecto: 0, min: 0, max: 1000, cambio: 'reiniciar' },
   { clave: 'fuerzaInicialMax', grupo: 'cadena', nombre: 'Carnívoros: fuerza, máximo', defecto: 3, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'diasArranque', grupo: 'cadena', nombre: 'Arranque: días con reposición', defecto: 0, min: 0, max: 100000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Durante estos días, al empezar cada día, cada especie de animal (nivel y modalidad de movimiento) que tenga menos individuos que el mínimo de abajo se repone hasta ese mínimo, con genes nuevos de los rangos iniciales. Cuenta desde la siembra (desde que se introducen, para los añadidos en marcha). Con 0, no se repone nunca.' },
+  { clave: 'minimoArranque', grupo: 'cadena', nombre: 'Arranque: mínimo de cada especie de animal', defecto: 10, min: 0, max: 100000, entero: true, cambio: 'nada',
+    ayuda: 'Hasta cuántos individuos se repone, durante el arranque, una especie de animal que se haya quedado por debajo.' },
 ];
 
 const POR_CLAVE = new Map(DEFINICIONES.map((d) => [d.clave, d]));

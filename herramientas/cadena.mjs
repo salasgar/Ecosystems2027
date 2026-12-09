@@ -15,6 +15,11 @@
 // --censo-dias N: un censo cada N días (por defecto, uno al año). Las
 // extinciones se dan en días desde el principio.
 //
+// Con diasArranque > 0 (reposición en el arranque), las especies de un nivel no
+// cuentan como extinguidas hasta que acaba su arranque: los herbívoros, desde la
+// siembra; los carnívoros, desde que se siembran o se introducen. Durante el
+// arranque la simulación no se para aunque se queden sin animales.
+//
 // Por la salida de errores va el seguimiento año a año; por la estándar, el
 // resumen: en qué año se extingue cada especie, en cada semilla y rama.
 // --salida escribe un CSV (punto y coma, coma decimal) con una fila por año.
@@ -25,7 +30,7 @@ import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import {
-  crearMundo, sembrar, introducir, censoCadena, NIVELES, ESPECIES,
+  crearMundo, sembrar, introducir, censoCadena, enArranque, NIVELES, ESPECIES,
   PLANTA, HERBIVORO, CARNIVORO, CON_RUMBO,
 } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
@@ -91,8 +96,9 @@ function seguir(mundo, anios, cicloAnio, cicloCenso, filas, etiqueta) {
         texto: `semilla ${workerData.semilla} ${etiqueta} día ${mundo.t / D}: ${r.map((x, k) => `${SEGUIDAS[k][2]} ${x.n}`).join(' · ')}`,
       });
     }
-    // Sin animales ya no puede cambiar nada de lo que se mide: se para.
-    if (r.slice(1).every((x) => x.n === 0)) break;
+    // Sin animales ya no puede cambiar nada de lo que se mide: se para (salvo en el
+    // arranque, que los repone).
+    if (r.slice(1).every((x) => x.n === 0) && !enArranque(mundo)) break;
   }
 }
 
@@ -104,18 +110,22 @@ if (!isMainThread) {
   const mundo = crearMundo(p, semilla);
   sembrar(mundo);
   const filas = [{ rama: parejaAnio >= 0 ? 'comun' : 'unica', dia: mundo.t / p.ciclosPorDia, r: resumen(mundo), cont: { ...mundo.cont } }];
+  // Día en que acaba el arranque de cada nivel, por rama (negativo: no hay arranque).
+  const finArranque = (m) => m.finArranque.map((t) => t / p.ciclosPorDia);
+  const arranque = { unica: finArranque(mundo), sin: finArranque(mundo) };
   if (parejaAnio >= 0) {
     if (parejaAnio > 0) seguir(mundo, parejaAnio, cicloAnio, cicloCenso, filas, 'comun');
     const copia = mundoDeEstado(estadoDeMundo(mundo));
     seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'sin');
     const introducidos = introducir(copia, CARNIVORO, parejaDensidad);
+    arranque.con = finArranque(copia);
     parentPort.postMessage({ tipo: 'progreso', texto: `semilla ${semilla}: ${introducidos} carnívoros introducidos en el año ${parejaAnio}` });
     filas.push({ rama: 'con', dia: copia.t / p.ciclosPorDia, r: resumen(copia), cont: { ...copia.cont } });
     seguir(copia, anios, cicloAnio, cicloCenso, filas, 'con');
   } else {
     seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'unica');
   }
-  parentPort.postMessage({ tipo: 'fin', semilla, filas });
+  parentPort.postMessage({ tipo: 'fin', semilla, filas, arranque });
 } else {
   const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
     semillas: [1, 2, 3, 4, 5, 6], anios: 20, hilos: Math.max(1, availableParallelism() - 2),
@@ -124,6 +134,7 @@ if (!isMainThread) {
   const p = validar({ cadenaTrofica: 'si', ...parametros });
   if (p.cadenaTrofica !== 'si') { console.error('Esta herramienta es para la cadena trófica (cadenaTrofica=si).'); process.exit(1); }
   const resultados = new Map();
+  const arranques = new Map();
   const cola = [...o.semillas];
   const archivo = fileURLToPath(import.meta.url);
   const lanzar = () => new Promise((resolver) => {
@@ -138,7 +149,7 @@ if (!isMainThread) {
       });
       w.on('message', (m) => {
         if (m.tipo === 'progreso') console.error(m.texto);
-        else { resultados.set(m.semilla, m.filas); }
+        else { resultados.set(m.semilla, m.filas); arranques.set(m.semilla, m.arranque); }
       });
       w.on('error', (e) => { console.error(`semilla ${semilla}:`, e); process.exitCode = 1; });
       w.on('exit', siguiente);
@@ -151,6 +162,7 @@ if (!isMainThread) {
   const parejas = o['pareja-anio'] >= 0;
   console.log(`# ${JSON.stringify(parametros)}`);
   console.log(`# años: ${o.anios}${parejas ? `, por parejas desde el año ${o['pareja-anio']} (carnívoros ${o['pareja-densidad']})` : ''}`);
+  if (p.diasArranque > 0) console.log(`# arranque: ${p.diasArranque} días con reposición hasta ${p.minimoArranque} por especie; las extinciones cuentan desde que acaba`);
   console.log(['semilla', 'rama', ...SEGUIDAS.map((s) => s[2])].join('\t'));
   for (const semilla of o.semillas) {
     const filas = resultados.get(semilla);
@@ -158,11 +170,12 @@ if (!isMainThread) {
     const ramas = parejas ? ['sin', 'con'] : ['unica'];
     for (const rama of ramas) {
       const serie = filas.filter((x) => x.rama === rama || x.rama === 'comun');
-      const celdas = SEGUIDAS.map((_, k) => {
+      const fin = arranques.get(semilla)[rama];
+      const celdas = SEGUIDAS.map(([nv], k) => {
         let presente = false;
         for (const x of serie) {
           if (x.r[k].n > 0) presente = true;
-          else if (presente) return `† ${x.dia}`;
+          else if (presente && x.dia >= fin[nv]) return `† ${x.dia}`;
         }
         const ultimo = serie[serie.length - 1].r[k].n;
         return presente ? String(ultimo) : '—';
@@ -183,7 +196,7 @@ if (!isMainThread) {
       if (nombre.endsWith('giro')) cab.push(`${nombre} giro`);
       if (nombre.startsWith('C-')) cab.push(`${nombre} fuerza`);
     }
-    cab.push('plantas comidas', 'ataques', 'cazas', 'semillas');
+    cab.push('plantas comidas', 'ataques', 'cazas', 'semillas', 'repuestos');
     const lineas = [cab.join(';')];
     for (const semilla of o.semillas) {
       for (const x of resultados.get(semilla) ?? []) {
@@ -198,7 +211,7 @@ if (!isMainThread) {
           if (nombre.endsWith('giro')) fila.push(num(g.giro));
           if (nombre.startsWith('C-')) fila.push(num(g.fuerza));
         });
-        fila.push(x.cont.plantasComidas, x.cont.ataques, x.cont.cazas, x.cont.semillas);
+        fila.push(x.cont.plantasComidas, x.cont.ataques, x.cont.cazas, x.cont.semillas, x.cont.repuestos ?? 0);
         lineas.push(fila.join(';'));
       }
     }
