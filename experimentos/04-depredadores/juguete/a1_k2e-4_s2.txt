@@ -1,0 +1,1 @@
+t=293 errantes=0 v_med=NaN | rumbo=0 v_med=NaN fid_med=NaN | plantas=0.38 E_planta=63

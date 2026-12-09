@@ -73,18 +73,33 @@ entera**: la planta muere (causa «comida») y el herbívoro gana `eficienciaHer
 recortado a su capacidad. Le pasa igual si no se ha movido o si acaba de nacer encima de
 una planta.
 
-**Carnívoros: cazar.**
+**Carnívoros: cazar.** (Regla de Juan Luis, 2026-12-09.)
 
 - Gen nuevo, **fuerza** `F ≥ 0`. Muta como la velocidad: se le suma
   `sigmaFuerza · N(0,1)` y, si sale negativa, queda en 0.
-- Probabilidad de matar en un ataque: `1 − e^(−F)`.
 - El músculo pesa: `peso = E + pesoCapacidad · C + pesoBaseCarnivoro + pesoMusculo · F`.
   Con el coste del salto proporcional a `peso²`, más fuerza es más caro moverse.
-- **Atacar** es intentar saltar a una casilla ocupada por un herbívoro. Si lo mata, se lo
-  come (gana `eficienciaCarnivoro · E_herbívoro`, recortado a su capacidad) y ocupa su
-  casilla. Si falla, se queda donde estaba; el salto ya está pagado.
-- Un carnívoro no ataca a otro carnívoro ni come plantas. Si salta a una casilla con
-  planta, no le pasa nada a la planta.
+- **Primero se mueve y luego ataca.** Puede atacar a cualquier herbívoro que esté en una de
+  las 8 casillas que rodean la suya. Si hay varios, elige uno al azar.
+- **Probabilidad de éxito:** `P = 1 − 1/(1 + F) = F/(1 + F)`. Con `F = 0` no caza nunca;
+  con `F = 1` acierta la mitad de las veces; si `F` es muy grande, se acerca al 100 %.
+- **Cada intento cuesta** `costeAtaque` de energía, tenga éxito o no.
+- Si tiene éxito, el herbívoro muere (causa «cazado») y el carnívoro gana
+  `eficienciaCarnivoro · E_herbívoro`, recortado a su capacidad. Se queda en su casilla.
+- Como mucho, un ataque por ciclo. Ataca aunque esté lleno: lo que no le cabe se pierde.
+- Un carnívoro no ataca a otro carnívoro ni come plantas. Si intenta saltar a una casilla
+  ocupada por un animal, no salta, como ahora.
+
+**Por qué hace falta el coste del ataque.** Un carnívoro con un herbívoro al lado lo ataca en
+cada ciclo hasta que el herbívoro se aleja. Tras `n` intentos, la probabilidad de cazarlo es
+`1 − 1/(1+F)ⁿ`. Si los herbívoros van despacio, `n` es grande y casi cualquier fuerza basta.
+Sin coste por intento, el músculo solo añadiría peso y `F` evolucionaría hacia 0 por la forma
+de la regla, no por la biología. Con el coste, el gasto esperado por presa cazada es
+`costeAtaque · (1 + F)/F`: poca fuerza obliga a muchos intentos caros, y mucha fuerza pesa.
+Hay un óptimo intermedio.
+
+Se pensó también en que el herbívoro huyera tras un ataque fallido. Se prefirió el coste,
+que es más sencillo. La huida queda como alternativa si `F` no se comporta como se espera.
 
 ## Turno de cada organismo
 
@@ -93,8 +108,8 @@ como ahora. Las crías no actúan en el ciclo en que nacen.
 
 **Planta:** luz → gasto fijo → inanición → muerte al azar → semilla.
 
-**Animal:** gasto fijo → coste del salto → inanición → muerte al azar → salto (o ataque) →
-comer (herbívoros) → reproducción.
+**Animal:** gasto fijo → coste del salto → inanición → muerte al azar → salto →
+comer (herbívoros) o atacar (carnívoros) → reproducción.
 
 ## Decisiones tomadas
 
@@ -103,8 +118,12 @@ comer (herbívoros) → reproducción.
 | Los herbívoros se comen la planta entera | Juan Luis | Es la misma regla que en los carnívoros, y los huecos que dejan favorecen la dispersión |
 | La semilla se paga aunque se pierda | Juan Luis | La semilla ya está hecha. Si no se pagara, lanzar lejos casi no tendría riesgo |
 | La fuerza es un gen | Juan Luis | Para ver a qué equilibrio llegan músculo y peso |
+| El carnívoro ataca a un herbívoro de una casilla vecina, elegido al azar, con éxito `F/(1+F)` | Juan Luis | No tiene que acertar en la casilla exacta de la presa |
+| Cada intento de caza cuesta energía | Juan Luis | Sin coste, los intentos repetidos hacen inútil la fuerza |
+| Tras cazar, el carnívoro no se mueve; un ataque por ciclo; ataca aunque esté lleno | Claude, revisable | Lo más sencillo, y lo mismo que con el herbívoro lleno |
 | El coste de la semilla es `c · d^k`, con `k` como exponente | Juan Luis | Lo que dijo: «la kª potencia de la distancia» |
 | Los exponentes del salto, `α` y `β`, son parámetros, 3 y 2 por defecto | Claude, revisable | Así los experimentos 1-3 dan lo mismo, número a número |
+| En el experimento 4, `α = 3` | Juan Luis, 2026-12-09 | Se probó `α = 1` en un modelo de juguete: la velocidad se queda por debajo de 1 casilla por ciclo, no en varias (ver «Prueba con `α = 1`») |
 | La muerte al azar cuenta los vecinos de la misma capa | Claude, revisable | Una planta no se agobia por tener un animal encima |
 | Las crías de los animales siguen la regla de ahora (se sondea una casilla; si está ocupada, no se paga nada) | Claude, revisable | Solo se cambia la regla en la semilla, que es lo que pidió Juan Luis |
 | Comer va después del salto y vale también sin moverse | Claude, revisable | Así una cría que nace encima de una planta puede comérsela |
@@ -141,6 +160,31 @@ la mejor ganancia neta va como `1/peso`.
 Reservas: `E_planta` y el peso del herbívoro son estimaciones. La cuenta supone plantas
 repartidas por igual. El errante vuelve a pasar por casillas ya visitadas, así que necesitará
 más; no está cuantificado.
+
+### Prueba con `α = 1`
+
+Juan Luis propuso bajar el exponente a 1 para que un herbívoro típico saltara varias
+casillas. Se probó el 2026-12-09 en un modelo de juguete (`juguete/`, con su salida), aparte del motor, solo con
+herbívoros.
+
+- **El modelo:** plantas que rebrotan a ritmo fijo, sin luz ni estaciones. Las dos especies
+  de herbívoros comen al aterrizar. 128 × 64 casillas, 100 000 ciclos, 2 semillas por
+  configuración.
+- **Lo que salió:**
+
+  | Coste | Velocidad mediana | Extinciones al arrancar |
+  |---|---|---|
+  | `v¹`, k = 7,5·10⁻⁵ | 0,81–0,97 | 1 de 2 |
+  | `v¹`, k = 2·10⁻⁴ | 0,66–0,80 | 1 de 2 |
+  | `v³`, k = 5·10⁻⁴ | 0,29–0,34 | 0 de 2 |
+
+- **Por qué no salen varias casillas.** Comiendo solo en la casilla donde cae, un salto largo
+  se salta las de en medio: más de una casilla por ciclo cuesta más y no da más comida.
+- **Los errantes se extinguieron en las seis ejecuciones,** en la hambruna que sigue a la
+  explosión inicial (el campo empezaba lleno de plantas maduras). Sobre ellos no dice nada.
+  En el experimento, los herbívoros se sueltan en pequeño número.
+- **La fidelidad bajó a ≈0,1,** cuando sin selección estaría en torno a 0,5. Hipótesis sin
+  comprobar: la cría que sigue el rumbo de su madre va por donde ya no quedan plantas.
 
 ## Cómo se pone a prueba la hipótesis
 
