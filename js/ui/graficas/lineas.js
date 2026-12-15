@@ -1,7 +1,7 @@
 // Gráfica de líneas con series temporales largas. NaN = sin dato (hueco).
 import { coloresCategoricos } from '../paletas.js';
 import {
-  crearMarco, dibujarEjeY, dibujarEjeXLineal, dibujarVacio, recortarAlArea, leerTema,
+  FUENTE, crearMarco, dibujarEjeY, dibujarEjeXLineal, dibujarVacio, recortarAlArea, leerTema,
   marcasLineales, marcasLog, marcasConPaso, pasoRedondo, objetivoMarcas, formatearMarca,
   formatearNumero, nombreCorto, indiceCercano, rangoFinito,
 } from './ejes.js';
@@ -89,7 +89,7 @@ function trazarSerie(ctx, xs, ys, aX, aY, anchoPx) {
  */
 export function dibujarLineas(canvas, {
   x, series = [], etiquetaX, etiquetaY, etiquetaYDerecha, escalaY = 'lineal',
-  minY, maxY, titulo, bandas,
+  minY, maxY, titulo, bandas, marcasX,
 } = {}) {
   const n = x ? x.length : 0;
   const hayDatos = n > 0 && series.some(s => s.y && s.y.length && rangoFinito(s.y));
@@ -174,6 +174,41 @@ export function dibujarLineas(canvas, {
     ctx.stroke();
   });
   ctx.restore();
+
+  // Marcas verticales: sucesos con fecha ({ x, nombre, color }), con su rótulo arriba.
+  if (marcasX?.length) {
+    ctx.save();
+    ctx.font = `11px ${FUENTE}`;
+    ctx.textBaseline = 'top';
+    ctx.lineWidth = 1.5;
+    let fila = 0;
+    for (const marca of marcasX) {
+      // Un suceso posterior al último punto dibujado va en el borde derecho.
+      if (!(marca.x >= xMin)) continue;
+      const px = Math.round(aX(Math.min(marca.x, xMax))) + 0.5;
+      ctx.strokeStyle = marca.color || tema.suave;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px, area.y);
+      ctx.lineTo(px, area.y + area.h);
+      ctx.stroke();
+      if (marca.nombre) {
+        // El rótulo va a la derecha de la línea, o a la izquierda si no cabe.
+        const ancho = ctx.measureText(marca.nombre).width;
+        const cabe = px + 5 + ancho <= area.x + area.w;
+        const tx = cabe ? px + 5 : px - 5 - ancho;
+        const ty = area.y + 2 + 15 * fila;
+        // Fondo del color del panel, para que se lea encima de las curvas.
+        ctx.fillStyle = tema.fondo;
+        ctx.fillRect(tx - 2, ty - 1, ancho + 4, 14);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = tema.tinta;
+        ctx.fillText(marca.nombre, tx, ty);
+        fila++;
+      }
+    }
+    ctx.restore();
+  }
 
   // Lectura al pasar el ratón.
   const nombreX = nombreCorto(etiquetaX) || 'x';

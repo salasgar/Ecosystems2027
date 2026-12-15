@@ -30,10 +30,18 @@ npm run servir
 y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
 
 - **Experimento.** El selector «Experimento» carga los parámetros y la semilla de la ficha
-  elegida y reinicia: es la forma rápida de repetir uno.
+  elegida y reinicia: es la forma rápida de repetir uno. La cabecera dice qué experimento
+  está cargado, con un enlace a su ficha, y avisa si se ha cambiado algo (qué parámetros, o
+  la semilla); «Restaurar el experimento» vuelve a lo de la ficha.
 - **Mapa.** Un píxel por casilla, con el norte arriba. Lo sombreado es de noche. El color
   muestra la magnitud elegida en «Color» (también la especie). Al pulsar una casilla se ve
-  su organismo.
+  su organismo. Su altura está limitada para que debajo se vean las gráficas; «Mapa a todo
+  el ancho» quita el límite.
+- **Paradas.** «Parar a los N años» detiene la simulación justo al cumplirse (los años se
+  cuentan como en el eje de las gráficas) y «Parar si se extingue una especie», al empezar
+  el día siguiente a la extinción. Después se puede seguir con «Reproducir».
+- **Extinciones.** Cuando desaparece una especie se anota el día bajo el mapa y con una
+  línea vertical en la gráfica de organismos por especie. Se guardan con la simulación.
 - **Parámetros.** Casi todos se pueden cambiar con la simulación en marcha. Los del
   tablero y la población inicial se aplican al pulsar «Reiniciar».
 - **Semilla.** La misma semilla con los mismos parámetros repite exactamente la misma

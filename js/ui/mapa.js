@@ -45,6 +45,8 @@ export class Mapa {
     this.lienzo.width = n;
     this.lienzo.height = m;
     this.lienzo.style.aspectRatio = `${n} / ${m}`;
+    // La hoja de estilos limita la altura del mapa a partir de su proporción.
+    if (this.lienzo.parentElement) this.lienzo.parentElement.style.setProperty('--proporcion', String(n / m));
     this.imagen = this.ctx.createImageData(n, m);
   }
 

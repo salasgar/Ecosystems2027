@@ -97,6 +97,11 @@ export class Registro {
     }
     this.hist2d = new Float32Array(LADO_2D * LADO_2D);
 
+    // Extinciones de especie, en orden: { especie, dia }, con el día (contado desde
+    // el 0 de la simulación) en que dejó de haber organismos de esa especie.
+    this.extinciones = [];
+    this.presentes = null; // qué especies había en la revisión anterior
+
     // Memoria de trabajo.
     this._esc = new Float32Array(ESCALARES.length);
     this._hist = GENES.map(() => new Float32Array(INTERVALOS));
@@ -104,6 +109,22 @@ export class Registro {
     this._sumaVel = new Float64Array(this.bandas);
     this._sumaLnCap = new Float64Array(this.bandas);
     this._banda = [new Float32Array(this.bandas), new Float32Array(this.bandas), new Float32Array(this.bandas)];
+  }
+
+  /**
+   * Anota las especies que había en la revisión anterior y ya no están.
+   * `cuentas`: organismos de cada especie ahora. La primera revisión solo toma nota.
+   */
+  anotarExtinciones(mundo, cuentas) {
+    if (this.presentes) {
+      // El día al que pertenece el último ciclo ejecutado: una revisión hecha al
+      // empezar un día anota la extinción en el día anterior, que es cuando ocurrió.
+      const dia = Math.max(0, Math.floor((mundo.t - 1) / mundo.p.ciclosPorDia));
+      for (let e = 0; e < cuentas.length; e++) {
+        if (this.presentes[e] && !(cuentas[e] > 0)) this.extinciones.push({ especie: e, dia });
+      }
+    }
+    this.presentes = Array.from(cuentas, (c) => c > 0);
   }
 
   /** Toma una muestra del estado actual. Se llama una vez por día simulado. */
@@ -210,6 +231,7 @@ export class Registro {
     esc[IDX.velMediaHerederos] = cuentaEsp[2] > 0 ? velEsp[2] / cuentaEsp[2] : NaN;
     esc[IDX.fidelidadMedia] = cuentaEsp[2] > 0 ? sumaFidelidad / cuentaEsp[2] : NaN;
     this.contAnterior = { ...c };
+    this.anotarExtinciones(mundo, cuentaEsp);
 
     // --- A las series.
     this.escalares.agregar(esc);
@@ -265,6 +287,8 @@ export class Registro {
       contAnterior: { ...this.contAnterior },
       escalares: this.escalares.estado(), genes: {}, latitud: {}, reciente: {},
       hist2d: this.hist2d.slice(),
+      extinciones: this.extinciones.map((x) => ({ ...x })),
+      presentes: this.presentes ? this.presentes.slice() : null,
     };
     for (const g of GENES) e.genes[g.clave] = this.genes[g.clave].estado();
     for (const clave of ['densidad', 'vel', 'cap']) {
@@ -287,6 +311,9 @@ export class Registro {
       r.reciente[clave] = SerieReciente.deEstado(e.reciente[clave]);
     }
     r.hist2d.set(e.hist2d);
+    // Un archivo anterior a las extinciones no las trae: se empieza a anotar desde aquí.
+    r.extinciones = (e.extinciones ?? []).map((x) => ({ ...x }));
+    r.presentes = e.presentes ? Array.from(e.presentes) : null;
     return r;
   }
 }
@@ -297,6 +324,18 @@ export function indiceEscalar(nombre) {
 }
 
 /**
+ * Toma la muestra del día si el mundo está justo al empezar uno y aún no se ha
+ * tomado. Devuelve si la ha tomado. Sirve para dejar el registro al día al
+ * parar en un cambio de día, sin esperar a que la simulación siga.
+ */
+export function muestrearSiToca(mundo, registro) {
+  if (mundo.t % mundo.p.ciclosPorDia !== 0 || registro.cicloMuestra === mundo.t) return false;
+  registro.muestrear(mundo);
+  registro.cicloMuestra = mundo.t;
+  return true;
+}
+
+/**
  * Avanza `nCiclos` ciclos tomando una muestra cada vez que empieza un día.
  * Devuelve cuántos ciclos ha avanzado (menos de los pedidos si se extingue).
  */
@@ -304,15 +343,16 @@ export function avanzarConRegistro(mundo, registro, nCiclos) {
   const D = mundo.p.ciclosPorDia;
   let quedan = nCiclos;
   while (quedan > 0) {
-    if (mundo.t % D === 0 && registro.cicloMuestra !== mundo.t) {
-      registro.muestrear(mundo);
-      registro.cicloMuestra = mundo.t;
-    }
+    muestrearSiToca(mundo, registro);
     if (mundo.N === 0) break;
     const hastaElDia = D - (mundo.t % D);
     const tramo = quedan < hastaElDia ? quedan : hastaElDia;
     avanzar(mundo, tramo);
     quedan -= tramo;
+  }
+  // Si no queda nadie, las últimas especies se anotan sin esperar a la muestra siguiente.
+  if (mundo.N === 0 && registro.presentes) {
+    registro.anotarExtinciones(mundo, registro.presentes.map(() => 0));
   }
   return nCiclos - quedan;
 }
