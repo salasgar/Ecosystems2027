@@ -24,6 +24,7 @@ export function estadoDeMundo(mundo) {
     finArranque: mundo.finArranque.slice(),
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
+    arranque: { ...mundo.arranque },
     campos: {},
   };
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
@@ -40,6 +41,7 @@ export function mundoDeEstado(e) {
   if (e.finArranque) mundo.finArranque = e.finArranque.slice(); // no lo traen los archivos anteriores
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
+  if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
   // se quedan a 0 (errantes; plantas).
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (e.campos[c]) mundo[c].set(e.campos[c]);

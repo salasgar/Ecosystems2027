@@ -6,7 +6,8 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { DEFINICIONES, validar } from '../js/motor/parametros.js';
 
 const raiz = new URL('../experimentos/', import.meta.url);
-const carpetas = readdirSync(raiz, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+// Solo las carpetas numeradas son experimentos; las demás (notas de ideas, pruebas sueltas) no llevan ficha.
+const carpetas = readdirSync(raiz, { withFileTypes: true }).filter((d) => d.isDirectory() && /^\d\d-/.test(d.name)).map((d) => d.name).sort();
 
 test('experimentos: hay una carpeta por experimento, con su ficha y sus parámetros', () => {
   assert.ok(carpetas.length >= 3);

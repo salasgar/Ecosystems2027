@@ -2,6 +2,7 @@
 // series de memoria acotada. Sin DOM.
 
 import { avanzar } from './ciclo.js';
+import { gananciaEnDia } from './mundo.js';
 import { SerieDiezmada, SerieReciente } from './serie.js';
 
 /** Número de intervalos de los histogramas de genes. */
@@ -43,6 +44,19 @@ export const ESCALARES = [
   'poblacionErrantes', 'poblacionRumbo', 'poblacionHerederos', // organismos de cada una
   'velMediaErrantes', 'velMediaRumbo', 'velMediaHerederos',    // velocidad media de cada una
   'fidelidadMedia',    // media del gen de fidelidad al rumbo entre los herederos
+  // Ataque, fotosíntesis y defensa (experimento 6):
+  'ataqueMedia', 'fotosintesisMedia', 'defensaMedia', // medias de las tres capacidades (suman 100)
+  'umbralParentescoMedia', // media del umbral de parentesco
+  'muertesDepredacion',    // organismos comidos, por día
+  'perdonados',            // fracción de los encuentros en que no se atacó por parentesco
+  'ingresoPresas',         // energía ganada comiendo, por organismo y ciclo
+  'repuestos',             // organismos añadidos ese día por la reposición del arranque
+  // Opciones del experimento 6 (dos tipos de ataque, característica sin efecto, luz que cambia):
+  'ataque2Media', 'defensa2Media', // medias del segundo tipo de ataque y de su defensa
+  'neutraMedia',           // media de la característica sin efecto
+  'preferenciaAtaque1Media', // media del gen de preferencia por el ataque 1
+  'muertesTipo2',          // de los comidos ese día, los que cayeron por un ataque 2
+  'gananciaDia',           // energía por ciclo de luz ese día (cambia si hay cambio de luz)
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -152,6 +166,8 @@ export class Registro {
     const cuentaEsp = [0, 0, 0, 0, 0];
     const velEsp = [0, 0, 0, 0, 0];
     let sumaFidelidad = 0;
+    let sumaAtaque = 0, sumaFoto = 0, sumaDefensa = 0, sumaUmbralPar = 0;
+    let sumaAtaque2 = 0, sumaDefensa2 = 0, sumaNeutra = 0, sumaPreferencia = 0;
     const arrays = GENES.map((g) => mundo[g.clave]);
     for (let i = 0; i < N; i++) {
       for (let k = 0; k < GENES.length; k++) {
@@ -174,6 +190,14 @@ export class Registro {
       velEsp[esp] += v;
       if (esp === 2) sumaFidelidad += mundo.fidelidad[i];
       sumaTestigo += mundo.testigo[i];
+      sumaAtaque += mundo.ataque[i];
+      sumaFoto += mundo.fotosintesis[i];
+      sumaDefensa += mundo.defensa[i];
+      sumaUmbralPar += mundo.umbralParentesco[i];
+      sumaAtaque2 += mundo.ataque2[i];
+      sumaDefensa2 += mundo.defensa2[i];
+      sumaNeutra += mundo.neutra[i];
+      sumaPreferencia += mundo.preferenciaAtaque1[i];
       sumaLlenado += mundo.energia[i] / C;
       sumaFila += mundo.fila[i];
       sumaDespl += mundo.y[i] - mundo.yRef[i];
@@ -230,6 +254,21 @@ export class Registro {
     esc[IDX.velMediaRumbo] = cuentaEsp[1] > 0 ? velEsp[1] / cuentaEsp[1] : NaN;
     esc[IDX.velMediaHerederos] = cuentaEsp[2] > 0 ? velEsp[2] / cuentaEsp[2] : NaN;
     esc[IDX.fidelidadMedia] = cuentaEsp[2] > 0 ? sumaFidelidad / cuentaEsp[2] : NaN;
+    const encuentros = c.encuentros - a.encuentros;
+    esc[IDX.ataqueMedia] = sinPoblacion * (sumaAtaque / N);
+    esc[IDX.fotosintesisMedia] = sinPoblacion * (sumaFoto / N);
+    esc[IDX.defensaMedia] = sinPoblacion * (sumaDefensa / N);
+    esc[IDX.umbralParentescoMedia] = sinPoblacion * (sumaUmbralPar / N);
+    esc[IDX.muertesDepredacion] = c.muertesDepredacion - a.muertesDepredacion;
+    esc[IDX.perdonados] = encuentros > 0 ? (c.perdonados - a.perdonados) / encuentros : NaN;
+    esc[IDX.ingresoPresas] = porPaso('ingresoPresas');
+    esc[IDX.repuestos] = c.repuestos - a.repuestos;
+    esc[IDX.ataque2Media] = sinPoblacion * (sumaAtaque2 / N);
+    esc[IDX.defensa2Media] = sinPoblacion * (sumaDefensa2 / N);
+    esc[IDX.neutraMedia] = sinPoblacion * (sumaNeutra / N);
+    esc[IDX.preferenciaAtaque1Media] = sinPoblacion * (sumaPreferencia / N);
+    esc[IDX.muertesTipo2] = c.muertesTipo2 - a.muertesTipo2;
+    esc[IDX.gananciaDia] = gananciaEnDia(mundo.p, Math.floor(mundo.t / mundo.p.ciclosPorDia));
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 
@@ -344,14 +383,14 @@ export function avanzarConRegistro(mundo, registro, nCiclos) {
   let quedan = nCiclos;
   while (quedan > 0) {
     muestrearSiToca(mundo, registro);
-    if (mundo.N === 0) break;
+    if (mundo.N === 0 && !mundo.arranque.activo) break; // en el arranque, mañana se repone
     const hastaElDia = D - (mundo.t % D);
     const tramo = quedan < hastaElDia ? quedan : hastaElDia;
     avanzar(mundo, tramo);
     quedan -= tramo;
   }
   // Si no queda nadie, las últimas especies se anotan sin esperar a la muestra siguiente.
-  if (mundo.N === 0 && registro.presentes) {
+  if (mundo.N === 0 && !mundo.arranque.activo && registro.presentes) {
     registro.anotarExtinciones(mundo, registro.presentes.map(() => 0));
   }
   return nCiclos - quedan;

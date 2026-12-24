@@ -9,6 +9,8 @@
 //   4. muere si la reserva queda por debajo de 0
 //   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa)
 //   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
+//   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
+//       ver capacidades.js
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla)
@@ -24,6 +26,8 @@
 // la mitad de las veces. Las crías se añaden al final y no actúan en el ciclo
 // en que nacen.
 
+import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
+import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
 
@@ -76,14 +80,19 @@ export function avanzar(mundo, nCiclos) {
   const largoRastro = mundo.rastroLargo || 0;
   const vida = mundo.vida || null;       // seguimiento de vida, si está activado
   const alMorir = mundo.alMorir || null;
+  // Ataque, fotosíntesis y defensa (experimento 6).
+  const { ataque, fotosintesis, defensa, parentesco, umbralParentesco } = mundo;
+  const { ataque2, defensa2, neutra, preferenciaAtaque1 } = mundo;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
-  const g = p.ganancia;
+  // La luz puede cambiar con los años (aniosCambioLuz > 0): entonces se recalcula cada día.
+  const luzCambia = p.aniosCambioLuz > 0;
+  let g = luzCambia ? gananciaEnDia(p, Math.floor(mundo.t / p.ciclosPorDia)) : p.ganancia;
   const porElevacion = p.modoLuz === 'elevacion';
   const luzUniforme = p.modoLuz === 'uniforme';
-  const gMitad = g / 2;
-  const gElev = (g * Math.PI) / 2;
+  let gMitad = g / 2;
+  let gElev = (g * Math.PI) / 2;
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -95,6 +104,13 @@ export function avanzar(mundo, nCiclos) {
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
   const sigmaFid = p.sigmaFidelidad;
+  // Capacidades: con «no», ninguna de las ramas `hayCap` se ejecuta ni se gasta azar.
+  const hayCap = p.capacidades !== 'no';
+  const capProporcional = p.capacidades === 'proporcionales';
+  const umbralAtaque = p.frecuenciaAtaque * 536870912; // de 2^29: se compara con 29 bits del sorteo
+  const porReserva = 0.01 / p.reservaReferencia;
+  const dosTipos = hayCap && p.tiposAtaque === 'dos';
+  const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -142,6 +158,20 @@ export function avanzar(mundo, nCiclos) {
     const dia = Math.floor(t / D);
     if (dia !== mundo.diaVisto) {
       alEmpezarDia(mundo, dia);
+      if (luzCambia) {
+        g = gananciaEnDia(p, dia);
+        gMitad = g / 2;
+        gElev = (g * Math.PI) / 2;
+      }
+      if (mundo.arranque.activo) {
+        // Fase de arranque: se completa la población con organismos al azar.
+        // El mundo tiene que estar al día: los repuestos nacen en este ciclo.
+        est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+        mundo.t = t;
+        reponerArranque(mundo);
+        ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+        N = mundo.N;
+      }
       // Reposición del arranque (cadena trófica): los repuestos entran al final de
       // la lista, como las crías, y actúan ya en este ciclo.
       if (cadena && (t < mundo.finArranque[HERBIVORO] || t < mundo.finArranque[CARNIVORO])) {
@@ -202,6 +232,8 @@ export function avanzar(mundo, nCiclos) {
       } else if (distCol[cl] < semiancho[f]) {
         gan = g;
       }
+      // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
+      if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
       if (gan > 0) {
         const hueco = C - E;
         if (gan > hueco) {
@@ -357,6 +389,29 @@ export function avanzar(mundo, nCiclos) {
             }
           } else {
             cIntentados++; // se salía por un polo: también se revierte
+          }
+        }
+
+        // 6b. Ataque. Con probabilidad `frecuenciaAtaque` prueba una de las 8 casillas
+        // vecinas; si hay alguien, no es un pariente al que respete y su ataque
+        // supera la defensa del otro, se lo come (capacidades.js, intentarAtaque).
+        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0))) {
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
+          if ((tt >>> 3) < umbralAtaque) {
+            mundo.nMuertosCiclo = nMuertos;
+            if (azarEnAtaque) {
+              est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+              E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
+              ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            } else {
+              E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
+            }
+            nMuertos = mundo.nMuertosCiclo;
           }
         }
 
@@ -522,6 +577,14 @@ export function avanzar(mundo, nCiclos) {
                   if (hFidelidad > 1) hFidelidad = 2 - hFidelidad;
                   hRumbo = entero32(est) < hFidelidad * DOS32 ? rumbo[i] : (DOS_PI * entero32(est)) / DOS32;
                 }
+                if (hayCap) {
+                  nacerConCapacidades(mundo, i, j, est);
+                } else {
+                  ataque[j] = ataque[i]; fotosintesis[j] = fotosintesis[i]; defensa[j] = defensa[i];
+                  parentesco[j] = parentesco[i]; umbralParentesco[j] = umbralParentesco[i];
+                  ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
+                  preferenciaAtaque1[j] = preferenciaAtaque1[i];
+                }
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -601,6 +664,10 @@ export function avanzar(mundo, nCiclos) {
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
         if (vida !== null) vida.copyWithin(4 * hueco, 4 * u, 4 * u + 4);
+        ataque[hueco] = ataque[u]; fotosintesis[hueco] = fotosintesis[u]; defensa[hueco] = defensa[u];
+        parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
+        ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
+        preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }

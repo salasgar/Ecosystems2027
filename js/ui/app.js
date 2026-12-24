@@ -10,6 +10,7 @@ import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
+import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque } from './capacidades.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -225,6 +226,7 @@ function actualizarMarcador(data) {
   $('m-fecha').textContent = fechaDeDia(dia);
   $('m-estacion').textContent = ESTACIONES[Math.min(3, Math.floor((4 * delAnio) / A))];
   $('m-poblacion').textContent = numero.format(data.N);
+  pintarArranque(data, enMundo);
   const cps = data.ciclosPorSegundo;
   $('m-ritmo').textContent = !enMarcha || !cps
     ? 'en pausa'
@@ -253,6 +255,7 @@ function pintarMapa() {
 function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
+  if (leyendaRgb(escala, enMundo)) return;
   const categorica = Boolean(escala.categorias);
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
@@ -307,7 +310,7 @@ function mostrarFicha({ celda, datos }) {
     else especie = `${datos.nivel === 1 ? 'herbívoro' : 'carnívoro'} · ${especie}${datos.nivel === 2 ? ` · fuerza ${cifras(datos.fuerza)}` : ''}`;
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -321,6 +324,7 @@ const PARTES = {
   energia: ['escalares'],
   estrategias: ['hist2d'],
   especies: ['escalares'],
+  capacidades: ['escalares', 'triangulo'],
 };
 
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
@@ -533,6 +537,8 @@ function dibujarPestana() {
     });
   }
 
+  if (pestana === 'capacidades' && esc) dibujarCapacidades({ s, x, e, enMundo, X });
+
   if (pestana === 'estrategias' && s.hist2d) {
     const datos = Float32Array.from(s.hist2d, (v) => (v > 0 ? v : NaN));
     dibujarMapaCalor($('g-estrategias'), {
@@ -640,6 +646,11 @@ async function mostrarDescripcion(carpeta) {
 async function cargarExperimento(carpeta) {
   try {
     experimento = await leerFicha(carpeta);
+    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== 'rgb') {
+      // El mapa en color RGB es lo que enseña el experimento 6.
+      $('s-color').value = 'rgb';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
@@ -649,6 +660,14 @@ async function cargarExperimento(carpeta) {
       $('s-color').value = modoColor;
       guardar('color', modoColor);
       actualizarLeyenda();
+    }
+    // Si el mapa se había quedado en un color de un mecanismo que este experimento
+    // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
+    const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
+    if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
+      || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')) {
+      $('s-color').value = 'vel';
+      $('s-color').dispatchEvent(new Event('change'));
     }
     crearMundo();
     mostrarError('');

@@ -3,6 +3,7 @@
 
 import { tablaDeColor } from './paletas.js';
 import { ESPECIES } from '../motor/mundo.js';
+import { ESCALAS_CAPACIDADES } from './capacidades.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
@@ -26,6 +27,7 @@ export const ESCALAS = {
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
   // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
+  ...ESCALAS_CAPACIDADES,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
   cadena: {
@@ -132,6 +134,7 @@ export class Mapa {
           r = tabla[t];
           g = tabla[t + 1];
           b = tabla[t + 2];
+          if (escala.rgb) { r = (v >> 16) & 255; g = (v >> 8) & 255; b = v & 255; } // ver ESCALAS_CAPACIDADES
           if (!dia) {
             r = r * ATENUACION_NOCHE + VACIO_NOCHE[0] * (1 - ATENUACION_NOCHE);
             g = g * ATENUACION_NOCHE + VACIO_NOCHE[1] * (1 - ATENUACION_NOCHE);

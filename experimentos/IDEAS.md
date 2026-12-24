@@ -83,7 +83,9 @@ con alelos, sustancias ni parásitos, así que muchas piden cambios en el motor.
 
 ### Ecología y poblaciones
 
-#### Ataque, fotosíntesis y defensa que suman 100
+#### ✅ Ataque, fotosíntesis y defensa que suman 100
+
+Es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) (rama `experimento-6`).
 
 *`DESCRIPCION DE EXPERIMENTOS/Experimento sencillo.txt` (2009).*
 
@@ -93,6 +95,19 @@ el ecosistema se autodestruye? ¿Cómo influye la intensidad de la luz? Variante
 - las tres cifras son proporciones de las reservas, así que los pequeños son más vulnerables;
 - un gen de parentesco con un umbral por debajo del cual no se ataca. ¿A qué grado de parentesco
   se llega?
+
+Hechas después, como opciones del mismo experimento (propuestas por Juan Luis el 2026-12-24):
+combate al azar, luz que cambia con los años, dos tipos de ataque cada uno con su defensa, un gen
+que elige el tipo de ataque y una característica sin efecto que sirve de vara de medir.
+
+**Posibilidad para más adelante: la velocidad dentro del reparto** (2026-12-24, sin decidir). Que
+la velocidad de desplazamiento sea una cifra más que compita con el ataque, la defensa y la
+fotosíntesis por las 100 unidades. Para que no sea otra cifra inútil, moverse tendría que ser lo
+que provoca los ataques: saltar a una casilla ocupada sería atacar a quien la ocupa, y quien gana
+se la queda. Así la velocidad sería la frecuencia con que un cazador se encuentra con una presa,
+y sustituiría dos reglas que hoy son arbitrarias: que todos intentan atacar con la misma
+probabilidad por ciclo (`frecuenciaAtaque`) y que atacar no cuesta nada. Pregunta: ¿salen solos
+tipos distintos, plantas que ni se mueven ni atacan y cazadores con ataque y velocidad?
 
 #### Armas y escudos
 
