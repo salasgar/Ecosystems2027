@@ -1,0 +1,17 @@
+# {"columnas":128,"filas":64,"cadenaTrofica":"si","modoLuz":"uniforme","inclinacion":0,"rebotePolos":"si","mantenimiento":0.4,"densidadInicial":0.5,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.25,"fraccionTramosAnimales":0.25,"fraccionGiroAnimales":0.25,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":0.2,"capacidadAnimalInicialMin":100,"capacidadAnimalInicialMax":600,"umbralAnimalInicialMin":50,"umbralAnimalInicialMax":1000,"reservaAnimalInicialMin":20,"reservaAnimalInicialMax":300,"eficienciaHerbivoro":0.5,"diasArranque":30,"minimoArranque":10,"mantenimientoCarnivoro":0.4,"costeAtaque":0.5}
+# años: 3, por parejas desde el año 0 (carnívoros 0.01)
+# arranque: 30 días con reposición hasta 10 por especie; las extinciones cuentan desde que acaba
+semilla	rama	plantas	H-err	H-her	H-tra	H-giro	C-err	C-her	C-tra	C-giro
+101	sin	2559	† 34	80	† 54	† 40	—	—	—	—
+101	con	8165	† 32	† 32	† 34	† 32	† 44	† 40	† 38	† 40
+102	sin	1866	† 34	† 36	† 40	111	—	—	—	—
+102	con	4520	† 34	58	† 32	† 32	1	† 628	† 178	77
+103	sin	2500	† 34	† 36	† 40	119	—	—	—	—
+103	con	3939	† 32	81	† 34	† 32	† 896	† 136	71	† 184
+104	sin	2550	† 34	† 44	† 36	83	—	—	—	—
+104	con	4549	† 34	† 34	† 34	60	1	† 898	1	71
+105	sin	2449	† 34	† 50	98	† 36	—	—	—	—
+105	con	5231	† 34	† 36	53	† 38	1	† 424	† 676	79
+106	sin	2752	† 32	124	† 42	† 54	—	—	—	—
+106	con	4663	† 34	† 32	† 34	97	† 556	† 218	69	16
+# † d: se extinguió el día d (o antes, desde el censo anterior); un número: los que quedan al final; —: no la hubo nunca.

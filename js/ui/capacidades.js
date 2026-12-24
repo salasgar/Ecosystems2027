@@ -1,0 +1,327 @@
+// Interfaz del experimento 6 (ataque, fotosíntesis y defensa): escalas del mapa,
+// leyenda en triángulo, pestaña «Capacidades», inspector y aviso del arranque.
+
+import { color } from './paletas.js';
+import { dibujarLineas } from './graficas/lineas.js';
+import { gananciaEnDia } from '../motor/mundo.js';
+import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
+
+const $ = (id) => document.getElementById(id);
+const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+
+/** Colores de las tres capacidades, como en el mapa RGB: rojo, verde y azul. */
+export const COLOR_ATAQUE = '#e03a3a';
+export const COLOR_FOTOSINTESIS = '#2da44e';
+export const COLOR_DEFENSA = '#2f6fdb';
+
+/** Escalas de mapa que se suman a las de `mapa.js`. */
+export const ESCALAS_CAPACIDADES = {
+  // `rgb`: el Worker manda rojo·65536 + verde·256 + azul en cada casilla (ver trabajador/capacidades.js).
+  rgb: { nombre: 'Ataque, fotosíntesis y defensa (RGB)', rgb: true, min: 0, max: 1, paleta: 'secuencial' },
+  ataque: { nombre: 'Ataque', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  fotosintesis: { nombre: 'Fotosíntesis', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  defensa: { nombre: 'Defensa', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  ataque2: { nombre: 'Ataque 2', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  defensa2: { nombre: 'Defensa 2', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  neutra: { nombre: 'Característica sin efecto', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  preferenciaAtaque1: { nombre: 'Preferencia por el ataque 1', min: 0, max: 1, log: false, paleta: 'secuencial' },
+  umbralParentesco: { nombre: 'Umbral de parentesco', min: 0, max: 33, log: false, paleta: 'secuencial' },
+};
+
+// ---------------------------------------------------------------- Triángulo
+
+const ALTO_TRIANGULO = Math.sqrt(3) / 2;
+
+/** Geometría de un triángulo equilátero con Ataque abajo a la izquierda, Defensa abajo a la derecha y Fotosíntesis arriba. */
+function geometria(w, h, margen) {
+  const lado = Math.min(w - 2 * margen.x, (h - margen.arriba - margen.abajo) / ALTO_TRIANGULO);
+  const x0 = (w - lado) / 2;
+  const yBase = margen.arriba + lado * ALTO_TRIANGULO;
+  // Punto (px, py) de una composición (a, d) en unidades de 0 a 100; f = 100 - a - d.
+  const punto = (a, d) => [x0 + lado * (d / 100 + (100 - a - d) / 200), yBase - lado * ALTO_TRIANGULO * ((100 - a - d) / 100)];
+  return { lado, x0, yBase, punto };
+}
+
+/** Composición (a, f, d) bajo un punto del triángulo, o null si cae fuera. */
+function composicionEn(g, px, py) {
+  const f = ((g.yBase - py) / (g.lado * ALTO_TRIANGULO)) * 100;
+  const d = ((px - g.x0) / g.lado - f / 200) * 100;
+  const a = 100 - f - d;
+  return f >= 0 && d >= 0 && a >= 0 ? { a, f, d } : null;
+}
+
+function trazarTriangulo(ctx, g) {
+  const [ax, ay] = g.punto(100, 0);
+  const [dx, dy] = g.punto(0, 100);
+  const [fx, fy] = g.punto(0, 0);
+  ctx.beginPath();
+  ctx.moveTo(ax, ay);
+  ctx.lineTo(dx, dy);
+  ctx.lineTo(fx, fy);
+  ctx.closePath();
+}
+
+/**
+ * Pinta un triángulo de color: cada punto, con el rojo de su ataque, el verde de su
+ * fotosíntesis y el azul de su defensa. Sirve de leyenda del mapa RGB.
+ */
+function pintarTrianguloDeColor(lienzo) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = 150;
+  const h = 150;
+  lienzo.width = Math.round(w * dpr);
+  lienzo.height = Math.round(h * dpr);
+  lienzo.style.width = `${w}px`;
+  lienzo.style.height = `${h}px`;
+  const ctx = lienzo.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const g = geometria(w, h, { x: 22, arriba: 16, abajo: 16 });
+  const paso = 2;
+  ctx.save();
+  trazarTriangulo(ctx, g);
+  ctx.clip();
+  for (let y = 0; y < h; y += paso) {
+    for (let x = 0; x < w; x += paso) {
+      const c = composicionEn(g, x + paso / 2, y + paso / 2);
+      if (!c) continue;
+      ctx.fillStyle = `rgb(${Math.round(c.a * 2.55)},${Math.round(c.f * 2.55)},${Math.round(c.d * 2.55)})`;
+      ctx.fillRect(x, y, paso, paso);
+    }
+  }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(0,0,0,.35)';
+  ctx.lineWidth = 1;
+  trazarTriangulo(ctx, g);
+  ctx.stroke();
+  const tinta = getComputedStyle(lienzo).color;
+  ctx.fillStyle = tinta;
+  ctx.font = `11px ${FUENTE}`;
+  const [ax, ay] = g.punto(100, 0);
+  const [dx, dy] = g.punto(0, 100);
+  const [fx, fy] = g.punto(0, 0);
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText('Ataque', Math.max(0, ax - 18), ay + 3);
+  ctx.textAlign = 'right';
+  ctx.fillText('Defensa', Math.min(w, dx + 18), dy + 3);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('Fotosíntesis', fx, fy - 3);
+}
+
+/**
+ * Gancho de `actualizarLeyenda`: con el mapa RGB sustituye la escala por el triángulo
+ * de color y devuelve true. Con cualquier otro, lo oculta y devuelve false.
+ */
+export function leyendaRgb(escala, enMundo) {
+  const lienzo = $('leyenda-triangulo');
+  lienzo.hidden = !escala.rgb;
+  if (!escala.rgb) return false;
+  let nombre = 'Ataque, fotosíntesis y defensa';
+  if (enMundo && enMundo.tiposAtaque === 'dos') nombre += ' (rojo y azul suman los dos tipos)';
+  if (enMundo && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
+  $('leyenda-nombre').textContent = nombre;
+  for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max', 'leyenda-categorias']) $(id).hidden = true;
+  pintarTrianguloDeColor(lienzo);
+  return true;
+}
+
+// ---------------------------------------------------------------- Pestaña «Capacidades»
+
+const IDS = ['g-cap-medias', 'g-cap-muertes', 'g-cap-triangulo', 'g-cap-parentesco', 'g-cap-perdonados'];
+
+function dibujarTriangulo(canvas, tri) {
+  const { ctx, w, h } = prepararCanvas(canvas);
+  const tema = leerTema(canvas);
+  canvas._lectura = () => null;
+  ctx.fillStyle = tema.fondo;
+  ctx.fillRect(0, 0, w, h);
+  ctx.font = `600 13px ${FUENTE}`;
+  ctx.fillStyle = tema.tinta;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillText('Dónde está la población: ataque, fotosíntesis y defensa', 12, 12);
+  if (!tri || w < 120 || h < 120) return;
+  const L = tri.lado;
+  const g = geometria(w, h, { x: 70, arriba: 56, abajo: 34 });
+  const maximo = tri.datos.reduce((m, v) => Math.max(m, v), 0);
+
+  // Fondo del triángulo y casillas ocupadas (más claro = más organismos; raíz cuadrada para ver las poco pobladas).
+  ctx.save();
+  trazarTriangulo(ctx, g);
+  ctx.fillStyle = tema.rejilla;
+  ctx.fill();
+  ctx.clip();
+  if (maximo > 0) {
+    for (let ia = 0; ia < L; ia++) {
+      for (let id = 0; id < L; id++) {
+        const v = tri.datos[ia * L + id];
+        if (!(v > 0)) continue;
+        const [r, gr, b] = color('secuencial', Math.sqrt(v / maximo));
+        const a0 = (ia * 100) / L, a1 = ((ia + 1) * 100) / L, d0 = (id * 100) / L, d1 = ((id + 1) * 100) / L;
+        const p = [g.punto(a0, d0), g.punto(a1, d0), g.punto(a1, d1), g.punto(a0, d1)];
+        ctx.beginPath();
+        ctx.moveTo(p[0][0], p[0][1]);
+        for (let k = 1; k < 4; k++) ctx.lineTo(p[k][0], p[k][1]);
+        ctx.closePath();
+        ctx.fillStyle = `rgb(${r},${gr},${b})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgb(${r},${gr},${b})`; // cubre las rendijas entre casillas
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+    }
+  }
+  // Rejilla de referencia cada 25 unidades.
+  ctx.strokeStyle = 'rgba(128,128,128,.35)';
+  ctx.lineWidth = 1;
+  for (const u of [25, 50, 75]) {
+    for (const [p, q] of [
+      [g.punto(u, 0), g.punto(u, 100 - u)],         // ataque constante
+      [g.punto(0, u), g.punto(100 - u, u)],         // defensa constante
+      [g.punto(100 - u, 0), g.punto(0, 100 - u)],   // fotosíntesis constante
+    ]) {
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]);
+      ctx.lineTo(q[0], q[1]);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+  ctx.strokeStyle = tema.suave;
+  ctx.lineWidth = 1.2;
+  trazarTriangulo(ctx, g);
+  ctx.stroke();
+
+  // Vértices.
+  const [ax, ay] = g.punto(100, 0), [dx, dy] = g.punto(0, 100), [fx, fy] = g.punto(0, 0);
+  ctx.font = `600 12px ${FUENTE}`;
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = COLOR_ATAQUE;
+  ctx.textAlign = 'right';
+  ctx.fillText('Ataque', ax + 12, ay + 6);
+  ctx.fillStyle = COLOR_DEFENSA;
+  ctx.textAlign = 'left';
+  ctx.fillText('Defensa', dx - 12, dy + 6);
+  ctx.fillStyle = COLOR_FOTOSINTESIS;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText('Fotosíntesis', fx, fy - 6);
+
+  // Barra de densidad, horizontal, arriba a la derecha (al lado del título).
+  const bw = 110, bx = w - bw - 14, by = 14;
+  if (bx > 420) {
+    for (let k = 0; k < bw; k++) {
+      const [r, gr, b] = color('secuencial', k / (bw - 1));
+      ctx.fillStyle = `rgb(${r},${gr},${b})`;
+      ctx.fillRect(bx + k, by, 1.5, 10);
+    }
+    ctx.fillStyle = tema.suave;
+    ctx.font = `11px ${FUENTE}`;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText('0', bx, by + 14);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${decimal(maximo * 100)} % por casilla`, bx + bw, by + 14);
+  }
+
+  canvas._lectura = (px, py) => {
+    const c = composicionEn(g, px, py);
+    if (!c) return null;
+    const ia = Math.min(L - 1, Math.floor((c.a * L) / 100));
+    const id = Math.min(L - 1, Math.floor((c.d * L) / 100));
+    const v = tri.datos[ia * L + id];
+    return `Ataque ${decimal(c.a, 0)} · Fotosíntesis ${decimal(c.f, 0)} · Defensa ${decimal(c.d, 0)} · ${decimal(v * 100, 2)} % de la población en esta casilla`;
+  };
+}
+
+/**
+ * Dibuja la pestaña. `ctx`: { s (series recibidas), x (tiempos), e (canal de los
+ * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X) }.
+ */
+export function dibujarCapacidades({ s, x, e, enMundo, X }) {
+  const apagado = !enMundo || enMundo.capacidades === 'no';
+  $('cap-apagado').hidden = !apagado;
+  const conParentesco = !apagado && enMundo.parentesco === 'si';
+  const visibles = apagado ? [] : conParentesco ? IDS : IDS.slice(0, 3);
+  for (const id of IDS) $(id).hidden = !visibles.includes(id);
+  if (apagado) return;
+
+  const medias = [
+    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
+    { nombre: 'Fotosíntesis', y: e('fotosintesisMedia'), color: COLOR_FOTOSINTESIS },
+    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA },
+  ];
+  if (enMundo.tiposAtaque === 'dos') {
+    medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
+    if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
+  }
+  if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
+  dibujarLineas($('g-cap-medias'), {
+    x,
+    series: medias,
+    etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
+  });
+  dibujarLineas($('g-cap-muertes'), {
+    x,
+    series: [
+      { nombre: 'Inanición', y: e('muertesInanicion'), color: '#d28e05' },
+      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98' },
+      { nombre: 'Depredación', y: e('muertesDepredacion'), color: COLOR_ATAQUE },
+    ],
+    etiquetaX: X, etiquetaY: 'Por día', titulo: 'Muertes por día según la causa',
+  });
+  dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
+  if (conParentesco) {
+    dibujarLineas($('g-cap-parentesco'), {
+      x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
+      etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
+      titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
+    });
+    dibujarLineas($('g-cap-perdonados'), {
+      x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
+      etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
+      titulo: 'Encuentros en que no se ataca por parentesco',
+    });
+  }
+}
+
+// ---------------------------------------------------------------- Inspector y arranque
+
+/** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
+export function detalleCapacidades(datos, enMundo) {
+  if (!datos || !enMundo || enMundo.capacidades === 'no') return '';
+  let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
+  if (enMundo.tiposAtaque === 'dos') {
+    texto += ` · ataque 2 ${decimal(datos.ataque2)} · defensa 2 ${decimal(datos.defensa2)}`;
+    if (enMundo.eleccionAtaque === 'hereditaria') texto += ` · preferencia por el ataque 1 ${decimal(datos.preferenciaAtaque1, 2)}`;
+  }
+  if (enMundo.caracteristicaNeutra === 'si') texto += ` · característica sin efecto ${decimal(datos.neutra)}`;
+  if (enMundo.parentesco === 'si') texto += ` · umbral de parentesco ${decimal(datos.umbralParentesco)}`;
+  return texto;
+}
+
+/** Aviso discreto, junto a la población, de cómo va la fase de arranque. */
+export function pintarArranque(data, enMundo) {
+  const el = $('m-arranque');
+  const a = data.arranque;
+  let texto = '';
+  if (a && enMundo && enMundo.poblacionArranque > 0) {
+    if (a.activo) texto = `Arranque: reponiendo (${new Intl.NumberFormat('es-ES').format(a.repuestos)} repuestos)`;
+    else if (a.diaFin >= 0) texto = `Arranque acabado el día ${new Intl.NumberFormat('es-ES').format(a.diaFin + 1)}`;
+  }
+  el.textContent = texto;
+  el.hidden = !texto;
+  // Luz del día: solo si cambia con los años (va en su propio aviso, junto al del arranque).
+  let luz = $('m-luz');
+  if (!luz) {
+    luz = document.createElement('dd');
+    luz.id = 'm-luz';
+    luz.className = 'arranque';
+    el.after(luz);
+  }
+  const cambia = Boolean(enMundo && enMundo.aniosCambioLuz > 0 && Number.isFinite(data.t));
+  luz.textContent = cambia ? `Luz: ${decimal(gananciaEnDia(enMundo, Math.floor(data.t / enMundo.ciclosPorDia)), 2)}` : '';
+  luz.hidden = !cambia;
+}

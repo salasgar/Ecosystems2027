@@ -1,7 +1,7 @@
 // Utilidades compartidas por los tests del motor (no es un test: no termina en .test.js).
 import assert from 'node:assert/strict';
 import {
-  crearMundo, colocar, comprobarInvariantes, energiaTotal,
+  crearMundo, colocar, comprobarInvariantes, energiaTotal, rejillaDe,
   CAMPOS_REALES, CAMPOS_ENTEROS,
 } from '../js/motor/mundo.js';
 
@@ -29,9 +29,9 @@ export function genes(extra = {}) {
 /** Comprobaciones directas, además de comprobarInvariantes. */
 export function verificarEstado(m, etiqueta = '') {
   assert.deepEqual(comprobarInvariantes(m), [], `invariantes ${etiqueta}`);
-  assert.ok(m.N <= m.n * m.m, `N ≤ columnas·filas ${etiqueta}`);
+  assert.ok(m.N <= (m.p.cadenaTrofica === 'si' ? 2 : 1) * m.n * m.m, `N ≤ casillas de las capas ${etiqueta}`);
   for (let i = 0; i < m.N; i++) {
-    assert.equal(m.rejilla[m.celda[i]], i, `rejilla[celda[${i}]] ${etiqueta}`);
+    assert.equal(rejillaDe(m, m.nivel[i])[m.celda[i]], i, `rejilla[celda[${i}]] ${etiqueta}`);
     assert.ok(m.celda[i] >= 0 && m.celda[i] < m.n * m.m, `celda en rango ${etiqueta}`);
     for (const c of CAMPOS_REALES) assert.ok(!Number.isNaN(m[c][i]), `${c} NaN ${etiqueta}`);
     assert.ok(m.energia[i] >= 0, `E ≥ 0 ${etiqueta}`);
@@ -45,7 +45,7 @@ export function instantanea(m) {
   // aquí solo van los contadores enteros; comparar `m.cont` aparte con `contCercana`.
   const cont = {};
   for (const [k, v] of Object.entries(m.cont)) if (Number.isInteger(v)) cont[k] = v;
-  const s = { N: m.N, t: m.t, rejilla: Array.from(m.rejilla), cont, azar: Array.from(m.azar) };
+  const s = { N: m.N, t: m.t, rejilla: Array.from(m.rejilla), rejillaAnimal: Array.from(m.rejillaAnimal), cont, azar: Array.from(m.azar) };
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) s[c] = Array.from(m[c].subarray(0, m.N));
   return s;
 }

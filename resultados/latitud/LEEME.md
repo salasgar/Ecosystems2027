@@ -10,6 +10,14 @@ Todas son de 60 años, con el tablero y los parámetros por defecto salvo lo que
 nombre del archivo. La población se mira en los dos solsticios y los dos equinoccios de
 cada año, agrupada en 16 bandas de 5,625° de |latitud| (norte y sur juntos).
 
+**Con qué motor se hicieron.** Con el de la rama `testigos-con-coste` del 2026-12-09, anterior
+a las especies, al rumbo y a los experimentos 4 y 6. Al fusionar esa rama con `main`
+(2026-12-24), los testigos de más pasaron a ser opcionales: el «modelo nuevo» de abajo es
+ahora `testigos = cinco`, que además añade el testigo de la fidelidad y sortea los testigos en
+otro orden. Por eso estas simulaciones no se repiten número a número con el motor actual; las
+del «modelo anterior» deberían repetirse con `testigos = uno` (por defecto), pero no se ha
+comprobado. Las herramientas `latitud.mjs` y `resumen-latitud.mjs` siguen leyéndolas.
+
 ## Archivos
 
 | Archivo | Qué es |

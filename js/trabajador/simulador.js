@@ -6,17 +6,20 @@
 //   ritmo       { valor }                 ciclos por segundo, o 0 para «máximo»
 //   paso        { ciclos }                avanza y se queda en pausa
 //   parametros  { cambios }               cambio en caliente
+//   paradas     { anios, extincion }      cuándo pararse sola (0 y false: nunca)
 //   fotograma   { modo, bufer }           pide el mapa; devuelve el mismo búfer
 //   series      { partes }                pide las estadísticas
 //   inspeccionar { celda }
 //   guardar     /  cargar { buffer }
 //
 // Mensajes que envía: creado, estado, parametros, fotograma, series,
-// organismo, guardado, error.
+// organismo, guardado, error. Todos los que llevan el resumen traen también las
+// extinciones de especie anotadas y, si se ha parado sola, el motivo.
 
+import { campoConRgb, histogramaTriangulo } from './capacidades.js';
 import { crearMundo, sembrar, cambiarParametros, campo, organismoEn, recalcularLuz } from '../motor/mundo.js';
 import { DEFINICIONES, avisos } from '../motor/parametros.js';
-import { Registro, avanzarConRegistro } from '../motor/estadisticas.js';
+import { Registro, avanzarConRegistro, muestrearSiToca } from '../motor/estadisticas.js';
 import { guardarSimulacion, cargarSimulacion } from '../motor/serializar.js';
 
 const PRESUPUESTO_MS = 12; // duración de cada tramo de cálculo
@@ -33,6 +36,10 @@ let programado = false;
 let ventanaInicio = 0;
 let ventanaCiclos = 0;
 let ciclosPorSegundo = 0;
+// Paradas automáticas.
+let paradaAnios = 0;          // parar al cumplirse estos años de simulación (0 = no)
+let paradaExtincion = false;  // parar cuando desaparezca una especie
+let motivo = null;            // por qué se paró sola la última vez, o null
 
 const canal = new MessageChannel();
 canal.port1.onmessage = tramo;
@@ -55,12 +62,25 @@ function tramo() {
     pedir = Math.min(tope, Math.floor(deuda));
   }
   instante = ahora;
+  // Paradas automáticas: el tramo no pasa del ciclo en que se cumplen los años
+  // pedidos ni, si se vigilan las extinciones, del final del día en curso (las
+  // extinciones se anotan al empezar el día siguiente).
+  const D = mundo.p.ciclosPorDia;
+  const cicloParada = Math.round(paradaAnios * mundo.p.diasPorAnio * D);
+  const hayParadaAnios = cicloParada > mundo.t;
+  if (hayParadaAnios && pedir > cicloParada - mundo.t) pedir = cicloParada - mundo.t;
+  if (paradaExtincion && pedir > D - (mundo.t % D)) pedir = D - (mundo.t % D);
+  const recortado = pedir < tope; // el tramo es más corto de lo que daría el presupuesto
   if (pedir >= 1) {
+    const anotadas = registro.extinciones.length;
     const hechos = avanzarConRegistro(mundo, registro, pedir);
+    muestrearSiToca(mundo, registro);
     const fin = performance.now();
     const dt = fin - ahora;
     if (hechos > 0 && dt > 0.05) ciclosPorMs = 0.7 * ciclosPorMs + 0.3 * (hechos / dt);
-    else if (hechos > 0) ciclosPorMs *= 2;
+    // Un tramo demasiado corto para medirlo solo dice que cabe más si se pidió entero:
+    // si lo recortó el ritmo o una parada, doblar la estimación la haría crecer sin límite.
+    else if (hechos > 0 && !recortado) ciclosPorMs *= 2;
     deuda -= hechos;
     ventanaCiclos += hechos;
     if (fin - ventanaInicio >= 500) {
@@ -68,9 +88,17 @@ function tramo() {
       ventanaInicio = fin;
       ventanaCiclos = 0;
     }
-    if (mundo.N === 0) {
+    if (mundo.N === 0 && !mundo.arranque.activo) { // en el arranque, mañana se repone
       enMarcha = false;
       enviarEstado();
+      return;
+    }
+    if (paradaExtincion && registro.extinciones.length > anotadas) {
+      pararSola({ tipo: 'extincion', especies: registro.extinciones.slice(anotadas).map((x) => x.especie) });
+      return;
+    }
+    if (hayParadaAnios && mundo.t >= cicloParada) {
+      pararSola({ tipo: 'anios', anios: paradaAnios });
       return;
     }
   }
@@ -82,9 +110,18 @@ function resumen() {
     t: mundo.t,
     N: mundo.N,
     enMarcha,
-    extinguida: mundo.N === 0,
+    extinguida: mundo.N === 0 && !mundo.arranque.activo,
+    arranque: { activo: mundo.arranque.activo, diaFin: mundo.arranque.diaFin, repuestos: mundo.cont.repuestos },
     ciclosPorSegundo: enMarcha ? ciclosPorSegundo : 0,
+    extinciones: registro.extinciones.map((x) => ({ ...x })),
+    motivo,
   };
+}
+
+function pararSola(porQue) {
+  enMarcha = false;
+  motivo = porQue;
+  enviarEstado();
 }
 
 function enviarEstado() {
@@ -92,8 +129,9 @@ function enviarEstado() {
 }
 
 function arrancar() {
-  if (!mundo || mundo.N === 0) return;
+  if (!mundo || (mundo.N === 0 && !mundo.arranque.activo)) return;
   enMarcha = true;
+  motivo = null;
   instante = performance.now();
   ventanaInicio = instante;
   ventanaCiclos = 0;
@@ -117,6 +155,7 @@ function anunciarMundo(extra = {}) {
 const ACCIONES = {
   crear({ parametros, semilla }) {
     enMarcha = false;
+    motivo = null;
     mundo = crearMundo(parametros, semilla);
     sembrar(mundo);
     registro = new Registro(mundo);
@@ -142,8 +181,15 @@ const ACCIONES = {
   paso({ ciclos }) {
     if (!mundo) return;
     enMarcha = false;
+    motivo = null;
     avanzarConRegistro(mundo, registro, Math.max(1, Math.round(ciclos)));
+    muestrearSiToca(mundo, registro);
     enviarEstado();
+  },
+
+  paradas({ anios, extincion }) {
+    paradaAnios = anios > 0 ? anios : 0;
+    paradaExtincion = Boolean(extincion);
   },
 
   parametros({ cambios }) {
@@ -156,7 +202,7 @@ const ACCIONES = {
     if (!mundo) return;
     const casillas = mundo.n * mundo.m;
     const salida = bufer && bufer.length === casillas ? bufer : new Float32Array(casillas);
-    campo(mundo, modo, salida);
+    campoConRgb(mundo, modo, salida);
     // La luz del día en curso puede no estar calculada si aún no se ha avanzado
     // (mundo recién creado o cambio de parámetros). Recalcularla no altera nada.
     const dia = Math.floor(mundo.t / mundo.p.ciclosPorDia);
@@ -171,6 +217,7 @@ const ACCIONES = {
   series({ partes }) {
     if (!mundo) return;
     const datos = registro.exportar(partes);
+    if (partes.includes('triangulo')) datos.triangulo = histogramaTriangulo(mundo);
     const transferibles = [];
     const recoger = (o) => {
       for (const v of Object.values(o)) {
@@ -198,10 +245,11 @@ const ACCIONES = {
 
   cargar({ buffer }) {
     enMarcha = false;
+    motivo = null;
     const cargado = cargarSimulacion(buffer);
     mundo = cargado.mundo;
     registro = cargado.registro;
-    anunciarMundo({ restaurada: true, avisoCarga: cargado.aviso });
+    anunciarMundo({ restaurada: true });
   },
 };
 

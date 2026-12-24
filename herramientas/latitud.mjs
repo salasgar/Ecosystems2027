@@ -47,9 +47,13 @@ const B = m / 2 / FILAS_POR_BANDA;       // número de bandas
 const PERIODO = 10;                      // años que resume cada periodo
 // Los genes y los testigos que tenga el motor. «testigo» es el único que había
 // antes de que cada gen tuviera el suyo: así este mismo archivo, copiado a una
-// versión anterior del repositorio, repite los resultados de entonces.
+// versión anterior del repositorio, repite los resultados de entonces. Desde que
+// los testigos de más son opcionales (testigos = cinco), con «uno» solo se mira
+// el de la velocidad.
+const conCinco = mundo.p.testigos === undefined || mundo.p.testigos === 'cinco';
 const GENES = ['vel', 'cap', 'umbral', 'reserva',
-  ...['testigo', 'testigoVel', 'testigoCap', 'testigoUmbral', 'testigoReserva'].filter((g) => mundo[g])];
+  ...['testigo', 'testigoVel'].filter((g) => mundo[g]),
+  ...(conCinco ? ['testigoCap', 'testigoUmbral', 'testigoReserva'].filter((g) => mundo[g]) : [])];
 
 /** Banda de |latitud| de la fila f: 0 = la del ecuador. */
 const banda = (f) => Math.floor((f < m / 2 ? m / 2 - 1 - f : f - m / 2) / FILAS_POR_BANDA);

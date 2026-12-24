@@ -1,0 +1,74 @@
+# {"columnas":128,"filas":64,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0,"sigmaFidelidad":0.03,"sigmaLog":0.1,"mortalidad":0.0000035,"densidadInicial":0.3,"fraccionConRumbo":0.5,"fraccionHerederos":0,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1}
+# 6 semillas, hasta 60 años de 356 días
+
+semilla  resultado
+      1  tras 60 años conviven: Errantes 1724 (27.7 %), Con rumbo 4489 (72.3 %)
+      2  tras 60 años conviven: Errantes 3478 (56.2 %), Con rumbo 2708 (43.8 %)
+      3  tras 60 años conviven: Errantes 3992 (63.9 %), Con rumbo 2255 (36.1 %)
+      4  tras 60 años conviven: Errantes 3133 (50.4 %), Con rumbo 3089 (49.6 %)
+      5  tras 60 años conviven: Errantes 3947 (64 %), Con rumbo 2219 (36 %)
+      6  tras 60 años conviven: Errantes 2759 (44.5 %), Con rumbo 3439 (55.5 %)
+
+Al final de cada semilla (velocidad media; inmóviles = fracción con velocidad 0;
+|sen rumbo| = cuánto tiran al norte o al sur los que se mueven: al azar sería 0,637;
+cos rumbo: mayor que 0 tiran al este, menor al oeste, al azar sería 0)
+     semilla      especie            N    velocidad    inmóviles  |sen rumbo|    cos rumbo
+           1     Errantes         1724            0            1            —            —
+           1    Con rumbo         4489            0            1            —            —
+           2     Errantes         3478            0            1            —            —
+           2    Con rumbo         2708            0            1            —            —
+           3     Errantes         3992            0            1            —            —
+           3    Con rumbo         2255            0            1            —            —
+           4     Errantes         3133            0            1            —            —
+           4    Con rumbo         3089            0            1            —            —
+           5     Errantes         3947            0            1            —            —
+           5    Con rumbo         2219            0            1            —            —
+           6     Errantes         2759            0            1            —            —
+           6    Con rumbo         3439            0            1            —            —
+
+Dónde vive cada especie: franjas de latitud de 22,5°, media de los últimos 5 años de todas las semillas
+(ocupación = casillas ocupadas de la franja; lo demás, reparto de sus organismos entre las especies)
+
+Solsticio de junio (verano en el norte)
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N         100 %          47 %          53 %           0 %
+   45–67,5° N         100 %          47 %          53 %           0 %
+   22,5–45° N         100 %        48.1 %        51.9 %           0 %
+    0–22,5° N         100 %        50.1 %        49.9 %           0 %
+    0–22,5° S         100 %        49.2 %        50.8 %           0 %
+   22,5–45° S        99.5 %        59.3 %        40.7 %           0 %
+   45–67,5° S        25.1 %        64.3 %        35.7 %           0 %
+   67,5–90° S           0 %             —             —             —
+
+Equinoccio de septiembre
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N         100 %          47 %          53 %           0 %
+   45–67,5° N         100 %        47.2 %        52.8 %           0 %
+   22,5–45° N         100 %        48.2 %        51.8 %           0 %
+    0–22,5° N         100 %        50.5 %        49.5 %           0 %
+    0–22,5° S         100 %        49.4 %        50.6 %           0 %
+   22,5–45° S        97.9 %        58.7 %        41.3 %           0 %
+   45–67,5° S        7.77 %        56.8 %        43.2 %           0 %
+   67,5–90° S           0 %             —             —             —
+
+Solsticio de diciembre (verano en el sur)
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N           0 %             —             —             —
+   45–67,5° N        25.1 %          41 %          59 %           0 %
+   22,5–45° N        99.5 %        48.1 %        51.9 %           0 %
+    0–22,5° N         100 %        50.5 %        49.5 %           0 %
+    0–22,5° S         100 %        49.4 %        50.6 %           0 %
+   22,5–45° S         100 %          59 %          41 %           0 %
+   45–67,5° S         100 %        59.3 %        40.7 %           0 %
+   67,5–90° S         100 %        49.3 %        50.7 %           0 %
+
+Equinoccio de marzo
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N           0 %             —             —             —
+   45–67,5° N        7.74 %        42.7 %        57.3 %           0 %
+   22,5–45° N        97.8 %        48.3 %        51.7 %           0 %
+    0–22,5° N         100 %        50.9 %        49.1 %           0 %
+    0–22,5° S         100 %        49.4 %        50.6 %           0 %
+   22,5–45° S         100 %          59 %          41 %           0 %
+   45–67,5° S         100 %        59.4 %        40.6 %           0 %
+   67,5–90° S         100 %        49.3 %        50.7 %           0 %

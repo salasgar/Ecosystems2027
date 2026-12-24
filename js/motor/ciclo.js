@@ -3,23 +3,36 @@
 // organismo, solo arrays tipados y variables locales.
 //
 // Orden dentro del turno de cada organismo:
-//   1. ingreso de luz (con tope en su capacidad)
+//   1. ingreso de luz (con tope en su capacidad); los animales no reciben luz
 //   2. gasto fijo (mantenimiento + capacidad)
-//   3. coste del salto (k·v³·peso², con el peso ya actualizado)
-//      En 2, 3 y 7 cada gen testigo paga lo mismo que pagaría su gen con ese
-//      valor, sin hacer nada a cambio; va a la partida `testigos`.
+//   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
+//      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
+//      en 2, 3 y 7 cada testigo paga lo que pagaría su gen con ese valor, sin
+//      hacer nada a cambio; va a la partida `testigos`.
 //   4. muere si la reserva queda por debajo de 0
-//   5. muerte al azar: probabilidad μ·(vecinas ocupadas)
-//   6. salto a ciegas
-//   7. reproducción
+//   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa)
+//   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
+//   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
+//       ver capacidades.js
+//   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
+//       carnívoro intenta cazar a un herbívoro de una casilla vecina
+//   7. reproducción (las plantas de la cadena trófica lanzan una semilla)
+//
+// Con la cadena trófica y días de arranque, al empezar cada día del arranque se
+// reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
+//
+// Con la cadena trófica un organismo puede morir en el turno de otro (comido o
+// cazado): si le llega el turno ya muerto, no hace nada.
 //
 // Orden entre organismos: cada ciclo se recorre la lista desde un punto al azar
 // y en un sentido al azar. Para cualquier par, cada uno actúa antes que el otro
 // la mitad de las veces. Las crías se añaden al final y no actúan en el ciclo
 // en que nacen.
 
+import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
+import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
-import { recalcularLuz, alEmpezarDia } from './mundo.js';
+import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
@@ -60,19 +73,30 @@ export function avanzar(mundo, nCiclos) {
   const n = mundo.n;
   const m = mundo.m;
   const {
-    x, y, energia, vel, cap, umbral, reserva, gastoFijo, kv3, pesoFijo,
-    testigoVel, testigoCap, testigoUmbral, testigoReserva, gastoTestigo, kv3Testigo, pesoTestigo,
-    candidato, nacimiento, yRef, movAcum, celda, fila, col, rejilla, muertos,
+    x, y, energia, vel, cap, umbral, reserva, testigoVel, gastoFijo, kv3, pesoFijo,
+    testigoCap, testigoUmbral, testigoReserva, testigoFidelidad, gastoTestigo, kv3Testigo, pesoTestigo,
+    candidato, nacimiento, yRef, movAcum, especie, rumbo, pasoX, pasoY, fidelidad,
+    nivel, fuerza, distSemilla, tramo, finTramo, giro,
+    celda, fila, col, rejilla, rejillaAnimal, muertos,
     semiancho, senSen, cosCos, distCol, cosHora, cont,
   } = mundo;
   const rastro = mundo.rastro || null; // rastro de linaje, si está activado
   const largoRastro = mundo.rastroLargo || 0;
+  const vida = mundo.vida || null;       // seguimiento de vida, si está activado
+  const alMorir = mundo.alMorir || null;
+  // Ataque, fotosíntesis y defensa (experimento 6).
+  const { ataque, fotosintesis, defensa, parentesco, umbralParentesco } = mundo;
+  const { ataque2, defensa2, neutra, preferenciaAtaque1 } = mundo;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
-  const g = p.ganancia;
+  // La luz puede cambiar con los años (aniosCambioLuz > 0): entonces se recalcula cada día.
+  const luzCambia = p.aniosCambioLuz > 0;
+  let g = luzCambia ? gananciaEnDia(p, Math.floor(mundo.t / p.ciclosPorDia)) : p.ganancia;
   const porElevacion = p.modoLuz === 'elevacion';
-  const gElev = (g * Math.PI) / 2;
+  const luzUniforme = p.modoLuz === 'uniforme';
+  let gMitad = g / 2;
+  let gElev = (g * Math.PI) / 2;
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -80,16 +104,44 @@ export function avanzar(mundo, nCiclos) {
   const cPeso = p.pesoBase;
   const costeFijo = p.costeCriaFijo;
   const costeProp = p.costeCriaProporcional;
-  // Costes de los genes testigo: los de su gen, o 0 si son gratis.
-  const pagan = p.costeTestigos === 'si';
-  const bCapT = pagan ? bCap : 0;
-  const kMovT = pagan ? kMov : 0;
-  const aPesoT = pagan ? aPeso : 0;
-  const costePropT = pagan ? costeProp : 0;
   const { df: vecDf, dc: vecDc, total: nVecinas } = vecindad(p.radioCria);
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
+  const sigmaFid = p.sigmaFidelidad;
+  // Un testigo por gen (testigos = cinco). Con «uno», ninguna de las ramas `cinco`
+  // se ejecuta ni se gasta azar, y los costes de los testigos valen 0.
+  const cinco = p.testigos === 'cinco';
+  const costePropT = cinco && p.costeTestigos === 'si' ? costeProp : 0;
+  const bCapT = cinco && p.costeTestigos === 'si' ? bCap : 0;
+  const kMovT = cinco && p.costeTestigos === 'si' ? kMov : 0;
+  const aPesoT = cinco && p.costeTestigos === 'si' ? aPeso : 0;
+  // Capacidades: con «no», ninguna de las ramas `hayCap` se ejecuta ni se gasta azar.
+  const hayCap = p.capacidades !== 'no';
+  const capProporcional = p.capacidades === 'proporcionales';
+  const umbralAtaque = p.frecuenciaAtaque * 536870912; // de 2^29: se compara con 29 bits del sorteo
+  const porReserva = 0.01 / p.reservaReferencia;
+  const dosTipos = hayCap && p.tiposAtaque === 'dos';
+  const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
   const p8 = 8 * p.mortalidad;
+  const alfa = p.expVelocidad;
+  const beta = p.expPeso;
+  const beta2 = beta === 2;
+  const rebote = p.rebotePolos === 'si';
+  // Cadena trófica.
+  const cadena = p.cadenaTrofica === 'si';
+  const mantH = p.mantenimientoHerbivoro;
+  const mantC = p.mantenimientoCarnivoro;
+  const baseH = p.pesoBaseHerbivoro;
+  const baseC = p.pesoBaseCarnivoro;
+  const efH = p.eficienciaHerbivoro;
+  const efC = p.eficienciaCarnivoro;
+  const pesoMus = p.pesoMusculo;
+  const costeAt = p.costeAtaque;
+  const sigmaF = p.sigmaFuerza;
+  const cSem = p.costeSemilla;
+  const kSem = p.expSemilla;
+  const sigmaGiro = p.sigmaGiro;
+  const presas = new Int32Array(8); // herbívoros vecinos de un carnívoro
   const mitad = n / 2;
   const dosPiSobreN = DOS_PI / n;
 
@@ -107,6 +159,7 @@ export function avanzar(mundo, nCiclos) {
   let cMovimiento = 0, cReproduccion = 0, cRecorte = 0, cEnergiaMuertos = 0, cTestigos = 0;
   let cNacimientos = 0, cInanicion = 0, cAzar = 0;
   let cSaltos = 0, cIntentados = 0, cLogrados = 0;
+  let cComida = 0, cAtaque = 0, cSemPerdidas = 0, cPlantasComidas = 0, cAtaques = 0, cCazas = 0, cSemillas = 0;
 
   let N = mundo.N;
   let t = mundo.t;
@@ -114,7 +167,33 @@ export function avanzar(mundo, nCiclos) {
   for (let paso = 0; paso < nCiclos; paso++) {
     // --- Principio de día: sucesos y luz por fila.
     const dia = Math.floor(t / D);
-    if (dia !== mundo.diaVisto) alEmpezarDia(mundo, dia);
+    if (dia !== mundo.diaVisto) {
+      alEmpezarDia(mundo, dia);
+      if (luzCambia) {
+        g = gananciaEnDia(p, dia);
+        gMitad = g / 2;
+        gElev = (g * Math.PI) / 2;
+      }
+      if (mundo.arranque.activo) {
+        // Fase de arranque: se completa la población con organismos al azar.
+        // El mundo tiene que estar al día: los repuestos nacen en este ciclo.
+        est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+        mundo.t = t;
+        reponerArranque(mundo);
+        ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+        N = mundo.N;
+      }
+      // Reposición del arranque (cadena trófica): los repuestos entran al final de
+      // la lista, como las crías, y actúan ya en este ciclo.
+      if (cadena && (t < mundo.finArranque[HERBIVORO] || t < mundo.finArranque[CARNIVORO])) {
+        est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+        mundo.t = t;
+        mundo.N = N;
+        reponer(mundo);
+        N = mundo.N;
+        ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+      }
+    }
     if (dia !== mundo.diaLuz) recalcularLuz(mundo, dia);
 
     // --- Luz por columna: distancia de cada columna a la del mediodía.
@@ -138,6 +217,15 @@ export function avanzar(mundo, nCiclos) {
     let nMuertos = 0;
 
     for (let q = 0; q < N0; q++) {
+      if (celda[i] === -1) {
+        // Comido o cazado antes de que le llegara el turno.
+        i += sentido;
+        if (i === N0) i = 0;
+        else if (i < 0) i = N0 - 1;
+        continue;
+      }
+      const nv = cadena ? nivel[i] : PLANTA;
+      const rej = nv === PLANTA ? rejilla : rejillaAnimal;
       const f = fila[i];
       const cl = col[i];
       const C = cap[i];
@@ -145,12 +233,18 @@ export function avanzar(mundo, nCiclos) {
 
       // 1. Ingreso de luz.
       let gan = 0;
-      if (porElevacion) {
+      if (nv !== PLANTA) {
+        // Los animales no reciben luz.
+      } else if (luzUniforme) {
+        gan = gMitad;
+      } else if (porElevacion) {
         const senElev = senSen[f] + cosCos[f] * cosHora[cl];
         if (senElev > 0) gan = gElev * senElev;
       } else if (distCol[cl] < semiancho[f]) {
         gan = g;
       }
+      // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
+      if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
       if (gan > 0) {
         const hueco = C - E;
         if (gan > hueco) {
@@ -163,27 +257,33 @@ export function avanzar(mundo, nCiclos) {
         }
       }
 
-      // 2. Gasto fijo: el suyo y el del testigo de la capacidad.
+      // 2. Gasto fijo: el suyo y el del testigo de la capacidad (0 si no paga).
       const gf = gastoFijo[i];
       const gt = gastoTestigo[i];
       E -= gf + gt;
       cGastoFijo += gf;
-      cGastoCap += gf - mant;
       cTestigos += gt;
+      cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
 
-      // 3. Coste del salto. El testigo de la velocidad paga como si saltara, y
-      //    el de la capacidad pesa como ella. A `movimiento` va lo que costaría
-      //    el salto sin testigos; el resto, a `testigos`.
+      // 3. Coste del salto. Si los testigos pagan, el de la velocidad paga como si
+      //    saltara y el de la capacidad pesa como ella: a `movimiento` va lo que
+      //    costaría el salto sin testigos; el resto, a `testigos`.
       const k3 = kv3[i];
       const k3t = kv3Testigo[i];
-      if (k3 > 0 || k3t > 0) {
+      const pt = pesoTestigo[i];
+      if (k3t > 0 || pt > 0) {
         const peso = E + pesoFijo[i];
-        const pesoTotal = peso + pesoTestigo[i];
-        const propio = k3 * peso * peso;
-        const coste = (k3 + k3t) * pesoTotal * pesoTotal;
+        const pesoTotal = peso + pt;
+        const propio = k3 * (beta2 ? peso * peso : Math.pow(peso, beta));
+        const coste = (k3 + k3t) * (beta2 ? pesoTotal * pesoTotal : Math.pow(pesoTotal, beta));
         E -= coste;
         cMovimiento += propio;
         cTestigos += coste - propio;
+      } else if (k3 > 0) {
+        const peso = E + pesoFijo[i];
+        const coste = k3 * (beta2 ? peso * peso : Math.pow(peso, beta));
+        E -= coste;
+        cMovimiento += coste;
       }
 
       let vivo = true;
@@ -197,19 +297,19 @@ export function avanzar(mundo, nCiclos) {
         const este = cl === n - 1 ? 0 : cl + 1;
         const base = f * n;
         let k = 0;
-        if (rejilla[base + oeste] >= 0) k++;
-        if (rejilla[base + este] >= 0) k++;
+        if (rej[base + oeste] >= 0) k++;
+        if (rej[base + este] >= 0) k++;
         if (f > 0) {
           const b2 = base - n;
-          if (rejilla[b2 + oeste] >= 0) k++;
-          if (rejilla[b2 + cl] >= 0) k++;
-          if (rejilla[b2 + este] >= 0) k++;
+          if (rej[b2 + oeste] >= 0) k++;
+          if (rej[b2 + cl] >= 0) k++;
+          if (rej[b2 + este] >= 0) k++;
         }
         if (f < m - 1) {
           const b2 = base + n;
-          if (rejilla[b2 + oeste] >= 0) k++;
-          if (rejilla[b2 + cl] >= 0) k++;
-          if (rejilla[b2 + este] >= 0) k++;
+          if (rej[b2 + oeste] >= 0) k++;
+          if (rej[b2 + cl] >= 0) k++;
+          if (rej[b2 + este] >= 0) k++;
         }
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
         if (entero32(est) < k * 536870912) { // k/8 de 2^32
@@ -223,27 +323,67 @@ export function avanzar(mundo, nCiclos) {
 
       if (!vivo) {
         cEnergiaMuertos += E;
-        rejilla[celda[i]] = -1;
+        if (alMorir !== null) alMorir(i, t, E < 0);
+        rej[celda[i]] = -1;
         celda[i] = -1;
         muertos[nMuertos++] = i;
       } else {
-        // 6. Salto a ciegas.
+        // 6. Salto: a ciegas (errante) o un paso fijo en su rumbo (con rumbo).
         let ff = f;
         let cc = cl;
         if (k3 > 0) {
-          tt = (((ra + rb) | 0) + rd) | 0;
-          rd = (rd + 1) | 0;
-          ra = rb ^ (rb >>> 9);
-          rb = (rc + (rc << 3)) | 0;
-          rc = (rc << 21) | (rc >>> 11);
-          rc = (rc + tt) | 0;
-          const v = vel[i];
-          const dy = v * TABLA_NORMAL[tt & 0xffff];
-          const ny = y[i] + dy;
-          const nf = Math.floor(ny + 0.5);
+          let dx;
+          let dy;
+          if (especie[i] === 0) {
+            tt = (((ra + rb) | 0) + rd) | 0;
+            rd = (rd + 1) | 0;
+            ra = rb ^ (rb >>> 9);
+            rb = (rc + (rc << 3)) | 0;
+            rc = (rc << 21) | (rc >>> 11);
+            rc = (rc + tt) | 0;
+            const v = vel[i];
+            dy = v * TABLA_NORMAL[tt & 0xffff];
+            dx = v * TABLA_NORMAL[tt >>> 16];
+          } else {
+            // Con rumbo. «Por tramos»: al acabar el tramo, rumbo nuevo al azar.
+            // «Con giro»: el rumbo gira un ángulo normal de desviación `giro`.
+            const es = especie[i];
+            if ((es === 3 && t >= finTramo[i]) || (es === 4 && giro[i] > 0)) {
+              tt = (((ra + rb) | 0) + rd) | 0;
+              rd = (rd + 1) | 0;
+              ra = rb ^ (rb >>> 9);
+              rb = (rc + (rc << 3)) | 0;
+              rc = (rc << 21) | (rc >>> 11);
+              rc = (rc + tt) | 0;
+              let r;
+              if (es === 3) {
+                r = (DOS_PI * (tt >>> 0)) / DOS32;
+                finTramo[i] = t + tramo[i];
+              } else {
+                r = rumbo[i] + giro[i] * TABLA_NORMAL[tt & 0xffff];
+                if (r > 1e6 || r < -1e6) r -= DOS_PI * Math.floor(r / DOS_PI);
+              }
+              rumbo[i] = r;
+              pasoX[i] = vel[i] * Math.cos(r);
+              pasoY[i] = vel[i] * Math.sin(r);
+            }
+            // Sin azar: el paso de su rumbo. Si no puede darlo, lo intenta al ciclo siguiente.
+            dx = pasoX[i];
+            dy = pasoY[i];
+          }
+          let ny = y[i] + dy;
+          let nf = Math.floor(ny + 0.5);
+          if (rebote && (nf < 0 || nf >= m) && especie[i] !== 0) {
+            // Rebote en el polo: se invierte la componente norte-sur del rumbo.
+            rumbo[i] = -rumbo[i];
+            pasoY[i] = -pasoY[i];
+            dy = -dy;
+            ny = y[i] + dy;
+            nf = Math.floor(ny + 0.5);
+          }
           cSaltos++;
           if (nf >= 0 && nf < m) {
-            let nx = x[i] + v * TABLA_NORMAL[tt >>> 16];
+            let nx = x[i] + dx;
             if (nx < -0.5 || nx >= n - 0.5) nx -= n * Math.floor((nx + 0.5) / n);
             let nc = Math.floor(nx + 0.5);
             if (nc >= n) { nc = 0; nx -= n; }
@@ -252,18 +392,20 @@ export function avanzar(mundo, nCiclos) {
               x[i] = nx;
               y[i] = ny;
               movAcum[i] += dy;
+              if (vida !== null) { vida[4 * i] += dx; vida[4 * i + 1] += dy; vida[4 * i + 2] += Math.sqrt(dx * dx + dy * dy); }
             } else {
               cIntentados++;
               const destino = nf * n + nc;
-              if (rejilla[destino] < 0) {
-                rejilla[celda[i]] = -1;
-                rejilla[destino] = i;
+              if (rej[destino] < 0) {
+                rej[celda[i]] = -1;
+                rej[destino] = i;
                 celda[i] = destino;
                 fila[i] = nf;
                 col[i] = nc;
                 x[i] = nx;
                 y[i] = ny;
                 movAcum[i] += dy;
+                if (vida !== null) { vida[4 * i] += dx; vida[4 * i + 1] += dy; vida[4 * i + 2] += Math.sqrt(dx * dx + dy * dy); vida[4 * i + 3]++; }
                 ff = nf;
                 cc = nc;
                 cLogrados++;
@@ -275,13 +417,123 @@ export function avanzar(mundo, nCiclos) {
           }
         }
 
+        // 6b. Ataque. Con probabilidad `frecuenciaAtaque` prueba una de las 8 casillas
+        // vecinas; si hay alguien, no es un pariente al que respete y su ataque
+        // supera la defensa del otro, se lo come (capacidades.js, intentarAtaque).
+        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0))) {
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
+          if ((tt >>> 3) < umbralAtaque) {
+            mundo.nMuertosCiclo = nMuertos;
+            if (azarEnAtaque) {
+              est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+              E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
+              ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            } else {
+              E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
+            }
+            nMuertos = mundo.nMuertosCiclo;
+          }
+        }
+
+        // 6b. Comer (herbívoros) o cazar (carnívoros).
+        if (nv === HERBIVORO) {
+          const cel = celda[i];
+          const pj = rejilla[cel];
+          if (pj >= 0) {
+            // Se come la planta entera: muere, y él gana una fracción de su energía.
+            const Ep = energia[pj];
+            cEnergiaMuertos += Ep;
+            if (alMorir !== null) alMorir(pj, t, false);
+            rejilla[cel] = -1;
+            celda[pj] = -1;
+            muertos[nMuertos++] = pj;
+            cPlantasComidas++;
+            let gana = efH * Ep;
+            if (gana > C - E) gana = C - E;
+            if (gana > 0) { E += gana; cComida += gana; }
+          }
+        } else if (nv === CARNIVORO && E >= costeAt) {
+          // Herbívoros en las 8 casillas vecinas.
+          let nPresas = 0;
+          const oeste = cc === 0 ? n - 1 : cc - 1;
+          const este = cc === n - 1 ? 0 : cc + 1;
+          for (let df = -1; df <= 1; df++) {
+            const hf = ff + df;
+            if (hf < 0 || hf >= m) continue;
+            const b = hf * n;
+            for (const hc of df === 0 ? [oeste, este] : [oeste, cc, este]) {
+              const a = rejillaAnimal[b + hc];
+              if (a >= 0 && nivel[a] === HERBIVORO) presas[nPresas++] = a;
+            }
+          }
+          if (nPresas > 0) {
+            E -= costeAt;
+            cAtaque += costeAt;
+            cAtaques++;
+            est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+            const victima = presas[Math.floor((entero32(est) / DOS32) * nPresas)];
+            const F = fuerza[i];
+            const exito = entero32(est) / DOS32 < F / (1 + F);
+            ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            if (exito) {
+              const Ev = energia[victima];
+              cEnergiaMuertos += Ev;
+              if (alMorir !== null) alMorir(victima, t, false);
+              rejillaAnimal[celda[victima]] = -1;
+              celda[victima] = -1;
+              muertos[nMuertos++] = victima;
+              cCazas++;
+              let gana = efC * Ev;
+              if (gana > C - E) gana = C - E;
+              if (gana > 0) { E += gana; cComida += gana; }
+            }
+          }
+        }
+
         // 7. Reproducción.
         if (E > umbral[i]) {
           const dada = reserva[i];
           const coste = costeFijo + costeProp * dada;
           // El testigo de la reserva paga el coste proporcional, pero no da nada a la cría.
           const costeT = costePropT * testigoReserva[i];
-          if (E >= dada + coste + costeT) {
+          const semilla = nv === PLANTA && cadena;
+          // Casilla de la cría (-1 si no hay sitio) y, para la semilla, dónde cae.
+          let destino = -1;
+          let hf = 0;
+          let hc = 0;
+          let sx = 0;
+          let sy = 0;
+          if (semilla) {
+            // Lanza una semilla a distancia d en una dirección al azar. Se paga
+            // siempre: si cae en mal sitio, se pierde.
+            const d = distSemilla[i];
+            const cs = coste + cSem * Math.pow(d, kSem);
+            if (E >= dada + cs + costeT) {
+              E -= dada + cs + costeT;
+              cReproduccion += cs;
+              cTestigos += costeT;
+              cSemillas++;
+              est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+              const ang = (DOS_PI * entero32(est)) / DOS32;
+              ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+              sy = y[i] + d * Math.sin(ang);
+              hf = Math.floor(sy + 0.5);
+              if (hf >= 0 && hf < m) {
+                sx = x[i] + d * Math.cos(ang);
+                if (sx < -0.5 || sx >= n - 0.5) sx -= n * Math.floor((sx + 0.5) / n);
+                hc = Math.floor(sx + 0.5);
+                if (hc >= n) { hc = 0; sx -= n; }
+                const de = hf * n + hc;
+                if (rejilla[de] < 0) destino = de; // ocupada también si cae en la suya
+              }
+              if (destino < 0) cSemPerdidas += dada;
+            }
+          } else if (E >= dada + coste + costeT) {
             // Se sondea una casilla al azar del cuadrado de radio R.
             tt = (((ra + rb) | 0) + rd) | 0;
             rd = (rd + 1) | 0;
@@ -290,38 +542,98 @@ export function avanzar(mundo, nCiclos) {
             rc = (rc << 21) | (rc >>> 11);
             rc = (rc + tt) | 0;
             const idx = (tt >>> 1) % nVecinas; // 31 bits: módulo entero, sin pasar a coma flotante
-            const hf = ff + vecDf[idx];
+            hf = ff + vecDf[idx];
             if (hf >= 0 && hf < m) {
-              let hc = cc + vecDc[idx];
+              hc = cc + vecDc[idx];
               if (hc < 0) hc += n;
               else if (hc >= n) hc -= n;
               if (hc < 0 || hc >= n) hc = ((hc % n) + n) % n; // radios mayores que el tablero
-              const destino = hf * n + hc;
-              if (rejilla[destino] < 0) {
+              const de = hf * n + hc;
+              if (rej[de] < 0) destino = de;
+            }
+          }
+          if (destino >= 0) {
+              {
                 const j = N++;
                 est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
                 dosNormales(est);
                 let hv = vel[i] + sigmaV * Z[0];
-                if (hv < 0) hv = 0;
+                if (hv < 0 || semilla) hv = 0; // las plantas no se mueven
                 const hC = C * Math.exp(sigmaLog * Z[1]);
                 dosNormales(est);
                 const hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
                 const hReserva = dada * Math.exp(sigmaLog * Z[1]);
-                // Cada testigo muta igual que su gen.
                 dosNormales(est);
-                let hTVel = testigoVel[i] + sigmaV * Z[0];
-                if (hTVel < 0) hTVel = 0;
-                const hTCap = testigoCap[i] * Math.exp(sigmaLog * Z[1]);
-                dosNormales(est);
-                const hTUmbral = testigoUmbral[i] * Math.exp(sigmaLog * Z[0]);
-                const hTReserva = testigoReserva[i] * Math.exp(sigmaLog * Z[1]);
+                let hTestigo = testigoVel[i] + sigmaV * Z[0];
+                if (hTestigo < 0) hTestigo = 0;
+                const zFid = Z[1]; // la otra normal de la pareja: para la fidelidad de los herederos
+                // Los demás testigos (testigos = cinco) mutan igual que su gen, con
+                // normales propias. Con «uno» no se sortea nada.
+                let hTCap = 0;
+                let hTUmbral = 0;
+                let hTReserva = 0;
+                let hTFid = 0;
+                if (cinco) {
+                  dosNormales(est);
+                  hTCap = testigoCap[i] * Math.exp(sigmaLog * Z[0]);
+                  hTUmbral = testigoUmbral[i] * Math.exp(sigmaLog * Z[1]);
+                  dosNormales(est);
+                  hTReserva = testigoReserva[i] * Math.exp(sigmaLog * Z[0]);
+                  if (especie[i] === 2) {
+                    hTFid = testigoFidelidad[i] + sigmaFid * Z[1];
+                    hTFid -= 2 * Math.floor(hTFid / 2);
+                    if (hTFid > 1) hTFid = 2 - hTFid;
+                  }
+                }
+                let hFuerza = 0;
+                let hDist = 0;
+                let hTramo = 0;
+                let hGiro = 0;
+                if (cadena) {
+                  dosNormales(est);
+                  if (nv === CARNIVORO) {
+                    hFuerza = fuerza[i] + sigmaF * Z[0];
+                    if (hFuerza < 0) hFuerza = 0;
+                  }
+                  if (nv === PLANTA) {
+                    hDist = distSemilla[i] * Math.exp(sigmaLog * Z[1]);
+                  } else if (especie[i] === 3) {
+                    hTramo = tramo[i] * Math.exp(sigmaLog * Z[1]);
+                  } else if (especie[i] === 4) {
+                    hGiro = giro[i] + sigmaGiro * Z[1];
+                    if (hGiro < 0) hGiro = 0;
+                  }
+                }
                 const hE = dada > hC ? hC : dada;
-                const hx = hc + entero32(est) / DOS32 - 0.5;
-                const hy = hf + entero32(est) / DOS32 - 0.5;
+                const hx = semilla ? sx : hc + entero32(est) / DOS32 - 0.5;
+                const hy = semilla ? sy : hf + entero32(est) / DOS32 - 0.5;
                 const hCandidato = t + geometrica(est, p8);
+                // La cría es de la especie del progenitor. Con rumbo: el suyo se
+                // sortea. Heredero: su fidelidad (la del progenitor, mutada, rebotando
+                // en 0 y en 1) es la probabilidad de nacer con el rumbo del progenitor;
+                // si no, se le sortea uno.
+                const hEspecie = especie[i];
+                let hRumbo = 0;
+                let hFidelidad = 0;
+                if (hEspecie === 1 || hEspecie === 3 || hEspecie === 4) {
+                  hRumbo = (DOS_PI * entero32(est)) / DOS32;
+                } else if (hEspecie === 2) {
+                  hFidelidad = fidelidad[i] + sigmaFid * zFid;
+                  hFidelidad -= 2 * Math.floor(hFidelidad / 2);
+                  if (hFidelidad > 1) hFidelidad = 2 - hFidelidad;
+                  hRumbo = entero32(est) < hFidelidad * DOS32 ? rumbo[i] : (DOS_PI * entero32(est)) / DOS32;
+                }
+                if (hayCap) {
+                  nacerConCapacidades(mundo, i, j, est);
+                } else {
+                  ataque[j] = ataque[i]; fotosintesis[j] = fotosintesis[i]; defensa[j] = defensa[i];
+                  parentesco[j] = parentesco[i]; umbralParentesco[j] = umbralParentesco[i];
+                  ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
+                  preferenciaAtaque1[j] = preferenciaAtaque1[i];
+                }
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
-                rejilla[destino] = j;
+                rej[destino] = j;
                 celda[j] = destino;
                 fila[j] = hf;
                 col[j] = hc;
@@ -332,29 +644,51 @@ export function avanzar(mundo, nCiclos) {
                 cap[j] = hC;
                 umbral[j] = hUmbral;
                 reserva[j] = hReserva;
-                testigoVel[j] = hTVel;
+                testigoVel[j] = hTestigo;
                 testigoCap[j] = hTCap;
                 testigoUmbral[j] = hTUmbral;
                 testigoReserva[j] = hTReserva;
-                gastoFijo[j] = mant + bCap * hC;
-                kv3[j] = kMov * hv * hv * hv;
-                pesoFijo[j] = aPeso * hC + cPeso;
+                testigoFidelidad[j] = hTFid;
                 gastoTestigo[j] = bCapT * hTCap;
-                kv3Testigo[j] = kMovT * hTVel * hTVel * hTVel;
+                kv3Testigo[j] = semilla ? 0 : kMovT * (alfa === 3 ? hTestigo * hTestigo * hTestigo : Math.pow(hTestigo, alfa));
                 pesoTestigo[j] = aPesoT * hTCap;
+                if (nv === PLANTA) {
+                  gastoFijo[j] = mant + bCap * hC;
+                  pesoFijo[j] = aPeso * hC + cPeso;
+                } else if (nv === HERBIVORO) {
+                  gastoFijo[j] = mantH + bCap * hC;
+                  pesoFijo[j] = aPeso * hC + baseH;
+                } else {
+                  gastoFijo[j] = mantC + bCap * hC;
+                  pesoFijo[j] = aPeso * hC + baseC + pesoMus * hFuerza;
+                }
+                kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
                 movAcum[j] = movAcum[i];
+                especie[j] = hEspecie;
+                rumbo[j] = hRumbo;
+                fidelidad[j] = hFidelidad;
+                pasoX[j] = hEspecie === 0 ? 0 : hv * Math.cos(hRumbo);
+                pasoY[j] = hEspecie === 0 ? 0 : hv * Math.sin(hRumbo);
+                nivel[j] = nv;
+                fuerza[j] = hFuerza;
+                distSemilla[j] = hDist;
+                tramo[j] = hTramo;
+                finTramo[j] = t + hTramo;
+                giro[j] = hGiro;
                 if (rastro !== null) rastro.copyWithin(j * largoRastro, i * largoRastro, (i + 1) * largoRastro);
+                if (vida !== null) vida.fill(0, 4 * j, 4 * j + 4);
 
-                E -= dada + coste + costeT;
-                cReproduccion += coste;
-                cTestigos += costeT;
+                if (!semilla) {
+                  E -= dada + coste + costeT;
+                  cReproduccion += coste;
+                  cTestigos += costeT;
+                }
                 cRecorte += dada - hE;
                 cNacimientos++;
               }
-            }
           }
         }
         energia[i] = E;
@@ -373,17 +707,25 @@ export function avanzar(mundo, nCiclos) {
         const u = N - 1;
         x[hueco] = x[u]; y[hueco] = y[u]; energia[hueco] = energia[u];
         vel[hueco] = vel[u]; cap[hueco] = cap[u]; umbral[hueco] = umbral[u];
-        reserva[hueco] = reserva[u];
-        testigoVel[hueco] = testigoVel[u]; testigoCap[hueco] = testigoCap[u];
-        testigoUmbral[hueco] = testigoUmbral[u]; testigoReserva[hueco] = testigoReserva[u];
+        reserva[hueco] = reserva[u]; testigoVel[hueco] = testigoVel[u];
+        testigoCap[hueco] = testigoCap[u]; testigoUmbral[hueco] = testigoUmbral[u];
+        testigoReserva[hueco] = testigoReserva[u]; testigoFidelidad[hueco] = testigoFidelidad[u];
+        gastoTestigo[hueco] = gastoTestigo[u]; kv3Testigo[hueco] = kv3Testigo[u]; pesoTestigo[hueco] = pesoTestigo[u];
         gastoFijo[hueco] = gastoFijo[u]; kv3[hueco] = kv3[u]; pesoFijo[hueco] = pesoFijo[u];
-        gastoTestigo[hueco] = gastoTestigo[u]; kv3Testigo[hueco] = kv3Testigo[u];
-        pesoTestigo[hueco] = pesoTestigo[u];
         candidato[hueco] = candidato[u]; nacimiento[hueco] = nacimiento[u];
         yRef[hueco] = yRef[u]; movAcum[hueco] = movAcum[u];
+        especie[hueco] = especie[u]; rumbo[hueco] = rumbo[u];
+        pasoX[hueco] = pasoX[u]; pasoY[hueco] = pasoY[u]; fidelidad[hueco] = fidelidad[u];
+        nivel[hueco] = nivel[u]; fuerza[hueco] = fuerza[u]; distSemilla[hueco] = distSemilla[u];
+        tramo[hueco] = tramo[u]; finTramo[hueco] = finTramo[u]; giro[hueco] = giro[u];
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
-        rejilla[celda[hueco]] = hueco;
+        if (vida !== null) vida.copyWithin(4 * hueco, 4 * u, 4 * u + 4);
+        ataque[hueco] = ataque[u]; fotosintesis[hueco] = fotosintesis[u]; defensa[hueco] = defensa[u];
+        parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
+        ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
+        preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
+        (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }
     }
@@ -412,5 +754,12 @@ export function avanzar(mundo, nCiclos) {
   cont.saltos += cSaltos;
   cont.cambiosIntentados += cIntentados;
   cont.cambiosLogrados += cLogrados;
+  cont.comida += cComida;
+  cont.ataque += cAtaque;
+  cont.semillasPerdidas += cSemPerdidas;
+  cont.plantasComidas += cPlantasComidas;
+  cont.ataques += cAtaques;
+  cont.cazas += cCazas;
+  cont.semillas += cSemillas;
   return mundo;
 }

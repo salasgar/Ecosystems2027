@@ -80,14 +80,39 @@ export class SerieDiezmada {
     };
   }
 
-  static deEstado(e) {
-    const s = new SerieDiezmada(e.canales, e.capacidad);
-    s.datos.set(e.datos);
+  /**
+   * Reconstruye la serie. Con `canales` mayor que el del estado (un archivo
+   * guardado antes de que se añadieran canales al final), los canales nuevos
+   * quedan sin dato en lo ya guardado.
+   */
+  static deEstado(e, canales = e.canales) {
+    const s = new SerieDiezmada(canales, e.capacidad);
+    if (canales === e.canales) {
+      s.datos.set(e.datos);
+      s.suma.set(e.suma);
+      s.cuenta.set(e.cuenta);
+    } else {
+      if (canales < e.canales) throw new Error('La serie guardada tiene más canales de los que se esperan.');
+      s.datos.fill(NaN);
+      for (let j = 0; j < e.longitud; j++) {
+        for (let c = 0; c < e.canales; c++) s.datos[j * canales + c] = e.datos[j * e.canales + c];
+      }
+      s.suma.set(e.suma);
+      s.cuenta.set(e.cuenta);
+    }
     s.longitud = e.longitud;
     s.paso = e.paso;
     s.pendientes = e.pendientes;
-    s.suma.set(e.suma);
-    s.cuenta.set(e.cuenta);
+    return s;
+  }
+
+  /** Serie sin ningún dato pero con la misma longitud y el mismo paso que el estado `e`. */
+  static sinDatosComo(e, canales) {
+    const s = new SerieDiezmada(canales, e.capacidad);
+    s.datos.fill(NaN);
+    s.longitud = e.longitud;
+    s.paso = e.paso;
+    s.pendientes = e.pendientes;
     return s;
   }
 }

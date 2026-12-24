@@ -1,0 +1,85 @@
+<!-- Descripción del experimento 3 que enseña la app debajo de las gráficas.
+     Las rutas son relativas a esta carpeta. Imágenes: herramientas/capturas.mjs y
+     herramientas/graficas-descripciones.mjs. -->
+<h3>3 · Herencia del rumbo</h3>
+<p class="pregunta">A las dos especies del experimento 2 se les añade una tercera que puede heredar el rumbo de su progenitor. ¿Cuál de las tres tiene más éxito? ¿Le compensa a la cría seguir el camino de su madre?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mismo mundo que en los experimentos 1 y 2:</strong> un cilindro de 128 × 64 casillas, con días, noches y estaciones. Todos viven de la luz y solo compiten por el sitio.</li>
+    <li><strong>Tres especies, iguales en todo salvo en cómo se mueven:</strong> <em>errantes</em>, que saltan a ciegas; <em>con rumbo</em>, que avanzan en línea recta con un rumbo sorteado al nacer; y <em>herederos</em>, que también van en línea recta, pero cuya cría puede nacer con el mismo rumbo que ellos.</li>
+    <li><strong>La fidelidad es un gen:</strong> la probabilidad, entre 0 y 1, de que la cría herede el rumbo. Muta como los demás, así que la evolución puede subirla o bajarla.</li>
+    <li><strong>Empiezan a partes iguales,</strong> un tercio de cada especie, con fidelidades al azar.</li>
+    <li><strong>Lo que sale:</strong> a la larga ganan los herederos, pero la ventaja es pequeña y lenta: hacen falta siglos para verla. La fidelidad sube despacio, y solo si hay estaciones. Sin el invierno que vacía la tierra cada año, heredar el rumbo no sirve.</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="imagenes/movimiento.svg" alt="Esquema de las tres formas de moverse: errante, con rumbo y heredero" width="630" height="230">
+  <figcaption>El heredero se mueve igual que el de rumbo. La diferencia está en la cría: con probabilidad igual a su fidelidad nace con el mismo rumbo que su progenitor; si no, se le sortea uno nuevo. Un heredero con fidelidad 0 es exactamente un organismo con rumbo.</figcaption>
+</figure>
+
+<h4>Las reglas</h4>
+<p>Todo sigue como en los experimentos 1 y 2: la luz, el gasto, la muerte al azar, la reproducción en una casilla vecina libre, las mutaciones y el coste de moverse, <code>0,0005 · v³ · peso²</code> por ciclo para las tres especies. Lo nuevo es el gen de los herederos:</p>
+<ul>
+  <li><strong>Fidelidad.</strong> La cría hereda la fidelidad de su progenitor con una pequeña mutación (se le suma un número al azar de desviación 0,03; lo que se sale de 0 o de 1 rebota hacia dentro). Después, con <em>su propia</em> fidelidad, se decide si hereda el rumbo.</li>
+  <li><strong>El rumbo heredado es exacto:</strong> la cría sale en la misma dirección que lleva su progenitor.</li>
+  <li><strong>Sin selección, la fidelidad quedaría en 0,5 de media,</strong> repartida por igual entre 0 y 1. Lo que se aparte de eso es obra de la selección natural.</li>
+</ul>
+
+<h4>Así se ve</h4>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="imagenes/mapa-especie-0_02.png" alt="Mapa al séptimo día: tres colores mezclados" width="512" height="256">
+    <figcaption>Día 7: las tres especies mezcladas al azar.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-especie-40_25.png" alt="Mapa en junio del año 40: grandes manchas naranjas y verdes, unas pocas azules; la cuarta parte sur, vacía" width="512" height="256">
+    <figcaption>Junio del año 40. Los errantes (azul) quedan en unas pocas manchas; los de rumbo (naranja) y los herederos (verde) se reparten el resto, cada uno en grandes manchas. Abajo, el sur en invierno, vacío.</figcaption>
+  </figure>
+</div>
+<p class="leyenda-mapa-desc"><span><i style="background:#56B4E9"></i>Errantes</span> <span><i style="background:#D55E00"></i>Con rumbo</span> <span><i style="background:#009E73"></i>Herederos</span> <span><i style="background:#e2dfd6"></i>Casilla vacía</span></p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Seis semillas. Tres montajes: las tres especies durante 60 años; las tres en un tablero de 64 × 32 hasta que queda una; y solo herederos durante 200 años, para ver evolucionar la fidelidad sin competencia de otras especies.</p>
+<ol>
+  <li><strong>A la larga ganan los herederos.</strong> En el tablero pequeño quedan solos en las seis semillas: primero desaparecen los errantes (entre el año 30 y el 117) y después los de rumbo (entre el 255 y el 370). Si heredar el rumbo no diera ventaja, cada una de esas dos especies habría ganado más o menos en la mitad de las semillas.</li>
+</ol>
+<figure>
+  <img src="imagenes/extinciones.svg" alt="Gráfica de puntos: en cada semilla, primero se extinguen los errantes y siglos después los de rumbo" width="640" height="270">
+  <figcaption>Tablero de 64 × 32: año en que se extinguen los errantes y los de rumbo, en cada semilla. A partir de ahí solo quedan herederos.</figcaption>
+</figure>
+<ol start="2">
+  <li><strong>La ventaja es pequeña y lenta.</strong> En el tablero normal, a los 60 años los de rumbo y los herederos siguen empatados (tres semillas para cada uno). Los errantes pierden igual que en el experimento 2: del 34 % al 6 %.</li>
+  <li><strong>La fidelidad sube hacia valores altos,</strong> pero despacio: con solo herederos pasa de 0,50 a 0,64 en 200 años, y sube en las seis semillas. En el tablero pequeño acaba entre 0,64 y 0,81.</li>
+  <li><strong>Al principio pasa lo contrario:</strong> los primeros 10 años baja a 0,44, en las seis semillas, mientras la población inicial se reparte por el tablero. Luego se recupera.</li>
+  <li><strong>En 60 años no se ve.</strong> En el montaje principal la fidelidad parece un gen sin efecto (media 0,49, reparto plano). Sirve de aviso: no hay que dar por inútil un gen con una sola tanda corta.</li>
+</ol>
+<figure>
+  <img src="imagenes/fidelidad-200-anios.svg" alt="Gráfica de líneas: la fidelidad media baja un poco al principio y sube despacio hasta 0,64 en 200 años" width="640" height="290">
+  <figcaption>Fidelidad media en 200 años con solo herederos. La línea discontinua es lo que habría sin selección.</figcaption>
+</figure>
+<ol start="6">
+  <li><strong>Sin estaciones, la fidelidad baja.</strong> Con estaciones sube en todas las latitudes, también en el ecuador, donde nada se vacía. Sin estaciones (con el eje sin inclinar) baja a 0,40 en todas: el tablero está siempre lleno y seguir el rumbo de la madre perjudica un poco. Lo que hace subir la fidelidad es el ciclo anual de vaciarse y repoblarse, no la latitud.</li>
+</ol>
+<figure>
+  <img src="imagenes/fidelidad-latitud.svg" alt="Gráfica de barras por franja de latitud: con estaciones, la fidelidad está entre 0,54 y 0,75; sin estaciones, en torno a 0,40" width="640" height="280">
+  <figcaption>Fidelidad media en el año 199, por franja de latitud, con solo herederos en un tablero de 64 × 32. Media de seis semillas.</figcaption>
+</figure>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>En la pestaña «Especies», la última gráfica es la fidelidad media de los herederos: en las primeras décadas apenas se mueve de 0,5.</li>
+  <li>Para ver subir la fidelidad sin esperar siglos a que se extingan las otras especies: poner «Organismos con rumbo al empezar» a 0 y «Herederos del rumbo al empezar» a 1, reiniciar y dejarlo correr.</li>
+  <li>Para el control sin estaciones: «Inclinación del eje» a 0.</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li><strong>Por qué ayuda heredar el rumbo.</strong> Lo más natural es que el rumbo de quien ha criado en tierra recién liberada apunte hacia donde sigue habiendo tierra libre. Pero los rumbos de los supervivientes no muestran ninguna preferencia: falta mirarlos respecto al polo más cercano, por hemisferio y por estación.</li>
+  <li><strong>Hasta dónde sube la fidelidad:</strong> ¿hasta 1, o hasta un valor intermedio? A los 200 años sigue subiendo una décima por siglo.</li>
+  <li><strong>Por qué baja al principio.</strong></li>
+</ul>
+
+<p class="pie-desc">Parámetros exactos, órdenes para repetirlo y todas las cifras: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/03-herencia-del-rumbo/EXPERIMENTO.md">ficha del experimento 3</a>.</p>

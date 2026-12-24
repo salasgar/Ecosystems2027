@@ -35,8 +35,13 @@ if (csv) {
     ...TESTIGOS.map((g) => `${g}Mediana`)];
   console.log(columnas.join(';'));
   for (const r of leidos) {
-    const unTestigo = r.periodos[0].bandas[0].testigo !== undefined;
-    const testigos = unTestigo ? 'uno, gratis' : r.cambios.costeTestigos === 'no' ? 'cuatro, gratis' : 'cuatro, de pago';
+    // Tres épocas: el modelo anterior (un solo testigo, llamado «testigo»); el del
+    // 2026-12-09 (cuatro testigos siempre, de pago salvo costeTestigos = no); y el
+    // actual (testigos = uno, por defecto, o cinco, uno por gen).
+    const b0 = r.periodos[0].bandas[0];
+    const pago = r.cambios.costeTestigos === 'no' ? 'gratis' : 'de pago';
+    const testigos = b0.testigo !== undefined || b0.testigoCap === undefined ? 'uno, gratis'
+      : r.cambios.testigos === 'cinco' ? `uno por gen, ${pago}` : `cuatro, ${pago}`;
     for (const p of r.periodos) {
       for (const b of p.bandas) {
         console.log([r.archivo, r.semilla, num(r.cambios.inclinacion ?? 23.44), testigos, p.nombre, num(b.latMin), num(b.latMax), b.n,

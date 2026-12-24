@@ -4,8 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { SerieDiezmada, SerieReciente } from '../js/motor/serie.js';
-import { Registro, avanzarConRegistro, ESCALARES, GENES, INTERVALOS, LADO_2D, indiceEscalar } from '../js/motor/estadisticas.js';
-import { crearMundo, sembrar, comprobarInvariantes, campo, organismoEn, CAMPOS_REALES, CAMPOS_ENTEROS } from '../js/motor/mundo.js';
+import { Registro, avanzarConRegistro, muestrearSiToca, ESCALARES, GENES, INTERVALOS, LADO_2D, indiceEscalar } from '../js/motor/estadisticas.js';
+import { crearMundo, sembrar, colocar, comprobarInvariantes, campo, organismoEn, CAMPOS_REALES, CAMPOS_ENTEROS, CON_RUMBO, HEREDERO } from '../js/motor/mundo.js';
+import { mundoMudo, genes } from './ayudas.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { empaquetar, desempaquetar, guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 
@@ -111,6 +112,12 @@ test('registro: los histogramas de genes y el 2D suman 1', () => {
   for (const gen of GENES) {
     const serie = e.genes[gen.clave];
     assert.equal(serie.canales, INTERVALOS);
+    // Con testigos = uno (por defecto), solo hay testigo de la velocidad: los
+    // histogramas de los otros testigos quedan sin dato.
+    if (gen.testigoDe && gen.clave !== 'testigoVel') {
+      assert.ok(Array.from(serie.datos.subarray(0, serie.longitud * INTERVALOS)).every(Number.isNaN), gen.clave);
+      continue;
+    }
     for (let j = 0; j < serie.longitud; j++) {
       let suma = 0;
       for (let b = 0; b < INTERVALOS; b++) suma += serie.datos[j * INTERVALOS + b];
@@ -238,4 +245,85 @@ test('el registro no altera la simulación', () => {
   avanzarConRegistro(b, new Registro(b), 900);
   assert.equal(b.N, a.N);
   assert.deepEqual(Array.from(b.energia.subarray(0, b.N)), Array.from(a.energia.subarray(0, a.N)));
+});
+
+// --- Extinciones de especie
+
+// Un mundo sin luz en el que cada ciclo cuesta 1: cada organismo muere cuando se le acaba
+// la energía. El errante dura unos 60 ciclos (día 1), el heredero unos 130 (día 3) y el que
+// tiene rumbo, mucho más. Días de 40 ciclos.
+function mundoConFechasDeMuerte() {
+  const m = mundoMudo({ mantenimiento: 1, ciclosPorDia: 40, diasPorAnio: 20 });
+  colocar(m, 2, 2, genes(), 60);
+  colocar(m, 5, 5, genes({ especie: HEREDERO, rumbo: 0, fidelidad: 0.5 }), 130);
+  colocar(m, 8, 8, genes({ especie: CON_RUMBO, rumbo: 0 }), 900);
+  return m;
+}
+
+test('registro: anota el día en que se extingue cada especie, sea cual sea el troceo', () => {
+  const tandas = [[400], [7, 33, 1, 119, 40, 13, 187], new Array(400).fill(1)];
+  for (const tanda of tandas) {
+    const mundo = mundoConFechasDeMuerte();
+    const registro = new Registro(mundo);
+    for (const ciclos of tanda) avanzarConRegistro(mundo, registro, ciclos);
+    assert.equal(mundo.N, 1, 'queda el que tiene rumbo');
+    assert.deepEqual(registro.extinciones, [{ especie: 0, dia: 1 }, { especie: HEREDERO, dia: 3 }]);
+  }
+});
+
+test('registro: una especie que no estaba al empezar no cuenta como extinguida', () => {
+  const mundo = mundoMudo({ mantenimiento: 1, ciclosPorDia: 40, diasPorAnio: 20 });
+  colocar(mundo, 8, 8, genes({ especie: CON_RUMBO, rumbo: 0 }), 900);
+  const registro = new Registro(mundo);
+  avanzarConRegistro(mundo, registro, 400);
+  assert.deepEqual(registro.extinciones, []);
+});
+
+test('registro: si no queda nadie, la última especie se anota sin esperar al día siguiente', () => {
+  const mundo = mundoMudo({ mantenimiento: 1, ciclosPorDia: 40, diasPorAnio: 20 });
+  colocar(mundo, 2, 2, genes(), 60);
+  const registro = new Registro(mundo);
+  avanzarConRegistro(mundo, registro, 70); // muere hacia el ciclo 60, a mitad del día 1
+  assert.equal(mundo.N, 0);
+  assert.deepEqual(registro.extinciones, [{ especie: 0, dia: 1 }]);
+  avanzarConRegistro(mundo, registro, 200);
+  assert.equal(registro.extinciones.length, 1, 'no se anota dos veces');
+});
+
+test('registro: muestrearSiToca solo toma la muestra al empezar un día, y una vez', () => {
+  const mundo = crearMundo(PEQUENO, 3);
+  sembrar(mundo);
+  const registro = new Registro(mundo);
+  assert.equal(muestrearSiToca(mundo, registro), true);
+  assert.equal(muestrearSiToca(mundo, registro), false);
+  avanzar(mundo, 39);
+  assert.equal(muestrearSiToca(mundo, registro), false, 'a mitad de día no toca');
+  avanzar(mundo, 1);
+  assert.equal(muestrearSiToca(mundo, registro), true);
+  assert.equal(registro.muestras, 2);
+  // Seguir con avanzarConRegistro no repite la muestra de ese día.
+  avanzarConRegistro(mundo, registro, 10);
+  assert.equal(registro.muestras, 2);
+});
+
+test('guardar y cargar conserva las extinciones anotadas', () => {
+  const a = mundoConFechasDeMuerte();
+  const ra = new Registro(a);
+  avanzarConRegistro(a, ra, 100); // ya ha desaparecido el errante; el heredero, todavía no
+  assert.deepEqual(ra.extinciones, [{ especie: 0, dia: 1 }]);
+  const { mundo: b, registro: rb } = cargarSimulacion(guardarSimulacion(a, ra));
+  assert.deepEqual(rb.extinciones, ra.extinciones);
+  avanzarConRegistro(a, ra, 300);
+  avanzarConRegistro(b, rb, 300);
+  assert.deepEqual(rb.extinciones, ra.extinciones);
+  assert.equal(rb.extinciones.length, 2);
+
+  // Un archivo anterior no las trae: se carga igual, con la lista vacía.
+  const estado = ra.estado();
+  delete estado.extinciones;
+  delete estado.presentes;
+  const viejo = Registro.deEstado(a, estado);
+  assert.deepEqual(viejo.extinciones, []);
+  avanzarConRegistro(a, viejo, 80);
+  assert.deepEqual(viejo.extinciones, [], 'las especies que ya no estaban no se anotan');
 });

@@ -1,0 +1,77 @@
+# {"columnas":64,"filas":32,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"mortalidad":0.0000035,"densidadInicial":0.3,"fraccionConRumbo":0.33,"fraccionHerederos":0.33,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1}
+# 6 semillas, hasta 500 años de 356 días
+
+semilla  resultado
+      1  se extinguen: Errantes (día 20212, año 56.8), Con rumbo (día 131767, año 370); quedan: Herederos 1740 (100 %)
+      2  se extinguen: Errantes (día 41599, año 117), Con rumbo (día 115714, año 325); quedan: Herederos 1830 (100 %)
+      3  se extinguen: Errantes (día 36886, año 104), Con rumbo (día 90744, año 255); quedan: Herederos 1458 (100 %)
+      4  se extinguen: Errantes (día 17687, año 49.7), Con rumbo (día 105619, año 297); quedan: Herederos 1582 (100 %)
+      5  se extinguen: Errantes (día 10797, año 30.3), Con rumbo (día 105599, año 297); quedan: Herederos 1729 (100 %)
+      6  se extinguen: Errantes (día 40125, año 113), Con rumbo (día 127496, año 358); quedan: Herederos 1685 (100 %)
+
+Al final de cada semilla (velocidad media; inmóviles = fracción con velocidad 0;
+|sen rumbo| = cuánto tiran al norte o al sur los que se mueven: al azar sería 0,637;
+cos rumbo: mayor que 0 tiran al este, menor al oeste, al azar sería 0)
+     semilla      especie            N    velocidad    inmóviles  |sen rumbo|    cos rumbo
+           1    Herederos         1740       0.0367         0.26         0.68       -0.022
+           2    Herederos         1830       0.0375         0.25        0.642         0.09
+           3    Herederos         1458       0.0511         0.21        0.652       -0.015
+           4    Herederos         1582       0.0444         0.22        0.603        0.017
+           5    Herederos         1729       0.0406         0.26        0.599        0.056
+           6    Herederos         1685       0.0494         0.22        0.629       -0.039
+
+Fidelidad al rumbo de los herederos al final (sin selección: media 0,5 y un 10 % en cada tramo)
+  semilla     media     0–0,1   0,1–0,2   0,2–0,3   0,3–0,4   0,4–0,5   0,5–0,6   0,6–0,7   0,7–0,8   0,8–0,9     0,9–1
+        1     0.691     1.2 %       2 %       3 %       5 %     5.9 %      12 %      16 %      19 %      19 %      16 %
+        2     0.788    0.16 %    0.98 %    0.27 %     1.1 %     1.6 %     5.4 %      16 %      25 %      20 %      29 %
+        3     0.669   0.069 %    0.89 %     4.3 %     2.9 %      11 %      23 %      15 %      12 %      13 %      18 %
+        4     0.639    0.76 %     3.4 %     9.6 %     7.1 %      11 %      10 %     8.8 %      16 %      13 %      19 %
+        5     0.814       0 %       0 %       0 %    0.17 %     1.4 %     6.8 %      12 %      18 %      30 %      31 %
+        6     0.713       0 %     1.8 %     3.9 %     3.4 %     5.9 %      14 %      16 %      14 %      18 %      23 %
+
+Dónde vive cada especie: franjas de latitud de 22,5°, media de los últimos 5 años de todas las semillas
+(ocupación = casillas ocupadas de la franja; lo demás, reparto de sus organismos entre las especies)
+
+Solsticio de junio (verano en el norte)
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N         100 %           0 %      0.0289 %         100 %
+   45–67,5° N         100 %           0 %           0 %         100 %
+   22,5–45° N         100 %           0 %      0.0579 %        99.9 %
+    0–22,5° N         100 %           0 %        1.33 %        98.7 %
+    0–22,5° S         100 %           0 %       0.492 %        99.5 %
+   22,5–45° S        87.8 %           0 %      0.0823 %        99.9 %
+   45–67,5° S        1.84 %           0 %           0 %         100 %
+   67,5–90° S       0.159 %           0 %           0 %         100 %
+
+Equinoccio de septiembre
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N         100 %           0 %      0.0289 %         100 %
+   45–67,5° N         100 %           0 %           0 %         100 %
+   22,5–45° N         100 %           0 %      0.0434 %         100 %
+    0–22,5° N         100 %           0 %        1.19 %        98.8 %
+    0–22,5° S         100 %           0 %        0.55 %        99.5 %
+   22,5–45° S        98.4 %           0 %      0.0588 %        99.9 %
+   45–67,5° S        17.8 %           0 %           0 %         100 %
+   67,5–90° S         2.4 %           0 %           0 %         100 %
+
+Solsticio de diciembre (verano en el sur)
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N       0.172 %           0 %           0 %         100 %
+   45–67,5° N        1.25 %           0 %           0 %         100 %
+   22,5–45° N        84.3 %           0 %      0.0556 %        99.9 %
+    0–22,5° N         100 %           0 %        1.25 %        98.8 %
+    0–22,5° S         100 %           0 %         0.5 %        99.5 %
+   22,5–45° S         100 %           0 %      0.0313 %         100 %
+   45–67,5° S         100 %           0 %           0 %         100 %
+   67,5–90° S         100 %           0 %           0 %         100 %
+
+Equinoccio de marzo
+       franja     ocupación      Errantes     Con rumbo     Herederos
+   67,5–90° N        2.38 %           0 %           0 %         100 %
+   45–67,5° N        16.2 %           0 %           0 %         100 %
+   22,5–45° N        98.5 %           0 %      0.0165 %         100 %
+    0–22,5° N         100 %           0 %        1.38 %        98.6 %
+    0–22,5° S         100 %           0 %       0.309 %        99.7 %
+   22,5–45° S         100 %           0 %      0.0488 %         100 %
+   45–67,5° S         100 %           0 %           0 %         100 %
+   67,5–90° S         100 %           0 %           0 %         100 %

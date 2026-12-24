@@ -1,0 +1,2 @@
+Introduzcamos otro elemento más: las barreras geográficas. Quiero poder pintar en el ecosistema ciertas casillas, que serían casillas prohibidas a las que no se puede ir. Las pintaría con el ratón, como si fuera una herramienta de dibujo (seleccionaría un grosor y si quiero trazar una línea recta o dibujar a mano alzada).
+La pregunta que trato de investigar es: si divido el ecosistema en regiones semiaisladas, ¿se vuelve el ecosistema más estable o más inestable? ¿favorecen las barreras geográficas la deriva genética?

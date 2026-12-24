@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" role="img" aria-label="Experimento 4: qué modalidad de herbívoros queda, con y sin carnívoros (40 parejas)">
+<title>Experimento 4: qué modalidad de herbívoros queda, con y sin carnívoros (40 parejas)</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+  }
+</style>
+<line class="rejilla" x1="100" x2="100" y1="32" y2="186"/><text x="100" y="202" text-anchor="middle" class="suave">0</text><line class="rejilla" x1="225" x2="225" y1="32" y2="186"/><text x="225" y="202" text-anchor="middle" class="suave">5</text><line class="rejilla" x1="350" x2="350" y1="32" y2="186"/><text x="350" y="202" text-anchor="middle" class="suave">10</text><line class="rejilla" x1="475" x2="475" y1="32" y2="186"/><text x="475" y="202" text-anchor="middle" class="suave">15</text><line class="rejilla" x1="600" x2="600" y1="32" y2="186"/><text x="600" y="202" text-anchor="middle" class="suave">20</text><text x="350" y="218" text-anchor="middle" class="suave">Ramas (de 40) en que es la única modalidad de herbívoros que queda</text><rect class="fa" x="100" y="6" width="12" height="12" rx="2"/><text x="118" y="16" text-anchor="start">Sin carnívoros</text><rect class="fb" x="230" y="6" width="12" height="12" rx="2"/><text x="248" y="16" text-anchor="start">Con carnívoros</text><text x="90" y="58.8" text-anchor="end">Con giro</text><rect class="fa" x="100" y="40.8" width="425" height="13" rx="3"/><text x="530" y="51.8" text-anchor="start" class="suave">17</text><rect class="fb" x="100" y="55.8" width="350" height="13" rx="3"/><text x="455" y="66.8" text-anchor="start" class="suave">14</text><text x="90" y="96.3" text-anchor="end">Por tramos</text><rect class="fa" x="100" y="78.3" width="375" height="13" rx="3"/><text x="480" y="89.3" text-anchor="start" class="suave">15</text><rect class="fb" x="100" y="93.3" width="325" height="13" rx="3"/><text x="430" y="104.3" text-anchor="start" class="suave">13</text><text x="90" y="133.8" text-anchor="end">Heredera</text><rect class="fa" x="100" y="115.8" width="200" height="13" rx="3"/><text x="305" y="126.8" text-anchor="start" class="suave">8</text><rect class="fb" x="100" y="130.8" width="325" height="13" rx="3"/><text x="430" y="141.8" text-anchor="start" class="suave">13</text><text x="90" y="171.3" text-anchor="end">Errante</text><rect class="fa" x="100" y="153.3" width="1.5" height="13" rx="3"/><text x="105" y="164.3" text-anchor="start" class="suave">0</text><rect class="fb" x="100" y="168.3" width="1.5" height="13" rx="3"/><text x="105" y="179.3" text-anchor="start" class="suave">0</text>
+</svg>

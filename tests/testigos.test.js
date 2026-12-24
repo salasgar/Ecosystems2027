@@ -8,11 +8,17 @@ import { avanzarConRegistro, ESCALARES, GENES, indiceEscalar } from '../js/motor
 import { guardarSimulacion, cargarSimulacion, empaquetar } from '../js/motor/serializar.js';
 import { mundoMudo, genes, verificarEstado, energiaTotal } from './ayudas.js';
 
+// Salvo el último bloque, todos con un testigo por gen (testigos = cinco), que es
+// donde hay algo que comprobar; con «uno» (por defecto) solo existe el de la
+// velocidad, gratis, y el motor hace lo mismo que antes de los testigos (lo
+// comprueba tests/replicabilidad.test.js).
+const CINCO = { testigos: 'cinco' };
+
 const cerca = (a, b, tol = 1e-9, msg = '') => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${msg} ${a} ≠ ${b}`);
 
 test('testigos: el de la velocidad paga k·t³·peso² cada ciclo y no mueve al organismo', () => {
   const k = 1e-5, t = 2, a = 0.1, c = 10, C = 1000;
-  const m = mundoMudo({ costeMovimiento: k, pesoCapacidad: a, pesoBase: c });
+  const m = mundoMudo({ ...CINCO, costeMovimiento: k, pesoCapacidad: a, pesoBase: c });
   const i = colocar(m, 8, 5, genes({ vel: 0, cap: C, testigoVel: t }), 100);
   const antes = [m.x[i], m.y[i], m.celda[i]];
   avanzar(m, 1);
@@ -27,8 +33,8 @@ test('testigos: el de la velocidad paga k·t³·peso² cada ciclo y no mueve al 
 
 test('testigos: el de la velocidad cuesta lo mismo que una velocidad igual', () => {
   const p = { costeMovimiento: 1e-5, mantenimiento: 0.3 };
-  const conGen = mundoMudo(p);
-  const conTestigo = mundoMudo(p);
+  const conGen = mundoMudo({ ...CINCO, ...p });
+  const conTestigo = mundoMudo({ ...CINCO, ...p });
   const i = colocar(conGen, 8, 5, genes({ vel: 1.5 }), 400);
   const j = colocar(conTestigo, 8, 5, genes({ testigoVel: 1.5 }), 400);
   for (let ciclo = 0; ciclo < 30; ciclo++) {
@@ -40,7 +46,7 @@ test('testigos: el de la velocidad cuesta lo mismo que una velocidad igual', () 
 });
 
 test('testigos: el de la capacidad paga b·T cada ciclo y no deja almacenar más', () => {
-  const m = mundoMudo({ ganancia: 5, mantenimiento: 0.5, costeCapacidad: 0.01, diaInicial: 267 });
+  const m = mundoMudo({ ...CINCO, ganancia: 5, mantenimiento: 0.5, costeCapacidad: 0.01, diaInicial: 267 });
   // Fila 15 en día polar: ingresa 5 en todos los ciclos.
   const i = colocar(m, 15, 1, genes({ cap: 200, testigoCap: 300 }), 100);
   avanzar(m, 10);
@@ -55,7 +61,7 @@ test('testigos: el de la capacidad paga b·T cada ciclo y no deja almacenar más
 
 test('testigos: el de la capacidad pesa como ella al saltar', () => {
   const k = 1e-5, v = 2, a = 0.1, c = 10, C = 1000, T = 400;
-  const m = mundoMudo({ costeMovimiento: k, pesoCapacidad: a, pesoBase: c });
+  const m = mundoMudo({ ...CINCO, costeMovimiento: k, pesoCapacidad: a, pesoBase: c });
   const i = colocar(m, 8, 5, genes({ vel: v, cap: C, testigoCap: T }), 100);
   avanzar(m, 1);
   const sinTestigo = k * v ** 3 * (100 + a * C + c) ** 2;
@@ -67,7 +73,7 @@ test('testigos: el de la capacidad pesa como ella al saltar', () => {
 
 test('testigos: el de la reserva paga el coste proporcional y no da nada a la cría', () => {
   const reserva = 50, T = 80, fijo = 10, prop = 0.1, E0 = 500;
-  const m = mundoMudo({ costeCriaFijo: fijo, costeCriaProporcional: prop });
+  const m = mundoMudo({ ...CINCO, costeCriaFijo: fijo, costeCriaProporcional: prop });
   const p = colocar(m, 8, 10, genes({ umbral: 100, reserva, testigoReserva: T }), E0);
   avanzar(m, 1);
   assert.equal(m.N, 2);
@@ -81,11 +87,11 @@ test('testigos: el de la reserva paga el coste proporcional y no da nada a la cr
 
 test('testigos: si no llega para pagar también al testigo de la reserva, no se reproduce', () => {
   // Pide 80 + 20 + 0,1·80 = 108, y el testigo 0,1·100 = 10 más.
-  const justo = mundoMudo({ costeCriaFijo: 20 });
+  const justo = mundoMudo({ ...CINCO, costeCriaFijo: 20 });
   colocar(justo, 8, 10, genes({ umbral: 50, reserva: 80, testigoReserva: 100 }), 117);
   avanzar(justo, 10);
   assert.equal(justo.cont.nacimientos, 0);
-  const sobra = mundoMudo({ costeCriaFijo: 20 });
+  const sobra = mundoMudo({ ...CINCO, costeCriaFijo: 20 });
   colocar(sobra, 8, 10, genes({ umbral: 50, reserva: 80, testigoReserva: 100 }), 119);
   avanzar(sobra, 1);
   assert.equal(sobra.cont.nacimientos, 1);
@@ -93,8 +99,8 @@ test('testigos: si no llega para pagar también al testigo de la reserva, no se 
 
 test('testigos: el del umbral no cuesta nada ni cambia cuándo se reproduce', () => {
   const p = { mantenimiento: 1, costeCapacidad: 0.001, costeMovimiento: 1e-5, costeCriaFijo: 10, mortalidad: 1e-4, ganancia: 3 };
-  const a = mundoMudo(p, 5);
-  const b = mundoMudo(p, 5);
+  const a = mundoMudo({ ...CINCO, ...p }, 5);
+  const b = mundoMudo({ ...CINCO, ...p }, 5);
   for (let c = 0; c < 24; c += 2) {
     colocar(a, 8, c, genes({ vel: 0.3, umbral: 120, reserva: 40 }), 300);
     colocar(b, 8, c, genes({ vel: 0.3, umbral: 120, reserva: 40, testigoUmbral: 5000 }), 300);
@@ -110,7 +116,7 @@ test('testigos: el del umbral no cuesta nada ni cambia cuándo se reproduce', ()
 
 test('testigos: con todos a 0 no se paga nada', () => {
   // Sin mutación de la velocidad: su testigo suma una normal y podría salir de 0.
-  const m = crearMundo({ columnas: 32, filas: 16, densidadInicial: 0, sigmaVelocidad: 0 }, 3);
+  const m = crearMundo({ ...CINCO, columnas: 32, filas: 16, densidadInicial: 0, sigmaVelocidad: 0 }, 3);
   for (let f = 2; f < 14; f += 2) for (let c = 0; c < 32; c += 2) {
     colocar(m, f, c, genes({ vel: 0.2, cap: 800, umbral: 150, reserva: 60 }), 300);
   }
@@ -125,7 +131,7 @@ test('testigos: con todos a 0 no se paga nada', () => {
 });
 
 test('testigos: cada uno muta igual que su gen y solo él', () => {
-  const m = mundoMudo({ sigmaVelocidad: 0.5, sigmaLog: 0.3, costeCriaFijo: 0, costeCriaProporcional: 0 }, 4);
+  const m = mundoMudo({ ...CINCO, sigmaVelocidad: 0.5, sigmaLog: 0.3, costeCriaFijo: 0, costeCriaProporcional: 0 }, 4);
   const g = genes({ vel: 1, cap: 1000, umbral: 10, reserva: 20, testigoVel: 1, testigoCap: 1000, testigoUmbral: 10, testigoReserva: 20 });
   const padres = [];
   for (let c = 0; c < 24; c += 3) for (let f = 1; f < 15; f += 3) padres.push(colocar(m, f, c, g, 500));
@@ -149,7 +155,7 @@ test('testigos: cada uno muta igual que su gen y solo él', () => {
 });
 
 test('testigos: la población sembrada los lleva en el rango de su gen', () => {
-  const m = crearMundo({ columnas: 32, filas: 16 }, 11);
+  const m = crearMundo({ ...CINCO, columnas: 32, filas: 16 }, 11);
   sembrar(m);
   const p = m.p;
   assert.ok(m.N > 50);
@@ -166,7 +172,7 @@ test('testigos: la población sembrada los lleva en el rango de su gen', () => {
 
 test('testigos: la contabilidad cuadra con testigos caros', () => {
   const m = crearMundo({
-    columnas: 32, filas: 16, costeCapacidad: 2e-4, costeMovimiento: 5e-4, ganancia: 3,
+    ...CINCO, columnas: 32, filas: 16, costeCapacidad: 2e-4, costeMovimiento: 5e-4, ganancia: 3,
     costeCriaProporcional: 0.3,
   }, 21);
   sembrar(m);
@@ -180,7 +186,7 @@ test('testigos: la contabilidad cuadra con testigos caros', () => {
 });
 
 test('testigos: guardar y cargar los conserva', () => {
-  const m = crearMundo({ columnas: 32, filas: 16 }, 6);
+  const m = crearMundo({ ...CINCO, columnas: 32, filas: 16 }, 6);
   sembrar(m);
   avanzar(m, 300);
   const { mundo: copia } = cargarSimulacion(guardarSimulacion(m, null));
@@ -194,8 +200,8 @@ test('testigos: guardar y cargar los conserva', () => {
 
 test('testigos: con costeTestigos = no son gratis y no cambian nada', () => {
   const p = { mantenimiento: 1, costeCapacidad: 0.001, costeMovimiento: 1e-5, costeCriaFijo: 10, mortalidad: 1e-4, ganancia: 3, costeTestigos: 'no' };
-  const sin = mundoMudo(p, 5);
-  const con = mundoMudo(p, 5);
+  const sin = mundoMudo({ ...CINCO, ...p }, 5);
+  const con = mundoMudo({ ...CINCO, ...p }, 5);
   for (let c = 0; c < 24; c += 2) {
     colocar(sin, 8, c, genes({ vel: 0.3, umbral: 120, reserva: 40 }), 300);
     colocar(con, 8, c, genes({ vel: 0.3, umbral: 120, reserva: 40, testigoVel: 2, testigoCap: 5000, testigoUmbral: 9, testigoReserva: 700 }), 300);
@@ -214,7 +220,7 @@ test('testigos: con costeTestigos = no son gratis y no cambian nada', () => {
 });
 
 test('testigos: el coste se puede quitar y poner con la simulación en marcha', () => {
-  const m = mundoMudo({ costeCapacidad: 0.01 });
+  const m = mundoMudo({ ...CINCO, costeCapacidad: 0.01 });
   const i = colocar(m, 8, 1, genes({ cap: 1000, testigoCap: 300 }), 500);
   avanzar(m, 10);
   cerca(m.energia[i], 500 - 10 * (10 + 3));
@@ -227,28 +233,25 @@ test('testigos: el coste se puede quitar y poner con la simulación en marcha', 
   cerca(m.cont.testigos, 20 * 3);
 });
 
-test('testigos: un archivo del modelo anterior se convierte y sigue con los testigos gratis', () => {
-  // tests/datos/simulacion-v1.eco se guardó con el modelo de un solo testigo sin coste
-  // (16×8 casillas, 1007 ciclos, 18 organismos).
+test('testigos: un archivo del modelo anterior se carga con un solo testigo y sigue igual', () => {
+  // tests/datos/simulacion-v1.eco se guardó con el motor de fc3ee28, que tenía un
+  // solo testigo, llamado `testigo` (16×8 casillas, 1007 ciclos, 18 organismos).
   const bytes = readFileSync(new URL('./datos/simulacion-v1.eco', import.meta.url));
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const { mundo, registro, aviso } = cargarSimulacion(buffer);
-  assert.match(aviso, /modelo anterior/);
+  const { mundo, registro } = cargarSimulacion(buffer);
   assert.equal(mundo.N, 18);
   assert.equal(mundo.t, 1007);
-  assert.equal(mundo.p.costeTestigos, 'no');
+  assert.equal(mundo.p.testigos, 'uno');
   verificarEstado(mundo);
   cerca(energiaTotal(mundo), 1635.6779691456227, 1e-12);
-  // Su testigo pasa a ser el de la velocidad; los otros tres empiezan iguales a su gen.
+  // Su testigo pasa a ser el de la velocidad; los otros no existen.
   let suma = 0;
   for (let i = 0; i < mundo.N; i++) {
     suma += mundo.testigoVel[i];
-    assert.equal(mundo.testigoCap[i], mundo.cap[i]);
-    assert.equal(mundo.testigoUmbral[i], mundo.umbral[i]);
-    assert.equal(mundo.testigoReserva[i], mundo.reserva[i]);
+    for (const t of ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad']) assert.equal(mundo[t][i], 0, t);
   }
   cerca(suma / mundo.N, 0.24415228452480672, 1e-12);
-  // La historia se conserva, con el testigo antiguo como testigo de la velocidad.
+  // La historia se conserva: los canales y los genes que el archivo no traía quedan sin dato.
   const e = registro.exportar();
   assert.equal(e.escalares.canales, ESCALARES.length);
   assert.equal(e.escalares.longitud, 51);
@@ -268,9 +271,44 @@ test('testigos: un archivo del modelo anterior se convierte y sigue con los test
   assert.ok(Math.abs(energiaTotal(mundo) - esperado) < 1e-6 * Math.max(1, d('ingreso')), `${energiaTotal(mundo)} ≠ ${esperado}`);
   const tras = registro.exportar();
   assert.equal(tras.muestras, 51 + 100, 'la serie sigue donde estaba (aunque se haya resumido al llenarse)');
-  assert.ok(tras.escalares.datos[(tras.escalares.longitud - 1) * ESCALARES.length + indiceEscalar('testigoCapMediana')] > 0);
-  // Y al guardarla de nuevo ya es un archivo actual, sin aviso.
-  assert.equal(cargarSimulacion(guardarSimulacion(mundo, registro)).aviso, null);
+  const ultimo = (nombre) => tras.escalares.datos[(tras.escalares.longitud - 1) * ESCALARES.length + indiceEscalar(nombre)];
+  assert.ok(ultimo('testigoVelMedia') > 0 && Number.isNaN(ultimo('testigoCapMediana')));
+  assert.equal(ultimo('gastoTestigos'), 0);
+});
+
+test('testigos: con testigos = uno, los nuevos valen 0, no cuestan y no gastan azar', () => {
+  const p = { columnas: 32, filas: 16, fraccionHerederos: 0.5, costeCriaProporcional: 0.3 };
+  const m = crearMundo(p, 9);
+  sembrar(m);
+  avanzar(m, 3000);
+  assert.ok(m.cont.nacimientos > 0);
+  assert.equal(m.cont.testigos, 0);
+  for (let i = 0; i < m.N; i++) {
+    for (const t of ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad']) assert.equal(m[t][i], 0, t);
+  }
+  verificarEstado(m);
+});
+
+test('testigos: con uno por gen gratis, la población no paga nada pero el azar es otro', () => {
+  const p = { columnas: 32, filas: 16, fraccionHerederos: 0.5 };
+  const uno = crearMundo(p, 9);
+  const gratis = crearMundo({ ...p, testigos: 'cinco', costeTestigos: 'no' }, 9);
+  sembrar(uno);
+  sembrar(gratis);
+  avanzar(uno, 2000);
+  avanzar(gratis, 2000);
+  assert.equal(gratis.cont.testigos, 0);
+  // Cada cría sortea más números al azar: no es la misma simulación (ver la ayuda del parámetro).
+  assert.notDeepEqual(Array.from(gratis.azar), Array.from(uno.azar));
+  // El testigo de la fidelidad solo lo llevan los herederos, y en [0, 1].
+  let herederos = 0;
+  for (let i = 0; i < gratis.N; i++) {
+    if (gratis.especie[i] === 2) {
+      herederos++;
+      assert.ok(gratis.testigoFidelidad[i] >= 0 && gratis.testigoFidelidad[i] <= 1);
+    } else assert.equal(gratis.testigoFidelidad[i], 0);
+  }
+  assert.ok(herederos > 0);
 });
 
 test('testigos: una versión de archivo desconocida se rechaza', () => {

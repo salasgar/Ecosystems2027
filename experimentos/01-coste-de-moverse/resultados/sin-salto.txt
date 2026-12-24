@@ -1,0 +1,50 @@
+# {"columnas":128,"filas":64,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0,"pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"mortalidad":0.0000035,"densidadInicial":0.3,"fraccionConRumbo":0,"fraccionHerederos":0,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1}
+# 3 semillas (1, 2, 3), 25 años; muertes de los últimos 5 años
+# Una casilla son 2.81° de latitud y 2.81° de longitud. Un día son 100 ciclos.
+
+Media de los últimos 5 años (la velocidad se compara con el gen testigo, que muta igual y no hace nada)
+     semilla    ocupación      v media    v mediana      testigo    inmóviles éxito saltos  mov/ingreso    C mediana
+           1        0.776          0.3        0.282        0.302       0.0369            —            0          903
+           2        0.783        0.231        0.207        0.288       0.0479            —            0         1170
+           3        0.784        0.236        0.212        0.278       0.0442            —            0         1060
+
+Muertes medidas
+  semilla 1: 145316 (y 0 fundadores, que no cuentan); desplazamiento neto medio 0 casillas
+  semilla 2: 165498 (y 0 fundadores, que no cuentan); desplazamiento neto medio 0 casillas
+  semilla 3: 166724 (y 0 fundadores, que no cuentan); desplazamiento neto medio 0 casillas
+
+TODOS: 477538 organismos
+  vida (días):                 media 71.5   mediana 2.97   percentil 90: 208
+  mueren de inanición:         80.3 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0   mediana 0   percentil 90: 0   percentil 99: 0   máximo 0
+  solo en latitud:             media 0 filas = 0°
+  camino recorrido (casillas): media 0   mediana 0   percentil 90: 0
+  cambios de casilla:          media 0   no salen de su casilla: 100 %
+  velocidad (gen):             media 0.257   inmóviles (v = 0): 4.32 %
+  media cuadrática del neto:   0   (sin estorbos, con su velocidad y su vida: 37.7)
+  reparto del neto:            nulo: 100 % · menos de 0,5: 0 % · de 0,5 a 1: 0 % · de 1 a 2: 0 % · de 2 a 5: 0 % · de 5 a 10: 0 % · más de 10: 0 %
+
+Los que viven menos de 1 día: 101822 organismos
+  vida (días):                 media 0.621   mediana 0.61   percentil 90: 0.93
+  mueren de inanición:         99.1 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0   mediana 0   percentil 90: 0   percentil 99: 0   máximo 0
+  solo en latitud:             media 0 filas = 0°
+  camino recorrido (casillas): media 0   mediana 0   percentil 90: 0
+  cambios de casilla:          media 0   no salen de su casilla: 100 %
+  velocidad (gen):             media 0.241   inmóviles (v = 0): 5.02 %
+  media cuadrática del neto:   0   (sin estorbos, con su velocidad y su vida: 3.46)
+  reparto del neto:            nulo: 100 % · menos de 0,5: 0 % · de 0,5 a 1: 0 % · de 1 a 2: 0 % · de 2 a 5: 0 % · de 5 a 10: 0 % · más de 10: 0 %
+
+Los que viven 100 días o más: 107742 organismos
+  vida (días):                 media 287   mediana 196   percentil 90: 576
+  mueren de inanición:         48.1 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0   mediana 0   percentil 90: 0   percentil 99: 0   máximo 0
+  solo en latitud:             media 0 filas = 0°
+  camino recorrido (casillas): media 0   mediana 0   percentil 90: 0
+  cambios de casilla:          media 0   no salen de su casilla: 100 %
+  velocidad (gen):             media 0.259   inmóviles (v = 0): 4.19 %
+  media cuadrática del neto:   0   (sin estorbos, con su velocidad y su vida: 75.4)
+  reparto del neto:            nulo: 100 % · menos de 0,5: 0 % · de 0,5 a 1: 0 % · de 1 a 2: 0 % · de 2 a 5: 0 % · de 5 a 10: 0 % · más de 10: 0 %
