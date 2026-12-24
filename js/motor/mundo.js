@@ -51,6 +51,7 @@ export function contabilidadVacia() {
     nacimientos: 0,
     muertesInanicion: 0,
     muertesAzar: 0,
+    muertesBarrera: 0,   // organismos muertos al pintar una barrera encima
     saltos: 0,           // saltos dados (velocidad > 0)
     cambiosIntentados: 0, // saltos que caían en otra casilla (o fuera del tablero)
     cambiosLogrados: 0,   // de ellos, los que encontraron la casilla libre
@@ -68,7 +69,9 @@ export function crearMundo(parametros, semilla = 1) {
     semilla: semilla >>> 0,
     t: p.diaInicial * p.ciclosPorDia, // ciclo de reloj actual
     N: 0,                             // número de organismos
-    rejilla: new Int32Array(n * m).fill(-1), // índice del ocupante o -1
+    rejilla: new Int32Array(n * m).fill(-1), // índice del ocupante, -1 si está libre, -2 si es barrera
+    barrera: new Uint8Array(n * m),          // 1 = casilla prohibida (ver barreras.js)
+    nBarreras: 0,
     muertos: new Int32Array(capacidad),
     azar: crearAzar(semilla),
     // Luz
@@ -144,7 +147,7 @@ export function alEmpezarDia(mundo, dia) {
  * Coloca un organismo nuevo en una casilla libre. `genes` = {vel, cap, umbral,
  * reserva, testigo} y, si no es un errante, {especie, rumbo} (y `fidelidad` en los
  * herederos); sin `especie` es un errante. `energia` se recorta a su capacidad.
- * Devuelve su índice, o -1 si la casilla está ocupada.
+ * Devuelve su índice, o -1 si la casilla está ocupada o es una barrera.
  */
 export function colocar(mundo, fila, col, genes, energia) {
   const { n } = mundo;
@@ -192,7 +195,7 @@ export function activarRastro(mundo, largo) {
  * mismo desde que nace, en `mundo.vida` (cuatro valores por organismo: Δx y Δy
  * netos sin dar la vuelta al cilindro, camino recorrido sumando todos sus saltos
  * y número de cambios de casilla). Cada vez que muere uno se llama a
- * `alMorir(i, t, porInanicion)` con sus datos todavía en su sitio (salvo la
+ * `alMorir(i, t, porInanicion, porBarrera)` con sus datos todavía en su sitio (salvo la
  * energía, que es la del ciclo anterior). No altera la simulación ni se guarda
  * con ella.
  */
@@ -264,14 +267,22 @@ export function comprobarInvariantes(mundo) {
   const fallos = [];
   const { n, m, N, rejilla } = mundo;
   let ocupadas = 0;
+  let barreras = 0;
   for (let c = 0; c < n * m; c++) {
     const i = rejilla[c];
+    if (mundo.barrera[c] === 1) {
+      barreras++;
+      if (i !== -2) fallos.push(`casilla ${c}: es barrera y su rejilla vale ${i}`);
+      continue;
+    }
+    if (i === -2) { fallos.push(`casilla ${c}: marcada como barrera en la rejilla pero no en el mapa`); continue; }
     if (i === -1) continue;
     ocupadas++;
     if (i < 0 || i >= N) fallos.push(`casilla ${c}: índice ${i} fuera de 0..${N - 1}`);
     else if (mundo.celda[i] !== c) fallos.push(`casilla ${c}: el organismo ${i} dice estar en ${mundo.celda[i]}`);
   }
   if (ocupadas !== N) fallos.push(`hay ${ocupadas} casillas ocupadas y ${N} organismos`);
+  if (barreras !== mundo.nBarreras) fallos.push(`hay ${barreras} casillas de barrera y nBarreras vale ${mundo.nBarreras}`);
   for (let i = 0; i < N && fallos.length < 20; i++) {
     const c = mundo.celda[i];
     if (c < 0 || c >= n * m) { fallos.push(`organismo ${i}: casilla ${c}`); continue; }

@@ -25,6 +25,7 @@ export function estadoDeMundo(mundo) {
     azar: mundo.azar.slice(),
     campos: {},
   };
+  if (mundo.nBarreras > 0) e.barrera = mundo.barrera.slice();
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
   for (const c of CAMPOS_ENTEROS) e.campos[c] = mundo[c].slice(0, mundo.N);
   return e;
@@ -40,6 +41,13 @@ export function mundoDeEstado(e) {
   mundo.azar.set(e.azar);
   // Un archivo anterior a las dos especies no trae sus campos: se quedan a 0 (errantes).
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (e.campos[c]) mundo[c].set(e.campos[c]);
+  // Un archivo anterior a las barreras no trae mapa: se carga sin barreras.
+  if (e.barrera) {
+    mundo.barrera.set(e.barrera);
+    for (let c = 0; c < mundo.barrera.length; c++) {
+      if (mundo.barrera[c] === 1) { mundo.rejilla[c] = -2; mundo.nBarreras++; }
+    }
+  }
   for (let i = 0; i < mundo.N; i++) mundo.rejilla[mundo.celda[i]] = i;
   return mundo;
 }

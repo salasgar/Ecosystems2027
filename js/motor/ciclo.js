@@ -18,6 +18,7 @@
 
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia } from './mundo.js';
+import { segmentoToca } from './barreras.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
@@ -60,7 +61,7 @@ export function avanzar(mundo, nCiclos) {
   const {
     x, y, energia, vel, cap, umbral, reserva, testigo, gastoFijo, kv3, pesoFijo,
     candidato, nacimiento, yRef, movAcum, especie, rumbo, pasoX, pasoY, fidelidad,
-    celda, fila, col, rejilla, muertos,
+    celda, fila, col, rejilla, muertos, barrera,
     semiancho, senSen, cosCos, distCol, cosHora, cont,
   } = mundo;
   const rastro = mundo.rastro || null; // rastro de linaje, si está activado
@@ -87,6 +88,10 @@ export function avanzar(mundo, nCiclos) {
   const p8 = 8 * p.mortalidad;
   const mitad = n / 2;
   const dosPiSobreN = DOS_PI / n;
+  // Barreras: en la rejilla valen -2 (ni libres ni ocupadas). Sin barreras no se hace ningún trabajo extra.
+  const hayBarreras = mundo.nBarreras > 0;
+  const cortaSalto = hayBarreras && p.saltarBarreras === 'no';
+  const cortaCria = hayBarreras && p.criasTrasBarrera === 'no';
 
   // Estado del generador sfc32 en variables locales. En los dos puntos calientes
   // (salto y sondeo de casilla) las cuentas van escritas en línea, sin llamadas:
@@ -253,7 +258,7 @@ export function avanzar(mundo, nCiclos) {
             } else {
               cIntentados++;
               const destino = nf * n + nc;
-              if (rejilla[destino] < 0) {
+              if (rejilla[destino] === -1 && !(cortaSalto && segmentoToca(barrera, n, m, x[i], y[i], dx, dy))) {
                 rejilla[celda[i]] = -1;
                 rejilla[destino] = i;
                 celda[i] = destino;
@@ -267,7 +272,7 @@ export function avanzar(mundo, nCiclos) {
                 cc = nc;
                 cLogrados++;
               }
-              // Si está ocupada, el salto se revierte: energía gastada para nada.
+              // Si está ocupada o hay una barrera, el salto se revierte: energía gastada para nada.
             }
           } else {
             cIntentados++; // se salía por un polo: también se revierte
@@ -294,7 +299,7 @@ export function avanzar(mundo, nCiclos) {
               else if (hc >= n) hc -= n;
               if (hc < 0 || hc >= n) hc = ((hc % n) + n) % n; // radios mayores que el tablero
               const destino = hf * n + hc;
-              if (rejilla[destino] < 0) {
+              if (rejilla[destino] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, vecDc[idx], vecDf[idx]))) {
                 const j = N++;
                 est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
                 dosNormales(est);

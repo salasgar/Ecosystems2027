@@ -48,6 +48,9 @@ export const DEFINICIONES = [
     ayuda: 'peso = energía + a · capacidad + c.' },
   { clave: 'pesoBase', grupo: 'movimiento', nombre: 'Peso base (c)', defecto: 10, min: 0, max: 1e6, cambio: 'derivados',
     ayuda: 'peso = energía + a · capacidad + c.' },
+  { clave: 'saltarBarreras', grupo: 'movimiento', nombre: 'Saltar por encima de las barreras', defecto: 'no', cambio: 'nada',
+    opciones: [['no', 'No: una barrera en el camino corta el salto'], ['si', 'Sí: solo cuenta la casilla de llegada']],
+    ayuda: 'Con «No», un salto que atraviesa una casilla de barrera (aunque solo la roce) se revierte. Con «Sí», un organismo rápido puede pasar por encima de una barrera fina si la casilla de llegada está libre.' },
 
   // --- Reproducción y mutación
   { clave: 'costeCriaFijo', grupo: 'reproduccion', nombre: 'Coste fijo de reproducirse', defecto: 30, min: 0, max: 1e6, cambio: 'nada',
@@ -56,6 +59,9 @@ export const DEFINICIONES = [
     ayuda: 'Coste total = reserva dada + fijo + proporcional · reserva dada.' },
   { clave: 'radioCria', grupo: 'reproduccion', nombre: 'Radio de nacimiento (casillas)', defecto: 1, min: 1, max: 50, entero: true, cambio: 'nada',
     ayuda: 'La cría nace en una casilla libre a esta distancia como mucho. Con 1 son las 8 vecinas.' },
+  { clave: 'criasTrasBarrera', grupo: 'reproduccion', nombre: 'Crías al otro lado de una barrera', defecto: 'no', cambio: 'nada',
+    opciones: [['no', 'No: la cría no nace si hay una barrera en medio'], ['si', 'Sí: solo cuenta la casilla donde nace']],
+    ayuda: 'Con «No», la cría no nace si el segmento entre su progenitor y la casilla sorteada toca una barrera. Con «Sí», solo importa que la casilla donde nace no sea barrera.' },
   { clave: 'sigmaVelocidad', grupo: 'reproduccion', nombre: 'Mutación de la velocidad (σ)', defecto: 0.03, min: 0, max: 10, cambio: 'nada',
     ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. El gen testigo muta igual.' },
   { clave: 'sigmaFidelidad', grupo: 'reproduccion', nombre: 'Mutación de la fidelidad al rumbo (σ)', defecto: 0.03, min: 0, max: 1, cambio: 'nada',

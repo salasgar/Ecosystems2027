@@ -26,9 +26,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { leerArgumentos, cifras } from './argumentos.mjs';
 
-const ANCLA = `              if (rejilla[destino] < 0) {
+const LINEA_CRIA = '              if (rejilla[destino] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, vecDc[idx], vecDf[idx]))) {';
+const ANCLA = `${LINEA_CRIA}
                 const j = N++;`;
-const GANCHO = `              if (rejilla[destino] < 0) {
+const GANCHO = `${LINEA_CRIA}
                 if (globalThis.__cria) globalThis.__cria(E, dada, coste, C, umbral[i]);
                 const j = N++;`;
 
