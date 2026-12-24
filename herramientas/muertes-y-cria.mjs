@@ -7,7 +7,10 @@
 // Cada semilla corre en su propio hilo. Se resumen los últimos `--medir` años.
 //
 //   node herramientas/muertes-y-cria.mjs [--parametros archivo.json]
-//        [--semillas 1,2,3] [--anios 10] [--medir 3] [clave=valor ...]
+//        [--semillas 1,2,3] [--anios 10] [--medir 3] [--barreras archivo.txt|ninguna] [clave=valor ...]
+//
+// Barreras: las del --barreras, o el barreras.txt junto al --parametros (si lo hay); se ponen
+// con la función de la copia del motor.
 //
 // Ejemplo: node herramientas/muertes-y-cria.mjs --parametros
 //          experimentos/01-coste-de-moverse/parametros.json ganancia=2.1
@@ -24,7 +27,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { leerArgumentos, cifras } from './argumentos.mjs';
+import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras } from './argumentos.mjs';
 
 const LINEA_CRIA = '              if (rejilla[destino] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, vecDc[idx], vecDf[idx]))) {';
 const ANCLA = `${LINEA_CRIA}
@@ -54,13 +57,15 @@ function cuantiles(valores) {
   return { media: suma / v.length, p10: q(0.1), mediana: q(0.5), p90: q(0.9) };
 }
 
-async function simular({ carpeta, parametros, semilla, anios, medir }) {
+async function simular({ carpeta, parametros, semilla, anios, medir, barreras }) {
   const url = (m) => pathToFileURL(join(carpeta, m)).href;
   const { crearMundo, sembrar } = await import(url('mundo.js'));
   const { Registro, avanzarConRegistro, ESCALARES } = await import(url('estadisticas.js'));
+  const { cargarBarrerasTexto } = await import(url('barreras.js'));
   const IDX = Object.fromEntries(ESCALARES.map((n, i) => [n, i]));
 
   const mundo = crearMundo(parametros, semilla);
+  ponerBarreras(mundo, barreras, cargarBarrerasTexto);
   sembrar(mundo);
   const registro = new Registro(mundo, { capacidad: 1 << 16 });
   const A = mundo.p.diasPorAnio;
@@ -113,14 +118,14 @@ async function simular({ carpeta, parametros, semilla, anios, medir }) {
 }
 
 if (isMainThread) {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+  const { parametros, opciones, barreras } = leerArgumentos(process.argv.slice(2), {
     semillas: [1, 2, 3], anios: 10, medir: 3,
   });
   const { semillas, anios, medir } = opciones;
   const carpeta = motorConGancho();
   const resultados = await Promise.all(semillas.map((semilla) => new Promise((resolver, fallar) => {
     const w = new Worker(fileURLToPath(import.meta.url), {
-      workerData: { carpeta, parametros, semilla, anios, medir },
+      workerData: { carpeta, parametros, semilla, anios, medir, barreras: barreras?.texto ?? null },
     });
     w.once('message', resolver);
     w.once('error', fallar);
@@ -130,7 +135,7 @@ if (isMainThread) {
   const pct = (x) => `${cifras(100 * x)} %`;
   const fila = (nombre, c, f = pct) =>
     `  ${nombre.padEnd(33)} media ${f(c.media).padStart(8)}  p10 ${f(c.p10).padStart(8)}  mediana ${f(c.mediana).padStart(8)}  p90 ${f(c.p90).padStart(8)}`;
-  console.log(`# ${JSON.stringify(parametros)}`);
+  console.log(`# ${JSON.stringify(parametros)}  barreras: ${nombreDeBarreras(barreras)}`);
   console.log(`# ${anios} años; se miden los últimos ${medir}.`);
   for (const r of resultados) {
     console.log(`\n## semilla ${r.semilla}`);

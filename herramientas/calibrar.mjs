@@ -2,22 +2,28 @@
 // comprobar que un juego de parámetros da una población viva y con presión
 // selectiva antes de fijarlo como valor por defecto.
 //
-//   node herramientas/calibrar.mjs [--semillas 1,2,3] [--anios 20] [clave=valor ...]
+//   node herramientas/calibrar.mjs [--semillas 1,2,3] [--anios 20] [--barreras archivo.txt] [clave=valor ...]
+//
+// Con --barreras, el mapa de barreras del fichero (sin él, o con «ninguna», no hay barreras).
 //
 // Ejemplo: node herramientas/calibrar.mjs --anios 10 ganancia=2.1 costeCapacidad=8e-5
 
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { Registro, avanzarConRegistro, ESCALARES } from '../js/motor/estadisticas.js';
 import { definicion } from '../js/motor/parametros.js';
+import { cargarBarrerasTexto } from '../js/motor/barreras.js';
+import { cargarBarreras, anunciarBarreras, nombreDeBarreras } from './argumentos.mjs';
 
 const argumentos = process.argv.slice(2);
 let semillas = [1];
 let anios = 20;
+let archivoBarreras = null;
 const cambios = {};
 for (let i = 0; i < argumentos.length; i++) {
   const a = argumentos[i];
   if (a === '--semillas') semillas = argumentos[++i].split(',').map(Number);
   else if (a === '--anios') anios = Number(argumentos[++i]);
+  else if (a === '--barreras') archivoBarreras = argumentos[++i];
   else if (a.includes('=')) {
     const [clave, valor] = a.split('=');
     if (!definicion(clave)) { console.error(`Parámetro desconocido: ${clave}`); process.exit(1); }
@@ -25,12 +31,16 @@ for (let i = 0; i < argumentos.length; i++) {
   }
 }
 
+const barreras = archivoBarreras && archivoBarreras !== 'ninguna' ? cargarBarreras(archivoBarreras, cambios) : null;
+anunciarBarreras(barreras);
+
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 const f = (v, n = 3) => (Number.isFinite(v) ? Number(v.toPrecision(n)).toString() : '—');
 
-console.log(`# ${JSON.stringify(cambios)}  años=${anios}`);
+console.log(`# ${JSON.stringify(cambios)}  años=${anios}  barreras: ${nombreDeBarreras(barreras)}`);
 for (const semilla of semillas) {
   const mundo = crearMundo(cambios, semilla);
+  if (barreras) cargarBarrerasTexto(mundo, barreras.texto);
   sembrar(mundo);
   // Capacidad de sobra para que la serie no se resuma: un punto por día.
   const registro = new Registro(mundo, { capacidad: 1 << 16 });

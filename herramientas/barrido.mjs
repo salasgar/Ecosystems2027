@@ -3,7 +3,10 @@
 //
 //   node herramientas/barrido.mjs --varia clave=v1,v2,v3 [--varia otra=w1,w2,w3]
 //        [--semillas 1,2,3] [--anios 15] [--media 5] [--salida archivo.csv]
-//        [--hilos 6] [clave=valor ...]
+//        [--hilos 6] [--barreras archivo.txt] [clave=valor ...]
+//
+// Con --barreras, el mapa de barreras del fichero en todas las simulaciones (sin él, o con
+// «ninguna», no hay barreras). Si se varía columnas o filas, el fichero tiene que casar con todas.
 //
 // Las listas de --varia van emparejadas: la primera simulación usa el primer
 // valor de cada una, la segunda el segundo, etc. (todas de la misma longitud).
@@ -22,6 +25,8 @@ import { fileURLToPath } from 'node:url';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { Registro, avanzarConRegistro, ESCALARES } from '../js/motor/estadisticas.js';
 import { definicion } from '../js/motor/parametros.js';
+import { cargarBarrerasTexto } from '../js/motor/barreras.js';
+import { cargarBarreras, anunciarBarreras, ponerBarreras, nombreDeBarreras } from './argumentos.mjs';
 
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -41,9 +46,10 @@ const COLUMNAS = [
 ];
 
 /** Ejecuta una simulación y devuelve su resumen. */
-function simular({ parametros, semilla, anios, media }) {
+function simular({ parametros, semilla, anios, media, barreras }) {
   const inicio = performance.now();
   const mundo = crearMundo(parametros, semilla);
+  ponerBarreras(mundo, barreras);
   sembrar(mundo);
   const A = mundo.p.diasPorAnio;
   const D = mundo.p.ciclosPorDia;
@@ -107,6 +113,7 @@ if (!isMainThread) {
   let media = 5;
   let salida = null;
   let hilos = Math.max(1, Math.min(availableParallelism() - 2, 6));
+  let archivoBarreras = null;
   const fijos = {};
   const varia = [];
   const valorDe = (clave, texto) => {
@@ -120,6 +127,7 @@ if (!isMainThread) {
     else if (a === '--media') media = Number(argumentos[++i]);
     else if (a === '--salida') salida = argumentos[++i];
     else if (a === '--hilos') hilos = Number(argumentos[++i]);
+    else if (a === '--barreras') archivoBarreras = argumentos[++i];
     else if (a === '--varia') {
       const [clave, lista] = argumentos[++i].split('=');
       varia.push({ clave, valores: lista.split(',').map((t) => valorDe(clave, t)) });
@@ -138,11 +146,17 @@ if (!isMainThread) {
     process.exit(1);
   }
 
+  const variaTablero = varia.some((v) => v.clave === 'columnas' || v.clave === 'filas');
+  const barreras = archivoBarreras && archivoBarreras !== 'ninguna'
+    ? cargarBarreras(archivoBarreras, fijos, !variaTablero)
+    : null;
+  anunciarBarreras(barreras);
+
   const trabajos = [];
   for (let c = 0; c < combinaciones; c++) {
     const variados = Object.fromEntries(varia.map((v) => [v.clave, v.valores[c]]));
     for (const semilla of semillas) {
-      trabajos.push({ variados, semilla, parametros: { ...fijos, ...variados }, anios, media });
+      trabajos.push({ variados, semilla, parametros: { ...fijos, ...variados }, anios, media, barreras: barreras?.texto ?? null });
     }
   }
 
@@ -177,12 +191,13 @@ if (!isMainThread) {
 
   // CSV para hoja de cálculo en español: «;» y coma decimal.
   const num = (v) => (Number.isFinite(v) ? String(Number(v.toPrecision(6))).replace('.', ',') : '');
-  const filas = [[...clavesVariadas, 'semilla', ...COLUMNAS].join(';')];
+  const filas = [[...clavesVariadas, 'semilla', ...COLUMNAS, 'barreras'].join(';')];
   trabajos.forEach((trabajo, i) => {
     filas.push([
       ...clavesVariadas.map((c) => (typeof trabajo.variados[c] === 'number' ? num(trabajo.variados[c]) : trabajo.variados[c])),
       trabajo.semilla,
       ...COLUMNAS.map((c) => num(resultados[i][c])),
+      nombreDeBarreras(barreras),
     ].join(';'));
   });
   const csv = filas.join('\n') + '\n';
