@@ -1,7 +1,7 @@
 // Worker de la simulación. El motor corre aquí para no bloquear la interfaz.
 //
 // Mensajes que recibe ({ tipo, ... }):
-//   crear       { parametros, semilla }   mundo nuevo, sembrado
+//   crear       { parametros, semilla, barreras }   mundo nuevo con ese mapa de barreras (o sin), sembrado
 //   reproducir  / pausa
 //   ritmo       { valor }                 ciclos por segundo, o 0 para «máximo»
 //   paso        { ciclos }                avanza y se queda en pausa
@@ -11,15 +11,19 @@
 //   series      { partes }                pide las estadísticas
 //   inspeccionar { celda }
 //   guardar     /  cargar { buffer }
+//   barreras    { celdas, valor }         pone (1) o quita (0) barreras en esas casillas
+//   quitarBarreras                        deja el tablero sin barreras
+//   mapaBarreras { mapa }                 deja las barreras como el mapa (Uint8Array, 1 = barrera)
 //
 // Mensajes que envía: creado, estado, parametros, fotograma, series,
-// organismo, guardado, error. Todos los que llevan el resumen traen también las
+// organismo, guardado, barreras (con el mapa entero), error. Todos los que llevan el resumen traen también las
 // extinciones de especie anotadas y, si se ha parado sola, el motivo.
 
 import { crearMundo, sembrar, cambiarParametros, campo, organismoEn, recalcularLuz } from '../motor/mundo.js';
 import { DEFINICIONES, avisos } from '../motor/parametros.js';
 import { Registro, avanzarConRegistro, muestrearSiToca } from '../motor/estadisticas.js';
 import { guardarSimulacion, cargarSimulacion } from '../motor/serializar.js';
+import { pintarBarreras, aplicarMapaDeBarreras } from '../motor/barreras.js';
 
 const PRESUPUESTO_MS = 12; // duración de cada tramo de cálculo
 
@@ -113,6 +117,8 @@ function resumen() {
     ciclosPorSegundo: enMarcha ? ciclosPorSegundo : 0,
     extinciones: registro.extinciones.map((x) => ({ ...x })),
     motivo,
+    nBarreras: mundo.nBarreras,
+    muertesBarrera: mundo.cont.muertesBarrera,
   };
 }
 
@@ -145,16 +151,23 @@ function anunciarMundo(extra = {}) {
     columnas: mundo.n,
     filas: mundo.m,
     avisos: avisos(mundo.p),
+    barreras: mundo.barrera.slice(),
     ...resumen(),
     ...extra,
   });
 }
 
+/** Manda a la interfaz el mapa de barreras entero tras un cambio. */
+function anunciarBarreras(extra = {}) {
+  postMessage({ tipo: 'barreras', mapa: mundo.barrera.slice(), ...resumen(), ...extra });
+}
+
 const ACCIONES = {
-  crear({ parametros, semilla }) {
+  crear({ parametros, semilla, barreras }) {
     enMarcha = false;
     motivo = null;
     mundo = crearMundo(parametros, semilla);
+    if (barreras && barreras.length === mundo.n * mundo.m) aplicarMapaDeBarreras(mundo, barreras);
     sembrar(mundo);
     registro = new Registro(mundo);
     anunciarMundo();
@@ -232,6 +245,24 @@ const ACCIONES = {
   inspeccionar({ celda }) {
     if (!mundo) return;
     postMessage({ tipo: 'organismo', celda, datos: organismoEn(mundo, celda) });
+  },
+
+  barreras({ celdas, valor }) {
+    if (!mundo) return;
+    const { muertos } = pintarBarreras(mundo, celdas, valor === 1 ? 1 : 0);
+    anunciarBarreras({ muertos });
+  },
+
+  quitarBarreras() {
+    if (!mundo) return;
+    aplicarMapaDeBarreras(mundo, new Uint8Array(mundo.n * mundo.m));
+    anunciarBarreras();
+  },
+
+  mapaBarreras({ mapa }) {
+    if (!mundo || mapa.length !== mundo.n * mundo.m) throw new Error('Ese mapa de barreras no es de este tablero.');
+    const { muertos } = aplicarMapaDeBarreras(mundo, mapa);
+    anunciarBarreras({ muertos });
   },
 
   guardar() {

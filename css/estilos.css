@@ -139,6 +139,18 @@ body {
   background: #20242e;
 }
 
+#mapa-previa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+#mapa.dibujando { cursor: cell; }
+
 .rotulo-polo {
   position: absolute;
   left: 6px;
@@ -207,6 +219,35 @@ body {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--borde);
+}
+
+.barreras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.barreras label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.barreras button { font-size: 0.8rem; padding: 4px 8px; }
+.barreras output { min-width: 1.5em; font-variant-numeric: tabular-nums; }
+.barreras #barreras-info { flex-basis: 100%; margin: 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+.leyenda-barrera { display: inline-flex; align-items: center; gap: 5px; }
+.leyenda-barrera i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--borde);
+  background: rgb(110, 74, 42);
 }
 
 .paradas {

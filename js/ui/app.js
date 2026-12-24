@@ -5,6 +5,8 @@ import { DEFINICIONES, definicion, porDefecto, validar, avisos } from '../motor/
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
+import { leerBarreras, barrerasATexto } from '../motor/barreras.js';
+import { Pincel } from './pincel.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes } from './controles.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -59,24 +61,49 @@ let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que 
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
+let mapaBarreras = null;    // copia del mapa de barreras del mundo en marcha (Uint8Array, 1 = barrera)
+let nBarreras = 0;
+let muertesBarrera = 0;
+let avisoBarreras = '';
+let textoInfoBarreras = '';
 
 const mapa = new Mapa($('mapa'));
 const trabajador = new Worker(new URL('../trabajador/simulador.js', import.meta.url), { type: 'module' });
+const pincel = new Pincel(mapa, $('mapa-previa'), (celdas, valor) => {
+  trabajador.postMessage({ tipo: 'barreras', celdas, valor }, [celdas.buffer]);
+});
 
 // ---------------------------------------------------------------- Worker
 
-function crearMundo() {
+/**
+ * Crea el mundo nuevo. `barreras`: mapa de barreras (Uint8Array) o null para ninguna; sin
+ * argumento, las que hay pintadas, si el tablero no cambia de tamaño.
+ */
+function crearMundo(barreras) {
+  let mapaNuevo = barreras;
+  avisoBarreras = '';
+  if (mapaNuevo === undefined) {
+    mapaNuevo = mapaBarreras;
+    if (mapaNuevo && (mapa.n !== parametros.columnas || mapa.m !== parametros.filas)) {
+      if (nBarreras > 0) avisoBarreras = 'Se han quitado las barreras porque el tablero cambia de tamaño.';
+      mapaNuevo = null;
+    }
+  }
   const semilla = Math.max(0, Math.round(Number($('i-semilla').value) || 0));
   guardar('semilla', semilla);
   ultimasSeries = null;
   celdaElegida = null;
   $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
-  trabajador.postMessage({ tipo: 'crear', parametros, semilla });
+  trabajador.postMessage({ tipo: 'crear', parametros, semilla, barreras: mapaNuevo });
   trabajador.postMessage({ tipo: 'ritmo', valor: Number($('s-ritmo').value) });
 }
 
 trabajador.onmessage = ({ data }) => {
   if (data.extinciones) ponerExtinciones(data.extinciones);
+  if (data.nBarreras !== undefined) {
+    nBarreras = data.nBarreras;
+    muertesBarrera = data.muertesBarrera;
+  }
   switch (data.tipo) {
     case 'creado':
       enMundo = data.parametros;
@@ -89,6 +116,8 @@ trabajador.onmessage = ({ data }) => {
         $('i-semilla').value = data.semilla;
       }
       mapa.configurar(data.columnas, data.filas);
+      pincel.configurar(data.columnas, data.filas);
+      mapaBarreras = data.barreras;
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);
@@ -96,6 +125,14 @@ trabajador.onmessage = ({ data }) => {
       break;
     case 'estado':
       actualizarEstado(data);
+      break;
+    case 'barreras':
+      mapaBarreras = data.mapa;
+      avisoBarreras = data.muertos > 0
+        ? `Han muerto ${numero.format(data.muertos)} organismos al pintar barreras encima.`
+        : '';
+      actualizarEstado(data);
+      actualizarExperimento();
       break;
     case 'parametros':
       enMundo = data.parametros;
@@ -109,6 +146,7 @@ trabajador.onmessage = ({ data }) => {
       enMarcha = data.enMarcha;
       pintarMapa();
       actualizarMarcador(data);
+      pintarInfoBarreras();
       break;
     case 'series':
       esperandoSeries = false;
@@ -148,6 +186,20 @@ function actualizarEstado(data) {
   else mostrarError('');
   pintarParada(data.motivo ?? null);
   actualizarMarcador(data);
+  pintarInfoBarreras();
+}
+
+/** La línea bajo los controles de barreras: cuántas casillas y cuántas muertes. */
+function pintarInfoBarreras() {
+  const partes = [];
+  partes.push(nBarreras === 0 ? 'Sin barreras' : `${numero.format(nBarreras)} ${nBarreras === 1 ? 'casilla' : 'casillas'} de barrera`);
+  if (muertesBarrera > 0) {
+    partes.push(`${numero.format(muertesBarrera)} ${muertesBarrera === 1 ? 'organismo muerto' : 'organismos muertos'} por barrera`);
+  }
+  const texto = `${partes.join(' · ')}.${avisoBarreras ? ` ${avisoBarreras}` : ''}`;
+  if (texto === textoInfoBarreras) return;
+  textoInfoBarreras = texto;
+  $('barreras-info').textContent = texto;
 }
 
 // ---------------------------------------------------------------- Paradas y extinciones
@@ -247,7 +299,7 @@ function pintarMapa() {
   if (colMediodia < 0) colMediodia += mapa.n;
   // Sin día ni noche (a quien le marea el paso de la franja): todo se pinta como de día.
   const semiancho = $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
-  mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
+  mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual(), nBarreras > 0 ? mapaBarreras : null);
 }
 
 function actualizarLeyenda() {
@@ -290,6 +342,10 @@ function mostrarFicha({ celda, datos }) {
   const fila = Math.floor(celda / n);
   const latitud = 90 - ((fila + 0.5) * 180) / enMundo.filas;
   const lugar = `Fila ${fila}, columna ${celda % n} (latitud ${cifras(latitud, 2)}°)`;
+  if (mapaBarreras && mapaBarreras[celda] === 1) {
+    $('ficha').textContent = `${lugar}: barrera.`;
+    return;
+  }
   const PUNTOS = ['E', 'SE', 'S', 'SO', 'O', 'NO', 'N', 'NE']; // desde 0 rad = este, hacia el sur
   let especie = '';
   if (datos && datos.especie > 0) {
@@ -578,12 +634,40 @@ const FICHAS = 'https://github.com/salasgar/Ecosystems2027/blob/main/experimento
 
 const semillaDelPanel = () => Math.max(0, Math.round(Number($('i-semilla').value) || 0));
 
-/** Lee la ficha de un experimento: { carpeta, semilla, parametros }. */
+/**
+ * Lee la ficha de un experimento: { carpeta, semilla, parametros, barreras }, con
+ * `barreras` el texto de su barreras.txt o null si no lo tiene (un 404 no es un error).
+ */
 async function leerFicha(carpeta) {
   const respuesta = await fetch(`experimentos/${carpeta}/parametros.json`);
   if (!respuesta.ok) throw new Error(respuesta.statusText);
   const datos = await respuesta.json();
-  return { carpeta, semilla: datos.semilla, parametros: validar(datos.parametros) };
+  const ficha = { carpeta, semilla: datos.semilla, parametros: validar(datos.parametros), barreras: null };
+  const rb = await fetch(`experimentos/${carpeta}/barreras.txt`);
+  if (rb.ok) {
+    ficha.barreras = await rb.text();
+    leerBarreras(ficha.barreras, ficha.parametros.columnas, ficha.parametros.filas); // lanza si no casa
+  }
+  return ficha;
+}
+
+/** El mapa de barreras de la ficha del experimento cargado, o null si no tiene. */
+function barrerasDeLaFicha() {
+  if (!experimento?.barreras) return null;
+  try {
+    return leerBarreras(experimento.barreras, experimento.parametros.columnas, experimento.parametros.filas);
+  } catch {
+    return null;
+  }
+}
+
+/** ¿Son iguales dos mapas de barreras (null = sin barreras)? */
+function mismasBarreras(a, b) {
+  const vacio = (v) => !v || !v.includes(1);
+  if (vacio(a) || vacio(b)) return vacio(a) && vacio(b);
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
 }
 
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
@@ -593,11 +677,11 @@ async function cargarExperimento(carpeta) {
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
-    crearMundo();
+    crearMundo(barrerasDeLaFicha());
     mostrarError('');
-  } catch {
+  } catch (error) {
     actualizarExperimento(); // el selector vuelve a lo que había
-    mostrarError('No se ha podido cargar ese experimento.');
+    mostrarError(`No se ha podido cargar ese experimento.${error?.message ? ` ${error.message}` : ''}`);
   }
 }
 
@@ -627,6 +711,8 @@ function actualizarExperimento() {
       ? `modificado: ${distintos.map((d) => d.nombre).join(' y ')}`
       : `modificado: ${distintos.length} parámetros`;
     detalle = distintos.map((d) => `${d.nombre}: ${ficha[d.clave]} → ${parametros[d.clave]}`).join('\n');
+  } else if (!mismasBarreras(barrerasDeLaFicha(), mapaBarreras)) {
+    estado = 'las barreras no son las de la ficha: reinicia con «Restaurar el experimento» para repetirlo tal cual';
   } else if (tocadoEnMarcha || (enMundo && DEFINICIONES.some((d) => enMundo[d.clave] !== ficha[d.clave]))) {
     estado = 'lo que está en marcha tiene cambios: reinicia para repetirlo tal cual';
   } else if (semilla !== experimento.semilla) {
@@ -736,7 +822,7 @@ $('s-color').addEventListener('change', () => {
   mapaSucio = true;
   actualizarLeyenda();
 });
-$('b-reiniciar').addEventListener('click', crearMundo);
+$('b-reiniciar').addEventListener('click', () => crearMundo());
 $('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
 
 // Cargar un experimento: pone los parámetros y la semilla de su ficha
@@ -768,9 +854,39 @@ $('c-sin-noche').addEventListener('change', () => {
   pintarMapa();
 });
 $('s-periodo').addEventListener('change', dibujarPestana);
+
+$('s-herramienta').addEventListener('change', () => {
+  pincel.poner($('s-herramienta').value);
+  $('mapa').classList.toggle('dibujando', pincel.dibuja);
+});
+$('r-grosor').addEventListener('input', () => {
+  pincel.grosor = Number($('r-grosor').value);
+  $('o-grosor').textContent = $('r-grosor').value;
+  guardar('grosor', pincel.grosor);
+});
+$('b-quitar-barreras').addEventListener('click', () => trabajador.postMessage({ tipo: 'quitarBarreras' }));
+$('b-exportar-barreras').addEventListener('click', () => {
+  if (!mapaBarreras) return;
+  const texto = barrerasATexto({ n: mapa.n, m: mapa.m, barrera: mapaBarreras });
+  descargar(new Blob([texto], { type: 'text/plain;charset=utf-8' }), 'barreras.txt');
+});
+$('b-importar-barreras').addEventListener('click', () => $('f-barreras').click());
+$('f-barreras').addEventListener('change', async () => {
+  const archivo = $('f-barreras').files[0];
+  $('f-barreras').value = '';
+  if (!archivo || !mapa.n) return;
+  try {
+    const nuevo = leerBarreras(await archivo.text(), mapa.n, mapa.m);
+    trabajador.postMessage({ tipo: 'mapaBarreras', mapa: nuevo }, [nuevo.buffer]);
+    mostrarError('');
+  } catch (error) {
+    mostrarError(`No se han podido importar las barreras. ${error.message}`);
+  }
+});
 $('c-normalizar').addEventListener('change', dibujarPestana);
 
 $('mapa').addEventListener('click', (suceso) => {
+  if (pincel.dibuja) return;
   const casilla = mapa.casillaEn(suceso);
   if (!casilla) return;
   celdaElegida = casilla.celda;
@@ -853,6 +969,10 @@ const paradas = leer('paradas', null) ?? {};
 $('i-parada-anios').value = paradas.anios > 0 ? paradas.anios : '';
 $('c-parada-extincion').checked = Boolean(paradas.extincion);
 enviarParadas();
+const grosorGuardado = Number(leer('grosor', 3));
+pincel.grosor = grosorGuardado >= 1 && grosorGuardado <= 15 ? Math.round(grosorGuardado) : 3;
+$('r-grosor').value = pincel.grosor;
+$('o-grosor').textContent = pincel.grosor;
 $('c-mapa-grande').checked = leer('mapaGrande', false) === true;
 $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
 $('c-sin-noche').checked = leer('sinNoche', false) === true;

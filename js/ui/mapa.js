@@ -7,6 +7,10 @@ import { ESPECIES } from '../motor/mundo.js';
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
 const VACIO_NOCHE = [35, 38, 47];
+// Barrera: marrón tierra con una trama de ajedrez muy suave, para no confundirla con vacío ni con colores de magnitud.
+export const COLOR_BARRERA_DIA = [110, 74, 42];
+export const COLOR_BARRERA_NOCHE = [66, 45, 28];
+const TRAMA_BARRERA = 14;
 const ATENUACION_NOCHE = 0.5; // los organismos de noche se oscurecen
 
 /**
@@ -73,8 +77,9 @@ export class Mapa {
    * Pinta un fotograma. `valores`: un valor por casilla (NaN = vacía).
    * `semiancho`: por fila, media anchura en columnas de la franja con luz.
    * `colMediodia`: columna donde es mediodía.
+   * `barreras`: mapa de barreras (1 = barrera), o null.
    */
-  dibujar(valores, semiancho, colMediodia, escala) {
+  dibujar(valores, semiancho, colMediodia, escala, barreras = null) {
     const { n, m } = this;
     if (!this.imagen || valores.length !== n * m) return;
     const px = this.imagen.data;
@@ -102,7 +107,11 @@ export class Mapa {
         const dia = dist[c] < sa;
         const v = valores[k];
         let r, g, b;
-        if (v !== v) {
+        if (barreras && barreras[k] === 1) {
+          [r, g, b] = dia ? COLOR_BARRERA_DIA : COLOR_BARRERA_NOCHE;
+          const d = ((c + f) & 1) === 0 ? TRAMA_BARRERA : 0;
+          r += d; g += d; b += d;
+        } else if (v !== v) {
           [r, g, b] = dia ? VACIO_DIA : VACIO_NOCHE;
         } else {
           let nivel = categorias
@@ -129,6 +138,18 @@ export class Mapa {
       }
     }
     this.ctx.putImageData(this.imagen, 0, 0);
+  }
+
+  /**
+   * Punto bajo un suceso de ratón en coordenadas de casilla con decimales (la casilla
+   * de la columna c y la fila f está centrada en (c, f)), recortado al tablero.
+   */
+  puntoEn(suceso) {
+    const r = this.lienzo.getBoundingClientRect();
+    const x = ((suceso.clientX - r.left) / r.width) * this.n - 0.5;
+    const y = ((suceso.clientY - r.top) / r.height) * this.m - 0.5;
+    const acotar = (v, tope) => Math.min(tope - 0.5 - 1e-6, Math.max(-0.5, v));
+    return [acotar(x, this.n), acotar(y, this.m)];
   }
 
   /** Casilla bajo un suceso de ratón: { fila, col, celda } o null. */
