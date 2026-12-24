@@ -11,6 +11,10 @@
 //
 // Ejemplo: node herramientas/capacidades.mjs --parametros experimentos/06-ataque-fotosintesis-defensa/parametros.json
 //
+// Con las opciones añadidas después (combate al azar, dos tipos de ataque, característica sin
+// efecto, luz que cambia con los años) el informe lleva apartados de más; sin ellas sale igual
+// que antes, letra a letra.
+//
 // Por la salida de errores va el seguimiento (una línea por semilla y año); por
 // la estándar, el informe final. Misma semilla y mismos parámetros dan el mismo
 // informe: todo se ordena por semilla y nada depende del reloj.
@@ -20,7 +24,7 @@ import { availableParallelism } from 'node:os';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { crearMundo, sembrar } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, gananciaEnDia } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { DEFINICIONES } from '../js/motor/parametros.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
@@ -43,6 +47,10 @@ const AUTOCORRELACION_CLARA = 0.3; // un máximo de la autocorrelación por deba
 // Fijado el 2026-12-24 tras ver las primeras ejecuciones (antes era 0,05 relativo).
 const AMPLITUD_EQUILIBRIO_A = 1;    // desviación típica de la A media, en unidades: por debajo, «equilibrio»
 const AMPLITUD_EQUILIBRIO_N = 0.10; // desviación típica / media de N (la población fluctúa más por puro azar)
+
+// Opciones añadidas después: sus parámetros van en una línea aparte de la cabecera.
+const CLAVES_AMPLIACION = ['combate', 'tiposAtaque', 'eleccionAtaque', 'probAtaque1', 'sigmaProbAtaque1', 'caracteristicaNeutra'];
+const TRAMOS_EVOLUCION = 20; // filas de la tabla «Evolución con la luz»
 
 // Tramos del histograma del umbral de parentesco: [desde, hasta) (el último incluye el 33).
 const TRAMOS_UMBRAL = [
@@ -77,9 +85,13 @@ function tipoDe(a, fo, d) {
 
 /** Fracción de parejas de casillas vecinas (8 vecinas) ocupadas en que uno puede comerse al otro. */
 function fraccionComestibles(mundo) {
-  const { n, m, rejilla, ataque, defensa, energia } = mundo;
+  const { n, m, rejilla, ataque, defensa, ataque2, defensa2, energia } = mundo;
   const prop = mundo.p.capacidades === 'proporcionales';
-  const puede = (i, j) => (prop ? ataque[i] * energia[i] > defensa[j] * energia[j] : ataque[i] > defensa[j]);
+  const dos = mundo.p.tiposAtaque === 'dos';
+  const puede1 = (i, j) => (prop ? ataque[i] * energia[i] > defensa[j] * energia[j] : ataque[i] > defensa[j]);
+  const puede2 = (i, j) => (prop ? ataque2[i] * energia[i] > defensa2[j] * energia[j] : ataque2[i] > defensa2[j]);
+  // Con dos tipos de ataque, basta con que pueda con uno de los dos.
+  const puede = dos ? (i, j) => puede1(i, j) || puede2(i, j) : puede1;
   // Para contar cada pareja una sola vez se miran solo 4 de las 8 vecinas: derecha y las tres de la fila de abajo.
   const vecinas = [[0, 1], [1, -1], [1, 0], [1, 1]];
   let parejas = 0;
@@ -114,7 +126,46 @@ const mediana = (v) => {
   return o.length % 2 ? o[k] : (o[k - 1] + o[k]) / 2;
 };
 
-const CONTADORES = ['nacimientos', 'muertesInanicion', 'muertesAzar', 'muertesDepredacion', 'encuentros', 'perdonados', 'repuestos'];
+const CONTADORES = ['nacimientos', 'muertesInanicion', 'muertesAzar', 'muertesDepredacion', 'encuentros', 'perdonados', 'repuestos',
+  'peleasTipo2', 'muertesTipo2'];
+
+/** Correlación lineal entre dos listas de la misma longitud (NaN si alguna no varía). */
+function correlacion(x, y) {
+  const n = x.length;
+  if (n < 2) return NaN;
+  const mx = media(x), my = media(y);
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
+  return sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : NaN;
+}
+
+/**
+ * Medidas de las opciones añadidas: medias de ataque 2, defensa 2, característica sin efecto y
+ * preferencia por el ataque 1; correlación entre los dos ataques; y, con dos tipos, qué parte de
+ * la población podría comerse a un organismo corriente con cada ataque (su ataque de ese tipo
+ * supera la mediana de la defensa de ese tipo): solo con el 1, solo con el 2, con los dos o con ninguno.
+ */
+function medirAmpliacion(mundo) {
+  const N = mundo.N;
+  const a1 = [], d1 = [], a2 = [], d2 = [], ne = [], pr = [];
+  for (let i = 0; i < N; i++) {
+    a1.push(mundo.ataque[i]); d1.push(mundo.defensa[i]); a2.push(mundo.ataque2[i]); d2.push(mundo.defensa2[i]);
+    ne.push(mundo.neutra[i]); pr.push(mundo.preferenciaAtaque1[i]);
+  }
+  const medD1 = mediana(d1), medD2 = mediana(d2);
+  const clases = [0, 0, 0, 0]; // solo 1, solo 2, los dos, ninguno
+  for (let i = 0; i < N; i++) {
+    const c1 = a1[i] > medD1, c2 = a2[i] > medD2;
+    clases[c1 && c2 ? 2 : c1 ? 0 : c2 ? 1 : 3]++;
+  }
+  return {
+    mediaA2: media(a2), mediaD2: media(d2), mediaNe: media(ne), mediaPref: media(pr),
+    sdA2: desviacion(a2), sdD2: desviacion(d2), sdNe: desviacion(ne), sdPref: desviacion(pr),
+    corrAtaques: correlacion(a1, a2),
+    clases: clases.map((c) => (N > 0 ? c / N : NaN)),
+    luz: gananciaEnDia(mundo.p, Math.floor(mundo.t / mundo.p.ciclosPorDia)),
+  };
+}
 
 /** Todas las medidas del estado actual. `dif` son los contadores acumulados desde la muestra anterior. */
 function medir(mundo, semilla, dia, dif, diasIntervalo, nAnterior) {
@@ -138,6 +189,7 @@ function medir(mundo, semilla, dia, dif, diasIntervalo, nAnterior) {
     vel: media(vel), capMediana: mediana(cap), energia: media(en),
     umbral: conParentesco ? media(um) : NaN,
     comestibles: fraccionComestibles(mundo),
+    ...medirAmpliacion(mundo),
     ...dif,
     diasIntervalo,
     nMedia: (N + nAnterior) / 2, // para pasar las muertes a «por organismo y año»
@@ -285,6 +337,11 @@ if (!isMainThread) {
     process.exit(1);
   }
   const parentesco = p.parentesco === 'si';
+  const dosTipos = p.tiposAtaque === 'dos';
+  const conNeutra = p.caracteristicaNeutra === 'si';
+  const alAzar = p.combate === 'azar';
+  const luzCambia = p.aniosCambioLuz > 0;
+  const ampliado = dosTipos || conNeutra || alAzar || luzCambia; // alguna de las opciones añadidas después
 
   const muestras = new Map(semillas.map((s) => [s, []]));
   const fines = new Map();
@@ -339,6 +396,15 @@ if (!isMainThread) {
       comestibles: media(col((m) => m.comestibles)),
       umbral: media(col((m) => m.umbral)),
       perdonados: sumar('encuentros') > 0 ? sumar('perdonados') / sumar('encuentros') : NaN,
+      // Opciones añadidas:
+      A2: media(col((m) => m.mediaA2)), sdA2: desviacion(col((m) => m.mediaA2)),
+      D2: media(col((m) => m.mediaD2)), sdD2: desviacion(col((m) => m.mediaD2)),
+      Ne: media(col((m) => m.mediaNe)), sdNe: desviacion(col((m) => m.mediaNe)),
+      pref: media(col((m) => m.mediaPref)), sdPref: desviacion(col((m) => m.mediaPref)),
+      corrAtaques: media(col((m) => m.corrAtaques).filter(Number.isFinite)),
+      clases: [0, 1, 2, 3].map((k) => media(col((m) => m.clases[k]))),
+      peleas: sumar('encuentros') - sumar('perdonados'),
+      peleas2: sumar('peleasTipo2'), muertes: sumar('muertesDepredacion'), muertes2: sumar('muertesTipo2'),
       dias,
       diag: diagnostico(ms, fin.extincion !== null, muestra),
     };
@@ -346,8 +412,12 @@ if (!isMainThread) {
 
   console.log(`# Experimento 6: ataque, fotosíntesis y defensa`);
   console.log(`# capacidades=${p.capacidades} parentesco=${p.parentesco} ganancia=${p.ganancia} mortalidad=${p.mortalidad}`);
-  const claves = DEFINICIONES.filter((d) => d.grupo === 'capacidades' && !['capacidades', 'parentesco'].includes(d.clave)).map((d) => d.clave);
+  const claves = DEFINICIONES.filter((d) => d.grupo === 'capacidades' && !['capacidades', 'parentesco', ...CLAVES_AMPLIACION].includes(d.clave)).map((d) => d.clave);
   console.log(`# ${claves.map((c) => `${c}=${p[c]}`).join(' ')}`);
+  if (ampliado) {
+    console.log(`# ${CLAVES_AMPLIACION.map((c) => `${c}=${p[c]}`).join(' ')}`);
+    console.log(`# luz: aniosCambioLuz=${p.aniosCambioLuz} inicioCambioLuz=${p.inicioCambioLuz} gananciaFinal=${p.gananciaFinal}`);
+  }
   console.log(`# tablero ${p.columnas}x${p.filas}, ${p.ciclosPorDia} ciclos por día, ${diasPorAnio} días por año, inclinacion=${p.inclinacion}`);
   console.log(`# arranque: poblacionArranque=${p.poblacionArranque} diasEstablesArranque=${p.diasEstablesArranque}`);
   console.log(`# semillas ${semillas.join(',')}, ${anios} años, muestra cada ${muestra} días, medias sobre los últimos ${aniosMedia} años`);
@@ -371,6 +441,92 @@ if (!isMainThread) {
   console.log(fila(['semilla', 'A', 'F', 'D', ...TIPOS], anchos));
   for (const r of resultados) {
     console.log(fila([r.s, masMenos(r.A, r.sdA), masMenos(r.F, r.sdF), masMenos(r.D, r.sdD), ...r.tipos.map((t) => porcentaje(t, 3))], anchos));
+  }
+
+  if (dosTipos || conNeutra) {
+    console.log(`\n## Reparto con las cifras añadidas (media ± desviación temporal, últimos ${aniosMedia} años)`);
+    console.log('(A1 y D1 son el ataque y la defensa de siempre; A2 y D2, el segundo tipo; «sin efecto», la característica que no hace nada;');
+    console.log(' pref. = media del gen de preferencia por el ataque 1, si lo decide un gen)');
+    const cols = ['semilla', 'A1', 'D1'];
+    if (dosTipos) cols.push('A2', 'D2');
+    if (conNeutra) cols.push('sin efecto');
+    cols.push('F');
+    if (dosTipos && p.eleccionAtaque === 'hereditaria') cols.push('pref.');
+    anchos = cols.map((_, k) => (k === 0 ? 7 : 14));
+    console.log(fila(cols, anchos));
+    const filaDe = (etq, g) => {
+      const v2 = [etq, g('A'), g('D')];
+      if (dosTipos) v2.push(g('A2'), g('D2'));
+      if (conNeutra) v2.push(g('Ne'));
+      v2.push(g('F'));
+      if (dosTipos && p.eleccionAtaque === 'hereditaria') v2.push(g('pref'));
+      return v2;
+    };
+    for (const r of resultados) console.log(fila(filaDe(r.s, (k) => masMenos(r[k], r['sd' + k])), anchos));
+    const conGente = resultados.filter((r) => r.fin.extincion === null && r.v.length > 0);
+    console.log(fila(filaDe('media', (k) => masMenos(media(conGente.map((r) => r[k])), desviacion(conGente.map((r) => r[k])))), anchos));
+    console.log('(última fila: media de las semillas con población al final ± desviación entre semillas)');
+  }
+
+  if (conNeutra) {
+    console.log('\n## Ataque frente a la característica sin efecto');
+    console.log('(diferencia entre la media del ataque y la de la característica sin efecto, por semilla; las dos mutan igual, así que');
+    console.log(' una diferencia que no se distinga de 0 dice que el ataque se mantiene solo por mutación. La última fila es la media de');
+    console.log(' las diferencias ± su error típico entre semillas: desviación / raíz del número de semillas)');
+    const cols = ['semilla', 'A1 − sin efecto'];
+    if (dosTipos) cols.push('A2 − sin efecto');
+    anchos = [7, 17, 17];
+    console.log(fila(cols, anchos));
+    const conGente = resultados.filter((r) => r.fin.extincion === null && r.v.length > 0);
+    for (const r of conGente) console.log(fila([r.s, f(r.A - r.Ne), ...(dosTipos ? [f(r.A2 - r.Ne)] : [])], anchos));
+    const resumenDif = (k) => {
+      const d = conGente.map((r) => r[k] - r.Ne);
+      return `${f(media(d))} ± ${f(desviacion(d) / Math.sqrt(Math.max(1, d.length)), 2)}`;
+    };
+    console.log(fila(['media', resumenDif('A'), ...(dosTipos ? [resumenDif('A2')] : [])], anchos));
+  }
+
+  if (dosTipos) {
+    console.log('\n## Los dos tipos de ataque');
+    console.log('(uso y muertes = parte de las peleas y de los comidos que fueron con el ataque 2; éxito = comidos / peleas de cada tipo;');
+    console.log(' corr. = correlación entre el ataque 1 y el ataque 2 de cada organismo (negativa: especialistas; positiva: generalistas);');
+    console.log(' depredadores = organismos cuyo ataque de ese tipo supera la mediana de la defensa de ese tipo en la población)');
+    anchos = [7, 10, 12, 10, 10, 8, 10, 10, 10, 10];
+    console.log(fila(['semilla', 'uso del 2', 'muertes del 2', 'éxito 1', 'éxito 2', 'corr.', 'solo 1', 'solo 2', 'los dos', 'ninguno'], anchos));
+    for (const r of resultados) {
+      const peleas1 = r.peleas - r.peleas2;
+      console.log(fila([r.s, porcentaje(r.peleas > 0 ? r.peleas2 / r.peleas : NaN), porcentaje(r.muertes > 0 ? r.muertes2 / r.muertes : NaN),
+        porcentaje(peleas1 > 0 ? (r.muertes - r.muertes2) / peleas1 : NaN), porcentaje(r.peleas2 > 0 ? r.muertes2 / r.peleas2 : NaN),
+        f(r.corrAtaques, 2), ...r.clases.map((c) => porcentaje(c))], anchos));
+    }
+  } else if (alAzar) {
+    console.log('\n## Peleas');
+    console.log('(éxito = comidos / ataques que llegaron a resolverse, en los años del resumen)');
+    anchos = [7, 12, 12, 10];
+    console.log(fila(['semilla', 'peleas', 'comidos', 'éxito'], anchos));
+    for (const r of resultados) console.log(fila([r.s, r.peleas, r.muertes, porcentaje(r.peleas > 0 ? r.muertes / r.peleas : NaN)], anchos));
+  }
+
+  if (luzCambia) {
+    console.log('\n## Evolución con la luz (media de las semillas con población en cada tramo)');
+    console.log('(luz = energía por ciclo de luz; vivas = semillas con población en ese tramo; muertes = comidos por organismo y año)');
+    const cols = ['años', 'luz', 'vivas', 'N', 'A1', ...(dosTipos ? ['A2'] : []), ...(conNeutra ? ['sin ef.'] : []), 'F', 'D1', ...(dosTipos ? ['D2'] : []), 'muertes'];
+    anchos = cols.map((_, k) => (k === 0 ? 13 : 8));
+    console.log(fila(cols, anchos));
+    const ancho = (anios * diasPorAnio) / TRAMOS_EVOLUCION;
+    for (let k = 0; k < TRAMOS_EVOLUCION; k++) {
+      const desde = k * ancho, hasta = (k + 1) * ancho;
+      const porSemilla = resultados.map((r) => r.ms.filter((m) => m.dia > desde && m.dia <= hasta && m.N > 0)).filter((v) => v.length > 0);
+      const med = (g) => media(porSemilla.map((v) => media(v.map(g))));
+      const dep = media(porSemilla.map((v) => {
+        const orgDias = v.reduce((a, m) => a + m.nMedia * m.diasIntervalo, 0);
+        return orgDias > 0 ? (v.reduce((a, m) => a + m.muertesDepredacion, 0) / orgDias) * diasPorAnio : NaN;
+      }));
+      const todas = resultados.flatMap((r) => r.ms.filter((m) => m.dia > desde && m.dia <= hasta));
+      console.log(fila([`${f(desde / diasPorAnio)}–${f(hasta / diasPorAnio)}`, f(media(todas.map((m) => m.luz))), porSemilla.length, f(med((m) => m.N)),
+        f(med((m) => m.mediaA)), ...(dosTipos ? [f(med((m) => m.mediaA2))] : []), ...(conNeutra ? [f(med((m) => m.mediaNe))] : []),
+        f(med((m) => m.mediaF)), f(med((m) => m.mediaD)), ...(dosTipos ? [f(med((m) => m.mediaD2))] : []), f(dep)], anchos));
+    }
   }
 
   console.log('\n## Depredación y paz');
@@ -423,13 +579,16 @@ if (!isMainThread) {
       ...TIPOS.map((t) => `frac_${t}`), 'velocidad_media', 'capacidad_mediana', 'energia_media', 'umbral_parentesco_medio',
       'parejas_comestibles', 'nacimientos', 'muertes_inanicion', 'muertes_azar', 'muertes_depredacion',
       'encuentros', 'perdonados', 'repuestos', 'arranque_activo'];
+    // Con las opciones añadidas, columnas de más al final.
+    if (ampliado) cabecera.push('A2_media', 'D2_media', 'sin_efecto_media', 'preferencia_ataque1_media', 'corr_ataques', 'peleas_tipo2', 'muertes_tipo2', 'luz');
     const filas = [cabecera.join(';')];
     for (const s of semillas) {
       for (const m of muestras.get(s)) {
         filas.push([m.semilla, m.dia, num(m.anio), m.N, num(m.ocupacion), num(m.mediaA), num(m.mediaF), num(m.mediaD),
           num(m.sdA), num(m.sdF), num(m.sdD), ...m.tipos.map(num), num(m.vel), num(m.capMediana), num(m.energia), num(m.umbral),
           num(m.comestibles), m.nacimientos, m.muertesInanicion, m.muertesAzar, m.muertesDepredacion,
-          m.encuentros, m.perdonados, m.repuestos, m.arranque ? 1 : 0].join(';'));
+          m.encuentros, m.perdonados, m.repuestos, m.arranque ? 1 : 0,
+          ...(ampliado ? [num(m.mediaA2), num(m.mediaD2), num(m.mediaNe), num(m.mediaPref), num(m.corrAtaques), m.peleasTipo2, m.muertesTipo2, num(m.luz)] : [])].join(';'));
       }
     }
     writeFileSync(salida, filas.join('\n') + '\n');

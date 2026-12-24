@@ -3,6 +3,7 @@
 
 import { color } from './paletas.js';
 import { dibujarLineas } from './graficas/lineas.js';
+import { gananciaEnDia } from '../motor/mundo.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,6 +21,10 @@ export const ESCALAS_CAPACIDADES = {
   ataque: { nombre: 'Ataque', min: 0, max: 100, log: false, paleta: 'secuencial' },
   fotosintesis: { nombre: 'Fotosíntesis', min: 0, max: 100, log: false, paleta: 'secuencial' },
   defensa: { nombre: 'Defensa', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  ataque2: { nombre: 'Ataque 2', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  defensa2: { nombre: 'Defensa 2', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  neutra: { nombre: 'Característica sin efecto', min: 0, max: 100, log: false, paleta: 'secuencial' },
+  preferenciaAtaque1: { nombre: 'Preferencia por el ataque 1', min: 0, max: 1, log: false, paleta: 'secuencial' },
   umbralParentesco: { nombre: 'Umbral de parentesco', min: 0, max: 33, log: false, paleta: 'secuencial' },
 };
 
@@ -109,11 +114,14 @@ function pintarTrianguloDeColor(lienzo) {
  * Gancho de `actualizarLeyenda`: con el mapa RGB sustituye la escala por el triángulo
  * de color y devuelve true. Con cualquier otro, lo oculta y devuelve false.
  */
-export function leyendaRgb(escala) {
+export function leyendaRgb(escala, enMundo) {
   const lienzo = $('leyenda-triangulo');
   lienzo.hidden = !escala.rgb;
   if (!escala.rgb) return false;
-  $('leyenda-nombre').textContent = 'Ataque, fotosíntesis y defensa';
+  let nombre = 'Ataque, fotosíntesis y defensa';
+  if (enMundo && enMundo.tiposAtaque === 'dos') nombre += ' (rojo y azul suman los dos tipos)';
+  if (enMundo && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
+  $('leyenda-nombre').textContent = nombre;
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max', 'leyenda-categorias']) $(id).hidden = true;
   pintarTrianguloDeColor(lienzo);
   return true;
@@ -240,13 +248,19 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
   for (const id of IDS) $(id).hidden = !visibles.includes(id);
   if (apagado) return;
 
+  const medias = [
+    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
+    { nombre: 'Fotosíntesis', y: e('fotosintesisMedia'), color: COLOR_FOTOSINTESIS },
+    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA },
+  ];
+  if (enMundo.tiposAtaque === 'dos') {
+    medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
+    if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
+  }
+  if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
   dibujarLineas($('g-cap-medias'), {
     x,
-    series: [
-      { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
-      { nombre: 'Fotosíntesis', y: e('fotosintesisMedia'), color: COLOR_FOTOSINTESIS },
-      { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA },
-    ],
+    series: medias,
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
   dibujarLineas($('g-cap-muertes'), {
@@ -279,6 +293,11 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
 export function detalleCapacidades(datos, enMundo) {
   if (!datos || !enMundo || enMundo.capacidades === 'no') return '';
   let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
+  if (enMundo.tiposAtaque === 'dos') {
+    texto += ` · ataque 2 ${decimal(datos.ataque2)} · defensa 2 ${decimal(datos.defensa2)}`;
+    if (enMundo.eleccionAtaque === 'hereditaria') texto += ` · preferencia por el ataque 1 ${decimal(datos.preferenciaAtaque1, 2)}`;
+  }
+  if (enMundo.caracteristicaNeutra === 'si') texto += ` · característica sin efecto ${decimal(datos.neutra)}`;
   if (enMundo.parentesco === 'si') texto += ` · umbral de parentesco ${decimal(datos.umbralParentesco)}`;
   return texto;
 }
@@ -294,4 +313,15 @@ export function pintarArranque(data, enMundo) {
   }
   el.textContent = texto;
   el.hidden = !texto;
+  // Luz del día: solo si cambia con los años (va en su propio aviso, junto al del arranque).
+  let luz = $('m-luz');
+  if (!luz) {
+    luz = document.createElement('dd');
+    luz.id = 'm-luz';
+    luz.className = 'arranque';
+    el.after(luz);
+  }
+  const cambia = Boolean(enMundo && enMundo.aniosCambioLuz > 0 && Number.isFinite(data.t));
+  luz.textContent = cambia ? `Luz: ${decimal(gananciaEnDia(enMundo, Math.floor(data.t / enMundo.ciclosPorDia)), 2)}` : '';
+  luz.hidden = !cambia;
 }

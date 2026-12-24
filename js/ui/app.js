@@ -255,7 +255,7 @@ function pintarMapa() {
 function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
-  if (leyendaRgb(escala)) return;
+  if (leyendaRgb(escala, enMundo)) return;
   const categorica = Boolean(escala.categorias);
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;

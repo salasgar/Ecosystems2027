@@ -127,6 +127,78 @@ Escalares nuevos del registro, uno por día como los demás: `ataqueMedia`, `fot
 ese día en que no se atacó por parentesco) e `ingresoPresas` (por organismo y ciclo, como el
 resto del presupuesto de energía).
 
+### Ampliaciones: cinco opciones más
+
+Propuestas por Juan Luis el 2026-12-24, después de ver los primeros resultados. Todas están
+apagadas por defecto y, apagadas, el experimento da lo mismo que antes número a número (los
+informes de `resultados/` anteriores a ellas se repiten letra a letra). Se pueden combinar entre
+sí y con las variantes 1 y 2.
+
+**Combate al azar** (`combate = azar`; por defecto `determinista`). El ataque ya no lo gana
+quien tiene la cifra mayor. El atacante saca un número al azar, uniforme entre 0 y su ataque, y
+el atacado otro entre 0 y su defensa; **se lo come si el número del atacante es mayor**. Con
+ataque `A` y defensa `D′`, el atacante gana con probabilidad `A / (2·D′)` si `A ≤ D′` y
+`1 − D′ / (2·A)` si `A ≥ D′`: con cifras iguales, la mitad de las veces; con un ataque de 5
+contra una defensa de 30, una de cada doce. En la variante 1 se sortea igual y luego cada número
+se multiplica por la reserva de su dueño. Los dos números se sacan solo cuando el ataque llega a
+resolverse (había alguien en la casilla y no se le perdonó por parentesco): primero el del
+atacante, luego el del atacado.
+
+**Luz que cambia con los años** (`aniosCambioLuz` mayor que 0; por defecto 0). La energía por
+ciclo de luz vale `ganancia` hasta el año `inicioCambioLuz`, pasa **en línea recta** a
+`gananciaFinal` a lo largo de `aniosCambioLuz` años y se queda en ese valor. Cambia de un día
+para otro, no dentro de un día (se actualiza en el primer ciclo de cada día): el valor del día
+`d`, contado desde el principio de la simulación (`diaInicial` no cuenta), es
+
+```
+avance = (d / diasPorAnio − inicioCambioLuz) / aniosCambioLuz
+luz    = ganancia                                          si avance ≤ 0
+       = gananciaFinal                                     si avance ≥ 1
+       = ganancia + (gananciaFinal − ganancia) · avance    en otro caso
+```
+
+No depende de `capacidades`: vale para cualquier experimento. Es la función `gananciaEnDia(p, d)`
+de `js/motor/mundo.js`.
+
+**Dos tipos de ataque** (`tiposAtaque = dos`; por defecto `uno`). Las 100 unidades se reparten
+entre cinco cifras: ataque 1 (`ataque`), defensa 1 (`defensa`), ataque 2 (`ataque2`), defensa 2
+(`defensa2`) y fotosíntesis. La defensa 1 solo sirve contra el ataque 1 y la 2 contra el 2. Un
+organismo intenta atacar si alguno de sus dos ataques es mayor que 0. Cuando el ataque llega a
+resolverse (había alguien en la casilla y, mirado el parentesco, no se le perdonó), **se sortea
+el tipo**: el 1 con probabilidad `probAtaque1` (por defecto 2/3: el doble de veces que el 2) y,
+si no, el 2. Si le toca un tipo en el que su ataque vale 0, es una pelea perdida, no un intento
+que no cuenta. Con combate al azar, el tipo se sortea antes que los dos números de la pelea. Con el tipo 1 se compara su `ataque` con la `defensa` del otro;
+con el tipo 2, su `ataque2` con la `defensa2` del otro. Lo demás (parentesco, combate al azar,
+lo que se gana) es igual. Con un solo tipo, `ataque2` y `defensa2` valen 0 en todos.
+
+**El tipo de ataque lo decide un gen** (`eleccionAtaque = hereditaria`, solo con dos tipos; por
+defecto `fija`). Cada organismo lleva el gen `preferenciaAtaque1`, entre 0 y 1: es su propia
+probabilidad de usar el ataque 1. En la siembra se sortea uniforme entre 0 y 1; la cría hereda
+la del progenitor más `sigmaProbAtaque1 · N(0,1)` (por defecto 0,05), rebotando en 0 y en 1.
+`probAtaque1` deja de usarse. (Sin esta opción el gen no interviene en nada; cada organismo lo
+lleva igualmente, con el valor de `probAtaque1` del momento en que se le colocó.)
+
+**Característica sin efecto** (`caracteristicaNeutra = si`; por defecto `no`). Una cifra más,
+`neutra`, que entra en el reparto de las 100 unidades y no hace nada: ni da energía, ni ataca, ni
+defiende. Muta exactamente igual que las demás. Sirve de vara de medir: una cifra inútil no se
+queda en 0, porque la mutación la repone sin parar y la selección solo la recorta por lo que
+quita a las cifras útiles. **Si el ataque queda al mismo nivel que ella, es que el ataque se
+mantiene solo por mutación; si queda por encima, es que atacar da ventaja.** Sin ella, `neutra`
+vale 0 en todos.
+
+Con más cifras, la **mutación** sigue la misma regla: se elige al azar una pareja entre todas las
+cifras que haya (3 parejas con tres cifras, 6 con cuatro, 10 con cinco, 15 con seis) y se pasan
+`sigmaCapacidades · N(0,1)` unidades de una a la otra, con rebote. Cada cifra entra en 2 de cada
+`k` mutaciones si hay `k` cifras: con más cifras, cada una muta menos a menudo, así que los
+niveles no se pueden comparar sin más entre repartos con distinto número de cifras. Sin
+selección, la media de cada cifra sería 100 / `k`. La **siembra** sortea cada cifra nueva uniforme
+entre 0 y 100 (detrás de ataque y defensa, en el orden ataque 2, defensa 2, sin efecto) y repite
+el sorteo entero si entre todas pasan de 100; la fotosíntesis es siempre lo que falta hasta 100.
+
+Contabilidad añadida en `mundo.cont`: `peleasTipo2` (ataques resueltos con el tipo 2) y
+`muertesTipo2` (comidos por un ataque 2). Los ataques resueltos en total son
+`encuentros − perdonados`, y los del tipo 1, la diferencia.
+
 ### Parámetros nuevos
 
 | Parámetro | Por defecto | Qué es |
@@ -142,6 +214,15 @@ resto del presupuesto de energía).
 | `umbralParentescoInicialMin/Max` | 0 y 33 | rango del umbral en la siembra |
 | `poblacionArranque` | 0 | población que mantiene la fase de arranque (0 = sin arranque) |
 | `diasEstablesArranque` | 30 | días seguidos sin reponer para dar el arranque por acabado |
+| `combate` | `determinista` | `azar`: el ataque se resuelve con un sorteo |
+| `aniosCambioLuz` | 0 | años que dura el cambio de luz (0 = la luz no cambia) |
+| `inicioCambioLuz` | 0 | año en que empieza el cambio |
+| `gananciaFinal` | 2,4 | energía por ciclo de luz al acabar el cambio |
+| `tiposAtaque` | `uno` | `dos`: dos ataques, cada uno con su defensa |
+| `probAtaque1` | 2/3 | probabilidad de usar el ataque 1, igual para todos |
+| `eleccionAtaque` | `fija` | `hereditaria`: esa probabilidad es un gen de cada organismo |
+| `sigmaProbAtaque1` | 0,05 | desviación de la mutación de ese gen |
+| `caracteristicaNeutra` | `no` | `si`: una cifra más en el reparto, sin efecto |
 
 ### Decisiones
 
@@ -158,6 +239,11 @@ resto del presupuesto de energía).
 | Parentesco = bits distintos de una cadena de 32 bits; un bit cambia en cada nacimiento | Nota de 2009; los 32 bits, Claude | Así el grado coincide con el del parentesco civil entre parientes cercanos |
 | «Población estable» = 30 días seguidos sin reponer; se comprueba una vez al día | Claude, revisable | Mismo criterio diario que la reposición del experimento 4; los sembrados aguantan hasta 4 días sin comer, y 30 lo supera de sobra |
 | En la variante 1 el ataque y la defensa se comparan sin `E₀` (se simplifica) | Claude | `A·E/E₀ > D′·E′/E₀` equivale a `A·E > D′·E′` |
+| Combate al azar, luz que cambia, dos tipos de ataque (el 1 el doble de veces), gen que elige el tipo y característica sin efecto | Juan Luis, 2026-12-24 | Son las cinco pruebas que propuso tras ver los primeros resultados |
+| La luz cambia en línea recta entre dos valores, con un año de inicio y una duración | Claude, revisable | Lo más sencillo que permite subir y bajar; el ritmo se elige con la duración |
+| El tipo de ataque se sortea cuando el ataque llega a resolverse, no antes | Claude | Así el sorteo no depende de si la casilla estaba vacía |
+| La preferencia por el ataque 1 se siembra uniforme entre 0 y 1 y muta con σ = 0,05 | Claude, revisable | Sin sesgo de partida; es un parámetro |
+| Con más cifras, la mutación elige una pareja al azar entre todas | Claude, revisable | Es la misma regla de siempre; todas las cifras quedan en igualdad de condiciones, que es lo que hace falta para comparar el ataque con la cifra sin efecto |
 | Base sin estaciones (`inclinacion = 0`) y solo errantes | Claude, revisable | Que lo único que actúe sea el reparto; con estaciones es una variante a un `clave=valor` |
 
 ## Cómo repetirlo

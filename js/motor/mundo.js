@@ -25,6 +25,9 @@ export const CAMPOS_REALES = [
   'ataque', 'fotosintesis', 'defensa', // genes: reparto de 100 unidades (ver capacidades.js)
   'parentesco',        // gen: cadena de 32 bits, guardada como entero sin signo
   'umbralParentesco',  // gen: no ataca a quien tenga un grado de parentesco menor que este
+  'ataque2', 'defensa2', // genes: el segundo tipo de ataque y su defensa (0 si solo hay un tipo)
+  'neutra',            // gen: característica sin efecto que entra en el reparto (0 si no la hay)
+  'preferenciaAtaque1', // gen: probabilidad de usar el ataque 1 (solo con eleccionAtaque = hereditaria)
 ];
 
 /**
@@ -65,6 +68,8 @@ export function contabilidadVacia() {
     ingresoPresas: 0,      // energía ganada comiendo
     repuestos: 0,          // organismos añadidos por la reposición del arranque
     energiaRepuestos: 0,   // la energía con la que entraron
+    peleasTipo2: 0,        // ataques resueltos con el ataque 2 (solo con dos tipos de ataque)
+    muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
   };
 }
 
@@ -181,7 +186,12 @@ export function colocar(mundo, fila, col, genes, energia) {
   // Capacidades: sin datos, una planta pura (0, 100, 0) que no respeta a nadie.
   mundo.ataque[i] = genes.ataque ?? 0;
   mundo.defensa[i] = genes.defensa ?? 0;
-  mundo.fotosintesis[i] = Math.max(0, TOTAL_CAPACIDADES - mundo.ataque[i] - mundo.defensa[i]);
+  mundo.ataque2[i] = genes.ataque2 ?? 0;
+  mundo.defensa2[i] = genes.defensa2 ?? 0;
+  mundo.neutra[i] = genes.neutra ?? 0;
+  mundo.fotosintesis[i] = Math.max(0, TOTAL_CAPACIDADES - mundo.ataque[i] - mundo.defensa[i]
+    - mundo.ataque2[i] - mundo.defensa2[i] - mundo.neutra[i]);
+  mundo.preferenciaAtaque1[i] = genes.preferenciaAtaque1 ?? mundo.p.probAtaque1;
   mundo.parentesco[i] = (genes.parentesco ?? 0) >>> 0;
   mundo.umbralParentesco[i] = genes.umbralParentesco ?? 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
@@ -281,6 +291,7 @@ export function genesAlAzar(mundo) {
       genes.parentesco = Math.floor(uniforme(s) * 4294967296);
       genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
     }
+    if (p.tiposAtaque === 'dos' && p.eleccionAtaque === 'hereditaria') genes.preferenciaAtaque1 = uniforme(s);
   }
   return genes;
 }
@@ -372,8 +383,16 @@ export function comprobarInvariantes(mundo) {
       const a = mundo.ataque[i];
       const fo = mundo.fotosintesis[i];
       const d = mundo.defensa[i];
-      if (a < 0 || fo < 0 || d < 0) fallos.push(`organismo ${i}: capacidad negativa (${a}, ${fo}, ${d})`);
-      if (Math.abs(a + fo + d - TOTAL_CAPACIDADES) > 1e-9) fallos.push(`organismo ${i}: sus capacidades suman ${a + fo + d}`);
+      const a2 = mundo.ataque2[i];
+      const d2 = mundo.defensa2[i];
+      const ne = mundo.neutra[i];
+      if (a < 0 || fo < 0 || d < 0 || a2 < 0 || d2 < 0 || ne < 0) fallos.push(`organismo ${i}: capacidad negativa (${a}, ${fo}, ${d}, ${a2}, ${d2}, ${ne})`);
+      const suma = a + fo + d + a2 + d2 + ne;
+      if (Math.abs(suma - TOTAL_CAPACIDADES) > 1e-9) fallos.push(`organismo ${i}: sus capacidades suman ${suma}`);
+      if (mundo.p.tiposAtaque !== 'dos' && (a2 !== 0 || d2 !== 0)) fallos.push(`organismo ${i}: tiene ataque 2 o defensa 2 con un solo tipo de ataque`);
+      if (mundo.p.caracteristicaNeutra !== 'si' && ne !== 0) fallos.push(`organismo ${i}: tiene característica sin efecto y no está activada`);
+      const pr = mundo.preferenciaAtaque1[i];
+      if (pr < 0 || pr > 1) fallos.push(`organismo ${i}: preferencia por el ataque 1 fuera de [0, 1] (${pr})`);
     }
   }
   return fallos;
@@ -401,9 +420,25 @@ export function cambiarParametros(mundo, cambios, definiciones) {
   return { aplicados, requierenReinicio };
 }
 
+/**
+ * Energía por ciclo de luz que corresponde al día `dia` (contado desde el
+ * principio de la simulación). Sin cambio de luz (`aniosCambioLuz` = 0) es
+ * siempre `ganancia`. Con él, vale `ganancia` hasta el año `inicioCambioLuz`,
+ * pasa en línea recta a `gananciaFinal` durante `aniosCambioLuz` años y se queda
+ * ahí. Cambia de día en día, no dentro de un día.
+ */
+export function gananciaEnDia(p, dia) {
+  if (!(p.aniosCambioLuz > 0)) return p.ganancia;
+  const avance = (dia / p.diasPorAnio - p.inicioCambioLuz) / p.aniosCambioLuz;
+  if (avance <= 0) return p.ganancia;
+  if (avance >= 1) return p.gananciaFinal;
+  return p.ganancia + (p.gananciaFinal - p.ganancia) * avance;
+}
+
 /** Magnitudes que se pueden pintar en el mapa. */
 export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie',
-  'ataque', 'fotosintesis', 'defensa', 'umbralParentesco'];
+  'ataque', 'fotosintesis', 'defensa', 'umbralParentesco',
+  'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1'];
 
 /**
  * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
@@ -436,6 +471,8 @@ export function organismoEn(mundo, celda) {
     especie: mundo.especie[i], rumbo: mundo.rumbo[i], fidelidad: mundo.fidelidad[i],
     ataque: mundo.ataque[i], fotosintesis: mundo.fotosintesis[i], defensa: mundo.defensa[i],
     parentesco: mundo.parentesco[i], umbralParentesco: mundo.umbralParentesco[i],
+    ataque2: mundo.ataque2[i], defensa2: mundo.defensa2[i], neutra: mundo.neutra[i],
+    preferenciaAtaque1: mundo.preferenciaAtaque1[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
   };

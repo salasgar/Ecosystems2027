@@ -2,6 +2,7 @@
 // series de memoria acotada. Sin DOM.
 
 import { avanzar } from './ciclo.js';
+import { gananciaEnDia } from './mundo.js';
 import { SerieDiezmada, SerieReciente } from './serie.js';
 
 /** Número de intervalos de los histogramas de genes. */
@@ -50,6 +51,12 @@ export const ESCALARES = [
   'perdonados',            // fracción de los encuentros en que no se atacó por parentesco
   'ingresoPresas',         // energía ganada comiendo, por organismo y ciclo
   'repuestos',             // organismos añadidos ese día por la reposición del arranque
+  // Opciones del experimento 6 (dos tipos de ataque, característica sin efecto, luz que cambia):
+  'ataque2Media', 'defensa2Media', // medias del segundo tipo de ataque y de su defensa
+  'neutraMedia',           // media de la característica sin efecto
+  'preferenciaAtaque1Media', // media del gen de preferencia por el ataque 1
+  'muertesTipo2',          // de los comidos ese día, los que cayeron por un ataque 2
+  'gananciaDia',           // energía por ciclo de luz ese día (cambia si hay cambio de luz)
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -160,6 +167,7 @@ export class Registro {
     const velEsp = [0, 0, 0];
     let sumaFidelidad = 0;
     let sumaAtaque = 0, sumaFoto = 0, sumaDefensa = 0, sumaUmbralPar = 0;
+    let sumaAtaque2 = 0, sumaDefensa2 = 0, sumaNeutra = 0, sumaPreferencia = 0;
     const arrays = GENES.map((g) => mundo[g.clave]);
     for (let i = 0; i < N; i++) {
       for (let k = 0; k < GENES.length; k++) {
@@ -186,6 +194,10 @@ export class Registro {
       sumaFoto += mundo.fotosintesis[i];
       sumaDefensa += mundo.defensa[i];
       sumaUmbralPar += mundo.umbralParentesco[i];
+      sumaAtaque2 += mundo.ataque2[i];
+      sumaDefensa2 += mundo.defensa2[i];
+      sumaNeutra += mundo.neutra[i];
+      sumaPreferencia += mundo.preferenciaAtaque1[i];
       sumaLlenado += mundo.energia[i] / C;
       sumaFila += mundo.fila[i];
       sumaDespl += mundo.y[i] - mundo.yRef[i];
@@ -251,6 +263,12 @@ export class Registro {
     esc[IDX.perdonados] = encuentros > 0 ? (c.perdonados - a.perdonados) / encuentros : NaN;
     esc[IDX.ingresoPresas] = porPaso('ingresoPresas');
     esc[IDX.repuestos] = c.repuestos - a.repuestos;
+    esc[IDX.ataque2Media] = sinPoblacion * (sumaAtaque2 / N);
+    esc[IDX.defensa2Media] = sinPoblacion * (sumaDefensa2 / N);
+    esc[IDX.neutraMedia] = sinPoblacion * (sumaNeutra / N);
+    esc[IDX.preferenciaAtaque1Media] = sinPoblacion * (sumaPreferencia / N);
+    esc[IDX.muertesTipo2] = c.muertesTipo2 - a.muertesTipo2;
+    esc[IDX.gananciaDia] = gananciaEnDia(mundo.p, Math.floor(mundo.t / mundo.p.ciclosPorDia));
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 

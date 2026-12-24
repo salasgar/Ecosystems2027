@@ -19,7 +19,7 @@
 // en que nacen.
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
-import { reponerArranque } from './mundo.js';
+import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia } from './mundo.js';
 
@@ -73,12 +73,15 @@ export function avanzar(mundo, nCiclos) {
   const alMorir = mundo.alMorir || null;
   // Ataque, fotosíntesis y defensa (experimento 6).
   const { ataque, fotosintesis, defensa, parentesco, umbralParentesco } = mundo;
+  const { ataque2, defensa2, neutra, preferenciaAtaque1 } = mundo;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
-  const g = p.ganancia;
+  // La luz puede cambiar con los años (aniosCambioLuz > 0): entonces se recalcula cada día.
+  const luzCambia = p.aniosCambioLuz > 0;
+  let g = luzCambia ? gananciaEnDia(p, Math.floor(mundo.t / p.ciclosPorDia)) : p.ganancia;
   const porElevacion = p.modoLuz === 'elevacion';
-  const gElev = (g * Math.PI) / 2;
+  let gElev = (g * Math.PI) / 2;
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -95,6 +98,8 @@ export function avanzar(mundo, nCiclos) {
   const capProporcional = p.capacidades === 'proporcionales';
   const umbralAtaque = p.frecuenciaAtaque * 536870912; // de 2^29: se compara con 29 bits del sorteo
   const porReserva = 0.01 / p.reservaReferencia;
+  const dosTipos = hayCap && p.tiposAtaque === 'dos';
+  const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
   const p8 = 8 * p.mortalidad;
   const mitad = n / 2;
   const dosPiSobreN = DOS_PI / n;
@@ -122,6 +127,10 @@ export function avanzar(mundo, nCiclos) {
     const dia = Math.floor(t / D);
     if (dia !== mundo.diaVisto) {
       alEmpezarDia(mundo, dia);
+      if (luzCambia) {
+        g = gananciaEnDia(p, dia);
+        gElev = (g * Math.PI) / 2;
+      }
       if (mundo.arranque.activo) {
         // Fase de arranque: se completa la población con organismos al azar.
         // El mundo tiene que estar al día: los repuestos nacen en este ciclo.
@@ -308,7 +317,7 @@ export function avanzar(mundo, nCiclos) {
         // 6b. Ataque. Con probabilidad `frecuenciaAtaque` prueba una de las 8 casillas
         // vecinas; si hay alguien, no es un pariente al que respete y su ataque
         // supera la defensa del otro, se lo come (capacidades.js, intentarAtaque).
-        if (hayCap && ataque[i] > 0) {
+        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0))) {
           tt = (((ra + rb) | 0) + rd) | 0;
           rd = (rd + 1) | 0;
           ra = rb ^ (rb >>> 9);
@@ -317,7 +326,13 @@ export function avanzar(mundo, nCiclos) {
           rc = (rc + tt) | 0;
           if ((tt >>> 3) < umbralAtaque) {
             mundo.nMuertosCiclo = nMuertos;
-            E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t);
+            if (azarEnAtaque) {
+              est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+              E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
+              ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            } else {
+              E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
+            }
             nMuertos = mundo.nMuertosCiclo;
           }
         }
@@ -380,6 +395,8 @@ export function avanzar(mundo, nCiclos) {
                 } else {
                   ataque[j] = ataque[i]; fotosintesis[j] = fotosintesis[i]; defensa[j] = defensa[i];
                   parentesco[j] = parentesco[i]; umbralParentesco[j] = umbralParentesco[i];
+                  ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
+                  preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
@@ -445,6 +462,8 @@ export function avanzar(mundo, nCiclos) {
         if (vida !== null) vida.copyWithin(4 * hueco, 4 * u, 4 * u + 4);
         ataque[hueco] = ataque[u]; fotosintesis[hueco] = fotosintesis[u]; defensa[hueco] = defensa[u];
         parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
+        ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
+        preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         rejilla[celda[hueco]] = hueco;
         N--;
       }

@@ -9,15 +9,15 @@ export const LADO_TRIANGULO = 40;
 /**
  * Como `campo`, pero admite el modo 'rgb': cada casilla ocupada lleva un solo número
  * con los tres colores empaquetados, rojo·65536 + verde·256 + azul (cabe exacto en un
- * Float32). Rojo = ataque, verde = fotosíntesis, azul = defensa, de 0 a 100 → 0 a 255.
+ * Float32). Rojo = ataque (los dos tipos, sumados), verde = fotosíntesis, azul = defensa (ídem), de 0 a 100 → 0 a 255.
  */
 export function campoConRgb(mundo, modo, salida) {
   if (modo !== 'rgb') return campo(mundo, modo, salida);
-  const { N, celda, ataque, fotosintesis, defensa } = mundo;
+  const { N, celda, ataque, fotosintesis, defensa, ataque2, defensa2 } = mundo;
   salida.fill(NaN);
   const aByte = (v) => Math.max(0, Math.min(255, Math.round((v * 255) / 100)));
   for (let i = 0; i < N; i++) {
-    salida[celda[i]] = aByte(ataque[i]) * 65536 + aByte(fotosintesis[i]) * 256 + aByte(defensa[i]);
+    salida[celda[i]] = aByte(ataque[i] + ataque2[i]) * 65536 + aByte(fotosintesis[i]) * 256 + aByte(defensa[i] + defensa2[i]);
   }
   return salida;
 }
@@ -33,6 +33,6 @@ export function histogramaTriangulo(mundo) {
   const N = mundo.N;
   if (N === 0) return { lado: L, datos };
   const bin = (v) => Math.max(0, Math.min(L - 1, Math.floor((v * L) / 100)));
-  for (let i = 0; i < N; i++) datos[bin(mundo.ataque[i]) * L + bin(mundo.defensa[i])] += 1 / N;
+  for (let i = 0; i < N; i++) datos[bin(mundo.ataque[i] + mundo.ataque2[i]) * L + bin(mundo.defensa[i] + mundo.defensa2[i])] += 1 / N;
   return { lado: L, datos };
 }
