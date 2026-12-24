@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-24 · Sesiones previas: al menos 5
+Actualizado: 2026-12-24 (tarde) · Sesiones previas: al menos 6
 
 ## Objetivo
 
@@ -12,40 +12,39 @@ que lleva el lanzador. Las ideas de experimentos futuros están en `experimentos
 
 ## Estado actual
 
-**En `main` y en GitHub** (último commit `7c15ac7`, del 2026-12-24):
-- Experimentos 1-3, la interfaz y los testigos de linaje (`fc3ee28`).
-- El PR #1 de la interfaz, fusionado el 2026-12-24 (`2ba0041` y `96f200a`): experimento cargado,
-  altura del mapa, paradas y extinciones, y la opción de ver el mapa sin día ni noche.
-- **`experimentos/IDEAS.md`** (2026-12-24): todas las ideas de experimentos que había repartidas.
-  Reúne la nota de las barreras, el experimento 4, las preguntas abiertas de `HALLAZGOS.md`, el
-  documento de 2015 de `~/Documents/git/Archivos-de-Ecosistems/` y unas 60 notas de 2003-2015
-  de la carpeta antigua del proyecto en iCloud. Están ordenadas por temas, con su origen y con
-  marcas de lo que ya está hecho o tiene relación con algo hecho. Se enlaza desde
-  `experimentos/README.md`.
-- La nota original de las barreras (`notas/Barreras geográficas/`), los parámetros de
-  «Ventaja de la velocidad» (`notas/Ventaja de la velocidad/`, sin nota escrita) y este
-  traspaso.
+**`main`** (local, **4 commits por delante de `origin/main`, sin subir**):
+- Experimento 3, fidelidad por latitud (`6ccfe92`, ficha, hallazgo 22 y scripts). El CSV de
+  1,9 MB se sacó de git (`1d124e7`): se regenera con `latitud/fidelidad-por-latitud.mjs`, y está en
+  `.git/info/exclude`.
+- Las notas que no son experimentos, `Barreras geográficas/` y `Ventaja de la velocidad/`, se
+  movieron a **`notas/`** en la raíz (`93d5797`), porque `tests/experimentos.test.js` trata cada
+  carpeta de `experimentos/` como un experimento. Con eso `npm test` en `main` da 130 de 130.
+- `5c4e3ac`, de otra sesión: pregunta abierta sobre heredar el rumbo.
+- Lo ya subido: experimentos 1-3, la interfaz y los testigos de linaje, el PR #1 y
+  `experimentos/IDEAS.md`.
 
-**Trabajo suelto, sin commitear o sin fusionar:**
-1. **Experimento 4**, en la rama `experimento-4` (worktree `.claude/worktrees/experimento-4/`).
-   Tiene 5 commits sobre `main`, sin fusionar ni subir. El último, `a2e286f`, trae la reposición
-   en el arranque, el barrido con semillas 101-106, las semillas del experimento 201-240 y el modo
-   de color «Cadena trófica». **Sin commitear** quedan la ficha `EXPERIMENTO.md` con los resultados
-   y la carpeta `resultados/experimento/` (5,1 MB, con siete `.csv.gz`). Resultado: en 40 parejas
-   × 50 años **ninguna rama se queda sin herbívoros**, con o sin carnívoros (McNemar, p = 1). La
-   hipótesis no se puede probar con esta configuración, porque el sistema sin carnívoros ya es
-   estable con luz uniforme. La ficha dice «falta decidir cómo seguir». La fase 5 (robustez, con
-   estaciones y otros niveles de luz) está sin hacer.
-2. **Rama `testigos-con-coste`** (worktree `.claude/worktrees/testigos-con-coste/`, árbol limpio).
-   Tiene 2 commits sobre `main` (`5650c6b` y `d45101d`, del 2026-12-09, hechos con Fable). Hay un
-   gen testigo por cada gen, que paga los mismos costes sin hacer nada. El parámetro `costeTestigos`
-   vale `'si'` por defecto. El formato `.eco` pasa a la versión 2. Hay herramientas y resultados
-   por latitud. Está sin fusionar ni subir.
-3. **Experimento 3, fidelidad por latitud**, sin commitear en el árbol principal:
-   `experimentos/03-herencia-del-rumbo/EXPERIMENTO.md` (47 líneas nuevas),
-   `experimentos/HALLAZGOS.md` (hallazgo 22 nuevo, «sin estaciones, la fidelidad baja», que
-   renumera el 22-23 a 23-24) y la carpeta `experimentos/03-herencia-del-rumbo/latitud/` (archivos
-   del 2026-12-09, con un CSV de 1,9 MB).
+**Ramas** (worktrees en `.claude/worktrees/`):
+1. **`experimento-4`**: hecha. Fichas y resultados commiteados (`3b58221`, con los `.csv.gz`),
+   `main` fusionado dentro (`c8a2d57`) con un conflicto resuelto en `js/ui/app.js`, y 157 de 157
+   tests. Sin subir ni fusionar en `main`. La fase 5 (robustez, con estaciones y otros niveles de
+   luz) está sin hacer, y la ficha dice «falta decidir cómo seguir».
+2. **`testigos-con-coste`**: **pendiente de fusionar `main` dentro; es la tarea de esta sesión.**
+   Tiene 2 commits (`5650c6b`, `d45101d`, del 2026-12-09, hechos con Fable) y a `main` le
+   faltan 18 de los suyos. Un gen testigo por cada gen, que paga los mismos costes sin hacer
+   nada; `costeTestigos = 'si'` por defecto; el `.eco` pasa a la versión 2; herramientas y
+   resultados por latitud. **El 2026-12-24 se intentó la fusión y se abortó** (árbol limpio, sin
+   fusión en curso): 16 conflictos en 7 archivos (`ESPECIFICACION.md`, `index.html`,
+   `js/motor/{ciclo,estadisticas,mundo,parametros}.js`, `js/ui/app.js`). No son choques de texto:
+   la rama nació antes de las especies y del rumbo.
+   - `main` tiene un solo gen `testigo` (velocidad) y los campos `especie`, `rumbo`, `pasoX`,
+     `pasoY`, `fidelidad`, más las estadísticas por especie.
+   - La rama sustituye `testigo` por `testigoVel`, `testigoCap`, `testigoUmbral`,
+     `testigoReserva`, con `gastoTestigo`, `kv3Testigo`, `pesoTestigo`.
+   - Hay que decidir si la fidelidad al rumbo también lleva testigo y con qué coste; cómo se
+     nombran los campos; cómo quedan `MODOS_DE_CAMPO`, el `.eco` v2 con los campos de especie y
+     el orden de los índices de estadísticas (las de especie «van al final para no mover los
+     índices»).
+3. **`barreras`**: es del reparto ECO (ver abajo); **no se fusiona** hasta que el reparto lo diga.
 
 **Barreras geográficas: el reparto ECO**, en `reparto/` (no se comitea, está en
 `.git/info/exclude`). El tablón es `reparto/_ESTADO.md` y la ficha `reparto/proyecto.md`. El
@@ -57,25 +56,21 @@ lanzador lo tiene dado de alta. El código va en la rama `barreras` (worktree
 
 ## Siguiente paso
 
-Ordenar lo suelto, punto por punto y **preguntándole a Juan Luis antes de cada fusión** (en este
-proyecto no se fusiona ni se sube sin que lo pida):
+**Fusionar `main` en `testigos-con-coste`**, en una sesión con ALTO (Opus 5.5 · Alto): es una
+fusión de diseño en el núcleo del motor. Antes de tocar nada, mirar `git status` y los worktrees
+(hay varias sesiones en el árbol principal) y trabajar en el worktree de la rama.
+1. Releer los dos lados: `git diff main...testigos-con-coste` y `tests/testigos.test.js`.
+2. Proponerle a Juan Luis las decisiones de diseño de arriba **antes** de resolver los conflictos
+   (la fusión no se commitea sin su visto bueno; en este proyecto no se fusiona ni se sube sin que
+   lo pida).
+3. Con la fusión hecha: `npm test` en verde y, sobre todo, `tests/replicabilidad.test.js`. Con
+   `costeTestigos = 'si'` por defecto el modelo cambia: hay que comprobar si los experimentos 1-3
+   siguen dando lo mismo, y si no, decidirlo con él (¿`'no'` por defecto en los experimentos?).
+4. Después, con él: lo que se sube a GitHub (`main` y las ramas, nada está subido desde `7c15ac7`),
+   y la siguiente línea de experimentos (fase 5 del experimento 4, el experimento de las barreras
+   o algo de `experimentos/IDEAS.md`); eso último también es ALTO.
 
-1. **Experimento 4.** Commitear en la rama `experimento-4` la ficha y `resultados/experimento/`.
-   Antes, preguntarle si quiere los `.csv.gz` en git (5 MB) o solo los resúmenes.
-2. **Experimento 3, latitud.** Averiguar de qué sesión es (todo es del 2026-12-09) y commitearlo
-   en `main` con rutas explícitas. Antes, preguntarle por el CSV de 1,9 MB.
-3. **Fusiones.** Proponerle el orden y fusionar lo que diga:
-   - A `experimento-4` le faltan 7 commits de `main` (a 2026-12-24). Es probable que choque en
-     `js/ui/` con el PR #1 y en los cuatro `parametros.json`.
-   - A `testigos-con-coste` le faltan 13. Además cambia el modelo por defecto: hay que comprobar
-     con `tests/replicabilidad.test.js` si los experimentos 1-3 siguen dando lo mismo.
-   - `barreras` **no**: es del reparto, y se fusiona cuando el reparto lo diga.
-   - En cada fusión, `npm test` en verde.
-4. Después, decidir con él la siguiente línea de experimentos: la fase 5 del experimento 4, el
-   experimento de las barreras (tarea 04 del reparto) o algo de `experimentos/IDEAS.md`.
-
-Banda de modelo para retomar: MEDIO (Sonnet 5.5, esfuerzo Medio). Ordenar y fusionar con tests
-es trabajo bien especificado. Para el punto 4, decidir la línea de experimentos, sube a ALTO.
+Banda de modelo para retomar: ALTO (Opus 5.5 · Alto).
 
 ## Decisiones tomadas
 
