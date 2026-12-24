@@ -13,8 +13,9 @@ está hecho en un reparto y cuyo experimento falta diseñar. Ahora toca **llevar
 
 ## Estado actual
 
-**`main`** está subido a GitHub hasta `5c4e3ac` (2026-12-24); `npm test` da 130 de 130. Lo del
-2026-12-24:
+**`main`** tiene ya el experimento 4: `experimento-4` se fusionó el 2026-12-24 (`b34fa5f`), sin
+conflictos, y `npm test` da 157 de 157, con la replicabilidad de los experimentos 1-3 en verde.
+GitHub va hasta `4f4b5b6`; la fusión no está subida. Lo demás del 2026-12-24:
 - Experimento 3, fidelidad por latitud (`6ccfe92`: ficha, hallazgo 22 y scripts). El CSV de
   1,9 MB se sacó de git (`1d124e7`) y se regenera con `latitud/fidelidad-por-latitud.mjs`; sigue
   en el historial de GitHub dentro de `6ccfe92`.
@@ -23,14 +24,11 @@ está hecho en un reparto y cuyo experimento falta diseñar. Ahora toca **llevar
   `experimentos/` como un experimento.
 - La pregunta abierta «¿Por qué heredar el rumbo ayuda?» recoge lo medido sin estaciones, igual
   en `HALLAZGOS.md` y en su copia de `IDEAS.md` (`5c4e3ac`).
-- Después de `5c4e3ac` solo hay commits del traspaso.
 
 **Ramas** (worktrees en `.claude/worktrees/`; en GitHub solo están `main` y `experimento-4`):
-1. **`experimento-4`**: hecha y **subida a GitHub** (`origin/experimento-4`, 2026-12-24).
-   Resultados commiteados (`3b58221`, con los `.csv.gz`), `main` fusionado dentro (`c8a2d57`) y
-   157 de 157 tests. Solo le faltan de `main` commits de documentación. **Entra en `main` sin
-   conflictos** (probado con `git merge-tree`). La fase 5 (robustez, con estaciones y otros niveles
-   de luz) está sin hacer, y la ficha dice «falta decidir cómo seguir».
+1. **`experimento-4`**: **fusionada en `main`** (`b34fa5f`) y subida a GitHub como rama
+   (`origin/experimento-4`). La fase 5 (robustez, con estaciones y otros niveles de luz) está sin
+   hacer, y la ficha dice «falta decidir cómo seguir».
 2. **`experimento-6`**: hecha el 2026-12-24 con Fable (`04d0687`), sin subir ni fusionar.
    - El mecanismo es `capacidades`, apagado por defecto: con él apagado, los experimentos 1-3
      dan lo mismo número a número. Tiene una variante con proporciones de la reserva y otra con
@@ -42,7 +40,7 @@ está hecho en un reparto y cuyo experimento falta diseñar. Ahora toca **llevar
    - Pendiente de Juan Luis: qué freno ponerle a la variante 1, que crece sin techo.
    - Con el mecanismo apagado, uno de los cuatro casos de `herramientas/rendimiento.mjs` va un
      7 % más lento, y no se sabe por qué.
-   - **Encima de `main` + `experimento-4` choca en 9 archivos**:
+   - **Con `main` (que ya lleva el experimento 4) choca en 9 archivos**:
      - los `parametros.json` de los experimentos 1-3;
      - `index.html` y `js/ui/mapa.js`;
      - `js/motor/{ciclo,mundo,parametros,serializar}.js`.
@@ -84,13 +82,13 @@ código va en la rama `barreras` (worktree `.claude/worktrees/barreras/`).
 Juan Luis decidió el 2026-12-24 este orden: **primero llevar `experimento-4` y `experimento-6` a
 `main`, y después adaptar `testigos-con-coste` una sola vez al motor final.** Antes de tocar
 nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol principal.
-1. **Fusionar `experimento-4` en `main`.** Entra sin conflictos. `npm test` en verde, sobre todo
-   `tests/replicabilidad.test.js`.
-2. **Fusionar `experimento-6`**. Mejor primero `main` dentro de `experimento-6`, en su worktree,
+1. ~~Fusionar `experimento-4` en `main`~~: hecho el 2026-12-24 (`b34fa5f`).
+2. **Fusionar `experimento-6`** (es lo siguiente). Mejor primero `main` dentro de `experimento-6`, en su worktree,
    y luego llevarla a `main`.
    - Antes de resolver los 9 conflictos, proponerle a Juan Luis qué se hace con las dos fases de
      arranque.
-   - Después, `npm test` (con los 51 de capacidades) y la replicabilidad de los experimentos 1-4.
+   - Después, `npm test` (con los 51 de capacidades) y `tests/replicabilidad.test.js`, que
+     cubre los experimentos 1-3.
 3. **Fusionar `main` en `testigos-con-coste`**, proponiéndole antes las decisiones de diseño que
    hay arriba. Con la fusión hecha, comprobar si los experimentos 1-4 y 6 siguen dando lo mismo
    con `costeTestigos = 'si'`; si no, decidirlo con él (¿`'no'` por defecto en los experimentos?).
@@ -98,8 +96,8 @@ nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol princ
 5. Después, con él: la tarea 04 del reparto (experimento 5, barreras), la fase 5 del experimento
    4, el freno de la variante 1 del experimento 6, o algo de `experimentos/IDEAS.md`.
 
-Banda de modelo para retomar: ALTO (Opus 5.5 · Alto). El paso 1 es mecánico, pero los pasos 2 y
-3 son fusiones de diseño en el núcleo del motor.
+Banda de modelo para retomar: ALTO (Opus 5.5 · Alto). Los pasos 2 y 3 son fusiones de diseño en
+el núcleo del motor.
 
 ## Decisiones tomadas
 
