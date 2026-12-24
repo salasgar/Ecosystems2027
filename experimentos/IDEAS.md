@@ -1,0 +1,598 @@
+# Ideas para experimentos
+
+Experimentos posibles que todavía no se han hecho. Están reunidos aquí desde las notas que había
+repartidas por los repositorios y por la carpeta antigua del proyecto en iCloud (recopilado el
+2026-12-24). Cada idea dice de dónde sale.
+
+Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
+[README.md](README.md)) y se marca aquí con un enlace a ella.
+
+**Leyenda:** ✅ ya está en Ecosystems2027 · 🔧 en marcha · 🔗 tiene relación con algo ya hecho.
+
+## Ideas en marcha
+
+### 🔧 Barreras geográficas
+
+*Nota del 2026-12-09, en [Barreras geográficas/Barreras geográficas.txt](<Barreras geográficas/Barreras geográficas.txt>).*
+
+> Introduzcamos otro elemento más: las barreras geográficas. Quiero poder pintar en el ecosistema
+> ciertas casillas, que serían casillas prohibidas a las que no se puede ir. Las pintaría con el
+> ratón, como si fuera una herramienta de dibujo (seleccionaría un grosor y si quiero trazar una
+> línea recta o dibujar a mano alzada).
+> La pregunta que trato de investigar es: si divido el ecosistema en regiones semiaisladas, ¿se
+> vuelve el ecosistema más estable o más inestable? ¿favorecen las barreras geográficas la deriva
+> genética?
+
+Estado: la herramienta se está haciendo en el reparto ECO ([../reparto/proyecto.md](../reparto/proyecto.md),
+tareas 01-04). La tarea 04 es el diseño del experimento. La idea ya aparecía en 2006 con más
+variantes (ver [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales)).
+
+### 🔧 Plantas, herbívoros y carnívoros (experimento 4)
+
+*Hipótesis recogida en [../traspaso-ecosystems2027.md](../traspaso-ecosystems2027.md).*
+
+«Un ecosistema con carnívoros es más estable que uno sin carnívoros; sin ellos es más probable
+que se extinga alguna especie». También pregunta qué modalidad de movimiento prevalece y hacia
+dónde evolucionan la fidelidad, la fuerza de los carnívoros y la distancia de la semilla.
+
+Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
+
+### Ventaja de la velocidad
+
+*Carpeta [Ventaja de la velocidad/](<Ventaja de la velocidad/>), del 9 y el 10 de diciembre de 2026.*
+
+No hay nota escrita. Solo hay seis archivos de parámetros, y en el nombre de uno está la pregunta
+**«¿Por qué se extinguen los herbívoros?»**. Falta escribir qué se quería investigar.
+
+## Preguntas abiertas de los experimentos 1-3
+
+*Copiadas de [HALLAZGOS.md](HALLAZGOS.md), donde siguen al día.*
+
+- **¿Por qué ayuda heredar el rumbo?** Los rumbos de los supervivientes no muestran ninguna
+  preferencia, pero se miden juntando los dos hemisferios y siempre en marzo. Falta mirar el rumbo
+  respecto al polo más cercano, por hemisferio y por estación.
+- **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? Hacen falta más de
+  200 años de simulación.
+- **¿Por qué baja la fidelidad al principio?**
+- **¿Por qué perjudica el salto a ciegas aunque sea gratis?** Lo más probable es que aleje a las
+  crías del sitio donde su progenitor ha demostrado que se puede vivir; no está medido.
+- **¿Cuántas crías deja el que llega primero a tierra vacía?** Sería la prueba directa del
+  hallazgo 12, que por ahora se apoya en el reparto por latitud.
+- **¿Qué pasa con la luz según la altura del sol**, con otros costes o con otro tamaño de día?
+  Todo lo anterior es con los parámetros por defecto.
+
+## Ideas antiguas (2003-2015)
+
+Vienen de dos sitios:
+
+- **La carpeta antigua del proyecto en iCloud**:
+  `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/PERSONAL/PROGRAMACIÓN/ECOSISTEMAS/`.
+  Abajo se cita con rutas relativas a ella. Lo principal está en `DESCRIPCION DE EXPERIMENTOS/`
+  (unas 40 notas) y en `Más cosas/ANTIGUO ECOSISTEMAS/` (las notas de diseño numeradas
+  «ECOSISTEMAS NN», con ideas de experimentos sueltas).
+- **El documento de 2015** `~/Documents/git/Archivos-de-Ecosistems/Ideas para nuevos experimentos.docx`,
+  copia de una página del wiki de GitHub del proyecto Python. Sus tres ideas se copian literalmente
+  en su tema.
+
+El año que se da es el de la última modificación del archivo, así que puede ser posterior al de la
+idea. Las ideas se escribieron para modelos anteriores. Ecosystems2027 hoy no tiene sexos, genes
+con alelos, sustancias ni parásitos, así que muchas piden cambios en el motor.
+
+### Ecología y poblaciones
+
+#### Ataque, fotosíntesis y defensa que suman 100
+
+*`DESCRIPCION DE EXPERIMENTOS/Experimento sencillo.txt` (2009).*
+
+Cada individuo reparte 100 unidades entre ataque, fotosíntesis y defensa. Se come a otro si su
+ataque supera la defensa del otro. Preguntas: ¿se alcanza un equilibrio, hay evolución cíclica, o
+el ecosistema se autodestruye? ¿Cómo influye la intensidad de la luz? Variantes:
+- las tres cifras son proporciones de las reservas, así que los pequeños son más vulnerables;
+- un gen de parentesco con un umbral por debajo del cual no se ataca. ¿A qué grado de parentesco
+  se llega?
+
+#### Armas y escudos
+
+*`DESCRIPCION DE EXPERIMENTOS/Ataque y defensa.txt` (2011), `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 30 Ataque-Defensa y redes tróficas.txt` (2004) y `ESQUEMA/Ataque-defensa.docx` (2010).*
+
+- **Subasta a ciegas.** Atacante y atacado malgastan energía, y gana el que más gasta. El gasto
+  puede ser fijo, proporcional a las reservas, mixto o una función de las reservas. Hay
+  individuos agresivos (atacan a todos) y vengativos (solo a quien les ha atacado).
+- **n armas y n escudos.** Cada arma tiene su escudo. Se puede pagar por mantener un arma
+  permanente o por poder reforzarla en el momento.
+- **Pacto de no agresión.** Dos especies obligadas a convivir desarrollan cada una el escudo del
+  arma de la otra. Como el apetito por una especie también cuesta energía, acaban perdiéndolo y
+  bajan la guardia entre ellas.
+
+#### Carroñeros
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 19 Carroñeros.txt` (2003) y `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
+
+Al morir, un individuo se convierte en un cadáver que se va descomponiendo y que solo pueden comer
+ciertas especies. Su contenido depende de cómo era en vida y de lo que se comió el depredador.
+Casi ninguna especie real es solo depredadora o solo carroñera, así que esa proporción puede ser
+un gen.
+
+#### Especies invasoras
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 42 Especies invasoras.txt` (2006).*
+
+¿Qué ventaja tiene una especie por haber evolucionado en otro ambiente? Hipótesis de la nota:
+- no tiene depredadores;
+- tiene rasgos a los que solo se llega por otro camino evolutivo;
+- suelta sustancias para las que las especies de aquí no tienen defensa;
+- tiene un metabolismo acelerado que acapara recursos en la época buena y luego se hunde.
+
+🔗 Con las barreras se podría probar: dejar evolucionar dos regiones aisladas y después quitar la
+barrera.
+
+#### Exclusión competitiva
+
+*Final de `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 24 Principio de evolución suave.txt` (2005).*
+
+Dos especies no pueden coexistir en un medio si no hay entre ellas alguna diferencia ecológica:
+una acaba desplazando a la otra. 🔗 El experimento 2 (dos especies) ya toca esto.
+
+#### Sucesión ecológica en tierra nueva
+
+*`DESCRIPCION DE EXPERIMENTOS/Poblamiento de zonas desérticas.doc` (2009).*
+
+Una isla volcánica nueva la colonizan primero los líquenes y al final los árboles. El suelo es
+«roca» de la que solo se disuelven nutrientes poco a poco, así que empiezan plantas pequeñas, y
+los muertos van haciendo suelo. Una variante pone un «grado de rotura del suelo» que favorece el
+enraizamiento y que las plantas van aumentando.
+
+#### Red de colonias
+
+*`DESCRIPCION DE EXPERIMENTOS/Red de colonias.txt` (2011).*
+
+Una planta que lo cubre todo suelta un veneno que mata a los herbívoros. Unos herbívoros lentos lo
+neutralizan y viven en pocas colonias pequeñas. Si las crías nacen a una distancia fija D (al
+norte, sur, este u oeste), cada colonia favorece que aparezcan otras a distancia D y se forma una
+red.
+
+#### Ecosistema lacustre
+
+*`Más cosas/DIR393/Relación de experimentos.docx` (2008).*
+
+Arriba hay mucha luz y pocas sales minerales; en el fondo, al revés. Los organismos flotan y
+tienen que anclarse al fondo para quedarse arriba. Al encadenarse los anclados podrían aparecer
+las primeras plantas pluricelulares.
+
+#### ✅ Muerte súbita
+
+*`DESCRIPCION DE EXPERIMENTOS/Muerte súbita.txt` (2011).*
+
+Si los autótrofos lo llenan todo y no mueren, la evolución se para. Se propone una probabilidad
+de muerte súbita, igual para todos o con un coste por reducirla. Ecosystems2027 ya tiene la
+muerte al azar (`mortalidad`); falta la versión en la que reducirla cuesta energía.
+
+### Movimiento, caza y huida
+
+#### Cinemática: aceleración y rozamiento
+
+*`DESCRIPCION DE EXPERIMENTOS/24-03-2009 Cinemática.txt` (2009).*
+
+Hay que gastar energía para acelerar y hay rozamiento. Para que se vean las técnicas de caza y
+huida hace falta una densidad muy baja: un biotopo enorme, continuo, con un recurso escaso y
+repartido. Trucos que deberían aparecer:
+- cambiar bruscamente de dirección o «torear» a un perseguidor más rápido;
+- reproducirse al ver al depredador, para que tenga que elegir a quién perseguir;
+- seguir un rastro oloroso que se desvanece;
+- ir en manada.
+
+Para las distintas estrategias de caza (guepardo, león, hiena, perro salvaje) habría reservas de
+energía a muy corto, corto, medio y largo plazo.
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 21 Capacidad de zafarse.txt` (2003)* añade una
+probabilidad de escapar sin luchar, mientras el atacante gasta tiempo y energía.
+
+#### El frente de expansión: biotopos infinitos
+
+*`DESCRIPCION DE EXPERIMENTOS/Biotopos infinitos.txt` (2009).*
+
+En un biotopo infinito la vida se extiende en una esfera creciente. Los del borde deberían gastarlo
+casi todo en desplazarse y reproducirse. Para estudiarlo sin un superordenador:
+- un biotopo alargado que se crea por arriba y se destruye por abajo, de modo que solo quedan los
+  pioneros;
+- después se para el avance y se deja que el interior se llene;
+- con trozos estudiados por separado se va componiendo un mapa del ecosistema completo.
+
+🔗 Encaja con el hallazgo 12 y con la pregunta abierta sobre el que llega primero a tierra vacía.
+
+### Evolución y genética
+
+#### 🔗 Las dos estrategias de adaptación
+
+*`DESCRIPCION DE EXPERIMENTOS/Las dos estrategias de adaptación.txt` (2010) y `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 29 Baricentro genético, especies y memoria genética.txt` (2004).*
+
+Unos organismos aprovechan al máximo su entorno y desaparecen cuando cambia; otros nunca están del
+todo adaptados pero aguantan los cambios. ¿Cómo simularlo? Propuestas:
+- **Racional e irracional.** Cada individuo tiene una fracción y cada sustancia tóxica un número
+  irracional. La resistencia depende de lo cerca que estén. Con denominador pequeño se adapta
+  rápido; con denominador grande, mejor a la larga.
+- **Funciones.** Cada actividad tiene una función del entorno que el organismo aproxima con la
+  suya. Las funciones con más nodos se adaptan mejor pero más despacio.
+- **Exigencia n.** La eficacia es `a·n·|k − ko| + b·(1 − n)`, donde k es el entorno, ko el
+  organismo y n su grado de especialización. Con a/b grande conviene especializarse poco.
+- **Memoria genética.** Una copia de los genes que no se expresa y muta despacio, hacia la que se
+  tiende a volver. O un modelo de especie que cohesiona a la población y se parte en dos cuando dos
+  poblaciones aisladas divergen.
+
+🔗 La «fidelidad» del experimento 3 es una forma de esto.
+
+#### Inercia genética
+
+*`DESCRIPCION DE EXPERIMENTOS/Optimización de capacidades. Inercia genética.doc` (2009).*
+
+Cada capacidad tiene un nivel de optimización que ahorra energía y que es difícil de subir y fácil
+de perder al mutar. Otra versión usa dos copias del gen, una que muta a velocidad normal y otra
+lenta: el nivel de adaptación es lo cerca que están.
+
+#### Mutabilidad que evoluciona: la explosión cámbrica
+
+*`DESCRIPCION DE EXPERIMENTOS/Simular la explosión cámbrica.txt` (2009) y `DESCRIPCION DE EXPERIMENTOS/Genes en posición de cambio.txt` (2011).*
+
+Al principio la mutación es baja y la mutabilidad no puede mutar. Cuando algún linaje adquiere esa
+capacidad puede haber una explosión de diversidad. En la otra versión, cada grupo de genes tiene
+una «posición» en un plano que deambula al heredarse, y la velocidad de mutación depende de esa
+posición. Así, dos especies parecidas pueden mutar de forma muy distinta según su historia. Si
+estar en una zona muy mutable cuesta energía, con clima estable se alejarían de ella, y una
+catástrofe desencadenaría otra explosión.
+
+#### Código genético multifunción
+
+*`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt` (editado por última vez en 2026).*
+
+Es un genoma de letras (0-4, con frecuencias distintas) en un cromosoma circular. Una capacidad
+existe si aparece su código, y su nivel depende de cuántas letras siguientes coinciden. El
+cromosoma se lee de varias maneras (al derecho, al revés, saltando letras), así que una mutación
+afecta a varias capacidades. Incluye:
+- discapacidades;
+- duplicación de genes;
+- envejecimiento por mutaciones acumuladas y zonas radiactivas;
+- distancia genética;
+- recombinación sexual de tres maneras;
+- rechazo de pareja;
+- ataque y defensa por secuencias.
+
+El experimento: se crean organismos al azar siempre que la población baje de 1000, hasta que
+alguna especie prospere sola.
+
+#### Escasez de fósiles de formas transicionales
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 41 Justificación de la escasez de fósiles de formas transicionales.txt` (2006).*
+
+Una especie que evoluciona deprisa está mal adaptada, así que tendría poca población, poca
+extensión y poca duración. Las especies estables serían numerosas y longevas. Esto se podría
+comprobar en la simulación.
+
+#### ¿Dónde se evoluciona más deprisa?
+
+*`ESQUEMA/N ECOSISTEMAS 28-01-2009.txt` (2009).*
+
+Se mide la «velocidad de evolución» de cada recién nacido (cuánto difiere de su último antepasado
+registrado), se pinta en el mapa y se miran las zonas. También se analizan datos por generación en
+vez de por tiempo.
+
+#### Evolución gradual
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 24 Principio de evolución suave.txt` (2005).*
+
+Los cambios grandes deben poder hacerse a pasos:
+- **de herbívoro a carnívoro:** carroña, presas débiles, digestión que mejora y apetito que
+  cambia;
+- **toxinas:** las presas que fabrican toxinas tienen menos depredadores, y esos depredadores
+  tienen una dieta más estrecha;
+- **de inmóvil a móvil:** con músculos que abaratan el movimiento pero cuestan en reposo.
+
+🔗 El experimento 1 (coste de moverse) es la versión más simple de lo último.
+
+#### 🔗 La biodiversidad como criterio para fijar los costes
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 37 Argumentos en pro de la búsqueda de la biodiversidad.txt` (2004) y `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 03 Más allá de los experimentos.txt` (2004).*
+
+Si moverse es muy caro, todos se vuelven inmóviles; si es muy barato, todos se mueven al máximo.
+Solo hay diversidad en un rango de costes, y el programa debería encontrarlo probando muchos
+ecosistemas. En general, se ajusta el precio de cada cualidad para que la adopten algunas especies
+y no todas. Para saber si una cualidad sirve de verdad, se compara con una cualidad igual de cara
+que no sirva para nada (un control). La nota propone también agrupar muchos experimentos en una
+«investigación».
+
+🔗 Es lo que hacen los barridos de parámetros del experimento 1 y de la calibración del 4.
+
+#### Tamaño, superficie y volumen
+
+*`DESCRIPCION DE EXPERIMENTOS/Crecimiendo cuadrático, cúbico, etc.txt` (2011).*
+
+Los individuos son esferas en un mundo de n dimensiones. El volumen, la fuerza y el gasto al
+moverse crecen como el cubo; la superficie y la absorción, como el cuadrado; el soporte del peso
+limita el tamaño. ¿En qué tamaño se equilibra?
+
+### Reproducción y sexo
+
+#### Atracción sexual
+
+*Documento de 2015 (literal, abajo); `DESCRIPCION DE EXPERIMENTOS/Atracción sexual.doc` (2011);
+`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 31 Géneros (macho, hembra, obrera, soldado,...).txt`
+(2005); respuestas de Juan Luis en `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
+
+> Cada individuo tendrá un “modelo ideal de belleza”, consistente en un conjunto de genes con
+> ciertos valores. Para decidir si intentar reproducirse con otro individuo mirará la diferencia de
+> los genes de dicho individuo con su modelo ideal de belleza. Si esta diferencia es inferior al
+> nivel de tolerancia, intentará reproducirse con él. El modelo ideal de belleza se irá eligiendo
+> por selección natural, así como el nivel de tolerancia en cada uno de los genes. Comprobaremos
+> que los organismos evolucionarán de manera que los machos tendrán un nivel de tolerancia mayor
+> que las hembras.
+>
+> Aclaración: Cada organismo podrá ser masculino o femenino. El masculino le pasa sus genes al
+> femenino sin a penas gasto energético. El femenino mezcla sus genes con los que recibe del
+> masculino e invierte una gran cantidad de energía en la gestación de un nuevo organismo.
+>
+> Variantes:
+>
+> A) Cuando un organismo dé a luz, tendrá cierta probabilidad de tener una hija y cierta
+> probabilidad de tener un hijo. ¿Cuál será la "probabilidad óptima" a la que se llegará por
+> selección natural?
+>
+> B) Un individuo puede ser hermafrodita, es decir, tener las dos capacidades (puede funcionar
+> como hembra o como macho). Puede tener un nivel de tolerancia como macho y otro nivel de
+> tolerancia diferente como hembra. Comprobaremos cómo los organismos evolucionan para tener un
+> nivel de tolerancia mayor como machos que como hembras.
+>
+> C) ¿Por qué la selección natural ha hecho que en la mayoría de las especies no haya organismos
+> hermafroditas? Para intentar encontrar la respuesta, estableceremos que tener órganos sexuales
+> masculinos tiene un coste energético (tanto para crearlos como para mantenerlos) y tener
+> órganos femeninos, también. De manera que un organismo que tenga las dos capacidades tendrá que
+> gastar el doble en mantener dichas capacidades, lo cual es un problema en épocas de escasez.
+> Veremos si los organismos evolucionan para tener sólo una de las dos capacidades, ninguna (eso
+> no creo que pase, jeje) o las dos.
+
+Las notas anteriores añaden:
+- **Dos «listones».** Uno es para fecundar («hombría») y otro para ser fecundado («feminidad»).
+  Mantenerlos cuesta energía, y de ahí saldrían los dos sexos.
+- **Longitud fálica.** Es la distancia máxima a la que se puede fecundar.
+- **Cómo aparecen los sexos.** Una mutación duplica los genes en una copia masculina y otra
+  femenina que evolucionan por separado, con mutaciones que añaden o quitan géneros.
+- **Caracteres sexuales secundarios.** Por ejemplo, machos pequeños, veloces y efímeros.
+
+#### Reproducción sexual frente a asexual
+
+*Documento de 2015 (literal, abajo) y respuestas de Juan Luis en `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
+
+> Aquí explica un experimento que hicieron con caracoles en el que demostraban las ventajas de la
+> reproducción sexual:
+> http://masscience.com/lo-que-nos-quiso-decir-lewis-carroll-en-a-traves-del-espejo-y-lo-que-alicia-encontro-alli/
+> ¿Podríamos hacer una simulación de este experimento?
+>
+> La idea sería poner una tasa de mutación relativamente baja, que haga difícil la adaptación a
+> nuevas condiciones. Y comprobar si la reproducción sexual ayuda a dicha adaptación. Creamos dos
+> especies de "caracoles" con una serie de "grupos sanguíneos" que los hacen más o menos
+> susceptibles a determinados "parásitos" (nosotros mejor haríamos predadores, que es más fácil
+> que hacer parásitos).
+>
+> Para lo de la reproducción sexual hay que ver cómo tratamos el tema de los alelos dominantes, los
+> codominantes y los recesivos.
+
+Las respuestas de 2009 proponen dos formas de mezclar genes:
+- un punto al azar del segmento entre los dos padres (vistos como puntos de Rⁿ), alargado un poco;
+- dos copias del genoma con alelos dominantes y recesivos, y gametos.
+
+Admiten n sexos, cada bicho con n padres. 🔗 Con los carnívoros del experimento 4 ya habría
+depredadores que podrían hacer de «parásitos».
+
+#### Fusión de individuos
+
+*`DESCRIPCION DE EXPERIMENTOS/Fusionamiento de individuos.doc` (2009).*
+
+Dos individuos se fusionan cuando uno salta encima del otro. El resultado tiene la media de los
+genes (o una media ponderada, a un coste) y la suma de las reservas, pero ser demasiado grande sale
+caro. Con zonas climáticas que piden genes distintos, la fusión tiende a uniformar: es una guerra
+de genes más que de individuos. ¿Qué ocurre?
+
+#### Ciclos de vida con fases
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 20 Larvas e imagos.txt` (2004) y `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 32 Comprar y mantener cualidades. Estadios de crecimiento (larva-imago, cachorro-adulto, etc...).txt` (2004).*
+
+Especies con larva y adulto que comen cosas distintas. Ejemplos de la nota:
+- adultos que no comen y solo se reproducen;
+- ciclos de cuatro fases, una de ellas sésil y autótrofa;
+- una forma autótrofa inmóvil que, sin sitio para criar, pasa a una forma móvil heterótrofa, y al
+  revés.
+
+Las cualidades se «compran» al nacer o más tarde, más caras, salvo pasando por crisálida.
+
+#### Notas que no se pueden leer
+
+`Más cosas/DIR393/ECOSISTEMAS 44 Más sobre reproducción sexual.txt`, `ECOSISTEMAS 48 Virus.txt` y
+`ECOSISTEMAS 52 Atracción sexual.txt` (2008) están dañadas y no se puede recuperar su texto. Lo mismo
+pasa con las versiones de DIR393 de las notas 19, 24, 31, 32, 40, 41 y 49; de las seis primeras
+hay versiones legibles en `ANTIGUO ECOSISTEMAS` y de la 49 no hay otra copia.
+
+### Cooperación, sociedades y economía
+
+#### Altruismo y sectarismo
+
+*`DESCRIPCION DE EXPERIMENTOS/Sectarismo y solidaridad.txt` (2013) y `DESCRIPCION DE EXPERIMENTOS/N ECOSISTEMAS 19-02-2009.txt` (2009).*
+
+Hay tres genes:
+- **A (altruista):** con hambre, da energía a los vecinos con menos reservas.
+- **S (sectario):** con hambre, se la da a los más fuertes.
+- **N (neutro):** no hace nada.
+
+¿Cuál triunfa según el ambiente? Otra versión usa un código heredable que muta de vez en cuando:
+los que comparten código se ayudan, y la frecuencia de mutación y el grado de altruismo
+evolucionan. Para donar se puede mirar si las reservas del donante superan un umbral, si las del
+receptor están por debajo de otro y si se parecen genéticamente.
+
+#### Soldados ciegos
+
+*`DESCRIPCION DE EXPERIMENTOS/Soldados ciegos.txt` (2011).*
+
+Un soldado no se reproduce y defiende la colonia. Uno «ciego» ataca a amigos y enemigos.
+¿Tiene sentido en algún contexto?
+
+#### Superorganismos y pluricelulares
+
+*`DESCRIPCION DE EXPERIMENTOS/Organismos pluricelulares.txt` (2013).*
+
+Pasos hacia los hormigueros:
+1. Recursos que caen del cielo en puntos concretos, lo que favorece la solidaridad entre
+   parientes o el comercio.
+2. Duplicación cromosómica.
+3. Especialización, encareciendo capacidades y el aparato reproductor; así salen reinas, obreras
+   y soldados.
+
+Para los gusanos segmentados se duplica un segmento que después se diferencia. Una ventaja: tener
+menos superficie por unidad de volumen.
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 40 Colonias y organismos pluricelulares.txt`* lo
+desarrolla:
+- **Parejas.** Las células se unen en parejas en las que solo actúa la que tomó la iniciativa;
+  por ejemplo, un autótrofo que se agarra a un heterótrofo para moverse.
+- **Gusano.** Una célula madre va añadiendo cabeza, estómago y locomoción, y se queda como cola
+  reproductora.
+- **Corales.** Células iguales que se pasan energía y «hormonas» de sujeción al fondo. Las ramas
+  que quedan en sombra se reabsorben.
+- **Defensa química.** Colonias que expulsan las sustancias nocivas hacia el borde.
+
+#### Colonia de hormigas
+
+*`DESCRIPCION DE EXPERIMENTOS/Colonia de hormigas.txt` (2011).*
+
+Es un ecosistema diseñado a mano: oasis en un desierto, reinas que fundan hormigueros y obreras que
+traen comida. Hay dos feromonas, una hacia el hormiguero y otra hacia la comida, que se evaporan.
+Las hormigas siguen el rastro de dos maneras:
+- con una distribución de giros que evoluciona;
+- de forma determinista, con ratos de «desorientación» que sirven para encontrar atajos.
+
+Lleva obstáculos y laberintos, terreno costoso, solidaridad entre hormigas hambrientas y soldados.
+
+#### Parasitismo, simbiosis y cooperación entre especies
+
+*`DESCRIPCION DE EXPERIMENTOS/Parasitismo.doc` (2009).*
+
+Los parásitos viven en el medio interno del hospedador y ocupan su capacidad de almacenaje. El
+hospedador arrastra su peso y puede pasarlos a las crías. Lo demás:
+- **Entrada:** el parásito entra si una de sus «llaves» encaja en alguna de las «puertas» del
+  hospedador. El mestizaje dificulta que los parásitos se especialicen.
+- **Simbiosis:** el parasitismo se convierte en simbiosis si cada uno produce algo que el otro
+  necesita.
+- **Defensa:** un parásito puede envenenar a los depredadores de su hospedador.
+- **Cooperación:** el ciclo oxígeno y CO₂ entre plantas y animales, o colonias vecinas que
+  intercambian sustancias en una franja de frontera.
+
+#### Comercio y aparición del dinero
+
+*`DESCRIPCION DE EXPERIMENTOS/Comercio.txt` (2014).*
+
+Cada sustancia protege de una enfermedad aleatoria, así que todas son necesarias, y se extraen en
+zonas distintas. Debería surgir:
+- organismos que extraen y organismos que transportan;
+- trueque con un tipo de cambio propio de cada individuo, o con órdenes de venta como en bolsa.
+
+Después, el dinero: una sustancia inútil pero duradera y fácil de llevar. Si la especie que la
+consumía se extingue y se sigue usando, el dinero es fiduciario. Se pueden probar dos monedas que
+compiten. Después vendrían empresas, acciones y seguros.
+
+*`DESCRIPCION DE EXPERIMENTOS/Inversores en bolsa.txt` (2014)* es la misma idea sin ecosistema:
+inversores con estrategias en sus genes, que mueren al arruinarse y se reproducen al ser de los
+más ricos.
+
+### Medio físico
+
+#### Competencia por la luz
+
+*Documento de 2015 (literal, abajo) y `DESCRIPCION DE EXPERIMENTOS/Competencia por la luz.txt` (2013).*
+
+> La cantidad de luz del sol que llega al suelo vendrá dada por una función que irá variando según
+> parámetros aleatorios (las nubes), según parámetros cíclicos (las estaciones del año) y según la
+> latitud. Pero no estableceremos cuánta luz llega a cadapunto del biotopo, sino a cada zona del
+> biotopo. Cuando una planta actúe, podrá absorver cierto porcentaje de la luz que llega a su
+> zona, dejando el resto para las otras plantas que vivan en su misma zona. Las plantas más viejas
+> son las primeras en actuar, de manera que siempre son las que más luz tienen a su disposición.
+> Cuando una planta vieja muere, alguna de las otras de la misma zona ocupará su puesto.
+
+La nota de 2013 añade:
+- un porcentaje A de luz capturada y un porcentaje B aprovechado;
+- plantas que acaparan para eliminar competidores y otras que dejan luz a sus congéneres;
+- hibernación en la época oscura;
+- plantas que crecen toda la vida hasta que mantenerse cuesta más de lo que da el sol.
+
+✅ Ecosystems2027 ya tiene la luz por estaciones y latitud. Faltan las nubes y el reparto de la
+luz de una zona entre varias plantas.
+
+#### Barreras, zonas climáticas y reservas naturales
+
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 02 Barreras Naturales.txt` (2006) y `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
+
+Son la versión de 2006 de las barreras:
+- **Barreras con permeabilidad:** dejan pasar, dificultan o impiden el paso según la especie, la
+  fuerza, la energía o la velocidad del individuo. Son líneas rectas que se juntan en poligonales.
+- **Zonas climáticas:** zonas donde cuesta más vivir o moverse, donde crecen mejor los autótrofos,
+  con estación seca y lluviosa, o que atraen o repelen.
+- **Reservas naturales:** una zona por especie donde solo entra esa especie y vive sin gastar,
+  como fuente que impide la extinción.
+
+Emilio añadía sombras, cuevas y montañas que cuesta subir.
+
+🔧 Las barreras que dejan pasar según el individuo tienen relación con la opción `saltarBarreras`
+del reparto en marcha.
+
+#### Sustancias, agua y relieve
+
+*`DESCRIPCION DE EXPERIMENTOS/Sustancias.doc` (2011), `DESCRIPCION DE EXPERIMENTOS/Geología.doc` (2009) y `DESCRIPCION DE EXPERIMENTOS/Lucha por los recursos naturales. Principio de exclusión de Pauli.doc` (2009).*
+
+Esto es más modelo que experimento:
+- concentraciones interpoladas en una malla;
+- impermeabilidad y ósmosis, con organismos acuáticos, anfibios y terrestres;
+- tamaño óptimo de las plantas según su superficie y su volumen;
+- rutas metabólicas, también generadas al azar a partir del núcleo de una matriz de composición;
+- montañas, agua de escorrentía y humedad que se evaporan;
+- individuos que pueden solaparse en el espacio.
+
+### Experimentos abstractos
+
+*`DESCRIPCION DE EXPERIMENTOS/Experimento abstracto.doc` (2015), `DESCRIPCION DE EXPERIMENTOS/Experimentos meta-espaciales.docx` (2011) y `DESCRIPCION DE EXPERIMENTOS/Base para algoritmos genéticos.txt` (2015).*
+
+- **Sin biotopo.** Solo hace falta saber cuándo pueden relacionarse dos individuos. Ejemplos:
+  - cadenas binarias que comparten una subcadena larga, donde moverse es cambiar bits;
+  - nodos de un grafo;
+  - números cuya factorización comparte un primo;
+  - cadenas que tienen que diferir;
+  - una esfera donde solo se interactúa con las antípodas.
+- **Meta-espacial.** La posición es una sustancia más. Se separa lo que hoy hace la posición:
+  exclusión, concentraciones, posibilidad de interactuar y dibujo en pantalla.
+- **Algoritmo genético mínimo.** Organismos inmóviles, uno por casilla, con unas pocas casillas
+  vacías como barreras. El que pierde un enfrentamiento es sustituido por una copia mutada del
+  ganador. Hay dos juegos:
+  - *el ratón y el gato*: cada organismo es una pareja;
+  - *la porra*: adivinar un valor aleatorio con redes neuronales.
+
+`DESCRIPCION DE EXPERIMENTOS/` también tiene notas puramente matemáticas que no son de
+ecosistemas: `Fractales.docx`, `Iteración de funciones SPLINE.txt` y `Métricas y topologías.txt`.
+
+### Herramientas de análisis
+
+- ✅ **Registrar un experimento con total exactitud**
+  (`DESCRIPCION DE EXPERIMENTOS/Registrar experimento con exactitud.txt`, 2011): guardar los números
+  aleatorios para poder repetir cualquier momento. Ecosystems2027 lo consigue con la semilla.
+- 🔗 **Árbol genealógico automático**
+  (`DESCRIPCION DE EXPERIMENTOS/Árbol genealógico automático. Especies.doc`, 2015):
+  - barras de individuos por generación, coloreadas por un rasgo o por la posición;
+  - árbol de especies hacia atrás desde los vivos («paleontología virtual»);
+  - algoritmos para calcular el parentesco.
+
+  Ecosystems2027 ya sigue el desplazamiento de los linajes (`resultados/linajes/`).
+- **Sistemas de decisión** (`DESCRIPCION DE EXPERIMENTOS/ECOSISTEMAS 56 Sistemas de decisión.txt`,
+  2014): umbrales, combinaciones con sigmoides y gradientes (de sustancias, población, depredadores
+  o presas) como datos para decidir.
+
+## Lo que no se ha recogido
+
+En la carpeta de iCloud se ha dejado fuera lo que no son ideas de experimentos:
+- el diseño del programa (`ESQUEMA/`, casi todo `Más cosas/`);
+- `Programacion Concurrente.txt`;
+- el código antiguo (`Copias de seguridad Ecosystem Python/`, `Ecosistemas1/`, `Lunar Lander/`, `Más cosas/C#`);
+- un artículo de Tom Ray (`Más cosas/rescatado del correo yahoo/Artículos interesantes/`);
+- `DESCRIPCION DE EXPERIMENTOS.zip`, que parece una copia de 2015 de esa misma carpeta.
