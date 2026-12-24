@@ -39,6 +39,9 @@ const ESTILO = `
   .a { stroke: #257de0; } .fa { fill: #257de0; }
   .b { stroke: #f47230; } .fb { fill: #f47230; }
   .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
   @media (prefers-color-scheme: dark) {
     text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
     .suave { fill: #a0a6ae; }
@@ -53,6 +56,7 @@ const ESTILO = `
     .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
     .a { stroke: #338ced; } .fa { fill: #338ced; }
     .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
   }
 `;
 
@@ -512,6 +516,135 @@ function modalidadGanadora() {
     svg(ancho, alto, 'Experimento 4: qué modalidad de herbívoros queda, con y sin carnívoros (40 parejas)', c));
 }
 
+
+// ---------------------------------------------------------------- Experimento 6
+
+// Rojo, verde y azul como en el mapa RGB de la app, ajustados para que se distingan con
+// daltonismo; cada tramo va rotulado.
+const E6 = '06-ataque-fotosintesis-defensa';
+
+/** Barra apilada A | F | D de 100 unidades, con un hueco de 2 px y la cifra dentro si cabe. */
+function barraAFD(x0, y0, ancho, alto, [a, f, d], { rotulos = true } = {}) {
+  let c = '';
+  let x = x0;
+  [[a, 'fA', 'A'], [f, 'fF', 'F'], [d, 'fD', 'D']].forEach(([v, clase, letra]) => {
+    const w = (v / 100) * ancho;
+    if (w > 0.5) c += `<rect class="${clase}" x="${r1(x)}" y="${r1(y0)}" width="${r1(Math.max(0, w - 2))}" height="${alto}" rx="3"/>`;
+    if (rotulos && w > 34) c += txt(x + w / 2 - 1, y0 + alto / 2 + 4, `${letra} ${num(v, v < 10 ? 1 : 0)}`, { ancla: 'middle', clase: 'sobre' });
+    else if (rotulos && w > 17) c += txt(x + w / 2 - 1, y0 + alto / 2 + 3, num(v, v < 10 ? 1 : 0), { ancla: 'middle', clase: 'sobre', extra: 'font-size="9"' });
+    x += w;
+  });
+  return c;
+}
+
+function repartoYRegla() {
+  const ancho = 640, alto = 250;
+  const tipos = [
+    ['Planta pura', [0, 100, 0], 'toda la luz, sin armas'],
+    ['Cazador', [45, 30, 25], 'ataca fuerte, poca luz'],
+    ['Acorazado', [5, 35, 60], 'casi nadie puede comérselo'],
+  ];
+  let c = txt(20, 20, 'Cada organismo reparte 100 unidades entre ataque, fotosíntesis y defensa', { clase: 'titulo' });
+  tipos.forEach(([nombre, afd, sub], i) => {
+    const y0 = 40 + i * 40;
+    c += txt(20, y0 + 14, nombre) + txt(20, y0 + 29, sub, { clase: 'suave', extra: 'font-size="11"' });
+    c += barraAFD(190, y0 + 2, 250, 24, afd);
+  });
+  c += txt(460, 52, 'Se lo come si', { clase: 'titulo' });
+  c += txt(460, 70, 'su ataque > la defensa', { clase: 'suave' }) + txt(460, 86, 'del otro', { clase: 'suave' });
+  c += txt(460, 116, 'Cazador → planta', { clase: 'tinta' }) + txt(460, 132, '45 > 0: se la come', { clase: 'suave' });
+  c += txt(460, 156, 'Cazador → acorazado', { clase: 'tinta' }) + txt(460, 172, '45 < 60: no puede', { clase: 'suave' });
+  c += txt(20, 186, 'La luz rinde en proporción a la fotosíntesis: una planta pura recibe', { clase: 'suave' });
+  c += txt(20, 202, 'el 100 %; el cazador de arriba, el 30 %. Lo que se pone en armas', { clase: 'suave' });
+  c += txt(20, 218, 'o en coraza se quita de la luz.', { clase: 'suave' });
+  c += `<rect class="fA" x="460" y="190" width="12" height="12" rx="2"/>` + txt(478, 200, 'Ataque');
+  c += `<rect class="fF" x="460" y="208" width="12" height="12" rx="2"/>` + txt(478, 218, 'Fotosíntesis');
+  c += `<rect class="fD" x="460" y="226" width="12" height="12" rx="2"/>` + txt(478, 236, 'Defensa');
+  escribir(E6, 'reparto.svg', svg(ancho, alto, 'Reparto de 100 unidades entre ataque, fotosíntesis y defensa, y la regla para comerse a otro', c));
+}
+
+// Tabla «La luz» de 06-ataque-fotosintesis-defensa/EXPERIMENTO.md (base con día y noche).
+function repartoPorLuz() {
+  const filas = [['3', [3.9, 77.0, 19.0]], ['4', [5.9, 64.0, 30.1]], ['6', [7.9, 51.1, 41.0]], ['10', [9.2, 41.9, 49.0]], ['20', [12.5, 32.4, 55.1]]];
+  const ancho = 640, alto = 260;
+  const m = { izq: 70, der: 20, arriba: 34, abajo: 34 };
+  const fila = (alto - m.arriba - m.abajo) / filas.length;
+  let c = '';
+  c += `<rect class="fA" x="${m.izq}" y="8" width="12" height="12" rx="2"/>` + txt(m.izq + 18, 18, 'Ataque (A)');
+  c += `<rect class="fF" x="${m.izq + 110}" y="8" width="12" height="12" rx="2"/>` + txt(m.izq + 128, 18, 'Fotosíntesis (F)');
+  c += `<rect class="fD" x="${m.izq + 250}" y="8" width="12" height="12" rx="2"/>` + txt(m.izq + 268, 18, 'Defensa (D)');
+  c += txt(m.izq - 10, m.arriba - 6, 'Luz', { ancla: 'end', clase: 'suave' });
+  filas.forEach(([luz, afd], i) => {
+    const y0 = m.arriba + i * fila + 4;
+    c += txt(m.izq - 10, y0 + fila / 2 + 1, luz, { ancla: 'end' });
+    c += barraAFD(m.izq, y0, ancho - m.izq - m.der, fila - 8, afd);
+  });
+  c += txt((m.izq + ancho - m.der) / 2, alto - 10, 'Reparto medio de las 100 unidades (años 31-40, seis semillas, tablero de 64 × 32)', { ancla: 'middle', clase: 'suave' });
+  escribir(E6, 'reparto-por-luz.svg', svg(ancho, alto, 'Reparto medio de ataque, fotosíntesis y defensa según la energía por ciclo de luz', c));
+}
+
+function depredacionTableroGrande() {
+  const filas = leerCsv(`${EXP}${E6}/resultados/con-dia-y-noche/tablero-grande-g4.csv`);
+  const D = 356;
+  const porSem = new Map();
+  for (const f of filas) {
+    const anio = Math.floor((f.dia - 1) / D) + 1;
+    if (!porSem.has(f.semilla)) porSem.set(f.semilla, new Map());
+    const t = porSem.get(f.semilla);
+    t.set(anio, (t.get(anio) ?? 0) + f.muertes_depredacion / 1000);
+  }
+  const ancho = 640, alto = 330;
+  const m = { izq: 40, der: 16, arriba: 26, abajo: 36 };
+  const semillas = [...porSem.keys()].sort((a, b) => a - b);
+  const panel = (alto - m.arriba - m.abajo) / semillas.length;
+  const x = (a) => m.izq + ((a - 1) / 39) * (ancho - m.izq - m.der);
+  let c = txt(m.izq, 14, 'Muertes por depredación al año, en miles (tablero de 128 × 64, luz 4)', { clase: 'suave' });
+  semillas.forEach((sem, i) => {
+    const y0 = m.arriba + i * panel;
+    const y = (v) => y0 + panel - 6 - (v / 300) * (panel - 12);
+    c += `<line class="eje" x1="${m.izq}" x2="${ancho - m.der}" y1="${r1(y(0))}" y2="${r1(y(0))}"/>`;
+    c += `<line class="rejilla" x1="${m.izq}" x2="${ancho - m.der}" y1="${r1(y(200))}" y2="${r1(y(200))}"/>`;
+    c += txt(m.izq - 6, y(200) + 4, '200', { ancla: 'end', clase: 'suave', extra: 'font-size="10"' });
+    c += txt(m.izq - 6, y(0) + 1, '0', { ancla: 'end', clase: 'suave', extra: 'font-size="10"' });
+    c += txt(m.izq + 8, y0 + 12, `Semilla ${sem}`, { clase: 'tinta', extra: 'font-size="11"' });
+    const t = porSem.get(sem);
+    const puntos = [...t.entries()].filter(([a]) => a >= 1 && a <= 40).sort((a, b) => a[0] - b[0]);
+    c += `<path d="${camino(puntos, x, y)}" fill="none" class="eA" stroke-width="2" stroke-linejoin="round"/>`;
+  });
+  for (const a of [1, 10, 20, 30, 40]) c += txt(x(a), alto - m.abajo + 16, String(a), { ancla: 'middle', clase: 'suave' });
+  c += txt((m.izq + ancho - m.der) / 2, alto - 4, 'Año', { ancla: 'middle', clase: 'suave' });
+  escribir(E6, 'depredacion-tablero-grande.svg', svg(ancho, alto, 'Muertes por depredación al año en el tablero de 128 × 64, cuatro semillas', c));
+}
+
+// Tabla «Variante 2: gen de parentesco» de 06-ataque-fotosintesis-defensa/EXPERIMENTO.md.
+function parentesco() {
+  const tramos = ['Menos de 2,5:\nataca a sus hermanos', 'De 2,5 a 8', 'De 8 a 20', '20 o más:\nno ataca a nadie'];
+  const luz4 = [5.2, 25.0, 63.6, 6.3];
+  const sinSel = [7.6, 16.7, 36.4, 39.4];
+  const ancho = 640, alto = 280;
+  const m = { izq: 44, der: 10, arriba: 34, abajo: 56 };
+  const y = (v) => alto - m.abajo - (v / 70) * (alto - m.arriba - m.abajo);
+  const grupo = (ancho - m.izq - m.der) / tramos.length;
+  const barra = 40;
+  let c = '';
+  for (const v of [0, 20, 40, 60]) {
+    c += `<line class="rejilla" x1="${m.izq}" x2="${ancho - m.der}" y1="${r1(y(v))}" y2="${r1(y(v))}"/>`;
+    c += txt(m.izq - 6, y(v) + 4, `${v} %`, { ancla: 'end', clase: 'suave' });
+  }
+  c += `<rect class="fa" x="${m.izq}" y="6" width="12" height="12" rx="2"/>` + txt(m.izq + 18, 16, 'Con el gen, luz 4');
+  c += `<rect class="fgris" x="${m.izq + 150}" y="6" width="12" height="12" rx="2"/>` + txt(m.izq + 168, 16, 'Lo que habría sin selección');
+  tramos.forEach((nombre, i) => {
+    const x0 = m.izq + i * grupo + (grupo - 2 * barra - 2) / 2;
+    c += `<rect class="fa" x="${r1(x0)}" y="${r1(y(luz4[i]))}" width="${barra}" height="${r1(y(0) - y(luz4[i]))}" rx="3"/>`;
+    c += `<rect class="fgris" x="${r1(x0 + barra + 2)}" y="${r1(y(sinSel[i]))}" width="${barra}" height="${r1(y(0) - y(sinSel[i]))}" rx="3"/>`;
+    c += txt(x0 + barra / 2, y(luz4[i]) - 4, `${num(luz4[i], 1)} %`, { ancla: 'middle', clase: 'tinta', extra: 'font-size="11"' });
+    c += txt(x0 + barra * 1.5 + 2, y(sinSel[i]) - 4, `${num(sinSel[i], 1)} %`, { ancla: 'middle', clase: 'suave', extra: 'font-size="11"' });
+    nombre.split('\n').forEach((l, k) => { c += txt(m.izq + i * grupo + grupo / 2, alto - m.abajo + 16 + 14 * k, l, { ancla: 'middle', clase: k ? 'suave' : '', extra: 'font-size="11"' }); });
+  });
+  c += txt((m.izq + ancho - m.der) / 2, alto - 6, 'Umbral de parentesco: no ataca a quien difiera de él en menos bits', { ancla: 'middle', clase: 'suave' });
+  escribir(E6, 'parentesco.svg', svg(ancho, alto, 'Reparto del umbral de parentesco con luz 4, frente a lo que habría sin selección', c));
+}
+
 // ---------------------------------------------------------------- Todo
 
 escribir('01-coste-de-moverse', 'movimiento.svg', infografiaMovimiento(['errante']));
@@ -526,3 +659,7 @@ fidelidad200();
 fidelidadLatitud();
 cadenaTrofica();
 modalidadGanadora();
+repartoYRegla();
+repartoPorLuz();
+depredacionTableroGrande();
+parentesco();

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img" aria-label="Muertes por depredación al año en el tablero de 128 × 64, cuatro semillas">
+<title>Muertes por depredación al año en el tablero de 128 × 64, cuatro semillas</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
+  }
+</style>
+<text x="40" y="14" text-anchor="start" class="suave">Muertes por depredación al año, en miles (tablero de 128 × 64, luz 4)</text><line class="eje" x1="40" x2="624" y1="87" y2="87"/><line class="rejilla" x1="40" x2="624" y1="50.3" y2="50.3"/><text x="34" y="54.3" text-anchor="end" class="suave" font-size="10">200</text><text x="34" y="88" text-anchor="end" class="suave" font-size="10">0</text><text x="48" y="38" text-anchor="start" class="tinta" font-size="11">Semilla 1</text><path d="M40,45.1L55,54.6L69.9,54.1L84.9,58.7L99.9,74.4L114.9,72.7L129.8,73.2L144.8,76.2L159.8,74L174.8,70.9L189.7,65.8L204.7,64.7L219.7,59.4L234.7,73.6L249.6,71.9L264.6,72.1L279.6,67L294.6,61.9L309.5,63.8L324.5,76.9L339.5,77L354.5,81.8L369.4,79.8L384.4,77.2L399.4,80.6L414.4,80L429.3,77.3L444.3,77L459.3,73.7L474.3,67.6L489.2,66.1L504.2,69.6L519.2,71.7L534.2,77.3L549.1,66L564.1,57.9L579.1,55.3L594.1,68.3L609,72.7L624,66.9" fill="none" class="eA" stroke-width="2" stroke-linejoin="round"/><line class="eje" x1="40" x2="624" y1="154" y2="154"/><line class="rejilla" x1="40" x2="624" y1="117.3" y2="117.3"/><text x="34" y="121.3" text-anchor="end" class="suave" font-size="10">200</text><text x="34" y="155" text-anchor="end" class="suave" font-size="10">0</text><text x="48" y="105" text-anchor="start" class="tinta" font-size="11">Semilla 2</text><path d="M40,104.4L55,123.9L69.9,134.9L84.9,130.1L99.9,122.3L114.9,123.8L129.8,117.5L144.8,128.9L159.8,133.4L174.8,133.2L189.7,135.5L204.7,139.6L219.7,134.4L234.7,124.1L249.6,133.1L264.6,138.6L279.6,132.6L294.6,130.7L309.5,126.8L324.5,124.6L339.5,130L354.5,135.6L369.4,140L384.4,140.9L399.4,144.4L414.4,143.5L429.3,141.2L444.3,140.5L459.3,143L474.3,147L489.2,151.4L504.2,151.8L519.2,152.2L534.2,152.1L549.1,151.3L564.1,150.7L579.1,145.8L594.1,145L609,144.5L624,148.3" fill="none" class="eA" stroke-width="2" stroke-linejoin="round"/><line class="eje" x1="40" x2="624" y1="221" y2="221"/><line class="rejilla" x1="40" x2="624" y1="184.3" y2="184.3"/><text x="34" y="188.3" text-anchor="end" class="suave" font-size="10">200</text><text x="34" y="222" text-anchor="end" class="suave" font-size="10">0</text><text x="48" y="172" text-anchor="start" class="tinta" font-size="11">Semilla 3</text><path d="M40,180.7L55,207L69.9,204.5L84.9,211.4L99.9,216.9L114.9,218.2L129.8,218.1L144.8,216.9L159.8,218.9L174.8,218.8L189.7,217.1L204.7,214L219.7,212.4L234.7,208.2L249.6,203.7L264.6,191.7L279.6,185.3L294.6,181L309.5,191.5L324.5,195.6L339.5,199L354.5,191.4L369.4,203.8L384.4,207.6L399.4,210.1L414.4,210.3L429.3,213.7L444.3,217L459.3,212.3L474.3,204.2L489.2,210.6L504.2,211.6L519.2,211.8L534.2,209.2L549.1,213L564.1,219.2L579.1,220.7L594.1,220.9L609,221L624,220.9" fill="none" class="eA" stroke-width="2" stroke-linejoin="round"/><line class="eje" x1="40" x2="624" y1="288" y2="288"/><line class="rejilla" x1="40" x2="624" y1="251.3" y2="251.3"/><text x="34" y="255.3" text-anchor="end" class="suave" font-size="10">200</text><text x="34" y="289" text-anchor="end" class="suave" font-size="10">0</text><text x="48" y="239" text-anchor="start" class="tinta" font-size="11">Semilla 4</text><path d="M40,245.3L55,247.3L69.9,257.7L84.9,269.5L99.9,275.8L114.9,269.4L129.8,260.2L144.8,249.3L159.8,258.7L174.8,259.1L189.7,265.6L204.7,267.9L219.7,276L234.7,274.9L249.6,277.1L264.6,273L279.6,274.4L294.6,277.7L309.5,281.7L324.5,284.2L339.5,284.6L354.5,287.8L369.4,288L384.4,288L399.4,288L414.4,288L429.3,287.9L444.3,288L459.3,288L474.3,288L489.2,288L504.2,288L519.2,288L534.2,288L549.1,288L564.1,288L579.1,286.3L594.1,287.9L609,288L624,288" fill="none" class="eA" stroke-width="2" stroke-linejoin="round"/><text x="40" y="310" text-anchor="middle" class="suave">1</text><text x="174.8" y="310" text-anchor="middle" class="suave">10</text><text x="324.5" y="310" text-anchor="middle" class="suave">20</text><text x="474.3" y="310" text-anchor="middle" class="suave">30</text><text x="624" y="310" text-anchor="middle" class="suave">40</text><text x="332" y="326" text-anchor="middle" class="suave">Año</text>
+</svg>

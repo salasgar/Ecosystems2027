@@ -412,6 +412,8 @@ summary:focus-visible {
 .descripcion .leyenda-mapa-desc i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; }
 .descripcion .barra-vel { display: inline-block; width: 120px; height: 10px; border-radius: 2px; vertical-align: -1px; background: linear-gradient(90deg, #440154, #3b528b, #21908c, #5dc863, #fde725); }
 
+.descripcion .aviso-desc { padding: 8px 12px; border-radius: 6px; background: var(--aviso-fondo); color: var(--aviso); }
+
 .descripcion .pie-desc { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--borde); font-size: 0.85rem; color: var(--tinta-suave); }
 
 /* --- Parámetros */

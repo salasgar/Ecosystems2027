@@ -16,7 +16,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 
-import { crearMundo, sembrar, campo } from '../js/motor/mundo.js';
+import { crearMundo, sembrar } from '../js/motor/mundo.js';
+import { campoConRgb } from '../js/trabajador/capacidades.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { Mapa, ESCALAS } from '../js/ui/mapa.js';
 import { leerArgumentos } from './argumentos.mjs';
@@ -113,7 +114,7 @@ for (const fecha of [...opciones.fechas].sort((a, b) => a - b)) {
   while (mundo.t < objetivo && mundo.N > 0) {
     avanzar(mundo, Math.min(objetivo - mundo.t, mundo.p.ciclosPorDia));
   }
-  campo(mundo, opciones.color, valores);
+  campoConRgb(mundo, opciones.color, valores); // como campo, y además el modo 'rgb' del experimento 6
   mapa.dibujar(valores, sinNoche, 0, escala);
   const archivo = `${opciones.salida}-${String(fecha).replace('.', '_')}.png`;
   writeFileSync(archivo, png(ultimaImagen.data, mundo.n, mundo.m, opciones.escala));
