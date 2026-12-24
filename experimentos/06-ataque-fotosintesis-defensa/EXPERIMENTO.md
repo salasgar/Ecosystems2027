@@ -244,6 +244,8 @@ Contabilidad añadida en `mundo.cont`: `peleasTipo2` (ataques resueltos con el t
 | El tipo de ataque se sortea cuando el ataque llega a resolverse, no antes | Claude | Así el sorteo no depende de si la casilla estaba vacía |
 | La preferencia por el ataque 1 se siembra uniforme entre 0 y 1 y muta con σ = 0,05 | Claude, revisable | Sin sesgo de partida; es un parámetro |
 | Con más cifras, la mutación elige una pareja al azar entre todas | Claude, revisable | Es la misma regla de siempre; todas las cifras quedan en igualdad de condiciones, que es lo que hace falta para comparar el ataque con la cifra sin efecto |
+| La base no tiene ciclos de luz: ni día y noche, ni estaciones, ni latitud (`modoLuz = uniforme`). Lo demás se queda como estaba | Juan Luis, 2026-12-24 | En este experimento no hacen falta; cada casilla recibe en cada ciclo la mitad de `ganancia`, lo mismo al día que antes en el ecuador |
+| La velocidad no entra en el reparto de las 100 unidades | Juan Luis, 2026-12-24 | Queda apuntada en `experimentos/IDEAS.md` como posibilidad para más adelante |
 | Base sin estaciones (`inclinacion = 0`) y solo errantes | Claude, revisable | Que lo único que actúe sea el reparto; con estaciones es una variante a un `clave=valor` |
 
 ## Cómo repetirlo
@@ -253,7 +255,7 @@ modo de color RGB (rojo = ataque, verde = fotosíntesis, azul = defensa) y la pe
 «Capacidades» enseña las medias, las muertes por causa y el triángulo de la población.
 
 **Sin interfaz**, con `herramientas/capacidades.mjs`. El `parametros.json` de esta carpeta es la
-base: tablero de 128 × 64, sin estaciones, solo errantes, `capacidades = absolutas`,
+base: tablero de 128 × 64, sin ciclos de luz (`modoLuz = uniforme`), solo errantes, `capacidades = absolutas`,
 `ganancia = 4`, sin siembra por densidad y arranque con 500 organismos. Casi todo se ha hecho en
 un tablero de 64 × 32 (cuatro veces más rápido), con el arranque a 125 para mantener la misma
 densidad:
@@ -262,7 +264,13 @@ densidad:
 P=experimentos/06-ataque-fotosintesis-defensa/parametros.json
 PEQ="columnas=64 filas=32 poblacionArranque=125"
 COMUN="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 40 --muestra 10 --media 10"
+LARGO="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 110 --muestra 10 --media 10"
 ```
+
+**Ojo con `zsh`** (la terminal por defecto de macOS): no parte `$PEQ`, `$COMUN` ni `$LARGO` en
+palabras, la herramienta recibe un solo argumento que no entiende y **simula el tablero grande
+sin avisar**. Hay que ejecutar las órdenes en `bash`, o escribir antes `setopt shwordsplit`. La
+cabecera del informe dice el tablero que se ha simulado de verdad: conviene mirarla.
 
 | Nº | Orden | Salida en `resultados/` |
 |---|---|---|
@@ -272,6 +280,13 @@ COMUN="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 40 --muestra 10 
 | 4 | `node herramientas/capacidades.mjs --parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 5 --muestra 10 --media 1 --salida proporcionales-g4.csv $PEQ capacidades=proporcionales` | `proporcionales-g4.txt` y `.csv` |
 | 5 | la 4 con `frecuenciaAtaque=0` (y `--salida proporcionales-sin-ataque-g4.csv`) | `proporcionales-sin-ataque-g4.txt` y `.csv` |
 | 6 | `node herramientas/capacidades.mjs $COMUN $PEQ parentesco=si` y lo mismo con `ganancia=10` | `parentesco-g4.txt`, `parentesco-g10.txt` |
+| 7 | `node herramientas/capacidades.mjs $COMUN $PEQ caracteristicaNeutra=si`, y lo mismo con `ganancia=` 3, 10 y 20 | `neutra-g4.txt`, `neutra-gG.txt` |
+| 8 | la 7 (luz 4) con `frecuenciaAtaque=0`: control en que el ataque tampoco sirve para nada | `neutra-sin-ataque-g4.txt` |
+| 9 | `node herramientas/capacidades.mjs $COMUN $PEQ combate=azar`, y lo mismo con `ganancia=10` y con `caracteristicaNeutra=si` (luz 4) | `azar-g4.txt`, `azar-g10.txt`, `azar-neutra-g4.txt` |
+| 10 | `node herramientas/capacidades.mjs $COMUN $PEQ tiposAtaque=dos`, y lo mismo con `ganancia=10` y con `caracteristicaNeutra=si` (luz 4) | `dos-tipos-g4.txt`, `dos-tipos-g10.txt`, `dos-tipos-neutra-g4.txt` |
+| 11 | la 10 con `eleccionAtaque=hereditaria` (luz 4 y luz 10) | `dos-tipos-gen-g4.txt`, `dos-tipos-gen-g10.txt` |
+| 12 | `node herramientas/capacidades.mjs $LARGO $PEQ ganancia=20 gananciaFinal=2 inicioCambioLuz=20 aniosCambioLuz=80 --salida luz-baja-20a2.csv` | `luz-baja-20a2.txt` y `.csv` |
+| 13 | `node herramientas/capacidades.mjs $LARGO $PEQ ganancia=3 gananciaFinal=20 inicioCambioLuz=20 aniosCambioLuz=80 --salida luz-sube-3a20.csv` | `luz-sube-3a20.txt` y `.csv` |
 
 Cada orden tarda hasta 5 minutos en un portátil de 2024 (la 3, 15; la 4 y la 5, medio
 minuto). Los informes llevan en la cabecera todos los parámetros con que se obtuvieron.
@@ -287,6 +302,14 @@ ejecuciones**: antes era un 5 % de la propia A media, que con una A media de 5 l
 oscilación a una deriva de medio punto.
 
 ## Resultados
+
+**Aviso (2026-12-24): todo lo que sigue se obtuvo con la base anterior, con día y noche**
+(`modoLuz = binaria`). Desde ese día la base del experimento no tiene ciclos de luz
+(`modoLuz = uniforme`: ni día y noche, ni estaciones, ni latitud; lo decidió Juan Luis). Estos
+resultados y los hallazgos de abajo están **pendientes de repetir con la base nueva**; una
+prueba corta (3 semillas, 6 años, luz 4) da un reparto parecido: A 4,4–5,7, F 64–67, D 28–31.
+Los informes de la base anterior (órdenes 1 a 6) están en `resultados/con-dia-y-noche/`; para
+repetirlos letra a letra hay que añadir `modoLuz=binaria` a cada orden.
 
 Todas las cifras son medias de los últimos 10 años de 40, salvo que se diga otra cosa. Entre
 paréntesis, el intervalo entre semillas.

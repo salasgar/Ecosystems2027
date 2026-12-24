@@ -163,8 +163,8 @@ export class Registro {
 
     let sumaVel = 0, sumaTestigo = 0, sumaLlenado = 0, sumaFila = 0;
     let sumaDespl = 0, sumaSaltos = 0, ceros = 0, casiCeros = 0;
-    const cuentaEsp = [0, 0, 0];
-    const velEsp = [0, 0, 0];
+    const cuentaEsp = [0, 0, 0, 0, 0];
+    const velEsp = [0, 0, 0, 0, 0];
     let sumaFidelidad = 0;
     let sumaAtaque = 0, sumaFoto = 0, sumaDefensa = 0, sumaUmbralPar = 0;
     let sumaAtaque2 = 0, sumaDefensa2 = 0, sumaNeutra = 0, sumaPreferencia = 0;

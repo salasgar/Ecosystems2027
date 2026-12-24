@@ -13,7 +13,7 @@ Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
 
 ### 🔧 Barreras geográficas
 
-*Nota del 2026-12-09, en [Barreras geográficas/Barreras geográficas.txt](<Barreras geográficas/Barreras geográficas.txt>).*
+*Nota del 2026-12-09, en [notas/Barreras geográficas/Barreras geográficas.txt](<../notas/Barreras geográficas/Barreras geográficas.txt>).*
 
 > Introduzcamos otro elemento más: las barreras geográficas. Quiero poder pintar en el ecosistema
 > ciertas casillas, que serían casillas prohibidas a las que no se puede ir. Las pintaría con el
@@ -39,7 +39,7 @@ Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
 
 ### Ventaja de la velocidad
 
-*Carpeta [Ventaja de la velocidad/](<Ventaja de la velocidad/>), del 9 y el 10 de diciembre de 2026.*
+*Carpeta [notas/Ventaja de la velocidad/](<../notas/Ventaja de la velocidad/>), del 9 y el 10 de diciembre de 2026.*
 
 No hay nota escrita. Solo hay seis archivos de parámetros, y en el nombre de uno está la pregunta
 **«¿Por qué se extinguen los herbívoros?»**. Falta escribir qué se quería investigar.
@@ -48,9 +48,12 @@ No hay nota escrita. Solo hay seis archivos de parámetros, y en el nombre de un
 
 *Copiadas de [HALLAZGOS.md](HALLAZGOS.md), donde siguen al día.*
 
-- **¿Por qué ayuda heredar el rumbo?** Los rumbos de los supervivientes no muestran ninguna
-  preferencia, pero se miden juntando los dos hemisferios y siempre en marzo. Falta mirar el rumbo
-  respecto al polo más cercano, por hemisferio y por estación.
+- **¿Por qué heredar el rumbo ayuda?** Lo más natural es que el rumbo de quien ha criado en
+  tierra recién liberada apunte hacia donde sigue habiendo tierra libre, pero no está medido, y
+  los rumbos de los supervivientes no muestran ninguna preferencia. Sí se sabe que sin
+  estaciones, y por tanto sin tierra que se vacíe, la fidelidad baja (hallazgo 22). Los rumbos
+  se miden juntando los dos hemisferios y siempre en marzo; falta mirarlos respecto al polo más
+  cercano, por hemisferio y por estación.
 - **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? Hacen falta más de
   200 años de simulación.
 - **¿Por qué baja la fidelidad al principio?**
@@ -92,6 +95,19 @@ el ecosistema se autodestruye? ¿Cómo influye la intensidad de la luz? Variante
 - las tres cifras son proporciones de las reservas, así que los pequeños son más vulnerables;
 - un gen de parentesco con un umbral por debajo del cual no se ataca. ¿A qué grado de parentesco
   se llega?
+
+Hechas después, como opciones del mismo experimento (propuestas por Juan Luis el 2026-12-24):
+combate al azar, luz que cambia con los años, dos tipos de ataque cada uno con su defensa, un gen
+que elige el tipo de ataque y una característica sin efecto que sirve de vara de medir.
+
+**Posibilidad para más adelante: la velocidad dentro del reparto** (2026-12-24, sin decidir). Que
+la velocidad de desplazamiento sea una cifra más que compita con el ataque, la defensa y la
+fotosíntesis por las 100 unidades. Para que no sea otra cifra inútil, moverse tendría que ser lo
+que provoca los ataques: saltar a una casilla ocupada sería atacar a quien la ocupa, y quien gana
+se la queda. Así la velocidad sería la frecuencia con que un cazador se encuentra con una presa,
+y sustituiría dos reglas que hoy son arbitrarias: que todos intentan atacar con la misma
+probabilidad por ciclo (`frecuenciaAtaque`) y que atacar no cuesta nada. Pregunta: ¿salen solos
+tipos distintos, plantas que ni se mueven ni atacan y cazadores con ataque y velocidad?
 
 #### Armas y escudos
 

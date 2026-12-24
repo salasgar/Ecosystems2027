@@ -1,0 +1,21 @@
+t=20000 n=220 fid_med=0.111 test_med=0.686 fid_media=0.127 test_media=0.649 v_med=0.300 plantas=0.17 Ep=49
+t=40000 n=238 fid_med=0.096 test_med=0.711 fid_media=0.104 test_media=0.592 v_med=0.300 plantas=0.16 Ep=47
+t=60000 n=252 fid_med=0.114 test_med=0.541 fid_media=0.140 test_media=0.580 v_med=0.300 plantas=0.15 Ep=47
+t=80000 n=247 fid_med=0.137 test_med=0.657 fid_media=0.155 test_media=0.588 v_med=0.300 plantas=0.16 Ep=46
+t=100000 n=230 fid_med=0.103 test_med=0.473 fid_media=0.122 test_media=0.478 v_med=0.300 plantas=0.18 Ep=51
+t=120000 n=257 fid_med=0.102 test_med=0.482 fid_media=0.123 test_media=0.530 v_med=0.300 plantas=0.16 Ep=51
+t=140000 n=217 fid_med=0.107 test_med=0.257 fid_media=0.133 test_media=0.380 v_med=0.300 plantas=0.17 Ep=51
+t=160000 n=239 fid_med=0.129 test_med=0.428 fid_media=0.156 test_media=0.446 v_med=0.300 plantas=0.16 Ep=49
+t=180000 n=227 fid_med=0.158 test_med=0.357 fid_media=0.163 test_media=0.354 v_med=0.300 plantas=0.17 Ep=50
+t=200000 n=230 fid_med=0.153 test_med=0.488 fid_media=0.157 test_media=0.476 v_med=0.300 plantas=0.16 Ep=49
+t=220000 n=236 fid_med=0.114 test_med=0.422 fid_media=0.136 test_media=0.418 v_med=0.300 plantas=0.17 Ep=47
+t=240000 n=218 fid_med=0.098 test_med=0.314 fid_media=0.133 test_media=0.351 v_med=0.300 plantas=0.17 Ep=47
+t=260000 n=254 fid_med=0.094 test_med=0.561 fid_media=0.112 test_media=0.531 v_med=0.300 plantas=0.15 Ep=42
+t=280000 n=209 fid_med=0.088 test_med=0.584 fid_media=0.118 test_media=0.526 v_med=0.300 plantas=0.18 Ep=50
+t=300000 n=233 fid_med=0.124 test_med=0.658 fid_media=0.147 test_media=0.601 v_med=0.300 plantas=0.16 Ep=48
+t=320000 n=223 fid_med=0.119 test_med=0.429 fid_media=0.127 test_media=0.476 v_med=0.300 plantas=0.17 Ep=48
+t=340000 n=268 fid_med=0.152 test_med=0.609 fid_media=0.177 test_media=0.570 v_med=0.300 plantas=0.15 Ep=47
+t=360000 n=195 fid_med=0.085 test_med=0.737 fid_media=0.115 test_media=0.591 v_med=0.300 plantas=0.18 Ep=49
+t=380000 n=230 fid_med=0.100 test_med=0.766 fid_media=0.124 test_media=0.687 v_med=0.300 plantas=0.16 Ep=46
+t=400000 n=239 fid_med=0.095 test_med=0.899 fid_media=0.120 test_media=0.867 v_med=0.300 plantas=0.16 Ep=50
+ST [[{"n":8995,"vida":5487286,"hijos":7270},{"n":79345,"vida":59273231,"hijos":82809}],[{"n":4281,"vida":2475059,"hijos":3286},{"n":9292,"vida":6418925,"hijos":8661}],[{"n":266,"vida":139720,"hijos":167},{"n":179,"vida":118116,"hijos":139}],[{"n":6,"vida":3865,"hijos":5},{"n":2,"vida":1609,"hijos":7}]]

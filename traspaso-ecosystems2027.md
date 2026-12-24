@@ -1,83 +1,131 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-09 · Sesiones previas: 3
+Actualizado: 2026-12-24 (noche) · Sesiones previas: al menos 7
 
 ## Objetivo
 
-Aplicación web para simular ecosistemas, de Juan Luis Salas, para hacer experimentos de
-evolución. Los experimentos 1-3 (coste de moverse, dos especies, herencia del rumbo) están
-hechos y en `main`. **El trabajo en curso es el experimento 4: plantas, herbívoros y
-carnívoros.** Pone a prueba su hipótesis: «un ecosistema con carnívoros es más estable que uno
-sin carnívoros; sin ellos es más probable que se extinga alguna especie». También pregunta qué
-modalidad de movimiento prevalece, hacia dónde evolucionan la fidelidad, la fuerza de los
-carnívoros y la distancia de la semilla.
+Aplicación web de Juan Luis Salas para simular ecosistemas y hacer experimentos de evolución.
+Los experimentos 1-3 (coste de moverse, dos especies, herencia del rumbo) están en `main`. El
+4 (plantas, herbívoros y carnívoros) y el 6 (ataque, fotosíntesis y defensa que suman 100) están
+hechos, cada uno en su rama. El 5 queda reservado para las **barreras geográficas**, cuyo código
+está hecho en un reparto y cuyo experimento falta diseñar. Ahora toca **llevar las ramas a
+`main`**. Las ideas de experimentos futuros están en `experimentos/IDEAS.md`.
 
 ## Estado actual
 
-- **Rama `experimento-4`**, en el worktree `.claude/worktrees/experimento-4/`, 4 commits sobre
-  `main` (último `3a5c83a`), **sin fusionar con `main` ni subir**. Árbol limpio. Ahí está todo lo
-  del experimento 4; en `main` no hay nada de él.
-- **Motor hecho y probado**: 147 tests en verde (`npm test` en el worktree); los experimentos
-  1-3 dan lo mismo, número a número (`tests/replicabilidad.test.js`). Todo lo nuevo está
-  apagado por defecto (`cadenaTrofica = 'no'`).
-- **Ficha del experimento al día**: `experimentos/04-depredadores/EXPERIMENTO.md` en el
-  worktree. Tiene el modelo, todas las decisiones con quién las tomó, las medidas fijadas, el
-  registro de la calibración (7 barridos) y los resultados del modelo de juguete. **Léela
-  entera antes de tocar nada.**
-- **Calibración a medias.** Régimen con carnívoros viables encontrado en el tablero de 128 × 64:
-  mantenimiento de los carnívoros 0,5 (sobreviven 3 años en 5 de 6 semillas). Configuración en
-  `experimentos/04-depredadores/resultados/calibracion/base.json` más los `clave=valor` de cada
-  archivo. **El `parametros.json` del experimento 4 sigue siendo el provisional**, sin los
-  valores calibrados.
-- **Decidido y sin implementar: la reposición en el arranque** (ver «Siguiente paso»).
-- **La interfaz no enseña la cadena trófica**: ni las dos capas ni las especies nuevas (el mapa
-  pinta una sola capa). Los resultados salen de la herramienta `herramientas/cadena.mjs`.
-- Otros worktrees: `experimento-2` (rama `especies`, ya fusionada en `main`, limpio) y
-  `testigos-con-coste` (rama de otra sesión, en `fc3ee28`, con 17 archivos cambiados sin
-  commitear: no tocar sin preguntar).
+**`main`** tiene ya el experimento 4: `experimento-4` se fusionó el 2026-12-24 (`b34fa5f`), sin
+conflictos, y `npm test` da 157 de 157, con la replicabilidad de los experimentos 1-3 en verde.
+GitHub va hasta `4f4b5b6`; la fusión no está subida. Lo demás del 2026-12-24:
+- Experimento 3, fidelidad por latitud (`6ccfe92`: ficha, hallazgo 22 y scripts). El CSV de
+  1,9 MB se sacó de git (`1d124e7`) y se regenera con `latitud/fidelidad-por-latitud.mjs`; sigue
+  en el historial de GitHub dentro de `6ccfe92`.
+- Las notas que no son experimentos, `Barreras geográficas/` y `Ventaja de la velocidad/`, se
+  movieron a **`notas/`** (`93d5797`), porque `tests/experimentos.test.js` trataba cada carpeta de
+  `experimentos/` como un experimento.
+- La pregunta abierta «¿Por qué heredar el rumbo ayuda?» recoge lo medido sin estaciones, igual
+  en `HALLAZGOS.md` y en su copia de `IDEAS.md` (`5c4e3ac`).
+
+**Ramas** (worktrees en `.claude/worktrees/`; en GitHub solo están `main` y `experimento-4`):
+1. **`experimento-4`**: **fusionada en `main`** (`b34fa5f`) y subida a GitHub como rama
+   (`origin/experimento-4`). La fase 5 (robustez, con estaciones y otros niveles de luz) está sin
+   hacer, y la ficha dice «falta decidir cómo seguir».
+2. **`experimento-6`**: hecha el 2026-12-24 con Fable (`04d0687`), sin subir ni fusionar.
+   - El mecanismo es `capacidades`, apagado por defecto: con él apagado, los experimentos 1-3
+     dan lo mismo número a número. Tiene una variante con proporciones de la reserva y otra con
+     gen de parentesco.
+   - Incluye la herramienta `herramientas/capacidades.mjs`, 51 tests en
+     `tests/capacidades.test.js` y la pestaña «Capacidades» de la interfaz.
+   - La ficha tiene 10 hallazgos; el principal es una «paz armada»: el tablero se llena y casi
+     nadie se come a nadie.
+   - Pendiente de Juan Luis: qué freno ponerle a la variante 1, que crece sin techo.
+   - Con el mecanismo apagado, uno de los cuatro casos de `herramientas/rendimiento.mjs` va un
+     7 % más lento, y no se sabe por qué.
+   - **Con `main` (que ya lleva el experimento 4) choca en 9 archivos**:
+     - los `parametros.json` de los experimentos 1-3;
+     - `index.html` y `js/ui/mapa.js`;
+     - `js/motor/{ciclo,mundo,parametros,serializar}.js`.
+
+     Las dos ramas añaden parámetros y código del motor en los mismos sitios. Además, **las dos
+     traen una fase de arranque que repone organismos**: `diasArranque`/`minimoArranque` en el 4
+     y `poblacionArranque`/`diasEstablesArranque` en el 6. Hay que decidir con Juan Luis si se
+     unifican.
+3. **`testigos-con-coste`**: 2 commits propios (`5650c6b`, `d45101d`, del 2026-12-09, hechos
+   con Fable); le faltan 19 de `main`.
+   - Añade un gen testigo por cada gen, que paga los mismos costes sin hacer nada;
+     `costeTestigos = 'si'` va por defecto, y el `.eco` pasa a la versión 2.
+   - El 2026-12-24 se intentó fusionar `main` dentro y se abortó: 16 conflictos en 7 archivos.
+     La rama nació antes de las especies y del rumbo.
+   - `main` tiene un solo gen `testigo` (el de la velocidad); la rama lo sustituye por
+     `testigoVel`, `testigoCap`, `testigoUmbral` y `testigoReserva`.
+   - Hay que decidir con Juan Luis:
+     - si la fidelidad al rumbo también lleva testigo, y con qué coste;
+     - cómo se nombran los campos;
+     - cómo quedan `MODOS_DE_CAMPO` y el `.eco` v2 con los campos de especie;
+     - el orden de los índices de estadísticas: las de especie «van al final para no mover los
+       índices».
+   - Ojo: con `costeTestigos = 'si'` por defecto, el modelo cambia.
+4. **`barreras`**: es del reparto ECO (ver abajo); **no se fusiona** hasta que el reparto lo diga.
+5. **`especies`** (worktree `.claude/worktrees/experimento-2/`): ya está entera en `main`. El
+   worktree se puede quitar, con el permiso de Juan Luis.
+
+**Barreras geográficas: el reparto ECO**, en `reparto/` (no se commitea: está en
+`.git/info/exclude`). El tablón es `reparto/_ESTADO.md`, y la ficha, `reparto/proyecto.md`. El
+código va en la rama `barreras` (worktree `.claude/worktrees/barreras/`).
+- Están terminadas la tarea 01, el motor (`0c45eab`); la 02, el pincel de la interfaz
+  (`7188bea`); y la 03, las herramientas (`0a98cc1`).
+- Queda la 04, que es **manual y de banda ALTO**: diseñar con Juan Luis el experimento 5 en
+  `experimentos/05-barreras-geograficas/`. El reparto sigue activo en el lanzador, pero no tiene
+  tareas automáticas pendientes.
 
 ## Siguiente paso
 
-1. **Implementar la reposición en el arranque** en el motor de la rama `experimento-4`. Lo
-   acordado con Juan Luis el 2026-12-09:
-   - parámetro «días de arranque», ≈30;
-   - durante el arranque, cada especie de animal (nivel × modalidad) que baje de 10 individuos
-     se repone hasta 10;
-   - igual en las dos ramas de cada pareja: los herbívoros en las dos, los carnívoros solo en
-     la suya;
-   - los repuestos, con genes nuevos al azar de los rangos iniciales (como `introducir`), y su
-     energía en `cont.introducido`;
-   - apagado por defecto; con tests; las extinciones se cuentan desde que acaba el arranque
-     (`cadena.mjs` tiene que saberlo).
-2. Repetir el barrido del tablero grande con la reposición y fijar los parámetros calibrados en
-   `experimentos/04-depredadores/parametros.json`.
-3. Decidir `T` y el número de parejas, y lanzar el experimento con semillas distintas de las de
-   la calibración (la ficha dice: calibración con semillas 101 en adelante, experimento 1-40).
-   La calibración hecha hasta ahora usó las semillas 1-6: **hay que cambiarlo**, a la calibración
-   a 101+ o el experimento a otras.
+Juan Luis decidió el 2026-12-24 este orden: **primero llevar `experimento-4` y `experimento-6` a
+`main`, y después adaptar `testigos-con-coste` una sola vez al motor final.** Antes de tocar
+nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol principal.
+1. ~~Fusionar `experimento-4` en `main`~~: hecho el 2026-12-24 (`b34fa5f`).
+2. **Fusionar `experimento-6`** (es lo siguiente). Mejor primero `main` dentro de `experimento-6`, en su worktree,
+   y luego llevarla a `main`.
+   - Antes de resolver los 9 conflictos, proponerle a Juan Luis qué se hace con las dos fases de
+     arranque.
+   - Después, `npm test` (con los 51 de capacidades) y `tests/replicabilidad.test.js`, que
+     cubre los experimentos 1-3.
+3. **Fusionar `main` en `testigos-con-coste`**, proponiéndole antes las decisiones de diseño que
+   hay arriba. Con la fusión hecha, comprobar si los experimentos 1-4 y 6 siguen dando lo mismo
+   con `costeTestigos = 'si'`; si no, decidirlo con él (¿`'no'` por defecto en los experimentos?).
+4. Ninguna fusión se commitea ni se sube sin que lo pida Juan Luis: lo ha ido pidiendo una a una.
+5. Después, con él: la tarea 04 del reparto (experimento 5, barreras), la fase 5 del experimento
+   4, el freno de la variante 1 del experimento 6, o algo de `experimentos/IDEAS.md`.
 
-Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto) — implementar es sencillo, pero lo
-que viene después es interpretar barridos y fijar la calibración sin sesgar la hipótesis.
+Banda de modelo para retomar: ALTO (Opus 5.5 · Alto). Los pasos 2 y 3 son fusiones de diseño en
+el núcleo del motor.
 
 ## Decisiones tomadas
 
 Las del experimento 4 están todas, con su porqué y quién las tomó, en la tabla «Decisiones
-tomadas» de la ficha. Las más importantes:
+tomadas» de su ficha (`experimentos/04-depredadores/EXPERIMENTO.md` en la rama `experimento-4`).
+Las del 6 están en su ficha (`experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md` en la
+rama `experimento-6`). Las de las barreras están en `reparto/proyecto.md` («Reglas del modelo
+decididas por Juan Luis (2026-12-24)»). Las más importantes:
 
 | Decisión | Por qué |
 |---|---|
+| Orden de las fusiones: `experimento-4`, luego `experimento-6`, y `testigos-con-coste` al final | Juan Luis, 2026-12-24. Los dos experimentos traen su mecanismo apagado y no tocan los experimentos 1-3; los testigos cambian el modelo por defecto y así se adaptan una sola vez |
+| El número 5 de experimento es para las barreras | Lo fija la tarea 04 del reparto ECO (`experimentos/05-barreras-geograficas/`); por eso el de ataque, fotosíntesis y defensa es el 6 |
 | Dos capas: una planta y un animal por casilla | Para que el herbívoro pueda estar encima de la planta que se come |
 | El herbívoro se come la planta entera de su casilla; la semilla se paga aunque se pierda; la fuerza es un gen | Decisiones de Juan Luis, 2026-12-08 |
 | El carnívoro ataca a un herbívoro de una casilla vecina al azar, éxito F/(1+F), cada intento cuesta energía | Regla de Juan Luis. Sin el coste por intento, los intentos repetidos hacen inútil la fuerza |
 | Coste del salto `k·v^α·peso^β`, con α = 3 y β = 2 | Juan Luis temía que v³ fuera demasiado duro. Con v < 1 es al revés, y α = 1 no da varias casillas por salto (probado en el modelo de juguete) |
-| Cuatro modalidades de movimiento para los animales: errante, heredero, por tramos (gen `tramo`) y con giro (gen `giro`) | Las dos últimas las pidió Juan Luis, para ver cuál prevalece |
-| Luz «uniforme» (g/2 en cada ciclo y casilla), sin estaciones ni ciclo día/noche, en el experimento principal | Juan Luis: el invierno sería otra causa de extinción. Las estaciones quedan como prueba de robustez |
-| No estabilizar el sistema sin carnívoros; calibrar solo con parámetros, sin reglas nuevas | Juan Luis: interesa que tienda a la extinción, para ver si los carnívoros lo estabilizan. Lo que sí hace falta es que no se hunda en dos días |
-| Parejas que se separan en el instante 0: misma siembra, carnívoros solo en una rama | Un sistema que tiende a la extinción no aguanta un calentamiento previo |
-| Medida principal: cuántas de las 4 especies de herbívoros quedan a los T años, pareja a pareja | La anterior («se extingue alguna») no distingue nada: los herbívoros errantes mueren siempre, en las dos ramas, en 4-8 días |
-| Genes iniciales al azar con rangos anchos | Juan Luis quiere mucha diversidad inicial y que la selección elija. El riesgo (extinciones por la siembra) lo cubre la reposición |
-| Todo lo nuevo del motor, apagado por defecto y sin alterar los experimentos 1-3 | Lo exige `tests/replicabilidad.test.js`. Al añadir un parámetro hay que añadirlo también a los cuatro `parametros.json` (lo exige `tests/experimentos.test.js`) |
-| Commits locales con rutas explícitas, en la rama `experimento-4` | Juan Luis los ha ido pidiendo uno a uno. No fusionar con `main` ni subir sin que lo pida |
+| Luz «uniforme» en el experimento 4, sin estaciones ni ciclo día/noche | Juan Luis: el invierno sería otra causa de extinción. Las estaciones quedan para la fase de robustez |
+| No estabilizar el sistema sin carnívoros; calibrar solo con parámetros | Juan Luis: interesa que tienda a la extinción, para ver si los carnívoros lo estabilizan |
+| Reposición en el arranque: `diasArranque` (0 por defecto) y `minimoArranque` (10), con genes nuevos de los rangos iniciales | Acordado el 2026-12-09, para que la siembra al azar no extinga especies antes de empezar |
+| Medida principal del experimento 4: si la rama se queda sin ningún herbívoro antes de T = 50 años (McNemar, pareja a pareja) | Juan Luis, 2026-12-09, a propuesta de Claude, antes de correr el experimento. Las dos medidas anteriores no distinguían nada |
+| Carnívoros con mantenimiento 0,5 y coste del intento 0,5; semillas de calibración 101 en adelante y del experimento 201-240 | Juan Luis, 2026-12-09 |
+| Todo lo nuevo del motor, apagado por defecto y sin alterar los experimentos 1-3 | Lo exige `tests/replicabilidad.test.js`. Un parámetro nuevo se añade a todos los `parametros.json` (lo exige `tests/experimentos.test.js`) |
+| Lo que no es un experimento numerado va en `notas/`, no en `experimentos/` | `tests/experimentos.test.js` trata cada carpeta de `experimentos/` como un experimento (2026-12-24) |
+| Commits con rutas explícitas; nunca `git add .`, `-A` ni `commit -a` | Varias sesiones comparten el árbol principal y su índice |
+| No fusionar ni subir sin que lo pida Juan Luis | Los ha ido pidiendo uno a uno. El 2026-12-24 pidió subir `main` directamente, sin PR, y la rama `experimento-4` |
+| Las ideas de experimentos futuros van en `experimentos/IDEAS.md`. Cuando una pase a ser experimento, se le pone carpeta numerada y se marca allí con enlace | Juan Luis, 2026-12-24 |
+| Las preguntas abiertas de `IDEAS.md` son copia de las de `HALLAZGOS.md`: si cambian, se cambian en los dos | `IDEAS.md` dice que en `HALLAZGOS.md` «siguen al día» |
 
 Las de los experimentos 1-3 están en sus fichas y en `experimentos/HALLAZGOS.md`.
 
@@ -85,40 +133,49 @@ Las de los experimentos 1-3 están en sus fichas y en `experimentos/HALLAZGOS.md
 
 | Se descartó | Motivo |
 |---|---|
+| Fusionar primero `main` en `testigos-con-coste` | Juan Luis eligió el 2026-12-24 llevar antes los experimentos 4 y 6 a `main` |
 | Comer a bocados (la planta sobrevive) | Juan Luis eligió la planta entera |
 | Atacar saltando a la casilla de la presa | Juan Luis prefirió la adyacencia |
 | Huida del herbívoro tras un ataque fallido | Se prefirió el coste por intento, más sencillo. Solo vuelve si la fuerza no se comporta como se espera |
-| Exponente 1 de la velocidad | Probado: la velocidad se queda por debajo de 1 casilla por ciclo, y hubo más extinciones al arrancar. Juan Luis decidió mantener v³ |
+| Exponente 1 de la velocidad | Probado: la velocidad se queda por debajo de 1 casilla por ciclo y hubo más extinciones al arrancar. Juan Luis decidió mantener v³ |
 | Reglas que estabilicen el sistema planta-herbívoro (lluvia de semillas, tamaño mínimo para comerse una planta…) | Juan Luis no quiere estabilizarlo: la inestabilidad es lo que se pone a prueba |
-| Reponer solo durante 100-200 ciclos | Son 1-2 días; los errantes caen hacia el día 4-8 y los carnívoros hacia el 10-30. Se acordó un arranque de ≈30 días |
-| Reponer con copias de los supervivientes | No sirve si la especie llega a 0. Genes nuevos de los rangos iniciales |
-| Reutilizar código de sus proyectos antiguos (Ecosystems 2015, `pruebas_cpp` 2020, ecosystem 2016-19) | Arrastraba lo que los hundió (settings interpretados, organismos como diccionarios, orden fijo, toro) |
+| Reponer solo durante 100-200 ciclos, o con copias de los supervivientes | Son 1-2 días y las extinciones llegan hasta el día 30. Las copias no sirven si la especie llega a 0 |
+| Medidas «se extingue alguna especie» y «cuántas modalidades de herbívoros quedan» como medida principal | No distinguen: los errantes mueren siempre, y con reposición queda una modalidad en casi todas las ejecuciones |
+| Reutilizar código de sus proyectos antiguos (Ecosystems 2015, `pruebas_cpp` 2020, ecosystem 2016-19) | Arrastraba lo que los hundió (settings interpretados, organismos como diccionarios, orden fijo, toro). Las *ideas* de esos proyectos sí sirven: están en `IDEAS.md` |
 | Generador mulberry32 | Agota su periodo; se usa sfc32 |
 | Licencia puesta por Claude | La decisión es de Juan Luis y no la ha tomado |
 
 ## Archivos
 
-Del experimento 4, todo en `/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-4/`:
+En `/Users/salasgar/Documents/git/Ecosystems2027/`:
+- `README.md`, `ESPECIFICACION.md` (en `main` no recoge el experimento 4 ni las barreras).
+- `experimentos/README.md` (índice), `experimentos/HALLAZGOS.md` (hallazgos numerados y preguntas
+  abiertas) y `experimentos/IDEAS.md` (ideas de experimentos futuros).
+- `experimentos/01-coste-de-moverse/`, `02-dos-especies/`, `03-herencia-del-rumbo/`: ficha,
+  `parametros.json` y resultados de cada uno. El 3 tiene además `latitud/`.
+- `notas/Barreras geográficas/Barreras geográficas.txt`: el encargo original de las barreras.
+- `notas/Ventaja de la velocidad/`: seis `parametros-*.json` del 9 y 10 de diciembre.
+- `resultados/linajes/`, `resultados/muertes-y-cria/`: medidas sueltas del modelo.
+- `reparto/`: el reparto ECO de las barreras (tablón, ficha, tareas y `hechos/`).
 
-- `experimentos/04-depredadores/EXPERIMENTO.md` — la ficha: modelo, decisiones, medidas, diseño,
-  órdenes, registro de calibración y resultados.
-- `experimentos/04-depredadores/parametros.json` — provisional, sin calibrar.
-- `experimentos/04-depredadores/resultados/calibracion/` — `base.json` y la salida del barrido
-  del tablero grande (un `.txt` y un `.csv` por punto; los nombres dicen mantenimiento y coste
-  del intento de los carnívoros).
-- `experimentos/04-depredadores/juguete/juguete-herbivoros.mjs` — modelo de juguete de
-  herbívoros (prueba de α = 1), con su salida.
-- `experimentos/04-depredadores/juguete/fidelidad/` — investigación de la fidelidad
-  (`sim.mjs`, `run.sh`, `analiza.mjs` y `salida/`).
-- `js/motor/mundo.js`, `ciclo.js`, `parametros.js` — la cadena trófica (`rejillaAnimal`,
-  `introducir`, `censoCadena`, niveles `PLANTA`/`HERBIVORO`/`CARNIVORO`, especies `POR_TRAMOS` y
-  `CON_GIRO`), grupo de parámetros «cadena».
-- `herramientas/cadena.mjs` — censo de las 9 especies y genes, extinciones, parejas
-  (`--pareja-anio 0 --pareja-densidad 0.01`), censos cada N días (`--censo-dias`), CSV.
-- `tests/cadena.test.js` — 20 tests de la cadena trófica.
+En la rama `experimento-4` (`.claude/worktrees/experimento-4/`):
+- `experimentos/04-depredadores/EXPERIMENTO.md`: la ficha completa.
+- `experimentos/04-depredadores/resultados/`: calibración, `calibracion-arranque/` y
+  `experimento/` (`lanza.sh`, `analiza.mjs`, `resumen.txt`, tandas `s*.txt` y `s*.csv.gz`).
+- `herramientas/cadena.mjs` y `tests/cadena.test.js`.
 
-Del proyecto: `README.md`, `ESPECIFICACION.md` (**no recoge todavía el experimento 4**: está en la
-ficha), `experimentos/README.md`, `experimentos/HALLAZGOS.md`.
+En la rama `experimento-6` (`.claude/worktrees/experimento-6/`):
+- `experimentos/06-ataque-fotosintesis-defensa/`: `EXPERIMENTO.md` (ficha, resultados,
+  hallazgos, notas y límites), `parametros.json` y `resultados/`.
+- `herramientas/capacidades.mjs` y `tests/capacidades.test.js`.
+
+En la rama `testigos-con-coste` (`.claude/worktrees/testigos-con-coste/`): `tests/testigos.test.js`
+y los resultados por latitud del modelo con testigos.
+
+Fuera del repositorio, el material antiguo del que salen las ideas de `IDEAS.md`:
+- `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/PERSONAL/PROGRAMACIÓN/ECOSISTEMAS/`
+  (sobre todo `DESCRIPCION DE EXPERIMENTOS/` y `Más cosas/ANTIGUO ECOSISTEMAS/`).
+- `~/Documents/git/Archivos-de-Ecosistems/Ideas para nuevos experimentos.docx`.
 
 ## Preferencias para este proyecto
 
@@ -126,40 +183,38 @@ ficha), `experimentos/README.md`, `experimentos/HALLAZGOS.md`.
 - Los resultados se cuentan separando lo medido de lo que es hipótesis, con sus reservas
   (cuántas semillas, qué no se ha comprobado).
 - CSV con `;` y coma decimal.
-- Puede delegarse en subagentes con modelo más barato lo separable (memoria del proyecto). La
-  investigación de la fidelidad se hizo así con Sonnet, y se comprobaron sus cifras.
+- Puede delegarse en subagentes con modelo más barato lo separable (memoria del proyecto).
 - Los lotes largos, en segundo plano. El shell es zsh: no meter varios argumentos en una
-  variable (`$args` no se parte), y los procesos lanzados con `&` tienen que esperarse con
-  `wait` en la misma orden.
+  variable (`$args` no se parte), y los procesos lanzados con `&` hay que esperarlos con `wait`
+  en la misma orden.
 - Juan Luis va proponiendo ideas a mitad de trabajo; se discuten, se le propone una versión
   afinada y se apunta en la ficha quién decidió qué.
+- Las notas antiguas de Juan Luis, cuando se recogen, se citan con el archivo de origen. Las que
+  son cortas se copian literalmente.
 
 ## Contexto que no está en los archivos
 
-**Rendimiento.** En 128 × 64 con la cadena trófica, un barrido de 6 puntos × 6 semillas × 3 años,
-en parejas, tardó unos 20-30 minutos con 6 procesos. Las ejecuciones en que mueren todos los
-animales se paran solas (`cadena.mjs` deja de simular cuando no queda ninguno). La máquina tiene
-8 núcleos.
+**Varias sesiones a la vez.** El 2026-12-24 trabajaron en el árbol principal varias sesiones a la
+vez: esta, una con Sonnet que movió las notas e intentó la fusión de testigos, y una con Fable que
+hizo el experimento 6. Antes de tocar nada, mirar `git status`, `git log` y los worktrees, y no
+commitear lo que no sea propio.
 
-**Lo aprendido al calibrar** (detalle en la ficha):
-- El sistema planta-herbívoro explota y se hunde en días: el herbívoro se reproduce cada
-  10-15 ciclos y a una planta le cuesta más de 200 ciclos rehacerse.
-- Con herbívoros, **las plantas evolucionan hacia ser mala comida** (el umbral baja de 175 a 35;
-  la reserva que dan a la semilla, de 70 a 7; la distancia de la semilla, de 4,3 a 2,2). Sin
-  herbívoros no cambian. Es un resultado en sí mismo, con una sola semilla.
-- Los carnívoros que gastan poco acaban con los herbívoros en 1-4 semanas y después mueren de
-  hambre; en esos casos la rama con carnívoros pierde sus herbívoros antes que la rama sin
-  ellos. Con mantenimiento 0,5 sobreviven más.
-- Sin carnívoros suelen quedar herbívoros de una sola modalidad, «con giro» o «por tramos».
+**Rendimiento.** El experimento 4 completo (40 parejas × 50 años, 128 × 64) tardó 76 minutos con
+6 hilos, unos 7 s por pareja y año. La máquina tiene 8 núcleos.
 
-**Fidelidad (modelo de juguete, 7 variantes × 8 semillas):** en herbívoros la fidelidad baja a
-≈0,1 por selección (el gen testigo, no); heredar el rumbo deja un 15-25 % menos de hijos; el
-atasco no es la causa; con comida inagotable deja de bajar. Hipótesis: la cría que sigue a su
-madre recorre una franja ya comida. Falta repetirlo con el motor.
+**Lo aprendido en el experimento 4** (detalle en la ficha):
+- Con herbívoros, las plantas evolucionan hacia ser mala comida: baja su umbral, la reserva que
+  dan a la semilla y la distancia de la semilla.
+- Hacia el día 40 queda una sola modalidad de herbívoros, con carnívoros y sin ellos.
+- La velocidad de los herbívoros sube a ≈0,79 casillas por ciclo.
+- Con carnívoros, los herbívoros oscilan algo más (0,047 frente a 0,030). Es la hipótesis de la
+  «paradoja del enriquecimiento», sin comprobar.
+- La fidelidad, en el modelo de juguete, baja a ≈0,1 en herbívoros. Hipótesis: la cría que sigue
+  a su madre recorre una franja ya comida. No se ha repetido con el motor.
 
-**Otras líneas abiertas del experimento 1** (del traspaso del 2026-12-08; no se ha comprobado si
-la sesión de especies las cerró): diagrama de fases «almacenar o emigrar» (barrido de g, b, k y
-duración del año), linajes con más semillas, y por qué la velocidad baja con días de 10 ciclos.
+**Material antiguo dañado.** En la carpeta de iCloud, las notas «ECOSISTEMAS 44 Más sobre
+reproducción sexual», «48 Virus», «49 Color» y «52 Atracción sexual» de `Más cosas/DIR393/` no se
+pueden leer y no tienen otra copia.
 
-**Bandas de modelo** comprobadas por Juan Luis el 2026-12-08: ALTO = Opus 5.5 · Alto;
+**Bandas de modelo**, comprobadas por Juan Luis el 2026-12-08: ALTO = Opus 5.5 · Alto;
 MEDIO = Sonnet 5.5 · Medio; BAJO = Haiku 5.5 · Medio; reserva dentro de ALTO = Fable 5.2 · Alto.

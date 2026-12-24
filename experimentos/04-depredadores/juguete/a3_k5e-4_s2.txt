@@ -1,0 +1,10 @@
+t=10000 errantes=0 v_med=NaN | rumbo=250 v_med=0.303 fid_med=0.09 | plantas=0.22 E_planta=61
+t=20000 errantes=0 v_med=NaN | rumbo=236 v_med=0.298 fid_med=0.12 | plantas=0.21 E_planta=63
+t=30000 errantes=0 v_med=NaN | rumbo=232 v_med=0.305 fid_med=0.09 | plantas=0.21 E_planta=62
+t=40000 errantes=0 v_med=NaN | rumbo=228 v_med=0.311 fid_med=0.11 | plantas=0.20 E_planta=57
+t=50000 errantes=0 v_med=NaN | rumbo=230 v_med=0.326 fid_med=0.13 | plantas=0.21 E_planta=60
+t=60000 errantes=0 v_med=NaN | rumbo=259 v_med=0.297 fid_med=0.11 | plantas=0.21 E_planta=61
+t=70000 errantes=0 v_med=NaN | rumbo=211 v_med=0.322 fid_med=0.12 | plantas=0.20 E_planta=60
+t=80000 errantes=0 v_med=NaN | rumbo=213 v_med=0.299 fid_med=0.12 | plantas=0.22 E_planta=63
+t=90000 errantes=0 v_med=NaN | rumbo=228 v_med=0.298 fid_med=0.10 | plantas=0.21 E_planta=61
+t=100000 errantes=0 v_med=NaN | rumbo=217 v_med=0.327 fid_med=0.12 | plantas=0.21 E_planta=61

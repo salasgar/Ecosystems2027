@@ -247,8 +247,8 @@ function pintarMapa() {
   const D = enMundo.ciclosPorDia;
   let colMediodia = mapa.n * (0.5 - (f.t % D) / D);
   if (colMediodia < 0) colMediodia += mapa.n;
-  // Sin día ni noche (a quien le marea el paso de la franja): todo se pinta como de día.
-  const semiancho = $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
+  // Sin día ni noche: con luz uniforme no hay noche, y además puede quitarlo quien se marea con el paso de la franja.
+  const semiancho = enMundo.modoLuz === 'uniforme' || $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
   mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
 }
 
@@ -299,8 +299,15 @@ function mostrarFicha({ celda, datos }) {
     const grados = ((datos.rumbo * 180) / Math.PI % 360 + 360) % 360;
     especie = `especie ${ESPECIES[datos.especie]} · rumbo ${cifras(grados, 3)}° (${PUNTOS[Math.round(grados / 45) % 8]})`;
     if (datos.especie === 2) especie += ` · fidelidad ${new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(datos.fidelidad)}`;
+    if (datos.especie === 3) especie += ` · tramo ${cifras(datos.tramo)} ciclos`;
+    if (datos.especie === 4) especie += ` · giro ${cifras(datos.giro)} rad/ciclo`;
   } else if (datos) {
     especie = `especie ${ESPECIES[0]}`;
+  }
+  if (datos && enMundo.cadenaTrofica === 'si') {
+    // Planta, herbívoro o carnívoro, con sus genes propios. Si hay un animal, se ve el animal.
+    if (datos.nivel === 0) especie = `planta · distancia de la semilla ${cifras(datos.distSemilla)}`;
+    else especie = `${datos.nivel === 1 ? 'herbívoro' : 'carnívoro'} · ${especie}${datos.nivel === 2 ? ` · fuerza ${cifras(datos.fuerza)}` : ''}`;
   }
   $('ficha').textContent = datos
     ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}`
@@ -604,6 +611,21 @@ async function cargarExperimento(carpeta) {
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
+    // Con la cadena trófica, el mapa enseña de entrada los niveles y las modalidades.
+    if (experimento.parametros.cadenaTrofica === 'si') {
+      modoColor = 'cadena';
+      $('s-color').value = modoColor;
+      guardar('color', modoColor);
+      actualizarLeyenda();
+    }
+    // Si el mapa se había quedado en un color de un mecanismo que este experimento
+    // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
+    const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
+    if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
+      || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')) {
+      $('s-color').value = 'vel';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
     crearMundo();
     mostrarError('');
   } catch {

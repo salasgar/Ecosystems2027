@@ -1,0 +1,16 @@
+# {"columnas":128,"filas":64,"cadenaTrofica":"si","modoLuz":"uniforme","inclinacion":0,"rebotePolos":"si","mantenimiento":0.4,"densidadInicial":0.5,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.25,"fraccionTramosAnimales":0.25,"fraccionGiroAnimales":0.25,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":0.2,"capacidadAnimalInicialMin":100,"capacidadAnimalInicialMax":600,"umbralAnimalInicialMin":50,"umbralAnimalInicialMax":1000,"reservaAnimalInicialMin":20,"reservaAnimalInicialMax":300,"eficienciaHerbivoro":0.5,"mantenimientoCarnivoro":0.3,"costeAtaque":0.5}
+# años: 3, por parejas desde el año 0 (carnívoros 0.01)
+semilla	rama	plantas	H-err	H-her	H-tra	H-giro	C-err	C-her	C-tra	C-giro
+1	sin	2142	† 8	† 10	† 22	114	—	—	—	—
+1	con	8116	† 6	† 6	† 6	† 6	† 20	† 14	† 14	† 16
+2	sin	2264	† 6	† 10	121	† 16	—	—	—	—
+2	con	4664	† 6	† 6	† 26	125	† 448	3	13	92
+3	sin	8134	† 6	† 8	† 10	1	—	—	—	—
+3	con	8153	† 6	† 6	† 14	† 6	† 20	† 28	† 24	† 26
+4	sin	2254	† 8	† 48	† 8	109	—	—	—	—
+4	con	5043	† 4	† 6	† 6	60	† 100	† 350	2	114
+5	sin	1247	† 6	† 10	† 8	† 26	—	—	—	—
+5	con	4403	† 6	† 4	64	† 4	7	95	† 722	† 426
+6	sin	2558	† 6	† 18	79	† 16	—	—	—	—
+6	con	8131	† 4	† 24	† 6	† 4	† 30	† 32	† 32	† 34
+# † d: se extinguió el día d (o antes, desde el censo anterior); un número: los que quedan al final; —: no la hubo nunca.
