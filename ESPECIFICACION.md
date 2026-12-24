@@ -18,8 +18,13 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    una probabilidad que es un gen. ¿Cuál de las tres tiene más éxito y hacia qué valor
    evoluciona ese gen?
 
-Todos los organismos son autótrofos: viven de la luz. No se comen ni se matan entre ellos.
-Solo compiten por el sitio.
+6. **Ataque, fotosíntesis y defensa.** Cada organismo reparte 100 unidades entre las tres
+   capacidades y se come a un vecino si su ataque supera la defensa del otro. ¿Equilibrio,
+   ciclos o autodestrucción? (El 4 y el 5 están en otras ramas.)
+
+En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
+se matan entre ellos y solo compiten por el sitio. El 6 añade la depredación, que está apagada
+por defecto (ver «Ataque, fotosíntesis y defensa»).
 
 ## El mundo
 
@@ -153,6 +158,33 @@ Cada organismo sembrado es con rumbo con probabilidad `fraccionConRumbo`, herede
 probabilidad `fraccionHerederos` y errante en otro caso. A los que no son errantes se les
 sortea el rumbo, y a los herederos la fidelidad, uniforme entre `fidelidadInicialMin` y
 `fidelidadInicialMax`. Si las dos fracciones suman más de 1, se recorta la de herederos.
+
+## Ataque, fotosíntesis y defensa (experimento 6)
+
+Apagado por defecto (`capacidades = no`): entonces nada de este apartado interviene ni se gasta
+azar, y el motor hace lo mismo que sin él, número a número. La descripción completa, con las
+decisiones y quién las tomó, está en la
+[ficha del experimento 6](experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md). En resumen:
+
+- **Tres genes más**, `ataque`, `fotosintesis` y `defensa`, no negativos y que suman 100. Al
+  nacer, se pasan `sigmaCapacidades · N(0,1)` unidades de uno a otro de una pareja elegida al
+  azar, rebotando en 0.
+- **Luz** (paso 1): se multiplica por `fotosintesis / 100` (`absolutas`) o por
+  `(fotosintesis / 100) · (E / reservaReferencia)` (`proporcionales`).
+- **Ataque** (paso 6b, entre el salto y la reproducción): con probabilidad `frecuenciaAtaque`
+  el organismo prueba una de las 8 casillas vecinas; si hay alguien y `ataque > defensa′`
+  (`absolutas`) o `ataque · E > defensa′ · E′` (`proporcionales`), se lo come y gana
+  `aprovechamientoPresa · E′`, sin pasar de su capacidad. La presa muere en el acto.
+- **Gen de parentesco** (`parentesco = si`): una cadena de 32 bits a la que le cambia un bit en
+  cada nacimiento. El grado de parentesco entre dos organismos es el número de bits distintos.
+  Nadie ataca a otro cuyo grado sea menor que su gen `umbralParentesco` (decimal, de 0 a 33, que
+  muta sumando `sigmaUmbralParentesco · N(0,1)` con rebote).
+- **Fase de arranque** (`poblacionArranque > 0`; vale también sin capacidades): al sembrar y al
+  principio de cada día la población se completa con organismos al azar hasta ese número. Acaba
+  cuando pasan `diasEstablesArranque` días seguidos sin tener que añadir a nadie.
+- Contabilidad: se añaden `muertesDepredacion`, `encuentros`, `perdonados`, `ingresoPresas`,
+  `repuestos` y `energiaRepuestos`; el balance de energía suma `ingresoPresas` y
+  `energiaRepuestos`.
 
 ## Detalles de implementación que afectan a los resultados
 

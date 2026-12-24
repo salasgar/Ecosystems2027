@@ -80,7 +80,9 @@ con alelos, sustancias ni parásitos, así que muchas piden cambios en el motor.
 
 ### Ecología y poblaciones
 
-#### Ataque, fotosíntesis y defensa que suman 100
+#### ✅ Ataque, fotosíntesis y defensa que suman 100
+
+Es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) (rama `experimento-6`).
 
 *`DESCRIPCION DE EXPERIMENTOS/Experimento sencillo.txt` (2009).*
 

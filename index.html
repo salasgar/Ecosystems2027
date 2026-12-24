@@ -15,7 +15,7 @@
     <dl class="marcador" aria-live="off">
       <div><dt>Fecha</dt><dd id="m-fecha">—</dd></div>
       <div><dt>Estación en el norte</dt><dd id="m-estacion">—</dd></div>
-      <div><dt>Organismos</dt><dd id="m-poblacion">—</dd></div>
+      <div><dt>Organismos</dt><dd id="m-poblacion">—</dd><dd class="arranque" id="m-arranque" hidden></dd></div>
       <div><dt>Velocidad</dt><dd id="m-ritmo">—</dd></div>
     </dl>
   </header>
@@ -33,6 +33,7 @@
           <span class="leyenda-extremo" id="leyenda-min"></span>
           <canvas id="leyenda-barra" width="256" height="10"></canvas>
           <span class="leyenda-extremo" id="leyenda-max"></span>
+          <canvas id="leyenda-triangulo" width="150" height="150" hidden aria-label="Triángulo de color: rojo es ataque, verde fotosíntesis y azul defensa"></canvas>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
           <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
         </div>
@@ -60,6 +61,11 @@
               <option value="testigo">Gen testigo</option>
               <option value="edad">Edad</option>
               <option value="especie">Especie</option>
+              <option value="rgb">Ataque, fotosíntesis y defensa (RGB)</option>
+              <option value="ataque">Ataque</option>
+              <option value="fotosintesis">Fotosíntesis</option>
+              <option value="defensa">Defensa</option>
+              <option value="umbralParentesco">Umbral de parentesco</option>
             </select>
           </label>
           <label title="Sin marcar, el mapa se limita en altura para que se vean las gráficas a la vez."><input type="checkbox" id="c-mapa-grande"> Mapa a todo el ancho</label>
@@ -84,6 +90,7 @@
           <button role="tab" data-pestana="energia" aria-selected="false" type="button">Energía</button>
           <button role="tab" data-pestana="estrategias" aria-selected="false" type="button">Estrategias</button>
           <button role="tab" data-pestana="especies" aria-selected="false" type="button">Especies</button>
+          <button role="tab" data-pestana="capacidades" aria-selected="false" type="button">Capacidades</button>
         </div>
 
         <div class="hoja" data-hoja="poblacion">
@@ -141,6 +148,15 @@
           <canvas class="grafica" id="g-esp-velocidad"></canvas>
           <canvas class="grafica" id="g-esp-fidelidad"></canvas>
         </div>
+
+        <div class="hoja" data-hoja="capacidades" hidden>
+          <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
+          <canvas class="grafica" id="g-cap-medias"></canvas>
+          <canvas class="grafica" id="g-cap-muertes"></canvas>
+          <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
+          <canvas class="grafica" id="g-cap-parentesco"></canvas>
+          <canvas class="grafica" id="g-cap-perdonados"></canvas>
+        </div>
       </div>
     </section>
 
@@ -154,6 +170,7 @@
           <option value="01-coste-de-moverse">1 · El coste de moverse</option>
           <option value="02-dos-especies">2 · Dos especies</option>
           <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
+          <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
         </select>
       </label>
       <button id="b-restaurar" type="button" class="restaurar" hidden title="Vuelve a poner los parámetros y la semilla de la ficha, y reinicia.">Restaurar el experimento</button>

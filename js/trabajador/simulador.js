@@ -16,6 +16,7 @@
 // organismo, guardado, error. Todos los que llevan el resumen traen también las
 // extinciones de especie anotadas y, si se ha parado sola, el motivo.
 
+import { campoConRgb, histogramaTriangulo } from './capacidades.js';
 import { crearMundo, sembrar, cambiarParametros, campo, organismoEn, recalcularLuz } from '../motor/mundo.js';
 import { DEFINICIONES, avisos } from '../motor/parametros.js';
 import { Registro, avanzarConRegistro, muestrearSiToca } from '../motor/estadisticas.js';
@@ -87,7 +88,7 @@ function tramo() {
       ventanaInicio = fin;
       ventanaCiclos = 0;
     }
-    if (mundo.N === 0) {
+    if (mundo.N === 0 && !mundo.arranque.activo) { // en el arranque, mañana se repone
       enMarcha = false;
       enviarEstado();
       return;
@@ -109,7 +110,8 @@ function resumen() {
     t: mundo.t,
     N: mundo.N,
     enMarcha,
-    extinguida: mundo.N === 0,
+    extinguida: mundo.N === 0 && !mundo.arranque.activo,
+    arranque: { activo: mundo.arranque.activo, diaFin: mundo.arranque.diaFin, repuestos: mundo.cont.repuestos },
     ciclosPorSegundo: enMarcha ? ciclosPorSegundo : 0,
     extinciones: registro.extinciones.map((x) => ({ ...x })),
     motivo,
@@ -127,7 +129,7 @@ function enviarEstado() {
 }
 
 function arrancar() {
-  if (!mundo || mundo.N === 0) return;
+  if (!mundo || (mundo.N === 0 && !mundo.arranque.activo)) return;
   enMarcha = true;
   motivo = null;
   instante = performance.now();
@@ -200,7 +202,7 @@ const ACCIONES = {
     if (!mundo) return;
     const casillas = mundo.n * mundo.m;
     const salida = bufer && bufer.length === casillas ? bufer : new Float32Array(casillas);
-    campo(mundo, modo, salida);
+    campoConRgb(mundo, modo, salida);
     // La luz del día en curso puede no estar calculada si aún no se ha avanzado
     // (mundo recién creado o cambio de parámetros). Recalcularla no altera nada.
     const dia = Math.floor(mundo.t / mundo.p.ciclosPorDia);
@@ -215,6 +217,7 @@ const ACCIONES = {
   series({ partes }) {
     if (!mundo) return;
     const datos = registro.exportar(partes);
+    if (partes.includes('triangulo')) datos.triangulo = histogramaTriangulo(mundo);
     const transferibles = [];
     const recoger = (o) => {
       for (const v of Object.values(o)) {

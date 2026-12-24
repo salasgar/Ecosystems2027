@@ -122,6 +122,18 @@ parte de las muertes es al azar) y mide qué parte de su energía gasta un organ
 que cría. Para esto último simula con una copia temporal del motor que avisa al nacer cada
 cría; el motor del repositorio no se toca y la simulación es la misma.
 
+### Ataque, fotosíntesis y defensa
+
+```
+node herramientas/capacidades.mjs --parametros experimentos/06-ataque-fotosintesis-defensa/parametros.json
+```
+
+`capacidades.mjs` ejecuta el experimento 6 en varias semillas: sigue cada pocos días el reparto
+medio entre ataque, fotosíntesis y defensa, los tipos de organismo, las muertes por depredación y
+en qué parte de las parejas de vecinos uno puede comerse al otro, y al final dice si cada
+ejecución acaba en equilibrio, en ciclos o en extinción. Con el gen de parentesco da también el
+reparto del umbral.
+
 ## Estructura
 
 ```
@@ -134,6 +146,7 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
   ciclo.js         el ciclo de reloj
   estadisticas.js  qué se mide          serie.js   series de memoria acotada
   serializar.js    guardar y cargar
+  capacidades.js   ataque, fotosíntesis y defensa; gen de parentesco (experimento 6)
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
 tests/           node --test

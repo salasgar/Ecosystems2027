@@ -64,6 +64,34 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
 21. **En 60 años el efecto no se ve.** La fidelidad parece un gen sin efecto (media 0,49,
     reparto plano). Hacen falta siglos.
 
+## Experimento 6: ataque, fotosíntesis y defensa
+
+Ficha: [06-ataque-fotosintesis-defensa/EXPERIMENTO.md](06-ataque-fotosintesis-defensa/EXPERIMENTO.md).
+Tablero de 64 × 32 salvo que se diga otra cosa, sin estaciones, 6 semillas y 40 años. Van
+numerados aparte (6.1, 6.2…) porque la rama aún no está fusionada con las de los experimentos 4
+y 5.
+
+- **6.1. Ni ciclos ni autodestrucción: paz armada.** En 52 ejecuciones no hay ninguna extinción
+  ni ningún ciclo. El tablero se llena y casi nadie puede comerse a su vecino: menos del
+  0,006 % de las parejas con luz 4.
+- **6.2. Con más luz, menos fotosíntesis y más defensa.** De luz 3 a luz 20 la fotosíntesis
+  media baja de 77 a 32 y la defensa sube de 19 a 55. El ataque queda entre 4 y 12.
+- **6.3. Con poca luz no arranca.** Con la luz de los experimentos 1-3 (2,4) ninguna población
+  se mantiene sola en 40 años.
+- **6.4. La paz tarda décadas y depende del tamaño.** En el tablero de 128 × 64, dos de cuatro
+  semillas siguen a los 40 años con oleadas de depredación sin periodo fijo, y en otra hubo un
+  rebrote tras 14 años sin ninguna muerte por depredación.
+- **6.5. Con más recambio la depredación no se apaga.** Con diez veces más muerte al azar se
+  mantiene entre 8 y 22 muertes por depredación por organismo y año, sin ciclos.
+- **6.6. Si las capacidades son proporcionales a la reserva, hay una carrera de tamaño sin
+  techo.** La reserva media se multiplica por unos 10⁸ en cinco años; sin ataques no crece.
+- **6.7. El umbral de parentesco no llega a un grado concreto.** Con luz 4 la media es 11,5 y el
+  64 % lo tiene entre 8 y 20. Los que no atacan a nadie son el 6 % (sin selección serían el
+  39 %) y los que atacan a sus hermanos o a parientes más cercanos, el 5,2 % (frente al 7,6 %).
+- **6.8. Con parentesco, parte de la paz es porque no se quiere.** Entre el 42 % y el 60 % de
+  los encuentros acaban sin ataque, y las parejas comestibles pasan de menos del 0,006 % a
+  entre el 0,2 % y el 4,9 %.
+
 ## Sobre el propio simulador
 
 22. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
@@ -87,3 +115,9 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
   hallazgo 12, que por ahora se apoya en el reparto por latitud.
 - **¿Qué pasa con la luz según la altura del sol**, con otros costes o con otro tamaño de
   día? Todo lo anterior es con los parámetros por defecto.
+- **¿Por qué queda ataque en la paz armada del experimento 6?** ¿Selección o deriva lenta desde
+  la siembra? Falta un gen testigo o empezar con todos como plantas puras.
+- **¿Es definitiva la paz armada?** A los 40 años la evolución sigue; no se ha mirado a 200 ni
+  a 1 000 años.
+- **¿Qué freno necesita la variante de capacidades proporcionales** para no acabar en una
+  carrera de tamaño?

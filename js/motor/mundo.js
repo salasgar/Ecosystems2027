@@ -4,6 +4,7 @@
 import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
+import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -21,6 +22,9 @@ export const CAMPOS_REALES = [
   'rumbo',             // ángulo de su dirección, en radianes (0 = este, π/2 = sur); 0 en los errantes
   'pasoX', 'pasoY',    // derivado: su avance por ciclo, velocidad·(cos rumbo, sen rumbo)
   'fidelidad',         // gen de los herederos: probabilidad de heredar el rumbo del progenitor
+  'ataque', 'fotosintesis', 'defensa', // genes: reparto de 100 unidades (ver capacidades.js)
+  'parentesco',        // gen: cadena de 32 bits, guardada como entero sin signo
+  'umbralParentesco',  // gen: no ataca a quien tenga un grado de parentesco menor que este
 ];
 
 /**
@@ -54,6 +58,13 @@ export function contabilidadVacia() {
     saltos: 0,           // saltos dados (velocidad > 0)
     cambiosIntentados: 0, // saltos que caían en otra casilla (o fuera del tablero)
     cambiosLogrados: 0,   // de ellos, los que encontraron la casilla libre
+    // Experimento 6 (ataque, fotosíntesis y defensa) y fase de arranque:
+    muertesDepredacion: 0, // organismos comidos por otro
+    encuentros: 0,         // intentos de ataque que encontraron a alguien en la casilla
+    perdonados: 0,         // de ellos, los que no se atacaron por parentesco
+    ingresoPresas: 0,      // energía ganada comiendo
+    repuestos: 0,          // organismos añadidos por la reposición del arranque
+    energiaRepuestos: 0,   // la energía con la que entraron
   };
 }
 
@@ -87,6 +98,8 @@ export function crearMundo(parametros, semilla = 1) {
     // Seguimiento de vida (opcional, para análisis): ver activarSeguimiento.
     vida: null,
     alMorir: null,
+    // Fase de arranque con reposición (ver reponerArranque). `diaFin`: día en que acabó, o -1.
+    arranque: { activo: p.poblacionArranque > 0, diasSinReponer: 0, diaFin: -1 },
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -165,6 +178,12 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.especie[i] = genes.especie === CON_RUMBO || genes.especie === HEREDERO ? genes.especie : ERRANTE;
   mundo.rumbo[i] = mundo.especie[i] === ERRANTE ? 0 : (genes.rumbo ?? 0);
   mundo.fidelidad[i] = mundo.especie[i] === HEREDERO ? (genes.fidelidad ?? 0) : 0;
+  // Capacidades: sin datos, una planta pura (0, 100, 0) que no respeta a nadie.
+  mundo.ataque[i] = genes.ataque ?? 0;
+  mundo.defensa[i] = genes.defensa ?? 0;
+  mundo.fotosintesis[i] = Math.max(0, TOTAL_CAPACIDADES - mundo.ataque[i] - mundo.defensa[i]);
+  mundo.parentesco[i] = (genes.parentesco ?? 0) >>> 0;
+  mundo.umbralParentesco[i] = genes.umbralParentesco ?? 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
   mundo.nacimiento[i] = mundo.t;
   mundo.yRef[i] = mundo.y[i];
@@ -220,33 +239,96 @@ export function anotarRastro(mundo, s) {
 export function sembrar(mundo) {
   const p = mundo.p;
   const s = mundo.azar;
-  const entre = (a, b) => a + (b - a) * uniforme(s);
-  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
   for (let f = 0; f < mundo.m; f++) {
     for (let c = 0; c < mundo.n; c++) {
       if (uniforme(s) >= p.densidadInicial) continue;
-      const genes = {
-        vel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
-        cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
-        umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
-        reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
-        testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
-      };
-      if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
-        const u = uniforme(s);
-        if (u < p.fraccionConRumbo) {
-          genes.especie = CON_RUMBO;
-          genes.rumbo = 2 * Math.PI * uniforme(s);
-        } else if (u < p.fraccionConRumbo + p.fraccionHerederos) {
-          genes.especie = HEREDERO;
-          genes.rumbo = 2 * Math.PI * uniforme(s);
-          genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
-        }
-      }
+      const genes = genesAlAzar(mundo);
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
+  // Con fase de arranque, la población se completa ya desde el instante 0.
+  if (mundo.arranque.activo) completarPoblacion(mundo);
   return mundo.N;
+}
+
+/** Genes de un organismo sembrado, sorteados en los rangos iniciales (ver `sembrar`). */
+export function genesAlAzar(mundo) {
+  const p = mundo.p;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  const genes = {
+    vel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+    cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
+    umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
+    reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
+    testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+  };
+  if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
+    const u = uniforme(s);
+    if (u < p.fraccionConRumbo) {
+      genes.especie = CON_RUMBO;
+      genes.rumbo = 2 * Math.PI * uniforme(s);
+    } else if (u < p.fraccionConRumbo + p.fraccionHerederos) {
+      genes.especie = HEREDERO;
+      genes.rumbo = 2 * Math.PI * uniforme(s);
+      genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
+    }
+  }
+  if (p.capacidades !== 'no') {
+    Object.assign(genes, sortearCapacidades(p, s));
+    if (p.parentesco === 'si') {
+      genes.parentesco = Math.floor(uniforme(s) * 4294967296);
+      genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
+    }
+  }
+  return genes;
+}
+
+/**
+ * Añade organismos al azar (como los de la siembra, en casillas libres al azar)
+ * hasta que haya `poblacionArranque`. Devuelve cuántos ha añadido. Si el tablero
+ * está tan lleno que no encuentra sitio, deja de intentarlo.
+ */
+function completarPoblacion(mundo) {
+  const { n, m, p } = mundo;
+  const faltan = p.poblacionArranque - mundo.N;
+  let puestos = 0;
+  for (let intento = 0; puestos < faltan && intento < 20 * faltan; intento++) {
+    const f = Math.floor(uniforme(mundo.azar) * m);
+    const c = Math.floor(uniforme(mundo.azar) * n);
+    if (mundo.rejilla[f * n + c] !== -1) continue;
+    const genes = genesAlAzar(mundo);
+    const i = colocar(mundo, f, c, genes, genes.umbral);
+    if (i < 0) continue;
+    mundo.cont.energiaRepuestos += mundo.energia[i];
+    puestos++;
+  }
+  mundo.cont.repuestos += puestos;
+  return puestos;
+}
+
+/**
+ * Fase de arranque con reposición (`poblacionArranque` > 0). Se llama al
+ * principio de cada día mientras `mundo.arranque.activo`: si hay menos organismos
+ * que `poblacionArranque`, se completa con organismos al azar. Cuando pasan
+ * `diasEstablesArranque` días seguidos sin que haga falta añadir a nadie, la
+ * población se mantiene sola: el arranque acaba y ya no se crea ninguno más.
+ * Devuelve cuántos ha añadido.
+ */
+export function reponerArranque(mundo) {
+  const a = mundo.arranque;
+  if (!a.activo) return 0;
+  if (mundo.N >= mundo.p.poblacionArranque) {
+    a.diasSinReponer++;
+    if (a.diasSinReponer >= mundo.p.diasEstablesArranque) {
+      a.activo = false;
+      a.diaFin = Math.floor(mundo.t / mundo.p.ciclosPorDia);
+    }
+    return 0;
+  }
+  a.diasSinReponer = 0;
+  return completarPoblacion(mundo);
 }
 
 /** Suma de las reservas de todos los organismos. */
@@ -286,6 +368,13 @@ export function comprobarInvariantes(mundo) {
     if (mundo.energia[i] < 0) fallos.push(`organismo ${i}: energía negativa`);
     if (mundo.energia[i] > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: energía por encima de su capacidad`);
     if (mundo.vel[i] < 0) fallos.push(`organismo ${i}: velocidad negativa`);
+    if (mundo.p.capacidades !== 'no') {
+      const a = mundo.ataque[i];
+      const fo = mundo.fotosintesis[i];
+      const d = mundo.defensa[i];
+      if (a < 0 || fo < 0 || d < 0) fallos.push(`organismo ${i}: capacidad negativa (${a}, ${fo}, ${d})`);
+      if (Math.abs(a + fo + d - TOTAL_CAPACIDADES) > 1e-9) fallos.push(`organismo ${i}: sus capacidades suman ${a + fo + d}`);
+    }
   }
   return fallos;
 }
@@ -313,7 +402,8 @@ export function cambiarParametros(mundo, cambios, definiciones) {
 }
 
 /** Magnitudes que se pueden pintar en el mapa. */
-export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie'];
+export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie',
+  'ataque', 'fotosintesis', 'defensa', 'umbralParentesco'];
 
 /**
  * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
@@ -344,6 +434,8 @@ export function organismoEn(mundo, celda) {
     vel: mundo.vel[i], cap: mundo.cap[i], umbral: mundo.umbral[i],
     reserva: mundo.reserva[i], testigo: mundo.testigo[i],
     especie: mundo.especie[i], rumbo: mundo.rumbo[i], fidelidad: mundo.fidelidad[i],
+    ataque: mundo.ataque[i], fotosintesis: mundo.fotosintesis[i], defensa: mundo.defensa[i],
+    parentesco: mundo.parentesco[i], umbralParentesco: mundo.umbralParentesco[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
   };

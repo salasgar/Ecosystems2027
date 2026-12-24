@@ -20,6 +20,19 @@
     "sigmaFidelidad": 0.03,
     "sigmaLog": 0.1,
     "mortalidad": 3.5e-06,
+    "capacidades": "no",
+    "frecuenciaAtaque": 0.05,
+    "aprovechamientoPresa": 0.5,
+    "reservaReferencia": 100,
+    "sigmaCapacidades": 2,
+    "parentesco": "no",
+    "sigmaUmbralParentesco": 0.5,
+    "ataqueInicialMin": 0,
+    "ataqueInicialMax": 100,
+    "defensaInicialMin": 0,
+    "defensaInicialMax": 100,
+    "umbralParentescoInicialMin": 0,
+    "umbralParentescoInicialMax": 33,
     "densidadInicial": 0.3,
     "fraccionConRumbo": 0.33,
     "fraccionHerederos": 0.33,
@@ -33,6 +46,8 @@
     "reservaInicialMin": 30,
     "reservaInicialMax": 150,
     "fidelidadInicialMin": 0,
-    "fidelidadInicialMax": 1
+    "fidelidadInicialMax": 1,
+    "poblacionArranque": 0,
+    "diasEstablesArranque": 30
   }
 }
