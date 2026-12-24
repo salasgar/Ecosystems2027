@@ -1,11 +1,14 @@
 # Experimento 4: plantas, herbívoros y carnívoros
 
-**Estado (2026-12-09): motor hecho, con la reposición en el arranque; calibración en curso.**
+**Estado (2026-12-09): experimento (fase 4) hecho; la medida principal no distingue nada (ver
+«Resultados»). Falta decidir cómo seguir.**
 El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
-mismo, número a número. El `parametros.json` de esta carpeta es **provisional**: es la
-configuración del punto 8 de la calibración con los carnívoros a 0,5 y 0,5, al 1 % desde el
-principio y semilla 101, para poder verlo en la app (Juan Luis no ha fijado todavía los
-parámetros). Falta terminar la calibración y el experimento en sí.
+mismo, número a número. Juan Luis fijó la medida principal y los parámetros de los carnívoros
+(mantenimiento 0,5 y coste del intento 0,5) a propuesta de Claude, tras el punto 8 de la
+calibración. El `parametros.json` de esta carpeta tiene esos parámetros. Para verlo en la app
+lleva además los carnívoros al 1 % desde el principio y la semilla de calibración 101; en el
+experimento, la base va con `densidadCarnivoros = 0` y los carnívoros solo entran en la rama
+«con» (ver «Órdenes»). Resultados en `resultados/experimento/`.
 
 ## Pregunta e hipótesis
 
@@ -147,6 +150,9 @@ comer (herbívoros) o atacar (carnívoros) → reproducción.
 | Reposición en el arranque: ≈30 días, hasta 10 por especie, en las dos ramas, con genes nuevos de los rangos iniciales | Juan Luis, 2026-12-09 | Que ninguna especie se extinga por la siembra antes de que el ecosistema eche a andar |
 | Semillas del experimento: 201-240 (antes 1-40); las de calibración, 101 en adelante | Juan Luis, 2026-12-09 | La primera calibración usó por error las semillas 1-6. Así el experimento corre con semillas que no se han mirado |
 | La reposición se comprueba una vez al día; el arranque de los carnívoros añadidos en marcha cuenta desde que se añaden | Claude, 2026-12-09, revisable | Comprobarlo en cada ciclo costaría un censo por ciclo y no cambia la idea. Con las parejas desde el instante 0, las dos ventanas coinciden |
+| Medida principal: si la rama se queda sin ningún herbívoro antes de `T` | Juan Luis, 2026-12-09, a propuesta de Claude | La anterior (cuántas modalidades de herbívoros siguen vivas) tampoco distingue: en la calibración con reposición queda exactamente una en casi todas las ejecuciones, con y sin carnívoros (punto 8). Se decidió antes de correr ninguna semilla del experimento |
+| Carnívoros: mantenimiento 0,5 y coste del intento 0,5 | Juan Luis, 2026-12-09, a propuesta de Claude | Sobreviven en 6 de 6 semillas de calibración con los dos costes; es el centro de la zona viable, y con un intento caro la pregunta de la fuerza sigue teniendo interés |
+| `T` = 50 años, 40 parejas (semillas 201-240), tablero de 128 × 64, censo cada 10 días | Claude, 2026-12-09, dentro de lo aceptado por Juan Luis | Lo que ya decía la fase 4. Tarda menos de lo calculado (unos 7 s por pareja y año) |
 
 ## Por qué el exponente 3
 
@@ -209,14 +215,21 @@ herbívoros.
 
 ### Medidas, fijadas antes de mirar resultados
 
-- **Principal (cambiada el 2026-12-09, decisión de Juan Luis):** cuántas de las **cuatro
-  especies de herbívoros** siguen vivas a los `T` años, comparado pareja a pareja (con y sin
-  carnívoros, misma semilla). La medida anterior, «si se extingue alguna de las especies
-  comunes», no distingue nada: los herbívoros errantes se extinguen en todas las ejecuciones
-  de la calibración, en las dos ramas, en 4-8 días. Las especies de carnívoros no cuentan: la
+- **Principal (cambiada por segunda vez el 2026-12-09, decisión de Juan Luis a propuesta de
+  Claude, antes de correr ninguna semilla del experimento):** si la rama se queda **sin ningún
+  herbívoro** antes de los `T` = 50 años, comparado pareja a pareja (con y sin carnívoros,
+  misma semilla) con la prueba exacta de McNemar. Las especies de carnívoros no cuentan: la
   rama con carnívoros tiene más especies que se pueden extinguir, y contarlas iría contra la
   hipótesis por la forma de contar, no por la biología.
-- **Secundaria:** si desaparecen todos los herbívoros.
+  - Primera versión: «si se extingue alguna de las especies comunes». No distingue nada: los
+    herbívoros errantes se extinguen en todas las ejecuciones de la calibración, en las dos
+    ramas, en 4-8 días.
+  - Segunda versión: cuántas de las **cuatro modalidades de herbívoros** siguen vivas a los
+    `T` años. Tampoco distingue: con la reposición en el arranque queda exactamente una
+    modalidad en 47 de las 48 ejecuciones con carnívoros y en todas las que no los tienen
+    (punto 8 de la calibración). Pasa a dato secundario.
+- **Secundaria:** cuántas modalidades de herbívoros siguen vivas a los `T` años, y cuáles.
+- **Secundaria:** el día en que la rama se queda sin herbívoros, en las que pasa.
 - **Secundaria:** cuánto oscilan las poblaciones de las especies comunes, medido con el
   coeficiente de variación del logaritmo de la población en los últimos años.
 - **Secundaria:** el tiempo hasta la primera extinción.
@@ -283,7 +296,7 @@ marcha**. El guardar y cargar ya existe.
    con semillas de calibración, hasta que sobrevivan con frecuencia. **Lo fijado en la fase 2
    no se vuelve a tocar.**
 4. **El experimento.** Semillas de la 201 a la 240 (ver la decisión sobre las semillas), por
-   parejas, `T` = 50 años. Con 40 parejas se distingue, por ejemplo, un 20 % de extinciones de
+   parejas desde el instante 0, `T` = 50 años. Lanzado el 2026-12-09. Con 40 parejas se distingue, por ejemplo, un 20 % de extinciones de
    un 50 %.
 5. **Robustez.** Se repite en 3 o 4 puntos de parámetros (más o menos luz, carnívoros más o
    menos eficientes), porque el resultado puede depender de dónde se esté.
@@ -322,7 +335,7 @@ del 9, enseñar las plantas que hay debajo de los animales: el mapa tiene un mod
 128 × 64. Las 40 parejas a 50 años, más el calentamiento, salen por unas 5 horas con 6 hilos,
 y algo más con la segunda capa. En 64 × 32 sería la cuarta parte.
 
-## Calibración (en curso)
+## Calibración (terminada el 2026-12-09)
 
 Tablero de 64 × 32, luz uniforme, plantas con mantenimiento 0,4 y densidad inicial 0,5, cuatro
 modalidades de movimiento a partes iguales. Archivos de trabajo fuera del repositorio hasta que
@@ -387,7 +400,7 @@ haya parámetros definitivos.
    | Mantenimiento carnívoros | Coste del intento | Carnívoros vivos a los 3 años | De ellos, con 10 o más |
    |---|---|---|---|
    | 0,4 | 0,1 | 6 de 6 | 6 |
-   | 0,4 | 0,5 | 5 de 6 (en la otra se acaban los herbívoros el día 44) | 5 |
+   | 0,4 | 0,5 | 5 de 6 (en la otra se acaban los herbívoros hacia el día 34 y los carnívoros el 44) | 5 |
    | 0,5 | 0,1 | 6 de 6 | 5 |
    | 0,5 | 0,5 | 6 de 6 | 5 |
    | 0,6 | 0,1 | 5 de 6 | 3 |
@@ -415,6 +428,9 @@ haya parámetros definitivos.
 ## Órdenes
 
 ```
+# El experimento (fase 4), en tandas de 6 semillas; luego el análisis, fijado de antemano:
+zsh experimentos/04-depredadores/resultados/experimento/lanza.sh
+node experimentos/04-depredadores/resultados/experimento/analiza.mjs
 # Una ejecución por semilla, año a año (censo de las 9 especies, genes, extinciones):
 node herramientas/cadena.mjs --parametros experimentos/04-depredadores/parametros.json \
      --semillas 1,2,3,4,5,6 --anios 20 --salida cadena.csv
@@ -423,6 +439,60 @@ node herramientas/cadena.mjs --parametros … --pareja-anio 0 --pareja-densidad 
 ```
 
 ## Resultados
+
+### El experimento (fase 4, 2026-12-09)
+
+40 parejas (semillas 201-240), 50 años, tablero de 128 × 64, parejas desde el instante 0,
+carnívoros al 1 % con mantenimiento 0,5 y coste del intento 0,5. Salida en
+`resultados/experimento/`: un `.txt` de resumen y un `.csv.gz` por tanda de semillas, y el
+análisis fijado de antemano en `resumen.txt` (`analiza.mjs`). Tardó 76 minutos con 6 hilos.
+
+**Medida principal:** ninguna rama se queda sin herbívoros, ni con carnívoros ni sin ellos:
+40 parejas de 40 empatan. McNemar, p = 1. La hipótesis no se puede poner a prueba con esta
+configuración, porque el sistema sin carnívoros no tiende a la extinción.
+
+| Medida (mediana de las 40 parejas) | Sin carnívoros | Con carnívoros |
+|---|---|---|
+| Herbívoros a los 50 años | 110 | 91 |
+| Plantas a los 50 años | 2520 | 3920 |
+| Carnívoros a los 50 años | — | 52 |
+| Modalidades de herbívoros vivas al final | 1 en las 40 | 1 en las 40 |
+| Oscilación de los herbívoros (últimos 10 años) | 0,030 | 0,047 |
+| Oscilación de las plantas (últimos 10 años) | 0,0093 | 0,0090 |
+
+(Oscilación: desviación típica del logaritmo de la población dividida por su media, con un censo
+cada 10 días.)
+
+- **Medido:** en las dos ramas queda una sola modalidad de herbívoros hacia el día 40, diez días
+  después del arranque (como mucho, el día 120 sin carnívoros y el 60 con ellos). Gana «con
+  giro» en 17 ramas sin carnívoros y 14 con ellos, «por tramos» en 15 y 13, y la heredera en 8 y
+  13. Los errantes no ganan nunca.
+- **Medido:** los carnívoros sobreviven en 39 de las 40 ramas. En la semilla 219 se extinguen el
+  día 6280 (año 17), después de pasar años con un solo individuo. En la 222 y la 234 quedan 1 y 2
+  a los 50 años. Las poblaciones son estables desde el año 5: herbívoros, plantas y carnívoros
+  cambian poco entre el año 5 y el 50.
+- **Medido:** con carnívoros, **los herbívoros oscilan más** en 39 de las 40 parejas (prueba de
+  los signos, p < 10⁻⁹). Las plantas oscilan igual (más en 15 parejas, menos en 25).
+- **Medido:** con carnívoros hay un 55 % más de plantas y un 17 % menos de herbívoros.
+- **Medido, preguntas secundarias:**
+  - **Fidelidad:** en los herbívoros herederos baja a ≈0,085, tanto con carnívoros como sin
+    ellos, como en el modelo de juguete (≈0,1). En los carnívoros herederos, a 0,066.
+  - **Fuerza de los carnívoros:** sube sin pararse: de 1,9 en el día 40 a 2,6 en el año 5, 3,5 en
+    el 25 y 4,1 en el 50. Todavía no se ve dónde se detiene.
+  - **Velocidad de los herbívoros:** sube de 0-0,2 al sembrarlos a ≈0,79 casillas por ciclo,
+    con carnívoros y sin ellos.
+  - **Distancia de la semilla:** baja a 1,8 en las dos ramas; la siembra iba de 1 a 8.
+- **Hipótesis:** sin estaciones, con la luz uniforme, no hay nada que empuje a los herbívoros
+  a extinguirse una vez que queda la modalidad ganadora. El sistema planta-herbívoro es estable
+  por sí solo, y lo que harían los carnívoros es estabilizar algo que ya lo está.
+- **Hipótesis:** que los herbívoros oscilen más con carnívoros va en la línea de la «paradoja del
+  enriquecimiento»: el depredador añade un ciclo a la presa. Es lo contrario de lo que pedía la
+  hipótesis, pero el efecto es pequeño (0,047 frente a 0,030) y no acerca a nadie a la
+  extinción.
+- **Reservas:** es un único punto de parámetros, con luz uniforme. La calibración (punto 8) ya
+  apuntaba a que los herbívoros sin carnívoros aguantan 3 años en las 6 semillas; ahora se sabe
+  que aguantan 50. La fase 5 (robustez), con estaciones y con otros niveles de luz, está sin
+  hacer.
 
 ### Primera prueba del motor (2026-12-09, parámetros provisionales)
 
