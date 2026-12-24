@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Velocidad media frente al gen testigo, en tres variantes del experimento 1">
+<title>Velocidad media frente al gen testigo, en tres variantes del experimento 1</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+  }
+</style>
+<line class="rejilla" x1="150" x2="150" y1="34" y2="216"/><text x="150" y="232" text-anchor="middle" class="suave">0,0</text><line class="rejilla" x1="272.9" x2="272.9" y1="34" y2="216"/><text x="272.9" y="232" text-anchor="middle" class="suave">0,1</text><line class="rejilla" x1="395.7" x2="395.7" y1="34" y2="216"/><text x="395.7" y="232" text-anchor="middle" class="suave">0,2</text><line class="rejilla" x1="518.6" x2="518.6" y1="34" y2="216"/><text x="518.6" y="232" text-anchor="middle" class="suave">0,3</text><text x="365" y="248" text-anchor="middle" class="suave">Valor medio del gen en la población (años 41-50 o 21-25)</text><rect class="fa" x="150" y="8" width="12" height="12" rx="2"/><text x="168" y="18" text-anchor="start">Velocidad</text><rect class="fgris" x="250" y="8" width="12" height="12" rx="2"/><text x="268" y="18" text-anchor="start">Gen testigo (no hace nada)</text><text x="140" y="73.3" text-anchor="end">Coste por defecto</text><rect class="fa" x="150" y="52.3" width="71.7" height="16" rx="3"/><text x="227.7" y="64.3" text-anchor="start" class="tinta">0,058</text><rect class="fgris" x="150" y="70.3" width="341.5" height="16" rx="3"/><text x="497.5" y="82.3" text-anchor="start" class="suave">0,278</text><text x="140" y="132" text-anchor="end">Salto casi gratis</text><rect class="fa" x="150" y="111" width="179" height="16" rx="3"/><text x="335" y="123" text-anchor="start" class="tinta">0,146</text><rect class="fgris" x="150" y="129" width="309.6" height="16" rx="3"/><text x="465.6" y="141" text-anchor="start" class="suave">0,252</text><text x="140" y="190.7" text-anchor="end">Control: nadie salta</text><rect class="fa" x="150" y="169.7" width="314.1" height="16" rx="3"/><text x="470.1" y="181.7" text-anchor="start" class="tinta">0,256</text><rect class="fgris" x="150" y="187.7" width="355.5" height="16" rx="3"/><text x="511.5" y="199.7" text-anchor="start" class="suave">0,289</text>
+</svg>

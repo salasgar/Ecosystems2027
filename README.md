@@ -33,6 +33,9 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
   elegida y reinicia: es la forma rápida de repetir uno. La cabecera dice qué experimento
   está cargado, con un enlace a su ficha, y avisa si se ha cambiado algo (qué parámetros, o
   la semilla); «Restaurar el experimento» vuelve a lo de la ficha.
+- **Descripción.** Debajo de las gráficas, «Sobre este experimento» explica el experimento
+  cargado: primero un resumen del ecosistema y sus reglas, y después el detalle, capturas,
+  gráficas y lo que se ha encontrado. El enlace «descripción» de la cabecera lleva hasta ella.
 - **Mapa.** Un píxel por casilla, con el norte arriba. Lo sombreado es de noche. El color
   muestra la magnitud elegida en «Color» (también la especie). Al pulsar una casilla se ve
   su organismo. Su altura está limitada para que debajo se vean las gráficas; «Mapa a todo
@@ -65,6 +68,9 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
 npm test                           # tests del motor
 node herramientas/rendimiento.mjs  # velocidad, en nanosegundos por paso de organismo
 node herramientas/calibrar.mjs --semillas 1,2,3 --anios 20 ganancia=2.1
+node herramientas/capturas.mjs --parametros experimentos/02-dos-especies/parametros.json \
+     --fechas 30.25 --color especie --salida mapa   # el mapa en PNG en esas fechas (en años)
+node herramientas/graficas-descripciones.mjs        # gráficas de las descripciones de la app
 ```
 
 `calibrar.mjs` ejecuta la simulación sin dibujar y resume cada año en una línea. Acepta

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img" aria-label="Experimento 3 en un tablero de 64 × 32: año en que se extinguen los errantes y los que tienen rumbo, por semilla">
+<title>Experimento 3 en un tablero de 64 × 32: año en que se extinguen los errantes y los que tienen rumbo, por semilla</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+  }
+</style>
+<line class="rejilla" x1="78" x2="78" y1="38" y2="232"/><text x="78" y="248" text-anchor="middle" class="suave">0</text><line class="rejilla" x1="211" x2="211" y1="38" y2="232"/><text x="211" y="248" text-anchor="middle" class="suave">100</text><line class="rejilla" x1="344" x2="344" y1="38" y2="232"/><text x="344" y="248" text-anchor="middle" class="suave">200</text><line class="rejilla" x1="477" x2="477" y1="38" y2="232"/><text x="477" y="248" text-anchor="middle" class="suave">300</text><line class="rejilla" x1="610" x2="610" y1="38" y2="232"/><text x="610" y="248" text-anchor="middle" class="suave">400</text><text x="344" y="266" text-anchor="middle" class="suave">Año en que se extingue</text><circle class="f0" cx="84" cy="14" r="6"/><text x="96" y="18" text-anchor="start">Errantes</text><circle class="f1" cx="178" cy="14" r="6"/><text x="190" y="18" text-anchor="start">Con rumbo</text><rect class="f2" x="278" y="11" width="20" height="6" rx="2"/><text x="304" y="18" text-anchor="start">Herederos: línea fina, conviven; gruesa, ya solos</text><text x="68" y="63.7" text-anchor="end" class="suave">Semilla 1</text><rect class="f2" x="570.1" y="56.7" width="39.9" height="6" rx="2"/><line class="e2" stroke-opacity="0.45" x1="78" x2="570.1" y1="59.7" y2="59.7" stroke-width="2"/><circle class="f0 fondo-trazo" stroke-width="2" cx="153.8" cy="59.7" r="7"/><circle class="f1 fondo-trazo" stroke-width="2" cx="570.1" cy="59.7" r="7"/><text x="68" y="95" text-anchor="end" class="suave">Semilla 2</text><rect class="f2" x="510.3" y="88" width="99.8" height="6" rx="2"/><line class="e2" stroke-opacity="0.45" x1="78" x2="510.3" y1="91" y2="91" stroke-width="2"/><circle class="f0 fondo-trazo" stroke-width="2" cx="233.6" cy="91" r="7"/><circle class="f1 fondo-trazo" stroke-width="2" cx="510.3" cy="91" r="7"/><text x="68" y="126.3" text-anchor="end" class="suave">Semilla 3</text><rect class="f2" x="417.2" y="119.3" width="192.9" height="6" rx="2"/><line class="e2" stroke-opacity="0.45" x1="78" x2="417.2" y1="122.3" y2="122.3" stroke-width="2"/><circle class="f0 fondo-trazo" stroke-width="2" cx="216.3" cy="122.3" r="7"/><circle class="f1 fondo-trazo" stroke-width="2" cx="417.2" cy="122.3" r="7"/><text x="68" y="157.7" text-anchor="end" class="suave">Semilla 4</text><rect class="f2" x="473" y="150.7" width="137" height="6" rx="2"/><line class="e2" stroke-opacity="0.45" x1="78" x2="473" y1="153.7" y2="153.7" stroke-width="2"/><circle class="f0 fondo-trazo" stroke-width="2" cx="144.5" cy="153.7" r="7"/><circle class="f1 fondo-trazo" stroke-width="2" cx="473" cy="153.7" r="7"/><text x="68" y="189" text-anchor="end" class="suave">Semilla 5</text><rect class="f2" x="473" y="182" width="137" height="6" rx="2"/><line class="e2" stroke-opacity="0.45" x1="78" x2="473" y1="185" y2="185" stroke-width="2"/><circle class="f0 fondo-trazo" stroke-width="2" cx="117.9" cy="185" r="7"/><circle class="f1 fondo-trazo" stroke-width="2" cx="473" cy="185" r="7"/><text x="68" y="220.3" text-anchor="end" class="suave">Semilla 6</text><rect class="f2" x="554.1" y="213.3" width="55.9" height="6" rx="2"/><line class="e2" stroke-opacity="0.45" x1="78" x2="554.1" y1="216.3" y2="216.3" stroke-width="2"/><circle class="f0 fondo-trazo" stroke-width="2" cx="228.3" cy="216.3" r="7"/><circle class="f1 fondo-trazo" stroke-width="2" cx="554.1" cy="216.3" r="7"/>
+</svg>

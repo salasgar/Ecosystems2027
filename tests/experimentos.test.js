@@ -38,3 +38,19 @@ test('experimentos: el 1 solo tiene errantes y el 2 no tiene herederos', () => {
   const tres = leer('03-herencia-del-rumbo');
   assert.ok(tres.fraccionConRumbo > 0 && tres.fraccionHerederos > 0 && tres.fraccionConRumbo + tres.fraccionHerederos < 1);
 });
+
+// La descripción que enseña la app (descripcion.html) es opcional; si existe, las
+// imágenes y archivos que cita con rutas relativas tienen que estar en la carpeta.
+for (const carpeta of carpetas) {
+  const ruta = new URL(`${carpeta}/descripcion.html`, raiz);
+  if (!existsSync(ruta)) continue;
+  test(`experimentos: ${carpeta}/descripcion.html no cita archivos que falten`, () => {
+    const html = readFileSync(ruta, 'utf8');
+    assert.match(html, /<h3>/, 'empieza con un título');
+    assert.match(html, /class="resumen"/, 'lleva el resumen');
+    const citados = [...html.matchAll(/\b(?:src|href)="([^"#][^"]*)"/g)]
+      .map((m) => m[1])
+      .filter((r) => !/^[a-z]+:/i.test(r));
+    for (const r of citados) assert.ok(existsSync(new URL(`${carpeta}/${r}`, raiz)), `${carpeta}/${r}`);
+  });
+}

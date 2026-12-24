@@ -593,6 +593,49 @@ async function leerFicha(carpeta) {
   return { carpeta, semilla: datos.semilla, parametros: validar(datos.parametros) };
 }
 
+// Descripción del experimento (experimentos/<carpeta>/descripcion.html): un fragmento de
+// HTML que se pone debajo de las gráficas. Sus rutas son relativas a su carpeta.
+let descripcionCargada = null;
+
+async function mostrarDescripcion(carpeta) {
+  if (carpeta === descripcionCargada) return;
+  descripcionCargada = carpeta;
+  const seccion = $('descripcion');
+  const contenido = $('descripcion-contenido');
+  if (!carpeta) {
+    seccion.hidden = true;
+    contenido.textContent = '';
+    actualizarExperimento();
+    return;
+  }
+  try {
+    const respuesta = await fetch(`experimentos/${carpeta}/descripcion.html`);
+    if (!respuesta.ok) throw new Error(respuesta.statusText);
+    const html = await respuesta.text();
+    if (descripcionCargada !== carpeta) return; // se ha elegido otro mientras tanto
+    const plantilla = document.createElement('template');
+    plantilla.innerHTML = html;
+    const base = new URL(`experimentos/${carpeta}/`, document.baseURI);
+    for (const el of plantilla.content.querySelectorAll('[src], a[href]')) {
+      const atributo = el.hasAttribute('src') ? 'src' : 'href';
+      const valor = el.getAttribute(atributo);
+      if (valor.startsWith('#')) continue;
+      el.setAttribute(atributo, new URL(valor, base).href);
+      if (atributo === 'href') {
+        el.target = '_blank';
+        el.rel = 'noopener';
+      }
+    }
+    contenido.replaceChildren(plantilla.content);
+    seccion.hidden = false;
+  } catch {
+    if (descripcionCargada !== carpeta) return;
+    seccion.hidden = true;
+    contenido.textContent = '';
+  }
+  actualizarExperimento();
+}
+
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {
   try {
@@ -627,8 +670,10 @@ function actualizarExperimento() {
     sub.textContent = 'Parámetros libres';
     document.title = 'Ecosystems 2027';
     $('b-restaurar').hidden = true;
+    mostrarDescripcion(null);
     return;
   }
+  mostrarDescripcion(experimento.carpeta);
   const nombre = NOMBRES_EXPERIMENTOS[experimento.carpeta];
   document.title = `Ecosystems 2027 · ${nombre}`;
   const ficha = experimento.parametros;
@@ -655,6 +700,12 @@ function actualizarExperimento() {
     marca.textContent = ` (${estado})`;
     if (detalle) marca.title = detalle;
     sub.append(marca);
+  }
+  if (!$('descripcion').hidden) {
+    const aDescripcion = document.createElement('a');
+    aDescripcion.href = '#descripcion';
+    aDescripcion.textContent = 'descripción';
+    sub.append(' · ', aDescripcion);
   }
   const enlace = document.createElement('a');
   enlace.href = `${FICHAS}${experimento.carpeta}/EXPERIMENTO.md`;

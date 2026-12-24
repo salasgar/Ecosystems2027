@@ -1,0 +1,130 @@
+<!-- Descripción del experimento 4 que enseña la app debajo de las gráficas.
+     Las rutas son relativas a esta carpeta. Imágenes: herramientas/capturas.mjs y
+     herramientas/graficas-descripciones.mjs. -->
+<h3>4 · Plantas, herbívoros y carnívoros</h3>
+<p class="pregunta">Hipótesis: un ecosistema con carnívoros es más estable que uno sin ellos. Sin carnívoros, es más probable que se extinga alguna especie.</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Una cadena alimentaria completa.</strong> Las plantas viven de la luz; los herbívoros se comen las plantas; los carnívoros cazan a los herbívoros.</li>
+    <li><strong>Dos capas:</strong> en cada casilla caben una planta y un animal, para que un herbívoro pueda ponerse encima de la planta que se come.</li>
+    <li><strong>Sin días ni estaciones:</strong> la luz es la misma en todo el tablero y a todas horas, para que el invierno no se confunda con la falta de carnívoros como causa de extinción.</li>
+    <li><strong>Cuatro maneras de moverse,</strong> tanto para los herbívoros como para los carnívoros: errante, heredero del rumbo, por tramos y con giro. Cada una es una especie distinta.</li>
+    <li><strong>Genes nuevos:</strong> la distancia a la que la planta lanza su semilla, y la fuerza de los carnívoros, que les hace cazar mejor pero les hace más pesados.</li>
+    <li><strong>Lo que sale:</strong> con estos parámetros, la hipótesis no se puede poner a prueba. Sin carnívoros, los herbívoros tampoco se extinguen: en 40 de 40 parejas sobreviven en las dos ramas. Con carnívoros hay menos herbívoros, más plantas, y los herbívoros oscilan algo más, no menos.</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="imagenes/cadena-trofica.svg" alt="Esquema de las dos capas de cada casilla y de la cadena luz, plantas, herbívoros, carnívoros" width="640" height="250">
+  <figcaption>Cada casilla tiene una capa vegetal y una animal. Herbívoros y carnívoros compiten por el sitio en la capa animal; las plantas, entre ellas.</figcaption>
+</figure>
+
+<h4>Las plantas</h4>
+<ul>
+  <li>Viven de la luz, como los organismos de los experimentos 1 a 3, pero con un gasto de mantenimiento más bajo (0,4 por ciclo frente a 1,2 de luz). No se mueven.</li>
+  <li><strong>Gen nuevo: la distancia de la semilla</strong> <code>d</code>, en casillas. La semilla sale en una dirección al azar y cae a esa distancia.</li>
+  <li><strong>La semilla cuesta más cuanto más lejos va:</strong> lo que cuesta una cría, más <code>d²</code>. Y se paga siempre, aunque caiga en una casilla con planta y se pierda.</li>
+</ul>
+
+<h4>Los herbívoros</h4>
+<ul>
+  <li>No reciben luz. Gastan 1 por ciclo de mantenimiento, más el coste de su capacidad y el de moverse (<code>0,0005 · v³ · peso²</code>, como en los otros experimentos).</li>
+  <li><strong>Comen</strong> después de moverse: si hay una planta en su casilla, <strong>se la comen entera</strong>. La planta muere y el herbívoro gana la mitad de su energía.</li>
+</ul>
+
+<h4>Los carnívoros</h4>
+<ul>
+  <li>No reciben luz ni comen plantas. Gastan 0,5 por ciclo de mantenimiento, más su capacidad y su movimiento.</li>
+  <li><strong>Gen nuevo: la fuerza</strong> <code>F</code>. El músculo pesa: cada unidad de fuerza suma 20 al peso, y moverse cuesta según el cuadrado del peso.</li>
+  <li><strong>Primero se mueven y luego atacan</strong> a un herbívoro de las 8 casillas que los rodean, elegido al azar. Aciertan con probabilidad <code>F / (1 + F)</code>: con fuerza 1, la mitad de las veces; con fuerza 4, cuatro de cada cinco.</li>
+  <li><strong>Cada intento cuesta 0,5</strong> de energía, salga bien o no. Si sale bien, el herbívoro muere y el carnívoro gana el 80 % de su energía.</li>
+  <li>Sin ese coste, la fuerza no serviría de nada: bastaría intentarlo una y otra vez. Con él hay un equilibrio entre poca fuerza (muchos intentos caros) y mucha (mucho peso).</li>
+</ul>
+
+<h4>Cuatro maneras de moverse</h4>
+<figure>
+  <img src="imagenes/movimiento.svg" alt="Esquema de las cuatro formas de moverse: errante, heredero, por tramos y con giro" width="840" height="230">
+  <figcaption>Todas avanzan su velocidad en casillas por ciclo (el errante, de media). Si se salen por un polo, rebotan hacia dentro. Cada modalidad lleva su propio gen: la fidelidad, la duración del tramo o el giro por ciclo.</figcaption>
+</figure>
+
+<h4>Cómo se pone a prueba la hipótesis</h4>
+<ul>
+  <li><strong>Por parejas.</strong> Cada semilla da dos simulaciones que empiezan con las mismas plantas y los mismos herbívoros: una sin carnívoros y otra con ellos. Así, lo que cambie entre las dos solo puede deberse a los carnívoros.</li>
+  <li><strong>40 parejas, 50 años.</strong> La medida principal, fijada antes de mirar los resultados, es si la rama se queda sin ningún herbívoro.</li>
+  <li><strong>Un arranque protegido:</strong> durante los primeros 30 días, si alguna especie de animal baja de 10 individuos, se repone hasta 10 con genes al azar. Así ninguna se extingue por mala suerte antes de que el ecosistema eche a andar.</li>
+</ul>
+<p>En la app el experimento se carga con los carnívoros desde el principio (el 1 % de las casillas), los herbívoros en el 2 % y las plantas en la mitad, y con la semilla 101, que es una de las de calibración. Las del experimento son de la 201 a la 240.</p>
+
+<h4>Así se ve</h4>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="imagenes/mapa-0_02.png" alt="Mapa al séptimo día: plantas en verde pálido con claros, y animales de muchos colores; una mancha azul abajo a la derecha" width="512" height="256">
+    <figcaption>Día 7, en pleno arranque. Los herbívoros «por tramos» (azul oscuro) ya se han multiplicado: son 233. De las otras modalidades quedan las 10 o 12 que repone el arranque. Donde han pasado los herbívoros, las plantas han desaparecido.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-5.png" alt="Mapa en el año 5: plantas en manchas y puntos azul oscuro repartidos" width="512" height="256">
+    <figcaption>Año 5. Solo quedan herbívoros «por tramos» (106) y unos pocos carnívoros. Las plantas forman manchas, con claros donde han comido los herbívoros.</figcaption>
+  </figure>
+</div>
+<p class="leyenda-mapa-desc">
+  <span><i style="background:#B9D4A6"></i>Plantas</span>
+  <span><i style="background:#F0E442"></i>Herb. errantes</span>
+  <span><i style="background:#56B4E9"></i>Herb. herederos</span>
+  <span><i style="background:#0072B2"></i>Herb. por tramos</span>
+  <span><i style="background:#6A3D9A"></i>Herb. con giro</span>
+  <span><i style="background:#E69F00"></i>Carn. errantes</span>
+  <span><i style="background:#D55E00"></i>Carn. herederos</span>
+  <span><i style="background:#8B0000"></i>Carn. por tramos</span>
+  <span><i style="background:#CC79A7"></i>Carn. con giro</span>
+  <span><i style="background:#e2dfd6"></i>Vacía</span>
+</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>40 parejas (semillas 201 a 240), 50 años, tablero de 128 × 64.</p>
+<ol>
+  <li><strong>Ninguna rama se queda sin herbívoros,</strong> ni con carnívoros ni sin ellos: las 40 parejas empatan. Sin carnívoros, el sistema de plantas y herbívoros ya es estable por sí solo, así que no hay nada que los carnívoros puedan estabilizar.</li>
+  <li><strong>Los carnívoros sobreviven</strong> en 39 de las 40 ramas. Desde el año 5 las tres poblaciones cambian poco.</li>
+  <li><strong>Con carnívoros hay un 55 % más de plantas y un 17 % menos de herbívoros:</strong> los carnívoros rebajan a los herbívoros y las plantas se recuperan.</li>
+  <li><strong>Con carnívoros, los herbívoros oscilan más,</strong> en 39 de las 40 parejas. Es lo contrario de lo que pedía la hipótesis, aunque el efecto es pequeño y no acerca a nadie a la extinción.</li>
+</ol>
+<table>
+  <thead><tr><th>Mediana de las 40 parejas</th><th class="n">Sin carnívoros</th><th class="n">Con carnívoros</th></tr></thead>
+  <tbody>
+    <tr><td>Herbívoros a los 50 años</td><td class="n">110</td><td class="n">91</td></tr>
+    <tr><td>Plantas a los 50 años</td><td class="n">2520</td><td class="n">3920</td></tr>
+    <tr><td>Carnívoros a los 50 años</td><td class="n">—</td><td class="n">52</td></tr>
+    <tr><td>Oscilación de los herbívoros (últimos 10 años)</td><td class="n">0,030</td><td class="n">0,047</td></tr>
+    <tr><td>Oscilación de las plantas (últimos 10 años)</td><td class="n">0,0093</td><td class="n">0,0090</td></tr>
+  </tbody>
+</table>
+<ol start="5">
+  <li><strong>Siempre gana una sola manera de moverse.</strong> Hacia el día 40, diez días después del arranque, en cada rama queda una sola modalidad de herbívoros, haya carnívoros o no. Gana «con giro» o «por tramos» las más de las veces; los errantes no ganan nunca.</li>
+</ol>
+<figure>
+  <img src="imagenes/modalidad-ganadora.svg" alt="Gráfica de barras: con giro gana en 17 y 14 ramas, por tramos en 15 y 13, heredera en 8 y 13, errante en ninguna" width="640" height="220">
+  <figcaption>Qué modalidad de herbívoros queda al final, en las 40 ramas sin carnívoros y en las 40 con ellos.</figcaption>
+</figure>
+<ol start="6">
+  <li><strong>La fidelidad de los herbívoros herederos baja a 0,085,</strong> con carnívoros y sin ellos (y a 0,066 en los carnívoros herederos). Es al revés que en el experimento 3. La explicación más probable, sin medir directamente: la cría que sigue el rumbo de su madre va por donde la madre y sus hermanas ya se han comido las plantas.</li>
+  <li><strong>La fuerza de los carnívoros no para de subir:</strong> de 1,9 en el día 40 a 2,6 en el año 5, 3,5 en el 25 y 4,1 en el 50. Todavía no se ve dónde se detiene.</li>
+  <li><strong>Los herbívoros se vuelven rápidos:</strong> de 0 a 0,2 casillas por ciclo al sembrarlos pasan a unas 0,79. Al contrario que en el experimento 1, aquí moverse compensa; lo más probable es que sea porque la comida se agota allí donde están.</li>
+  <li><strong>Las plantas lanzan la semilla cerca:</strong> la distancia baja a 1,8 casillas (la siembra iba de 1 a 8).</li>
+</ol>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>Con «Color: Cadena trófica» (se pone solo al cargar el experimento), ver en los primeros días cómo una modalidad de herbívoros se impone a las demás, y cómo las plantas se rehacen detrás de ellos.</li>
+  <li>Para la rama sin carnívoros: «Carnívoros al empezar» a 0 y reiniciar con la misma semilla.</li>
+  <li>Para ver qué pasa con estaciones: «Luz» en «Todo o nada» e «Inclinación del eje» a 23,44. Es la prueba de robustez que falta por hacer.</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li><strong>Cómo seguir.</strong> Para poner a prueba la hipótesis hace falta un sistema que, sin carnívoros, tienda a extinguirse. Con luz uniforme no lo hace. Falta probar con estaciones y con otros niveles de luz.</li>
+  <li>Hasta dónde sube la fuerza de los carnívoros.</li>
+  <li>Por qué gana una sola modalidad de herbívoros tan deprisa. Un carnívoro que ataca a un vecino al azar caza a cada modalidad en proporción a lo que abunda, así que no tiene por qué frenar a la que va ganando.</li>
+</ul>
+
+<p class="pie-desc">Parámetros exactos, la calibración, todas las decisiones y las órdenes para repetirlo: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/04-depredadores/EXPERIMENTO.md">ficha del experimento 4</a>.</p>
