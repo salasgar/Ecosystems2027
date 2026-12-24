@@ -34,7 +34,7 @@
           <canvas id="leyenda-barra" width="256" height="10"></canvas>
           <span class="leyenda-extremo" id="leyenda-max"></span>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
-          <span class="leyenda-nota">Lo sombreado es de noche.</span>
+          <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
         </div>
         <p class="ficha" id="ficha">Pulsa en una casilla para ver el organismo que la ocupa.</p>
 
@@ -63,6 +63,7 @@
             </select>
           </label>
           <label title="Sin marcar, el mapa se limita en altura para que se vean las gráficas a la vez."><input type="checkbox" id="c-mapa-grande"> Mapa a todo el ancho</label>
+          <label title="Pinta todo el tablero como de día. Solo cambia el dibujo: la simulación sigue teniendo noches."><input type="checkbox" id="c-sin-noche"> Mapa sin día ni noche</label>
         </div>
         <div class="paradas">
           <label>Parar a los

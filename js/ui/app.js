@@ -245,7 +245,9 @@ function pintarMapa() {
   const D = enMundo.ciclosPorDia;
   let colMediodia = mapa.n * (0.5 - (f.t % D) / D);
   if (colMediodia < 0) colMediodia += mapa.n;
-  mapa.dibujar(f.bufer, f.semiancho, colMediodia, escalaActual());
+  // Sin día ni noche (a quien le marea el paso de la franja): todo se pinta como de día.
+  const semiancho = $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
+  mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
 }
 
 function actualizarLeyenda() {
@@ -760,6 +762,11 @@ $('c-mapa-grande').addEventListener('change', () => {
   guardar('mapaGrande', $('c-mapa-grande').checked);
   $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
 });
+$('c-sin-noche').addEventListener('change', () => {
+  guardar('sinNoche', $('c-sin-noche').checked);
+  $('leyenda-noche').hidden = $('c-sin-noche').checked;
+  pintarMapa();
+});
 $('s-periodo').addEventListener('change', dibujarPestana);
 $('c-normalizar').addEventListener('change', dibujarPestana);
 
@@ -848,6 +855,8 @@ $('c-parada-extincion').checked = Boolean(paradas.extincion);
 enviarParadas();
 $('c-mapa-grande').checked = leer('mapaGrande', false) === true;
 $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
+$('c-sin-noche').checked = leer('sinNoche', false) === true;
+$('leyenda-noche').hidden = $('c-sin-noche').checked;
 for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
 crearMundo();
 requestAnimationFrame(fotogramas);
