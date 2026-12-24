@@ -1,0 +1,55 @@
+semilla	sin: sin herbívoros (día)	con: sin herbívoros (día)	con: sin carnívoros (día)	modalidades H sin	modalidades H con	plantas sin	plantas con	herbívoros sin	herbívoros con	carnívoros con
+201	—	—	—	giro	tra	2530	3647	81	116	51
+202	—	—	—	tra	her	2415	3941	111	116	54
+203	—	—	—	tra	giro	2597	3430	115	57	45
+204	—	—	—	her	her	2448	4664	88	63	60
+205	—	—	—	giro	giro	2502	3984	101	90	60
+206	—	—	—	tra	tra	2412	3896	109	96	52
+207	—	—	—	giro	giro	2503	4526	114	76	57
+208	—	—	—	her	tra	2471	4279	102	98	63
+209	—	—	—	tra	giro	2907	4311	120	102	65
+210	—	—	—	her	her	2557	4210	72	107	56
+211	—	—	—	tra	her	2487	4265	120	119	64
+212	—	—	—	her	her	2463	4018	96	80	55
+213	—	—	—	giro	tra	2689	3983	86	78	50
+214	—	—	—	her	giro	2599	3591	126	87	49
+215	—	—	—	her	giro	2620	4548	80	70	57
+216	—	—	—	tra	tra	2769	4253	124	84	59
+217	—	—	—	her	her	2469	3851	132	102	55
+218	—	—	—	tra	her	2058	4009	133	105	42
+219	—	—	6280	giro	her	2299	2180	111	125	0
+220	—	—	—	giro	her	2401	4121	106	93	52
+221	—	—	—	giro	giro	2589	3944	87	87	52
+222	—	—	—	tra	giro	2565	2629	123	112	1
+223	—	—	—	giro	giro	2286	3736	126	85	58
+224	—	—	—	tra	tra	2765	4351	90	75	58
+225	—	—	—	giro	tra	2459	3629	106	87	53
+226	—	—	—	giro	giro	2491	3747	103	103	50
+227	—	—	—	her	tra	2966	3813	98	63	55
+228	—	—	—	giro	tra	2465	3830	97	103	51
+229	—	—	—	tra	tra	2713	3799	124	110	49
+230	—	—	—	giro	tra	2500	3808	110	105	50
+231	—	—	—	giro	her	2174	4536	119	64	55
+232	—	—	—	giro	her	2984	3742	95	70	35
+233	—	—	—	giro	tra	2412	3620	117	96	40
+234	—	—	—	tra	tra	2776	2966	107	89	2
+235	—	—	—	tra	her	2604	4227	131	92	50
+236	—	—	—	tra	giro	2548	3672	121	53	44
+237	—	—	—	giro	giro	2097	3814	81	97	53
+238	—	—	—	tra	her	2613	3985	113	68	38
+239	—	—	—	giro	giro	2647	3948	95	70	62
+240	—	—	—	tra	giro	2652	3204	110	120	29
+
+# Parejas: 40
+# Medida principal (se quedan sin herbívoros antes de 50 años):
+#   las dos ramas: 0 · solo sin carnívoros: 0 · solo con carnívoros: 0 · ninguna: 40
+#   McNemar exacto bilateral: p = 1
+# Rama con carnívoros en que los carnívoros se extinguen: 1 de 40
+# Rama sin: modalidades de herbívoros vivas al final (0/1/2/3/4): 0/40/0/0/0 · media 1 · cuáles: {"H-giro":17,"H-tra":15,"H-her":8}
+#   oscilación (últimos 10 años, 40 ramas con herbívoros): plantas mediana 0,00931 · herbívoros mediana 0,0297
+#   día en que se quedan sin herbívoros (las que los pierden): mediana — · —
+#   al final: fidelidad H mediana 0,0847 · distancia semilla mediana 1,81
+# Rama con: modalidades de herbívoros vivas al final (0/1/2/3/4): 0/40/0/0/0 · media 1 · cuáles: {"H-tra":13,"H-her":13,"H-giro":14}
+#   oscilación (últimos 10 años, 40 ramas con herbívoros): plantas mediana 0,00904 · herbívoros mediana 0,0467
+#   día en que se quedan sin herbívoros (las que los pierden): mediana — · —
+#   al final: fidelidad H mediana 0,0856 · distancia semilla mediana 1,8 · fidelidad C mediana 0,0656 · fuerza C mediana 4,05

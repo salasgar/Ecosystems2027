@@ -1,0 +1,17 @@
+# {"columnas":128,"filas":64,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":0,"modoLuz":"uniforme","ganancia":2.4,"mantenimiento":0.4,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"expVelocidad":3,"expPeso":2,"rebotePolos":"si","pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"mortalidad":0.0000035,"densidadInicial":0.5,"fraccionConRumbo":0.33,"fraccionHerederos":0.33,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1,"cadenaTrofica":"si","costeSemilla":1,"expSemilla":2,"mantenimientoHerbivoro":1,"pesoBaseHerbivoro":10,"eficienciaHerbivoro":0.5,"mantenimientoCarnivoro":0.5,"pesoBaseCarnivoro":10,"eficienciaCarnivoro":0.8,"pesoMusculo":20,"costeAtaque":0.5,"sigmaFuerza":0.1,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.25,"fraccionTramosAnimales":0.25,"fraccionGiroAnimales":0.25,"sigmaGiro":0.02,"distanciaInicialMin":1,"distanciaInicialMax":8,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":0.2,"tramoInicialMin":10,"tramoInicialMax":1000,"giroInicialMin":0,"giroInicialMax":0.5,"capacidadAnimalInicialMin":100,"capacidadAnimalInicialMax":600,"umbralAnimalInicialMin":50,"umbralAnimalInicialMax":1000,"reservaAnimalInicialMin":20,"reservaAnimalInicialMax":300,"fuerzaInicialMin":0,"fuerzaInicialMax":3,"diasArranque":30,"minimoArranque":10}
+# años: 50, por parejas desde el año 0 (carnívoros 0.01)
+# arranque: 30 días con reposición hasta 10 por especie; las extinciones cuentan desde que acaba
+semilla	rama	plantas	H-err	H-her	H-tra	H-giro	C-err	C-her	C-tra	C-giro
+213	sin	2689	† 40	† 50	† 50	86	—	—	—	—
+213	con	3983	† 40	† 40	78	† 40	† 1470	50	† 480	† 770
+214	sin	2599	† 40	126	† 40	† 40	—	—	—	—
+214	con	3591	† 40	† 40	† 40	87	49	† 350	† 590	† 2560
+215	sin	2620	† 40	80	† 50	† 60	—	—	—	—
+215	con	4548	† 40	† 40	† 40	70	† 680	† 150	† 140	57
+216	sin	2769	† 40	† 40	124	† 40	—	—	—	—
+216	con	4253	† 40	† 40	84	† 40	† 560	† 140	† 1060	59
+217	sin	2469	† 40	132	† 40	† 40	—	—	—	—
+217	con	3851	† 40	102	† 40	† 40	† 490	† 370	† 2660	55
+218	sin	2058	† 40	† 40	133	† 40	—	—	—	—
+218	con	4009	† 40	105	† 40	† 40	† 690	42	† 2360	† 180
+# † d: se extinguió el día d (o antes, desde el censo anterior); un número: los que quedan al final; —: no la hubo nunca.

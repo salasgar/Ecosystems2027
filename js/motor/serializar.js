@@ -5,7 +5,7 @@
 // JSON y, a continuación, los arrays tipados en binario. En la cabecera, cada
 // array aparece como { __array: tipo, desde, n }.
 
-import { crearMundo, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
+import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 
 const TIPOS = {
@@ -21,6 +21,7 @@ export function estadoDeMundo(mundo) {
     t: mundo.t,
     N: mundo.N,
     diaVisto: mundo.diaVisto,
+    finArranque: mundo.finArranque.slice(),
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     campos: {},
@@ -36,11 +37,13 @@ export function mundoDeEstado(e) {
   mundo.t = e.t;
   mundo.N = e.N;
   mundo.diaVisto = e.diaVisto;
+  if (e.finArranque) mundo.finArranque = e.finArranque.slice(); // no lo traen los archivos anteriores
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
-  // Un archivo anterior a las dos especies no trae sus campos: se quedan a 0 (errantes).
+  // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
+  // se quedan a 0 (errantes; plantas).
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (e.campos[c]) mundo[c].set(e.campos[c]);
-  for (let i = 0; i < mundo.N; i++) mundo.rejilla[mundo.celda[i]] = i;
+  for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
   return mundo;
 }
 

@@ -14,7 +14,7 @@ const ATENUACION_NOCHE = 0.5; // los organismos de noche se oscurecen
  * La edad se mide en años; su máximo se fija al dibujar.
  */
 /** Colores fijos de las especies (Okabe-Ito: distinguibles con daltonismo, sobre día y noche). */
-export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73'];
+export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73', '#E69F00', '#CC79A7'];
 
 export const ESCALAS = {
   vel: { nombre: 'Velocidad', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
@@ -26,6 +26,22 @@ export const ESCALAS = {
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
   // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
+  // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
+  // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
+  cadena: {
+    nombre: 'Cadena trófica',
+    categorias: [
+      { nombre: 'Plantas', color: '#B9D4A6' },
+      { nombre: 'Herbívoros errantes', color: '#F0E442' },
+      { nombre: 'Herbívoros herederos', color: '#56B4E9' },
+      { nombre: 'Herbívoros por tramos', color: '#0072B2' },
+      { nombre: 'Herbívoros con giro', color: '#6A3D9A' },
+      { nombre: 'Carnívoros errantes', color: '#E69F00' },
+      { nombre: 'Carnívoros herederos', color: '#D55E00' },
+      { nombre: 'Carnívoros por tramos', color: '#8B0000' },
+      { nombre: 'Carnívoros con giro', color: '#CC79A7' },
+    ],
+  },
 };
 
 export class Mapa {
