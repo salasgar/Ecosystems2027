@@ -79,9 +79,12 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
 
 ## Preguntas abiertas
 
-- **¿Por qué heredar el rumbo ayuda?** Los rumbos de los supervivientes no muestran ninguna
-  preferencia, pero se miden juntando los dos hemisferios y siempre en marzo. Falta mirar el
-  rumbo respecto al polo más cercano, por hemisferio y por estación.
+- **¿Por qué heredar el rumbo ayuda?** Lo más natural es que el rumbo de quien ha criado en
+  tierra recién liberada apunte hacia donde sigue habiendo tierra libre, pero no está medido, y
+  los rumbos de los supervivientes no muestran ninguna preferencia. Sí se sabe que sin
+  estaciones, y por tanto sin tierra que se vacíe, la fidelidad baja (hallazgo 22). Los rumbos
+  se miden juntando los dos hemisferios y siempre en marzo; falta mirarlos respecto al polo más
+  cercano, por hemisferio y por estación.
 - **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? Hacen falta más
   de 200 años de simulación.
 - **¿Por qué baja la fidelidad al principio?**
