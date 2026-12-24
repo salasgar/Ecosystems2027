@@ -22,8 +22,8 @@ que lleva el lanzador. Las ideas de experimentos futuros están en `experimentos
   de la carpeta antigua del proyecto en iCloud. Están ordenadas por temas, con su origen y con
   marcas de lo que ya está hecho o tiene relación con algo hecho. Se enlaza desde
   `experimentos/README.md`.
-- La nota original de las barreras (`experimentos/Barreras geográficas/`), los parámetros de
-  «Ventaja de la velocidad» (`experimentos/Ventaja de la velocidad/`, sin nota escrita) y este
+- La nota original de las barreras (`notas/Barreras geográficas/`), los parámetros de
+  «Ventaja de la velocidad» (`notas/Ventaja de la velocidad/`, sin nota escrita) y este
   traspaso.
 
 **Trabajo suelto, sin commitear o sin fusionar:**
@@ -125,9 +125,9 @@ En `/Users/salasgar/Documents/git/Ecosystems2027/`:
   abiertas) y `experimentos/IDEAS.md` (ideas de experimentos futuros).
 - `experimentos/01-coste-de-moverse/`, `02-dos-especies/`, `03-herencia-del-rumbo/`: ficha,
   `parametros.json` y resultados de cada uno.
-- `experimentos/Barreras geográficas/Barreras geográficas.txt`: el encargo original de las
+- `notas/Barreras geográficas/Barreras geográficas.txt`: el encargo original de las
   barreras.
-- `experimentos/Ventaja de la velocidad/`: seis `parametros-*.json` del 9 y 10 de diciembre.
+- `notas/Ventaja de la velocidad/`: seis `parametros-*.json` del 9 y 10 de diciembre.
 - `resultados/linajes/`, `resultados/muertes-y-cria/`: medidas sueltas del modelo.
 - `reparto/`: el reparto ECO de las barreras (tablón, ficha, tareas y `hechos/`).
 

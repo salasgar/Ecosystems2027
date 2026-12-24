@@ -13,7 +13,7 @@ Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
 
 ### 🔧 Barreras geográficas
 
-*Nota del 2026-12-09, en [Barreras geográficas/Barreras geográficas.txt](<Barreras geográficas/Barreras geográficas.txt>).*
+*Nota del 2026-12-09, en [notas/Barreras geográficas/Barreras geográficas.txt](<../notas/Barreras geográficas/Barreras geográficas.txt>).*
 
 > Introduzcamos otro elemento más: las barreras geográficas. Quiero poder pintar en el ecosistema
 > ciertas casillas, que serían casillas prohibidas a las que no se puede ir. Las pintaría con el
@@ -39,7 +39,7 @@ Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
 
 ### Ventaja de la velocidad
 
-*Carpeta [Ventaja de la velocidad/](<Ventaja de la velocidad/>), del 9 y el 10 de diciembre de 2026.*
+*Carpeta [notas/Ventaja de la velocidad/](<../notas/Ventaja de la velocidad/>), del 9 y el 10 de diciembre de 2026.*
 
 No hay nota escrita. Solo hay seis archivos de parámetros, y en el nombre de uno está la pregunta
 **«¿Por qué se extinguen los herbívoros?»**. Falta escribir qué se quería investigar.
