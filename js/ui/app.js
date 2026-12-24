@@ -52,6 +52,13 @@ let seriesSucias = true;
 let ultimasSeries = null;
 let celdaElegida = null;
 let csvPendiente = false;
+// Ficha de experimento con la que se compara lo que hay en el panel y en marcha:
+// { carpeta, semilla, parametros }, o null si los parámetros son libres.
+let experimento = leer('experimento', null);
+let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
+let semillaEnMundo = null;
+let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
+let firmaExtinciones = '[]';
 
 const mapa = new Mapa($('mapa'));
 const trabajador = new Worker(new URL('../trabajador/simulador.js', import.meta.url), { type: 'module' });
@@ -69,9 +76,12 @@ function crearMundo() {
 }
 
 trabajador.onmessage = ({ data }) => {
+  if (data.extinciones) ponerExtinciones(data.extinciones);
   switch (data.tipo) {
     case 'creado':
       enMundo = data.parametros;
+      semillaEnMundo = data.semilla;
+      tocadoEnMarcha = false;
       if (data.restaurada) {
         parametros = validar(data.parametros);
         rellenarFormulario($('formulario'), parametros);
@@ -136,7 +146,70 @@ function actualizarEstado(data) {
   $('b-dia').disabled = extinguida;
   if (extinguida) mostrarError('La población se ha extinguido. Cambia los parámetros y reinicia.');
   else mostrarError('');
+  pintarParada(data.motivo ?? null);
   actualizarMarcador(data);
+}
+
+// ---------------------------------------------------------------- Paradas y extinciones
+
+// Cómo se nombra a cada especie dentro de una frase.
+const ESPECIES_EN_FRASE = ['los errantes', 'los que tienen rumbo', 'los herederos'];
+const enFrase = (especie) => ESPECIES_EN_FRASE[especie] ?? `los de la especie «${ESPECIES[especie] ?? especie}»`;
+const listar = (partes) => (partes.length < 2
+  ? partes.join('')
+  : `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`);
+
+/** «año 3, día 120» de un día contado desde el 0 de la simulación. */
+function fechaDeDia(dia) {
+  const A = enMundo.diasPorAnio;
+  return `año ${Math.floor(dia / A) + 1}, día ${(dia % A) + 1}`;
+}
+
+/** Dice al Worker cuándo tiene que pararse solo, según los dos mandos. */
+function enviarParadas() {
+  const anios = Math.max(0, Number($('i-parada-anios').value) || 0);
+  const extincion = $('c-parada-extincion').checked;
+  guardar('paradas', { anios, extincion });
+  trabajador.postMessage({ tipo: 'paradas', anios, extincion });
+}
+
+/** Explica por qué se ha parado sola la simulación (o borra la explicación). */
+function pintarParada(motivo) {
+  let texto = '';
+  if (motivo?.tipo === 'anios') {
+    texto = motivo.anios === 1
+      ? 'Parada automática: se ha cumplido 1 año.'
+      : `Parada automática: se han cumplido ${cifras(motivo.anios, 6)} años.`;
+  } else if (motivo?.tipo === 'extincion') {
+    texto = `Parada automática: se han extinguido ${listar(motivo.especies.map(enFrase))}.`;
+  }
+  $('mensaje-parada').textContent = texto;
+  $('mensaje-parada').hidden = !texto;
+}
+
+function ponerExtinciones(lista) {
+  const firma = JSON.stringify(lista);
+  if (firma === firmaExtinciones) return;
+  firmaExtinciones = firma;
+  extinciones = lista;
+  seriesSucias = true;
+  pintarSucesos();
+}
+
+/** Lista, bajo el mapa, de las especies que se han extinguido y cuándo. */
+function pintarSucesos() {
+  const lista = $('sucesos');
+  lista.textContent = '';
+  lista.hidden = extinciones.length === 0 || !enMundo;
+  if (lista.hidden) return;
+  for (const { especie, dia } of extinciones) {
+    const fecha = fechaDeDia(dia);
+    const li = document.createElement('li');
+    const muestra = document.createElement('i');
+    muestra.style.background = COLORES_ESPECIES[especie] ?? 'transparent';
+    li.append(muestra, `${fecha[0].toUpperCase()}${fecha.slice(1)}: desaparecen ${enFrase(especie)}.`);
+    lista.append(li);
+  }
 }
 
 // ---------------------------------------------------------------- Marcador y mapa
@@ -149,7 +222,7 @@ function actualizarMarcador(data) {
   const A = enMundo.diasPorAnio;
   const dia = Math.floor(data.t / D);
   const delAnio = dia % A;
-  $('m-fecha').textContent = `año ${Math.floor(dia / A) + 1}, día ${delAnio + 1}`;
+  $('m-fecha').textContent = fechaDeDia(dia);
   $('m-estacion').textContent = ESTACIONES[Math.min(3, Math.floor((4 * delAnio) / A))];
   $('m-poblacion').textContent = numero.format(data.N);
   const cps = data.ciclosPorSegundo;
@@ -172,7 +245,9 @@ function pintarMapa() {
   const D = enMundo.ciclosPorDia;
   let colMediodia = mapa.n * (0.5 - (f.t % D) / D);
   if (colMediodia < 0) colMediodia += mapa.n;
-  mapa.dibujar(f.bufer, f.semiancho, colMediodia, escalaActual());
+  // Sin día ni noche (a quien le marea el paso de la franja): todo se pinta como de día.
+  const semiancho = $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
+  mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
 }
 
 function actualizarLeyenda() {
@@ -427,8 +502,12 @@ function dibujarPestana() {
     const colores = [cE, cR, cH];
     const elegir = (ys) => ys.map((y, i) => ({ nombre: nombres[i], y, color: colores[i] })).filter((_, i) => presentes[i]);
     const fidelidad = e('fidelidadMedia');
+    // Una extinción se anota en su día; en la gráfica va al final de ese día.
+    const marcasX = extinciones.map(({ especie, dia }) => ({
+      x: (dia + 1) / s.diasPorAnio, color: colores[especie], nombre: `Extinción · ${nombres[especie] ?? especie}`,
+    }));
     dibujarLineas($('g-esp-poblacion'), {
-      x, series: elegir(poblaciones),
+      x, series: elegir(poblaciones), marcasX,
       etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Organismos de cada especie',
     });
     dibujarLineas($('g-esp-velocidad'), {
@@ -486,6 +565,92 @@ function actualizarPanel() {
   const pendientes = marcarPendientes($('formulario'), parametros, enMundo);
   $('nota-reinicio').hidden = pendientes === 0;
   actualizarLeyenda();
+  actualizarExperimento();
+  pintarSucesos(); // las fechas dependen de los días por año
+}
+
+// ---------------------------------------------------------------- Experimento cargado
+
+const NOMBRES_EXPERIMENTOS = Object.fromEntries(
+  [...$('s-experimento').options].filter((o) => o.value).map((o) => [o.value, o.textContent]),
+);
+const FICHAS = 'https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/';
+
+const semillaDelPanel = () => Math.max(0, Math.round(Number($('i-semilla').value) || 0));
+
+/** Lee la ficha de un experimento: { carpeta, semilla, parametros }. */
+async function leerFicha(carpeta) {
+  const respuesta = await fetch(`experimentos/${carpeta}/parametros.json`);
+  if (!respuesta.ok) throw new Error(respuesta.statusText);
+  const datos = await respuesta.json();
+  return { carpeta, semilla: datos.semilla, parametros: validar(datos.parametros) };
+}
+
+/** Pone los parámetros y la semilla de una ficha y reinicia. */
+async function cargarExperimento(carpeta) {
+  try {
+    experimento = await leerFicha(carpeta);
+    guardar('experimento', experimento);
+    $('i-semilla').value = experimento.semilla;
+    ponerParametros(experimento.parametros);
+    crearMundo();
+    mostrarError('');
+  } catch {
+    actualizarExperimento(); // el selector vuelve a lo que había
+    mostrarError('No se ha podido cargar ese experimento.');
+  }
+}
+
+/**
+ * Dice en la cabecera qué experimento está cargado y si lo que hay en el panel
+ * o en marcha ya no es lo de su ficha.
+ */
+function actualizarExperimento() {
+  const sub = $('subtitulo');
+  sub.textContent = '';
+  $('s-experimento').value = experimento ? experimento.carpeta : '';
+  if (!experimento) {
+    sub.textContent = 'Parámetros libres';
+    document.title = 'Ecosystems 2027';
+    $('b-restaurar').hidden = true;
+    return;
+  }
+  const nombre = NOMBRES_EXPERIMENTOS[experimento.carpeta];
+  document.title = `Ecosystems 2027 · ${nombre}`;
+  const ficha = experimento.parametros;
+  const distintos = DEFINICIONES.filter((d) => parametros[d.clave] !== ficha[d.clave]);
+  const semilla = semillaDelPanel();
+  let estado = '';
+  let detalle = '';
+  if (distintos.length > 0) {
+    estado = distintos.length <= 2
+      ? `modificado: ${distintos.map((d) => d.nombre).join(' y ')}`
+      : `modificado: ${distintos.length} parámetros`;
+    detalle = distintos.map((d) => `${d.nombre}: ${ficha[d.clave]} → ${parametros[d.clave]}`).join('\n');
+  } else if (tocadoEnMarcha || (enMundo && DEFINICIONES.some((d) => enMundo[d.clave] !== ficha[d.clave]))) {
+    estado = 'lo que está en marcha tiene cambios: reinicia para repetirlo tal cual';
+  } else if (semilla !== experimento.semilla) {
+    estado = `semilla ${semilla}; la ficha usa la ${experimento.semilla}`;
+  } else if (semillaEnMundo !== null && semillaEnMundo !== experimento.semilla) {
+    estado = `en marcha con la semilla ${semillaEnMundo}: reinicia para repetirlo tal cual`;
+  }
+  sub.append(`Experimento ${nombre}`);
+  if (estado) {
+    const marca = document.createElement('span');
+    marca.className = 'estado-experimento';
+    marca.textContent = ` (${estado})`;
+    if (detalle) marca.title = detalle;
+    sub.append(marca);
+  }
+  const enlace = document.createElement('a');
+  enlace.href = `${FICHAS}${experimento.carpeta}/EXPERIMENTO.md`;
+  enlace.target = '_blank';
+  enlace.rel = 'noopener';
+  enlace.textContent = 'ficha';
+  sub.append(' · ', enlace);
+  // Volver a elegir en el selector el experimento que ya está puesto no hace nada:
+  // para recuperar los valores de la ficha está este botón.
+  $('b-restaurar').hidden = !estado;
 }
 
 function alCambiarParametro(clave, valor) {
@@ -493,6 +658,7 @@ function alCambiarParametro(clave, valor) {
   rellenarFormulario($('formulario'), parametros);
   guardar('parametros', parametros);
   if (definicion(clave).cambio !== 'reiniciar' && enMundo) {
+    if (parametros[clave] !== enMundo[clave]) tocadoEnMarcha = true;
     trabajador.postMessage({ tipo: 'parametros', cambios: { [clave]: parametros[clave] } });
   }
   actualizarPanel();
@@ -505,7 +671,9 @@ function ponerParametros(nuevos) {
   if (enMundo) {
     const cambios = {};
     for (const d of DEFINICIONES) {
-      if (d.cambio !== 'reiniciar') cambios[d.clave] = parametros[d.clave];
+      if (d.cambio === 'reiniciar') continue;
+      cambios[d.clave] = parametros[d.clave];
+      if (parametros[d.clave] !== enMundo[d.clave]) tocadoEnMarcha = true;
     }
     trabajador.postMessage({ tipo: 'parametros', cambios });
   }
@@ -572,22 +740,32 @@ $('b-reiniciar').addEventListener('click', crearMundo);
 $('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
 
 // Cargar un experimento: pone los parámetros y la semilla de su ficha
-// (experimentos/<carpeta>/parametros.json) y reinicia.
-$('s-experimento').addEventListener('change', async () => {
+// (experimentos/<carpeta>/parametros.json) y reinicia. Con «Ninguno» se deja de
+// comparar con una ficha, sin tocar los parámetros.
+$('s-experimento').addEventListener('change', () => {
   const carpeta = $('s-experimento').value;
-  $('s-experimento').value = '';
-  if (!carpeta) return;
-  try {
-    const respuesta = await fetch(`experimentos/${carpeta}/parametros.json`);
-    if (!respuesta.ok) throw new Error(respuesta.statusText);
-    const datos = await respuesta.json();
-    $('i-semilla').value = datos.semilla;
-    ponerParametros(datos.parametros);
-    crearMundo();
-    mostrarError('');
-  } catch {
-    mostrarError('No se ha podido cargar ese experimento.');
+  if (carpeta) {
+    cargarExperimento(carpeta);
+    return;
   }
+  experimento = null;
+  guardar('experimento', null);
+  actualizarExperimento();
+});
+$('b-restaurar').addEventListener('click', () => {
+  if (experimento) cargarExperimento(experimento.carpeta);
+});
+$('i-semilla').addEventListener('input', actualizarExperimento);
+$('i-parada-anios').addEventListener('change', enviarParadas);
+$('c-parada-extincion').addEventListener('change', enviarParadas);
+$('c-mapa-grande').addEventListener('change', () => {
+  guardar('mapaGrande', $('c-mapa-grande').checked);
+  $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
+});
+$('c-sin-noche').addEventListener('change', () => {
+  guardar('sinNoche', $('c-sin-noche').checked);
+  $('leyenda-noche').hidden = $('c-sin-noche').checked;
+  pintarMapa();
 });
 $('s-periodo').addEventListener('change', dibujarPestana);
 $('c-normalizar').addEventListener('change', dibujarPestana);
@@ -658,6 +836,27 @@ $('s-ritmo').value = leer('ritmo', '0');
 $('s-color').value = modoColor in ESCALAS ? modoColor : 'vel';
 modoColor = $('s-color').value;
 construirFormulario($('formulario'), parametros, alCambiarParametro);
+
+// La ficha recordada puede haber cambiado en el repositorio: se vuelve a leer.
+if (experimento && !(experimento.carpeta in NOMBRES_EXPERIMENTOS && experimento.parametros)) experimento = null;
+if (experimento) {
+  experimento.parametros = validar(experimento.parametros);
+  leerFicha(experimento.carpeta).then((ficha) => {
+    if (!experimento || experimento.carpeta !== ficha.carpeta) return;
+    experimento = ficha;
+    guardar('experimento', experimento);
+    actualizarExperimento();
+  }).catch(() => {});
+}
+
+const paradas = leer('paradas', null) ?? {};
+$('i-parada-anios').value = paradas.anios > 0 ? paradas.anios : '';
+$('c-parada-extincion').checked = Boolean(paradas.extincion);
+enviarParadas();
+$('c-mapa-grande').checked = leer('mapaGrande', false) === true;
+$('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
+$('c-sin-noche').checked = leer('sinNoche', false) === true;
+$('leyenda-noche').hidden = $('c-sin-noche').checked;
 for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
 crearMundo();
 requestAnimationFrame(fotogramas);

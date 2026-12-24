@@ -1,0 +1,35 @@
+# {"columnas":128,"filas":64,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"mortalidad":0.0000035,"densidadInicial":0.3,"fraccionConRumbo":0,"fraccionHerederos":0,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1}
+# 10 años; se miden los últimos 3.
+
+## semilla 1
+Población media: 6299
+Muertes por organismo y año: al azar 0.974, por inanición 2.54
+Parte de las muertes que es al azar: 27.7 %
+Vecinas ocupadas medias (de 8): 7.81
+Crías medidas: 66351
+  Gasto / energía al criar          media   40.1 %  p10   12.9 %  mediana   34.7 %  p90   76.4 %
+  Reserva dada / energía al criar   media   26.5 %  p10   8.06 %  mediana   22.4 %  p90     52 %
+  Gasto / capacidad                 media   17.9 %  p10   7.24 %  mediana   15.5 %  p90     32 %
+  Energía al criar / umbral         media     2.42  p10     1.01  mediana     1.66  p90     4.77
+
+## semilla 2
+Población media: 6297
+Muertes por organismo y año: al azar 0.981, por inanición 2.77
+Parte de las muertes que es al azar: 26.1 %
+Vecinas ocupadas medias (de 8): 7.87
+Crías medidas: 70926
+  Gasto / energía al criar          media   38.7 %  p10   10.6 %  mediana     34 %  p90   73.6 %
+  Reserva dada / energía al criar   media   24.9 %  p10   6.66 %  mediana   21.2 %  p90   49.1 %
+  Gasto / capacidad                 media   17.5 %  p10   5.36 %  mediana   14.4 %  p90   33.9 %
+  Energía al criar / umbral         media     2.63  p10     1.01  mediana     1.72  p90     5.45
+
+## semilla 3
+Población media: 6289
+Muertes por organismo y año: al azar 0.97, por inanición 2.56
+Parte de las muertes que es al azar: 27.5 %
+Vecinas ocupadas medias (de 8): 7.79
+Crías medidas: 66616
+  Gasto / energía al criar          media   42.9 %  p10   12.6 %  mediana     38 %  p90   83.7 %
+  Reserva dada / energía al criar   media   28.5 %  p10   7.96 %  mediana   24.3 %  p90   57.5 %
+  Gasto / capacidad                 media   20.4 %  p10   7.62 %  mediana   16.3 %  p90   38.6 %
+  Energía al criar / umbral         media      2.4  p10     1.01  mediana     1.62  p90     4.81
