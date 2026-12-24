@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ecosystems 2027 · El coste de moverse</title>
+  <title>Ecosystems 2027</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <div class="titulo">
       <h1>Ecosystems 2027</h1>
-      <p>El coste de moverse · tres especies</p>
+      <p id="subtitulo">Simulador de ecosistemas</p>
     </div>
     <dl class="marcador" aria-live="off">
       <div><dt>Fecha</dt><dd id="m-fecha">—</dd></div>
@@ -34,7 +34,7 @@
           <canvas id="leyenda-barra" width="256" height="10"></canvas>
           <span class="leyenda-extremo" id="leyenda-max"></span>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
-          <span class="leyenda-nota">Lo sombreado es de noche.</span>
+          <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
         </div>
         <p class="ficha" id="ficha">Pulsa en una casilla para ver el organismo que la ocupa.</p>
 
@@ -63,7 +63,17 @@
               <option value="cadena">Cadena trófica (nivel y modalidad)</option>
             </select>
           </label>
+          <label title="Sin marcar, el mapa se limita en altura para que se vean las gráficas a la vez."><input type="checkbox" id="c-mapa-grande"> Mapa a todo el ancho</label>
+          <label title="Pinta todo el tablero como de día. Solo cambia el dibujo: la simulación sigue teniendo noches."><input type="checkbox" id="c-sin-noche"> Mapa sin día ni noche</label>
         </div>
+        <div class="paradas">
+          <label>Parar a los
+            <input type="number" id="i-parada-anios" min="0" step="any" placeholder="—" title="Años de simulación, contados como en el eje de las gráficas. Vacío o 0: no parar.">
+            años</label>
+          <label><input type="checkbox" id="c-parada-extincion"> Parar si se extingue una especie</label>
+        </div>
+        <p class="nota aviso-parada" id="mensaje-parada" role="status" hidden></p>
+        <ul class="sucesos" id="sucesos" hidden></ul>
       </div>
 
       <div class="panel panel-graficas">
@@ -127,7 +137,7 @@
         </div>
 
         <div class="hoja" data-hoja="especies" hidden>
-          <p class="nota">Las tres especies solo se distinguen en cómo se mueven. Si no hay organismos de alguna (o ninguno es heredero), su línea no aparece.</p>
+          <p class="nota">Las tres especies solo se distinguen en cómo se mueven. Si no hay organismos de alguna (o ninguno es heredero), su línea no aparece. Una línea vertical marca el día en que se extingue una especie.</p>
           <canvas class="grafica" id="g-esp-poblacion"></canvas>
           <canvas class="grafica" id="g-esp-velocidad"></canvas>
           <canvas class="grafica" id="g-esp-fidelidad"></canvas>
@@ -141,13 +151,14 @@
       <p class="nota error" id="mensaje-error" role="status" hidden></p>
       <label class="fila-experimento">Experimento
         <select id="s-experimento">
-          <option value="">Cargar un experimento…</option>
+          <option value="">Ninguno (parámetros libres)</option>
           <option value="01-coste-de-moverse">1 · El coste de moverse</option>
           <option value="02-dos-especies">2 · Dos especies</option>
           <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
           <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
         </select>
       </label>
+      <button id="b-restaurar" type="button" class="restaurar" hidden title="Vuelve a poner los parámetros y la semilla de la ficha, y reinicia.">Restaurar el experimento</button>
       <div class="fila-semilla">
         <label>Semilla <input type="number" id="i-semilla" value="1" min="0" step="1"></label>
         <button id="b-reiniciar" type="button" class="principal">Reiniciar</button>

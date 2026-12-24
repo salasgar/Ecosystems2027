@@ -17,7 +17,8 @@ son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFI
 | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
 
-Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md).
+Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
+para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).
 
 ## Cómo repetir un experimento
 

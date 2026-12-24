@@ -116,9 +116,18 @@ body {
 
 /* --- Mapa */
 
+/* El mapa no pasa de --alto-mapa de alto, para que debajo se vean las gráficas.
+   Como su proporción la fija el tablero (--proporcion = columnas / filas, que pone
+   mapa.js), limitar la altura es limitar la anchura del marco. */
+.panel-mapa { --alto-mapa: max(200px, 40vh); }
+
 .marco-mapa {
   position: relative;
+  max-width: calc(var(--alto-mapa) * var(--proporcion, 2));
+  margin-inline: auto;
 }
+
+.panel-mapa.grande .marco-mapa { max-width: none; }
 
 #mapa {
   display: block;
@@ -170,6 +179,8 @@ body {
 .fila-experimento { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .fila-experimento select { flex: 1; min-width: 0; }
 
+.restaurar { width: 100%; margin-bottom: 8px; font-size: 0.85rem; }
+
 .leyenda-categorias { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
 .leyenda-categorias[hidden] { display: none; }
 .leyenda-categorias span { display: inline-flex; align-items: center; gap: 5px; }
@@ -198,7 +209,47 @@ body {
   border-top: 1px solid var(--borde);
 }
 
+.paradas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-top: 10px;
+}
+
+.paradas input[type="number"] { width: 5.5em; padding: 3px 6px; }
+
+.aviso-parada {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  max-width: none;
+}
+
+.sucesos {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.sucesos i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+
+.titulo a { color: var(--acento); }
+.titulo .estado-experimento { color: var(--aviso); }
+
 .mandos label,
+.paradas label,
 .opciones-hoja label {
   display: inline-flex;
   align-items: center;

@@ -45,6 +45,12 @@ node herramientas/especies.mjs --parametros experimentos/03-herencia-del-rumbo/p
 node herramientas/especies.mjs --parametros experimentos/03-herencia-del-rumbo/parametros.json \
      --semillas 1,2,3,4,5,6 --anios 200 fraccionConRumbo=0 fraccionHerederos=1 \
      --salida experimentos/03-herencia-del-rumbo/resultados/solo-herederos.csv
+
+# 4. Solo herederos por franjas de latitud, con y sin estaciones, 64 × 32, 200 años → latitud/
+node experimentos/03-herencia-del-rumbo/latitud/fidelidad-por-latitud.mjs . \
+     experimentos/03-herencia-del-rumbo/latitud/fidelidad-por-latitud.csv
+node experimentos/03-herencia-del-rumbo/latitud/analiza.mjs \
+     experimentos/03-herencia-del-rumbo/latitud/fidelidad-por-latitud.csv > experimentos/03-herencia-del-rumbo/latitud/resumen.txt
 ```
 
 Con seis hilos, entre 10 y 30 minutos cada una según lo cargada que esté la máquina.
@@ -114,6 +120,41 @@ En ninguna de las tres órdenes hay rumbos preferidos entre los herederos vivos 
 año: la media de `|sen rumbo|` va de 0,60 a 0,68 (al azar, 0,637) y la de `cos rumbo`, de
 −0,05 a 0,09 (al azar, 0).
 
+### La fidelidad por latitud, con y sin estaciones (orden 4, 2026-12-09)
+
+Pregunta de Juan Luis: ¿la fidelidad sube también cerca del ecuador o solo en las zonas frías?
+Montaje «solo herederos» en el tablero de 64 × 32, semillas 1-6, 200 años, con cuatro censos al
+año. Se mide la fidelidad media en 8 franjas de 22,5° de latitud. Como control, el mismo montaje
+**sin estaciones** (inclinación 0): no hay noche polar ni tierra que se vacíe cada año. Script,
+datos y resumen en [latitud/](latitud/). Se corrió con el motor de la rama `experimento-4`, que
+da lo mismo que el de esta ficha, número a número, en los experimentos 1-3.
+
+Fidelidad media del año 199, por franja (media de las seis semillas):
+
+| Montaje | 67,5-90 N | 45-67,5 N | 22,5-45 N | 0-22,5 N | 0-22,5 S | 22,5-45 S | 45-67,5 S | 67,5-90 S | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| Con estaciones | 0,54 | 0,63 | 0,69 | 0,69 | 0,72 | 0,75 | 0,74 | 0,68 | 0,69 |
+| Sin estaciones | 0,39 | 0,38 | 0,40 | 0,42 | 0,40 | 0,40 | 0,40 | 0,40 | 0,40 |
+
+En el año 0 todas las franjas están entre 0,39 y 0,56.
+
+- **Medido:** con estaciones, la fidelidad sube en las seis semillas (0,64-0,78 en el año 199)
+  y sube **también cerca del ecuador**, tanto como en las franjas templadas. En las polares
+  sube algo menos.
+- **Medido:** sin estaciones, la fidelidad **baja** en todas las franjas: en el año 199 queda
+  entre 0,33 y 0,43 en cinco semillas, y en 0,53 en la otra, que había empezado en 0,52. El
+  tablero está lleno todo el tiempo (2048 organismos en 2048 casillas); con estaciones hay unos
+  1540 de media a lo largo del año.
+- **Hipótesis:** heredar el rumbo compensa cuando hay tierra vacía que colonizar, y es el ciclo
+  de vaciarse y repoblarse cada año lo que hace subir la fidelidad. En un tablero siempre lleno
+  perjudica un poco, como en los herbívoros del modelo de juguete del experimento 4.
+- **Hipótesis:** que suba en el ecuador puede ser selección local o simple flujo de genes. En un
+  tablero de 32 filas, en 200 años los descendientes de los colonizadores polares llegan a
+  cualquier latitud. Estos datos no distinguen una cosa de otra; el control sin estaciones sí
+  muestra que, sin el ciclo, no sube en ninguna parte.
+- **Reservas:** tablero pequeño y 6 semillas; las franjas polares tienen pocos organismos en
+  invierno.
+
 ## Hallazgos
 
 1. **A la larga ganan los herederos.** En el tablero pequeño, donde da tiempo a verlo, quedan
@@ -138,13 +179,18 @@ año: la media de `|sen rumbo|` va de 0,60 a 0,68 (al azar, 0,637) y la de `cos 
    aviso para no dar por neutro un gen con una sola tanda corta.
 7. **Los errantes pierden igual que en el experimento 2**, con tres especies y al mismo
    ritmo: del 34 % al 6 % en 60 años.
+8. **Sin estaciones, la fidelidad baja.** En el tablero pequeño, con estaciones sube en todas
+   las franjas de latitud, ecuador incluido (0,69 de media en el año 199); sin estaciones baja
+   a 0,40 en todas. Lo que la hace subir es el ciclo anual de vaciarse y repoblarse, no la
+   latitud en sí.
 
 ## Notas y límites
 
 - **No se sabe por qué heredar el rumbo ayuda.** La explicación más natural es que el rumbo
   de quien ha conseguido criar en tierra recién liberada apunta hacia donde sigue habiendo
   tierra libre, y a su cría le conviene seguir por ahí. Pero no está medido, y los rumbos de
-  los supervivientes no muestran ninguna preferencia. Esa medida junta los dos hemisferios y
+  los supervivientes no muestran ninguna preferencia. Sí está medido que sin estaciones, y por
+  tanto sin tierra que se vacíe, la fidelidad no sube sino que baja (hallazgo 8). Esa medida junta los dos hemisferios y
   se toma siempre en el equinoccio de marzo; habría que mirar el rumbo respecto al polo más
   cercano, por hemisferio y por estación.
 - Tampoco está explicada la bajada inicial de la fidelidad (hallazgo 5).

@@ -63,13 +63,17 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
     semillas, y luego se recupera.
 21. **En 60 años el efecto no se ve.** La fidelidad parece un gen sin efecto (media 0,49,
     reparto plano). Hacen falta siglos.
+22. **Sin estaciones, la fidelidad baja.** En el tablero de 64 × 32, con solo herederos, la
+    fidelidad sube en todas las franjas de latitud, también en el ecuador (0,69 de media en el
+    año 199). Sin estaciones (inclinación 0) baja a 0,40 en todas. La hace subir el ciclo de
+    vaciarse y repoblarse, no la latitud.
 
 ## Sobre el propio simulador
 
-22. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
+23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
     especificación decía otra cosa y se ha corregido el texto, no el código. Para probar un
     salto gratis hay que poner un coste ínfimo, como `1e-9`.
-23. **Los experimentos son replicables al número.** Repetir el experimento 2 dio los mismos
+24. **Los experimentos son replicables al número.** Repetir el experimento 2 dio los mismos
     recuentos año a año en las seis semillas, y la herramienta del repositorio reprodujo las
     cifras del experimento 1 obtenidas antes con una copia instrumentada del motor.
 
