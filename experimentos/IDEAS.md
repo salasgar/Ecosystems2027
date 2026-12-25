@@ -17,7 +17,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 **1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
 
-- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
+- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo) · [Especialistas y generalistas: armas y talones de Aquiles](#-especialistas-y-generalistas-armas-y-talones-de-aquiles-experimento-16). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
 **2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada.
 
@@ -129,6 +129,53 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
+
+### 🔧 Especialistas y generalistas: armas y talones de Aquiles (experimento 16)
+
+**Característica:** 1.
+
+*Conversación del 2026-12-25. Idea de Juan Luis; las reglas concretas las propuso Claude y están
+en la ficha, [16-especialistas-y-generalistas/EXPERIMENTO.md](16-especialistas-y-generalistas/EXPERIMENTO.md).*
+
+> ¿Qué reglas tenemos que poner en el ecosistema para que haya organismos generalistas
+> conviviendo con organismos especializados? Quiero que todos los organismos partan de las mismas
+> reglas y las mismas restricciones y que, sin embargo, por selección natural, vayan surgiendo
+> diferentes especies, unas más generalistas, otras más especializadas, otras intermedias. […] He
+> pensado que haya diferentes armas y diferentes defensas. Desarrollar mucho un arma te impide
+> desarrollar el resto. En cuanto a las defensas, quizás sea mejor al revés: ser muy vulnerable a
+> un arma concreta te permite ser inexpugnable en el resto.
+
+Juan Luis propuso conseguirlo con la función de costes (un gasto proporcional a `A + (F·A)²`
+castiga tener a la vez fotosíntesis y ataque) o con una restricción (`F = 1/(1+A)²`).
+
+**Por qué no basta con el experimento 6.** Ya probó dos armas con sus dos defensas y no salió
+ningún especialista: las dos defensas quedan iguales (hallazgo 6.8) y, como defenderse de todo es
+asequible, se llega a la paz armada (6.2), en la que no hay caza en que especializarse.
+
+**El diseño**, en tres piezas:
+
+- **La curvatura del reparto.** Las dos fórmulas de Juan Luis hacen lo mismo: la mezcla rinde
+  menos que la media de los extremos. Se deja en un exponente `γ` sobre el reparto del armamento
+  entre las armas: con `γ > 1` gana el especialista; con `γ < 1`, el generalista; con `γ = 1` no
+  cuesta nada repartir. Sola, la curvatura da una población toda igual, no convivencia.
+- **Vulnerabilidades que suman 100.** Es la idea de Juan Luis para las defensas, como
+  restricción: la vulnerabilidad se puede concentrar en un arma (un talón de Aquiles) o repartir,
+  pero no eliminar. La paz armada queda prohibida por construcción, y lo que conviene pasa a
+  depender de lo que hagan los vecinos.
+- **Combate por probabilidad:** la suma, arma por arma, de la eficacia del atacante por la
+  vulnerabilidad de la presa.
+
+**Lo que se espera, sin comprobar:** persecución entre armas y talones en vez de paz; los
+especialistas dentro de las manchas de presas con su talón y los generalistas en las fronteras;
+cazadores que comen cazadores sin una regla propia para los niveles tróficos.
+
+**La defensa de pago** (idea de Juan Luis, del mismo día): mantener la defensa cuesta energía en
+cada ciclo, y cuánto se gasta lo decide un gen. Va como fase 3 del experimento. No sirve de
+remedio si nadie vive de cazar, porque en este diseño la defensa ya no puede ser completa; lo
+que añade es la carrera de «más arma, más escudo».
+
+Estado: diseñado, sin montar ni simular (rama `experimento-16`). Antecedente en las notas
+antiguas: «n armas y n escudos», en [Armas y escudos](#armas-y-escudos).
 
 ## Preguntas abiertas de los experimentos 1-3
 

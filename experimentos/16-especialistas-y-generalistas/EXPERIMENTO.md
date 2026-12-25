@@ -1,0 +1,290 @@
+# Experimento 16: especialistas y generalistas (armas y talones de Aquiles)
+
+**Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
+**Estado (2026-12-25): diseñado. No hay nada montado en el motor ni simulado.** Todo lo que esta
+ficha dice que «pasará» es una predicción sin comprobar. El [parametros.json](parametros.json) de
+la carpeta es, de momento, una copia del del experimento 6 (la base de la que se parte): los
+parámetros nuevos todavía no existen. Las reglas las propuso Claude a partir de la idea de Juan
+Luis y **Juan Luis no las ha revisado en detalle** (ver «Decisiones»).
+
+La idea es de Juan Luis (conversación del 2026-12-25):
+
+> En los ecosistemas naturales hay herbívoros que se especializan en alimentarse de determinado
+> tipo de vegetales. Esos vegetales, a su vez, intentan defenderse de esos herbívoros. Es una
+> carrera armamentística. También pasa en el siguiente nivel trófico: los guepardos están
+> especializados en cazar gacelas, pero no cebras. […] ¿Qué reglas tenemos que poner en el
+> ecosistema para que haya organismos generalistas conviviendo con organismos especializados?
+> Quiero que todos los organismos partan de las mismas reglas y las mismas restricciones y que,
+> sin embargo, por selección natural, vayan surgiendo diferentes especies, unas más generalistas,
+> otras más especializadas, otras intermedias. […] He pensado que haya diferentes armas y
+> diferentes defensas. Desarrollar mucho un arma te impide desarrollar el resto. En cuanto a las
+> defensas, quizás sea mejor al revés: ser muy vulnerable a un arma concreta te permite ser
+> inexpugnable en el resto.
+
+Tiene un antecedente en sus notas de 2004-2011, «n armas y n escudos» (en
+[IDEAS.md](../IDEAS.md), «Armas y escudos»).
+
+## Preguntas
+
+1. Con varias armas y con una vulnerabilidad que no se puede eliminar, sino solo repartir,
+   **¿aparecen organismos que viven de cazar?**
+2. **¿Conviven especialistas y generalistas?** ¿Con qué valores del exponente `γ` (lo que se
+   pierde por repartir el armamento entre varias armas)?
+3. ¿Hay **persecución** entre armas y talones (las presas cambian de punto débil y los cazadores
+   las siguen), y forma un mosaico en el tablero?
+4. ¿Salen **niveles tróficos** sin una regla propia (cazadores que comen cazadores)?
+5. Si además la defensa se puede comprar con energía (fase 3, idea de Juan Luis), ¿hay
+   **escalada y relajación**, o se vuelve a la paz armada del experimento 6?
+
+## Por qué no basta con lo que ya hay
+
+El experimento 6 ya probó dos armas con sus dos defensas dentro del reparto de 100, y no salió
+ningún especialista ([HALLAZGOS.md](../HALLAZGOS.md), 6.2 y 6.8). Tres causas, las dos primeras
+medidas y la tercera deducida de la regla:
+
+- **Las dos defensas quedan iguales** (6.8). A la presa la mata su defensa más floja, así que con
+  un presupuesto lineal lo mejor es igualarlas.
+- **Paz armada** (6.2). Defenderse de todo sale asequible; casi nadie puede comerse a su vecino
+  y el ataque queda al nivel de una cifra que no sirve para nada. Sin caza no hay nada en que
+  especializarse.
+- **El combate `A > D′` no tiene pendiente.** Un poco más de ataque no vale nada hasta que supera
+  la defensa del otro.
+
+Este experimento cambia las tres cosas: la vulnerabilidad no se puede eliminar, el combate es una
+probabilidad y repartir el armamento tiene un precio que se regula con un exponente.
+
+## En qué cambia el modelo
+
+Todo lo de [ESPECIFICACION.md](../../ESPECIFICACION.md) sigue igual. Lo nuevo se enciende con el
+parámetro `armas` (número de tipos de arma, `n`); con `armas = 0`, su valor por defecto, nada de
+esto interviene, no se gasta ni un número al azar y el motor hace lo mismo que antes. No se puede
+encender a la vez que `capacidades` (el reparto del experimento 6).
+
+### Los genes
+
+Cada organismo tiene dos repartos, los dos con cifras no negativas:
+
+- **Fotosíntesis y armas:** `F + w₁ + … + wₙ = 100`. Llamamos `W = w₁ + … + wₙ` al armamento
+  total y `sᵢ = wᵢ / W` a la parte de ese armamento que va al arma `i`.
+- **Vulnerabilidades:** `v₁ + … + vₙ = 100`. Es la idea de Juan Luis para las defensas, puesta
+  como restricción: se puede concentrar toda la vulnerabilidad en un arma (un talón de Aquiles) y
+  ser inmune a las demás, o repartirla, pero no se puede ser invulnerable a todo.
+
+### La luz
+
+Recibe `ganancia · (F / 100)^γF`. Con `γF = 1`, como en el experimento 6.
+
+### La eficacia de las armas
+
+La eficacia del arma `i` es `eᵢ = (W / 100)^γF · sᵢ^γ`, un número entre 0 y 1.
+
+- `γ` (parámetro `exponenteArmas`) es lo que cuesta repartir el armamento. Con `γ = 1` no cuesta
+  nada: tres armas iguales valen un tercio cada una. Con `γ > 1` el reparto se castiga, y con
+  `γ < 1` se premia:
+
+  | `γ` | Eficacia de cada arma con tres armas iguales (`W = 100`) |
+  |---|---|
+  | 0,5 | 0,58 |
+  | 1 | 0,33 |
+  | 2 | 0,11 |
+
+- `γF` (parámetro `exponenteFotosintesis`) hace lo mismo entre la fotosíntesis y el armamento
+  total: con `γF > 1`, ser medio planta y medio cazador rinde menos que la media de los dos.
+
+**Por qué el exponente `γ` se aplica al reparto entre armas y no a cada arma por separado.** La
+primera versión de la idea era `eᵢ = (wᵢ / 100)^γ`. Tiene un fallo: con `γ > 1`, los primeros
+puntos de armamento de una planta no valen casi nada (la curva es plana en 0) y en cambio le
+quitan luz, así que por mutaciones pequeñas una población de plantas no podría dar cazadores
+nunca. Con la fórmula de arriba y `γF = 1`, cada punto de armamento vale lo mismo, tenga la
+planta muchos o pocos, y el castigo recae solo sobre cómo se reparte. Ese mismo problema
+reaparece con `γF > 1`, y por eso el corte entre plantas y animales se deja para la fase 2.
+
+### El ataque
+
+Como el paso 6b del experimento 6: después del salto y antes de reproducirse, cada organismo con
+`W > 0` prueba, con probabilidad `frecuenciaAtaque`, una de las 8 casillas vecinas al azar. Si
+hay alguien, se lo come con probabilidad
+
+`p = (e₁ · v′₁ + … + eₙ · v′ₙ) / 100`
+
+donde `v′` son las vulnerabilidades del otro. Gasta un número al azar. Si se lo come, la presa
+muere en el acto y el atacante gana `aprovechamientoPresa · E′` (`E′`, la reserva de la presa),
+sin pasar de su capacidad. Atacar no cuesta nada, se gane o se pierda.
+
+Ejemplos con `n = 3`, `W = 100` y `γ = 2`:
+
+| Atacante | Presa con el talón en el arma 1 | Presa con el talón en otra | Presa con la vulnerabilidad repartida |
+|---|---|---|---|
+| Especialista del arma 1 | 1 | 0 | 0,33 |
+| Generalista (tres armas iguales) | 0,11 | 0,11 | 0,11 |
+
+Con las presas repartidas a partes iguales entre los tres talones, el especialista acierta de
+media 1 de cada 3 ataques y el generalista `(1/3)^γ`: empatan con `γ = 1`.
+
+### Mutación
+
+Al nacer una cría:
+
+- En el reparto de fotosíntesis y armas se elige al azar una pareja de las `n + 1` cifras y se
+  pasan `sigmaCapacidades · N(0,1)` unidades de una a la otra, con rebote en 0, igual que en el
+  experimento 6.
+- En el de vulnerabilidades, lo mismo con una pareja de las `n` y `sigmaVulnerabilidad · N(0,1)`.
+
+Sin selección, los dos repartos acabarían uniformes sobre todas las combinaciones posibles.
+
+### Los repartos testigo
+
+Con `testigosArmas = si`, cada organismo lleva además dos repartos de `n` cifras que suman 100,
+mutan igual que los de verdad y no hacen nada: uno es la vara de medir del reparto entre armas
+(`sᵢ`) y el otro, la de las vulnerabilidades.
+
+### Población inicial
+
+Los dos repartos de cada organismo sembrado, uniformes sobre todas las combinaciones posibles.
+Fase de arranque con reposición, como en el experimento 6.
+
+### Fase 3: la defensa de pago (idea de Juan Luis, 2026-12-25)
+
+> Podemos imponer un coste adicional a la defensa, por ejemplo que, para hacer efectiva la
+> defensa, haya que haber invertido suficiente energía en mantener dicha defensa. Cuánta energía
+> invierte en mantenerla, eso lo decide un gen de cada individuo. Si mantener las defensas tiene
+> un coste energético, los organismos tenderán a ir relajando sus defensas y eso originará
+> oportunidades a los carnívoros.
+
+Con `defensaDePago = si`:
+
+- Cada organismo tiene un gen más, `gastoDefensa` (`m ≥ 0`): la energía que gasta **en cada
+  ciclo** en mantener su defensa. Se paga con el gasto fijo (paso 2 del turno).
+- Su vulnerabilidad total deja de ser 1 y pasa a ser `V = 1 / (1 + m / k)`, con `k` el parámetro
+  `costeDefensaMitad`: la energía por ciclo que la reduce a la mitad. Nunca llega a 0.
+- La probabilidad de ser comido se multiplica por ella: `p = V′ · (e₁ · v′₁ + … + eₙ · v′ₙ) / 100`.
+- `m` muta sumándole `sigmaGastoDefensa · N(0,1)`, con rebote en 0. Los sembrados empiezan con
+  `m = 0`.
+
+La defensa se paga en energía y no en puntos del reparto para que le cueste lo mismo a una planta
+que a un cazador. La forma es suave, sin umbral, porque un umbral no deja pendiente (es lo que
+pasó con `A > D′` en el experimento 6).
+
+**Qué arregla y qué no.** En este experimento la defensa nunca es completa, así que si nadie vive
+de cazar no será porque las presas se defiendan demasiado: encarecer la defensa no lo arreglaría
+(ver «Si nadie vive de cazar»). Lo que la defensa de pago añade es la carrera de «más arma, más
+escudo», que las fases 1 y 2 no tienen: allí solo hay persecución entre tipos.
+
+## Predicciones (sin comprobar)
+
+Son razonamientos, no resultados. Se escriben antes de simular para poder compararlos después.
+
+1. **Persecución en vez de paz.** A una presa le conviene poner el talón en el arma menos
+   frecuente a su alrededor. Esa arma pasa entonces a ser rentable, los cazadores se pasan a ella
+   y las presas vuelven a cambiar. En el tablero daría un mosaico de zonas en fases distintas.
+2. **Sitio para los dos tipos, con `γ` algo mayor que 1.** El especialista rinde más que el
+   generalista dentro de una mancha de presas con su talón, y nada fuera de ella. Los
+   especialistas vivirían dentro de las manchas estables, y los generalistas en las fronteras y
+   en los relevos. Con `γ ≤ 1` solo habría generalistas; con `γ` grande, solo especialistas.
+3. **Nadie tiene el talón en su propia arma.** Los linajes cuyo talón coincide con el arma que
+   llevan se comen entre ellos.
+4. **Niveles tróficos.** Un cazador también tiene talón, así que quien lleve el arma de ese talón
+   se lo come.
+5. **Fase 3: el gasto en defensa sigue a la depredación.** Más cazadores, más gasto; con más
+   gasto, menos cazadores, y el gasto vuelve a relajarse. Puede dar ciclos. Si `k` es pequeño
+   (defensa barata), vuelve la paz armada.
+
+## Si nadie vive de cazar
+
+Es el riesgo principal: si la caza no da de comer, no hay nada en que especializarse. Con los
+valores de la base (`mantenimiento = 1`, `frecuenciaAtaque = 0,05`, `aprovechamientoPresa = 0,5`),
+un cazador puro rodeado de vecinos cubre su mantenimiento si `p · E′ > 40`, sin contar el coste de
+la capacidad ni las casillas vacías (`0,05 · p · 0,5 · E′ > 1`).
+
+Primero, el diagnóstico, con dos cifras: la fracción de ataques que acaban en presa y la energía
+que da cada presa frente a lo que da la luz. Después, por este orden:
+
+1. **Que la caza rinda más**, con parámetros que ya existen: `aprovechamientoPresa` de 0,5 a 1 y
+   `frecuenciaAtaque` de 0,05 a 0,2.
+2. **Más luz** (`ganancia` 10): las presas acumulan más reserva. En el experimento 6, solo con
+   mucha luz el ataque quedaba por encima de la cifra sin efecto (hallazgo 6.3).
+3. Si sigue sin haber cazadores, hace falta una regla nueva y no un ajuste: que quien lleve más
+   armamento ataque más a menudo, o que el cazador ocupe la casilla de su presa. Sería otro
+   experimento; tiene relación con el 13 (la velocidad dentro del reparto).
+
+La defensa de pago no está en esta lista por lo dicho arriba.
+
+## Corridas
+
+Base: la del experimento 6 (sin ciclos de luz, tablero de 64 × 32, `ganancia = 4`), con
+`capacidades = no`, `armas = 3`, `γF = 1` y `testigosArmas = si`. Mismas semillas en todas las
+variantes de una fase.
+
+| Fase | Qué se cambia | Semillas y años | Para qué |
+|---|---|---|---|
+| 0. Piloto | `γ = 1`; `ganancia` 4 y 10 × `aprovechamientoPresa` 0,5 y 1 × `frecuenciaAtaque` 0,05 y 0,2 (8 combinaciones) | 3 semillas, 20 años | Pregunta 1. Elegir la combinación con que se hace el resto: la más cercana a la base que pase el criterio |
+| 1. Barrido | `γ` = 0,5 / 1 / 1,5 / 2 / 3 × `armas` = 3 y 5 (10 combinaciones) | 6 semillas, 40 años | Preguntas 2, 3 y 4 |
+| 2. Plantas y animales | `γF` = 1,5 y 2, con los `γ` de la fase 1 en que haya convivencia (o `γ` = 1,5 y 2 si no la hay) | 6 semillas, 40 años | ¿Se separan plantas y cazadores? ¿Sobreviven los cazadores sembrados? |
+| 3. Defensa de pago | `defensaDePago = si`, `k` = 0,05 / 0,2 / 1, sobre la mejor combinación de la fase 1 | 6 semillas, 40 años | Pregunta 5 |
+| 4. Robustez | Tablero de 128 × 64; `sigmaCapacidades` a la mitad y al doble; 200 años en una combinación | 6 semillas | ¿Aguanta el resultado? |
+
+Las fases 2 a 4 solo tienen sentido si la fase 1 da algo; si no, se anota el resultado negativo y
+se replantean.
+
+## Medidas, fijadas antes de mirar resultados
+
+Sobre los últimos 10 años de cada corrida, por semilla y después la media de las semillas. Las
+series anuales y el criterio de persecución usan los últimos 30 años.
+
+**Definiciones.**
+
+- **Cazador:** organismo con `W ≥ 50`. **Planta:** con `F > 50`.
+- **Número efectivo de armas** de un organismo: `1 / (s₁² + … + sₙ²)`. Vale 1 en el especialista
+  puro y `n` en el generalista perfecto. El **número efectivo de talones** es lo mismo con las
+  vulnerabilidades.
+- **Especialista:** cazador con `sᵢ ≥ 0,8` en alguna arma. **Generalista:** cazador con número
+  efectivo de armas `≥ 0,8 · n`. Los demás, intermedios. Las mismas definiciones se aplican al
+  reparto testigo de cada cazador.
+
+**Medidas.**
+
+1. *¿Viven de cazar?* Parte del ingreso total de energía que viene de las presas; fracción de
+   cazadores en la población; histograma de `F`.
+2. *Especialistas y generalistas.* Fracción de especialistas, de intermedios y de generalistas
+   entre los cazadores, y las mismas fracciones en su reparto testigo. Histograma del número
+   efectivo de armas, el de verdad y el testigo. Parte de las presas que se come cada grupo.
+3. *Persecución.* Serie anual, por tipo, de la eficacia media de cada arma y de la
+   vulnerabilidad media a ella; mapa del talón dominante por casilla a final de cada año.
+4. *Talón y arma propia.* Entre los cazadores, correlación entre `sᵢ` y `vᵢ`.
+5. *Niveles tróficos.* Fracción de las presas comidas que eran cazadores.
+6. *Fase 3.* Serie anual del gasto medio en defensa, de la vulnerabilidad total media y de las
+   muertes por depredación.
+
+**Criterios.**
+
+- **Hay quien vive de cazar** si, en todas las semillas, al menos el 10 % del ingreso total de
+  energía viene de las presas.
+- **Conviven especialistas y generalistas** si, en al menos 5 de las 6 semillas, los dos grupos
+  son cada uno al menos el 10 % de los cazadores **y** los dos están por encima de su fracción en
+  el reparto testigo. Que el histograma sea ancho no basta: sin selección ya lo es, porque el
+  reparto uniforme contiene de todo.
+- **Hay persecución** si el arma más eficaz de media cambia al menos dos veces en los últimos 30
+  años en al menos 5 de las 6 semillas.
+- Las predicciones 3 y 4 se dan por cumplidas si la correlación de la medida 4 es negativa en
+  todas las semillas, y si al menos el 5 % de las presas comidas eran cazadores.
+
+## Decisiones
+
+| Qué | Quién y cuándo |
+|---|---|
+| Varias armas y varias defensas; desarrollar mucho un arma impide desarrollar el resto; ser muy vulnerable a un arma permite ser inexpugnable al resto; reglas iguales para todos | Juan Luis, 2026-12-25 |
+| Defensa de pago: mantenerla cuesta energía y cuánto se gasta lo decide un gen | Juan Luis, 2026-12-25 |
+| Restricción (repartos que suman 100) en vez de función de costes | Claude, 2026-12-25; Juan Luis lo vio en la conversación y no lo objetó |
+| Vulnerabilidades que suman 100 y combate por probabilidad `Σ eᵢ · v′ᵢ` | Claude, 2026-12-25; ídem |
+| El exponente `γ` sobre el reparto entre armas (`sᵢ^γ`) y no sobre cada arma; `γF` aparte y con valor 1 en las fases 0 y 1 | Claude, 2026-12-25, al escribir la ficha; **sin revisar por Juan Luis** |
+| La defensa de pago como fase 3 y no como remedio de «nadie vive de cazar»; forma `V = 1 / (1 + m / k)` | Claude, 2026-12-25; **sin revisar por Juan Luis** |
+| Corridas, definiciones, umbrales (50, 0,8, 10 %, 5 %) y criterios | Claude, 2026-12-25; **sin revisar por Juan Luis** |
+| Número 16 | Claude, 2026-12-25: del 9 al 15 están reservados para el reparto EXP y el 7 quedó sin dueño claro al pasar el cromosoma circular al 8 |
+
+## Lo que falta
+
+1. Que Juan Luis revise las reglas y las decisiones marcadas.
+2. Motor: pasar de uno o dos tipos de ataque escritos a mano (`ataque2`, `defensa2` en
+   `js/motor/capacidades.js`) a `n` tipos, en un archivo nuevo, apagado por defecto.
+3. Herramienta de medida, tests, `parametros.json` definitivo y fase 0.
