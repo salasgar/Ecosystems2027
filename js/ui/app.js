@@ -43,6 +43,7 @@ let enMundo = null;        // parámetros del mundo en marcha
 let enMarcha = false;
 let extinguida = false;
 let modoColor = leer('color', 'vel');
+if (modoColor === 'testigo') modoColor = 'testigoVel'; // el testigo de la velocidad se llamaba así
 let pestana = 'poblacion';
 let ultimoFotograma = null;
 let bufer = null;          // búfer del mapa, que va y vuelve del Worker
@@ -309,8 +310,14 @@ function mostrarFicha({ celda, datos }) {
     if (datos.nivel === 0) especie = `planta · distancia de la semilla ${cifras(datos.distSemilla)}`;
     else especie = `${datos.nivel === 1 ? 'herbívoro' : 'carnívoro'} · ${especie}${datos.nivel === 2 ? ` · fuerza ${cifras(datos.fuerza)}` : ''}`;
   }
+  // Testigos: con uno por gen, los cinco (el de la fidelidad, solo en los herederos).
+  let testigos = datos ? ` · testigo de la velocidad ${cifras(datos.testigoVel)}` : '';
+  if (datos && enMundo.testigos === 'cinco') {
+    testigos = ` · testigos: velocidad ${cifras(datos.testigoVel)}, capacidad ${cifras(datos.testigoCap)}, umbral ${cifras(datos.testigoUmbral)}, reserva ${cifras(datos.testigoReserva)}`
+      + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
+  }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -382,9 +389,18 @@ function dibujarPestana() {
     });
   }
 
-  if (pestana === 'genes' && esc && s.genes) {
-    const medianas = { vel: 'velMediana', cap: 'capMediana', umbral: 'umbralMediana', reserva: 'reservaMediana', testigo: 'testigoMediana' };
+  if (pestana === 'genes') {
+    // Con un solo testigo, los de la capacidad, el umbral y la reserva no existen.
+    const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
     for (const gen of GENES) {
+      $(`g-gen-${gen.clave}`).hidden = Boolean(gen.testigoDe) && gen.clave !== 'testigoVel' && !cinco;
+    }
+  }
+
+  if (pestana === 'genes' && esc && s.genes) {
+    for (const gen of GENES) {
+      const lienzo = $(`g-gen-${gen.clave}`);
+      if (lienzo.hidden) continue;
       const serie = s.genes[gen.clave];
       // El histograma viene de menor a mayor; el mapa quiere el mayor arriba.
       // Los intervalos sin nadie se dejan vacíos.
@@ -395,14 +411,14 @@ function dibujarPestana() {
           datos[j * INTERVALOS + (INTERVALOS - 1 - k)] = v > 0 ? v : NaN;
         }
       }
-      dibujarMapaCalor($(`g-gen-${gen.clave}`), {
+      dibujarMapaCalor(lienzo, {
         datos, columnas: serie.longitud, filas: INTERVALOS,
         x0: s.diaPrimera / s.diasPorAnio,
         x1: (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio,
         y0: gen.max, y1: gen.min, escalaYLog: true,
         etiquetaX: X, etiquetaY: gen.nombre, etiquetaValor: 'Fracción de la población',
         titulo: gen.nombre, valorLog: true,
-        lineas: [{ nombre: 'Mediana', y: remuestrear(e(medianas[gen.clave]), esc.paso, serie.longitud, serie.paso), color: '#ff5a5f' }],
+        lineas: [{ nombre: 'Mediana', y: remuestrear(e(`${gen.clave}Mediana`), esc.paso, serie.longitud, serie.paso), color: '#ff5a5f' }],
       });
     }
   }
@@ -464,9 +480,9 @@ function dibujarPestana() {
       x,
       series: [
         { nombre: 'Velocidad (media)', y: e('velMedia') },
-        { nombre: 'Gen testigo (media)', y: e('testigoMedia'), discontinua: true },
+        { nombre: 'Su gen testigo (media)', y: e('testigoVelMedia'), discontinua: true },
       ],
-      etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente al gen testigo',
+      etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente a su gen testigo',
     });
     dibujarLineas($('g-mig-fracciones'), {
       x,
@@ -487,6 +503,7 @@ function dibujarPestana() {
         { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
         { nombre: 'Moverse', y: e('movimiento') },
         { nombre: 'Reproducirse', y: e('reproduccion') },
+        ...(enMundo && enMundo.testigos === 'cinco' ? [{ nombre: 'Genes testigo', y: e('gastoTestigos') }] : []),
         { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria') },
         { nombre: 'Luz que no cupo (reserva llena)', y: e('desperdicio') },
       ],
@@ -530,6 +547,8 @@ function dibujarPestana() {
       series: presentes[2]
         ? [
           { nombre: 'Fidelidad media de los herederos', y: fidelidad, color: cH },
+          ...(enMundo && enMundo.testigos === 'cinco'
+            ? [{ nombre: 'Su gen testigo (media)', y: e('testigoFidelidadMedia'), color: cH, discontinua: true }] : []),
           { nombre: 'Referencia (0,5)', y: new Float32Array(x.length).fill(0.5), color: '#8a8f98', discontinua: true },
         ]
         : [],
@@ -566,6 +585,9 @@ setInterval(() => {
 // ---------------------------------------------------------------- Panel
 
 function actualizarPanel() {
+  // Los colores de los testigos que solo existen con uno por gen, solo entonces.
+  const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
+  for (const op of $('s-color').querySelectorAll('[data-testigos="cinco"]')) op.hidden = !cinco;
   const lista = $('avisos');
   const textos = avisos(parametros);
   lista.textContent = '';
@@ -664,8 +686,10 @@ async function cargarExperimento(carpeta) {
     // Si el mapa se había quedado en un color de un mecanismo que este experimento
     // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
     const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
+    const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
-      || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')) {
+      || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
+      || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')) {
       $('s-color').value = 'vel';
       $('s-color').dispatchEvent(new Event('change'));
     }

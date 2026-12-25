@@ -50,6 +50,14 @@ export const DEFINICIONES = [
   { clave: 'costeCapacidad', grupo: 'energia', nombre: 'Gasto por unidad de capacidad (b)', defecto: 2e-5, min: 0, max: 10, cambio: 'derivados',
     ayuda: 'Gasto extra por ciclo, proporcional a la capacidad de almacenamiento.' },
 
+  // Genes testigo. Con «uno» (por defecto) el motor hace lo de los experimentos 1-6.
+  { clave: 'testigos', grupo: 'energia', nombre: 'Genes testigo', defecto: 'uno', cambio: 'reiniciar',
+    opciones: [['uno', 'Uno: el de la velocidad, gratis'], ['cinco', 'Uno por gen: velocidad, capacidad, umbral, reserva y fidelidad']],
+    ayuda: 'Un testigo muta igual que su gen y no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con uno por gen, cada cría sortea más números al azar, así que la simulación ya no es la misma que con uno aunque los testigos sean gratis.' },
+  { clave: 'costeTestigos', grupo: 'energia', nombre: 'Coste de los genes testigo', defecto: 'si', cambio: 'derivados',
+    opciones: [['si', 'Pagan lo mismo que su gen'], ['no', 'Gratis']],
+    ayuda: 'Solo con un testigo por gen. Con coste, lo que un gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. Gratis, los testigos solo derivan y no le quitan energía a nadie.' },
+
   // --- Desplazamiento
   { clave: 'costeMovimiento', grupo: 'movimiento', nombre: 'Coste del salto (k)', defecto: 5e-4, min: 0, max: 1000, cambio: 'derivados',
     ayuda: 'Cada salto cuesta k · peso^β · velocidad^α (α = 3 y β = 2 si no se cambian).' },
@@ -73,7 +81,7 @@ export const DEFINICIONES = [
   { clave: 'radioCria', grupo: 'reproduccion', nombre: 'Radio de nacimiento (casillas)', defecto: 1, min: 1, max: 50, entero: true, cambio: 'nada',
     ayuda: 'La cría nace en una casilla libre a esta distancia como mucho. Con 1 son las 8 vecinas.' },
   { clave: 'sigmaVelocidad', grupo: 'reproduccion', nombre: 'Mutación de la velocidad (σ)', defecto: 0.03, min: 0, max: 10, cambio: 'nada',
-    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. El gen testigo muta igual.' },
+    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. Su gen testigo muta igual.' },
   { clave: 'sigmaFidelidad', grupo: 'reproduccion', nombre: 'Mutación de la fidelidad al rumbo (σ)', defecto: 0.03, min: 0, max: 1, cambio: 'nada',
     ayuda: 'Solo en los herederos. Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro.' },
   { clave: 'sigmaLog', grupo: 'reproduccion', nombre: 'Mutación de los otros genes (σ logarítmica)', defecto: 0.1, min: 0, max: 5, cambio: 'nada',

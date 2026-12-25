@@ -44,17 +44,19 @@ test('motor: invariantes en modo elevación y con población que se extingue y r
 
 for (const modoLuz of ['binaria', 'elevacion']) {
   test(`motor: contabilidad de energía cuadra (${modoLuz})`, () => {
-    for (const base of [NORMAL, DURO]) {
-      const m = crearMundo({ ...base, modoLuz, costeMovimiento: 1e-6, velocidadInicialMax: 2 }, 77);
+    for (const [base, testigos] of [[NORMAL, 'uno'], [DURO, 'uno'], [NORMAL, 'cinco'], [DURO, 'cinco']]) {
+      const m = crearMundo({ ...base, modoLuz, costeMovimiento: 1e-6, velocidadInicialMax: 2, testigos }, 77);
       sembrar(m);
       const e0 = energiaTotal(m);
       avanzar(m, 4000);
       const c = m.cont;
-      const esperado = e0 + c.ingreso - c.gastoFijo - c.movimiento - c.reproduccion - c.recorteCria - c.energiaMuertos;
+      const esperado = e0 + c.ingreso - c.gastoFijo - c.movimiento - c.testigos - c.reproduccion - c.recorteCria - c.energiaMuertos;
       const escala = Math.max(Math.abs(e0), c.ingreso, c.gastoFijo, c.movimiento, c.reproduccion, 1);
       assert.ok(Math.abs(energiaTotal(m) - esperado) / escala < 1e-6,
         `final ${energiaTotal(m)} esperado ${esperado}`);
       assert.ok(c.ingreso > 0 && c.gastoFijo > 0);
+      if (testigos === 'cinco') assert.ok(c.testigos > 0, 'con un testigo por gen, la población sembrada los lleva y los paga');
+      else assert.equal(c.testigos, 0, 'con un solo testigo, es gratis');
       assert.ok(c.pasos > 0);
     }
   });

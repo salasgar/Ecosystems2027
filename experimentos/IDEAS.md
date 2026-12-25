@@ -595,6 +595,14 @@ ecosistemas: `Fractales.docx`, `Iteración de funciones SPLINE.txt` y `Métricas
 - ✅ **Registrar un experimento con total exactitud**
   (`DESCRIPCION DE EXPERIMENTOS/Registrar experimento con exactitud.txt`, 2011): guardar los números
   aleatorios para poder repetir cualquier momento. Ecosystems2027 lo consigue con la semilla.
+- **Un generador de azar aparte para los genes testigo** (Juan Luis, 2026-12-24): con
+  `testigos = cinco`, cada cría pide más números al azar para mutar sus testigos, y la simulación
+  ya no sigue el mismo camino que con un solo testigo. Si los testigos sacaran sus números de un
+  generador propio (con una semilla derivada de la principal), se podría repetir el mismo
+  experimento con más o menos testigos, de pago o gratis, y comparar la población organismo a
+  organismo. Solo anotada; no está hecha. Ojo: con los testigos de pago la energía cambia y la
+  historia se separa igualmente; lo que se ganaría es poder comparar los testigos gratis con el
+  experimento sin ellos.
 - 🔗 **Árbol genealógico automático**
   (`DESCRIPCION DE EXPERIMENTOS/Árbol genealógico automático. Especies.doc`, 2015):
   - barras de individuos por generación, coloreadas por un rasgo o por la posición;

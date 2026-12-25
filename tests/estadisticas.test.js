@@ -112,6 +112,12 @@ test('registro: los histogramas de genes y el 2D suman 1', () => {
   for (const gen of GENES) {
     const serie = e.genes[gen.clave];
     assert.equal(serie.canales, INTERVALOS);
+    // Con testigos = uno (por defecto), solo hay testigo de la velocidad: los
+    // histogramas de los otros testigos quedan sin dato.
+    if (gen.testigoDe && gen.clave !== 'testigoVel') {
+      assert.ok(Array.from(serie.datos.subarray(0, serie.longitud * INTERVALOS)).every(Number.isNaN), gen.clave);
+      continue;
+    }
     for (let j = 0; j < serie.longitud; j++) {
       let suma = 0;
       for (let b = 0; b < INTERVALOS; b++) suma += serie.datos[j * INTERVALOS + b];
