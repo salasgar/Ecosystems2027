@@ -37,7 +37,8 @@ propuesta y Juan Luis puede cambiar.
   experimento 6. Para saber si una regla es la causa, se repite sin ella con las mismas semillas.
 - **Varias semillas y más de un valor de los parámetros.** Lo que sale en una sola semilla, o solo
   con unos parámetros muy concretos, es una anécdota. Hasta dónde aguanta el resultado al mover
-  los parámetros es parte del resultado.
+  los parámetros es parte del resultado. En un modelo determinista no hay semillas: lo que se
+  varía es el tablero de partida.
 - **Lo que se va a medir se decide antes de mirar los resultados,** y se escribe en la ficha.
 - **Un resultado negativo también es un hallazgo.** Si la característica no aparece, o si la
   hipótesis no se puede poner a prueba (como en el experimento 4), se anota igual y con la misma
@@ -95,6 +96,11 @@ inviables, pero que, al tener más posibilidades de replicarse aquellos organism
 más coherentes, de repente se encienda la vida y surjan organismos capaces de sobrevivir y
 evolucionar por sí mismos dando lugar a formas de vida sorprendentes y difíciles de prever,
 generando ecosistemas complejos y biodiversos.
+
+Otra forma de simularlo: establecer una serie de rutas metabólicas al azar (el caos) y que los
+organismos, al principio inviables, terminen por escoger aquellos subconjuntos de rutas
+metabólicas que los hacen viables. (El mecanismo está descrito en
+[Rutas metabólicas al azar](experimentos/IDEAS.md#rutas-metabólicas-al-azar).)
 
 ### 6. Complejidad de los ecosistemas
 
@@ -172,6 +178,21 @@ de donde nacieron.
 El Juego de la Vida, de Conway, es fascinante porque a partir de reglas muy simples surge una
 complejidad enorme. También me gustaría explorar esta idea con Ecosystems2027.
 
+El Juego de la Vida cumple dos ideas aparentemente contrapuestas:
+
+- **Simplicidad → caos.** Una enorme complejidad emergente a partir de reglas muy simples. Es una
+  complejidad literalmente caótica.
+- **Caos → orden.** De ese caos emerge un orden: aparecen estructuras autorreplicantes, barcos,
+  osciladores…
+
+Reglas simples → comportamiento caótico → espontáneamente surgen estructuras funcionales. Es
+decir: simplicidad → caos → orden.
+
+Ecosystems2027 difiere del Juego de la Vida en que tiene reglas con un componente aleatorio,
+mientras que las leyes de Conway son 100 % deterministas. No obstante, también podemos explorar
+variantes deterministas del Juego de la Vida que tengan que ver con depredador-presa o con otros
+aspectos de los ecosistemas.
+
 ## Cómo sabremos que lo hemos conseguido
 
 *Propuesta de Claude.* Para cada característica, qué tendría que verse y qué se mediría. Las
@@ -184,13 +205,13 @@ experimento.
 | 2 | Cooperación y comercio | Un organismo renuncia a un beneficio propio en favor de otro, y más cuanto más emparentados están. En el comercio: hay intercambios voluntarios que llevan cada recurso de donde abunda a donde falta. | El grado de parentesco a partir del cual se deja de ayudar, comparado con una cifra sin efecto. El recurso que pasa de una zona a otra, y si el intercambio desaparece cuando los recursos se reparten por igual. |
 | 3 | Medio físico | Aquí no hay nada que conseguir, sino que comparar: el mismo ecosistema con el elemento (una barrera, las estaciones, el relieve) y sin él da resultados distintos. | Extinciones, oscilaciones de la población y distancia genética entre regiones, con las mismas semillas en los dos casos. |
 | 4 | Pluricelularidad | Los organismos que viven pegados a otros dejan más descendencia que los que viven solos. Después, los de una misma colonia se diferencian según el sitio que ocupan. | Descendencia de los agrupados frente a los aislados. Diferencia de rasgos entre el borde y el interior de una colonia de parientes. |
-| 5 | Orden a partir del caos | Sembrando genomas al azar, casi todos inviables, aparece una población que se mantiene sola cuando se deja de sembrar. | Qué fracción de los genomas al azar es viable (tiene que ser muy baja, o no hay nada que explicar), cuánto tarda en encenderse y si la población dura sin siembra. |
+| 5 | Orden a partir del caos | Sembrando genomas al azar, casi todos inviables, aparece una población que se mantiene sola cuando se deja de sembrar. Con rutas metabólicas al azar: los organismos se quedan con un subconjunto de rutas que los mantiene. | Qué fracción de los genomas al azar es viable (tiene que ser muy baja, o no hay nada que explicar), cuánto tarda en encenderse y si la población dura sin siembra. Con rutas metabólicas: qué rutas usa la población viable y si ejecuciones distintas llegan al mismo subconjunto. |
 | 6 | Complejidad | Quitar o añadir una especie cambia la suerte de otra con la que no trata directamente. En particular, quitar al depredador lleva a la extinción de su presa. | Extinciones y abundancia de las demás especies, por parejas de ejecuciones con la misma semilla, con la especie y sin ella. |
 | 7 | Reproducción sexual | Pudiendo elegir entre las dos formas, y pagando la sexual su coste, la sexual se mantiene en unos ambientes y en otros no. Después, dos sexos que invierten distinto en cada cría y eligen pareja con distinta exigencia. | La fracción de nacimientos sexuales a lo largo del tiempo y según el ambiente. La inversión por cría y la tolerancia al elegir pareja de cada sexo. |
 | 8 | Ritmo de la evolución | Los genes no cambian a velocidad constante: hay temporadas largas casi quietas y cambios rápidos. La frecuencia de las mutaciones, si se hereda, baja en ambiente estable y sube tras una catástrofe. | El cambio genético por generación a lo largo de un linaje, comparado con el de un gen testigo. La población, la extensión y la duración de los linajes según lo deprisa que cambian. |
 | 9 | Ciclo vital | La longevidad se queda en un valor intermedio, distinto según la estrategia y el ambiente. Con fases: organismos que cambian de forma de vida en un momento de su vida que se repite de una generación a otra. | La edad a la que se muere y el gen que la gobierna, frente a un testigo. A qué edad se cambia de fase y cuánto dura cada una. |
 | 10 | Dispersión y migración | Organismos que pagan por moverse aunque puedan quedarse quietos, y poblaciones o linajes que se desplazan con las estaciones y vuelven. | La velocidad frente a su gen testigo. El desplazamiento de cada organismo en vida y el de los linajes. La ocupación por latitud y fecha. |
-| 11 | Complejidad a partir de reglas simples | Con muy pocas reglas aparecen estructuras que nadie ha escrito y que duran, se desplazan o se copian, como los planeadores del Juego de la Vida. Lo que pasa a gran escala no se adivina leyendo las reglas. | Cuántas reglas y parámetros tiene el modelo, frente a cuántos tipos distintos de estructura o de comportamiento aparecen. Si las estructuras duran más que los organismos que las forman. |
+| 11 | Complejidad a partir de reglas simples | Con muy pocas reglas aparecen estructuras que nadie ha escrito y que duran, se desplazan o se copian, como los planeadores del Juego de la Vida. Lo que pasa a gran escala no se adivina leyendo las reglas. | Cuántas reglas y parámetros tiene el modelo, frente a cuántos tipos distintos de estructura o de comportamiento aparecen. Si las estructuras duran más que los organismos que las forman. Se separa lo que aparece solo, partiendo de un tablero al azar, de lo que las reglas permiten construir a propósito. |
 
 ## En qué orden
 
@@ -204,11 +225,14 @@ experimento.
   convivan.
 - **La 2 (cooperación) va antes que la 4 (pluricelularidad):** una colonia es cooperación entre
   parientes que además viven pegados.
-- **La 5 (orden a partir del caos) va por libre,** porque pide otro tipo de genoma. Si sale bien,
-  ese genoma puede servir de base a la 1, la 7 y la 9.
-- **La 11 (complejidad a partir de reglas simples) no depende de ninguna.** Es el paso 2 del
-  método llevado al extremo, así que conviene empezarla con un modelo propio, más pequeño que el
-  de los demás experimentos.
+- **La 5 (orden a partir del caos) va por libre,** porque pide otro tipo de genoma, o sustancias
+  y rutas metabólicas, que el motor no tiene. Si sale bien, ese genoma puede servir de base a la
+  1, la 7 y la 9.
+- **La 11 (complejidad a partir de reglas simples) no depende de ninguna, y enlaza con la 5:** en
+  el Juego de la Vida las reglas simples dan caos y del caos sale el orden, así que un mismo
+  modelo puede servir a las dos. Es el paso 2 del método llevado al extremo, y conviene empezarla
+  con un modelo propio, más pequeño que el de los demás experimentos. Si es determinista, tiene
+  que ser propio a la fuerza, porque el motor de Ecosystems2027 usa el azar.
 - **La 8 y la 9 piden sobre todo herramientas de medida** (linajes, genes testigo, edades). Parte
   de la 8 se puede medir sobre experimentos ya hechos.
 
