@@ -1,0 +1,78 @@
+# Experimento 6: ataque, fotosíntesis y defensa
+# capacidades=absolutas parentesco=no ganancia=3 mortalidad=0.0000035
+# frecuenciaAtaque=0.05 aprovechamientoPresa=0.5 reservaReferencia=100 sigmaCapacidades=2 sigmaUmbralParentesco=0.5 ataqueInicialMin=0 ataqueInicialMax=100 defensaInicialMin=0 defensaInicialMax=100 umbralParentescoInicialMin=0 umbralParentescoInicialMax=33
+# combate=determinista tiposAtaque=uno eleccionAtaque=fija probAtaque1=0.6666666666666666 sigmaProbAtaque1=0.05 caracteristicaNeutra=no
+# luz: aniosCambioLuz=80 inicioCambioLuz=20 gananciaFinal=20
+# tablero 64x32, 100 ciclos por día, 356 días por año, inclinacion=0
+# arranque: poblacionArranque=125 diasEstablesArranque=30
+# semillas 1,2,3,4,5,6, 110 años, muestra cada 10 días, medias sobre los últimos 10 años
+# tipos: planta F≥80; cazador A mayor; acorazado D mayor; mixto el resto
+
+## Estado final
+(arranque = día en que acabó la fase de arranque; repuestos = organismos añadidos por ella)
+semilla         arranque repuestos              extinción       N ocupación
+      1           día 73      1262                     no    2048     100 %
+      2           día 57       826                     no    2048     100 %
+      3           día 85      1758                     no    2048     100 %
+      4           día 53       597                     no    2048     100 %
+      5           día 61       914                     no    2048     100 %
+      6           día 64      1018                     no    2048     100 %
+
+## Reparto y tipos (media ± desviación temporal de las medias de la población, últimos 10 años)
+semilla              A              F              D    planta   cazador acorazado     mixto
+      1     9.99 ± 0.3    42.6 ± 0.23    47.4 ± 0.27       0 %  0.0593 %    58.4 %    41.5 %
+      2    11.2 ± 0.36    42.2 ± 0.51    46.6 ± 0.28 0.00261 %  0.0428 %    59.4 %    40.6 %
+      3    11.4 ± 0.15    42.5 ± 0.23    46.1 ± 0.19       0 %  0.0433 %    54.7 %    45.3 %
+      4    11.1 ± 0.16    41.5 ± 0.44    47.5 ± 0.44       0 %  0.0606 %    61.8 %    38.1 %
+      5       9 ± 0.14    43.8 ± 0.28    47.2 ± 0.31       0 % 0.00823 %    51.5 %    48.5 %
+      6    9.05 ± 0.41       50 ± 1.2    40.9 ± 0.82  0.0085 %  0.0481 %    32.1 %    67.9 %
+
+## Evolución con la luz (media de las semillas con población en cada tramo)
+(luz = energía por ciclo de luz; vivas = semillas con población en ese tramo; muertes = comidos por organismo y año)
+         años      luz    vivas        N       A1        F       D1  muertes
+        0–5.5        3        6     1970     3.53     77.5       19     5.69
+       5.5–11        3        6     2050     3.81     76.6     19.6    0.148
+      11–16.5        3        6     2050     4.21       76     19.8   0.0891
+      16.5–22     3.08        6     2050     4.38     75.7       20   0.0666
+      22–27.5     4.01        6     2050     4.38     71.9     23.7     1.67
+      27.5–33     5.18        6     2050     4.82     63.7     31.5     1.52
+      33–38.5     6.35        6     2050     5.38     57.5     37.1     0.23
+      38.5–44     7.52        6     2050     5.96     56.8     37.3   0.0125
+      44–49.5     8.69        6     2050     6.69     55.8     37.5   0.0135
+      49.5–55     9.86        6     2050     7.32     54.9     37.8   0.0207
+      55–60.5       11        6     2050        8     53.5     38.5   0.0387
+      60.5–66     12.2        6     2050     8.59     51.7     39.7    0.085
+      66–71.5     13.4        6     2050     8.88     50.3     40.8   0.0224
+      71.5–77     14.5        6     2050     9.14     49.2     41.7   0.0281
+      77–82.5     15.7        6     2050     9.37     48.2     42.4   0.0396
+      82.5–88     16.9        6     2050     9.78     46.6     43.6   0.0638
+      88–93.5       18        6     2050     9.82     45.6     44.6   0.0252
+      93.5–99     19.2        6     2050     9.87     44.8     45.3    0.019
+       99–105       20        6     2050     10.1     44.1     45.8   0.0123
+      105–110       20        6     2050     10.4     43.6       46   0.0378
+
+## Depredación y paz
+(muertes por organismo y año; pareja comestible = vecinos en que uno puede comerse al otro, sin contar el parentesco;
+ perdonados = encuentros en que no se atacó por parentesco)
+semilla muertes/org/año parejas comestibles umbral parent.  perdonados
+      1         0.0165          0.00176 %              —           —
+      2         0.0167          0.00162 %              —           —
+      3         0.0146          0.00144 %              —           —
+      4         0.0256           0.0027 %              —           —
+      5        0.00264         0.000176 %              —           —
+      6         0.0783          0.00854 %              —           —
+
+## Diagnóstico de ciclos (A media y N, desde el fin del arranque, sin el primer 20 %)
+(ampl. A = desviación típica de la A media, en unidades; ampl. N = desviación típica / media; periodo y valor = primer máximo de la autocorrelación tras el primer cruce por cero;
+ «sin ciclo claro» si ese máximo es < 0.3 o no existe)
+semilla   puntos    ampl. A      periodo A (valor)    ampl. N      periodo N (valor) etiqueta
+      1     3128       2.11        sin ciclo claro   0.000591        sin ciclo claro oscilación irregular
+      2     3129       2.29        sin ciclo claro   0.000347        sin ciclo claro oscilación irregular
+      3     3127       2.84        sin ciclo claro   0.000904        sin ciclo claro oscilación irregular
+      4     3129       1.84        sin ciclo claro   0.000199        sin ciclo claro oscilación irregular
+      5     3128       1.35        sin ciclo claro   0.000554        sin ciclo claro oscilación irregular
+      6     3128       1.62        sin ciclo claro   0.000266        sin ciclo claro oscilación irregular
+
+## Resumen de todas las semillas
+oscilación irregular: 6
+Media entre las 6 semillas con población al final: A 10.3, F 43.8, D 45.9
