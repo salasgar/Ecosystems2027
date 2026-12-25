@@ -44,6 +44,29 @@ Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
 No hay nota escrita. Solo hay seis archivos de parámetros, y en el nombre de uno está la pregunta
 **«¿Por qué se extinguen los herbívoros?»**. Falta escribir qué se quería investigar.
 
+### 🔗 Que el músculo cueste también en reposo
+
+*Conversación del 2026-12-25, al preguntar Juan Luis qué contrapartidas tiene la fuerza en el
+[experimento 4](04-depredadores/EXPERIMENTO.md).*
+
+En el experimento 4, la fuerza de los carnívoros solo cuesta porque pesa, y el peso solo se paga
+al moverse (`costeMovimiento · v³ · peso²`).
+
+- **Medido** (mediana de las 40 ramas con carnívoros, en la modalidad más numerosa de cada una):
+  entre el año 1 y el 50, la fuerza sube de 2,2 a 4,1 sin que se vea dónde para, y la velocidad
+  baja de 0,046 a 0,011 casillas por ciclo.
+- **Hipótesis, sin comprobar:** como acaban casi quietos, el músculo les sale prácticamente gratis,
+  y por eso no aparece el óptimo intermedio entre fuerza y peso que preveía la ficha.
+
+**La idea:** que el músculo gaste además energía en reposo, una cantidad fija por ciclo y por punto
+de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
+
+- ¿Se detiene entonces la fuerza en un valor intermedio, y en cuál según el coste?
+- ¿Siguen los carnívoros cazando al acecho, o vuelve a compensarles moverse?
+
+Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
+notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
+
 ## Preguntas abiertas de los experimentos 1-3
 
 *Copiadas de [HALLAZGOS.md](HALLAZGOS.md), donde siguen al día.*
