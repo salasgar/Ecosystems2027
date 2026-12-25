@@ -11,6 +11,9 @@ todos cambiando parámetros:
 2. **Dos especies.** Se añade otra que avanza en línea recta. ¿Se extingue una?
 3. **Herencia del rumbo.** Una tercera puede heredar el rumbo de su progenitor. ¿Cuál gana?
 
+Qué se busca con todo esto (el método y las características de los ecosistemas que se quieren
+reproducir) está en [FILOSOFIA.md](FILOSOFIA.md).
+
 El modelo completo está en [ESPECIFICACION.md](ESPECIFICACION.md). Las fichas de los
 experimentos, con sus parámetros exactos, las órdenes para repetirlos y lo que se ha
 encontrado, están en [experimentos/](experimentos/).
