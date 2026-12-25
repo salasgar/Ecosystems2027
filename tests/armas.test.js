@@ -803,3 +803,77 @@ test('guardar y cargar: continuar da lo mismo que no haber parado', () => {
     contCercana(a.cont, b.cont);
   }
 });
+
+// ---------------------------------------------------------------------------------------------
+// Gen de parentesco (opción pedida por Juan Luis el 2026-12-25, apagada por defecto)
+// ---------------------------------------------------------------------------------------------
+
+const bits = (x) => (x >>> 0).toString(2).replaceAll('0', '').length;
+
+/** Un cazador puro rodeado por ocho presas con todo el talón en su arma: sin parentesco se las come siempre. */
+function cazadorYPresa(params, umbralParentesco, cadenaPresa) {
+  const m = mundoMudo({ ...CAZA, columnas: 8, filas: 8, ...params }, 3);
+  colocar(m, 4, 4, genes({ cap: 1e9, armas: [100, 0, 0], vulnerabilidades: [0, 100, 0], parentesco: 0, umbralParentesco }), 100);
+  for (const [df, dc] of [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]]) {
+    colocar(m, 4 + df, 4 + dc, genes({ cap: 1e9, armas: [0, 0, 0], vulnerabilidades: [100, 0, 0], parentesco: cadenaPresa }), 100);
+  }
+  avanzar(m, 1);
+  return m;
+}
+
+test('parentesco: apagado por defecto, y apagado los genes de parentesco no protegen a nadie', () => {
+  assert.equal(validar({ armas: 3 }).parentesco, 'no');
+  const m = cazadorYPresa({}, 33, 0);
+  assert.equal(m.cont.muertesDepredacion, 1);
+  assert.equal(m.cont.perdonados, 0);
+});
+
+test('parentesco: no se ataca a quien tiene un grado menor que el umbral, y sí a los demás', () => {
+  const con = { parentesco: 'si' };
+  for (const [umbral, cadena, come] of [[2, 0b1, false], [1, 0b1, true], [3, 0b11, false], [2, 0b11, true], [0, 0, true], [33, 0xffffffff, false]]) {
+    const m = cazadorYPresa(con, umbral, cadena);
+    assert.equal(m.cont.encuentros, 1);
+    assert.equal(m.cont.muertesDepredacion, come ? 1 : 0, `umbral ${umbral}, grado ${bits(cadena)}`);
+    assert.equal(m.cont.perdonados, come ? 0 : 1);
+  }
+});
+
+test('parentesco: a cada cría le cambia un bit y su umbral muta con su desviación, sin salirse de 0 a 33', () => {
+  const N = 1500;
+  let azar = null;
+  let s2 = 0;
+  const vistos = new Set();
+  for (let k = 0; k < N; k++) {
+    const m = mundoMudo({ ...CRIA, parentesco: 'si', sigmaUmbralParentesco: 0.5 }, 4);
+    if (azar) m.azar.set(azar);
+    const p = colocar(m, 4, 4, genes({ cap: 1e9, umbral: 60, reserva: 50, armas: [20, 20, 20], vulnerabilidades: [40, 30, 30], parentesco: 0xf0f0f0f0, umbralParentesco: 10 }), 1e8);
+    const celda = m.celda[p];
+    avanzar(m, 1);
+    const h = m.rejilla[celda] === 0 ? 1 : 0;
+    const cambio = (m.parentesco[h] ^ 0xf0f0f0f0) >>> 0;
+    assert.equal(bits(cambio), 1);
+    vistos.add(cambio);
+    s2 += (m.umbralParentesco[h] - 10) ** 2;
+    azar = Array.from(m.azar);
+  }
+  assert.equal(vistos.size, 32, 'cambian todos los bits');
+  cerca(Math.sqrt(s2 / N), 0.5, 0.08);
+  const m = mundoMudo({ ...VIVA, armas: 3, parentesco: 'si', sigmaUmbralParentesco: 20 }, 5);
+  sembrar(m);
+  avanzar(m, 1500);
+  assert.ok(m.cont.nacimientos > 0 && m.cont.perdonados > 0 && m.cont.perdonados < m.cont.encuentros);
+  for (let i = 0; i < m.N; i++) assert.ok(m.umbralParentesco[i] >= 0 && m.umbralParentesco[i] <= 33);
+  assert.deepEqual(comprobarInvariantes(m), []);
+});
+
+test('parentesco: guardar, cargar y continuar da lo mismo que no haber parado', () => {
+  const a = sembrado({ ...TODO, parentesco: 'si' }, 8);
+  avanzar(a, 700);
+  const { mundo: b } = cargarSimulacion(guardarSimulacion(a, null));
+  avanzar(a, 900);
+  avanzar(b, 900);
+  assert.ok(a.cont.perdonados > 0);
+  assert.deepEqual(foto(b), foto(a));
+  assert.deepEqual(Array.from(b.parentesco.subarray(0, b.N)), Array.from(a.parentesco.subarray(0, a.N)));
+  assert.deepEqual(Array.from(b.umbralParentesco.subarray(0, b.N)), Array.from(a.umbralParentesco.subarray(0, a.N)));
+});

@@ -397,7 +397,13 @@ export function genesAlAzar(mundo) {
   }
   sortearTestigos(mundo, genes, false);
   // Armas (experimento 16): lo último, para que sin ellas la siembra gaste los mismos números al azar.
-  if (p.armas > 0) Object.assign(genes, sortearArmas(p, s));
+  if (p.armas > 0) {
+    Object.assign(genes, sortearArmas(p, s));
+    if (p.parentesco === 'si') {
+      genes.parentesco = Math.floor(uniforme(s) * 4294967296);
+      genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
+    }
+  }
   return genes;
 }
 

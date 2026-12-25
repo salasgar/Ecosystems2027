@@ -60,7 +60,7 @@
     "reservaInicialMax": 150,
     "fidelidadInicialMin": 0,
     "fidelidadInicialMax": 1,
-    "poblacionArranque": 500,
+    "poblacionArranque": 125,
     "diasEstablesArranque": 30,
     "cadenaTrofica": "no",
     "costeSemilla": 1,

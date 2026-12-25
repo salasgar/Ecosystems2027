@@ -108,7 +108,7 @@ export const DEFINICIONES = [
     ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de una de las capacidades a otra, elegidas al azar. La suma sigue siendo 100.' },
   { clave: 'parentesco', grupo: 'capacidades', nombre: 'Gen de parentesco', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: se ataca a cualquiera'], ['si', 'Sí: no se ataca a los parientes cercanos']],
-    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen.' },
+    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen. Vale también con las armas del experimento 16.' },
   { clave: 'sigmaUmbralParentesco', grupo: 'capacidades', nombre: 'Mutación del umbral de parentesco (σ)', defecto: 0.5, min: 0, max: 33, cambio: 'nada',
     ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 33 rebota hacia dentro.' },
   { clave: 'combate', grupo: 'capacidades', nombre: 'Resultado de un ataque', defecto: 'determinista', cambio: 'nada',

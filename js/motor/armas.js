@@ -15,6 +15,9 @@
 // la defensa de pago, siendo m′ la energía por ciclo que el otro gasta en
 // defenderse (el gen `gasto`).
 //
+// Con `parentesco` = «si» (el gen del experimento 6; apagado por defecto), nadie
+// ataca a otro cuyo grado de parentesco esté por debajo de su umbral.
+//
 // Con `armas` = 0, `mundo.armas` es null, nada de este archivo interviene y el
 // motor hace lo mismo que antes, número a número.
 //
@@ -22,7 +25,7 @@
 // en cada turno (la luz y el gasto en defensa) va escrito en línea en ciclo.js.
 
 import { entero32, uniforme } from './azar.js';
-import { rebotar } from './capacidades.js';
+import { rebotar, bitsDistintos, UMBRAL_PARENTESCO_MAX } from './capacidades.js';
 
 /** Unidades que suma cada reparto. */
 export const TOTAL_REPARTO = 100;
@@ -181,7 +184,8 @@ export function probabilidadDeComer(mundo, i, j) {
 /**
  * El organismo `i`, que está en la casilla (fila `f`, columna `c`) y tiene
  * reserva `E` y capacidad `C`, prueba la vecina número `k` (0 a 7). Si hay
- * alguien, se lo come con la probabilidad de arriba (gasta un número de `est`,
+ * alguien (y no es un pariente al que respete, con `parentesco` = «si»), se lo
+ * come con la probabilidad de arriba (gasta un número de `est`,
  * el generador del mundo ya volcado): la presa muere en el acto (deja libre su
  * casilla y se apunta en `mundo.muertos`, en la posición `mundo.nMuertosCiclo`)
  * y el atacante gana `aprovechamientoPresa` de su reserva, sin pasar de su
@@ -202,6 +206,10 @@ export function atacarConArmas(mundo, i, k, f, c, E, C, t, est) {
   const n = A.n;
   const cont = mundo.cont;
   cont.encuentros++;
+  if (mundo.p.parentesco === 'si' && bitsDistintos(mundo.parentesco[i], mundo.parentesco[j]) < mundo.umbralParentesco[i]) {
+    cont.perdonados++;
+    return E;
+  }
   let prob = 0;
   for (let a = 0, bi = i * n, bj = j * n; a < n; a++) prob += A.eficacia[bi + a] * A.expuesta[bj + a];
   if (!(entero32(est) < prob * DOS32)) return E;
@@ -248,6 +256,10 @@ function mutarPareja(cifras, base, pares, pareja, paso) {
  * - Con repartos testigo, cada uno muta como el suyo: el de las armas, entre
  *   una pareja de sus n cifras con `sigmaCapacidades`; el de las
  *   vulnerabilidades, con `sigmaVulnerabilidad`.
+ * - Con `parentesco` = «si», a su cadena de 32 bits le cambia uno, elegido al
+ *   azar, y su umbral es el del progenitor más `sigmaUmbralParentesco · N(0,1)`,
+ *   rebotando en 0 y en 33 (como en el experimento 6). Se sortea lo último: con
+ *   «no», no se gasta azar.
  *
  * Sin selección, los repartos acabarían uniformes sobre todas las
  * combinaciones posibles: lo que se aparte de eso es selección.
@@ -313,6 +325,16 @@ export function nacerConArmas(mundo, i, j, est) {
       mutarPareja(A.testigoW, bj, A.paresArmas, parejaW, p.sigmaCapacidades * radio * Math.cos(DOS_PI * u2));
       mutarPareja(A.testigoV, bj, A.paresArmas, parejaV, p.sigmaVulnerabilidad * radio * Math.sin(DOS_PI * u2));
     }
+  }
+
+  // Parentesco (con «no», la cría ya lleva copiado el del progenitor: ciclo.js).
+  if (p.parentesco === 'si') {
+    const bit = entero32(est) >>> 27; // 0..31
+    u1 = (entero32(est) + 1) / (DOS32 + 1);
+    u2 = entero32(est) / DOS32;
+    const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(DOS_PI * u2);
+    mundo.parentesco[j] = (mundo.parentesco[i] ^ (1 << bit)) >>> 0;
+    mundo.umbralParentesco[j] = rebotar(mundo.umbralParentesco[i] + p.sigmaUmbralParentesco * z, UMBRAL_PARENTESCO_MAX);
   }
 
   derivarArmas(mundo, j);

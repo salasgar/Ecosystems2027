@@ -4,10 +4,10 @@
 
 **Estado (2026-12-25): motor montado y probado con tests; no hay nada simulado todavía.** Todo lo
 que esta ficha dice que «pasará» es una predicción sin comprobar. El mecanismo está en
-`js/motor/armas.js` y sus tests en `tests/armas.test.js` (39, escritos a partir de esta ficha y no
-del código); con `armas = 0` los experimentos
-anteriores dan lo mismo, número a número. Faltan la herramienta de medida, la interfaz y las
-corridas (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
+`js/motor/armas.js` y sus tests en `tests/armas.test.js` (43; los 39 primeros, escritos a partir de
+esta ficha y no del código); con `armas = 0` los experimentos
+anteriores dan lo mismo, número a número. La herramienta de medida es `herramientas/armas.mjs`.
+Faltan la interfaz y las corridas (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
 dio por buenas las decisiones el 2026-12-25 (ver «Decisiones»).
 
 La idea es de Juan Luis (conversación del 2026-12-25):
@@ -117,8 +117,15 @@ probabilidad
 donde `v′` son las vulnerabilidades del otro. Si se lo come, la presa muere en el acto (muerte
 por depredación), deja libre su casilla y el atacante gana `aprovechamientoPresa · E′` (`E′`, la
 reserva de la presa), sin pasar de su capacidad; el resto se pierde. Atacar no cuesta nada, se
-gane o se pierda, y el atacante no se cambia de casilla. No hay gen de parentesco: se ataca a
-cualquiera, también a las crías propias.
+gane o se pierda, y el atacante no se cambia de casilla. Se ataca a cualquiera, también a las crías
+propias, salvo que se encienda la opción siguiente.
+
+**Opción: gen de parentesco** (`parentesco = si`; por defecto, `no`; pedida por Juan Luis el
+2026-12-25). Es el del experimento 6: cada organismo lleva una cadena de 32 bits, a la que le cambia
+uno en cada nacimiento, y un umbral que se hereda y muta. No se ataca a quien tenga un grado de
+parentesco (bits distintos) menor que el umbral. Usa los parámetros que ya había (`parentesco`,
+`sigmaUmbralParentesco`, `umbralParentescoInicialMin` y `Max`). Las corridas previstas van con la
+opción apagada, para no mezclar dos mecanismos.
 
 Ejemplos con `n = 3`, `W = 100` y `γ = 2`:
 
@@ -253,7 +260,7 @@ La defensa de pago no está en esta lista por lo dicho arriba.
 ## Corridas
 
 Base: el [parametros.json](parametros.json) de la carpeta, que es el del experimento 6 (sin ciclos
-de luz, `ganancia = 4`) con el tablero de 64 × 32, `capacidades = no`, `armas = 3`, `γ = 1`,
+de luz, `ganancia = 4`) con el tablero de 64 × 32 y `poblacionArranque = 125`, `capacidades = no`, `armas = 3`, `γ = 1`,
 `γF = 1` y `testigosArmas = si`. Mismas semillas en todas las variantes de una fase.
 
 | Fase | Qué se cambia | Semillas y años | Para qué |
@@ -266,6 +273,33 @@ de luz, `ganancia = 4`) con el tablero de 64 × 32, `capacidades = no`, `armas =
 
 Las fases 2 a 4 solo tienen sentido si la fase 1 da algo; si no, se anota el resultado negativo y
 se replantean.
+
+### Órdenes
+
+Todas con `herramientas/armas.mjs`, que saca el informe con las medidas y los criterios de abajo
+(por la salida estándar; el seguimiento año a año va por la de errores). Hace falta crear antes la
+carpeta `resultados/`.
+
+```
+P=experimentos/16-especialistas-y-generalistas/parametros.json
+R=experimentos/16-especialistas-y-generalistas/resultados
+
+# Fase 0 (piloto): 8 combinaciones, 3 semillas, 20 años
+for g in 4 10; do for a in 0.5 1; do for fr in 0.05 0.2; do
+  node herramientas/armas.mjs --parametros $P --semillas 1,2,3 --anios 20 --persecucion 20 \
+       ganancia=$g aprovechamientoPresa=$a frecuenciaAtaque=$fr > $R/piloto-g$g-a$a-f$fr.txt
+done; done; done
+
+# Fase 1 (barrido): 10 combinaciones, 6 semillas, 40 años. ELEGIDA = la combinación que salga de la fase 0
+for n in 3 5; do for gm in 0.5 1 1.5 2 3; do
+  node herramientas/armas.mjs --parametros $P $ELEGIDA armas=$n exponenteArmas=$gm \
+       --salida $R/barrido-n$n-g$gm.csv --mapas $R/barrido-n$n-g$gm-mapas.txt > $R/barrido-n$n-g$gm.txt
+done; done
+```
+
+Por defecto la herramienta usa las semillas 1 a 6, 40 años, una muestra cada 10 días, medias sobre
+los últimos 10 años y los cambios del arma más eficaz en los últimos 30. `--salida` guarda la
+serie anual por semilla y `--mapas`, el talón dominante de cada casilla al final de cada año.
 
 ## Medidas, fijadas antes de mirar resultados
 
@@ -309,6 +343,18 @@ series anuales y el criterio de persecución usan los últimos 30 años.
 - Las predicciones 3 y 4 se dan por cumplidas si la correlación de la medida 4 es negativa en
   todas las semillas, y si al menos el 5 % de las presas comidas eran cazadores.
 
+**Dos medidas añadidas al escribir la herramienta** (2026-12-25), que no cambian los criterios:
+
+- **Los «armados»** (`W ≥ 10`). En las pruebas de humo del motor (2 o 3 años, una semilla) casi
+  nadie llegaba a `W ≥ 50`: todos eran plantas con algo de armamento. Para que el informe no se
+  quede vacío en ese caso, las medidas 2 y 4 se dan también para los armados. El criterio de
+  convivencia sigue siendo el de los cazadores; si hay que cambiarlo, lo decide Juan Luis.
+- **El mosaico del reparto testigo.** Los vecinos se parecen también por ser parientes, sin que
+  haya persecución. Por eso el informe da la fracción de parejas de vecinos con el mismo talón
+  dominante de tres formas: la vista, la que saldría con los mismos talones repartidos al azar y
+  la del reparto testigo de las vulnerabilidades. Solo lo que la vista supere a la del testigo se
+  puede atribuir a la selección.
+
 ## Decisiones
 
 | Qué | Quién y cuándo |
@@ -320,14 +366,13 @@ series anuales y el criterio de persecución usan los últimos 30 años.
 | El exponente `γ` sobre el reparto entre armas (`sᵢ^γ`) y no sobre cada arma; `γF` aparte y con valor 1 en las fases 0 y 1 | Claude, 2026-12-25; aprobado por Juan Luis |
 | La defensa de pago como fase 3 y no como remedio de «nadie vive de cazar»; forma `V = 1 / (1 + m / k)` | Claude, 2026-12-25; aprobado por Juan Luis |
 | Corridas, definiciones, umbrales (50, 0,8, 10 %, 5 %) y criterios | Claude, 2026-12-25; aprobado por Juan Luis |
-| Al montar el motor: la opción `siembraArmas = plantas`; los valores por defecto `costeDefensaMitad = 0,2` y `sigmaGastoDefensa = 0,02`; hasta 8 armas; sin gen de parentesco | Claude, 2026-12-25; **sin revisar por Juan Luis** |
+| Al escribir la herramienta: las medidas de los «armados» (`W ≥ 10`) y el mosaico del reparto testigo | Claude, 2026-12-25; **sin revisar por Juan Luis** |
+| La opción `siembraArmas = plantas`; los valores por defecto `costeDefensaMitad = 0,2` y `sigmaGastoDefensa = 0,02` (en la fase 3 se prueban además `k` = 0,05 y 1); hasta 8 armas | Claude, 2026-12-25; propuesta aceptada por Juan Luis ese día (16.1, 16.2 y 16.3 de `notas/decisiones-pendientes-2026-12-25.txt`) |
+| Gen de parentesco con su umbral, como opción apagada por defecto | Juan Luis, 2026-12-25 (16.4 del mismo archivo) |
 | Número 16 | Claude, 2026-12-25: del 9 al 15 están reservados para el reparto EXP y el 7 quedó sin dueño claro al pasar el cromosoma circular al 8 |
 
 ## Lo que falta
 
-1. **Herramienta de medida** (`herramientas/armas.mjs`), con las medidas y los criterios de arriba.
-   Para saber qué grupo se come cada presa, el motor deja el índice del atacante en
-   `mundo.armas.atacante` mientras llama a `mundo.alMorir`.
+1. **Fase 0** (piloto) y, según salga, las demás.
 2. **Interfaz**: los parámetros ya salen en el panel de la app, pero falta pintar en el mapa las
    armas y los talones, la opción del selector «Experimento» y la `descripcion.html`.
-3. **Fase 0** (piloto) y, según salga, las demás.

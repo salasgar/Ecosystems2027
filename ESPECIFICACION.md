@@ -306,6 +306,8 @@ con `armas = n`:
 - **Defensa de pago** (`defensaDePago = si`): el gen `gasto` (`m ≥ 0`) es energía que se paga en
   cada ciclo (paso 2), y la probabilidad de ser comido se multiplica por
   `1 / (1 + m / costeDefensaMitad)`. Muta sumando `sigmaGastoDefensa · N(0,1)`, con rebote en 0.
+- **Gen de parentesco** (`parentesco = si`, apagado por defecto): el del experimento 6, con sus
+  mismos parámetros. No se ataca a quien tenga un grado menor que el umbral propio.
 - **Repartos testigo** (`testigosArmas = si`): dos repartos más de `n` cifras que mutan igual y no
   hacen nada.
 - **Siembra**: los repartos, uniformes sobre todas las combinaciones; con `siembraArmas = plantas`,
