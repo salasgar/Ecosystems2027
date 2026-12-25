@@ -141,5 +141,5 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
 - **¿Por qué, en el experimento 6, la depredación duraba tanto más con día y noche?**
 - **¿Es definitiva la paz armada?** A los 40 años la evolución sigue; no se ha mirado a 200 ni
   a 1 000 años.
-- **¿Qué freno necesita la variante de capacidades proporcionales** para no acabar en una
-  carrera de tamaño?
+- **¿Qué pasa en la variante de capacidades proporcionales con freno?** Decidido el freno
+  (2026-12-25): la luz no pasa de la que cae en la casilla. Falta implementarlo y simularlo.

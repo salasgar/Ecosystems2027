@@ -17,14 +17,18 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
 3. **Herencia del rumbo.** Una tercera especie puede heredar el rumbo de su progenitor, con
    una probabilidad que es un gen. ¿Cuál de las tres tiene más éxito y hacia qué valor
    evoluciona ese gen?
-
+4. **Plantas, herbívoros y carnívoros.** Las plantas viven de la luz, los herbívoros se las
+   comen y los carnívoros se comen a los herbívoros. ¿Es más estable un ecosistema con
+   carnívoros que sin ellos? Su modelo está descrito en la
+   [ficha del experimento 4](experimentos/04-depredadores/EXPERIMENTO.md).
 6. **Ataque, fotosíntesis y defensa.** Cada organismo reparte 100 unidades entre las tres
    capacidades y se come a un vecino si su ataque supera la defensa del otro. ¿Equilibrio,
-   ciclos o autodestrucción? (El 4 y el 5 están en otras ramas.)
+   ciclos o autodestrucción? (El 5 está en otra rama.)
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
-se matan entre ellos y solo compiten por el sitio. El 6 añade la depredación, que está apagada
-por defecto (ver «Ataque, fotosíntesis y defensa»).
+se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
+depredación dentro de una sola especie; las dos están apagadas por defecto (ver la ficha del 4 y
+«Ataque, fotosíntesis y defensa»).
 
 ## El mundo
 
