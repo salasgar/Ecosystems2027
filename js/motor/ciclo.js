@@ -30,6 +30,7 @@
 // en que nacen.
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
+import { nacerConCromosoma, moverCromosoma } from './cromosoma.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -122,6 +123,8 @@ export function avanzar(mundo, nCiclos) {
   const porReserva = 0.01 / p.reservaReferencia;
   const dosTipos = hayCap && p.tiposAtaque === 'dos';
   const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
+  // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
+  const conCromosoma = mundo.cromosoma !== null;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -179,6 +182,11 @@ export function avanzar(mundo, nCiclos) {
         // El mundo tiene que estar al día: los repuestos nacen en este ciclo.
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
         mundo.t = t;
+        if (conCromosoma) {
+          // Con cromosoma, el arranque mira si ha nacido alguien: la cuenta, al día.
+          cont.nacimientos += cNacimientos;
+          cNacimientos = 0;
+        }
         reponerArranque(mundo);
         ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
         N = mundo.N;
@@ -623,7 +631,9 @@ export function avanzar(mundo, nCiclos) {
                   if (hFidelidad > 1) hFidelidad = 2 - hFidelidad;
                   hRumbo = entero32(est) < hFidelidad * DOS32 ? rumbo[i] : (DOS_PI * entero32(est)) / DOS32;
                 }
-                if (hayCap) {
+                if (conCromosoma) {
+                  nacerConCromosoma(mundo, i, j, est);
+                } else if (hayCap) {
                   nacerConCapacidades(mundo, i, j, est);
                 } else {
                   ataque[j] = ataque[i]; fotosintesis[j] = fotosintesis[i]; defensa[j] = defensa[i];
@@ -725,6 +735,7 @@ export function avanzar(mundo, nCiclos) {
         parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
+        if (conCromosoma) moverCromosoma(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }

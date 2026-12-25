@@ -20,6 +20,7 @@ son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFI
 | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
 | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
 | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
+| 8 | [Cromosoma circular](08-cromosoma-circular/EXPERIMENTO.md) | Si se siembran cromosomas al azar, ¿se enciende la vida sola? | sin etiqueta; está en la rama `experimento-8` |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).

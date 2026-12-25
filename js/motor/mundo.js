@@ -5,6 +5,7 @@ import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
+import { prepararCromosomas, ponerCromosoma, letrasDeClon, cromosomaDe, nivelDe, CIFRA_POR_NIVEL, LETRAS } from './cromosoma.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -121,6 +122,8 @@ export function contabilidadVacia() {
     energiaRepuestos: 0,   // la energía con la que entraron
     peleasTipo2: 0,        // ataques resueltos con el ataque 2 (solo con dos tipos de ataque)
     muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
+    // Experimento 8 (cromosoma circular):
+    clonados: 0,           // clones de organismos vivos añadidos por la reposición del arranque
   };
 }
 
@@ -160,9 +163,20 @@ export function crearMundo(parametros, semilla = 1) {
     alMorir: null,
     // Fase de arranque con reposición (ver reponerArranque). `diaFin`: día en que acabó, o -1.
     arranque: { activo: p.poblacionArranque > 0, diasSinReponer: 0, diaFin: -1 },
+    // Cromosoma circular (experimento 8; ver cromosoma.js). Sin él, null.
+    cromosoma: null,
+    fundador: null,
+    largoCromosoma: 0,
+    nFundadores: 0,
+    tablaCodigo: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
+  if (p.cromosoma === 'si') {
+    prepararCromosomas(mundo);
+    // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
+    mundo.arranque.nacimientosAlReponer = 0;
+  }
   return mundo;
 }
 
@@ -238,7 +252,9 @@ export function rejillaDe(mundo, nivel) {
  * con `testigos = cinco`, también {testigoCap, testigoUmbral, testigoReserva,
  * testigoFidelidad} (el que no se da vale 0 y no cuesta nada). Si no es un errante, {especie, rumbo} (y `fidelidad` en los
  * herederos); sin `especie` es un errante. Con la cadena trófica, además, `nivel`
- * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas).
+ * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas). Con
+ * cromosoma, `cromosoma` (texto o array con sus letras; sin él, se sortea) y
+ * `fundador` (el del organismo del que es clon; sin él, es un fundador nuevo).
  * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
  * de su capa está ocupada.
  */
@@ -292,6 +308,9 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.candidato[i] = mundo.t - 1 + geometrica(mundo.azar, 8 * mundo.p.mortalidad);
   if (mundo.rastro) mundo.rastro.fill(-1, i * mundo.rastroLargo, (i + 1) * mundo.rastroLargo);
   if (mundo.vida) mundo.vida.fill(0, 4 * i, 4 * i + 4);
+  // Con cromosoma, las cifras del reparto se leen de él: el de `genes.cromosoma` o,
+  // sin él, uno al azar (es lo último que se sortea).
+  if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
   derivar(mundo, i);
   return i;
 }
@@ -350,8 +369,9 @@ export function sembrar(mundo) {
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
-  // Con fase de arranque, la población se completa ya desde el instante 0.
-  if (mundo.arranque.activo) completarPoblacion(mundo);
+  // Con fase de arranque, la población se completa ya desde el instante 0, solo con
+  // organismos al azar: los clones del cromosoma son cosa de la reposición diaria.
+  if (mundo.arranque.activo) completarPoblacion(mundo, false);
   return mundo.N;
 }
 
@@ -379,7 +399,8 @@ export function genesAlAzar(mundo) {
       genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
     }
   }
-  if (p.capacidades !== 'no') {
+  // Con cromosoma no se sortean cifras: salen del cromosoma, que se sortea al colocarlo.
+  if (p.capacidades !== 'no' && p.cromosoma !== 'si') {
     Object.assign(genes, sortearCapacidades(p, s));
     if (p.parentesco === 'si') {
       genes.parentesco = Math.floor(uniforme(s) * 4294967296);
@@ -419,10 +440,15 @@ function sortearTestigos(mundo, genes, animal) {
  * Añade organismos al azar (como los de la siembra, en casillas libres al azar)
  * hasta que haya `poblacionArranque`. Devuelve cuántos ha añadido. Si el tablero
  * está tan lleno que no encuentra sitio, deja de intentarlo.
+ *
+ * Con cromosoma y `clonesArranque` = «si», después añade otros tantos clones de
+ * los que ya estaban vivos (ver `clonarVivos`), que también cuenta. Al sembrar
+ * (`conClones` = false) no se clona, aunque la densidad inicial haya puesto a alguien.
  */
-function completarPoblacion(mundo) {
+function completarPoblacion(mundo, conClones = true) {
   const { n, m, p } = mundo;
   const faltan = p.poblacionArranque - mundo.N;
+  const vivos = mundo.N; // los que había antes de reponer
   let puestos = 0;
   for (let intento = 0; puestos < faltan && intento < 20 * faltan; intento++) {
     const f = Math.floor(uniforme(mundo.azar) * m);
@@ -435,6 +461,42 @@ function completarPoblacion(mundo) {
     puestos++;
   }
   mundo.cont.repuestos += puestos;
+  if (conClones && mundo.cromosoma !== null && p.clonesArranque === 'si' && vivos > 0) puestos += clonarVivos(mundo, faltan, vivos);
+  return puestos;
+}
+
+/**
+ * Reposición de la nota «Código genético multifunción» (experimento 8): además de
+ * los organismos al azar, se añaden `cuantos` clones de organismos vivos. Cada
+ * clon copia a uno elegido al azar entre los `vivos` primeros (los que había
+ * antes de reponer; puede repetirse): mismos genes, su cromosoma con las
+ * mutaciones de un nacimiento y el mismo fundador. Entra en una casilla libre al
+ * azar con la energía de un sembrado (su umbral), que se apunta en
+ * `energiaRepuestos`. Devuelve cuántos ha añadido, y los cuenta en `clonados`.
+ */
+function clonarVivos(mundo, cuantos, vivos) {
+  const { n, m } = mundo;
+  let puestos = 0;
+  for (let intento = 0; puestos < cuantos && intento < 20 * cuantos; intento++) {
+    const f = Math.floor(uniforme(mundo.azar) * m);
+    const c = Math.floor(uniforme(mundo.azar) * n);
+    if (mundo.rejilla[f * n + c] !== -1) continue;
+    const o = Math.floor(uniforme(mundo.azar) * vivos);
+    const genes = {
+      vel: mundo.vel[o], cap: mundo.cap[o], umbral: mundo.umbral[o], reserva: mundo.reserva[o],
+      testigoVel: mundo.testigoVel[o],
+      testigoCap: mundo.testigoCap[o], testigoUmbral: mundo.testigoUmbral[o], testigoReserva: mundo.testigoReserva[o],
+      testigoFidelidad: mundo.testigoFidelidad[o],
+      especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
+      cromosoma: letrasDeClon(mundo, o),
+      fundador: mundo.fundador[o],
+    };
+    const i = colocar(mundo, f, c, genes, genes.umbral);
+    if (i < 0) continue;
+    mundo.cont.energiaRepuestos += mundo.energia[i];
+    puestos++;
+  }
+  mundo.cont.clonados += puestos;
   return puestos;
 }
 
@@ -445,19 +507,29 @@ function completarPoblacion(mundo) {
  * `diasEstablesArranque` días seguidos sin que haga falta añadir a nadie, la
  * población se mantiene sola: el arranque acaba y ya no se crea ninguno más.
  * Devuelve cuántos ha añadido.
+ *
+ * Con cromosoma hace falta además que haya nacido alguien desde la última
+ * reposición. Sin esa condición el arranque podría acabar en falso: un organismo
+ * con algo de fotosíntesis, pero no la suficiente, tarda semanas en morir de
+ * hambre, y una población de ellos aguanta 30 días sin reponer sin que ninguno
+ * llegue a criar. (`cont.nacimientos` tiene que estar al día: ciclo.js lo vuelca
+ * antes de llamar.)
  */
 export function reponerArranque(mundo) {
   const a = mundo.arranque;
   if (!a.activo) return 0;
+  const conCromosoma = mundo.cromosoma !== null;
   if (mundo.N >= mundo.p.poblacionArranque) {
     a.diasSinReponer++;
-    if (a.diasSinReponer >= mundo.p.diasEstablesArranque) {
+    if (a.diasSinReponer >= mundo.p.diasEstablesArranque
+      && (!conCromosoma || mundo.cont.nacimientos > a.nacimientosAlReponer)) {
       a.activo = false;
       a.diaFin = Math.floor(mundo.t / mundo.p.ciclosPorDia);
     }
     return 0;
   }
   a.diasSinReponer = 0;
+  if (conCromosoma) a.nacimientosAlReponer = mundo.cont.nacimientos;
   return completarPoblacion(mundo);
 }
 
@@ -671,7 +743,19 @@ export function comprobarInvariantes(mundo) {
     if (mundo.energia[i] < 0) fallos.push(`organismo ${i}: energía negativa`);
     if (mundo.energia[i] > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: energía por encima de su capacidad`);
     if (mundo.vel[i] < 0) fallos.push(`organismo ${i}: velocidad negativa`);
-    if (mundo.p.capacidades !== 'no') {
+    if (mundo.cromosoma !== null) {
+      // Con cromosoma, las cifras son las que se leen de él (no suman 100) y no hay ataque ni defensa.
+      const L = mundo.largoCromosoma;
+      for (let k = 0; k < L; k++) {
+        if (mundo.cromosoma[i * L + k] >= LETRAS) { fallos.push(`organismo ${i}: letra ${mundo.cromosoma[i * L + k]} en su cromosoma`); break; }
+      }
+      const fo = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.fotosintesis);
+      const ne = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.neutra);
+      if (mundo.fotosintesis[i] !== fo) fallos.push(`organismo ${i}: su fotosíntesis (${mundo.fotosintesis[i]}) no es la de su cromosoma (${fo})`);
+      if (mundo.neutra[i] !== ne) fallos.push(`organismo ${i}: su característica sin efecto (${mundo.neutra[i]}) no es la de su cromosoma (${ne})`);
+      if (mundo.ataque[i] !== 0 || mundo.defensa[i] !== 0 || mundo.ataque2[i] !== 0 || mundo.defensa2[i] !== 0) fallos.push(`organismo ${i}: tiene ataque o defensa con cromosoma`);
+      if (mundo.fundador[i] < 0 || mundo.fundador[i] >= mundo.nFundadores) fallos.push(`organismo ${i}: fundador ${mundo.fundador[i]} fuera de 0..${mundo.nFundadores - 1}`);
+    } else if (mundo.p.capacidades !== 'no') {
       const a = mundo.ataque[i];
       const fo = mundo.fotosintesis[i];
       const d = mundo.defensa[i];
@@ -810,5 +894,6 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     tramo: mundo.tramo[i], giro: mundo.giro[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
+    ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
   };
 }

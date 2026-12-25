@@ -292,7 +292,13 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
 export function detalleCapacidades(datos, enMundo) {
   if (!datos || !enMundo || enMundo.capacidades === 'no') return '';
-  let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
+  if (enMundo.cromosoma === 'si') {
+    // Con cromosoma (experimento 8), las cifras son niveles de 0 a 14 leídos de sus letras.
+    const nivel = (cifra) => decimal((cifra * 14) / 100, 2);
+    return ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`
+      + ` · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
+  }
+  let texto =` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
   if (enMundo.tiposAtaque === 'dos') {
     texto += ` · ataque 2 ${decimal(datos.ataque2)} · defensa 2 ${decimal(datos.defensa2)}`;
     if (enMundo.eleccionAtaque === 'hereditaria') texto += ` · preferencia por el ataque 1 ${decimal(datos.preferenciaAtaque1, 2)}`;

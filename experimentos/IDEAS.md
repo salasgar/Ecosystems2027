@@ -281,7 +281,11 @@ posición. Así, dos especies parecidas pueden mutar de forma muy distinta segú
 estar en una zona muy mutable cuesta energía, con clima estable se alejarían de ella, y una
 catástrofe desencadenaría otra explosión.
 
-#### Código genético multifunción
+#### 🔧 Código genético multifunción
+
+La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) (rama
+`experimento-8`): una sola capacidad útil, lectura hacia delante y mutación de una letra. Lo que
+falta de la nota está en su apartado «Lo que queda para después».
 
 *`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt` (editado por última vez en 2026).*
 

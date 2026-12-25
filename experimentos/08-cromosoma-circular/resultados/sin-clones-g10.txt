@@ -1,0 +1,76 @@
+# Experimento 8: cromosoma circular
+# cromosoma=si longitudCromosoma=150 mutacionLetra=0.002 herenciaCromosoma=si clonesArranque=no semillaCodigo=0
+# letras 0-4 con frecuencias 40 %, 30 %, 20 %, 9 %, 1 %
+# fotosíntesis: 1024 1023100201103   sin efecto: 4012 0130211002031   (código de 4 letras y 13 de nivel; nivel máximo 14)
+# luz: modoLuz=uniforme ganancia=10 mantenimiento=1 costeCapacidad=0.00002
+# genes fijos: velocidad 0-0 capacidad 500-500 umbral 180-180 reserva 70-70 sigmaVelocidad=0 sigmaLog=0
+# costeCriaFijo=30 costeCriaProporcional=0.1 radioCria=1 mortalidad=0.0000035
+# tablero 64x32, 100 ciclos por día, 356 días por año
+# arranque: poblacionArranque=125 diasEstablesArranque=30
+# semillas 1,2,3,4,5,6, 20 años como mucho, 1 después de acabar el arranque, muestra cada 10 días
+# nivel de fotosíntesis necesario para cubrir gastos: más de 2.83 (con capacidad 500)
+# de 20000 cromosomas al azar: con el código de la fotosíntesis 3.65 % (nivel medio 1.79), con nivel suficiente 93
+#   y con el código de la capacidad sin efecto 3.44 % (nivel medio 1.85)
+# probabilidad de que 4 letras al azar sean el código: 0.00024; distancia genética entre dos cromosomas al azar: 70.2 %
+
+## Por semilla
+
+  semilla  primer nac.  fin arranque    al azar     clones   fundador  días clon.  nivel 1.º       años          N    nivel F      máx F    sin ef.  con sin ef.    fundad.    del 1.º  distancia
+        1            2            48        876          0          2           0       3.33       1.13       2048       4.56       5.88          0          0 %          5      4.3 %     33.3 %
+        2            0            44        617          0          0           0       4.75       1.12       2048       5.01       7.25    0.00882      0.391 %          5     95.3 %     11.9 %
+        3            0            50       1028          0          0           0       3.36       1.14       2048       4.11       7.53     0.0284      0.635 %          6     14.4 %     45.7 %
+        4            2            44        780          0          2           0       4.05       1.12       2048       4.74       5.88          0          0 %          2     28.6 %     30.5 %
+        5            0            48        888          0          0           0       4.09       1.13       2048       4.26       6.37          0          0 %          2     97.5 %     8.21 %
+        6            2            49        876          0          2           0       4.25       1.14       2048       4.66          8          0          0 %          3     88.4 %     22.5 %
+
+primer nac.: día del primer nacimiento. fin arranque: día en que acaba el arranque (30 días seguidos sin
+reponer y con algún nacimiento). al azar y clones: organismos creados por la reposición en toda la simulación.
+fundador: día en que se creó el organismo al azar del que desciende el primer nacido. días clon.: días que ese
+linaje pasó sin criar, mantenido por la clonación. nivel 1.º: nivel de fotosíntesis del primer nacido. Lo demás,
+al final: años simulados, población, nivel medio y máximo de la fotosíntesis, nivel medio de la capacidad sin
+efecto y organismos que tienen su código, fundadores con descendientes vivos, parte de la población que
+desciende del fundador del primer nacido y distancia genética media.
+
+## Resumen
+
+Se enciende (acaba el arranque) en 6 de 6 semillas.
+Primer nacimiento: mediana día 1 (de 0 a 2). Fin del arranque: mediana día 48 (de 44 a 50).
+Organismos creados por la reposición (al azar más clones): mediana 876 (de 617 a 1028).
+Nivel de fotosíntesis del primer nacido: de 3.33 a 4.75. Su linaje llevaba sin criar, mantenido por la clonación, una mediana de 0 días (de 0 a 0).
+Al final: nivel medio de fotosíntesis 4.56 (de 4.11 a 5.01); de la capacidad sin efecto, 0.00621.
+
+## El gen de la fotosíntesis al final
+
+secuencia de la capacidad:    1024 1023100201103
+semilla   1, el de más nivel:  1024 102·100·0··03   nivel 5.88, en la posición 62
+  aciertan cada letra del nivel (% de quienes tienen el código): 100 100 58 37 91 12 67 1 64 4 4 62 57
+semilla   2, el de más nivel:  1024 102·100201·0·   nivel 7.25, en la posición 124
+  aciertan cada letra del nivel (% de quienes tienen el código): 100 96 99 4 28 98 95 0 96 1 92 94 0
+semilla   3, el de más nivel:  1024 102310·2····3   nivel 7.53, en la posición 148
+  aciertan cada letra del nivel (% de quienes tienen el código): 100 42 65 57 84 98 29 58 29 0 28 6 72
+semilla   4, el de más nivel:  1024 1023·0·2·1···   nivel 5.88, en la posición 49
+  aciertan cada letra del nivel (% de quienes tienen el código): 100 100 100 5 35 80 2 69 29 70 28 1 28
+semilla   5, el de más nivel:  1024 10231···011··   nivel 6.37, en la posición 36
+  aciertan cada letra del nivel (% de quienes tienen el código): 100 97 100 10 9 15 0 0 96 91 98 6 0
+semilla   6, el de más nivel:  1024 1023·002011··   nivel 8, en la posición 74
+  aciertan cada letra del nivel (% de quienes tienen el código): 99 100 19 89 12 88 24 99 88 87 99 12 0
+
+Un punto es una letra que no coincide con la secuencia.
+
+## Evolución (media de las semillas que tienen muestra ese día)
+
+      día        año   semillas  en arranque          N    nivel F      máx F    sin ef.  con sin ef.    fundad.  distancia
+        0          0          6            6        125     0.0551       3.15     0.0698       3.73 %        125     70.3 %
+       30     0.0843          6            6     457.17       4.23       4.89    0.00532      0.233 %       4.33     26.2 %
+       60      0.169          6            0     1763.3       4.51       6.34    0.00304      0.117 %          4     24.5 %
+       90      0.253          6            0     2046.5       4.56       6.38    0.00782      0.196 %       3.83     25.2 %
+      120      0.337          6            0       2048       4.56       6.38    0.00754      0.195 %       3.83     25.2 %
+      150      0.421          6            0     2047.8       4.56       6.38    0.00805      0.195 %       3.83     25.1 %
+      180      0.506          6            0       2048       4.56       6.65    0.00716      0.179 %       3.83     25.1 %
+      210       0.59          6            0     2047.8       4.56       6.65    0.00717      0.179 %       3.83     25.9 %
+      240      0.674          6            0       2048       4.56       6.82    0.00654      0.163 %       3.83     26.1 %
+      270      0.758          6            0     2047.8       4.56       6.98    0.00566      0.146 %       3.83       26 %
+      300      0.843          6            0       2048       4.56       6.82    0.00566      0.146 %       3.83     25.1 %
+      330      0.927          6            0     2047.8       4.56       6.82    0.00654      0.163 %       3.83     25.2 %
+      360       1.01          6            0       2048       4.56       6.82    0.00672      0.171 %       3.83     25.8 %
+      390        1.1          6            0       2048       4.56       6.82    0.00665      0.179 %       3.83       26 %
