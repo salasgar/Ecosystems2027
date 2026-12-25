@@ -963,15 +963,46 @@ $('c-sin-noche').addEventListener('change', () => {
 });
 $('s-periodo').addEventListener('change', dibujarPestana);
 
+const GROSOR_MAX = 15;
+const GROSOR_MAX_NUBE = 40;
+
+function ponerGrosor(valor) {
+  pincel.grosor = Math.min(Number($('r-grosor').max), Math.max(1, Math.round(valor)));
+  $('r-grosor').value = pincel.grosor;
+  $('o-grosor').textContent = pincel.grosor;
+}
+
 $('s-herramienta').addEventListener('change', () => {
-  pincel.poner($('s-herramienta').value);
+  const herramienta = $('s-herramienta').value;
+  pincel.poner(herramienta);
   $('mapa').classList.toggle('dibujando', pincel.dibuja);
+  $('r-grosor').max = herramienta === 'nube' ? GROSOR_MAX_NUBE : GROSOR_MAX;
+  ponerGrosor(pincel.grosor);
+  for (const e of document.querySelectorAll('.solo-discontinua')) e.hidden = herramienta !== 'discontinua';
+  for (const e of document.querySelectorAll('.solo-nube')) e.hidden = herramienta !== 'nube';
 });
 $('r-grosor').addEventListener('input', () => {
-  pincel.grosor = Number($('r-grosor').value);
-  $('o-grosor').textContent = $('r-grosor').value;
+  ponerGrosor(Number($('r-grosor').value));
   guardar('grosor', pincel.grosor);
 });
+
+/** Lee un campo numérico entero acotado; si no vale, vuelve al valor anterior. */
+function mandoEntero(id, clave, propiedad, minimo, maximo, porDefecto) {
+  const campo = $(id);
+  const guardado = Math.round(Number(leer(clave, porDefecto)));
+  pincel[propiedad] = guardado >= minimo && guardado <= maximo ? guardado : porDefecto;
+  campo.value = pincel[propiedad];
+  campo.addEventListener('input', () => {
+    const v = Math.round(Number(campo.value));
+    if (!(v >= minimo && v <= maximo)) return;
+    pincel[propiedad] = v;
+    guardar(clave, v);
+  });
+  campo.addEventListener('change', () => { campo.value = pincel[propiedad]; });
+}
+mandoEntero('i-raya', 'raya', 'raya', 1, 100, 7);
+mandoEntero('i-hueco', 'hueco', 'hueco', 1, 100, 1);
+mandoEntero('i-densidad', 'densidad', 'densidad', 1, 100, 10);
 $('b-quitar-barreras').addEventListener('click', () => trabajador.postMessage({ tipo: 'quitarBarreras' }));
 $('b-exportar-barreras').addEventListener('click', () => {
   if (!mapaBarreras) return;
@@ -1078,9 +1109,8 @@ $('i-parada-anios').value = paradas.anios > 0 ? paradas.anios : '';
 $('c-parada-extincion').checked = Boolean(paradas.extincion);
 enviarParadas();
 const grosorGuardado = Number(leer('grosor', 3));
-pincel.grosor = grosorGuardado >= 1 && grosorGuardado <= 15 ? Math.round(grosorGuardado) : 3;
-$('r-grosor').value = pincel.grosor;
-$('o-grosor').textContent = pincel.grosor;
+pincel.grosor = grosorGuardado >= 1 && grosorGuardado <= GROSOR_MAX_NUBE ? Math.round(grosorGuardado) : 3;
+ponerGrosor(pincel.grosor);
 $('c-mapa-grande').checked = leer('mapaGrande', false) === true;
 $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
 $('c-sin-noche').checked = leer('sinNoche', false) === true;

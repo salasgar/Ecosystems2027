@@ -84,15 +84,20 @@
           <label title="Pinta todo el tablero como de día. Solo cambia el dibujo: la simulación sigue teniendo noches."><input type="checkbox" id="c-sin-noche"> Mapa sin día ni noche</label>
         </div>
         <div class="barreras">
-          <label title="Con «Ninguna», pulsar en el mapa enseña el organismo de la casilla. Con las demás se dibuja con el ratón; en la línea recta, Escape cancela.">Barreras
+          <label title="Con «Ninguna», pulsar en el mapa enseña el organismo de la casilla. Con las demás se dibuja con el ratón; en las líneas, Escape cancela.">Barreras
             <select id="s-herramienta">
               <option value="ninguna">Herramienta: ninguna</option>
               <option value="mano">A mano alzada</option>
               <option value="recta">Línea recta</option>
+              <option value="discontinua">Línea discontinua</option>
+              <option value="nube">Nube de puntos</option>
               <option value="borrar">Borrar</option>
             </select>
           </label>
           <label>Grosor <input type="range" id="r-grosor" min="1" max="15" step="1" value="3"> <output id="o-grosor">3</output></label>
+          <label class="solo-discontinua" hidden>Raya <input type="number" id="i-raya" min="1" max="100" step="1" value="7"></label>
+          <label class="solo-discontinua" hidden>Hueco <input type="number" id="i-hueco" min="1" max="100" step="1" value="1"></label>
+          <label class="solo-nube" hidden title="Porcentaje de casillas del círculo del pincel que se vuelven barrera.">Densidad (%) <input type="number" id="i-densidad" min="1" max="100" step="1" value="10"></label>
           <button id="b-quitar-barreras" type="button" title="Quita todas las barreras. Los organismos no se tocan.">Quitar todas</button>
           <button id="b-exportar-barreras" type="button" title="Descarga barreras.txt, el formato que leen los experimentos.">Exportar barreras</button>
           <button id="b-importar-barreras" type="button">Importar barreras</button>
@@ -207,6 +212,7 @@
           <option value="02-dos-especies">2 · Dos especies</option>
           <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
           <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
+          <option value="05-barreras-geograficas">5 · Barreras geográficas</option>
           <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
         </select>
       </label>

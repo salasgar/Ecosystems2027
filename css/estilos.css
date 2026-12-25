@@ -150,6 +150,8 @@ body {
 }
 
 #mapa.dibujando { cursor: cell; }
+.barreras label[hidden] { display: none; }
+.barreras input[type="number"] { width: 4.5em; }
 
 .rotulo-polo {
   position: absolute;

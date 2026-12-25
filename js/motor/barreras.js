@@ -140,6 +140,70 @@ export function casillasDeLinea(n, m, desde, hasta, grosor = 1) {
 }
 
 /**
+ * Casillas de una línea recta discontinua: las de la recta de `desde` a `hasta`
+ * (como `casillasDeTrazo`) cuya posición a lo largo de la línea, medida desde el
+ * punto inicial, cae en una raya. Cada periodo son `raya` casillas con barrera
+ * seguidas de `hueco` sin ella, y empieza por raya. Las columnas pueden salirse
+ * de 0..n−1 como en `casillasDeTrazo`.
+ */
+export function casillasDeDiscontinua(n, m, desde, hasta, grosor = 1, raya = 7, hueco = 1) {
+  const g = Math.max(1, Math.round(grosor));
+  const r = Math.max(1, Math.round(raya));
+  const h = Math.max(0, Math.round(hueco));
+  const todas = casillasDeTrazo(n, m, [desde, hasta], g);
+  if (h === 0) return todas;
+  let [ax, ay] = desde;
+  let [bx, by] = hasta;
+  if (g > 1 && g % 2 === 0) {
+    ax = Math.floor(ax) + 0.5; ay = Math.floor(ay) + 0.5;
+    bx = Math.floor(bx) + 0.5; by = Math.floor(by) + 0.5;
+  }
+  const ux = bx - ax;
+  const uy = by - ay;
+  const largo = Math.hypot(ux, uy);
+  const periodo = r + h;
+  const salida = [];
+  for (const c of todas) {
+    const fila = Math.floor(c / n);
+    const col0 = c % n;
+    // La casilla puede estar a una vuelta del cilindro de donde se trazó la línea.
+    const centro = (ax + bx) / 2;
+    const k0 = Math.round((centro - col0) / n);
+    let mejor = Infinity;
+    let t = 0;
+    for (let k = k0 - 1; k <= k0 + 1; k++) {
+      const col = col0 + k * n;
+      const d2 = distancia2ASegmento(col, fila, ax, ay, bx, by);
+      if (d2 < mejor) {
+        mejor = d2;
+        t = largo > 0 ? ((col - ax) * ux + (fila - ay) * uy) / largo : 0;
+      }
+    }
+    t = Math.min(largo, Math.max(0, t));
+    if (t % periodo < r - EPS) salida.push(c);
+  }
+  return Int32Array.from(salida);
+}
+
+/**
+ * Casillas de una nube de puntos: dentro del trazo (`casillasDeTrazo`, el grosor
+ * es el diámetro del círculo) cada casilla se sortea una sola vez y entra con
+ * probabilidad `densidad` (en %). `sorteadas` (Uint8Array n·m) recuerda las ya
+ * sorteadas del trazo y se modifica: pásala igual en todas las llamadas de un
+ * mismo trazo. `azar` es una función () => [0, 1); nunca el generador del mundo.
+ */
+export function casillasDeNube(n, m, puntos, grosor, densidad, azar, sorteadas) {
+  const p = Math.min(100, Math.max(0, densidad)) / 100;
+  const salida = [];
+  for (const c of casillasDeTrazo(n, m, puntos, grosor)) {
+    if (sorteadas[c] === 1) continue;
+    sorteadas[c] = 1;
+    if (azar() < p) salida.push(c);
+  }
+  return Int32Array.from(salida);
+}
+
+/**
  * Quita del todo al organismo `i` poniendo en su lugar al último, como hace la
  * compactación del ciclo. No toca la rejilla de la casilla que deja.
  */

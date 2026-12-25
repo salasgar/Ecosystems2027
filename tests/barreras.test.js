@@ -12,7 +12,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import {
   pintarBarreras, casillasDeTrazo, casillasDeLinea, barrerasATexto, leerBarreras,
-  cargarBarrerasTexto, aplicarMapaDeBarreras,
+  cargarBarrerasTexto, aplicarMapaDeBarreras, casillasDeDiscontinua, casillasDeNube,
 } from '../js/motor/barreras.js';
 import { mundoMudo, genes, verificarEstado, instantanea } from './ayudas.js';
 
@@ -527,4 +527,55 @@ test('barreras: con la cadena trófica, guardar y cargar con barreras continúa 
   avanzar(m, 300);
   avanzar(copia, 300);
   assert.deepEqual(instantanea(copia), instantanea(m));
+});
+
+test('discontinua: raya 7 y hueco 1 en horizontal deja un hueco cada ocho casillas y nada fuera de la recta', () => {
+  const c = casillasDeDiscontinua(40, 10, [2, 5], [33, 5], 1, 7, 1);
+  const columnas = Array.from(c).map((i) => i % 40).sort((a, b) => a - b);
+  assert.ok(Array.from(c).every((i) => Math.floor(i / 40) === 5));
+  const esperadas = [];
+  for (let col = 2; col <= 33; col++) if ((col - 2) % 8 < 7) esperadas.push(col);
+  assert.deepEqual(columnas, esperadas);
+  assert.ok(![9, 17, 25].some((h) => columnas.includes(h)));
+});
+
+test('discontinua: con grosor 3 y en diagonal hay huecos de verdad y todo lo que pone está en la recta gruesa', () => {
+  const recta = new Set(casillasDeTrazo(40, 40, [[3, 3], [30, 24]], 3));
+  const d = casillasDeDiscontinua(40, 40, [3, 3], [30, 24], 3, 6, 3);
+  assert.ok(d.length > 0 && d.length < recta.size);
+  assert.ok(Array.from(d).every((i) => recta.has(i)));
+});
+
+test('discontinua: cruza la costura del cilindro y envuelve las columnas', () => {
+  const d = casillasDeDiscontinua(20, 6, [17, 2], [23, 2], 1, 3, 1);
+  const columnas = Array.from(d).map((i) => i % 20).sort((a, b) => a - b);
+  assert.deepEqual(columnas, [1, 2, 3, 17, 18, 19]);
+});
+
+test('nube: densidad cercana a la pedida, sin repetir, dentro del tablero y reproducible', () => {
+  const n = 60; const m = 40;
+  const hacer = (semilla) => {
+    let s = semilla;
+    const azar = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+    return casillasDeNube(n, m, [[30, 20]], 31, 10, azar, new Uint8Array(n * m));
+  };
+  const a = hacer(7);
+  const total = casillasDeTrazo(n, m, [[30, 20]], 31).length;
+  assert.equal(new Set(a).size, a.length);
+  assert.ok(Array.from(a).every((i) => i >= 0 && i < n * m));
+  assert.ok(Math.abs(a.length / total - 0.1) < 0.03, `${a.length}/${total}`);
+  assert.deepEqual(Array.from(hacer(7)), Array.from(a));
+});
+
+test('nube: pasar dos veces por el mismo sitio en un trazo no añade casillas; un trazo nuevo sí', () => {
+  const n = 30; const m = 30;
+  let s = 3;
+  const azar = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  const sorteadas = new Uint8Array(n * m);
+  const primera = casillasDeNube(n, m, [[15, 15]], 9, 30, azar, sorteadas);
+  const segunda = casillasDeNube(n, m, [[15, 15]], 9, 30, azar, sorteadas);
+  assert.ok(primera.length > 0);
+  assert.equal(segunda.length, 0);
+  const otro = casillasDeNube(n, m, [[15, 15]], 9, 30, azar, new Uint8Array(n * m));
+  assert.ok(otro.length > 0);
 });
