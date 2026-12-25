@@ -28,6 +28,8 @@ export const ESCALAS = {
   testigoUmbral: { nombre: 'Testigo del umbral', min: 30, max: 3000, log: true, paleta: 'secuencial' },
   testigoReserva: { nombre: 'Testigo de la reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
   fidelidad: { nombre: 'Fidelidad al rumbo (herederos)', min: 0, max: 1, log: false, paleta: 'secuencial' },
+  distCria: { nombre: 'Distancia de nacimiento', min: 1, max: 100, log: true, paleta: 'secuencial' },
+  testigoDistCria: { nombre: 'Testigo de la distancia de nacimiento', min: 1, max: 100, log: true, paleta: 'secuencial' },
   testigoFidelidad: { nombre: 'Testigo de la fidelidad (herederos)', min: 0, max: 1, log: false, paleta: 'secuencial' },
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
   // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.

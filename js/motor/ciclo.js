@@ -34,10 +34,15 @@ import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma } from './cromosoma.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
+import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
+
+/** Las 65 536 direcciones en que puede nacer una cría con distancia heredable. */
+const TABLA_SENO = Float64Array.from({ length: 65536 }, (_, k) => Math.sin((DOS_PI * k) / 65536));
+const TABLA_COSENO = Float64Array.from({ length: 65536 }, (_, k) => Math.cos((DOS_PI * k) / 65536));
 
 // Dos normales exactas (Box–Muller) para las mutaciones; quedan en Z[0] y Z[1].
 const Z = new Float64Array(2);
@@ -89,6 +94,7 @@ export function avanzar(mundo, nCiclos) {
   // Ataque, fotosíntesis y defensa (experimento 6).
   const { ataque, fotosintesis, defensa, parentesco, umbralParentesco } = mundo;
   const { ataque2, defensa2, neutra, preferenciaAtaque1 } = mundo;
+  const { distCria, testigoDistCria } = mundo;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
@@ -109,6 +115,8 @@ export function avanzar(mundo, nCiclos) {
   const { df: vecDf, dc: vecDc, total: nVecinas } = vecindad(p.radioCria);
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
+  // Distancia de nacimiento heredable: apagada, no se gasta azar.
+  const distHeredable = conDistanciaHeredable(p);
   const sigmaFid = p.sigmaFidelidad;
   // Un testigo por gen (testigos = cinco). Con «uno», ninguna de las ramas `cinco`
   // se ejecuta ni se gasta azar, y los costes de los testigos valen 0.
@@ -588,6 +596,30 @@ export function avanzar(mundo, nCiclos) {
               }
               if (destino < 0) cSemPerdidas += dada;
             }
+          } else if (distHeredable) {
+            // La cría cae a la distancia del gen, en una dirección al azar.
+            if (E >= dada + coste + costeT) {
+              const d = distCria[i];
+              // La dirección sale de una tabla: se intenta en cada ciclo, casi siempre
+              // contra una casilla ocupada, y calcular seno y coseno cada vez pesa.
+              tt = (((ra + rb) | 0) + rd) | 0;
+              rd = (rd + 1) | 0;
+              ra = rb ^ (rb >>> 9);
+              rb = (rc + (rc << 3)) | 0;
+              rc = (rc << 21) | (rc >>> 11);
+              rc = (rc + tt) | 0;
+              const ang = tt >>> 16;
+              sy = y[i] + d * TABLA_SENO[ang];
+              hf = Math.floor(sy + 0.5);
+              if (hf >= 0 && hf < m) {
+                sx = x[i] + d * TABLA_COSENO[ang];
+                if (sx < -0.5 || sx >= n - 0.5) sx -= n * Math.floor((sx + 0.5) / n);
+                hc = Math.floor(sx + 0.5);
+                if (hc >= n) { hc = 0; sx -= n; }
+                const de = hf * n + hc;
+                if (rej[de] < 0) destino = de; // ocupada también si cae en la suya
+              }
+            }
           } else if (E >= dada + coste + costeT) {
             // Se sondea una casilla al azar del cuadrado de radio R.
             tt = (((ra + rb) | 0) + rd) | 0;
@@ -659,9 +691,21 @@ export function avanzar(mundo, nCiclos) {
                     if (hGiro < 0) hGiro = 0;
                   }
                 }
+                let hDistCria = 0;
+                let hTDistCria = 0;
+                if (distHeredable) {
+                  dosNormales(est);
+                  // Por debajo de 1 rebota (en escala logarítmica).
+                  hDistCria = distCria[i] * Math.exp(sigmaLog * Z[0]);
+                  if (hDistCria < 1) hDistCria = 1 / hDistCria;
+                  hTDistCria = testigoDistCria[i] * Math.exp(sigmaLog * Z[1]);
+                  if (hTDistCria < 1) hTDistCria = 1 / hTDistCria;
+                }
                 const hE = dada > hC ? hC : dada;
-                const hx = semilla ? sx : hc + entero32(est) / DOS32 - 0.5;
-                const hy = semilla ? sy : hf + entero32(est) / DOS32 - 0.5;
+                // Con distancia (semilla o gen), nace en el punto al que se ha lanzado.
+                const lanzada = semilla || distHeredable;
+                const hx = lanzada ? sx : hc + entero32(est) / DOS32 - 0.5;
+                const hy = lanzada ? sy : hf + entero32(est) / DOS32 - 0.5;
                 const hCandidato = t + geometrica(est, p8);
                 // La cría es de la especie del progenitor. Con rumbo: el suyo se
                 // sortea. Heredero: su fidelidad (la del progenitor, mutada, rebotando
@@ -733,6 +777,8 @@ export function avanzar(mundo, nCiclos) {
                 nivel[j] = nv;
                 fuerza[j] = hFuerza;
                 distSemilla[j] = hDist;
+                distCria[j] = hDistCria;
+                testigoDistCria[j] = hTDistCria;
                 tramo[j] = hTramo;
                 finTramo[j] = t + hTramo;
                 giro[j] = hGiro;
@@ -775,6 +821,7 @@ export function avanzar(mundo, nCiclos) {
         especie[hueco] = especie[u]; rumbo[hueco] = rumbo[u];
         pasoX[hueco] = pasoX[u]; pasoY[hueco] = pasoY[u]; fidelidad[hueco] = fidelidad[u];
         nivel[hueco] = nivel[u]; fuerza[hueco] = fuerza[u]; distSemilla[hueco] = distSemilla[u];
+        distCria[hueco] = distCria[u]; testigoDistCria[hueco] = testigoDistCria[u];
         tramo[hueco] = tramo[u]; finTramo[hueco] = finTramo[u]; giro[hueco] = giro[u];
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
