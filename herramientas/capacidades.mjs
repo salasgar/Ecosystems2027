@@ -12,7 +12,7 @@
 // Ejemplo: node herramientas/capacidades.mjs --parametros experimentos/06-ataque-fotosintesis-defensa/parametros.json
 //
 // Con las opciones añadidas después (combate al azar, dos tipos de ataque, característica sin
-// efecto, luz que cambia con los años) el informe lleva apartados de más; sin ellas sale igual
+// efecto, luz que cambia con los años, freno del tamaño) el informe lleva apartados de más; sin ellas sale igual
 // que antes, letra a letra.
 //
 // Por la salida de errores va el seguimiento (una línea por semilla y año); por
@@ -50,6 +50,7 @@ const AMPLITUD_EQUILIBRIO_N = 0.10; // desviación típica / media de N (la pobl
 
 // Opciones añadidas después: sus parámetros van en una línea aparte de la cabecera.
 const CLAVES_AMPLIACION = ['combate', 'tiposAtaque', 'eleccionAtaque', 'probAtaque1', 'sigmaProbAtaque1', 'caracteristicaNeutra'];
+const CLAVE_FRENO = 'costeReserva'; // el freno del tamaño, también en línea aparte y solo si está encendido
 const TRAMOS_EVOLUCION = 20; // filas de la tabla «Evolución con la luz»
 
 // Tramos del histograma del umbral de parentesco: [desde, hasta) (el último incluye el 33).
@@ -341,6 +342,7 @@ if (!isMainThread) {
   const conNeutra = p.caracteristicaNeutra === 'si';
   const alAzar = p.combate === 'azar';
   const luzCambia = p.aniosCambioLuz > 0;
+  const conFreno = p.capacidades === 'proporcionales' && p.costeReserva > 0;
   const ampliado = dosTipos || conNeutra || alAzar || luzCambia; // alguna de las opciones añadidas después
 
   const muestras = new Map(semillas.map((s) => [s, []]));
@@ -396,6 +398,11 @@ if (!isMainThread) {
       comestibles: media(col((m) => m.comestibles)),
       umbral: media(col((m) => m.umbral)),
       perdonados: sumar('encuentros') > 0 ? sumar('perdonados') / sumar('encuentros') : NaN,
+      // Tamaño: reserva media en la ventana y en la ventana anterior, de la misma duración.
+      energia: media(col((m) => m.energia)), sdEnergia: desviacion(col((m) => m.energia)),
+      energiaAntes: media(ms.filter((m) => m.dia > desde - aniosMedia * diasPorAnio && m.dia <= desde && m.N > 0).map((m) => m.energia)),
+      energiaMax: ms.reduce((a, m) => (m.N > 0 && m.energia > a ? m.energia : a), 0),
+      capMediana: media(col((m) => m.capMediana)), vel: media(col((m) => m.vel)),
       // Opciones añadidas:
       A2: media(col((m) => m.mediaA2)), sdA2: desviacion(col((m) => m.mediaA2)),
       D2: media(col((m) => m.mediaD2)), sdD2: desviacion(col((m) => m.mediaD2)),
@@ -412,8 +419,9 @@ if (!isMainThread) {
 
   console.log(`# Experimento 6: ataque, fotosíntesis y defensa`);
   console.log(`# capacidades=${p.capacidades} parentesco=${p.parentesco} ganancia=${p.ganancia} mortalidad=${p.mortalidad}`);
-  const claves = DEFINICIONES.filter((d) => d.grupo === 'capacidades' && !['capacidades', 'parentesco', ...CLAVES_AMPLIACION].includes(d.clave)).map((d) => d.clave);
+  const claves = DEFINICIONES.filter((d) => d.grupo === 'capacidades' && !['capacidades', 'parentesco', CLAVE_FRENO, ...CLAVES_AMPLIACION].includes(d.clave)).map((d) => d.clave);
   console.log(`# ${claves.map((c) => `${c}=${p[c]}`).join(' ')}`);
+  if (conFreno) console.log(`# freno del tamaño: ${CLAVE_FRENO}=${p.costeReserva}`);
   if (ampliado) {
     console.log(`# ${CLAVES_AMPLIACION.map((c) => `${c}=${p[c]}`).join(' ')}`);
     console.log(`# luz: aniosCambioLuz=${p.aniosCambioLuz} inicioCambioLuz=${p.inicioCambioLuz} gananciaFinal=${p.gananciaFinal}`);
@@ -441,6 +449,17 @@ if (!isMainThread) {
   console.log(fila(['semilla', 'A', 'F', 'D', ...TIPOS], anchos));
   for (const r of resultados) {
     console.log(fila([r.s, masMenos(r.A, r.sdA), masMenos(r.F, r.sdF), masMenos(r.D, r.sdD), ...r.tipos.map((t) => porcentaje(t, 3))], anchos));
+  }
+
+  if (conFreno) {
+    console.log(`\n## Tamaño (reserva media de la población)`);
+    console.log(`(años finales = los últimos ${aniosMedia}, con su desviación temporal; antes = los ${aniosMedia} anteriores; cambio = de «antes» a «finales»;`);
+    console.log(' máxima = la mayor reserva media de todas las muestras; capacidad = media de las medianas; velocidad = media)');
+    anchos = [7, 16, 10, 10, 10, 12, 12];
+    console.log(fila(['semilla', 'años finales', 'antes', 'cambio', 'máxima', 'capacidad', 'velocidad'], anchos));
+    for (const r of resultados) {
+      console.log(fila([r.s, masMenos(r.energia, r.sdEnergia), f(r.energiaAntes), porcentaje(r.energia / r.energiaAntes - 1), f(r.energiaMax), f(r.capMediana), f(r.vel)], anchos));
+    }
   }
 
   if (dosTipos || conNeutra) {

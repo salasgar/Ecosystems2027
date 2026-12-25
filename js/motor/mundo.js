@@ -90,8 +90,9 @@ export function contabilidadVacia() {
     pasos: 0,            // pasos de organismo (organismos × ciclos)
     ingreso: 0,          // energía realmente almacenada
     desperdicio: 0,      // luz que no cupo por el tope de capacidad
-    gastoFijo: 0,        // mantenimiento + capacidad
+    gastoFijo: 0,        // mantenimiento + capacidad + tamaño de la reserva
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
+    gastoReserva: 0,     // la parte del gasto fijo debida al tamaño de la reserva (costeReserva)
     movimiento: 0,       // coste de los saltos
     testigos: 0,         // lo que cuestan los genes testigo (capacidad, salto y cría); 0 si son gratis
     reproduccion: 0,     // coste de reproducirse (sin contar lo que recibe la cría)
