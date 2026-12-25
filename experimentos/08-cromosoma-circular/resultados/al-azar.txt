@@ -1,0 +1,12 @@
+# cromosoma de 150 letras; secuencia de la fotosíntesis 10241023100201103; capacidad 500
+# el código sale en una posición dada con probabilidad 0.00024: lo trae el 3.54 % de los cromosomas al azar
+# nivel medio de un gen con el código y las demás letras al azar: 1.82
+
+     luz  nivel necesario  % de los que traen el código   cromosomas al azar: 1 de cada
+      20      más de 1.41                          61 %                             46
+      10      más de 2.83                        13.8 %                            202
+       6      más de 4.71                       0.835 %                           3330
+       4      más de 7.07                      0.0279 %                         99.600
+       3      más de 9.43                     0.00168 %                      1.650.000
+     2.4      más de 11.8                   0.0000809 %                     34.300.000
+     2.1      más de 13.5                  0.00000269 %                  1.030.000.000

@@ -1,0 +1,97 @@
+<!-- Descripción del experimento 8 que enseña la app debajo de las gráficas.
+     Las rutas son relativas a esta carpeta. Imágenes: herramientas/capturas.mjs y
+     herramientas/graficas-cromosoma.mjs. -->
+<h3>8 · Cromosoma circular</h3>
+<p class="pregunta">Cada organismo lleva un cromosoma de 150 letras sorteadas al azar, y solo vive de la luz si en él aparece, casi entera, una secuencia concreta. Casi ninguno la tiene. Si sembramos cromosomas al azar una y otra vez, ¿se enciende la vida sola?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Un mundo sin días ni estaciones:</strong> un tablero de 128 × 64 casillas con la misma luz en todas partes y a todas horas. Los organismos no se mueven; se reproducen en una casilla vecina libre.</li>
+    <li><strong>Un cromosoma de letras:</strong> 150 letras (0, 1, 2, 3 y 4) puestas en círculo. Es lo único que se hereda.</li>
+    <li><strong>Un gen:</strong> si en el cromosoma aparece el código <code>1024</code>, el organismo hace la fotosíntesis, y la hace mejor cuanto más se parezcan las 13 letras siguientes a una secuencia fija. El nivel va de 0 a 14.</li>
+    <li><strong>Para vivir hace falta un nivel de más de 7.</strong> Lo tiene 1 cromosoma al azar de cada 100 000.</li>
+    <li><strong>Siembra continua:</strong> se empieza con 500 organismos al azar. Cada día se repone hasta 500 con más organismos al azar y otros tantos clones de los que siguen vivos, hasta que la población se mantiene sola un mes seguido.</li>
+    <li><strong>Lo que sale: se enciende.</strong> Al cabo de unas semanas o unos meses aparece un organismo que cubre gastos, cría y llena el tablero. Han hecho falta unos 6 500 organismos, quince veces menos que sorteando hasta acertar. Sin herencia no se enciende nunca.</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="imagenes/como-se-lee.svg" alt="La secuencia de la fotosíntesis, 1024 seguida de 13 letras, comparada con un trozo de cromosoma que falla dos letras: el código vale 1 punto, los dos primeros aciertos 1 cada uno, los cuatro siguientes medio y los cinco últimos un cuarto; en total 6,25 de 14" width="640" height="262">
+  <figcaption>Cómo se lee el nivel. El código vale 1 punto; cada letra acertada suma, y cada fallo deja en la mitad lo que valen las siguientes.</figcaption>
+</figure>
+
+<h4>Las reglas</h4>
+<p>Lo básico es lo de los experimentos anteriores: gasto fijo por ciclo, muerte al azar más probable cuantos más vecinos, reproducción en una casilla vecina libre cuando se junta energía. Lo nuevo:</p>
+<ul>
+  <li><strong>Las letras.</strong> Cuando se sortea una letra sale un 0 el 40 % de las veces, un 1 el 30 %, un 2 el 20 %, un 3 el 9 % y un 4 el 1 %. El código <code>1024</code> lleva un 4, así que es raro: lo trae el 3,5 % de los cromosomas al azar.</li>
+  <li><strong>El nivel.</strong> El cromosoma se lee dando la vuelta, empezando en cada posición. Donde está el código, se comparan las 13 letras siguientes con <code>1023100201103</code>, como en el dibujo. Sin el código, el nivel es 0; con las 17 letras, 14. Si el código está varias veces, cuenta la mejor.</li>
+  <li><strong>La luz.</strong> Un organismo de nivel 14 aprovecha toda la luz que le toca; uno de nivel 7, la mitad. Con la luz de este experimento (4), solo cubre gastos quien tiene más de 7,07.</li>
+  <li><strong>La herencia.</strong> La cría lleva el cromosoma de su progenitor, y cada letra tiene una probabilidad de 0,002 de sortearse otra vez: cambia una letra cada cuatro o cinco nacimientos.</li>
+  <li><strong>Los clones.</strong> Son copias de organismos vivos, con sus mutaciones, que entran en una casilla libre al azar. Quien tiene algo de fotosíntesis tarda más en morir de hambre, sigue vivo más días y se le copia más veces. Es selección antes de que nadie haya criado.</li>
+  <li><strong>Una capacidad que no sirve para nada,</strong> con otra secuencia igual de probable (<code>4012</code> y otras 13 letras). Es la vara de medir: si la fotosíntesis sube y ella no, es selección.</li>
+</ul>
+
+<h4>Así se ve</h4>
+<p>El mapa pinta cada organismo más verde cuanto más nivel de fotosíntesis tiene; en negro, los que no tienen el código. Las capturas son de la semilla de la app.</p>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="imagenes/mapa-rgb-0_1.png" alt="Mapa el día 35: unos 500 puntos sueltos, negros y verde oscuro, sobre un tablero casi vacío" width="512" height="256">
+    <figcaption>Día 35: organismos al azar y clones, que mueren de hambre en pocos días. Los verde oscuro tienen el código, pero no el nivel.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-rgb-0_23.png" alt="Mapa el día 82: unas treinta manchas verdes repartidas por el tablero" width="512" height="256">
+    <figcaption>Día 82: ya hay un linaje que cubre gastos. Sus clones habían caído por todo el tablero, y cada uno es ahora una mancha que crece.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-rgb-0_3.png" alt="Mapa el día 107: las manchas verdes se han juntado y ocupan casi todo el tablero" width="512" height="256">
+    <figcaption>Día 107: las manchas se juntan. Ya no se repone a nadie.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-rgb-2.png" alt="Mapa el año 2: tablero lleno de un verde casi uniforme" width="512" height="256">
+    <figcaption>Año 2: 8192 organismos en 8192 casillas, todos descendientes del mismo organismo al azar.</figcaption>
+  </figure>
+</div>
+
+<h4>Qué se ha encontrado</h4>
+<p>Casi todo se ha simulado en un tablero de 64 × 32, con seis semillas. La luz decide el nivel que hace falta para vivir: con más luz basta un nivel bajo, que muchos cromosomas al azar tienen; con menos, hace falta casi la secuencia entera.</p>
+<ol>
+  <li><strong>La vida se enciende sola.</strong> Con luz 4, en las seis semillas, y también en las cuatro del tablero grande. La población dura después 40 años sin que se siembre nada.</li>
+  <li><strong>Cuanto más difícil, más se nota la selección.</strong> Con luz 4 vale 1 cromosoma al azar de cada 100 000, y se enciende tras crear unos 6 500 organismos. Con luz 2,4 vale 1 de cada 34 millones, y bastan 45 000. Con luz 2,1 hacen falta las 17 letras exactas (1 de cada 1 000 millones): se enciende en tres de las seis semillas, con unos 100 000 organismos.</li>
+</ol>
+<figure>
+  <img src="imagenes/creados-por-luz.svg" alt="Puntos en escala logarítmica: con luz 20, 10 y 6, los organismos creados hasta el primer nacimiento son más o menos los que harían falta al azar; con luz 4, 3, 2,4 y 2,1 la línea del azar sube de cien mil a mil millones, y los puntos de la simulación se quedan entre cinco mil y trescientos mil" width="640" height="380">
+  <figcaption>Organismos que hubo que crear hasta que nació el primero, frente a los cromosomas que habría que sortear para dar con uno que valga.</figcaption>
+</figure>
+<ol start="3">
+  <li><strong>Hace falta herencia.</strong> Si la cría recibe un cromosoma al azar en vez del de su progenitor, con luz 6 o menos no se enciende en ninguna semilla en 20 años. Con mucha luz sí queda una población, porque salen muchos cromosomas válidos por azar, pero no mejora.</li>
+  <li><strong>Los clones no son imprescindibles, pero ahorran diez veces.</strong> Sin ellos también se enciende con luz 4, con unos 65 000 organismos: los que corresponden a esperar a que salga el cromosoma bueno. Con ellos, el linaje que acaba criando pasa antes unos nueve meses sin criar, mejorando letra a letra mientras la clonación lo mantiene.</li>
+  <li><strong>Todos descienden de un solo organismo al azar</strong> cuando la luz es poca.</li>
+  <li><strong>Lo que no sirve no se selecciona.</strong> La capacidad sin efecto solo aparece en la población cuando la traía ese primer organismo (una semilla de 39), y su nivel no sube.</li>
+  <li><strong>Con el tablero lleno la mejora se para, salvo que haya recambio.</strong> Con la mortalidad de la base, el nivel medio se queda en 9 durante 40 años. Con diez veces más muertes al azar sigue subiendo, hasta 11,5, y aparece la secuencia entera.</li>
+</ol>
+<figure>
+  <img src="imagenes/nivel-por-anios.svg" alt="Líneas a lo largo de 40 años: con la mortalidad de la base el nivel medio se queda plano en 9,1; con diez veces más mortalidad sube de 8 a 11,5" width="640" height="320">
+  <figcaption>Nivel medio de fotosíntesis a lo largo de 40 años, con luz 4.</figcaption>
+</figure>
+<ol start="8">
+  <li><strong>El gen se conserva y el resto del cromosoma cambia.</strong> A los 40 años, con más mortalidad, dos organismos cualesquiera se diferencian en el 44 % de sus letras, pero casi todos tienen iguales las primeras letras del gen, que son las que más puntos dan.</li>
+  <li><strong>No depende de la secuencia elegida ni de la tasa de mutación.</strong> Se enciende igual con otras seis secuencias sorteadas y con mutaciones de la cuarta parte a quince veces la de la base; con más mutación, antes.</li>
+</ol>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>Al cargar el experimento, el mapa pasa solo a «Color: Ataque, fotosíntesis y defensa (RGB)». Aquí no hay ataque ni defensa: solo se ve el verde.</li>
+  <li>Bajo el número de organismos, un aviso dice que el arranque está reponiendo; cuando la población se mantiene sola, dice el día en que acabó. Con la semilla de la app es hacia el día 100; con otras puede tardar bastante más.</li>
+  <li>Al pulsar en un organismo se ven su nivel, de qué organismo al azar desciende y su cromosoma entero. Se puede buscar en él el <code>1024</code>.</li>
+  <li>La pestaña «Capacidades» enseña la fotosíntesis media en una escala de 0 a 100 (100 es el nivel 14) y la de la capacidad sin efecto.</li>
+  <li>En el grupo «Cromosoma circular» del panel: «Herencia del cromosoma: No (control)» es el control sin herencia, y «Arranque: clonar a los vivos: No», la siembra solo al azar. Con «Energía por ciclo de luz» se cambia lo difícil que es vivir: prueba 10 (fácil) y 2,4 (muy difícil).</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li><strong>Por qué se para la mejora con el tablero lleno.</strong> Lo más probable es que, cuando todos tienen la reserva llena, tener más nivel apenas dé ventaja. No está medido.</li>
+  <li><strong>Si de aquí pueden salir formas de vida distintas.</strong> Con una sola capacidad útil, no: todos acaban siendo la misma planta. Falta añadir más capacidades al cromosoma (moverse, atacar, defenderse) y las otras maneras de leerlo que propone la idea original.</li>
+</ul>
+
+<p class="pie-desc">Todas las reglas, los parámetros nuevos, las decisiones y las órdenes para repetirlo: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/08-cromosoma-circular/EXPERIMENTO.md">ficha del experimento 8</a>.</p>

@@ -11,13 +11,15 @@ Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
 
 ## Las ideas, por característica
 
-Estado a 2026-12-25. Las características son las once de [FILOSOFIA.md](../FILOSOFIA.md), que
+Estado a 2026-12-25. Las características son las numeradas en [FILOSOFIA.md](../FILOSOFIA.md), que
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
 **1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
+
+- Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (ser raro protege).
 
 **2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada.
 
@@ -31,17 +33,17 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** Casi nada: el experimento 6 se siembra con repartos al azar, y arrancar exige más luz que mantenerse (hallazgo 6.5). Pero los genomas son unas pocas cifras, no algo que pueda ser incoherente.
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
 
-- Ideas: [Código genético multifunción](#código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
-- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros).
+- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
 **7. Reproducción sexual.** Nada: el motor no tiene sexos ni genes con alelos.
 
-- Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#código-genético-multifunción) (recombinación y rechazo de pareja).
+- Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
 **8. Ritmo de la evolución.** Nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
 
@@ -49,7 +51,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 **9. Ciclo vital.** Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases.
 
-- Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
+- Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
 **10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21) y desaparece sin estaciones (hallazgo 22).
 
@@ -59,7 +61,11 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**Fuera de las once.**
+**12. Callejones evolutivos sin salida.** Nada medido. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
+
+- Ideas: [Callejones evolutivos sin salida](#callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
+
+**Fuera de las numeradas.**
 
 - Comportamiento: [Cinemática: aceleración y rozamiento](#cinemática-aceleración-y-rozamiento) (las técnicas de caza y de huida) y los sistemas de decisión de [Herramientas de análisis](#herramientas-de-análisis).
 - Tamaño y forma del cuerpo: [Tamaño, superficie y volumen](#tamaño-superficie-y-volumen). Tiene relación con la carrera de tamaño del experimento 6 (hallazgo 6.10).
@@ -168,6 +174,228 @@ Notas de Claude:
   estado es comido por el siguiente, como en piedra, papel o tijera) y el de Greenberg-Hastings
   (reposo, excitado y refractario). Los dos dan ondas y espirales parecidas a las de presa y
   depredador.
+
+### Parásitos con un hospedador modelo
+
+**Característica:** 1 y 6 (y la D, coevolución sin fin, de
+[FILOSOFIA.md](../FILOSOFIA.md#d-coevolución-sin-fin)).
+
+*Idea de Juan Luis, del 2026-12-25 (literal).*
+
+> Un tipo de organismos que solamente pueden vivir dentro de otros. Cada parásito deberá
+> especializarse en parasitar a un tipo muy concreto de organismo. Es decir: tendrá un genoma modelo
+> aparte de su propio genoma y, si encuentra otro organismo cerca que se diferencie de su genoma
+> modelo menos de cierto umbral, podrá infectarlo. Su genoma modelo irá mutando, como cualquier otro
+> conjunto de genes. Los genes del propio parásito son, por un lado, el modelo de organismo que puede
+> infectar y, por el otro, sus propios genes, que dirán, entre otras cosas, cuánta energía le robará a
+> su hospedador en cada ciclo (o qué porcentaje de su energía le robará). Un parásito que robe tanta
+> energía que termine matando pronto a su hospedador es un parásito que morirá sin descendencia. Si
+> roba demasiada poca energía, tardará mucho tiempo en reproducirse y se arriesgará por tanto a que su
+> hospedador muera antes de que el parásito se pueda reproducir.
+
+Notas de Claude:
+
+- **Preguntas que salen de la idea.** ¿Se queda el robo en un valor intermedio, y en cuál según la
+  mortalidad de los hospedadores? ¿Se reparten los parásitos en grupos, cada uno con su
+  hospedador? ¿Se diversifican los hospedadores para escapar?
+- **Por qué puede dar biodiversidad (hipótesis).** Los parásitos persiguen al tipo de hospedador
+  más abundante, así que ser raro protege. Eso premia ser distinto de los vecinos aunque todas las
+  casillas sean iguales, que es lo que ha faltado en los experimentos 6 y 8. También haría falta
+  para probar la ventaja del sexo frente a los parásitos (ver
+  [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual)).
+- **Sobre qué genoma.** En el cromosoma del experimento 8 la distancia genética ya está definida: la
+  fracción de letras distintas, que entre dos cromosomas al azar es del 70 %. El umbral tiene que
+  quedar bastante por debajo, o el parásito infecta a cualquiera. Además, las letras que no sirven
+  para nada pasarían a servir para despistar a los parásitos.
+- **Cómo se siembran.** Un modelo sorteado al azar no se parece a nadie. Lo más sencillo es que el
+  primer modelo sea una copia del genoma de un hospedador vivo.
+- **Por decidir:** si la cría del parásito se queda en el mismo hospedador o salta a un vecino; si
+  caben varios parásitos en un hospedador (compiten entre ellos, y eso premia robar más); si pasan
+  a las crías del hospedador; y si se roba una cantidad fija o un porcentaje.
+- **Controles.** Parásitos con un umbral que deje infectar a todos (sin especialización) y el mismo
+  mundo sin parásitos.
+
+🔗 La nota de 2009 de
+[Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies)
+tenía otra manera de especializarse: «llaves» del parásito que encajan en «puertas» del hospedador.
+El genoma modelo recuerda al «modelo ideal de belleza» de [Atracción sexual](#atracción-sexual): en
+los dos casos se compara a otro organismo con un modelo heredado, con una tolerancia.
+
+### Callejones evolutivos sin salida
+
+**Característica:** 12. La idea general está en
+[FILOSOFIA.md](../FILOSOFIA.md#12-callejones-evolutivos-sin-salida).
+
+*Idea de Juan Luis, del 2026-12-25.*
+
+**La hipótesis, en el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) (cromosoma circular).** Si
+un organismo desarrolla el gen de la fotosíntesis muy cerca de otro gen importante, le será difícil
+llegar a una gran capacidad fotosintética, porque machacaría el otro gen. A cambio, tendrá espacio de
+sobra para capacidades que no tendrán los que lo hayan desarrollado más lejos del gen siguiente. Para
+conseguir más fotosíntesis tendrá que duplicar el gen en otro lugar del cromosoma. Duplicarlo quiere
+decir que la copia vaya apareciendo poco a poco, por mutación y selección natural; copiar un trozo de
+golpe sería otra forma de mutación (variante e, abajo).
+
+Notas de Claude, **en qué experimentos puede pasar:**
+
+- **Experimento 8: sí.** Cada capacidad entera ocupa 17 letras, así que dos códigos que empiecen a
+  menos de 17 se estorban, salvo en las letras en que coincidan. Hoy la segunda copia puede ir
+  apareciendo letra a letra, pero la selección no la ayuda: como solo cuenta la copia de más nivel, no
+  da ninguna ventaja hasta superar a la primera. Las variantes [d, e y f](#variantes-del-cromosoma-circular)
+  son tres maneras de abrir la salida.
+- **Experimento 17 (rutas metabólicas al azar), en diseño: puede ser.** Una de sus preguntas es ya si
+  ejecuciones distintas llegan al mismo subconjunto de rutas, y si es el mejor o el primero que
+  encontraron.
+- **Experimentos 1 a 4 y 6: no se espera.** Los genes son unas pocas cifras que suben y bajan poco a
+  poco, y se puede deshacer lo andado. Sirven de comparación.
+
+**Cómo medirlo en el 8:**
+
+1. ¿Se queda más baja la fotosíntesis cuanto más cerca tiene el gen siguiente? Se mira la distancia
+   al principio y el nivel al final, linaje a linaje.
+2. ¿Acaban en sitios distintos poblaciones que viven en el mismo mundo y solo se diferencian en su
+   historia? ¿Se acercan con el tiempo?
+3. Lo mismo con cada salida: solo cuenta la mejor copia (como hoy), las copias se suman, se copian
+   trozos y hay recombinación. Las que de verdad sean salidas tienen que reducir las diferencias.
+
+### Variantes del cromosoma circular
+
+**Característica:** 1 y 12 (y, por partes, la 6, la 7 y la D de [FILOSOFIA.md](../FILOSOFIA.md)).
+
+*Ideas de Juan Luis, del 2026-12-25 (literales). Son variantes del
+[experimento 8](08-cromosoma-circular/EXPERIMENTO.md).*
+
+#### a) Varios códigos para la misma capacidad
+
+> Puede haber varios códigos diferentes que signifiquen "fotosíntesis". Pueden ser completamente
+> equivalentes entre sí o pueden ser fotosíntesis con características diferentes (como la fotosíntesis
+> C3 y la fotosíntesis C4). Y lo mismo para el resto de características.
+
+Notas de Claude:
+
+- **Equivalentes.** El código que lleva cada linaje sería una marca de su historia que no da
+  ventaja ni desventaja: sirve para medir los
+  [callejones evolutivos](#callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
+  la fotosíntesis salga por azar, y hay que tenerlo en cuenta al comparar con lo ya hecho.
+- **Con características diferentes.** Para que convivan, cada una tiene que ser la mejor en algún
+  sitio o en alguna época. Las plantas C4 rinden más con calor y mucha luz, y su fotosíntesis gasta
+  más energía. El motor ya tiene latitud y estaciones, que harían ese papel. En el tablero uniforme
+  del 8 lo esperable es que gane una sola.
+- La nota «Código genético multifunción» ya traía dos fotosíntesis, F1 y F2, y fotosíntesis con
+  distinta temperatura óptima.
+
+#### b) Atacantes con la secuencia de su víctima
+
+> Puede haber un código que dé la capacidad de atacar a otros individuos. Pero, para tener éxito en el
+> ataque, justo a continuación de ese código debe aparecer una secuencia que coincida con algún trozo
+> del genoma de la víctima. Cuanta más coincidencia con su genoma haya, más probabilidad de éxito
+> tendrá la caza. Pero el atacante no podrá aprovechar esa secuencia como gen propio. Esa parte del
+> genoma se anulará para sí mismo y solamente le servirá para atacar a los organismos que posean esa
+> secuencia. Un atacante que esté muy especializado en alimentarse de cierto tipo de organismo tendrá
+> poco espacio en su genoma para desarrollar otras capacidades.
+
+Notas de Claude:
+
+- **Qué cambia respecto al ataque que ya tiene el 8.** Allí el nivel de ataque se compara con el de
+  defensa, y una defensa alta sirve contra todos. Aquí no hay defensa que valga contra todos: la
+  víctima escapa cambiando sus letras. Es una carrera que puede no acabar nunca (la D de FILOSOFIA).
+- **Contra qué conviene apuntar (hipótesis).** Contra un gen imprescindible, como el de la
+  fotosíntesis, porque la víctima no puede cambiarlo sin perderlo. Con los códigos equivalentes de
+  la variante a sí podría: las dos variantes se refuerzan.
+- **Hay que contar letras acertadas, no el porcentaje.** Una secuencia corta aparece por casualidad
+  en casi cualquiera: una de 4 letras al azar está entera en el 57 % de los cromosomas al azar de
+  150 letras, y una de 8, en el 0,7 % (sorteando 1500 parejas). Si la probabilidad de éxito
+  crece con el número de letras acertadas, la secuencia corta es la del generalista (sirve contra
+  muchos y caza poco) y la larga, la del especialista. Es la pregunta del experimento 16.
+- **El canibalismo (decidido con Juan Luis, 2026-12-25).** El atacante lleva escrita la secuencia de
+  su víctima, y sus parientes también. Si esa parte contara cuando lo atacan a él, cada cazador sería
+  la presa perfecta de sus propios hermanos. Por eso la parte anulada no cuenta tampoco cuando el
+  organismo es la víctima.
+- **Por decidir:** dónde acaba la secuencia, que es la parte que se anula.
+
+#### c) Atacantes con el código y la secuencia en direcciones opuestas
+
+> Igual que en el apartado anterior (el apartado b), pero de la siguiente manera: el código que sirve
+> de clave para marcar la secuencia que se debe parecer al genoma de la víctima se lee en una dirección
+> y la secuencia se mide en la dirección opuesta. Así, ambos pueden ir creciendo por selección natural.
+> Cuanto más coincida el código con el gen completo y más coincida la secuencia con un trozo del genoma
+> de la víctima, mayor probabilidad de éxito tendrá la caza.
+
+Notas de Claude. Tal como lo entiendo, el gen queda así:
+
+```
+ ← secuencia de la víctima | código del ataque y su nivel →
+```
+
+- **Qué arregla.** En la b, la secuencia va pegada al código, así que el ataque no puede tener
+  además un nivel que mejore letra a letra, como las otras capacidades. Aquí cada mitad crece hacia
+  su lado sin pisar a la otra.
+- **Dos maneras de cazar mejor:** más nivel de ataque, que sirve contra todos, o más secuencia, que
+  sirve contra unos pocos. Las dos gastan sitio, y habría que ver si salen cazadores de los dos
+  tipos.
+
+🔗 Las variantes b y c desarrollan el «ataque y defensa por secuencias» de la nota «Código genético
+multifunción». Allí las letras del atacante se comparaban con un gen de defensa de la víctima; aquí,
+con cualquier trozo de su genoma. Buscar una secuencia en el genoma de otro también le serviría a
+los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no matan.
+
+#### d) Que las copias de un gen se sumen
+
+> En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
+> sume (como pasa a veces en la vida real cuando se duplica un gen).
+
+Notas de Claude:
+
+- **Abre la salida del callejón poco a poco.** En cuanto la segunda copia tiene el código (4 letras) ya
+  suma 1 punto, y desde ahí cada letra acertada suma más. Con la regla de hoy, todo ese camino no da
+  ninguna ventaja. Las 4 primeras letras siguen teniendo que salir por azar.
+- **No premia llenar el cromosoma de migajas.** Un gen entero da 14 puntos con 17 letras (0,82 por
+  letra); el código solo, 1 punto con 4 letras (0,25 por letra).
+- **Hace falta decidir un tope.** La fotosíntesis es la parte de la luz que se aprovecha y la
+  reproducción es una probabilidad, así que no pueden pasar del 100 %: la suma se corta en 14. El
+  ataque, la defensa y la movilidad sí podrían pasar. Entonces el sitio libre tendría siempre un
+  uso, y especializarse mucho en atacar o en defenderse sería posible (hipótesis).
+- **Como opción,** con la regla de hoy (cuenta la mejor copia) por defecto, para que los resultados
+  del 8 sigan saliendo iguales. La nota «Código genético multifunción» ya proponía las dos reglas.
+
+#### e) Mutaciones que copian un trozo
+
+> […] podemos poner que una de las formas de mutación sea copiar un trozo al azar del genoma en otra parte
+> del genoma.
+
+Notas de Claude:
+
+- **La copia se escribe encima** de lo que hubiera, y así el cromosoma no cambia de longitud. Puede
+  destruir una capacidad, como ya decía la nota de Juan Luis.
+- **La longitud del trozo importa.** Para llevarse un gen entero necesita 17 letras o más: un trozo de
+  30 letras de un cromosoma de 150 contiene un gen dado entero el 9 % de las veces (14 de las 150
+  posiciones en que puede empezar).
+- **Va después de la d.** Si las copias no se suman, un gen copiado no da ventaja al nacer. Aun así
+  sirve de repuesto: una copia puede cambiar mientras la otra sigue haciendo su papel.
+
+#### f) Reproducción sexual con recombinación
+
+> Otra cosa que podemos añadir en el experimento 8 es la reproducción sexual con recombinación de los
+> cromosomas.
+
+Notas de Claude:
+
+- **Cómo se cruzan dos cromosomas circulares.** Se eligen dos puntos de corte: la cría lleva de un
+  progenitor el arco entre los dos y del otro, el resto. La nota proponía además mezclar letra a
+  letra o por trozos fijos.
+- **Es otra salida del callejón, y con riesgo.** Si los dos progenitores tienen el gen en sitios
+  distintos, la cría puede llevarse las dos copias, una o ninguna.
+- **Pueden salir especies solas (hipótesis).** Dos linajes con los genes en sitios distintos tendrían
+  muchas crías inviables al cruzarse. Sería una barrera entre ellos que nadie ha escrito en las
+  reglas (la A de [FILOSOFIA.md](../FILOSOFIA.md#a-la-aparición-de-las-especies)).
+- **Junto con los [parásitos](#parásitos-con-un-hospedador-modelo)** permitiría probar si el sexo
+  compensa porque cambia los genomas más deprisa de lo que ellos se adaptan (característica 7).
+- **Es la que más trabajo pide:** el motor no tiene crías de dos progenitores. Por decidir: con quién
+  se cruza cada uno, cuánto pone cada progenitor y si reproducirse con sexo o sin él es un gen.
+
+**En qué orden** (propuesta de Claude): primero la d, que es un cambio pequeño y pone a prueba los
+callejones; después la e; luego la b, y la c, que es la b con una regla más. La f y los parásitos, al
+final, porque piden cambios grandes en el motor. La a, cuando haga falta para una de las otras.
 
 ## Preguntas abiertas de los experimentos 1-3
 
@@ -413,7 +641,11 @@ posición. Así, dos especies parecidas pueden mutar de forma muy distinta segú
 estar en una zona muy mutable cuesta energía, con clima estable se alejarían de ella, y una
 catástrofe desencadenaría otra explosión.
 
-#### Código genético multifunción
+#### 🔧 Código genético multifunción
+
+La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md),
+ya hecho: una sola capacidad útil, lectura hacia delante y mutación de una
+letra. Lo que falta de la nota está en su apartado «Lo que queda para después».
 
 **Característica:** 5 (y, por partes, 7 y 9).
 
@@ -472,7 +704,7 @@ El mecanismo, según la nota de 2011:
 - **Versión de 2009.** Todas las rutas guardadas en una función continua f(x) que muta al
   heredarse. Elegir ruta e intensidad se reduce a elegir un número x.
 
-🔗 Es el mismo experimento que el de [Código genético multifunción](#código-genético-multifunción),
+🔗 Es el mismo experimento que el de [Código genético multifunción](#-código-genético-multifunción),
 con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
 [Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
 
