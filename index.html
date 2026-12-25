@@ -15,7 +15,7 @@
     <dl class="marcador" aria-live="off">
       <div><dt>Fecha</dt><dd id="m-fecha">—</dd></div>
       <div><dt>Estación en el norte</dt><dd id="m-estacion">—</dd></div>
-      <div><dt>Organismos</dt><dd id="m-poblacion">—</dd></div>
+      <div><dt>Organismos</dt><dd id="m-poblacion">—</dd><dd class="arranque" id="m-arranque" hidden></dd></div>
       <div><dt>Velocidad</dt><dd id="m-ritmo">—</dd></div>
     </dl>
   </header>
@@ -34,6 +34,7 @@
           <span class="leyenda-extremo" id="leyenda-min"></span>
           <canvas id="leyenda-barra" width="256" height="10"></canvas>
           <span class="leyenda-extremo" id="leyenda-max"></span>
+          <canvas id="leyenda-triangulo" width="150" height="150" hidden aria-label="Triángulo de color: rojo es ataque, verde fotosíntesis y azul defensa"></canvas>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
           <span class="leyenda-barrera"><i></i>Barrera</span>
           <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
@@ -59,9 +60,24 @@
               <option value="llenado">Reserva (energía / capacidad)</option>
               <option value="umbral">Umbral de reproducción</option>
               <option value="reserva">Reserva al nacer</option>
-              <option value="testigo">Gen testigo</option>
+              <option value="testigoVel">Testigo de la velocidad</option>
+              <option value="testigoCap" data-testigos="cinco">Testigo de la capacidad</option>
+              <option value="testigoUmbral" data-testigos="cinco">Testigo del umbral</option>
+              <option value="testigoReserva" data-testigos="cinco">Testigo de la reserva al nacer</option>
+              <option value="fidelidad">Fidelidad al rumbo</option>
+              <option value="testigoFidelidad" data-testigos="cinco">Testigo de la fidelidad</option>
               <option value="edad">Edad</option>
               <option value="especie">Especie</option>
+              <option value="cadena">Cadena trófica (nivel y modalidad)</option>
+              <option value="rgb">Ataque, fotosíntesis y defensa (RGB)</option>
+              <option value="ataque">Ataque</option>
+              <option value="fotosintesis">Fotosíntesis</option>
+              <option value="defensa">Defensa</option>
+              <option value="ataque2">Ataque 2</option>
+              <option value="defensa2">Defensa 2</option>
+              <option value="neutra">Característica sin efecto</option>
+              <option value="preferenciaAtaque1">Preferencia por el ataque 1</option>
+              <option value="umbralParentesco">Umbral de parentesco</option>
             </select>
           </label>
           <label title="Sin marcar, el mapa se limita en altura para que se vean las gráficas a la vez."><input type="checkbox" id="c-mapa-grande"> Mapa a todo el ancho</label>
@@ -102,6 +118,7 @@
           <button role="tab" data-pestana="energia" aria-selected="false" type="button">Energía</button>
           <button role="tab" data-pestana="estrategias" aria-selected="false" type="button">Estrategias</button>
           <button role="tab" data-pestana="especies" aria-selected="false" type="button">Especies</button>
+          <button role="tab" data-pestana="capacidades" aria-selected="false" type="button">Capacidades</button>
         </div>
 
         <div class="hoja" data-hoja="poblacion">
@@ -110,12 +127,15 @@
         </div>
 
         <div class="hoja" data-hoja="genes" hidden>
-          <p class="nota">Cada columna es el reparto de la población en ese momento. El gen testigo no hace nada: si un gen se mueve igual que él, es deriva y no selección.</p>
+          <p class="nota">Cada columna es el reparto de la población en ese momento. Debajo de cada gen va su testigo, que muta igual que él pero no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con un solo testigo (por defecto) solo está el de la velocidad, y es gratis. Con uno por gen, cada testigo paga lo mismo que su gen (salvo que se pongan gratis): lo que el gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. El umbral no cuesta nada, así que su testigo solo deriva.</p>
           <canvas class="grafica" id="g-gen-vel"></canvas>
-          <canvas class="grafica" id="g-gen-testigo"></canvas>
+          <canvas class="grafica" id="g-gen-testigoVel"></canvas>
           <canvas class="grafica" id="g-gen-cap"></canvas>
+          <canvas class="grafica" id="g-gen-testigoCap"></canvas>
           <canvas class="grafica" id="g-gen-umbral"></canvas>
+          <canvas class="grafica" id="g-gen-testigoUmbral"></canvas>
           <canvas class="grafica" id="g-gen-reserva"></canvas>
+          <canvas class="grafica" id="g-gen-testigoReserva"></canvas>
         </div>
 
         <div class="hoja" data-hoja="latitud" hidden>
@@ -159,7 +179,21 @@
           <canvas class="grafica" id="g-esp-velocidad"></canvas>
           <canvas class="grafica" id="g-esp-fidelidad"></canvas>
         </div>
+
+        <div class="hoja" data-hoja="capacidades" hidden>
+          <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
+          <canvas class="grafica" id="g-cap-medias"></canvas>
+          <canvas class="grafica" id="g-cap-muertes"></canvas>
+          <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
+          <canvas class="grafica" id="g-cap-parentesco"></canvas>
+          <canvas class="grafica" id="g-cap-perdonados"></canvas>
+        </div>
       </div>
+
+      <section class="panel panel-descripcion" id="descripcion" aria-labelledby="descripcion-titulo" hidden>
+        <h2 id="descripcion-titulo">Sobre este experimento</h2>
+        <div class="descripcion" id="descripcion-contenido"></div>
+      </section>
     </section>
 
     <aside class="panel panel-parametros">
@@ -172,6 +206,8 @@
           <option value="01-coste-de-moverse">1 · El coste de moverse</option>
           <option value="02-dos-especies">2 · Dos especies</option>
           <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
+          <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
+          <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
         </select>
       </label>
       <button id="b-restaurar" type="button" class="restaurar" hidden title="Vuelve a poner los parámetros y la semilla de la ficha, y reinicia.">Restaurar el experimento</button>

@@ -79,7 +79,7 @@ function simular({ parametros, semilla, anios, medida, barreras }) {
     parentPort.postMessage({
       tipo: 'anio', semilla, anio, N: mundo.N,
       ocupacion: media('ocupacion'), velMedia: media('velMedia'), velMediana: media('velMediana'),
-      testigoMedia: media('testigoMedia'), testigoMediana: media('testigoMediana'),
+      testigoMedia: media('testigoVelMedia'), testigoMediana: media('testigoVelMediana'),
       inmoviles: media('inmoviles'), exitoSaltos: media('exitoSaltos'),
       movSobreIngreso: media('movimiento') / media('ingreso'), capMediana: media('capMediana'),
     });

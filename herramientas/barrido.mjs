@@ -34,11 +34,13 @@ const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 const COLUMNAS = [
   'extinguidaEnAnio', 'poblacionFinal',
   'ocupacionMedia', 'ocupacionMin', 'ocupacionMax',
-  'velMediana', 'testigoMediana', 'inmoviles', 'casiInmoviles',
+  'velMediana', 'testigoVelMediana', 'inmoviles', 'casiInmoviles',
   'capMediana', 'umbralMediana', 'reservaMediana',
+  'testigoCapMediana', 'testigoUmbralMediana', 'testigoReservaMediana',
   'nochesDeReserva',      // capacidad mediana / gasto de una noche en el ecuador
   'llenado',
   'movSobreIngreso', 'capacidadSobreIngreso', 'reproduccionSobreIngreso',
+  'testigosSobreIngreso', // lo que cuestan los genes testigo / energía almacenada
   'desperdicioSobreLuz',  // luz que no cupo / luz recibida
   'desplSaltosMax', 'desplTotalMax', // grados, máximo del valor absoluto
   'fraccionMuertesAzar',
@@ -89,7 +91,9 @@ function simular({ parametros, semilla, anios, media, barreras }) {
     extinguidaEnAnio,
     poblacionFinal: mundo.N,
     ocupacionMedia: m('ocupacion'), ocupacionMin: ocMin, ocupacionMax: ocMax,
-    velMediana: m('velMediana'), testigoMediana: m('testigoMediana'),
+    velMediana: m('velMediana'), testigoVelMediana: m('testigoVelMediana'),
+    testigoCapMediana: m('testigoCapMediana'), testigoUmbralMediana: m('testigoUmbralMediana'),
+    testigoReservaMediana: m('testigoReservaMediana'),
     inmoviles: m('inmoviles'), casiInmoviles: m('casiInmoviles'),
     capMediana: m('capMediana'), umbralMediana: m('umbralMediana'), reservaMediana: m('reservaMediana'),
     nochesDeReserva: m('capMediana') / gastoNoche,
@@ -97,6 +101,7 @@ function simular({ parametros, semilla, anios, media, barreras }) {
     movSobreIngreso: m('movimiento') / m('ingreso'),
     capacidadSobreIngreso: m('gastoCapacidad') / m('ingreso'),
     reproduccionSobreIngreso: m('reproduccion') / m('ingreso'),
+    testigosSobreIngreso: m('gastoTestigos') / m('ingreso'),
     desperdicioSobreLuz: m('desperdicio') / (m('desperdicio') + m('ingreso')),
     desplSaltosMax: saltosMax, desplTotalMax: totalMax,
     fraccionMuertesAzar: muertes > 0 ? m('muertesAzar') / muertes : NaN,
@@ -208,7 +213,7 @@ if (!isMainThread) {
 
   // Tabla legible: media de las semillas de cada combinación.
   const f = (v, n = 3) => (Number.isFinite(v) ? String(Number(v.toPrecision(n))) : '—');
-  const ver = ['ocupacionMedia', 'velMediana', 'testigoMediana', 'inmoviles', 'capMediana', 'nochesDeReserva',
+  const ver = ['ocupacionMedia', 'velMediana', 'testigoVelMediana', 'inmoviles', 'capMediana', 'nochesDeReserva',
     'umbralMediana', 'reservaMediana', 'movSobreIngreso', 'desplSaltosMax'];
   console.log([...clavesVariadas, 'extintas', ...ver].map((c) => c.padStart(15)).join(''));
   for (let c = 0; c < combinaciones; c++) {

@@ -33,6 +33,9 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
   elegida y reinicia: es la forma rápida de repetir uno. La cabecera dice qué experimento
   está cargado, con un enlace a su ficha, y avisa si se ha cambiado algo (qué parámetros, o
   la semilla); «Restaurar el experimento» vuelve a lo de la ficha.
+- **Descripción.** Debajo de las gráficas, «Sobre este experimento» explica el experimento
+  cargado: primero un resumen del ecosistema y sus reglas, y después el detalle, capturas,
+  gráficas y lo que se ha encontrado. El enlace «descripción» de la cabecera lleva hasta ella.
 - **Mapa.** Un píxel por casilla, con el norte arriba. Lo sombreado es de noche. El color
   muestra la magnitud elegida en «Color» (también la especie). Al pulsar una casilla se ve
   su organismo. Su altura está limitada para que debajo se vean las gráficas; «Mapa a todo
@@ -65,6 +68,9 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
 npm test                           # tests del motor
 node herramientas/rendimiento.mjs  # velocidad, en nanosegundos por paso de organismo
 node herramientas/calibrar.mjs --semillas 1,2,3 --anios 20 ganancia=2.1
+node herramientas/capturas.mjs --parametros experimentos/02-dos-especies/parametros.json \
+     --fechas 30.25 --color especie --salida mapa   # el mapa en PNG en esas fechas (en años)
+node herramientas/graficas-descripciones.mjs        # gráficas de las descripciones de la app
 ```
 
 `calibrar.mjs` ejecuta la simulación sin dibujar y resume cada año en una línea. Acepta
@@ -122,6 +128,18 @@ parte de las muertes es al azar) y mide qué parte de su energía gasta un organ
 que cría. Para esto último simula con una copia temporal del motor que avisa al nacer cada
 cría; el motor del repositorio no se toca y la simulación es la misma.
 
+### Ataque, fotosíntesis y defensa
+
+```
+node herramientas/capacidades.mjs --parametros experimentos/06-ataque-fotosintesis-defensa/parametros.json
+```
+
+`capacidades.mjs` ejecuta el experimento 6 en varias semillas: sigue cada pocos días el reparto
+medio entre ataque, fotosíntesis y defensa, los tipos de organismo, las muertes por depredación y
+en qué parte de las parejas de vecinos uno puede comerse al otro, y al final dice si cada
+ejecución acaba en equilibrio, en ciclos o en extinción. Con el gen de parentesco da también el
+reparto del umbral.
+
 ## Estructura
 
 ```
@@ -134,6 +152,7 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
   ciclo.js         el ciclo de reloj
   estadisticas.js  qué se mide          serie.js   series de memoria acotada
   serializar.js    guardar y cargar
+  capacidades.js   ataque, fotosíntesis y defensa; gen de parentesco (experimento 6)
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
 tests/           node --test

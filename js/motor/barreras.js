@@ -3,13 +3,14 @@
 //
 // El mapa vive en `mundo.barrera` (Uint8Array, 1 = barrera) y, para que el
 // motor no tenga que mirarlo en cada casilla, cada barrera está marcada además
-// en `mundo.rejilla` con -2 (libre = -1, ocupada = índice del organismo).
+// con -2 en las dos rejillas, la de las plantas y la de los animales (libre = -1,
+// ocupada = índice del organismo).
 //
 // Coordenadas: la casilla de la columna c y la fila f es el cuadrado de lado 1
 // centrado en (c, f); la de un punto real u es floor(u + 0.5). Las columnas dan
 // la vuelta al cilindro; las filas acaban en los polos.
 
-import { CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
+import { CAMPOS_REALES, CAMPOS_ENTEROS, rejillaDe } from './mundo.js';
 
 const EPS = 1e-9;
 
@@ -150,20 +151,20 @@ function quitarOrganismo(mundo, i) {
     const L = mundo.rastroLargo;
     if (mundo.rastro) mundo.rastro.copyWithin(i * L, u * L, (u + 1) * L);
     if (mundo.vida) mundo.vida.copyWithin(4 * i, 4 * u, 4 * u + 4);
-    mundo.rejilla[mundo.celda[i]] = i;
+    rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
   }
   mundo.N = u;
 }
 
 /**
  * Pone (valor 1) o quita (valor 0) barreras en una lista de casillas (índices
- * fila·n + columna). Poner una barrera donde hay un organismo lo mata: cuenta en
+ * fila·n + columna). Poner una barrera donde hay organismos los mata: cuentan en
  * `cont.muertesBarrera`, su energía va a `cont.energiaMuertos` y, si hay
  * `alMorir`, se le llama con (i, t, false, true): sin inanición y por barrera.
  * Devuelve { cambiadas, muertos }.
  */
 export function pintarBarreras(mundo, celdas, valor) {
-  const { rejilla, barrera, cont } = mundo;
+  const { rejilla, rejillaAnimal, barrera, cont } = mundo;
   const total = mundo.n * mundo.m;
   let cambiadas = 0;
   let muertos = 0;
@@ -171,8 +172,11 @@ export function pintarBarreras(mundo, celdas, valor) {
     if (c < 0 || c >= total) continue;
     if (valor === 1) {
       if (barrera[c] === 1) continue;
-      const i = rejilla[c];
-      if (i >= 0) {
+      // Con la cadena trófica puede haber dos: una planta y un animal. El segundo índice
+      // se lee después de quitar al primero, que puede haber cambiado de sitio al animal.
+      for (const capa of [rejilla, rejillaAnimal]) {
+        const i = capa[c];
+        if (i < 0) continue;
         cont.energiaMuertos += mundo.energia[i];
         cont.muertesBarrera++;
         muertos++;
@@ -181,12 +185,14 @@ export function pintarBarreras(mundo, celdas, valor) {
       }
       barrera[c] = 1;
       rejilla[c] = -2;
+      rejillaAnimal[c] = -2;
       mundo.nBarreras++;
       cambiadas++;
     } else {
       if (barrera[c] === 0) continue;
       barrera[c] = 0;
       rejilla[c] = -1;
+      rejillaAnimal[c] = -1;
       mundo.nBarreras--;
       cambiadas++;
     }

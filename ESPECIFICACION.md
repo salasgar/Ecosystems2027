@@ -18,8 +18,13 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    una probabilidad que es un gen. ¿Cuál de las tres tiene más éxito y hacia qué valor
    evoluciona ese gen?
 
-Todos los organismos son autótrofos: viven de la luz. No se comen ni se matan entre ellos.
-Solo compiten por el sitio.
+6. **Ataque, fotosíntesis y defensa.** Cada organismo reparte 100 unidades entre las tres
+   capacidades y se come a un vecino si su ataque supera la defensa del otro. ¿Equilibrio,
+   ciclos o autodestrucción? (El 4 y el 5 están en otras ramas.)
+
+En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
+se matan entre ellos y solo compiten por el sitio. El 6 añade la depredación, que está apagada
+por defecto (ver «Ataque, fotosíntesis y defensa»).
 
 ## El mundo
 
@@ -68,10 +73,46 @@ Genes (constantes durante su vida):
 | capacidad `C` | tope de su reserva |
 | umbral | se reproduce cuando `E` lo supera |
 | reserva al nacer | energía que da a cada cría |
-| testigo | nada: es un gen de control |
+| testigo de la velocidad | nada: es un gen de control |
 
-El gen testigo muta igual que la velocidad pero no interviene en nada. Si la velocidad
-cambia igual que él, es deriva; si se separan, es selección.
+El testigo de la velocidad muta igual que ella pero no interviene en nada. Si la velocidad
+cambia igual que él, es deriva; si se separan, es selección. Con `testigos = cinco` hay un
+testigo por gen (ver «Genes testigo»).
+
+### Genes testigo
+
+El parámetro `testigos` dice cuántos hay:
+
+- `uno` (por defecto): solo el de la velocidad, que no cuesta nada. Es el modelo de los
+  experimentos 1-6, que se repiten número a número.
+- `cinco`: uno por gen: velocidad `v'`, capacidad `C'`, umbral, reserva al nacer `r'` y
+  fidelidad (este, solo en los herederos). Cada uno muta igual que su gen y, si
+  `costeTestigos = si` (por defecto), paga lo mismo que pagaría su gen con ese valor, pero
+  no hace nada.
+
+| Testigo de | Qué paga (con `costeTestigos = si`) | Qué no hace |
+|---|---|---|
+| la velocidad `v'` | cada ciclo, el coste de un salto de tamaño `v'` (las plantas de la cadena trófica, nada) | no mueve al organismo |
+| la capacidad `C'` | cada ciclo, `costeCapacidad · C'`, y pesa `pesoCapacidad · C'` en los saltos | no deja almacenar más |
+| el umbral | nada, porque el umbral tampoco cuesta | no decide cuándo se reproduce |
+| la reserva al nacer `r'` | en cada nacimiento, `costeCriaProporcional · r'` | no da nada a la cría |
+| la fidelidad | nada, porque la fidelidad tampoco cuesta | no influye en el rumbo de la cría |
+
+La regla es una sola: cada término del modelo en el que un gen aparece multiplicado por un
+parámetro de coste se repite con su testigo. La reserva que recibe la cría no es un coste
+sino un traspaso, y el testigo no lo repite.
+
+Cómo se leen: un testigo sufre la misma deriva que su gen y, si paga, la misma selección en
+contra por lo que cuesta. Lo que el gen se separe de su testigo se debe a lo que el gen
+hace. Los del umbral y la fidelidad, que no cuestan nada, solo derivan. Con testigos
+gratis, un gen que se separa de su testigo está bajo selección y no a la deriva; con
+testigos de pago, un gen que se mantiene por encima de su testigo da un beneficio que
+compensa lo que cuesta.
+
+Con `testigos = cinco` cada cría sortea cuatro números al azar más que con `uno`, y la
+siembra sortea los testigos al final de cada organismo. Por eso una simulación con cinco
+testigos, aunque sean gratis, no es la misma que con uno: va por otro camino del azar.
+Con `costeTestigos = no`, `C'`, `v'` y `r'` no cuentan en las fórmulas de abajo.
 
 ## Las especies
 
@@ -104,9 +145,11 @@ en el ciclo en que nacen.
 El turno de un organismo, en este orden:
 
 1. **Luz.** Si tiene luz, `E` aumenta en la ganancia del ciclo, sin pasar de `C`.
-2. **Gasto fijo.** `E` disminuye en `mantenimiento + costeCapacidad · C`.
+2. **Gasto fijo.** `E` disminuye en `mantenimiento + costeCapacidad · C` (más
+   `costeCapacidad · C'` si los testigos pagan).
 3. **Coste del salto.** Si `v > 0`, `E` disminuye en `costeMovimiento · v³ · peso²`, con
-   `peso = E + pesoCapacidad · C + pesoBase` (la `E` ya actualizada).
+   `peso = E + pesoCapacidad · C + pesoBase` (la `E` ya actualizada). Si los testigos pagan,
+   `costeMovimiento · (v³ + v'³) · peso²`, con `pesoCapacidad · (C + C')` en el peso.
 4. **Inanición.** Si `E < 0`, muere.
 5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de
    casillas ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5). Un
@@ -121,10 +164,12 @@ El turno de un organismo, en este orden:
    - Si cae en otra casilla y está libre, se cambia.
    - Si está ocupada, o se sale por un polo, se queda donde estaba. El coste ya está pagado.
 7. **Reproducción.** Si `E > umbral` y además
-   `E ≥ reserva + costeCriaFijo + costeCriaProporcional · reserva`, sondea una casilla al azar
+   `E ≥ reserva + costeCriaFijo + costeCriaProporcional · reserva` (más
+   `costeCriaProporcional · r'` si los testigos pagan), sondea una casilla al azar
    del cuadrado de radio `radioCria` a su alrededor (las 8 vecinas si el radio es 1).
-   - Si está libre, nace ahí una cría. El progenitor pierde la reserva dada más el coste; la
-     cría recibe la reserva dada, recortada a su propia capacidad.
+   - Si está libre, nace ahí una cría. El progenitor pierde la reserva dada más el coste
+     (incluido el del testigo); la cría recibe la reserva dada, recortada a su propia
+     capacidad.
    - Si está ocupada o fuera del tablero, no pasa nada ni se cobra nada.
    - Como mucho una cría por ciclo.
 
@@ -132,27 +177,58 @@ El turno de un organismo, en este orden:
 
 Los genes de la cría son los del progenitor con una pequeña variación:
 
-- velocidad y testigo: se les suma `sigmaVelocidad · N(0,1)`; si el resultado es negativo,
-  queda en 0. Así el 0 se puede alcanzar y abandonar.
+- velocidad y su testigo: se les suma `sigmaVelocidad · N(0,1)`; si el resultado es
+  negativo, queda en 0. Así el 0 se puede alcanzar y abandonar.
 - capacidad, umbral y reserva al nacer: se multiplican por `e^(sigmaLog · N(0,1))`.
 - fidelidad (solo herederos): se le suma `sigmaFidelidad · N(0,1)`; lo que se salga de 0 o
   de 1 rebota hacia dentro (−0,02 queda en 0,02 y 1,02 en 0,98). Con este rebote, si el gen
   no sirviera para nada acabaría repartido por igual entre 0 y 1, con media 0,5: lo que se
   aparte de eso es selección.
+- con `testigos = cinco`, cada testigo muta igual que su gen, con un número al azar
+  distinto.
 
 El rumbo de la cría se decide después de mutar: la cría de un heredero nace con el rumbo de
 su progenitor con probabilidad igual a **su propia** fidelidad (la ya mutada).
 
 ## Población inicial
 
-Cada casilla se ocupa con probabilidad `densidadInicial`. La velocidad y el testigo se
-sortean uniformes en su rango; los otros tres genes, uniformes en escala logarítmica. Cada
+Cada casilla se ocupa con probabilidad `densidadInicial`. La velocidad y su testigo se
+sortean uniformes en su rango; los otros tres genes, uniformes en escala logarítmica. Con
+`testigos = cinco`, los demás testigos se sortean aparte, igual que su gen y en su mismo
+rango, después de todo lo demás. Cada
 organismo empieza con una energía igual a su umbral (o a su capacidad, si es menor).
 
 Cada organismo sembrado es con rumbo con probabilidad `fraccionConRumbo`, heredero con
 probabilidad `fraccionHerederos` y errante en otro caso. A los que no son errantes se les
 sortea el rumbo, y a los herederos la fidelidad, uniforme entre `fidelidadInicialMin` y
 `fidelidadInicialMax`. Si las dos fracciones suman más de 1, se recorta la de herederos.
+
+## Ataque, fotosíntesis y defensa (experimento 6)
+
+Apagado por defecto (`capacidades = no`): entonces nada de este apartado interviene ni se gasta
+azar, y el motor hace lo mismo que sin él, número a número. La descripción completa, con las
+decisiones y quién las tomó, está en la
+[ficha del experimento 6](experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md). En resumen:
+
+- **Tres genes más**, `ataque`, `fotosintesis` y `defensa`, no negativos y que suman 100. Al
+  nacer, se pasan `sigmaCapacidades · N(0,1)` unidades de uno a otro de una pareja elegida al
+  azar, rebotando en 0.
+- **Luz** (paso 1): se multiplica por `fotosintesis / 100` (`absolutas`) o por
+  `(fotosintesis / 100) · (E / reservaReferencia)` (`proporcionales`).
+- **Ataque** (paso 6b, entre el salto y la reproducción): con probabilidad `frecuenciaAtaque`
+  el organismo prueba una de las 8 casillas vecinas; si hay alguien y `ataque > defensa′`
+  (`absolutas`) o `ataque · E > defensa′ · E′` (`proporcionales`), se lo come y gana
+  `aprovechamientoPresa · E′`, sin pasar de su capacidad. La presa muere en el acto.
+- **Gen de parentesco** (`parentesco = si`): una cadena de 32 bits a la que le cambia un bit en
+  cada nacimiento. El grado de parentesco entre dos organismos es el número de bits distintos.
+  Nadie ataca a otro cuyo grado sea menor que su gen `umbralParentesco` (decimal, de 0 a 33, que
+  muta sumando `sigmaUmbralParentesco · N(0,1)` con rebote).
+- **Fase de arranque** (`poblacionArranque > 0`; vale también sin capacidades): al sembrar y al
+  principio de cada día la población se completa con organismos al azar hasta ese número. Acaba
+  cuando pasan `diasEstablesArranque` días seguidos sin tener que añadir a nadie.
+- Contabilidad: se añaden `muertesDepredacion`, `encuentros`, `perdonados`, `ingresoPresas`,
+  `repuestos` y `energiaRepuestos`; el balance de energía suma `ingresoPresas` y
+  `energiaRepuestos`.
 
 ## Detalles de implementación que afectan a los resultados
 
@@ -180,13 +256,17 @@ sortea el rumbo, y a los herederos la fidelidad, uniforme entre `fidelidadInicia
 `mundo.cont` acumula cada partida. Siempre se cumple:
 
 ```
-energía total = energía inicial + ingreso − gastoFijo − movimiento
+energía total = energía inicial + ingreso − gastoFijo − movimiento − testigos
                 − reproduccion − recorteCria − energiaMuertos
 ```
 
 - `ingreso`: luz realmente almacenada. `desperdicio`: luz que no cupo.
 - `gastoFijo`: mantenimiento más capacidad. `gastoCapacidad`: la parte debida a la capacidad.
-- `reproduccion`: el coste de reproducirse, sin contar lo que recibe la cría.
+- `movimiento`: lo que costarían los saltos si no hubiera testigos.
+- `testigos`: todo lo que se paga por los genes testigo (0 con `testigos = uno` o si son
+  gratis): el gasto del de la capacidad, el salto del de la velocidad, el sobrecoste de los
+  saltos por el peso del de la capacidad y la parte del de la reserva en cada nacimiento.
+- `reproduccion`: el coste de reproducirse, sin contar lo que recibe la cría ni el testigo.
 - `recorteCria`: reserva dada que no cupo en la cría.
 - `energiaMuertos`: la energía que tenía cada organismo al morir (negativa en la inanición).
 

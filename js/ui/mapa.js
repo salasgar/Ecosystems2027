@@ -3,6 +3,7 @@
 
 import { tablaDeColor } from './paletas.js';
 import { ESPECIES } from '../motor/mundo.js';
+import { ESCALAS_CAPACIDADES } from './capacidades.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
@@ -18,7 +19,7 @@ const ATENUACION_NOCHE = 0.5; // los organismos de noche se oscurecen
  * La edad se mide en años; su máximo se fija al dibujar.
  */
 /** Colores fijos de las especies (Okabe-Ito: distinguibles con daltonismo, sobre día y noche). */
-export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73'];
+export const COLORES_ESPECIES = ['#56B4E9', '#D55E00', '#009E73', '#E69F00', '#CC79A7'];
 
 export const ESCALAS = {
   vel: { nombre: 'Velocidad', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
@@ -26,10 +27,32 @@ export const ESCALAS = {
   llenado: { nombre: 'Reserva (energía / capacidad)', min: 0, max: 1, log: false, paleta: 'secuencial' },
   umbral: { nombre: 'Umbral de reproducción', min: 30, max: 3000, log: true, paleta: 'secuencial' },
   reserva: { nombre: 'Reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
-  testigo: { nombre: 'Gen testigo', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
+  testigoVel: { nombre: 'Testigo de la velocidad', min: 0.003, max: 1, log: true, paleta: 'secuencial' },
+  testigoCap: { nombre: 'Testigo de la capacidad', min: 30, max: 30000, log: true, paleta: 'secuencial' },
+  testigoUmbral: { nombre: 'Testigo del umbral', min: 30, max: 3000, log: true, paleta: 'secuencial' },
+  testigoReserva: { nombre: 'Testigo de la reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
+  fidelidad: { nombre: 'Fidelidad al rumbo (herederos)', min: 0, max: 1, log: false, paleta: 'secuencial' },
+  testigoFidelidad: { nombre: 'Testigo de la fidelidad (herederos)', min: 0, max: 1, log: false, paleta: 'secuencial' },
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
   // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
+  ...ESCALAS_CAPACIDADES,
+  // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
+  // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
+  cadena: {
+    nombre: 'Cadena trófica',
+    categorias: [
+      { nombre: 'Plantas', color: '#B9D4A6' },
+      { nombre: 'Herbívoros errantes', color: '#F0E442' },
+      { nombre: 'Herbívoros herederos', color: '#56B4E9' },
+      { nombre: 'Herbívoros por tramos', color: '#0072B2' },
+      { nombre: 'Herbívoros con giro', color: '#6A3D9A' },
+      { nombre: 'Carnívoros errantes', color: '#E69F00' },
+      { nombre: 'Carnívoros herederos', color: '#D55E00' },
+      { nombre: 'Carnívoros por tramos', color: '#8B0000' },
+      { nombre: 'Carnívoros con giro', color: '#CC79A7' },
+    ],
+  },
 };
 
 export class Mapa {
@@ -125,6 +148,7 @@ export class Mapa {
           r = tabla[t];
           g = tabla[t + 1];
           b = tabla[t + 2];
+          if (escala.rgb) { r = (v >> 16) & 255; g = (v >> 8) & 255; b = v & 255; } // ver ESCALAS_CAPACIDADES
           if (!dia) {
             r = r * ATENUACION_NOCHE + VACIO_NOCHE[0] * (1 - ATENUACION_NOCHE);
             g = g * ATENUACION_NOCHE + VACIO_NOCHE[1] * (1 - ATENUACION_NOCHE);

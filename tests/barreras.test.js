@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  crearMundo, sembrar, colocar, CAMPOS_REALES, CAMPOS_ENTEROS, CON_RUMBO,
+  crearMundo, sembrar, colocar, introducir, reponer, CAMPOS_REALES, CAMPOS_ENTEROS, CON_RUMBO, HEREDERO,
+  PLANTA, HERBIVORO, CARNIVORO,
 } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
@@ -13,7 +14,7 @@ import {
   pintarBarreras, casillasDeTrazo, casillasDeLinea, barrerasATexto, leerBarreras,
   cargarBarrerasTexto, aplicarMapaDeBarreras,
 } from '../js/motor/barreras.js';
-import { mundoMudo, genes, verificarEstado } from './ayudas.js';
+import { mundoMudo, genes, verificarEstado, instantanea } from './ayudas.js';
 
 const N = 24;
 const M = 16;
@@ -443,4 +444,87 @@ test('barreras: sin barreras, las opciones no cambian nada', () => {
     return { N: m.N, azar: Array.from(m.azar), logrados: m.cont.cambiosLogrados, nac: m.cont.nacimientos };
   };
   assert.deepEqual(corre({ saltarBarreras: 'no', criasTrasBarrera: 'no' }), corre({ saltarBarreras: 'si', criasTrasBarrera: 'si' }));
+});
+
+// --- Con la cadena trófica hay dos capas de casillas (plantas y animales): la barrera vale en las dos.
+
+test('barreras: un animal no cruza la pared con \'no\' y con \'si\' uno rápido sí', () => {
+  for (const saltar of ['no', 'si']) {
+    const m = mundo({ cadenaTrofica: 'si', mantenimientoHerbivoro: 0, saltarBarreras: saltar });
+    pintarBarreras(m, columna(10), 1);
+    const ids = [];
+    for (let f = 0; f < M; f++) {
+      const x0 = 1.5 + (f / M) * 1.6;
+      const i = colocar(m, f, Math.floor(x0 + 0.5), genes({ nivel: HERBIVORO, vel: 1.6, especie: HEREDERO, rumbo: 0, fidelidad: 1 }), 500);
+      m.x[i] = x0;
+      ids.push(i);
+    }
+    let cruzaron = 0;
+    for (let k = 0; k < 60; k++) {
+      avanzar(m, 1);
+      for (const i of ids) if (m.col[i] > 10 && m.col[i] < 16) cruzaron++;
+    }
+    verificarEstado(m, `animales ${saltar}`);
+    assert.equal(m.N, M, 'no se muere nadie');
+    if (saltar === 'no') assert.equal(cruzaron, 0); else assert.ok(cruzaron > 0);
+  }
+});
+
+test('barreras: una semilla no cruza la pared con \'no\' y con \'si\' alguna sí; nunca cae en la barrera', () => {
+  for (const cruzar of ['no', 'si']) {
+    const m = mundo({ cadenaTrofica: 'si', criasTrasBarrera: cruzar, costeSemilla: 0, costeCriaFijo: 0, costeCriaProporcional: 0 }, 5);
+    // Dos paredes: el tablero queda en dos sectores (columnas 5-10 y el resto).
+    pintarBarreras(m, [...columna(4), ...columna(11)], 1);
+    for (let f = 0; f < M; f++) colocar(m, f, 8, genes({ nivel: PLANTA, umbral: 60, reserva: 1, distSemilla: 5 }), 1000);
+    avanzar(m, 200);
+    verificarEstado(m, `semillas ${cruzar}`);
+    assert.ok(m.N > M, 'han nacido plantas');
+    const fuera = Array.from(m.col.subarray(0, m.N)).filter((c) => c < 4 || c > 11).length;
+    if (cruzar === 'no') assert.equal(fuera, 0); else assert.ok(fuera > 0);
+  }
+});
+
+test('barreras: pintar donde hay una planta y un animal mata a los dos', () => {
+  const m = mundo({ cadenaTrofica: 'si' });
+  // El animal es el último: al quitar la planta cambia de índice.
+  colocar(m, 3, 3, genes({ nivel: PLANTA }), 100);
+  colocar(m, 5, 5, genes({ nivel: PLANTA }), 70);
+  colocar(m, 3, 3, genes({ nivel: CARNIVORO }), 40);
+  const avisos = [];
+  m.alMorir = (i, t, inanicion, barrera) => avisos.push([m.nivel[i], inanicion, barrera]);
+  const r = pintarBarreras(m, [3 * N + 3], 1);
+  assert.deepEqual(r, { cambiadas: 1, muertos: 2 });
+  assert.equal(m.N, 1);
+  assert.equal(m.cont.muertesBarrera, 2);
+  assert.equal(m.cont.energiaMuertos, 140);
+  assert.deepEqual(avisos, [[PLANTA, false, true], [CARNIVORO, false, true]]);
+  verificarEstado(m);
+  pintarBarreras(m, [3 * N + 3], 0);
+  assert.equal(m.rejilla[3 * N + 3], -1);
+  assert.equal(m.rejillaAnimal[3 * N + 3], -1);
+  verificarEstado(m);
+});
+
+test('barreras: ni la siembra, ni la introducción, ni la reposición de animales caen en una barrera', () => {
+  const m = crearMundo({ columnas: N, filas: M, cadenaTrofica: 'si', densidadHerbivoros: 1, diasArranque: 10, minimoArranque: 20 }, 3);
+  pintarBarreras(m, [...columna(4), ...columna(5), ...columna(11)], 1);
+  sembrar(m);
+  introducir(m, CARNIVORO, 1);
+  verificarEstado(m, 'sembrado');
+  avanzar(m, 300);
+  reponer(m);
+  verificarEstado(m, 'repuesto');
+});
+
+test('barreras: con la cadena trófica, guardar y cargar con barreras continúa idéntico', () => {
+  const m = crearMundo({ columnas: N, filas: M, cadenaTrofica: 'si', densidadHerbivoros: 0.3, densidadCarnivoros: 0.1 }, 9);
+  pintarBarreras(m, columna(7), 1);
+  sembrar(m);
+  avanzar(m, 200);
+  const { mundo: copia } = cargarSimulacion(guardarSimulacion(m, null));
+  verificarEstado(copia, 'cargado');
+  assert.equal(copia.nBarreras, M);
+  avanzar(m, 300);
+  avanzar(copia, 300);
+  assert.deepEqual(instantanea(copia), instantanea(m));
 });

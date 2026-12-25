@@ -1,0 +1,106 @@
+<!-- Descripción del experimento 1 que enseña la app debajo de las gráficas.
+     Las rutas son relativas a esta carpeta. Imágenes: herramientas/capturas.mjs y
+     herramientas/graficas-descripciones.mjs. -->
+<h3>1 · El coste de moverse</h3>
+<p class="pregunta">¿Qué costes compensa pagar por poder desplazarse? Si los organismos se mueven poco, ¿es porque moverse les sale caro o porque no les sirve de nada?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo:</strong> un planeta en forma de cilindro, de 128 × 64 casillas, con días, noches y estaciones como las de la Tierra. En cada casilla cabe un organismo.</li>
+    <li><strong>Una sola especie, los errantes.</strong> Viven de la luz: ganan energía cuando es de día en su casilla y la gastan siempre, de día y de noche.</li>
+    <li><strong>Se mueven a ciegas.</strong> En cada ciclo dan un salto al azar. El tamaño del salto lo fija un gen, la velocidad. Saltar cuesta energía, tanto más cuanto más rápido y más pesado es el organismo.</li>
+    <li><strong>Evolucionan.</strong> Se reproducen cuando acumulan bastante energía, y la cría hereda los genes con pequeñas mutaciones: velocidad, capacidad de almacenar energía, umbral para reproducirse, reserva que da a la cría y un gen <em>testigo</em> que no hace nada.</li>
+    <li><strong>Lo que sale:</strong> la evolución lleva la velocidad casi a cero. Moverse a ciegas no compensa, ni siquiera cuando es gratis. Un organismo típico muere a menos de una casilla de donde nació.</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="imagenes/movimiento.svg" alt="Esquema del salto a ciegas de un errante sobre una rejilla de casillas" width="210" height="230">
+  <figcaption>El errante no tiene dirección preferida: cada ciclo salta al azar, con un salto de tamaño medio igual a su velocidad. Casi siempre cae dentro de su propia casilla o en una ocupada, y entonces no cambia de sitio.</figcaption>
+</figure>
+
+<h4>El mundo: luz, días y estaciones</h4>
+<p>El tablero es un cilindro: la última columna es vecina de la primera, y arriba y abajo están los polos. El tiempo avanza en <strong>ciclos</strong>: un día son 100 ciclos y un año, 356 días. El eje de giro está inclinado 23,44°, como el de la Tierra, así que hay estaciones: en junio el norte tiene días largos y el sur noches largas, y al revés en diciembre. Cerca de los polos hay meses de noche continua.</p>
+<p>La luz es «todo o nada»: cada ciclo en que es de día en su casilla, un organismo gana 2,4 unidades de energía. Gasta siempre 1 por ciclo de mantenimiento, más un poco por cada unidad de capacidad que tiene. Todas las latitudes reciben luz exactamente la mitad del año; lo que cambia es cómo se reparte. En el ecuador hay luz medio día todos los días; cerca de los polos, medio año seguido de luz y medio año seguido de noche. Para pasar el invierno polar hace falta <strong>guardar mucha energía</strong> (y la capacidad cuesta) o <strong>irse</strong> a donde haya luz (y moverse cuesta).</p>
+
+<h4>Los organismos y sus genes</h4>
+<table>
+  <thead><tr><th>Gen</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td>Velocidad</td><td>Tamaño de los saltos. Con velocidad 0, el organismo no se mueve nunca.</td></tr>
+    <tr><td>Capacidad</td><td>Tope de energía que puede guardar. Tener mucha cuesta mantenimiento y pesa.</td></tr>
+    <tr><td>Umbral</td><td>Se reproduce cuando su energía lo supera.</td></tr>
+    <tr><td>Reserva al nacer</td><td>Energía que da a cada cría.</td></tr>
+    <tr><td>Testigo</td><td>Nada. Muta igual que la velocidad: si la velocidad se separa de él, es selección natural y no azar.</td></tr>
+  </tbody>
+</table>
+<p>Las crías heredan los genes con una pequeña variación al azar: a la velocidad y al testigo se les suma un poco (y nunca bajan de 0); la capacidad, el umbral y la reserva se multiplican por un factor cercano a 1.</p>
+
+<h4>Un ciclo, paso a paso</h4>
+<p>En cada ciclo actúan todos los organismos, en un orden sorteado. El turno de cada uno es:</p>
+<ol class="pasos">
+  <li>Luz: si es de día, gana energía</li>
+  <li>Gasto fijo</li>
+  <li>Coste del salto</li>
+  <li>Si se queda sin energía, muere</li>
+  <li>Muerte al azar</li>
+  <li>Salto</li>
+  <li>Reproducción</li>
+</ol>
+<ul>
+  <li><strong>El salto</strong> cuesta <code>0,0005 · v³ · peso²</code>, donde <code>v</code> es la velocidad y el peso es la energía que lleva, más una décima parte de su capacidad, más 10. Los rápidos y los cargados de energía pagan mucho más. Se paga aunque no consiga moverse: si cae en una casilla ocupada, se queda donde estaba.</li>
+  <li><strong>La muerte al azar</strong> es más probable cuantos más vecinos tiene: modela la competencia por el sitio. Un organismo aislado no muere por azar.</li>
+  <li><strong>La reproducción</strong>: si su energía supera el umbral y le llega para la reserva de la cría y el coste de criar, prueba una casilla vecina al azar. Si está libre, nace allí la cría; si no, lo intentará al ciclo siguiente.</li>
+</ul>
+
+<h4>Así se ve</h4>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="imagenes/mapa-vel-0_02.png" alt="Mapa del tablero al séptimo día: casillas dispersas de todos los colores" width="512" height="256">
+    <figcaption>Día 7. Los organismos sembrados al empezar ocupan un 30 % de las casillas, con velocidades al azar entre 0 y 0,5.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-vel-10_25.png" alt="Mapa del tablero en junio del año 10: lleno salvo la cuarta parte sur, que está vacía" width="512" height="256">
+    <figcaption>Junio del año 10. El sur está en pleno invierno y su cuarta parte se ha quedado vacía. La mayoría va a unas 0,05 casillas por ciclo (azul verdoso) y muchos son casi inmóviles (morado). Los que acaban de repoblar las latitudes altas del norte son más rápidos (verde claro).</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-vel-10_75.png" alt="Mapa del tablero en diciembre del año 10: la cuarta parte norte está vacía y el sur lleno" width="512" height="256">
+    <figcaption>Diciembre del año 10: ahora es el norte el que está en invierno y se ha vaciado, y el sur se ha vuelto a llenar, también con los más rápidos en cabeza. Así cada año.</figcaption>
+  </figure>
+</div>
+<p class="leyenda-mapa-desc"><span>Color: velocidad, de 0,003 a 1 casillas por ciclo, en escala logarítmica</span> <span><span class="barra-vel"></span></span> <span><i style="background:#e2dfd6"></i>casilla vacía</span></p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Medido con tres semillas y 50 años de simulación, contando las muertes de los últimos diez.</p>
+<ol>
+  <li><strong>Hay selección en contra de moverse.</strong> La velocidad media se queda en 0,058 casillas por ciclo, mientras el gen testigo, que muta igual y no hace nada, sigue en 0,28: casi cinco veces más. Uno de cada cinco organismos es completamente inmóvil. Se estabiliza hacia el año 5 y no cambia en los 45 siguientes.</li>
+  <li><strong>Moverse a ciegas perjudica incluso gratis.</strong> Con el salto casi gratis, la velocidad sigue muy por debajo del testigo (0,146 frente a 0,252). El coste lo empeora, pero no lo explica todo: el salto a ciegas es malo por sí mismo.</li>
+  <li><strong>El control funciona.</strong> Si nadie puede saltar, la velocidad no sirve para nada y se comporta como el testigo.</li>
+</ol>
+<figure>
+  <img src="imagenes/velocidad-testigo.svg" alt="Gráfica de barras: velocidad media frente al gen testigo en tres variantes" width="640" height="250">
+  <figcaption>La velocidad (azul) frente al gen testigo (gris) en tres variantes. La distancia entre las dos barras es lo que hace la selección natural. Medias de tres semillas.</figcaption>
+</figure>
+<ol start="4">
+  <li><strong>Un organismo acaba a menos de una casilla de donde nació:</strong> 0,78 casillas de media; el 61 % muere en la misma casilla en la que nació. Ni los que viven más de 100 días se alejan mucho más (1,08 casillas).</li>
+  <li><strong>Andan mucho para no ir a ningún sitio.</strong> Sus saltos suman 520 casillas de camino de media, casi todo de ida y vuelta dentro de su casilla.</li>
+  <li><strong>El tablero está lleno donde hay vida.</strong> Solo el 1 % de los saltos que caen en otra casilla la encuentran libre. En un tablero vacío se alejarían ocho veces más.</li>
+  <li><strong>La mayoría muere joven y de hambre.</strong> La vida media es de 92 días, pero la mediana es de 7: el 75 % muere de inanición.</li>
+</ol>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>Con «Color: Velocidad», ver cómo el mapa pasa en pocos años de colores variados a casi todo oscuro.</li>
+  <li>En la pestaña «Genes», comparar el reparto de la velocidad con el del gen testigo.</li>
+  <li>En «Latitud», cómo se vacían y se vuelven a llenar las latitudes altas cada año.</li>
+  <li>Para probar el salto casi gratis, poner «Coste del salto (k)» en <code>1e-9</code> (con 0 exacto nadie salta: así está hecho el motor).</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li><strong>Por qué perjudica el salto a ciegas aunque sea gratis.</strong> Lo más probable es que aleje a las crías del sitio donde su progenitor ha demostrado que se puede vivir, pero no está medido.</li>
+  <li>Todo es con la luz «todo o nada» y los parámetros por defecto: falta ver qué pasa con la luz según la altura del sol, otros costes u otro tamaño del día.</li>
+</ul>
+
+<p class="pie-desc">Parámetros exactos, órdenes para repetirlo y todas las cifras: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/01-coste-de-moverse/EXPERIMENTO.md">ficha del experimento 1</a>.</p>

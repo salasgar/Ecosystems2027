@@ -103,4 +103,29 @@ test('en los hilos las barreras se aplican (especies, con la carga automática)'
   assert.notEqual(seguimiento(con.errores), seguimiento(sin.errores));
 });
 
+test('muertes-y-cria encuentra en el motor el punto donde nace la cría', () => {
+  const r = spawnSync(process.execPath, ['herramientas/muertes-y-cria.mjs', '--parametros', parametrosJson,
+    '--semillas', '1', '--anios', '1', '--medir', '1', 'ciclosPorDia=20', 'diasPorAnio=60'], { cwd: raiz, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('cadena y capacidades aplican las barreras (el resultado cambia) y dicen cuáles', () => {
+  const casos = [
+    ['cadena.mjs', ['densidadHerbivoros=0.2']],
+    ['capacidades.mjs', ['--muestra', '5', '--media', '1', 'capacidades=absolutas', 'ganancia=8']],
+  ];
+  for (const [herramienta, extra] of casos) {
+    const correr = (b) => spawnSync(process.execPath, [`herramientas/${herramienta}`, '--semillas', '1', '--anios', '1',
+      '--barreras', b, 'columnas=32', 'filas=16', 'ciclosPorDia=20', 'diasPorAnio=60', ...extra], { cwd: raiz, encoding: 'utf8' });
+    const con = correr(muro);
+    const sin = correr('ninguna');
+    assert.equal(con.status, 0, con.stderr);
+    assert.equal(sin.status, 0, sin.stderr);
+    assert.match(con.stdout, /# barreras: .*muro\.txt/);
+    assert.doesNotMatch(sin.stdout, /barreras/);
+    const seguimiento = (r) => r.stderr.split('\n').filter((l) => !l.startsWith('#')).join('\n');
+    assert.notEqual(seguimiento(con), seguimiento(sin), herramienta);
+  }
+});
+
 test('limpieza', () => { rmSync(carpeta, { recursive: true, force: true }); });

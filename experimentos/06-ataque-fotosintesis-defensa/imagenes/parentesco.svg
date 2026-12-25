@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" width="640" height="280" role="img" aria-label="Reparto del umbral de parentesco con luz 4, frente a lo que habría sin selección">
+<title>Reparto del umbral de parentesco con luz 4, frente a lo que habría sin selección</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
+  }
+</style>
+<line class="rejilla" x1="44" x2="630" y1="224" y2="224"/><text x="38" y="228" text-anchor="end" class="suave">0 %</text><line class="rejilla" x1="44" x2="630" y1="169.7" y2="169.7"/><text x="38" y="173.7" text-anchor="end" class="suave">20 %</text><line class="rejilla" x1="44" x2="630" y1="115.4" y2="115.4"/><text x="38" y="119.4" text-anchor="end" class="suave">40 %</text><line class="rejilla" x1="44" x2="630" y1="61.1" y2="61.1"/><text x="38" y="65.1" text-anchor="end" class="suave">60 %</text><rect class="fa" x="44" y="6" width="12" height="12" rx="2"/><text x="62" y="16" text-anchor="start">Con el gen, luz 4</text><rect class="fgris" x="194" y="6" width="12" height="12" rx="2"/><text x="212" y="16" text-anchor="start">Lo que habría sin selección</text><rect class="fa" x="76.3" y="209.9" width="40" height="14.1" rx="3"/><rect class="fgris" x="118.3" y="203.4" width="40" height="20.6" rx="3"/><text x="96.3" y="205.9" text-anchor="middle" class="tinta" font-size="11">5,2 %</text><text x="138.3" y="199.4" text-anchor="middle" class="suave" font-size="11">7,6 %</text><text x="117.3" y="240" text-anchor="middle" font-size="11">Menos de 2,5:</text><text x="117.3" y="254" text-anchor="middle" class="suave" font-size="11">ataca a sus hermanos</text><rect class="fa" x="222.8" y="156.1" width="40" height="67.9" rx="3"/><rect class="fgris" x="264.8" y="178.7" width="40" height="45.3" rx="3"/><text x="242.8" y="152.1" text-anchor="middle" class="tinta" font-size="11">25,0 %</text><text x="284.8" y="174.7" text-anchor="middle" class="suave" font-size="11">16,7 %</text><text x="263.8" y="240" text-anchor="middle" font-size="11">De 2,5 a 8</text><rect class="fa" x="369.3" y="51.4" width="40" height="172.6" rx="3"/><rect class="fgris" x="411.3" y="125.2" width="40" height="98.8" rx="3"/><text x="389.3" y="47.4" text-anchor="middle" class="tinta" font-size="11">63,6 %</text><text x="431.3" y="121.2" text-anchor="middle" class="suave" font-size="11">36,4 %</text><text x="410.3" y="240" text-anchor="middle" font-size="11">De 8 a 20</text><rect class="fa" x="515.8" y="206.9" width="40" height="17.1" rx="3"/><rect class="fgris" x="557.8" y="117.1" width="40" height="106.9" rx="3"/><text x="535.8" y="202.9" text-anchor="middle" class="tinta" font-size="11">6,3 %</text><text x="577.8" y="113.1" text-anchor="middle" class="suave" font-size="11">39,4 %</text><text x="556.8" y="240" text-anchor="middle" font-size="11">20 o más:</text><text x="556.8" y="254" text-anchor="middle" class="suave" font-size="11">no ataca a nadie</text><text x="337" y="274" text-anchor="middle" class="suave">Umbral de parentesco: no ataca a quien difiera de él en menos bits</text>
+</svg>

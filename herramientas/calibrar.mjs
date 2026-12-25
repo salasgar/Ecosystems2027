@@ -70,7 +70,7 @@ for (const semilla of semillas) {
     console.log([
       String(anio).padStart(3),
       f(ocMin, 2).padStart(9), f(ocMax, 2).padStart(8),
-      f(ultimo('velMediana')).padStart(8), f(ultimo('testigoMediana')).padStart(8),
+      f(ultimo('velMediana')).padStart(8), f(ultimo('testigoVelMediana')).padStart(8),
       f(ultimo('capMediana')).padStart(8), f(ultimo('umbralMediana')).padStart(8),
       f(ultimo('reservaMediana')).padStart(8),
       f(mov / ing, 2).padStart(9), `${f(despl, 2)}°`.padStart(13),

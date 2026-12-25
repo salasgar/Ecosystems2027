@@ -14,7 +14,9 @@ export const GRUPOS = [
   { clave: 'movimiento', nombre: 'Desplazamiento' },
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
+  { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'siembra', nombre: 'Población inicial' },
+  { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
 
 export const DEFINICIONES = [
@@ -32,18 +34,40 @@ export const DEFINICIONES = [
 
   // --- Energía
   { clave: 'modoLuz', grupo: 'energia', nombre: 'Luz', defecto: 'binaria', cambio: 'luz',
-    opciones: [['binaria', 'Todo o nada'], ['elevacion', 'Según la altura del sol']],
-    ayuda: 'Todo o nada: cada ciclo con luz da la misma energía. Según la altura del sol: más energía a mediodía y cerca del trópico.' },
+    opciones: [['binaria', 'Todo o nada'], ['elevacion', 'Según la altura del sol'], ['uniforme', 'Uniforme: sin día ni noche']],
+    ayuda: 'Todo o nada: cada ciclo con luz da la misma energía. Según la altura del sol: más energía a mediodía y cerca del trópico. Uniforme: g/2 en cada ciclo y en cada casilla, lo mismo al día que en el ecuador con todo o nada; sin noche ni estaciones.' },
   { clave: 'ganancia', grupo: 'energia', nombre: 'Energía por ciclo de luz (g)', defecto: 2.4, min: 0, max: 1000, cambio: 'nada',
     ayuda: 'Con luz todo o nada, cada latitud tiene luz la mitad del año: un sedentario necesita g/2 mayor que su gasto por ciclo.' },
+  // Luz que cambia poco a poco (experimento 6). Con 0 años de cambio, la luz es siempre g.
+  { clave: 'aniosCambioLuz', grupo: 'energia', nombre: 'Cambio de luz: años que dura', defecto: 0, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Con 0, la luz no cambia. Con otro valor, la energía por ciclo de luz pasa en línea recta de g al valor final a lo largo de estos años, y luego se queda en el valor final.' },
+  { clave: 'inicioCambioLuz', grupo: 'energia', nombre: 'Cambio de luz: año en que empieza', defecto: 0, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Años simulados que pasan con la luz en g antes de que empiece a cambiar.' },
+  { clave: 'gananciaFinal', grupo: 'energia', nombre: 'Cambio de luz: energía por ciclo al acabar', defecto: 2.4, min: 0, max: 1000, cambio: 'nada',
+    ayuda: 'Solo cuenta si el cambio de luz dura más de 0 años.' },
   { clave: 'mantenimiento', grupo: 'energia', nombre: 'Gasto por seguir vivo', defecto: 1, min: 0, max: 1000, cambio: 'derivados',
     ayuda: 'Unidades de energía por ciclo de reloj.' },
   { clave: 'costeCapacidad', grupo: 'energia', nombre: 'Gasto por unidad de capacidad (b)', defecto: 2e-5, min: 0, max: 10, cambio: 'derivados',
     ayuda: 'Gasto extra por ciclo, proporcional a la capacidad de almacenamiento.' },
 
+  // Genes testigo. Con «uno» (por defecto) el motor hace lo de los experimentos 1-6.
+  { clave: 'testigos', grupo: 'energia', nombre: 'Genes testigo', defecto: 'uno', cambio: 'reiniciar',
+    opciones: [['uno', 'Uno: el de la velocidad, gratis'], ['cinco', 'Uno por gen: velocidad, capacidad, umbral, reserva y fidelidad']],
+    ayuda: 'Un testigo muta igual que su gen y no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con uno por gen, cada cría sortea más números al azar, así que la simulación ya no es la misma que con uno aunque los testigos sean gratis.' },
+  { clave: 'costeTestigos', grupo: 'energia', nombre: 'Coste de los genes testigo', defecto: 'si', cambio: 'derivados',
+    opciones: [['si', 'Pagan lo mismo que su gen'], ['no', 'Gratis']],
+    ayuda: 'Solo con un testigo por gen. Con coste, lo que un gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. Gratis, los testigos solo derivan y no le quitan energía a nadie.' },
+
   // --- Desplazamiento
   { clave: 'costeMovimiento', grupo: 'movimiento', nombre: 'Coste del salto (k)', defecto: 5e-4, min: 0, max: 1000, cambio: 'derivados',
-    ayuda: 'Cada salto cuesta k · peso² · velocidad³.' },
+    ayuda: 'Cada salto cuesta k · peso^β · velocidad^α (α = 3 y β = 2 si no se cambian).' },
+  { clave: 'expVelocidad', grupo: 'movimiento', nombre: 'Exponente de la velocidad en el coste (α)', defecto: 3, min: 0.5, max: 6, cambio: 'derivados',
+    ayuda: 'Con α > 1 hay una velocidad óptima intermedia; con α = 1 el coste por casilla recorrida no depende de la velocidad.' },
+  { clave: 'expPeso', grupo: 'movimiento', nombre: 'Exponente del peso en el coste (β)', defecto: 2, min: 0, max: 4, cambio: 'nada',
+    ayuda: 'Cuánto castiga el peso al moverse.' },
+  { clave: 'rebotePolos', grupo: 'movimiento', nombre: 'Rebote en los polos', defecto: 'no', cambio: 'nada',
+    opciones: [['no', 'No: se quedan pegados'], ['si', 'Sí: el rumbo se refleja']],
+    ayuda: 'Para los que tienen rumbo. Si el paso se sale por un polo, se invierte la componente norte-sur del rumbo y lo da con el rumbo nuevo.' },
   { clave: 'pesoCapacidad', grupo: 'movimiento', nombre: 'Peso por unidad de capacidad (a)', defecto: 0.1, min: 0, max: 1000, cambio: 'derivados',
     ayuda: 'peso = energía + a · capacidad + c.' },
   { clave: 'pesoBase', grupo: 'movimiento', nombre: 'Peso base (c)', defecto: 10, min: 0, max: 1e6, cambio: 'derivados',
@@ -63,7 +87,7 @@ export const DEFINICIONES = [
     opciones: [['no', 'No: la cría no nace si hay una barrera en medio'], ['si', 'Sí: solo cuenta la casilla donde nace']],
     ayuda: 'Con «No», la cría no nace si el segmento entre su progenitor y la casilla sorteada toca una barrera. Con «Sí», solo importa que la casilla donde nace no sea barrera.' },
   { clave: 'sigmaVelocidad', grupo: 'reproduccion', nombre: 'Mutación de la velocidad (σ)', defecto: 0.03, min: 0, max: 10, cambio: 'nada',
-    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. El gen testigo muta igual.' },
+    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0. Su gen testigo muta igual.' },
   { clave: 'sigmaFidelidad', grupo: 'reproduccion', nombre: 'Mutación de la fidelidad al rumbo (σ)', defecto: 0.03, min: 0, max: 1, cambio: 'nada',
     ayuda: 'Solo en los herederos. Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro.' },
   { clave: 'sigmaLog', grupo: 'reproduccion', nombre: 'Mutación de los otros genes (σ logarítmica)', defecto: 0.1, min: 0, max: 5, cambio: 'nada',
@@ -72,6 +96,48 @@ export const DEFINICIONES = [
   // --- Mortalidad
   { clave: 'mortalidad', grupo: 'mortalidad', nombre: 'Muerte al azar por vecino (μ)', defecto: 3.5e-6, min: 0, max: 0.1, cambio: 'mortalidad',
     ayuda: 'Probabilidad de morir en cada ciclo = μ · número de casillas ocupadas de las 8 de alrededor. Aislado, no muere por azar.' },
+
+  // --- Ataque, fotosíntesis y defensa (experimento 6). Con «No», nada de este grupo interviene.
+  { clave: 'capacidades', grupo: 'capacidades', nombre: 'Reparto en ataque, fotosíntesis y defensa', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: todos viven solo de la luz'], ['absolutas', 'Sí: las tres cifras valen tal cual'], ['proporcionales', 'Sí: las tres cifras se multiplican por la reserva']],
+    ayuda: 'Cada organismo reparte 100 unidades entre ataque, fotosíntesis y defensa. Recibe de la luz la parte que diga su fotosíntesis y se come a un vecino si su ataque supera la defensa del otro. Con «se multiplican por la reserva», las tres capacidades son proporcionales a la energía que tiene cada uno: los pequeños son más vulnerables y producen menos.' },
+  { clave: 'frecuenciaAtaque', grupo: 'capacidades', nombre: 'Intentos de ataque por ciclo', defecto: 0.05, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Probabilidad de que, en un ciclo, un organismo con ataque mayor que 0 pruebe una de las 8 casillas vecinas, al azar. Si hay alguien y su ataque supera la defensa del otro, se lo come.' },
+  { clave: 'aprovechamientoPresa', grupo: 'capacidades', nombre: 'Parte de la presa que se aprovecha', defecto: 0.5, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Fracción de la energía de la presa que pasa a quien se la come (sin pasar de su capacidad). El resto se pierde.' },
+  { clave: 'reservaReferencia', grupo: 'capacidades', nombre: 'Reserva de referencia (E₀)', defecto: 100, min: 1e-3, max: 1e9, cambio: 'nada',
+    ayuda: 'Solo con las cifras multiplicadas por la reserva: un organismo con esta energía recibe de la luz lo mismo que con las cifras tal cual; con el doble, el doble.' },
+  { clave: 'sigmaCapacidades', grupo: 'capacidades', nombre: 'Mutación del reparto (σ, en unidades)', defecto: 2, min: 0, max: 100, cambio: 'nada',
+    ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de una de las capacidades a otra, elegidas al azar. La suma sigue siendo 100.' },
+  { clave: 'parentesco', grupo: 'capacidades', nombre: 'Gen de parentesco', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: se ataca a cualquiera'], ['si', 'Sí: no se ataca a los parientes cercanos']],
+    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen.' },
+  { clave: 'sigmaUmbralParentesco', grupo: 'capacidades', nombre: 'Mutación del umbral de parentesco (σ)', defecto: 0.5, min: 0, max: 33, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 33 rebota hacia dentro.' },
+  { clave: 'combate', grupo: 'capacidades', nombre: 'Resultado de un ataque', defecto: 'determinista', cambio: 'nada',
+    opciones: [['determinista', 'Gana siempre la cifra mayor'], ['azar', 'Se sortea: cada uno saca un número entre 0 y su cifra']],
+    ayuda: 'Con sorteo, el atacante saca un número al azar (uniforme) entre 0 y su ataque, y el atacado otro entre 0 y su defensa: gana el atacante si su número es mayor. Con ataque A y defensa D, gana con probabilidad A/(2D) si A es menor que D, y 1 − D/(2A) si es mayor.' },
+  { clave: 'tiposAtaque', grupo: 'capacidades', nombre: 'Tipos de ataque', defecto: 'uno', cambio: 'reiniciar',
+    opciones: [['uno', 'Uno'], ['dos', 'Dos, cada uno con su defensa']],
+    ayuda: 'Con dos, las 100 unidades se reparten entre cinco cifras: ataque 1, defensa 1, ataque 2, defensa 2 y fotosíntesis. La defensa 1 solo sirve contra el ataque 1, y la 2 contra el 2. En cada ataque se usa uno de los dos tipos.' },
+  { clave: 'eleccionAtaque', grupo: 'capacidades', nombre: 'Quién decide el tipo de ataque', defecto: 'fija', cambio: 'reiniciar',
+    opciones: [['fija', 'La misma probabilidad para todos'], ['hereditaria', 'Un gen de cada organismo']],
+    ayuda: 'Solo con dos tipos de ataque. Con «un gen», cada organismo lleva su propia probabilidad de usar el ataque 1, que hereda con mutación; al empezar se sortea entre 0 y 1.' },
+  { clave: 'probAtaque1', grupo: 'capacidades', nombre: 'Probabilidad de usar el ataque 1', defecto: 2 / 3, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Solo con dos tipos de ataque y la misma probabilidad para todos. Con 2/3, el ataque 1 se usa el doble de veces que el 2.' },
+  { clave: 'sigmaProbAtaque1', grupo: 'capacidades', nombre: 'Mutación de la probabilidad de usar el ataque 1 (σ)', defecto: 0.05, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Solo si la decide un gen. Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro.' },
+  { clave: 'caracteristicaNeutra', grupo: 'capacidades', nombre: 'Característica sin efecto', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: una cifra más que no sirve para nada']],
+    ayuda: 'Añade al reparto de las 100 unidades una cifra que no hace nada. Muta igual que las demás: el valor que alcanza dice cuánto puede mantener la mutación sola una cifra inútil, y sirve para comparar con el ataque.' },
+  { clave: 'ataqueInicialMin', grupo: 'capacidades', nombre: 'Ataque al empezar: mínimo', defecto: 0, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'ataqueInicialMax', grupo: 'capacidades', nombre: 'Ataque al empezar: máximo', defecto: 100, min: 0, max: 100, cambio: 'reiniciar',
+    ayuda: 'Ataque y defensa se sortean en sus rangos (repitiendo si suman más de 100) y la fotosíntesis es el resto. Con los dos máximos a 0, todos empiezan como plantas puras.' },
+  { clave: 'defensaInicialMin', grupo: 'capacidades', nombre: 'Defensa al empezar: mínimo', defecto: 0, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'defensaInicialMax', grupo: 'capacidades', nombre: 'Defensa al empezar: máximo', defecto: 100, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'umbralParentescoInicialMin', grupo: 'capacidades', nombre: 'Umbral de parentesco al empezar: mínimo', defecto: 0, min: 0, max: 33, cambio: 'reiniciar' },
+  { clave: 'umbralParentescoInicialMax', grupo: 'capacidades', nombre: 'Umbral de parentesco al empezar: máximo', defecto: 33, min: 0, max: 33, cambio: 'reiniciar',
+    ayuda: 'Con umbral 0 se ataca a todos; con más de 32, a nadie.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
@@ -92,6 +158,64 @@ export const DEFINICIONES = [
   { clave: 'reservaInicialMax', grupo: 'siembra', nombre: 'Reserva al nacer: máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
   { clave: 'fidelidadInicialMin', grupo: 'siembra', nombre: 'Fidelidad al rumbo: mínimo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
   { clave: 'fidelidadInicialMax', grupo: 'siembra', nombre: 'Fidelidad al rumbo: máximo', defecto: 1, min: 0, max: 1, cambio: 'reiniciar' },
+  // Fase de arranque con reposición (experimento 6). Con 0 no hay arranque.
+  { clave: 'poblacionArranque', grupo: 'siembra', nombre: 'Arranque: población que se mantiene', defecto: 0, min: 0, max: 1000000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 0 no hay fase de arranque. Con otro valor, al empezar se completa la población hasta ese número con organismos al azar (como los de la siembra) y, al principio de cada día, se vuelve a completar si ha bajado de él. El arranque acaba cuando la población se mantiene sola.' },
+  { clave: 'diasEstablesArranque', grupo: 'siembra', nombre: 'Arranque: días seguidos sin reponer para darlo por acabado', defecto: 30, min: 1, max: 100000, entero: true, cambio: 'nada',
+    ayuda: 'El arranque termina cuando pasan estos días seguidos sin que haya hecho falta añadir a nadie. Después ya no se crean organismos nuevos.' },
+  // --- Cadena trófica (experimento 4). Con «No», nada de esto se usa.
+  { clave: 'cadenaTrofica', grupo: 'cadena', nombre: 'Plantas, herbívoros y carnívoros', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: todos son autótrofos'], ['si', 'Sí']],
+    ayuda: 'Con «Sí», los organismos sembrados con la densidad inicial son plantas (no se mueven y lanzan semillas) y se añaden herbívoros y carnívoros en una segunda capa. El mantenimiento y el peso base de arriba son los de las plantas.' },
+  { clave: 'costeSemilla', grupo: 'cadena', nombre: 'Plantas: coste de lanzar la semilla (c)', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Cada semilla cuesta, además de lo de una cría, c · d^k, con d la distancia. Se paga aunque la semilla se pierda.' },
+  { clave: 'expSemilla', grupo: 'cadena', nombre: 'Plantas: exponente de la distancia (k)', defecto: 2, min: 0, max: 6, cambio: 'nada',
+    ayuda: 'Con k < 1 lanzar lejos sale relativamente barato; con k > 1, cada vez más caro.' },
+  { clave: 'mantenimientoHerbivoro', grupo: 'cadena', nombre: 'Herbívoros: gasto por seguir vivo', defecto: 1, min: 0, max: 1000, cambio: 'derivados' },
+  { clave: 'pesoBaseHerbivoro', grupo: 'cadena', nombre: 'Herbívoros: peso base', defecto: 10, min: 0, max: 1e6, cambio: 'derivados' },
+  { clave: 'eficienciaHerbivoro', grupo: 'cadena', nombre: 'Herbívoros: fracción aprovechada de la planta', defecto: 0.5, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Al comerse una planta gana esta fracción de la energía de la planta, sin pasar de su capacidad.' },
+  { clave: 'mantenimientoCarnivoro', grupo: 'cadena', nombre: 'Carnívoros: gasto por seguir vivo', defecto: 1, min: 0, max: 1000, cambio: 'derivados' },
+  { clave: 'pesoBaseCarnivoro', grupo: 'cadena', nombre: 'Carnívoros: peso base', defecto: 10, min: 0, max: 1e6, cambio: 'derivados' },
+  { clave: 'eficienciaCarnivoro', grupo: 'cadena', nombre: 'Carnívoros: fracción aprovechada de la presa', defecto: 0.8, min: 0, max: 1, cambio: 'nada' },
+  { clave: 'pesoMusculo', grupo: 'cadena', nombre: 'Carnívoros: peso por unidad de fuerza', defecto: 20, min: 0, max: 1e6, cambio: 'derivados',
+    ayuda: 'peso = energía + a · capacidad + peso base + este valor · fuerza.' },
+  { clave: 'costeAtaque', grupo: 'cadena', nombre: 'Carnívoros: coste de cada intento de caza', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Se paga en cada intento, con éxito o sin él. La probabilidad de éxito es F/(1+F), con F la fuerza.' },
+  { clave: 'sigmaFuerza', grupo: 'cadena', nombre: 'Carnívoros: mutación de la fuerza (σ)', defecto: 0.1, min: 0, max: 10, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; si sale negativa, queda en 0.' },
+  { clave: 'densidadHerbivoros', grupo: 'cadena', nombre: 'Herbívoros al empezar', defecto: 0.02, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Fracción de las casillas. Pocos: si se sueltan muchos sobre un campo lleno de plantas, la población explota y se hunde.' },
+  { clave: 'densidadCarnivoros', grupo: 'cadena', nombre: 'Carnívoros al empezar', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Fracción de las casillas que quedan libres en la capa animal. También se pueden añadir con la simulación en marcha.' },
+  { clave: 'fraccionHerederosAnimales', grupo: 'cadena', nombre: 'Herederos entre los animales al empezar', defecto: 0.5, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Herederos: rumbo fijo, que heredan con probabilidad igual a su fidelidad. Vale para herbívoros y carnívoros.' },
+  { clave: 'fraccionTramosAnimales', grupo: 'cadena', nombre: 'Animales «por tramos» al empezar', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Siguen un rumbo al azar durante n ciclos (n es el gen «tramo») y luego sortean otro.' },
+  { clave: 'fraccionGiroAnimales', grupo: 'cadena', nombre: 'Animales «con giro» al empezar', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Su rumbo gira en cada ciclo un ángulo normal de desviación igual a su gen «giro». El resto de los animales son errantes.' },
+  { clave: 'sigmaGiro', grupo: 'cadena', nombre: 'Animales: mutación del giro (σ)', defecto: 0.02, min: 0, max: 10, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; si sale negativo, queda en 0. El tramo muta como la capacidad (σ logarítmica).' },
+  { clave: 'distanciaInicialMin', grupo: 'cadena', nombre: 'Plantas: distancia de la semilla, mínimo', defecto: 1, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'distanciaInicialMax', grupo: 'cadena', nombre: 'Plantas: distancia de la semilla, máximo', defecto: 8, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'velocidadAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: velocidad, mínimo', defecto: 0, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'velocidadAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: velocidad, máximo', defecto: 1, min: 0, max: 100, cambio: 'reiniciar' },
+  { clave: 'tramoInicialMin', grupo: 'cadena', nombre: 'Animales: tramo (ciclos), mínimo', defecto: 10, min: 1, max: 1e7, cambio: 'reiniciar' },
+  { clave: 'tramoInicialMax', grupo: 'cadena', nombre: 'Animales: tramo (ciclos), máximo', defecto: 1000, min: 1, max: 1e7, cambio: 'reiniciar' },
+  { clave: 'giroInicialMin', grupo: 'cadena', nombre: 'Animales: giro (radianes por ciclo), mínimo', defecto: 0, min: 0, max: 10, cambio: 'reiniciar' },
+  { clave: 'giroInicialMax', grupo: 'cadena', nombre: 'Animales: giro (radianes por ciclo), máximo', defecto: 0.5, min: 0, max: 10, cambio: 'reiniciar' },
+  { clave: 'capacidadAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: capacidad, mínimo', defecto: 80, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'capacidadAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: capacidad, máximo', defecto: 3000, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'umbralAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: umbral de reproducción, mínimo', defecto: 80, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'umbralAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: umbral de reproducción, máximo', defecto: 400, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'reservaAnimalInicialMin', grupo: 'cadena', nombre: 'Animales: reserva al nacer, mínimo', defecto: 30, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'reservaAnimalInicialMax', grupo: 'cadena', nombre: 'Animales: reserva al nacer, máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'fuerzaInicialMin', grupo: 'cadena', nombre: 'Carnívoros: fuerza, mínimo', defecto: 0, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'fuerzaInicialMax', grupo: 'cadena', nombre: 'Carnívoros: fuerza, máximo', defecto: 3, min: 0, max: 1000, cambio: 'reiniciar' },
+  { clave: 'diasArranque', grupo: 'cadena', nombre: 'Arranque: días con reposición', defecto: 0, min: 0, max: 100000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Durante estos días, al empezar cada día, cada especie de animal (nivel y modalidad de movimiento) que tenga menos individuos que el mínimo de abajo se repone hasta ese mínimo, con genes nuevos de los rangos iniciales. Cuenta desde la siembra (desde que se introducen, para los añadidos en marcha). Con 0, no se repone nunca.' },
+  { clave: 'minimoArranque', grupo: 'cadena', nombre: 'Arranque: mínimo de cada especie de animal', defecto: 10, min: 0, max: 100000, entero: true, cambio: 'nada',
+    ayuda: 'Hasta cuántos individuos se repone, durante el arranque, una especie de animal que se haya quedado por debajo.' },
 ];
 
 const POR_CLAVE = new Map(DEFINICIONES.map((d) => [d.clave, d]));
@@ -132,13 +256,26 @@ export function validar(entrada = {}) {
   for (const d of DEFINICIONES) {
     p[d.clave] = d.clave in entrada ? valorValido(d.clave, entrada[d.clave]) : d.defecto;
   }
-  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad']) {
+  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'velocidadAnimal', 'fuerza', 'tramo', 'giro',
+    'capacidadAnimal', 'umbralAnimal', 'reservaAnimal']) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
   }
+  // Capacidades (experimento 6): rangos ordenados y mínimos que quepan en las 100 unidades.
+  for (const gen of ['ataque', 'defensa', 'umbralParentesco']) {
+    const a = `${gen}InicialMin`;
+    const b = `${gen}InicialMax`;
+    if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
+  }
+  if (p.ataqueInicialMin + p.defensaInicialMin > 100) p.defensaInicialMin = 100 - p.ataqueInicialMin;
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
+  // Lo mismo entre los animales: ceden las últimas.
+  if (p.fraccionHerederosAnimales + p.fraccionTramosAnimales > 1) p.fraccionTramosAnimales = 1 - p.fraccionHerederosAnimales;
+  if (p.fraccionHerederosAnimales + p.fraccionTramosAnimales + p.fraccionGiroAnimales > 1) {
+    p.fraccionGiroAnimales = 1 - p.fraccionHerederosAnimales - p.fraccionTramosAnimales;
+  }
   p.diaInicial = p.diaInicial % p.diasPorAnio;
   return p;
 }
@@ -148,7 +285,7 @@ export function avisos(p) {
   const lista = [];
   const noche = p.ciclosPorDia / 2;
   const gastoMin = p.mantenimiento + p.costeCapacidad * p.capacidadInicialMin;
-  if (p.modoLuz === 'binaria' && p.ganancia <= 2 * p.mantenimiento) {
+  if (p.modoLuz !== 'elevacion' && p.ganancia <= 2 * p.mantenimiento) {
     lista.push('Con g ≤ 2 × el gasto por seguir vivo, ningún organismo inmóvil cubre su año: solo aguantan los que siguen al verano.');
   }
   if (p.capacidadInicialMax < noche * gastoMin) {

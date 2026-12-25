@@ -5,12 +5,12 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { mundoMudo, genes, verificarEstado } from './ayudas.js';
 
 const cerca = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
-const GENES = ['vel', 'cap', 'umbral', 'reserva', 'testigo'];
+const GENES = ['vel', 'cap', 'umbral', 'reserva', 'testigoVel', 'testigoCap', 'testigoUmbral', 'testigoReserva'];
 
 test('reproducción: con sigmas a 0 la cría es un clon, nace cerca y el progenitor paga reserva + coste', () => {
   const R = 2, n = 24;
   const reserva = 50, fijo = 10, prop = 0.1, E0 = 500;
-  const g = genes({ vel: 0, cap: 1000, umbral: 100, reserva, testigo: 0 });
+  const g = genes({ vel: 0, cap: 1000, umbral: 100, reserva, testigoCap: 700, testigoUmbral: 300 });
   const posiciones = new Set();
   for (let semilla = 1; semilla <= 60; semilla++) {
     const m = mundoMudo({ radioCria: R, costeCriaFijo: fijo, costeCriaProporcional: prop }, semilla);
@@ -54,7 +54,7 @@ test('reproducción: la mutación con sigmas > 0 cambia los genes; velocidad nun
   assert.ok(m.cont.nacimientos > 10);
   let distintos = 0;
   for (let i = 0; i < m.N; i++) {
-    assert.ok(m.vel[i] >= 0 && m.testigo[i] >= 0);
+    assert.ok(m.vel[i] >= 0 && m.testigoVel[i] >= 0);
     if (m.cap[i] !== 1000) distintos++;
   }
   assert.ok(distintos > 5);

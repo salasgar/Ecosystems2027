@@ -4,12 +4,14 @@
 import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
+import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
   'x', 'y',            // posición en coma flotante; la casilla es su redondeo
   'energia',           // reserva energética
-  'vel', 'cap', 'umbral', 'reserva', 'testigo', // genes
+  'vel', 'cap', 'umbral', 'reserva', // genes
+  'testigoVel',        // gen testigo de la velocidad (ver TESTIGO_DE)
   'gastoFijo',         // derivado: mantenimiento + b·capacidad
   'kv3',               // derivado: k·velocidad³
   'pesoFijo',          // derivado: a·capacidad + c
@@ -21,7 +23,39 @@ export const CAMPOS_REALES = [
   'rumbo',             // ángulo de su dirección, en radianes (0 = este, π/2 = sur); 0 en los errantes
   'pasoX', 'pasoY',    // derivado: su avance por ciclo, velocidad·(cos rumbo, sen rumbo)
   'fidelidad',         // gen de los herederos: probabilidad de heredar el rumbo del progenitor
+  'ataque', 'fotosintesis', 'defensa', // genes: reparto de 100 unidades (ver capacidades.js)
+  'parentesco',        // gen: cadena de 32 bits, guardada como entero sin signo
+  'umbralParentesco',  // gen: no ataca a quien tenga un grado de parentesco menor que este
+  'ataque2', 'defensa2', // genes: el segundo tipo de ataque y su defensa (0 si solo hay un tipo)
+  'neutra',            // gen: característica sin efecto que entra en el reparto (0 si no la hay)
+  'preferenciaAtaque1', // gen: probabilidad de usar el ataque 1 (solo con eleccionAtaque = hereditaria)
+  // Cadena trófica (experimento 4). Fuera de ella, todos son de nivel 0 y lo demás no se usa.
+  'nivel',             // 0 = planta (o autótrofo), 1 = herbívoro, 2 = carnívoro (ver NIVELES)
+  'fuerza',            // gen de los carnívoros: probabilidad de cazar F/(1+F); pesa
+  'distSemilla',       // gen de las plantas: distancia a la que lanzan la semilla
+  'tramo',             // gen de los «por tramos»: ciclos que mantienen cada rumbo
+  'finTramo',          // ciclo en que el «por tramos» sortea un rumbo nuevo
+  'giro',              // gen de los «con giro»: desviación del giro de su rumbo en cada ciclo (radianes)
+  // Un testigo por gen (testigos = cinco). Con testigos = uno valen 0 y no se usan.
+  'testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad',
+  'gastoTestigo',      // derivado: b·(testigo de la capacidad), si los testigos pagan
+  'kv3Testigo',        // derivado: k·(testigo de la velocidad)^α, si los testigos pagan
+  'pesoTestigo',       // derivado: a·(testigo de la capacidad), si los testigos pagan
 ];
+
+/**
+ * Gen testigo de cada gen. Un testigo muta igual que su gen pero no hace nada: ni
+ * mueve, ni almacena, ni decide cuándo reproducirse, ni da reserva a la cría, ni
+ * influye en el rumbo. Con `testigos = uno` (por defecto) solo hay el de la
+ * velocidad, y es gratis. Con `testigos = cinco` hay uno por gen y, si
+ * `costeTestigos = si`, cada uno paga lo que pagaría su gen con ese valor: el de
+ * la velocidad, el salto; el de la capacidad, su gasto y su peso; el de la
+ * reserva, el coste proporcional de la cría. El umbral y la fidelidad no cuestan
+ * nada, así que sus testigos solo derivan.
+ */
+export const TESTIGO_DE = {
+  vel: 'testigoVel', cap: 'testigoCap', umbral: 'testigoUmbral', reserva: 'testigoReserva', fidelidad: 'testigoFidelidad',
+};
 
 /**
  * Las especies. Solo se distinguen en cómo se mueven:
@@ -33,8 +67,22 @@ export const CAMPOS_REALES = [
 export const ERRANTE = 0;
 export const CON_RUMBO = 1;
 export const HEREDERO = 2;
-export const ESPECIES = ['Errantes', 'Con rumbo', 'Herederos'];
+/** Solo en la cadena trófica: rumbo al azar que se cambia por otro cada `tramo` ciclos. */
+export const POR_TRAMOS = 3;
+/** Solo en la cadena trófica: el rumbo gira en cada ciclo un ángulo normal de desviación `giro`. */
+export const CON_GIRO = 4;
+export const ESPECIES = ['Errantes', 'Con rumbo', 'Herederos', 'Por tramos', 'Con giro'];
 export const CAMPOS_ENTEROS = ['celda', 'fila', 'col'];
+
+/**
+ * Niveles de la cadena trófica. Las plantas ocupan la rejilla de siempre; los
+ * animales, otra (`rejillaAnimal`), de modo que en una casilla caben una planta
+ * y un animal. Los animales son errantes o herederos (ver arriba).
+ */
+export const PLANTA = 0;
+export const HERBIVORO = 1;
+export const CARNIVORO = 2;
+export const NIVELES = ['Plantas', 'Herbívoros', 'Carnívoros'];
 
 /** Partidas de la contabilidad de energía y contadores de sucesos. */
 export function contabilidadVacia() {
@@ -45,6 +93,7 @@ export function contabilidadVacia() {
     gastoFijo: 0,        // mantenimiento + capacidad
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
     movimiento: 0,       // coste de los saltos
+    testigos: 0,         // lo que cuestan los genes testigo (capacidad, salto y cría); 0 si son gratis
     reproduccion: 0,     // coste de reproducirse (sin contar lo que recibe la cría)
     recorteCria: 0,      // reserva dada que no cupo en la cría
     energiaMuertos: 0,   // energía que tenían al morir (negativa si fue por inanición)
@@ -52,9 +101,27 @@ export function contabilidadVacia() {
     muertesInanicion: 0,
     muertesAzar: 0,
     muertesBarrera: 0,   // organismos muertos al pintar una barrera encima
+    // Cadena trófica:
+    comida: 0,           // energía que ganan los animales al comer (lo que les cabe)
+    ataque: 0,           // coste de los intentos de caza
+    semillasPerdidas: 0, // reserva de las semillas que cayeron en mal sitio
+    introducido: 0,      // energía de los organismos añadidos con la simulación en marcha
+    repuestos: 0,        // organismos añadidos por la reposición del arranque (experimentos 4 y 6)
+    plantasComidas: 0,
+    ataques: 0,          // intentos de caza
+    cazas: 0,            // intentos con éxito
+    semillas: 0,         // semillas lanzadas (se pierdan o no)
     saltos: 0,           // saltos dados (velocidad > 0)
     cambiosIntentados: 0, // saltos que caían en otra casilla (o fuera del tablero)
     cambiosLogrados: 0,   // de ellos, los que encontraron la casilla libre
+    // Experimento 6 (ataque, fotosíntesis y defensa) y fase de arranque:
+    muertesDepredacion: 0, // organismos comidos por otro
+    encuentros: 0,         // intentos de ataque que encontraron a alguien en la casilla
+    perdonados: 0,         // de ellos, los que no se atacaron por parentesco
+    ingresoPresas: 0,      // energía ganada comiendo
+    energiaRepuestos: 0,   // la energía con la que entraron
+    peleasTipo2: 0,        // ataques resueltos con el ataque 2 (solo con dos tipos de ataque)
+    muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
   };
 }
 
@@ -63,13 +130,15 @@ export function crearMundo(parametros, semilla = 1) {
   const p = validar(parametros);
   const n = p.columnas;
   const m = p.filas;
-  const capacidad = 2 * n * m; // los muertos del ciclo conviven con las crías
+  // Los muertos del ciclo conviven con las crías; con la cadena trófica hay dos capas.
+  const capacidad = (p.cadenaTrofica === 'si' ? 4 : 2) * n * m;
   const mundo = {
     p, n, m, capacidad,
     semilla: semilla >>> 0,
     t: p.diaInicial * p.ciclosPorDia, // ciclo de reloj actual
     N: 0,                             // número de organismos
-    rejilla: new Int32Array(n * m).fill(-1), // índice del ocupante, -1 si está libre, -2 si es barrera
+    rejilla: new Int32Array(n * m).fill(-1), // plantas: índice del ocupante, -1 si está libre, -2 si es barrera
+    rejillaAnimal: new Int32Array(n * m).fill(-1), // lo mismo para los animales
     barrera: new Uint8Array(n * m),          // 1 = casilla prohibida (ver barreras.js)
     nBarreras: 0,
     muertos: new Int32Array(capacidad),
@@ -84,12 +153,16 @@ export function crearMundo(parametros, semilla = 1) {
     diaVisto: -1,      // último día cuyos sucesos (solsticios) se han atendido
     declinacion: 0,
     cont: contabilidadVacia(),
+    // Reposición del arranque: ciclo hasta el que se repone cada nivel (-1: nunca).
+    finArranque: [-1, -1, -1],
     // Rastro de linaje (opcional, para análisis): ver activarRastro.
     rastro: null,
     rastroLargo: 0,
     // Seguimiento de vida (opcional, para análisis): ver activarSeguimiento.
     vida: null,
     alMorir: null,
+    // Fase de arranque con reposición (ver reponerArranque). `diaFin`: día en que acabó, o -1.
+    arranque: { activo: p.poblacionArranque > 0, diasSinReponer: 0, diaFin: -1 },
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -100,9 +173,23 @@ export function crearMundo(parametros, semilla = 1) {
 export function derivar(mundo, i) {
   const p = mundo.p;
   const v = mundo.vel[i];
-  mundo.gastoFijo[i] = p.mantenimiento + p.costeCapacidad * mundo.cap[i];
-  mundo.kv3[i] = p.costeMovimiento * v * v * v;
-  mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + p.pesoBase;
+  const nivel = mundo.nivel[i];
+  const mant = nivel === HERBIVORO ? p.mantenimientoHerbivoro : nivel === CARNIVORO ? p.mantenimientoCarnivoro : p.mantenimiento;
+  const base = nivel === HERBIVORO ? p.pesoBaseHerbivoro : nivel === CARNIVORO ? p.pesoBaseCarnivoro : p.pesoBase;
+  mundo.gastoFijo[i] = mant + p.costeCapacidad * mundo.cap[i];
+  // Con α = 3 se multiplica a mano: Math.pow podría diferir en el último bit.
+  mundo.kv3[i] = p.costeMovimiento * (p.expVelocidad === 3 ? v * v * v : Math.pow(v, p.expVelocidad));
+  mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + base + (nivel === CARNIVORO ? p.pesoMusculo * mundo.fuerza[i] : 0);
+  // Los testigos pagan lo que pagaría su gen con ese valor (si hay uno por gen y
+  // pagan). El de la velocidad de una planta de la cadena trófica no paga: las
+  // plantas no se mueven, su velocidad no es un gen.
+  const pagan = p.testigos === 'cinco' && p.costeTestigos === 'si';
+  const tv = mundo.testigoVel[i];
+  const tc = mundo.testigoCap[i];
+  const planta = nivel === PLANTA && p.cadenaTrofica === 'si';
+  mundo.gastoTestigo[i] = pagan ? p.costeCapacidad * tc : 0;
+  mundo.kv3Testigo[i] = pagan && !planta ? p.costeMovimiento * (p.expVelocidad === 3 ? tv * tv * tv : Math.pow(tv, p.expVelocidad)) : 0;
+  mundo.pesoTestigo[i] = pagan ? p.pesoCapacidad * tc : 0;
   const conRumbo = mundo.especie[i] !== ERRANTE;
   mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
   mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
@@ -143,18 +230,29 @@ export function alEmpezarDia(mundo, dia) {
   }
 }
 
+/** Rejilla de la capa de un nivel: la de siempre para las plantas, la otra para los animales. */
+export function rejillaDe(mundo, nivel) {
+  return nivel === PLANTA ? mundo.rejilla : mundo.rejillaAnimal;
+}
+
 /**
  * Coloca un organismo nuevo en una casilla libre. `genes` = {vel, cap, umbral,
- * reserva, testigo} y, si no es un errante, {especie, rumbo} (y `fidelidad` en los
- * herederos); sin `especie` es un errante. `energia` se recorta a su capacidad.
- * Devuelve su índice, o -1 si la casilla está ocupada o es una barrera.
+ * reserva, testigoVel} (sin `testigoVel`, el de la velocidad es igual a ella);
+ * con `testigos = cinco`, también {testigoCap, testigoUmbral, testigoReserva,
+ * testigoFidelidad} (el que no se da vale 0 y no cuesta nada). Si no es un errante, {especie, rumbo} (y `fidelidad` en los
+ * herederos); sin `especie` es un errante. Con la cadena trófica, además, `nivel`
+ * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas).
+ * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
+ * de su capa está ocupada o es una barrera.
  */
 export function colocar(mundo, fila, col, genes, energia) {
   const { n } = mundo;
   const celda = fila * n + col;
-  if (mundo.rejilla[celda] !== -1) return -1;
+  const nivel = genes.nivel === HERBIVORO || genes.nivel === CARNIVORO ? genes.nivel : PLANTA;
+  const rejilla = rejillaDe(mundo, nivel);
+  if (rejilla[celda] !== -1) return -1;
   const i = mundo.N++;
-  mundo.rejilla[celda] = i;
+  rejilla[celda] = i;
   mundo.celda[i] = celda;
   mundo.fila[i] = fila;
   mundo.col[i] = col;
@@ -164,10 +262,32 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.cap[i] = genes.cap;
   mundo.umbral[i] = genes.umbral;
   mundo.reserva[i] = genes.reserva;
-  mundo.testigo[i] = genes.testigo ?? genes.vel;
-  mundo.especie[i] = genes.especie === CON_RUMBO || genes.especie === HEREDERO ? genes.especie : ERRANTE;
+  mundo.testigoVel[i] = genes.testigoVel ?? genes.vel;
+  mundo.especie[i] = [CON_RUMBO, HEREDERO, POR_TRAMOS, CON_GIRO].includes(genes.especie) ? genes.especie : ERRANTE;
   mundo.rumbo[i] = mundo.especie[i] === ERRANTE ? 0 : (genes.rumbo ?? 0);
   mundo.fidelidad[i] = mundo.especie[i] === HEREDERO ? (genes.fidelidad ?? 0) : 0;
+  // Capacidades: sin datos, una planta pura (0, 100, 0) que no respeta a nadie.
+  mundo.ataque[i] = genes.ataque ?? 0;
+  mundo.defensa[i] = genes.defensa ?? 0;
+  mundo.ataque2[i] = genes.ataque2 ?? 0;
+  mundo.defensa2[i] = genes.defensa2 ?? 0;
+  mundo.neutra[i] = genes.neutra ?? 0;
+  mundo.fotosintesis[i] = Math.max(0, TOTAL_CAPACIDADES - mundo.ataque[i] - mundo.defensa[i]
+    - mundo.ataque2[i] - mundo.defensa2[i] - mundo.neutra[i]);
+  mundo.preferenciaAtaque1[i] = genes.preferenciaAtaque1 ?? mundo.p.probAtaque1;
+  mundo.parentesco[i] = (genes.parentesco ?? 0) >>> 0;
+  mundo.umbralParentesco[i] = genes.umbralParentesco ?? 0;
+  mundo.nivel[i] = nivel;
+  mundo.fuerza[i] = nivel === CARNIVORO ? (genes.fuerza ?? 0) : 0;
+  mundo.distSemilla[i] = nivel === PLANTA ? (genes.distSemilla ?? 0) : 0;
+  mundo.tramo[i] = mundo.especie[i] === POR_TRAMOS ? (genes.tramo ?? 1) : 0;
+  mundo.finTramo[i] = mundo.t + mundo.tramo[i];
+  mundo.giro[i] = mundo.especie[i] === CON_GIRO ? (genes.giro ?? 0) : 0;
+  const cinco = mundo.p.testigos === 'cinco';
+  mundo.testigoCap[i] = cinco ? (genes.testigoCap ?? 0) : 0;
+  mundo.testigoUmbral[i] = cinco ? (genes.testigoUmbral ?? 0) : 0;
+  mundo.testigoReserva[i] = cinco ? (genes.testigoReserva ?? 0) : 0;
+  mundo.testigoFidelidad[i] = cinco && mundo.especie[i] === HEREDERO ? (genes.testigoFidelidad ?? 0) : 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
   mundo.nacimiento[i] = mundo.t;
   mundo.yRef[i] = mundo.y[i];
@@ -195,7 +315,7 @@ export function activarRastro(mundo, largo) {
  * mismo desde que nace, en `mundo.vida` (cuatro valores por organismo: Δx y Δy
  * netos sin dar la vuelta al cilindro, camino recorrido sumando todos sus saltos
  * y número de cambios de casilla). Cada vez que muere uno se llama a
- * `alMorir(i, t, porInanicion, porBarrera)` con sus datos todavía en su sitio (salvo la
+ * `alMorir(i, t, porInanicion, porBarrera, porDepredacion)` con sus datos todavía en su sitio (salvo la
  * energía, que es la del ciclo anterior). No altera la simulación ni se guarda
  * con ella.
  */
@@ -212,7 +332,7 @@ export function anotarRastro(mundo, s) {
 
 /**
  * Población inicial: cada casilla se ocupa con probabilidad `densidadInicial`.
- * La velocidad (y el gen testigo) se sortean uniformes en su rango; los otros
+ * La velocidad (y su gen testigo) se sortean uniformes en su rango; los otros
  * genes, uniformes en escala logarítmica. Cada organismo empieza con la energía
  * de su umbral de reproducción (o su capacidad, si es menor). Con probabilidad
  * `fraccionConRumbo` es de la especie con rumbo y con probabilidad
@@ -225,31 +345,292 @@ export function sembrar(mundo) {
   const s = mundo.azar;
   const entre = (a, b) => a + (b - a) * uniforme(s);
   const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  if (p.cadenaTrofica === 'si') return sembrarCadena(mundo, entre, entreLog);
+  for (let f = 0; f < mundo.m; f++) {
+    for (let c = 0; c < mundo.n; c++) {
+      if (uniforme(s) >= p.densidadInicial) continue;
+      const genes = genesAlAzar(mundo);
+      colocar(mundo, f, c, genes, genes.umbral);
+    }
+  }
+  // Con fase de arranque, la población se completa ya desde el instante 0.
+  if (mundo.arranque.activo) completarPoblacion(mundo);
+  return mundo.N;
+}
+
+/** Genes de un organismo sembrado, sorteados en los rangos iniciales (ver `sembrar`). */
+export function genesAlAzar(mundo) {
+  const p = mundo.p;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  const genes = {
+    vel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+    cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
+    umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
+    reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
+    testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+  };
+  if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
+    const u = uniforme(s);
+    if (u < p.fraccionConRumbo) {
+      genes.especie = CON_RUMBO;
+      genes.rumbo = 2 * Math.PI * uniforme(s);
+    } else if (u < p.fraccionConRumbo + p.fraccionHerederos) {
+      genes.especie = HEREDERO;
+      genes.rumbo = 2 * Math.PI * uniforme(s);
+      genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
+    }
+  }
+  if (p.capacidades !== 'no') {
+    Object.assign(genes, sortearCapacidades(p, s));
+    if (p.parentesco === 'si') {
+      genes.parentesco = Math.floor(uniforme(s) * 4294967296);
+      genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
+    }
+    if (p.tiposAtaque === 'dos' && p.eleccionAtaque === 'hereditaria') genes.preferenciaAtaque1 = uniforme(s);
+  }
+  sortearTestigos(mundo, genes, false);
+  return genes;
+}
+
+/**
+ * Con `testigos = cinco`, añade a `genes` los testigos de la capacidad, el umbral y
+ * la reserva, sorteados en el rango inicial de su gen (el de los animales si
+ * `animal`), y el de la fidelidad si es un heredero. Se sortean después de todo lo
+ * demás, para que con `testigos = uno` la siembra gaste los mismos números al azar.
+ */
+function sortearTestigos(mundo, genes, animal) {
+  const p = mundo.p;
+  if (p.testigos !== 'cinco') return;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  if (animal) {
+    genes.testigoCap = entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax);
+    genes.testigoUmbral = entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax);
+    genes.testigoReserva = entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax);
+  } else {
+    genes.testigoCap = entreLog(p.capacidadInicialMin, p.capacidadInicialMax);
+    genes.testigoUmbral = entreLog(p.umbralInicialMin, p.umbralInicialMax);
+    genes.testigoReserva = entreLog(p.reservaInicialMin, p.reservaInicialMax);
+  }
+  if (genes.especie === HEREDERO) genes.testigoFidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
+}
+
+/**
+ * Añade organismos al azar (como los de la siembra, en casillas libres al azar)
+ * hasta que haya `poblacionArranque`. Devuelve cuántos ha añadido. Si el tablero
+ * está tan lleno que no encuentra sitio, deja de intentarlo.
+ */
+function completarPoblacion(mundo) {
+  const { n, m, p } = mundo;
+  const faltan = p.poblacionArranque - mundo.N;
+  let puestos = 0;
+  for (let intento = 0; puestos < faltan && intento < 20 * faltan; intento++) {
+    const f = Math.floor(uniforme(mundo.azar) * m);
+    const c = Math.floor(uniforme(mundo.azar) * n);
+    if (mundo.rejilla[f * n + c] !== -1) continue;
+    const genes = genesAlAzar(mundo);
+    const i = colocar(mundo, f, c, genes, genes.umbral);
+    if (i < 0) continue;
+    mundo.cont.energiaRepuestos += mundo.energia[i];
+    puestos++;
+  }
+  mundo.cont.repuestos += puestos;
+  return puestos;
+}
+
+/**
+ * Fase de arranque con reposición (`poblacionArranque` > 0). Se llama al
+ * principio de cada día mientras `mundo.arranque.activo`: si hay menos organismos
+ * que `poblacionArranque`, se completa con organismos al azar. Cuando pasan
+ * `diasEstablesArranque` días seguidos sin que haga falta añadir a nadie, la
+ * población se mantiene sola: el arranque acaba y ya no se crea ninguno más.
+ * Devuelve cuántos ha añadido.
+ */
+export function reponerArranque(mundo) {
+  const a = mundo.arranque;
+  if (!a.activo) return 0;
+  if (mundo.N >= mundo.p.poblacionArranque) {
+    a.diasSinReponer++;
+    if (a.diasSinReponer >= mundo.p.diasEstablesArranque) {
+      a.activo = false;
+      a.diaFin = Math.floor(mundo.t / mundo.p.ciclosPorDia);
+    }
+    return 0;
+  }
+  a.diasSinReponer = 0;
+  return completarPoblacion(mundo);
+}
+
+/**
+ * Siembra de la cadena trófica: plantas con la densidad inicial (inmóviles, con su
+ * distancia de semilla uniforme en su rango) y, encima, herbívoros y carnívoros.
+ */
+function sembrarCadena(mundo, entre, entreLog) {
+  const p = mundo.p;
+  const s = mundo.azar;
   for (let f = 0; f < mundo.m; f++) {
     for (let c = 0; c < mundo.n; c++) {
       if (uniforme(s) >= p.densidadInicial) continue;
       const genes = {
-        vel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        vel: 0,
         cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
         umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
         reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
-        testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        nivel: PLANTA,
+        distSemilla: entre(p.distanciaInicialMin, p.distanciaInicialMax),
       };
-      if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
-        const u = uniforme(s);
-        if (u < p.fraccionConRumbo) {
-          genes.especie = CON_RUMBO;
-          genes.rumbo = 2 * Math.PI * uniforme(s);
-        } else if (u < p.fraccionConRumbo + p.fraccionHerederos) {
-          genes.especie = HEREDERO;
-          genes.rumbo = 2 * Math.PI * uniforme(s);
-          genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
-        }
-      }
+      sortearTestigos(mundo, genes, false);
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
+  sembrarAnimales(mundo, HERBIVORO, p.densidadHerbivoros);
+  sembrarAnimales(mundo, CARNIVORO, p.densidadCarnivoros);
   return mundo.N;
+}
+
+/**
+ * Genes de un animal nuevo, sorteados en los rangos iniciales de los parámetros.
+ * Sin `especie`, la modalidad de movimiento se sortea con las fracciones de los
+ * parámetros; con ella, es esa. Los sorteos van en el mismo orden en los dos casos.
+ */
+function genesAnimal(mundo, nivel, especie) {
+  const p = mundo.p;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  const genes = {
+    vel: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
+    cap: entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax),
+    umbral: entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax),
+    reserva: entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax),
+    testigoVel: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
+    nivel,
+    especie: ERRANTE,
+  };
+  if (especie === undefined) {
+    const u = uniforme(s);
+    const fH = p.fraccionHerederosAnimales;
+    const fT = fH + p.fraccionTramosAnimales;
+    const fG = fT + p.fraccionGiroAnimales;
+    especie = u < fH ? HEREDERO : u < fT ? POR_TRAMOS : u < fG ? CON_GIRO : ERRANTE;
+  }
+  if (especie !== ERRANTE) {
+    genes.rumbo = 2 * Math.PI * uniforme(s);
+    genes.especie = especie;
+    if (especie === HEREDERO) genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
+    else if (especie === POR_TRAMOS) genes.tramo = entreLog(p.tramoInicialMin, p.tramoInicialMax);
+    else genes.giro = entre(p.giroInicialMin, p.giroInicialMax);
+  }
+  if (nivel === CARNIVORO) genes.fuerza = entre(p.fuerzaInicialMin, p.fuerzaInicialMax);
+  sortearTestigos(mundo, genes, true);
+  return genes;
+}
+
+/** Animales nuevos en casillas libres de la capa animal. Devuelve cuántos y su energía. */
+function sembrarAnimales(mundo, nivel, densidad) {
+  const s = mundo.azar;
+  let cuantos = 0;
+  let energia = 0;
+  if (!(densidad > 0)) return { cuantos, energia };
+  for (let f = 0; f < mundo.m; f++) {
+    for (let c = 0; c < mundo.n; c++) {
+      if (mundo.rejillaAnimal[f * mundo.n + c] !== -1 || uniforme(s) >= densidad) continue;
+      const genes = genesAnimal(mundo, nivel);
+      const i = colocar(mundo, f, c, genes, genes.umbral);
+      cuantos++;
+      energia += mundo.energia[i];
+    }
+  }
+  abrirArranque(mundo, nivel);
+  return { cuantos, energia };
+}
+
+/**
+ * Añade herbívoros o carnívoros a un mundo en marcha: ocupa cada casilla libre de
+ * la capa animal con probabilidad `densidad`, con los rangos iniciales de los
+ * parámetros. Su energía se apunta en `cont.introducido`, para que la
+ * contabilidad siga cuadrando. Si hay días de arranque, desde ahora se reponen
+ * las especies de ese nivel durante ese tiempo. Devuelve cuántos se han añadido.
+ */
+export function introducir(mundo, nivel, densidad) {
+  if (nivel !== HERBIVORO && nivel !== CARNIVORO) throw new Error('Solo se pueden introducir herbívoros o carnívoros.');
+  const { cuantos, energia } = sembrarAnimales(mundo, nivel, densidad);
+  mundo.cont.introducido += energia;
+  return cuantos;
+}
+
+/** Abre (o vuelve a abrir) el arranque de un nivel: desde ahora y durante `diasArranque` días. */
+function abrirArranque(mundo, nivel) {
+  const dias = mundo.p.diasArranque;
+  if (dias > 0) mundo.finArranque[nivel] = mundo.t + dias * mundo.p.ciclosPorDia;
+}
+
+/** Modalidades de movimiento que tienen los animales sembrados (fracción inicial mayor que 0). */
+export function modalidadesAnimales(p) {
+  const fH = p.fraccionHerederosAnimales;
+  const fT = p.fraccionTramosAnimales;
+  const fG = p.fraccionGiroAnimales;
+  const lista = [];
+  if (1 - fH - fT - fG > 1e-12) lista.push(ERRANTE);
+  if (fH > 0) lista.push(HEREDERO);
+  if (fT > 0) lista.push(POR_TRAMOS);
+  if (fG > 0) lista.push(CON_GIRO);
+  return lista;
+}
+
+/** Si algún nivel está todavía en su arranque. */
+export function enArranque(mundo) {
+  return mundo.t < mundo.finArranque[HERBIVORO] || mundo.t < mundo.finArranque[CARNIVORO];
+}
+
+/**
+ * Reposición del arranque: cada especie de animal (nivel y modalidad) de un nivel
+ * que siga en su arranque y tenga menos de `minimoArranque` individuos se repone
+ * hasta ese mínimo, en casillas libres de la capa animal elegidas al azar. Los
+ * repuestos llevan genes nuevos de los rangos iniciales, como los sembrados, y
+ * su energía se apunta en `cont.introducido`. El motor la llama al empezar cada
+ * día. Devuelve cuántos ha añadido.
+ */
+export function reponer(mundo) {
+  if (!enArranque(mundo)) return 0;
+  const p = mundo.p;
+  const s = mundo.azar;
+  const casillas = mundo.n * mundo.m;
+  const censo = censoCadena(mundo);
+  const modalidades = modalidadesAnimales(p);
+  let total = 0;
+  for (const nivel of [HERBIVORO, CARNIVORO]) {
+    if (!(mundo.t < mundo.finArranque[nivel])) continue;
+    for (const especie of modalidades) {
+      let faltan = p.minimoArranque - censo[nivel][especie];
+      // Casillas al azar hasta dar con libres; si la capa está casi llena, se desiste.
+      for (let intentos = 0; faltan > 0 && intentos < 100 * p.minimoArranque; intentos++) {
+        const k = Math.floor(uniforme(s) * casillas);
+        if (mundo.rejillaAnimal[k] !== -1) continue;
+        const genes = genesAnimal(mundo, nivel, especie);
+        const i = colocar(mundo, Math.floor(k / mundo.n), k % mundo.n, genes, genes.umbral);
+        mundo.cont.introducido += mundo.energia[i];
+        mundo.cont.repuestos++;
+        total++;
+        faltan--;
+      }
+    }
+  }
+  return total;
+}
+
+/**
+ * Cuántos organismos hay de cada especie: `censo[nivel][especie]`, con los
+ * índices de NIVELES y de ESPECIES (las plantas, todas en la especie 0).
+ */
+export function censoCadena(mundo) {
+  const censo = NIVELES.map(() => ESPECIES.map(() => 0));
+  for (let i = 0; i < mundo.N; i++) censo[mundo.nivel[i]][mundo.especie[i]]++;
+  return censo;
 }
 
 /** Suma de las reservas de todos los organismos. */
@@ -265,27 +646,31 @@ export function energiaTotal(mundo) {
  */
 export function comprobarInvariantes(mundo) {
   const fallos = [];
-  const { n, m, N, rejilla } = mundo;
+  const { n, m, N } = mundo;
   let ocupadas = 0;
   let barreras = 0;
-  for (let c = 0; c < n * m; c++) {
-    const i = rejilla[c];
-    if (mundo.barrera[c] === 1) {
-      barreras++;
-      if (i !== -2) fallos.push(`casilla ${c}: es barrera y su rejilla vale ${i}`);
-      continue;
+  for (let c = 0; c < n * m; c++) if (mundo.barrera[c] === 1) barreras++;
+  for (const [nombre, rejilla, animal] of [['plantas', mundo.rejilla, false], ['animales', mundo.rejillaAnimal, true]]) {
+    for (let c = 0; c < n * m; c++) {
+      const i = rejilla[c];
+      if (mundo.barrera[c] === 1) {
+        if (i !== -2) fallos.push(`casilla ${c} (${nombre}): es barrera y su rejilla vale ${i}`);
+        continue;
+      }
+      if (i === -2) { fallos.push(`casilla ${c} (${nombre}): marcada como barrera en la rejilla pero no en el mapa`); continue; }
+      if (i === -1) continue;
+      ocupadas++;
+      if (i < 0 || i >= N) fallos.push(`casilla ${c} (${nombre}): índice ${i} fuera de 0..${N - 1}`);
+      else if (mundo.celda[i] !== c) fallos.push(`casilla ${c} (${nombre}): el organismo ${i} dice estar en ${mundo.celda[i]}`);
+      else if ((mundo.nivel[i] !== PLANTA) !== animal) fallos.push(`casilla ${c}: el organismo ${i} está en la capa que no es la suya`);
     }
-    if (i === -2) { fallos.push(`casilla ${c}: marcada como barrera en la rejilla pero no en el mapa`); continue; }
-    if (i === -1) continue;
-    ocupadas++;
-    if (i < 0 || i >= N) fallos.push(`casilla ${c}: índice ${i} fuera de 0..${N - 1}`);
-    else if (mundo.celda[i] !== c) fallos.push(`casilla ${c}: el organismo ${i} dice estar en ${mundo.celda[i]}`);
   }
   if (ocupadas !== N) fallos.push(`hay ${ocupadas} casillas ocupadas y ${N} organismos`);
   if (barreras !== mundo.nBarreras) fallos.push(`hay ${barreras} casillas de barrera y nBarreras vale ${mundo.nBarreras}`);
   for (let i = 0; i < N && fallos.length < 20; i++) {
     const c = mundo.celda[i];
     if (c < 0 || c >= n * m) { fallos.push(`organismo ${i}: casilla ${c}`); continue; }
+    const rejilla = rejillaDe(mundo, mundo.nivel[i]);
     if (rejilla[c] !== i) fallos.push(`organismo ${i}: su casilla ${c} tiene a ${rejilla[c]}`);
     if (mundo.fila[i] * n + mundo.col[i] !== c) fallos.push(`organismo ${i}: fila y columna no coinciden con su casilla`);
     if (Math.floor(mundo.x[i] + 0.5) !== mundo.col[i] || Math.floor(mundo.y[i] + 0.5) !== mundo.fila[i]) {
@@ -297,6 +682,28 @@ export function comprobarInvariantes(mundo) {
     if (mundo.energia[i] < 0) fallos.push(`organismo ${i}: energía negativa`);
     if (mundo.energia[i] > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: energía por encima de su capacidad`);
     if (mundo.vel[i] < 0) fallos.push(`organismo ${i}: velocidad negativa`);
+    if (mundo.p.capacidades !== 'no') {
+      const a = mundo.ataque[i];
+      const fo = mundo.fotosintesis[i];
+      const d = mundo.defensa[i];
+      const a2 = mundo.ataque2[i];
+      const d2 = mundo.defensa2[i];
+      const ne = mundo.neutra[i];
+      if (a < 0 || fo < 0 || d < 0 || a2 < 0 || d2 < 0 || ne < 0) fallos.push(`organismo ${i}: capacidad negativa (${a}, ${fo}, ${d}, ${a2}, ${d2}, ${ne})`);
+      const suma = a + fo + d + a2 + d2 + ne;
+      if (Math.abs(suma - TOTAL_CAPACIDADES) > 1e-9) fallos.push(`organismo ${i}: sus capacidades suman ${suma}`);
+      if (mundo.p.tiposAtaque !== 'dos' && (a2 !== 0 || d2 !== 0)) fallos.push(`organismo ${i}: tiene ataque 2 o defensa 2 con un solo tipo de ataque`);
+      if (mundo.p.caracteristicaNeutra !== 'si' && ne !== 0) fallos.push(`organismo ${i}: tiene característica sin efecto y no está activada`);
+      const pr = mundo.preferenciaAtaque1[i];
+      if (pr < 0 || pr > 1) fallos.push(`organismo ${i}: preferencia por el ataque 1 fuera de [0, 1] (${pr})`);
+    }
+    if (mundo.fuerza[i] < 0) fallos.push(`organismo ${i}: fuerza negativa`);
+    if (mundo.testigoVel[i] < 0 || mundo.testigoCap[i] < 0 || mundo.testigoUmbral[i] < 0 || mundo.testigoReserva[i] < 0) fallos.push(`organismo ${i}: gen testigo negativo`);
+    if (mundo.testigoFidelidad[i] < 0 || mundo.testigoFidelidad[i] > 1) fallos.push(`organismo ${i}: testigo de la fidelidad fuera de [0, 1]`);
+    if (mundo.p.testigos !== 'cinco' && (mundo.testigoCap[i] !== 0 || mundo.testigoUmbral[i] !== 0 || mundo.testigoReserva[i] !== 0 || mundo.testigoFidelidad[i] !== 0)) {
+      fallos.push(`organismo ${i}: tiene testigos de más con testigos = ${mundo.p.testigos}`);
+    }
+    if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
   return fallos;
 }
@@ -323,16 +730,54 @@ export function cambiarParametros(mundo, cambios, definiciones) {
   return { aplicados, requierenReinicio };
 }
 
+/**
+ * Energía por ciclo de luz que corresponde al día `dia` (contado desde el
+ * principio de la simulación). Sin cambio de luz (`aniosCambioLuz` = 0) es
+ * siempre `ganancia`. Con él, vale `ganancia` hasta el año `inicioCambioLuz`,
+ * pasa en línea recta a `gananciaFinal` durante `aniosCambioLuz` años y se queda
+ * ahí. Cambia de día en día, no dentro de un día.
+ */
+export function gananciaEnDia(p, dia) {
+  if (!(p.aniosCambioLuz > 0)) return p.ganancia;
+  const avance = (dia / p.diasPorAnio - p.inicioCambioLuz) / p.aniosCambioLuz;
+  if (avance <= 0) return p.ganancia;
+  if (avance >= 1) return p.gananciaFinal;
+  return p.ganancia + (p.gananciaFinal - p.ganancia) * avance;
+}
+
 /** Magnitudes que se pueden pintar en el mapa. */
-export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie'];
+export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigoVel', 'edad', 'especie', 'cadena',
+  'ataque', 'fotosintesis', 'defensa', 'umbralParentesco',
+  'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1',
+  'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad'];
+
+/** Posición de cada modalidad de movimiento en el modo 'cadena' (la «con rumbo», con los herederos). */
+const MODALIDAD_EN_CADENA = [0, 1, 1, 2, 3];
 
 /**
  * Rellena `salida` (un valor por casilla, NaN si está vacía) con la magnitud
- * pedida: un gen, 'llenado' (energía / capacidad) o 'edad' (en días).
+ * pedida: un gen, 'llenado' (energía / capacidad), 'edad' (en días) o 'cadena'
+ * (0: planta; 1-4: herbívoro errante, heredero, por tramos, con giro; 5-8: lo
+ * mismo en carnívoros). Con la cadena trófica, el animal tapa a la planta de su
+ * casilla.
  */
 export function campo(mundo, modo, salida) {
   const { N, celda } = mundo;
   salida.fill(NaN);
+  if (mundo.p.cadenaTrofica === 'si') {
+    // Dos pasadas: primero las plantas y después los animales, que quedan encima.
+    const { nivel, especie } = mundo;
+    for (const animales of [false, true]) {
+      for (let i = 0; i < N; i++) {
+        if ((nivel[i] !== PLANTA) !== animales) continue;
+        salida[celda[i]] = modo === 'cadena'
+          ? (nivel[i] === PLANTA ? 0 : 1 + 4 * (nivel[i] - 1) + MODALIDAD_EN_CADENA[especie[i]])
+          : valorDeCampo(mundo, modo, i);
+      }
+    }
+    return;
+  }
+  if (modo === 'cadena') return;
   if (modo === 'llenado') {
     for (let i = 0; i < N; i++) salida[celda[i]] = mundo.energia[i] / mundo.cap[i];
   } else if (modo === 'edad') {
@@ -345,16 +790,35 @@ export function campo(mundo, modo, salida) {
   return salida;
 }
 
-/** Datos del organismo que ocupa una casilla, o null si está vacía. */
-export function organismoEn(mundo, celda) {
-  const i = mundo.rejilla[celda];
+/** Valor de la magnitud `modo` para el organismo i (lo mismo que `campo`, uno a uno). */
+function valorDeCampo(mundo, modo, i) {
+  if (modo === 'llenado') return mundo.energia[i] / mundo.cap[i];
+  if (modo === 'edad') return (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia;
+  return mundo[MODOS_DE_CAMPO.includes(modo) ? modo : 'vel'][i];
+}
+
+/**
+ * Datos del organismo que ocupa una casilla, o null si está vacía. Con la cadena
+ * trófica, el animal si lo hay (o la planta, con `capa = 'plantas'`).
+ */
+export function organismoEn(mundo, celda, capa = 'animales') {
+  let i = mundo.rejilla[celda];
+  if (capa === 'animales' && mundo.rejillaAnimal[celda] >= 0) i = mundo.rejillaAnimal[celda];
   if (i === undefined || i < 0) return null;
   return {
     fila: mundo.fila[i], col: mundo.col[i],
     energia: mundo.energia[i],
     vel: mundo.vel[i], cap: mundo.cap[i], umbral: mundo.umbral[i],
-    reserva: mundo.reserva[i], testigo: mundo.testigo[i],
+    reserva: mundo.reserva[i], testigoVel: mundo.testigoVel[i],
+    testigoCap: mundo.testigoCap[i], testigoUmbral: mundo.testigoUmbral[i],
+    testigoReserva: mundo.testigoReserva[i], testigoFidelidad: mundo.testigoFidelidad[i],
     especie: mundo.especie[i], rumbo: mundo.rumbo[i], fidelidad: mundo.fidelidad[i],
+    ataque: mundo.ataque[i], fotosintesis: mundo.fotosintesis[i], defensa: mundo.defensa[i],
+    parentesco: mundo.parentesco[i], umbralParentesco: mundo.umbralParentesco[i],
+    ataque2: mundo.ataque2[i], defensa2: mundo.defensa2[i], neutra: mundo.neutra[i],
+    preferenciaAtaque1: mundo.preferenciaAtaque1[i],
+    nivel: mundo.nivel[i], fuerza: mundo.fuerza[i], distSemilla: mundo.distSemilla[i],
+    tramo: mundo.tramo[i], giro: mundo.giro[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
   };

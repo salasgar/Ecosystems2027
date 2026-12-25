@@ -20,6 +20,8 @@
 // llamada justo antes de que nazca la cría y simula con la copia. La llamada no
 // usa el generador aleatorio, así que la simulación es la misma que con el motor
 // sin tocar.
+// No sirve para la cadena trófica: la semilla se paga antes de nacer, y aquí saldría la
+// energía de después de pagar.
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { cpSync, readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -29,7 +31,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras } from './argumentos.mjs';
 
-const LINEA_CRIA = '              if (rejilla[destino] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, vecDc[idx], vecDf[idx]))) {';
+const LINEA_CRIA = '          if (destino >= 0) {\n              {';
 const ANCLA = `${LINEA_CRIA}
                 const j = N++;`;
 const GANCHO = `${LINEA_CRIA}

@@ -2,6 +2,7 @@
 // series de memoria acotada. Sin DOM.
 
 import { avanzar } from './ciclo.js';
+import { gananciaEnDia } from './mundo.js';
 import { SerieDiezmada, SerieReciente } from './serie.js';
 
 /** Número de intervalos de los histogramas de genes. */
@@ -10,14 +11,22 @@ export const INTERVALOS = 44;
 /**
  * Genes y la escala (logarítmica) de su histograma. Lo que cae fuera se cuenta
  * en el intervalo extremo: en la velocidad, el de abajo recoge a los inmóviles.
+ * Cada testigo usa la escala de su gen (`testigoDe`), para compararlos a ojo. Los
+ * de la capacidad, el umbral y la reserva solo existen con `testigos = cinco`;
+ * con «uno», sus histogramas quedan vacíos. Los nuevos van al final.
  */
 export const GENES = [
   { clave: 'vel', nombre: 'Velocidad', min: 1e-3, max: 3 },
   { clave: 'cap', nombre: 'Capacidad de almacenamiento', min: 10, max: 1e5 },
   { clave: 'umbral', nombre: 'Umbral de reproducción', min: 10, max: 1e5 },
   { clave: 'reserva', nombre: 'Reserva al nacer', min: 1, max: 1e4 },
-  { clave: 'testigo', nombre: 'Gen testigo (sin efecto)', min: 1e-3, max: 3 },
+  { clave: 'testigoVel', nombre: 'Testigo de la velocidad', min: 1e-3, max: 3, testigoDe: 'vel' },
+  { clave: 'testigoCap', nombre: 'Testigo de la capacidad', min: 10, max: 1e5, testigoDe: 'cap' },
+  { clave: 'testigoUmbral', nombre: 'Testigo del umbral', min: 10, max: 1e5, testigoDe: 'umbral' },
+  { clave: 'testigoReserva', nombre: 'Testigo de la reserva al nacer', min: 1, max: 1e4, testigoDe: 'reserva' },
 ];
+/** Cuántos genes de GENES tienen histograma con `testigos = uno` (los primeros). */
+const GENES_CON_UNO = 5;
 
 /** Canales de la serie de escalares, en orden. */
 export const ESCALARES = [
@@ -32,7 +41,7 @@ export const ESCALARES = [
   'desplTotal',       // desplazamiento medio de los linajes desde el solsticio (grados hacia el norte)
   'desplSaltos',      // la parte de ese desplazamiento debida a saltos
   'velMedia', 'velMediana', 'capMediana', 'umbralMediana', 'reservaMediana',
-  'testigoMedia', 'testigoMediana',
+  'testigoVelMedia', 'testigoVelMediana', // el testigo de la velocidad
   'inmoviles',        // fracción con velocidad exactamente 0
   'casiInmoviles',    // fracción con velocidad menor que 0,01
   'llenado',          // media de energía / capacidad
@@ -43,6 +52,23 @@ export const ESCALARES = [
   'poblacionErrantes', 'poblacionRumbo', 'poblacionHerederos', // organismos de cada una
   'velMediaErrantes', 'velMediaRumbo', 'velMediaHerederos',    // velocidad media de cada una
   'fidelidadMedia',    // media del gen de fidelidad al rumbo entre los herederos
+  // Ataque, fotosíntesis y defensa (experimento 6):
+  'ataqueMedia', 'fotosintesisMedia', 'defensaMedia', // medias de las tres capacidades (suman 100)
+  'umbralParentescoMedia', // media del umbral de parentesco
+  'muertesDepredacion',    // organismos comidos, por día
+  'perdonados',            // fracción de los encuentros en que no se atacó por parentesco
+  'ingresoPresas',         // energía ganada comiendo, por organismo y ciclo
+  'repuestos',             // organismos añadidos ese día por la reposición del arranque
+  // Opciones del experimento 6 (dos tipos de ataque, característica sin efecto, luz que cambia):
+  'ataque2Media', 'defensa2Media', // medias del segundo tipo de ataque y de su defensa
+  'neutraMedia',           // media de la característica sin efecto
+  'preferenciaAtaque1Media', // media del gen de preferencia por el ataque 1
+  'muertesTipo2',          // de los comidos ese día, los que cayeron por un ataque 2
+  'gananciaDia',           // energía por ciclo de luz ese día (cambia si hay cambio de luz)
+  // Un testigo por gen (testigos = cinco); con «uno», sin dato:
+  'testigoCapMediana', 'testigoUmbralMediana', 'testigoReservaMediana',
+  'testigoFidelidadMedia', // media del testigo de la fidelidad entre los herederos
+  'gastoTestigos',         // lo que cuestan los genes testigo, por organismo y ciclo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -149,12 +175,17 @@ export class Registro {
 
     let sumaVel = 0, sumaTestigo = 0, sumaLlenado = 0, sumaFila = 0;
     let sumaDespl = 0, sumaSaltos = 0, ceros = 0, casiCeros = 0;
-    const cuentaEsp = [0, 0, 0];
-    const velEsp = [0, 0, 0];
+    const cuentaEsp = [0, 0, 0, 0, 0];
+    const velEsp = [0, 0, 0, 0, 0];
     let sumaFidelidad = 0;
+    let sumaAtaque = 0, sumaFoto = 0, sumaDefensa = 0, sumaUmbralPar = 0;
+    let sumaAtaque2 = 0, sumaDefensa2 = 0, sumaNeutra = 0, sumaPreferencia = 0;
     const arrays = GENES.map((g) => mundo[g.clave]);
+    const cinco = p.testigos === 'cinco';
+    const nGenes = cinco ? GENES.length : GENES_CON_UNO;
+    let sumaTestigoFid = 0;
     for (let i = 0; i < N; i++) {
-      for (let k = 0; k < GENES.length; k++) {
+      for (let k = 0; k < nGenes; k++) {
         this._hist[k][intervalo(arrays[k][i], escalas[k].lnMin, escalas[k].factor, INTERVALOS)]++;
       }
       const v = mundo.vel[i];
@@ -172,8 +203,19 @@ export class Registro {
       const esp = mundo.especie[i];
       cuentaEsp[esp]++;
       velEsp[esp] += v;
-      if (esp === 2) sumaFidelidad += mundo.fidelidad[i];
-      sumaTestigo += mundo.testigo[i];
+      if (esp === 2) {
+        sumaFidelidad += mundo.fidelidad[i];
+        sumaTestigoFid += mundo.testigoFidelidad[i];
+      }
+      sumaTestigo += mundo.testigoVel[i];
+      sumaAtaque += mundo.ataque[i];
+      sumaFoto += mundo.fotosintesis[i];
+      sumaDefensa += mundo.defensa[i];
+      sumaUmbralPar += mundo.umbralParentesco[i];
+      sumaAtaque2 += mundo.ataque2[i];
+      sumaDefensa2 += mundo.defensa2[i];
+      sumaNeutra += mundo.neutra[i];
+      sumaPreferencia += mundo.preferenciaAtaque1[i];
       sumaLlenado += mundo.energia[i] / C;
       sumaFila += mundo.fila[i];
       sumaDespl += mundo.y[i] - mundo.yRef[i];
@@ -181,6 +223,8 @@ export class Registro {
       if (v === 0) ceros++;
       if (v < 0.01) casiCeros++;
     }
+    // Con un solo testigo, los histogramas de los demás quedan sin dato.
+    for (let k = nGenes; k < GENES.length; k++) this._hist[k].fill(NaN);
     if (N > 0) {
       for (const h of this._hist) for (let k = 0; k < INTERVALOS; k++) h[k] /= N;
       for (let k = 0; k < this.hist2d.length; k++) this.hist2d[k] /= N;
@@ -210,8 +254,8 @@ export class Registro {
     esc[IDX.capMediana] = cuantil(this._hist[1], 0.5, GENES[1]);
     esc[IDX.umbralMediana] = cuantil(this._hist[2], 0.5, GENES[2]);
     esc[IDX.reservaMediana] = cuantil(this._hist[3], 0.5, GENES[3]);
-    esc[IDX.testigoMedia] = sinPoblacion * (sumaTestigo / N);
-    esc[IDX.testigoMediana] = cuantil(this._hist[4], 0.5, GENES[4]);
+    esc[IDX.testigoVelMedia] = sinPoblacion * (sumaTestigo / N);
+    esc[IDX.testigoVelMediana] = cuantil(this._hist[4], 0.5, GENES[4]);
     esc[IDX.inmoviles] = sinPoblacion * (ceros / N);
     esc[IDX.casiInmoviles] = sinPoblacion * (casiCeros / N);
     esc[IDX.llenado] = sinPoblacion * (sumaLlenado / N);
@@ -230,6 +274,26 @@ export class Registro {
     esc[IDX.velMediaRumbo] = cuentaEsp[1] > 0 ? velEsp[1] / cuentaEsp[1] : NaN;
     esc[IDX.velMediaHerederos] = cuentaEsp[2] > 0 ? velEsp[2] / cuentaEsp[2] : NaN;
     esc[IDX.fidelidadMedia] = cuentaEsp[2] > 0 ? sumaFidelidad / cuentaEsp[2] : NaN;
+    const encuentros = c.encuentros - a.encuentros;
+    esc[IDX.ataqueMedia] = sinPoblacion * (sumaAtaque / N);
+    esc[IDX.fotosintesisMedia] = sinPoblacion * (sumaFoto / N);
+    esc[IDX.defensaMedia] = sinPoblacion * (sumaDefensa / N);
+    esc[IDX.umbralParentescoMedia] = sinPoblacion * (sumaUmbralPar / N);
+    esc[IDX.muertesDepredacion] = c.muertesDepredacion - a.muertesDepredacion;
+    esc[IDX.perdonados] = encuentros > 0 ? (c.perdonados - a.perdonados) / encuentros : NaN;
+    esc[IDX.ingresoPresas] = porPaso('ingresoPresas');
+    esc[IDX.repuestos] = c.repuestos - a.repuestos;
+    esc[IDX.ataque2Media] = sinPoblacion * (sumaAtaque2 / N);
+    esc[IDX.defensa2Media] = sinPoblacion * (sumaDefensa2 / N);
+    esc[IDX.neutraMedia] = sinPoblacion * (sumaNeutra / N);
+    esc[IDX.preferenciaAtaque1Media] = sinPoblacion * (sumaPreferencia / N);
+    esc[IDX.muertesTipo2] = c.muertesTipo2 - a.muertesTipo2;
+    esc[IDX.gananciaDia] = gananciaEnDia(mundo.p, Math.floor(mundo.t / mundo.p.ciclosPorDia));
+    esc[IDX.testigoCapMediana] = cinco ? cuantil(this._hist[5], 0.5, GENES[5]) : NaN;
+    esc[IDX.testigoUmbralMediana] = cinco ? cuantil(this._hist[6], 0.5, GENES[6]) : NaN;
+    esc[IDX.testigoReservaMediana] = cinco ? cuantil(this._hist[7], 0.5, GENES[7]) : NaN;
+    esc[IDX.testigoFidelidadMedia] = cinco && cuentaEsp[2] > 0 ? sumaTestigoFid / cuentaEsp[2] : NaN;
+    esc[IDX.gastoTestigos] = porPaso('testigos');
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 
@@ -303,9 +367,17 @@ export class Registro {
     r.diaPrimera = e.diaPrimera;
     r.muestras = e.muestras;
     r.cicloMuestra = e.cicloMuestra;
-    r.contAnterior = { ...e.contAnterior };
-    r.escalares = SerieDiezmada.deEstado(e.escalares);
-    for (const g of GENES) r.genes[g.clave] = SerieDiezmada.deEstado(e.genes[g.clave]);
+    // Una partida de la contabilidad que el archivo no traía empieza desde lo que
+    // hay ahora, para que su primera muestra no salga absurda.
+    r.contAnterior = { ...mundo.cont, ...e.contAnterior };
+    // Un archivo anterior puede traer menos canales (los nuevos van al final) o
+    // menos genes: lo que no traía queda sin dato. El testigo de la velocidad se
+    // llamaba `testigo`.
+    r.escalares = SerieDiezmada.deEstado(e.escalares, ESCALARES.length);
+    for (const g of GENES) {
+      const guardado = e.genes[g.clave] ?? (g.clave === 'testigoVel' ? e.genes.testigo : undefined);
+      r.genes[g.clave] = guardado ? SerieDiezmada.deEstado(guardado) : SerieDiezmada.sinDatosComo(e.genes.vel, INTERVALOS);
+    }
     for (const clave of ['densidad', 'vel', 'cap']) {
       r.latitud[clave] = SerieDiezmada.deEstado(e.latitud[clave]);
       r.reciente[clave] = SerieReciente.deEstado(e.reciente[clave]);
@@ -344,14 +416,14 @@ export function avanzarConRegistro(mundo, registro, nCiclos) {
   let quedan = nCiclos;
   while (quedan > 0) {
     muestrearSiToca(mundo, registro);
-    if (mundo.N === 0) break;
+    if (mundo.N === 0 && !mundo.arranque.activo) break; // en el arranque, mañana se repone
     const hastaElDia = D - (mundo.t % D);
     const tramo = quedan < hastaElDia ? quedan : hastaElDia;
     avanzar(mundo, tramo);
     quedan -= tramo;
   }
   // Si no queda nadie, las últimas especies se anotan sin esperar a la muestra siguiente.
-  if (mundo.N === 0 && registro.presentes) {
+  if (mundo.N === 0 && !mundo.arranque.activo && registro.presentes) {
     registro.anotarExtinciones(mundo, registro.presentes.map(() => 0));
   }
   return nCiclos - quedan;

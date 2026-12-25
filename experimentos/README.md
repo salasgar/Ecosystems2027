@@ -7,6 +7,8 @@ Cada experimento tiene su carpeta, con todo lo necesario para repetirlo sin toca
 | `EXPERIMENTO.md` | La ficha: la pregunta, en qué cambia el modelo, las órdenes exactas, los resultados y los hallazgos. |
 | `parametros.json` | Todos los parámetros del modelo y la semilla, en el formato que exporta e importa la app. |
 | `resultados/` | La salida, tal cual, de las órdenes de la ficha. |
+| `descripcion.html` | Lo que enseña la app debajo de las gráficas al cargar el experimento: un resumen del ecosistema y sus reglas, y después el detalle y lo que se ha encontrado. Fragmento de HTML con rutas relativas a la carpeta. |
+| `imagenes/` | Capturas del mapa, gráficas e infografías de la descripción. Salen de `herramientas/capturas.mjs` y `herramientas/graficas-descripciones.mjs`. |
 
 Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia de uno a otro
 son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
@@ -16,8 +18,10 @@ son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFI
 | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
+| 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | rama `experimento-6` |
 
-Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md).
+Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
+para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).
 
 ## Cómo repetir un experimento
 
@@ -74,6 +78,8 @@ Hace falta Node 22 o posterior y nada más: no hay dependencias.
 4. Los hallazgos se apuntan en la ficha y en [HALLAZGOS.md](HALLAZGOS.md), cada uno con la
    cifra que lo sostiene y el archivo donde está.
 5. Una opción más en el selector «Experimento» de `index.html` y una etiqueta de git.
+6. Su `descripcion.html` para la app, con el resumen primero. Sin ella, la app simplemente no
+   enseña la sección.
 
 `tests/experimentos.test.js` comprueba que cada carpeta tiene su ficha y que su
 `parametros.json` está completo y es válido.
