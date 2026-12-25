@@ -166,6 +166,10 @@ export const DEFINICIONES = [
     ayuda: 'Un organismo que pasa de su umbral de reproducción no lo intenta en todos los ciclos, sino con una probabilidad que crece con el nivel de esta capacidad: la de abajo sin el código y 1 con las 17 letras, en línea recta.' },
   { clave: 'probCriaSinCodigo', grupo: 'cromosoma', nombre: 'Reproducción: probabilidad por ciclo sin el código', defecto: 0.002, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Probabilidad de intentar criar en un ciclo, pasado el umbral, para quien no tiene el código de la reproducción. Con 0, sin el código no se cría nunca: quien haga la fotosíntesis y no críe no muere ni deja descendencia, y puede bloquear el arranque.' },
+  // Qué pasa si un gen está repetido (experimento 18).
+  { clave: 'copiasGen', grupo: 'cromosoma', nombre: 'Copias repetidas de un gen', defecto: 'mejor', cambio: 'reiniciar',
+    opciones: [['mejor', 'Cuenta solo la mejor'], ['suma', 'Se suman']],
+    ayuda: 'Qué nivel tiene una capacidad cuyo código aparece en varios sitios del cromosoma. Con «se suman», una segunda copia ayuda desde que tiene el código, aunque sea peor que la primera; dos copias de la misma capacidad no pueden compartir letras. La fotosíntesis, la reproducción y la capacidad sin efecto no pasan de 14; el ataque, la defensa y la movilidad sí pueden pasar.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',

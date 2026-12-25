@@ -173,6 +173,7 @@ export function crearMundo(parametros, semilla = 1) {
     // Capacidades del cromosoma que se encienden por separado (ver cromosoma.js).
     cromAtaque: false,
     cromMovilidad: false,
+    cromSuma: false, // si las copias repetidas de un gen se suman
     cria: null,
     umbralCria: null,
   };

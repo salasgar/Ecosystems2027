@@ -61,9 +61,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** Nada medido. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), preparado y sin ejecutar: en el cromosoma del 8, dos genes pegados se estorban.
 
-- Ideas: [Callejones evolutivos sin salida](#callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
+- Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
 **Fuera de las numeradas.**
 
@@ -221,7 +221,10 @@ tenía otra manera de especializarse: «llaves» del parásito que encajan en «
 El genoma modelo recuerda al «modelo ideal de belleza» de [Atracción sexual](#atracción-sexual): en
 los dos casos se compara a otro organismo con un modelo heredado, con una tolerancia.
 
-### Callejones evolutivos sin salida
+### 🔧 Callejones evolutivos sin salida
+
+Es el [experimento 18](18-callejones/EXPERIMENTO.md), preparado y sin ejecutar. Compara la regla de hoy con
+que las copias se sumen; copiar trozos y recombinar quedan para después.
 
 **Característica:** 12. La idea general está en
 [FILOSOFIA.md](../FILOSOFIA.md#12-callejones-evolutivos-sin-salida).
@@ -275,7 +278,7 @@ Notas de Claude:
 
 - **Equivalentes.** El código que lleva cada linaje sería una marca de su historia que no da
   ventaja ni desventaja: sirve para medir los
-  [callejones evolutivos](#callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
+  [callejones evolutivos](#-callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
   la fotosíntesis salga por azar, y hay que tenerlo en cuenta al comparar con lo ya hecho.
 - **Con características diferentes.** Para que convivan, cada una tiene que ser la mejor en algún
   sitio o en alguna época. Las plantas C4 rinden más con calor y mucha luz, y su fotosíntesis gasta
@@ -339,7 +342,9 @@ multifunción». Allí las letras del atacante se comparaban con un gen de defen
 con cualquier trozo de su genoma. Buscar una secuencia en el genoma de otro también le serviría a
 los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no matan.
 
-#### d) Que las copias de un gen se sumen
+#### 🔧 d) Que las copias de un gen se sumen
+
+Está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md).
 
 > En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
 > sume (como pasa a veces en la vida real cuando se duplica un gen).
@@ -349,8 +354,9 @@ Notas de Claude:
 - **Abre la salida del callejón poco a poco.** En cuanto la segunda copia tiene el código (4 letras) ya
   suma 1 punto, y desde ahí cada letra acertada suma más. Con la regla de hoy, todo ese camino no da
   ninguna ventaja. Las 4 primeras letras siguen teniendo que salir por azar.
-- **No premia llenar el cromosoma de migajas.** Un gen entero da 14 puntos con 17 letras (0,82 por
-  letra); el código solo, 1 punto con 4 letras (0,25 por letra).
+- **Dos copias del mismo gen no pueden compartir letras.** Sin esa condición, repetir el código
+  seguido tendría trampa: 1024 cuatro veces (16 letras) sumaría 16,5, más que el gen entero (14 con
+  17 letras), porque cada copia aprovecharía las letras de las siguientes.
 - **Hace falta decidir un tope.** La fotosíntesis es la parte de la luz que se aprovecha y la
   reproducción es una probabilidad, así que no pueden pasar del 100 %: la suma se corta en 14. El
   ataque, la defensa y la movilidad sí podrían pasar. Entonces el sitio libre tendría siempre un

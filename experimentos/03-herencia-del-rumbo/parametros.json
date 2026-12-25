@@ -57,6 +57,7 @@
     "velocidadCromosoma": 0.5,
     "reproduccionCromosoma": "no",
     "probCriaSinCodigo": 0.002,
+    "copiasGen": "mejor",
     "densidadInicial": 0.3,
     "fraccionConRumbo": 0.33,
     "fraccionHerederos": 0.33,
