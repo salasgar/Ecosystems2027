@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027, experimento 16 (especialistas y generalistas)
 
-Actualizado: 2026-12-25 · Sesiones previas: 1
+Actualizado: 2026-12-25 · Sesiones previas: 2
 
 ## Objetivo
 
@@ -12,57 +12,33 @@ un «talón de Aquiles» obligado. Sirve a la característica 1 (biodiversidad) 
 ## Estado actual
 
 Todo está en la rama `experimento-16`, en el worktree
-`/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-16`. Nada se ha fusionado
-en `main` ni se ha hecho push.
+`/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-16`, con todo comiteado. Nada
+se ha fusionado en `main` ni se ha hecho push: el experimento no está terminado.
 
-Hecho y confirmado (commits `e9f1d11`, `bcf08a5` y `48f2b39`):
-
-- Ficha del experimento, con reglas, predicciones, cinco fases de corridas, medidas y criterios
-  fijados antes de simular, y tabla de decisiones.
-- Motor: mecanismo en `js/motor/armas.js`, apagado por defecto (`armas = 0`); con él apagado los
-  experimentos 1, 2, 3, 4 y 6 dan lo mismo, número a número.
-- Tests: `tests/armas.test.js`, 39 tests escritos por un subagente a partir de la ficha. La suite
-  entera da 313 de 313.
-- Nueve parámetros nuevos, añadidos al final de los `parametros.json` de todos los experimentos.
-- Idea apuntada en `experimentos/IDEAS.md`, fila en `experimentos/README.md` y apartado en
-  `ESPECIFICACION.md`.
-
-Añadido después, también **sin confirmar** (2026-12-25, al aplicar las respuestas de Juan Luis a
-`notas/decisiones-pendientes-2026-12-25.txt`): gen de parentesco opcional, apagado por defecto
-(`js/motor/armas.js`, `js/motor/mundo.js`, la ayuda en `js/motor/parametros.js`, `ESPECIFICACION.md` y
-4 tests más en `tests/armas.test.js`). La suite da 317 de 317 y, con la opción apagada, los experimentos
-1, 2, 3, 4, 6 y 16 dan lo mismo, número a número, que en `48f2b39`.
-
-Hecho y **sin confirmar** (están en disco, en el worktree; Juan Luis no ha dicho todavía que se haga
-el commit):
-
-- `herramientas/armas.mjs`: la herramienta de medida. Probada con 3 semillas y 3 años; repetida da
-  el mismo informe, letra a letra.
-- Cambios en `experimentos/16-especialistas-y-generalistas/EXPERIMENTO.md` (órdenes de las fases 0 y
-  1, dos medidas añadidas) y en su `parametros.json` (`poblacionArranque` de 500 a 125).
-- Este archivo.
-
-No hay nada simulado: ni la fase 0. No queda ningún proceso corriendo (comprobado con `pgrep`).
-
-Lo único visto son pruebas de humo de 2 o 3 años, que **no son resultados**: el tablero se llena,
-nadie se extingue, entre el 8 % y el 12 % del ingreso de energía viene de las presas, y casi nadie
-llega a cazador según la ficha (`W ≥ 50`): todos son plantas con algo de armamento (fotosíntesis
-media de 72 a 77).
+- **Motor, tests y herramienta de medida: hechos.** 317 tests en verde. El gen de parentesco se añadió el
+  2026-12-25 como opción, apagada por defecto; apagada, los experimentos 1, 2, 3, 4, 6 y 16 dan lo mismo,
+  número a número, que antes de añadirla.
+- **Fase 0 (piloto): hecha** el 2026-12-25 con el commit `a81c4ed`. Tabla y lectura en el apartado
+  «Resultados» de la ficha; informes en `resultados/piloto-*.txt`. Cinco de las ocho combinaciones pasan
+  el criterio «hay quien vive de cazar», pero solo las de luz 10 tienen cazadores (`W ≥ 50`).
+- **Fases 1 a 4 e interfaz: sin empezar.** No queda ninguna simulación del experimento 16 corriendo.
 
 ## Siguiente paso
 
-1. **Preguntar a Juan Luis si se confirma** (commit en `experimento-16`) la herramienta, la ficha, el
-   `parametros.json` y este archivo. La sesión anterior se lo preguntó y él pidió el traspaso sin
-   contestar.
-2. **Lanzar la fase 0** (piloto), con las órdenes del apartado «Órdenes» de la ficha: 8 combinaciones,
-   3 semillas, 20 años. Tampoco ha dicho todavía que se lance. Hay que crear antes la carpeta
-   `resultados/`. Cada año y semilla tarda unos 5 s en este Mac, así que serán unos 15 o 20 minutos.
-3. Con los informes, elegir la combinación para la fase 1 con el criterio de la ficha (la más
-   cercana a la base que pase «hay quien vive de cazar») y apuntar lo que salga en la ficha.
+1. **Preguntar a Juan Luis con qué combinación se hace la fase 1.** El criterio de la ficha deja un empate
+   entre dos combinaciones de luz 4 en las que no hay cazadores, así que no sirven para medir la
+   convivencia. Propuesta ya escrita en la ficha: `ganancia=10 aprovechamientoPresa=0.5
+   frecuenciaAtaque=0.2`. Él no ha contestado todavía.
+2. **Lanzar la fase 1** cuando lo diga (no la ha autorizado aún), con las órdenes del apartado «Órdenes» de
+   la ficha y esa combinación en `$ELEGIDA`: 10 combinaciones, 6 semillas, 40 años; unos 70 minutos con 6
+   hilos, quizá más con 5 armas. En `zsh`, `$ELEGIDA` con varias opciones no se parte en palabras: lanzarlo
+   con `bash`. Con límite de tiempo (`perl -e 'alarm N; exec @ARGV' orden…`) y mirando cada cierto tiempo si
+   merece la pena seguir.
+3. Leer los informes con los criterios de la ficha y escribir el resultado en «Resultados».
 
 Banda de modelo para retomar: MEDIO (Sonnet 5.5, esfuerzo Medio) — lanzar corridas ya escritas y leer
-informes con criterios ya fijados. Si hay que replantear el criterio de convivencia o analizar la
-fase 1, eso es ALTO (Opus 5.5, esfuerzo Alto).
+informes con criterios ya fijados. Interpretar la fase 1 o replantear el criterio de convivencia es ALTO
+(Opus 5.5, esfuerzo Alto).
 
 ## Decisiones tomadas
 
@@ -79,7 +55,8 @@ fase 1, eso es ALTO (Opus 5.5, esfuerzo Alto).
 | Los enganches en los archivos compartidos, en puntos distintos de los de `experimento-8` y `barreras` | La fusión de prueba daba conflictos por insertar en el mismo sitio; ahora da cero |
 | Tests escritos por un subagente a partir de la ficha | Comprobación independiente del motor, como en el experimento 6 |
 | Opción `siembraArmas = plantas`; `costeDefensaMitad = 0,2` y `sigmaGastoDefensa = 0,02` por defecto; hasta 8 armas. Aceptadas por Juan Luis | Contestó el 2026-12-25 en `notas/decisiones-pendientes-2026-12-25.txt` |
-| Gen de parentesco como opción apagada por defecto. Decidido por Juan Luis | Lo mismo, punto 16.4 |
+| Gen de parentesco como opción apagada por defecto; las corridas previstas van sin él. Lo primero lo decidió Juan Luis | Lo mismo, punto 16.4. Para no mezclar dos mecanismos |
+| Un experimento **terminado** se fusiona en `main` y se sube a GitHub sin preguntar, con los tests en verde y los anteriores iguales. Decidido por Juan Luis | Punto E.1 de ese archivo. Procedimiento en `/Users/salasgar/Documents/git/Ecosystems2027/reparto-experimentos/proyecto.md`, «Fusión en `main` y subida» |
 | En la herramienta, **sin revisar por Juan Luis**: medidas de los «armados» (`W ≥ 10`) y mosaico del reparto testigo | Casi nadie llega a `W ≥ 50`, y los vecinos se parecen también solo por ser parientes |
 
 ## Descartado — no volver a proponer
@@ -91,6 +68,7 @@ fase 1, eso es ALTO (Opus 5.5, esfuerzo Alto).
 | Cambiar por cuenta propia el criterio de convivencia (cazadores con `W ≥ 50`) | Los criterios se fijaron antes de simular. Si no hay cazadores, lo decide Juan Luis, después de ver la fase 0 |
 | Reordenar las claves de los `parametros.json` al añadir parámetros | Cambia líneas de más y da conflictos con las otras ramas; lo nuevo va al final |
 | Concluir algo de las pruebas de humo | Son 2 o 3 años y pocas semillas |
+| Dar por demostrada la persecución con la fase 0 | Sale en las ocho combinaciones, pero no se ha comprobado cuántos cambios de arma daría el azar solo, y el mosaico apenas supera al del testigo |
 
 ## Archivos
 
@@ -102,14 +80,18 @@ Rutas relativas al worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claud
 | `experimentos/16-especialistas-y-generalistas/parametros.json` | La base de las corridas: la del experimento 6 con tablero de 64 × 32, tres armas y repartos testigo |
 | `js/motor/armas.js` | El mecanismo entero |
 | `js/motor/ciclo.js`, `js/motor/mundo.js`, `js/motor/parametros.js`, `js/motor/serializar.js` | Enganches pequeños (buscar `armas` o `conArmas`) |
-| `tests/armas.test.js` | Los 39 tests |
+| `tests/armas.test.js` | Los 43 tests |
+| `experimentos/16-especialistas-y-generalistas/resultados/piloto-*.txt` | Los ocho informes de la fase 0 |
 | `herramientas/armas.mjs` | La herramienta de medida; su cabecera dice cómo se usa |
 | `experimentos/IDEAS.md`, `experimentos/README.md`, `ESPECIFICACION.md` | La idea, la fila de la tabla y el apartado del mecanismo |
 
 ## Preferencias para este proyecto
 
-- Los commits, solo cuando Juan Luis lo diga. Hasta ahora ha dicho que sí cada vez que se le ha
-  preguntado, siempre en la rama `experimento-16`.
+- Los commits de trabajo a medias, solo cuando Juan Luis lo diga. Hasta ahora ha dicho que sí cada vez
+  que se le ha preguntado, siempre en la rama `experimento-16`.
+- No repartir de antemano los organismos en «plantas» y «cazadores» si todos siguen las mismas reglas
+  (dicho por él el 2026-12-25 sobre el experimento 13). Este experimento usa todavía el corte `W ≥ 50`, que
+  él aprobó antes ese día: no cambiarlo sin preguntarle.
 - Lo que se decide sin consultarle se marca en la tabla «Decisiones» de la ficha como «sin revisar
   por Juan Luis».
 - En la ficha y en los informes se separa siempre lo medido de lo que es predicción o prueba de humo.

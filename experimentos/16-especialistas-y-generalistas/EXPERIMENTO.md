@@ -2,12 +2,13 @@
 
 **Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-25): motor montado y probado con tests; no hay nada simulado todavía.** Todo lo
-que esta ficha dice que «pasará» es una predicción sin comprobar. El mecanismo está en
+**Estado (2026-12-25): motor montado y probado con tests; hecha la fase 0 (piloto).** Falta elegir la
+combinación de la fase 1 (ver «Resultados»). Todo lo que esta ficha dice que «pasará» es una
+predicción, escrita antes de simular. El mecanismo está en
 `js/motor/armas.js` y sus tests en `tests/armas.test.js` (43; los 39 primeros, escritos a partir de
 esta ficha y no del código); con `armas = 0` los experimentos
 anteriores dan lo mismo, número a número. La herramienta de medida es `herramientas/armas.mjs`.
-Faltan la interfaz y las corridas (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
+Faltan la interfaz y las fases 1 a 4 (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
 dio por buenas las decisiones el 2026-12-25 (ver «Decisiones»).
 
 La idea es de Juan Luis (conversación del 2026-12-25):
@@ -355,6 +356,52 @@ series anuales y el criterio de persecución usan los últimos 30 años.
   la del reparto testigo de las vulnerabilidades. Solo lo que la vista supere a la del testigo se
   puede atribuir a la selección.
 
+## Resultados
+
+### Fase 0 (piloto), 2026-12-25
+
+Ocho combinaciones, semillas 1, 2 y 3, 20 años, `γ = 1`, con el código del commit `a81c4ed`. Medias de
+los últimos 10 años y de las tres semillas. Los informes están en `resultados/piloto-*.txt`. Las tres
+semillas de las ocho combinaciones acaban vivas y con el tablero casi lleno (de 1 948 a 2 043
+organismos de 2 048).
+
+| `ganancia` | `aprovechamientoPresa` | `frecuenciaAtaque` | Ingreso que viene de presas | ¿≥ 10 % en las tres? | Cazadores (`W ≥ 50`) | Armamento medio `W` |
+|---|---|---|---|---|---|---|
+| 4 | 0,5 | 0,05 (la base) | 7,6 % | no | 0,0002 % | 27 |
+| 4 | 0,5 | 0,2 | 11,0 % | **sí** | 0 | 19 |
+| 4 | 1 | 0,05 | 13,6 % | **sí** | 0,02 % | 27 |
+| 4 | 1 | 0,2 | 24,4 % | **sí** | 0,005 % | 22 |
+| 10 | 0,5 | 0,05 | 7,0 % | no | 44 % | 48 |
+| 10 | 0,5 | 0,2 | 15,0 % | **sí** | 14 % | 39 |
+| 10 | 1 | 0,05 | 13,2 % (9,1 % en la semilla 3) | no | 46 % | 49 |
+| 10 | 1 | 0,2 | 28,4 % | **sí** | 22 % | 41 |
+
+- **Cinco de las ocho pasan el criterio** «hay quien vive de cazar».
+- **El criterio no garantiza que haya cazadores.** Con luz 4 casi nadie llega a `W ≥ 50`: las presas las
+  comen plantas con algo de armamento. Con luz 10 los hay en las cuatro combinaciones.
+- **Convivencia: no, en las ocho.** En las cuatro de luz 10, los especialistas son del 15 al 26 % de los
+  cazadores y los generalistas del 14 al 23 %, pero estos quedan por debajo de su reparto testigo en
+  todas las semillas. Es lo que decía la predicción 2 solo a medias: con `γ ≤ 1` esperaba únicamente
+  generalistas. A los 20 años el testigo puede ir por detrás (ver «Límite de esta vara de medir»).
+- **Persecución: sí, en las ocho** (el arma más eficaz cambia de 9 a 18 veces en 20 años). No se ha
+  comprobado cuántos de esos cambios daría el azar solo: con las tres armas casi igual de eficaces de
+  media, bastan diferencias pequeñas. El mosaico de talones apenas supera al del testigo, y en algunas
+  semillas queda por debajo.
+- **Nadie tiene el talón en su propia arma: sí con luz 10** (correlación de −0,56 a −0,59). Con luz 4 hay
+  tan pocos cazadores que esa cifra no dice nada; entre los armados es de −0,32 a −0,45.
+- **Niveles tróficos: sí con luz 10, no con luz 4.**
+
+Las ocho tardaron 14 minutos con 6 hilos: unos 10 s de hilo por año y semilla. A ese ritmo, la fase 1
+(2 400 años-semilla) son unos 70 minutos con 6 hilos; con 5 armas puede ser más.
+
+**Qué combinación pasa a la fase 1: pendiente de Juan Luis.** El criterio de la ficha es «la más cercana
+a la base que pase». Empatan dos, a un solo cambio de la base (luz 4 con `frecuenciaAtaque` 0,2, y luz 4
+con `aprovechamientoPresa` 1), y en ninguna hay cazadores entre los que medir la convivencia, que es la
+pregunta de la fase 1. Propuesta de Claude: **`ganancia=10 aprovechamientoPresa=0.5
+frecuenciaAtaque=0.2`**, la más cercana a la base que pasa y tiene cazadores (dos cambios; un 14 %, unos
+280 por muestra). La alternativa es quedarse en luz 4 y medir la convivencia entre los armados (`W ≥ 10`),
+que es cambiar el criterio.
+
 ## Decisiones
 
 | Qué | Quién y cuándo |
@@ -373,6 +420,7 @@ series anuales y el criterio de persecución usan los últimos 30 años.
 
 ## Lo que falta
 
-1. **Fase 0** (piloto) y, según salga, las demás.
+1. **Elegir la combinación de la fase 1** (la decide Juan Luis, ver «Resultados») y correrla; según
+   salga, las demás.
 2. **Interfaz**: los parámetros ya salen en el panel de la app, pero falta pintar en el mapa las
    armas y los talones, la opción del selector «Experimento» y la `descripcion.html`.
