@@ -298,7 +298,7 @@ export function detalleCapacidades(datos, enMundo) {
     return ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`
       + ` · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
   }
-  let texto =` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
+  let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
   if (enMundo.tiposAtaque === 'dos') {
     texto += ` · ataque 2 ${decimal(datos.ataque2)} · defensa 2 ${decimal(datos.defensa2)}`;
     if (enMundo.eleccionAtaque === 'hereditaria') texto += ` · preferencia por el ataque 1 ${decimal(datos.preferenciaAtaque1, 2)}`;

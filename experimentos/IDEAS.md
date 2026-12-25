@@ -31,7 +31,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** Casi nada: el experimento 6 se siembra con repartos al azar, y arrancar exige más luz que mantenerse (hallazgo 6.5). Pero los genomas son unas pocas cifras, no algo que pueda ser incoherente.
+**5. Orden a partir del caos.** El experimento 8 (rama `experimento-8`): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
 
 - Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo).
 
@@ -377,8 +377,8 @@ catástrofe desencadenaría otra explosión.
 #### 🔧 Código genético multifunción
 
 La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) (rama
-`experimento-8`): una sola capacidad útil, lectura hacia delante y mutación de una letra. Lo que
-falta de la nota está en su apartado «Lo que queda para después».
+`experimento-8`), ya hecho: una sola capacidad útil, lectura hacia delante y mutación de una
+letra. Lo que falta de la nota está en su apartado «Lo que queda para después».
 
 **Característica:** 5 (y, por partes, 7 y 9).
 

@@ -15,16 +15,17 @@
 
 ## Por semilla
 
-  semilla  primer nac.  fin arranque    al azar     clones   fundador  días clon.  nivel 1.º       años          N    nivel F      máx F    sin ef.  con sin ef.    fundad.    del 1.º  distancia
-        1         1055          1110      12378      12253          2        1053         11       4.12       2048         11         13          0          0 %          1      100 %     2.86 %
-        2          369           415       7114       6989         41         328       11.5       2.17       2048       11.5         13          0          0 %          1      100 %     2.35 %
-        3          223           274       5682       5557         18         205       10.5       1.77       2048       10.5         12          0          0 %          1      100 %     2.31 %
-        4          900           940      20609      20484        270         630         13       3.64       2048         13         14   0.000862     0.0488 %          1      100 %      2.5 %
-        5          298           349       8042       7917        158         140         11       1.98       2048       11.1         12          0          0 %          1      100 %     1.98 %
-        6          165           279       4298       4173          2         163        9.5       1.78       2048       12.9         14          0          0 %          1      100 %      4.9 %
+  semilla  primer nac.    creados  fin arranque    al azar     clones   fundador  días clon.  nivel 1.º       años          N    nivel F      máx F    sin ef.  con sin ef.    fundad.    del 1.º  distancia
+        1         1055      24519          1110      12378      12253          2        1053         11       4.12       2048         11         13          0          0 %          1      100 %     2.86 %
+        2          369      13909           415       7114       6989         41         328       11.5       2.17       2048       11.5         13          0          0 %          1      100 %     2.35 %
+        3          223      10581           274       5682       5557         18         205       10.5       1.77       2048       10.5         12          0          0 %          1      100 %     2.31 %
+        4          900      40947           940      20609      20484        270         630         13       3.64       2048         13         14   0.000862     0.0488 %          1      100 %      2.5 %
+        5          298      15407           349       8042       7917        158         140         11       1.98       2048       11.1         12          0          0 %          1      100 %     1.98 %
+        6          165       7949           279       4298       4173          2         163        9.5       1.78       2048       12.9         14          0          0 %          1      100 %      4.9 %
 
-primer nac.: día del primer nacimiento. fin arranque: día en que acaba el arranque (30 días seguidos sin
-reponer y con algún nacimiento). al azar y clones: organismos creados por la reposición en toda la simulación.
+primer nac.: día del primer nacimiento. creados: organismos que la reposición había creado hasta ese día,
+entre los sorteados y los clones. fin arranque: día en que acaba el arranque (30 días seguidos sin reponer y
+con algún nacimiento). al azar y clones: organismos creados por la reposición en toda la simulación.
 fundador: día en que se creó el organismo al azar del que desciende el primer nacido. días clon.: días que ese
 linaje pasó sin criar, mantenido por la clonación. nivel 1.º: nivel de fotosíntesis del primer nacido. Lo demás,
 al final: años simulados, población, nivel medio y máximo de la fotosíntesis, nivel medio de la capacidad sin
@@ -35,7 +36,7 @@ desciende del fundador del primer nacido y distancia genética media.
 
 Se enciende (acaba el arranque) en 6 de 6 semillas.
 Primer nacimiento: mediana día 334 (de 165 a 1055). Fin del arranque: mediana día 382 (de 274 a 1110).
-Organismos creados por la reposición (al azar más clones): mediana 15000 (de 8471 a 41093).
+Organismos creados (al azar más clones) hasta el primer nacimiento: mediana 14700 (de 7949 a 40947); hasta el fin del arranque: mediana 15000 (de 8471 a 41093).
 Nivel de fotosíntesis del primer nacido: de 9.5 a 13. Su linaje llevaba sin criar, mantenido por la clonación, una mediana de 267 días (de 140 a 1053).
 Al final: nivel medio de fotosíntesis 11.6 (de 10.5 a 13); de la capacidad sin efecto, 0.000144.
 

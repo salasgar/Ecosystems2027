@@ -53,12 +53,13 @@ export function mundoDeEstado(e) {
   // El testigo de la velocidad se llamaba `testigo`.
   const campos = e.campos.testigoVel || !e.campos.testigo ? e.campos : { ...e.campos, testigoVel: e.campos.testigo };
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (campos[c]) mundo[c].set(campos[c]);
+  for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
+  // Cromosoma circular (experimento 8): letras y fundador de cada organismo.
   if (mundo.cromosoma !== null && e.cromosoma) {
     mundo.cromosoma.set(e.cromosoma);
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
   }
-  for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
   return mundo;
 }
 

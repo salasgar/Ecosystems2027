@@ -109,6 +109,42 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
   frente a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por
   parentesco. El umbral medio no es robusto: con día y noche salía al revés según la luz.
 
+## Experimento 8: cromosoma circular
+
+Ficha: [08-cromosoma-circular/EXPERIMENTO.md](08-cromosoma-circular/EXPERIMENTO.md). Cada
+organismo lleva un cromosoma de 150 letras sorteadas, del que se lee su nivel de fotosíntesis (de
+0 a 14); se siembran al azar y se repone cada día con más sorteados y con clones de los vivos
+hasta que la población se mantiene sola. Sin ciclos de luz, tablero de 64 × 32 y 6 semillas salvo
+que se diga otra cosa. Las cifras son medianas. Están en la rama `experimento-8`.
+
+- **8.1. La vida se enciende sola.** Con luz 4, en las 6 semillas (y en las 4 del tablero de
+  128 × 64): aparece una población que cría y se mantiene sin reponer, y dura al menos 40 años.
+  Un cromosoma al azar cubre gastos 1 vez de cada 99 600; hicieron falta 6 551 organismos, 15
+  veces menos.
+- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta 110 veces menos
+  organismos que sorteando; con luz 2,4, 760 veces menos. Con luz 2,1, que exige las 17 letras
+  exactas del gen (1 cromosoma de cada 1 030 millones), se enciende en 3 de 6 semillas en 20 años,
+  tras crear unos 100 000 organismos.
+- **8.3. Hace falta herencia.** Sin ella, con luz 6 o menos no se enciende en ninguna semilla en
+  20 años. Con luz 20 y 10 queda una población, porque salen muchos cromosomas válidos por azar,
+  pero no mejora: nivel medio 1,9 y 3,0, frente a 3,3 y 4,1 con herencia.
+- **8.4. La clonación no es imprescindible, pero ahorra diez veces.** Sin clones también se
+  enciende con luz 4, con 65 590 organismos en vez de 6 551. Con clones, el linaje que acaba
+  criando pasa antes 275 días sin criar, mejorando por mutación mientras la clonación lo mantiene.
+- **8.5. Con poca luz, toda la población desciende de un solo organismo al azar:** un único
+  fundador en todas las semillas con luz 4 o menos.
+- **8.6. Lo que no sirve no se selecciona.** Una capacidad sin efecto, igual de probable que la
+  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39), y su
+  nivel no sube.
+- **8.7. Con el tablero lleno la mejora se para, salvo que haya recambio.** Con la mortalidad de
+  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más sube de 8,2 a 11,5 y
+  aparece la secuencia entera en 3 de 4 semillas.
+- **8.8. El gen se conserva y el resto del cromosoma deriva.** A los 40 años con más mortalidad,
+  dos organismos difieren en el 44 % de sus letras y las cinco primeras letras de nivel del gen
+  las tiene el 99 % o más.
+- **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con seis secuencias
+  sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La

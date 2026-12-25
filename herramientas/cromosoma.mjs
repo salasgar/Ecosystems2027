@@ -168,7 +168,7 @@ function simular({ parametros, semilla, anios, muestra, despues }) {
   const azar = crearAzar((semilla ^ 0x5eed0008) >>> 0);
   // limites[k]: fundadores creados hasta el final del día k − 1 (limites[0]: los de la siembra).
   const limites = [mundo.nFundadores];
-  let primerNacimiento = null;   // día del primer nacimiento, y la población en ese momento
+  let primerNacimiento = null;   // día del primer nacimiento, organismos creados hasta entonces y quién es el nacido
   let ultimaReposicion = 0;
   let repuestosPrevios = mundo.cont.repuestos + mundo.cont.clonados;
   let extincion = null;
@@ -181,7 +181,7 @@ function simular({ parametros, semilla, anios, muestra, despues }) {
     limites.push(mundo.nFundadores);
     const repuestos = mundo.cont.repuestos + mundo.cont.clonados;
     if (repuestos !== repuestosPrevios) { ultimaReposicion = dia; repuestosPrevios = repuestos; }
-    if (primerNacimiento === null && mundo.cont.nacimientos > 0) primerNacimiento = { dia, ...primerNacido(mundo, dia * D) };
+    if (primerNacimiento === null && mundo.cont.nacimientos > 0) primerNacimiento = { dia, creados: repuestos, ...primerNacido(mundo, dia * D) };
     if (mundo.N === 0 && !mundo.arranque.activo) extincion = dia;
     const fin = mundo.arranque.diaFin;
     const basta = despues >= 0 && fin >= 0 && dia + 1 >= fin + Math.round(despues * A);
@@ -328,7 +328,7 @@ if (!isMainThread) {
     const pn = fin.primerNacimiento;
     return { s, fin, ultima, pn, encendida: fin.diaFinArranque >= 0 };
   });
-  const cab = ['semilla', 'primer nac.', 'fin arranque', 'al azar', 'clones', 'fundador', 'días clon.', 'nivel 1.º', 'años', 'N', 'nivel F', 'máx F', 'sin ef.', 'con sin ef.', 'fundad.', 'del 1.º', 'distancia'];
+  const cab = ['semilla', 'primer nac.', 'creados', 'fin arranque', 'al azar', 'clones', 'fundador', 'días clon.', 'nivel 1.º', 'años', 'N', 'nivel F', 'máx F', 'sin ef.', 'con sin ef.', 'fundad.', 'del 1.º', 'distancia'];
   const anchos = cab.map((t) => Math.max(t.length, 9));
   const linea = (celdas) => celdas.map((t, k) => String(t).padStart(anchos[k])).join('  ');
   console.log('## Por semilla');
@@ -336,15 +336,16 @@ if (!isMainThread) {
   console.log(linea(cab));
   for (const { s, fin, ultima, pn } of filas) {
     console.log(linea([
-      s, dia(pn?.dia), dia(fin.diaFinArranque), fin.repuestos, fin.clonados,
+      s, dia(pn?.dia), pn ? pn.creados : '—', dia(fin.diaFinArranque), fin.repuestos, fin.clonados,
       pn ? dia(fin.diaFundadorPrimero) : '—', pn ? dia(pn.dia - fin.diaFundadorPrimero) : '—', pn ? f(pn.nivel) : '—',
       f(fin.diasSimulados / A), ultima.N, f(ultima.nivelF), f(ultima.maxF), f(ultima.nivelNe), porcentaje(ultima.conNe),
       ultima.fundadores, porcentaje(fin.fraccionPrimero), porcentaje(ultima.distancia),
     ]));
   }
   console.log('');
-  console.log('primer nac.: día del primer nacimiento. fin arranque: día en que acaba el arranque (30 días seguidos sin');
-  console.log('reponer y con algún nacimiento). al azar y clones: organismos creados por la reposición en toda la simulación.');
+  console.log('primer nac.: día del primer nacimiento. creados: organismos que la reposición había creado hasta ese día,');
+  console.log('entre los sorteados y los clones. fin arranque: día en que acaba el arranque (30 días seguidos sin reponer y');
+  console.log('con algún nacimiento). al azar y clones: organismos creados por la reposición en toda la simulación.');
   console.log('fundador: día en que se creó el organismo al azar del que desciende el primer nacido. días clon.: días que ese');
   console.log('linaje pasó sin criar, mantenido por la clonación. nivel 1.º: nivel de fotosíntesis del primer nacido. Lo demás,');
   console.log('al final: años simulados, población, nivel medio y máximo de la fotosíntesis, nivel medio de la capacidad sin');
@@ -363,7 +364,8 @@ if (!isMainThread) {
     const nacs = encendidas.map((x) => x.pn.dia);
     const creados = encendidas.map((x) => x.fin.repuestos + x.fin.clonados);
     console.log(`Primer nacimiento: mediana día ${f(mediana(nacs))} (de ${Math.min(...nacs)} a ${Math.max(...nacs)}). Fin del arranque: mediana día ${f(mediana(fines2))} (de ${Math.min(...fines2)} a ${Math.max(...fines2)}).`);
-    console.log(`Organismos creados por la reposición (al azar más clones): mediana ${f(mediana(creados))} (de ${Math.min(...creados)} a ${Math.max(...creados)}).`);
+    const antes = encendidas.map((x) => x.pn.creados);
+    console.log(`Organismos creados (al azar más clones) hasta el primer nacimiento: mediana ${f(mediana(antes))} (de ${Math.min(...antes)} a ${Math.max(...antes)}); hasta el fin del arranque: mediana ${f(mediana(creados))} (de ${Math.min(...creados)} a ${Math.max(...creados)}).`);
     const niveles1 = encendidas.map((x) => x.pn.nivel).filter(Number.isFinite);
     const esperas = encendidas.map((x) => x.pn.dia - x.fin.diaFundadorPrimero).filter(Number.isFinite);
     if (niveles1.length > 0) console.log(`Nivel de fotosíntesis del primer nacido: de ${f(Math.min(...niveles1))} a ${f(Math.max(...niveles1))}. Su linaje llevaba sin criar, mantenido por la clonación, una mediana de ${f(mediana(esperas))} días (de ${Math.min(...esperas)} a ${Math.max(...esperas)}).`);

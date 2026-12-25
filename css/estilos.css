@@ -200,6 +200,7 @@ body {
   font-size: 0.85rem;
   color: var(--tinta-suave);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; /* el cromosoma del experimento 8 son 150 letras seguidas */
 }
 
 .mandos {

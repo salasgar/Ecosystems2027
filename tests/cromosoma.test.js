@@ -650,3 +650,38 @@ test('guardar y cargar a mitad continúa exactamente igual', () => {
     verificarEstado(b);
   }
 });
+
+// --- Replicabilidad ----------------------------------------------------------
+
+// Como tests/replicabilidad.test.js con los experimentos 1-3: la base del experimento, un
+// rato en un tablero pequeño, tiene que dar lo mismo que cuando se guardó (2026-12-25,
+// Node 26.5.0). Con luz 20 y arranque de 30 para que en 6000 ciclos haya reposición, clones,
+// nacimientos y fin del arranque. `letras` resume los cromosomas de todos los vivos.
+test('replicabilidad: el experimento 8 da lo mismo que cuando se guardó', () => {
+  const m = crearMundo({ ...BASE8, columnas: 32, filas: 16, poblacionArranque: 30, ganancia: 20 }, 7);
+  sembrar(m);
+  avanzar(m, 6000);
+  let letras = 0;
+  for (let k = 0; k < m.N * m.largoCromosoma; k++) letras = (Math.imul(letras, 31) + m.cromosoma[k]) | 0;
+  assert.deepEqual({
+    N: m.N,
+    azar: Array.from(m.azar),
+    nacimientos: m.cont.nacimientos,
+    muertes: m.cont.muertesInanicion + m.cont.muertesAzar,
+    repuestos: m.cont.repuestos,
+    clonados: m.cont.clonados,
+    fundadores: m.nFundadores,
+    letras,
+    arranqueActivo: m.arranque.activo,
+  }, {
+    N: 223,
+    azar: [1660403543, 964355251, -557688161, 39420],
+    nacimientos: 204,
+    muertes: 155,
+    repuestos: 117,
+    clonados: 57,
+    fundadores: 117,
+    letras: -930303041,
+    arranqueActivo: false,
+  });
+});
