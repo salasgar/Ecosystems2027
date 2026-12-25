@@ -1,5 +1,7 @@
 # Experimento 1: el coste de moverse
 
+**Característica:** 10, dispersión y migración ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
 ## La pregunta
 
 ¿Qué costes compensa pagar por poder desplazarse? Y, más en concreto:

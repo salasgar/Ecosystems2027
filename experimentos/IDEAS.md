@@ -9,9 +9,66 @@ Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
 
 **Leyenda:** ✅ ya está en Ecosystems2027 · 🔧 en marcha · 🔗 tiene relación con algo ya hecho.
 
+## Las ideas, por característica
+
+Estado a 2026-12-25. Las características son las diez de [FILOSOFIA.md](../FILOSOFIA.md), que
+dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
+«Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
+
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
+
+- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
+
+**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada.
+
+- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#competencia-por-la-luz) (las plantas que dejan luz a sus congéneres) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque; el dinero, las empresas y los seguros van más allá).
+
+**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar.
+
+- Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#competencia-por-la-luz) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
+
+**4. Pluricelularidad.** Nada.
+
+- Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
+
+**5. Orden a partir del caos.** Casi nada: el experimento 6 se siembra con repartos al azar, y arrancar exige más luz que mantenerse (hallazgo 6.5). Pero los genomas son unas pocas cifras, no algo que pueda ser incoherente.
+
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo).
+
+**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
+
+- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros).
+
+**7. Reproducción sexual.** Nada: el motor no tiene sexos ni genes con alelos.
+
+- Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja).
+
+**8. Ritmo de la evolución.** Nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
+
+- Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
+
+**9. Ciclo vital.** Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases.
+
+- Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
+
+**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21) y desaparece sin estaciones (hallazgo 22).
+
+- Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
+
+**Fuera de las diez.**
+
+- Comportamiento: [Cinemática: aceleración y rozamiento](#cinemática-aceleración-y-rozamiento) (las técnicas de caza y de huida) y los sistemas de decisión de [Herramientas de análisis](#herramientas-de-análisis).
+- Tamaño y forma del cuerpo: [Tamaño, superficie y volumen](#tamaño-superficie-y-volumen). Tiene relación con la carrera de tamaño del experimento 6 (hallazgo 6.10).
+- Patrones espaciales: [Red de colonias](#red-de-colonias).
+- Sin ecosistema: el algoritmo genético mínimo de [Experimentos abstractos](#experimentos-abstractos) e «Inversores en bolsa», en [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero).
+- Sin clasificar: [Ventaja de la velocidad](#ventaja-de-la-velocidad), porque falta la nota.
+- Las demás [Herramientas de análisis](#herramientas-de-análisis) no son características.
+
 ## Ideas en marcha
 
 ### 🔧 Barreras geográficas
+
+**Característica:** 3.
 
 *Nota del 2026-12-09, en [notas/Barreras geográficas/Barreras geográficas.txt](<../notas/Barreras geográficas/Barreras geográficas.txt>).*
 
@@ -29,6 +86,8 @@ variantes (ver [Barreras, zonas climáticas y reservas naturales](#barreras-zona
 
 ### 🔧 Plantas, herbívoros y carnívoros (experimento 4)
 
+**Característica:** 6.
+
 *Hipótesis recogida en [../traspaso-ecosystems2027.md](../traspaso-ecosystems2027.md).*
 
 «Un ecosistema con carnívoros es más estable que uno sin carnívoros; sin ellos es más probable
@@ -39,12 +98,16 @@ Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
 
 ### Ventaja de la velocidad
 
+**Característica:** sin clasificar (falta la nota).
+
 *Carpeta [notas/Ventaja de la velocidad/](<../notas/Ventaja de la velocidad/>), del 9 y el 10 de diciembre de 2026.*
 
 No hay nota escrita. Solo hay seis archivos de parámetros, y en el nombre de uno está la pregunta
 **«¿Por qué se extinguen los herbívoros?»**. Falta escribir qué se quería investigar.
 
 ### 🔗 Que el músculo cueste también en reposo
+
+**Característica:** 1.
 
 *Conversación del 2026-12-25, al preguntar Juan Luis qué contrapartidas tiene la fuerza en el
 [experimento 4](04-depredadores/EXPERIMENTO.md).*
@@ -68,6 +131,8 @@ Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robus
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
 
 ## Preguntas abiertas de los experimentos 1-3
+
+**Característica:** 10.
 
 *Copiadas de [HALLAZGOS.md](HALLAZGOS.md), donde siguen al día.*
 
@@ -108,6 +173,8 @@ con alelos, sustancias ni parásitos, así que muchas piden cambios en el motor.
 
 #### ✅ Ataque, fotosíntesis y defensa que suman 100
 
+**Característica:** 1 y 2.
+
 Es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) (rama `experimento-6`).
 
 *`DESCRIPCION DE EXPERIMENTOS/Experimento sencillo.txt` (2009).*
@@ -134,6 +201,8 @@ tipos distintos, plantas que ni se mueven ni atacan y cazadores con ataque y vel
 
 #### Armas y escudos
 
+**Característica:** 1 y 2.
+
 *`DESCRIPCION DE EXPERIMENTOS/Ataque y defensa.txt` (2011), `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 30 Ataque-Defensa y redes tróficas.txt` (2004) y `ESQUEMA/Ataque-defensa.docx` (2010).*
 
 - **Subasta a ciegas.** Atacante y atacado malgastan energía, y gana el que más gasta. El gasto
@@ -147,6 +216,8 @@ tipos distintos, plantas que ni se mueven ni atacan y cazadores con ataque y vel
 
 #### Carroñeros
 
+**Característica:** 6.
+
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 19 Carroñeros.txt` (2003) y `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
 
 Al morir, un individuo se convierte en un cadáver que se va descomponiendo y que solo pueden comer
@@ -155,6 +226,8 @@ Casi ninguna especie real es solo depredadora o solo carroñera, así que esa pr
 un gen.
 
 #### Especies invasoras
+
+**Característica:** 6.
 
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 42 Especies invasoras.txt` (2006).*
 
@@ -169,12 +242,16 @@ barrera.
 
 #### Exclusión competitiva
 
+**Característica:** 1 y 6.
+
 *Final de `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 24 Principio de evolución suave.txt` (2005).*
 
 Dos especies no pueden coexistir en un medio si no hay entre ellas alguna diferencia ecológica:
 una acaba desplazando a la otra. 🔗 El experimento 2 (dos especies) ya toca esto.
 
 #### Sucesión ecológica en tierra nueva
+
+**Característica:** 6.
 
 *`DESCRIPCION DE EXPERIMENTOS/Poblamiento de zonas desérticas.doc` (2009).*
 
@@ -185,6 +262,8 @@ enraizamiento y que las plantas van aumentando.
 
 #### Red de colonias
 
+**Característica:** ninguna (patrones espaciales).
+
 *`DESCRIPCION DE EXPERIMENTOS/Red de colonias.txt` (2011).*
 
 Una planta que lo cubre todo suelta un veneno que mata a los herbívoros. Unos herbívoros lentos lo
@@ -194,6 +273,8 @@ red.
 
 #### Ecosistema lacustre
 
+**Característica:** 3 y 4.
+
 *`Más cosas/DIR393/Relación de experimentos.docx` (2008).*
 
 Arriba hay mucha luz y pocas sales minerales; en el fondo, al revés. Los organismos flotan y
@@ -201,6 +282,8 @@ tienen que anclarse al fondo para quedarse arriba. Al encadenarse los anclados p
 las primeras plantas pluricelulares.
 
 #### ✅ Muerte súbita
+
+**Característica:** 9.
 
 *`DESCRIPCION DE EXPERIMENTOS/Muerte súbita.txt` (2011).*
 
@@ -211,6 +294,8 @@ muerte al azar (`mortalidad`); falta la versión en la que reducirla cuesta ener
 ### Movimiento, caza y huida
 
 #### Cinemática: aceleración y rozamiento
+
+**Característica:** ninguna (comportamiento).
 
 *`DESCRIPCION DE EXPERIMENTOS/24-03-2009 Cinemática.txt` (2009).*
 
@@ -230,6 +315,8 @@ probabilidad de escapar sin luchar, mientras el atacante gasta tiempo y energía
 
 #### El frente de expansión: biotopos infinitos
 
+**Característica:** 3 y 10.
+
 *`DESCRIPCION DE EXPERIMENTOS/Biotopos infinitos.txt` (2009).*
 
 En un biotopo infinito la vida se extiende en una esfera creciente. Los del borde deberían gastarlo
@@ -244,6 +331,8 @@ casi todo en desplazarse y reproducirse. Para estudiarlo sin un superordenador:
 ### Evolución y genética
 
 #### 🔗 Las dos estrategias de adaptación
+
+**Característica:** 1.
 
 *`DESCRIPCION DE EXPERIMENTOS/Las dos estrategias de adaptación.txt` (2010) y `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 29 Baricentro genético, especies y memoria genética.txt` (2004).*
 
@@ -264,6 +353,8 @@ todo adaptados pero aguantan los cambios. ¿Cómo simularlo? Propuestas:
 
 #### Inercia genética
 
+**Característica:** 1.
+
 *`DESCRIPCION DE EXPERIMENTOS/Optimización de capacidades. Inercia genética.doc` (2009).*
 
 Cada capacidad tiene un nivel de optimización que ahorra energía y que es difícil de subir y fácil
@@ -271,6 +362,8 @@ de perder al mutar. Otra versión usa dos copias del gen, una que muta a velocid
 lenta: el nivel de adaptación es lo cerca que están.
 
 #### Mutabilidad que evoluciona: la explosión cámbrica
+
+**Característica:** 8.
 
 *`DESCRIPCION DE EXPERIMENTOS/Simular la explosión cámbrica.txt` (2009) y `DESCRIPCION DE EXPERIMENTOS/Genes en posición de cambio.txt` (2011).*
 
@@ -286,6 +379,8 @@ catástrofe desencadenaría otra explosión.
 La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) (rama
 `experimento-8`): una sola capacidad útil, lectura hacia delante y mutación de una letra. Lo que
 falta de la nota está en su apartado «Lo que queda para después».
+
+**Característica:** 5 (y, por partes, 7 y 9).
 
 *`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt` (editado por última vez en 2026).*
 
@@ -306,6 +401,8 @@ alguna especie prospere sola.
 
 #### Escasez de fósiles de formas transicionales
 
+**Característica:** 8.
+
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 41 Justificación de la escasez de fósiles de formas transicionales.txt` (2006).*
 
 Una especie que evoluciona deprisa está mal adaptada, así que tendría poca población, poca
@@ -314,6 +411,8 @@ comprobar en la simulación.
 
 #### ¿Dónde se evoluciona más deprisa?
 
+**Característica:** 8.
+
 *`ESQUEMA/N ECOSISTEMAS 28-01-2009.txt` (2009).*
 
 Se mide la «velocidad de evolución» de cada recién nacido (cuánto difiere de su último antepasado
@@ -321,6 +420,8 @@ registrado), se pinta en el mapa y se miran las zonas. También se analizan dato
 vez de por tiempo.
 
 #### Evolución gradual
+
+**Característica:** 1.
 
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 24 Principio de evolución suave.txt` (2005).*
 
@@ -335,6 +436,8 @@ Los cambios grandes deben poder hacerse a pasos:
 
 #### 🔗 La biodiversidad como criterio para fijar los costes
 
+**Característica:** 1.
+
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 37 Argumentos en pro de la búsqueda de la biodiversidad.txt` (2004) y `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 03 Más allá de los experimentos.txt` (2004).*
 
 Si moverse es muy caro, todos se vuelven inmóviles; si es muy barato, todos se mueven al máximo.
@@ -348,6 +451,8 @@ que no sirva para nada (un control). La nota propone también agrupar muchos exp
 
 #### Tamaño, superficie y volumen
 
+**Característica:** ninguna (tamaño y forma del cuerpo).
+
 *`DESCRIPCION DE EXPERIMENTOS/Crecimiendo cuadrático, cúbico, etc.txt` (2011).*
 
 Los individuos son esferas en un mundo de n dimensiones. El volumen, la fuerza y el gasto al
@@ -357,6 +462,8 @@ limita el tamaño. ¿En qué tamaño se equilibra?
 ### Reproducción y sexo
 
 #### Atracción sexual
+
+**Característica:** 7.
 
 *Documento de 2015 (literal, abajo); `DESCRIPCION DE EXPERIMENTOS/Atracción sexual.doc` (2011);
 `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 31 Géneros (macho, hembra, obrera, soldado,...).txt`
@@ -403,6 +510,8 @@ Las notas anteriores añaden:
 
 #### Reproducción sexual frente a asexual
 
+**Característica:** 7.
+
 *Documento de 2015 (literal, abajo) y respuestas de Juan Luis en `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
 
 > Aquí explica un experimento que hicieron con caracoles en el que demostraban las ventajas de la
@@ -428,6 +537,8 @@ depredadores que podrían hacer de «parásitos».
 
 #### Fusión de individuos
 
+**Característica:** 7.
+
 *`DESCRIPCION DE EXPERIMENTOS/Fusionamiento de individuos.doc` (2009).*
 
 Dos individuos se fusionan cuando uno salta encima del otro. El resultado tiene la media de los
@@ -436,6 +547,8 @@ caro. Con zonas climáticas que piden genes distintos, la fusión tiende a unifo
 de genes más que de individuos. ¿Qué ocurre?
 
 #### Ciclos de vida con fases
+
+**Característica:** 9.
 
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 20 Larvas e imagos.txt` (2004) y `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 32 Comprar y mantener cualidades. Estadios de crecimiento (larva-imago, cachorro-adulto, etc...).txt` (2004).*
 
@@ -458,6 +571,8 @@ hay versiones legibles en `ANTIGUO ECOSISTEMAS` y de la 49 no hay otra copia.
 
 #### Altruismo y sectarismo
 
+**Característica:** 2.
+
 *`DESCRIPCION DE EXPERIMENTOS/Sectarismo y solidaridad.txt` (2013) y `DESCRIPCION DE EXPERIMENTOS/N ECOSISTEMAS 19-02-2009.txt` (2009).*
 
 Hay tres genes:
@@ -472,12 +587,16 @@ receptor están por debajo de otro y si se parecen genéticamente.
 
 #### Soldados ciegos
 
+**Característica:** 4.
+
 *`DESCRIPCION DE EXPERIMENTOS/Soldados ciegos.txt` (2011).*
 
 Un soldado no se reproduce y defiende la colonia. Uno «ciego» ataca a amigos y enemigos.
 ¿Tiene sentido en algún contexto?
 
 #### Superorganismos y pluricelulares
+
+**Característica:** 4.
 
 *`DESCRIPCION DE EXPERIMENTOS/Organismos pluricelulares.txt` (2013).*
 
@@ -503,6 +622,8 @@ desarrolla:
 
 #### Colonia de hormigas
 
+**Característica:** 4.
+
 *`DESCRIPCION DE EXPERIMENTOS/Colonia de hormigas.txt` (2011).*
 
 Es un ecosistema diseñado a mano: oasis en un desierto, reinas que fundan hormigueros y obreras que
@@ -514,6 +635,8 @@ Las hormigas siguen el rastro de dos maneras:
 Lleva obstáculos y laberintos, terreno costoso, solidaridad entre hormigas hambrientas y soldados.
 
 #### Parasitismo, simbiosis y cooperación entre especies
+
+**Característica:** 2.
 
 *`DESCRIPCION DE EXPERIMENTOS/Parasitismo.doc` (2009).*
 
@@ -528,6 +651,8 @@ hospedador arrastra su peso y puede pasarlos a las crías. Lo demás:
   intercambian sustancias en una franja de frontera.
 
 #### Comercio y aparición del dinero
+
+**Característica:** 2.
 
 *`DESCRIPCION DE EXPERIMENTOS/Comercio.txt` (2014).*
 
@@ -547,6 +672,8 @@ más ricos.
 ### Medio físico
 
 #### Competencia por la luz
+
+**Característica:** 2 y 3.
 
 *Documento de 2015 (literal, abajo) y `DESCRIPCION DE EXPERIMENTOS/Competencia por la luz.txt` (2013).*
 
@@ -569,6 +696,8 @@ luz de una zona entre varias plantas.
 
 #### Barreras, zonas climáticas y reservas naturales
 
+**Característica:** 3.
+
 *`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 02 Barreras Naturales.txt` (2006) y `Más cosas/rescatado del correo yahoo/Ideas de Emilio.txt` (2009).*
 
 Son la versión de 2006 de las barreras:
@@ -586,6 +715,8 @@ del reparto en marcha.
 
 #### Sustancias, agua y relieve
 
+**Característica:** 3.
+
 *`DESCRIPCION DE EXPERIMENTOS/Sustancias.doc` (2011), `DESCRIPCION DE EXPERIMENTOS/Geología.doc` (2009) y `DESCRIPCION DE EXPERIMENTOS/Lucha por los recursos naturales. Principio de exclusión de Pauli.doc` (2009).*
 
 Esto es más modelo que experimento:
@@ -597,6 +728,8 @@ Esto es más modelo que experimento:
 - individuos que pueden solaparse en el espacio.
 
 ### Experimentos abstractos
+
+**Característica:** 3 (solo por la topología; el resto, ninguna).
 
 *`DESCRIPCION DE EXPERIMENTOS/Experimento abstracto.doc` (2015), `DESCRIPCION DE EXPERIMENTOS/Experimentos meta-espaciales.docx` (2011) y `DESCRIPCION DE EXPERIMENTOS/Base para algoritmos genéticos.txt` (2015).*
 

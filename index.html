@@ -185,12 +185,21 @@
       <label class="fila-experimento">Experimento
         <select id="s-experimento">
           <option value="">Ninguno (parámetros libres)</option>
-          <option value="01-coste-de-moverse">1 · El coste de moverse</option>
-          <option value="02-dos-especies">2 · Dos especies</option>
-          <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
-          <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
-          <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
-          <option value="08-cromosoma-circular">8 · Cromosoma circular</option>
+          <!-- Un grupo por característica de FILOSOFIA.md; la app lo enseña en la cabecera. -->
+          <optgroup label="Dispersión y migración">
+            <option value="01-coste-de-moverse">1 · El coste de moverse</option>
+            <option value="02-dos-especies">2 · Dos especies</option>
+            <option value="03-herencia-del-rumbo">3 · Herencia del rumbo</option>
+          </optgroup>
+          <optgroup label="Orden a partir del caos">
+            <option value="08-cromosoma-circular">8 · Cromosoma circular</option>
+          </optgroup>
+          <optgroup label="Complejidad">
+            <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
+          </optgroup>
+          <optgroup label="Biodiversidad">
+            <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
+          </optgroup>
         </select>
       </label>
       <button id="b-restaurar" type="button" class="restaurar" hidden title="Vuelve a poner los parámetros y la semilla de la ficha, y reinicia.">Restaurar el experimento</button>
