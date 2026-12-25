@@ -103,7 +103,10 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
   proporción, pero sigue siendo poca. Con día y noche duraba mucho más en los dos casos.
 - **6.10. Si las capacidades son proporcionales a la reserva, hay una carrera de tamaño sin
   techo.** La reserva media llega a entre 6 · 10⁹ y 1,4 · 10¹² en cinco años; sin ataques, a
-  unos cientos.
+  unos cientos. Con un gasto que crece como el cuadrado de la reserva sí hay techo: la reserva
+  media se queda entre 2 380 y 2 590 durante 40 años, muy cerca de lo máximo que se puede
+  mantener, y acaba en otra paz armada. Sin ataques nadie se acerca a ese techo. El tamaño y el
+  reparto dependen de lo fuerte que sea el freno.
 - **6.11. El umbral de parentesco no llega a un grado concreto, y parte de la paz es porque no
   se quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4,
   frente a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por
@@ -115,7 +118,7 @@ Ficha: [08-cromosoma-circular/EXPERIMENTO.md](08-cromosoma-circular/EXPERIMENTO.
 organismo lleva un cromosoma de 150 letras sorteadas, del que se lee su nivel de fotosíntesis (de
 0 a 14); se siembran al azar y se repone cada día con más sorteados y con clones de los vivos
 hasta que la población se mantiene sola. Sin ciclos de luz, tablero de 64 × 32 y 6 semillas salvo
-que se diga otra cosa. Las cifras son medianas. Están en la rama `experimento-8`.
+que se diga otra cosa. Las cifras son medianas.
 
 - **8.1. La vida se enciende sola.** Con luz 4, en las 6 semillas (y en las 4 del tablero de
   128 × 64): aparece una población que cría y se mantiene sin reponer, y dura al menos 40 años.
@@ -177,5 +180,5 @@ que se diga otra cosa. Las cifras son medianas. Están en la rama `experimento-8
 - **¿Por qué, en el experimento 6, la depredación duraba tanto más con día y noche?**
 - **¿Es definitiva la paz armada?** A los 40 años la evolución sigue; no se ha mirado a 200 ni
   a 1 000 años.
-- **¿Qué pasa en la variante de capacidades proporcionales con freno?** Decidido el freno
-  (2026-12-25): la luz no pasa de la que cae en la casilla. Falta implementarlo y simularlo.
+- **En la variante de capacidades proporcionales con freno, ¿el ataque que queda es selección o
+  solo mutación?** Falta simularla con la característica sin efecto.

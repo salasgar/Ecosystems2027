@@ -4,8 +4,7 @@
 
 **Estado (2026-12-25): hecho. Motor, tests, herramientas, interfaz y resultados (ver «Resultados» y
 «Hallazgos»).** Con el cromosoma apagado, que es como está por defecto, los experimentos
-anteriores dan lo mismo, número a número. Todo está en la rama `experimento-8`, sin fusionar en
-`main`.
+anteriores dan lo mismo, número a número. Está en `main` desde el 2026-12-25.
 
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
@@ -459,8 +458,7 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
   responde a si la vida se enciende; no a si después aparecen formas distintas.
 - **La energía de los organismos creados es un regalo.** Cada sorteado y cada clon entra con 180
   de energía. Mientras dura el arranque, el mundo recibe energía de fuera; después, solo luz.
-- El motor y las herramientas están en la rama `experimento-8`. Tests: `tests/cromosoma.test.js`
-  (40, con la huella de replicabilidad de este experimento).
+- Tests: `tests/cromosoma.test.js` (40, con la huella de replicabilidad de este experimento).
 
 ## Lo que queda para después
 

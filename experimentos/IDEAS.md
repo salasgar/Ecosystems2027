@@ -11,7 +11,7 @@ Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
 
 ## Las ideas, por característica
 
-Estado a 2026-12-25. Las características son las diez de [FILOSOFIA.md](../FILOSOFIA.md), que
+Estado a 2026-12-25. Las características son las once de [FILOSOFIA.md](../FILOSOFIA.md), que
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
@@ -31,9 +31,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** El experimento 8 (rama `experimento-8`): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
 
-- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo).
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
@@ -55,12 +55,15 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
-**Fuera de las diez.**
+**11. Complejidad a partir de reglas simples.** Nada hecho a propósito. Lo más cercano es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
+
+- Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
+
+**Fuera de las once.**
 
 - Comportamiento: [Cinemática: aceleración y rozamiento](#cinemática-aceleración-y-rozamiento) (las técnicas de caza y de huida) y los sistemas de decisión de [Herramientas de análisis](#herramientas-de-análisis).
 - Tamaño y forma del cuerpo: [Tamaño, superficie y volumen](#tamaño-superficie-y-volumen). Tiene relación con la carrera de tamaño del experimento 6 (hallazgo 6.10).
-- Patrones espaciales: [Red de colonias](#red-de-colonias).
-- Sin ecosistema: el algoritmo genético mínimo de [Experimentos abstractos](#experimentos-abstractos) e «Inversores en bolsa», en [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero).
+- Sin ecosistema: «Inversores en bolsa», en [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero).
 - Sin clasificar: [Ventaja de la velocidad](#ventaja-de-la-velocidad), porque falta la nota.
 - Las demás [Herramientas de análisis](#herramientas-de-análisis) no son características.
 
@@ -129,6 +132,42 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
+
+### Variantes deterministas del Juego de la Vida
+
+**Característica:** 11 y 5.
+
+*Conversación del 2026-12-25. Idea de Juan Luis.*
+
+El Juego de la Vida, de Conway, cumple dos ideas que parecen contrapuestas:
+
+- **Simplicidad → caos.** De reglas muy simples sale una complejidad enorme, y es una complejidad
+  literalmente caótica.
+- **Caos → orden.** De ese caos emerge un orden: aparecen estructuras autorreplicantes, barcos,
+  osciladores…
+
+Las dos, encadenadas:
+
+- reglas simples → comportamiento caótico → espontáneamente surgen estructuras funcionales;
+- simplicidad → caos → orden.
+
+Ecosystems2027 se diferencia del Juego de la Vida en que sus reglas tienen un componente
+aleatorio, mientras que las de Conway son deterministas al 100 %.
+
+**La idea:** explorar variantes deterministas del Juego de la Vida que tengan que ver con
+depredador y presa o con otros aspectos de los ecosistemas.
+
+Notas de Claude:
+
+- Pide un modelo propio, porque el motor de Ecosystems2027 usa el azar (las mutaciones y la muerte
+  al azar, por ejemplo).
+- En el Juego de la Vida, lo que sale solo de un tablero sembrado al azar son figuras fijas,
+  osciladores y planeadores. Las estructuras autorreplicantes existen, pero se han construido a
+  propósito. Al medir conviene separar lo que aparece solo de lo que las reglas permiten.
+- Hay dos autómatas deterministas conocidos que sirven de punto de partida: el cíclico (cada
+  estado es comido por el siguiente, como en piedra, papel o tijera) y el de Greenberg-Hastings
+  (reposo, excitado y refractario). Los dos dan ondas y espirales parecidas a las de presa y
+  depredador.
 
 ## Preguntas abiertas de los experimentos 1-3
 
@@ -262,7 +301,7 @@ enraizamiento y que las plantas van aumentando.
 
 #### Red de colonias
 
-**Característica:** ninguna (patrones espaciales).
+**Característica:** 11.
 
 *`DESCRIPCION DE EXPERIMENTOS/Red de colonias.txt` (2011).*
 
@@ -376,8 +415,8 @@ catástrofe desencadenaría otra explosión.
 
 #### 🔧 Código genético multifunción
 
-La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) (rama
-`experimento-8`), ya hecho: una sola capacidad útil, lectura hacia delante y mutación de una
+La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md),
+ya hecho: una sola capacidad útil, lectura hacia delante y mutación de una
 letra. Lo que falta de la nota está en su apartado «Lo que queda para después».
 
 **Característica:** 5 (y, por partes, 7 y 9).
@@ -398,6 +437,48 @@ afecta a varias capacidades. Incluye:
 
 El experimento: se crean organismos al azar siempre que la población baje de 1000, hasta que
 alguna especie prospere sola.
+
+#### Rutas metabólicas al azar
+
+**Característica:** 5.
+
+*`DESCRIPCION DE EXPERIMENTOS/Sustancias.doc`, apartado 3 (2011), con antecedentes en
+`Más cosas/N ECOSISTEMAS 1.txt` y `ESQUEMA/N ECOSISTEMAS 28-01-2009.txt` (2009). El planteamiento
+como experimento es de Juan Luis, del 2026-12-25.*
+
+**El experimento:** se establece una serie de rutas metabólicas al azar (el caos). Los organismos,
+al principio inviables, terminan por escoger aquellos subconjuntos de rutas metabólicas que los
+hacen viables.
+
+El mecanismo, según la nota de 2011:
+
+- **Ruta metabólica.** Una lista de cantidades de reactivos y de productos, una por sustancia: con
+  cuatro sustancias son ocho números. Una sustancia que aparece igual en los dos lados hace de
+  catalizador.
+- **Capacidad.** Cada individuo aplica cada ruta con más o menos capacidad, según sus genes o su
+  desarrollo. La luz cuenta como una sustancia más, y la clorofila es el catalizador de la
+  fotosíntesis.
+- **Rutas aleatorias.** La lista de rutas se crea al azar, «para que el experimento sea más
+  abstracto y los resultados no sean tan intencionados». Los individuos, al mutar, van adquiriendo
+  algunas.
+- **Sustancias elementales y compuestas.** Si las rutas son del todo al azar, pueden crear materia
+  de la nada. Para evitarlo se definen unas sustancias elementales y una tabla con la composición
+  de cada sustancia compuesta, que también puede ser aleatoria. Se calcula el núcleo de esa matriz,
+  y cada vector de una base del núcleo da una ruta que conserva las elementales: los coeficientes
+  negativos son los reactivos y los positivos, los productos. Después se eligen catalizadores al
+  azar y se suman a los dos lados.
+- **Factor limitante.** Una ruta va más despacio cuanto mayor es la parte del recurso disponible
+  que necesita.
+- **Las acciones como rutas.** El calor y la cantidad de movimiento son sustancias compuestas de
+  energía, así que moverse es aplicar una ruta.
+- **Absorción y secreción.** La misma tabla, con los reactivos y los productos separados en «del
+  interior» y «del exterior». La energía es la única sustancia que se destruye.
+- **Versión de 2009.** Todas las rutas guardadas en una función continua f(x) que muta al
+  heredarse. Elegir ruta e intensidad se reduce a elegir un número x.
+
+🔗 Es el mismo experimento que el de [Código genético multifunción](#-código-genético-multifunción),
+con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
+[Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
 
 #### Escasez de fósiles de formas transicionales
 
@@ -723,13 +804,14 @@ Esto es más modelo que experimento:
 - concentraciones interpoladas en una malla;
 - impermeabilidad y ósmosis, con organismos acuáticos, anfibios y terrestres;
 - tamaño óptimo de las plantas según su superficie y su volumen;
-- rutas metabólicas, también generadas al azar a partir del núcleo de una matriz de composición;
+- rutas metabólicas, también generadas al azar a partir del núcleo de una matriz de composición
+  (como experimento, en [Rutas metabólicas al azar](#rutas-metabólicas-al-azar));
 - montañas, agua de escorrentía y humedad que se evaporan;
 - individuos que pueden solaparse en el espacio.
 
 ### Experimentos abstractos
 
-**Característica:** 3 (solo por la topología; el resto, ninguna).
+**Característica:** 3 y 11 (la 3 por la topología; la 11 por el algoritmo genético mínimo).
 
 *`DESCRIPCION DE EXPERIMENTOS/Experimento abstracto.doc` (2015), `DESCRIPCION DE EXPERIMENTOS/Experimentos meta-espaciales.docx` (2011) y `DESCRIPCION DE EXPERIMENTOS/Base para algoritmos genéticos.txt` (2015).*
 

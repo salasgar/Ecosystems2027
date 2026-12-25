@@ -231,6 +231,8 @@ decisiones y quién las tomó, está en la
   azar, rebotando en 0.
 - **Luz** (paso 1): se multiplica por `fotosintesis / 100` (`absolutas`) o por
   `(fotosintesis / 100) · (E / reservaReferencia)` (`proporcionales`).
+- **Freno del tamaño** (`costeReserva` > 0; solo con `proporcionales`): el gasto por seguir vivo
+  (paso 2) sube en `costeReserva · (E / reservaReferencia)²`, con la `E` del principio del turno.
 - **Ataque** (paso 6b, entre el salto y la reproducción): con probabilidad `frecuenciaAtaque`
   el organismo prueba una de las 8 casillas vecinas; si hay alguien y `ataque > defensa′`
   (`absolutas`) o `ataque · E > defensa′ · E′` (`proporcionales`), se lo come y gana
@@ -321,7 +323,8 @@ energía total = energía inicial + ingreso − gastoFijo − movimiento − tes
 ```
 
 - `ingreso`: luz realmente almacenada. `desperdicio`: luz que no cupo.
-- `gastoFijo`: mantenimiento más capacidad. `gastoCapacidad`: la parte debida a la capacidad.
+- `gastoFijo`: mantenimiento más capacidad más freno del tamaño. `gastoCapacidad`: la parte debida
+  a la capacidad. `gastoReserva`: la parte debida al freno del tamaño (`costeReserva`).
 - `movimiento`: lo que costarían los saltos si no hubiera testigos.
 - `testigos`: todo lo que se paga por los genes testigo (0 con `testigos = uno` o si son
   gratis): el gasto del de la capacidad, el salto del de la velocidad, el sobrecoste de los

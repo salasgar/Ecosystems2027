@@ -102,6 +102,8 @@ export const DEFINICIONES = [
     ayuda: 'Fracción de la energía de la presa que pasa a quien se la come (sin pasar de su capacidad). El resto se pierde.' },
   { clave: 'reservaReferencia', grupo: 'capacidades', nombre: 'Reserva de referencia (E₀)', defecto: 100, min: 1e-3, max: 1e9, cambio: 'nada',
     ayuda: 'Solo con las cifras multiplicadas por la reserva: un organismo con esta energía recibe de la luz lo mismo que con las cifras tal cual; con el doble, el doble.' },
+  { clave: 'costeReserva', grupo: 'capacidades', nombre: 'Gasto por el tamaño de la reserva (q)', defecto: 0, min: 0, max: 100, cambio: 'nada',
+    ayuda: 'Solo con las cifras multiplicadas por la reserva: seguir vivo cuesta además, en cada ciclo, q · (E/E₀)². Con el doble de reserva se paga cuatro veces más, mientras que la luz solo da el doble: así el tamaño tiene un techo. Con 0 no lo hay.' },
   { clave: 'sigmaCapacidades', grupo: 'capacidades', nombre: 'Mutación del reparto (σ, en unidades)', defecto: 2, min: 0, max: 100, cambio: 'nada',
     ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de una de las capacidades a otra, elegidas al azar. La suma sigue siendo 100.' },
   { clave: 'parentesco', grupo: 'capacidades', nombre: 'Gen de parentesco', defecto: 'no', cambio: 'reiniciar',

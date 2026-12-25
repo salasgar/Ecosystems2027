@@ -121,6 +121,8 @@ export function avanzar(mundo, nCiclos) {
   const capProporcional = p.capacidades === 'proporcionales';
   const umbralAtaque = p.frecuenciaAtaque * 536870912; // de 2^29: se compara con 29 bits del sorteo
   const porReserva = 0.01 / p.reservaReferencia;
+  // Freno del tamaño (costeReserva): gasto extra por ciclo = frenoReserva · E². 0 = apagado.
+  const frenoReserva = capProporcional ? p.costeReserva / (p.reservaReferencia * p.reservaReferencia) : 0;
   const dosTipos = hayCap && p.tiposAtaque === 'dos';
   const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
@@ -158,7 +160,7 @@ export function avanzar(mundo, nCiclos) {
   let tt = 0;
 
   // Contabilidad en variables locales.
-  let cPasos = 0, cIngreso = 0, cDesperdicio = 0, cGastoFijo = 0, cGastoCap = 0;
+  let cPasos = 0, cIngreso = 0, cDesperdicio = 0, cGastoFijo = 0, cGastoCap = 0, cGastoReserva = 0;
   let cMovimiento = 0, cReproduccion = 0, cRecorte = 0, cEnergiaMuertos = 0, cTestigos = 0;
   let cNacimientos = 0, cInanicion = 0, cAzar = 0;
   let cSaltos = 0, cIntentados = 0, cLogrados = 0;
@@ -238,6 +240,8 @@ export function avanzar(mundo, nCiclos) {
       const cl = col[i];
       const C = cap[i];
       let E = energia[i];
+      // El freno del tamaño se calcula con la misma reserva que la luz: la del principio del turno.
+      const gr = frenoReserva > 0 ? frenoReserva * E * E : 0;
 
       // 1. Ingreso de luz.
       let gan = 0;
@@ -272,6 +276,11 @@ export function avanzar(mundo, nCiclos) {
       cGastoFijo += gf;
       cTestigos += gt;
       cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
+      if (gr > 0) {
+        E -= gr;
+        cGastoFijo += gr;
+        cGastoReserva += gr;
+      }
 
       // 3. Coste del salto. Si los testigos pagan, el de la velocidad paga como si
       //    saltara y el de la capacidad pesa como ella: a `movimiento` va lo que
@@ -754,6 +763,7 @@ export function avanzar(mundo, nCiclos) {
   cont.desperdicio += cDesperdicio;
   cont.gastoFijo += cGastoFijo;
   cont.gastoCapacidad += cGastoCap;
+  cont.gastoReserva += cGastoReserva;
   cont.movimiento += cMovimiento;
   cont.testigos += cTestigos;
   cont.reproduccion += cReproduccion;
