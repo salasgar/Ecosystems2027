@@ -11,7 +11,7 @@ Cuando una idea pase a ser un experimento, se le pone su carpeta numerada (ver
 
 ## Las ideas, por característica
 
-Estado a 2026-12-25. Las características son las diez de [FILOSOFIA.md](../FILOSOFIA.md), que
+Estado a 2026-12-25. Las características son las once de [FILOSOFIA.md](../FILOSOFIA.md), que
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
@@ -55,12 +55,15 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
-**Fuera de las diez.**
+**11. Complejidad a partir de reglas simples.** Nada hecho a propósito. Lo más cercano es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
+
+- Ideas: [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
+
+**Fuera de las once.**
 
 - Comportamiento: [Cinemática: aceleración y rozamiento](#cinemática-aceleración-y-rozamiento) (las técnicas de caza y de huida) y los sistemas de decisión de [Herramientas de análisis](#herramientas-de-análisis).
 - Tamaño y forma del cuerpo: [Tamaño, superficie y volumen](#tamaño-superficie-y-volumen). Tiene relación con la carrera de tamaño del experimento 6 (hallazgo 6.10).
-- Patrones espaciales: [Red de colonias](#red-de-colonias).
-- Sin ecosistema: el algoritmo genético mínimo de [Experimentos abstractos](#experimentos-abstractos) e «Inversores en bolsa», en [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero).
+- Sin ecosistema: «Inversores en bolsa», en [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero).
 - Sin clasificar: [Ventaja de la velocidad](#ventaja-de-la-velocidad), porque falta la nota.
 - Las demás [Herramientas de análisis](#herramientas-de-análisis) no son características.
 
@@ -262,7 +265,7 @@ enraizamiento y que las plantas van aumentando.
 
 #### Red de colonias
 
-**Característica:** ninguna (patrones espaciales).
+**Característica:** 11.
 
 *`DESCRIPCION DE EXPERIMENTOS/Red de colonias.txt` (2011).*
 
@@ -725,7 +728,7 @@ Esto es más modelo que experimento:
 
 ### Experimentos abstractos
 
-**Característica:** 3 (solo por la topología; el resto, ninguna).
+**Característica:** 3 y 11 (la 3 por la topología; la 11 por el algoritmo genético mínimo).
 
 *`DESCRIPCION DE EXPERIMENTOS/Experimento abstracto.doc` (2015), `DESCRIPCION DE EXPERIMENTOS/Experimentos meta-espaciales.docx` (2011) y `DESCRIPCION DE EXPERIMENTOS/Base para algoritmos genéticos.txt` (2015).*
 
