@@ -1,0 +1,273 @@
+# Mide por regiones: 6 semillas, 40 años, muestra cada 30 días, lados 32,16,8
+# Parámetros distintos de los de por defecto: inclinacion=0 modoLuz=uniforme ganancia=4 testigos=cinco costeTestigos=no capacidades=absolutas densidadInicial=0 fraccionConRumbo=0 fraccionHerederos=0 poblacionArranque=500
+
+Semilla 1 · barreras: ninguna · 512 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta — · cazador 2.7 · acorazado 3.37 · mixto —
+  lado 32 (8 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.88 · por región 4.75
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.17   0.17   0.14   0.13   0.16
+      testCap        0.11   0.13   0.15   0.15    0.2
+      testUmbral    0.082  0.059  0.041  0.044  0.054
+      testReserva    0.12  0.086  0.061  0.037  0.044
+      testigos       0.12   0.11  0.097  0.092   0.11   (media de los cuatro)
+      vel           0.049  0.023  0.011 0.0073  0.017
+      cap           0.092  0.045  0.042  0.026  0.017
+      umbral         0.15   0.21   0.15   0.15   0.13
+      reserva        0.12   0.27   0.24   0.26   0.25
+      ataque        0.017 0.0096 0.0049  0.017   0.03
+      defensa       0.019  0.024  0.023  0.042  0.011
+  lado 16 (32 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.89 · por región 4.48
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.29   0.29   0.24   0.21   0.23
+      testCap        0.29    0.3    0.3   0.31   0.34
+      testUmbral     0.21   0.12  0.084   0.11   0.14
+      testReserva    0.25   0.17   0.17   0.13   0.13
+      testigos       0.26   0.22    0.2   0.19   0.21   (media de los cuatro)
+      vel            0.21   0.11   0.11  0.077  0.083
+      cap            0.25   0.16   0.15   0.12   0.12
+      umbral         0.28    0.3   0.25   0.21    0.2
+      reserva        0.24   0.38   0.36   0.35   0.35
+      ataque        0.045  0.037   0.03  0.033  0.045
+      defensa        0.12  0.064  0.059  0.076  0.039
+  lado 8 (128 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.9 · por región 3.75
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.41   0.42   0.35   0.33   0.38
+      testCap        0.42   0.46   0.44   0.44   0.47
+      testUmbral     0.33   0.26   0.22   0.25   0.27
+      testReserva    0.38   0.32   0.31   0.28    0.3
+      testigos       0.39   0.36   0.33   0.32   0.35   (media de los cuatro)
+      vel             0.3   0.19   0.16   0.14   0.17
+      cap             0.4   0.29   0.31   0.27   0.27
+      umbral         0.41    0.4   0.36    0.3   0.29
+      reserva        0.41   0.49   0.47   0.46   0.46
+      ataque         0.13  0.079   0.11    0.1   0.12
+      defensa        0.26   0.16   0.18   0.17   0.15
+
+Semilla 2 · barreras: ninguna · 512 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta — · cazador 2.44 · acorazado 2.19 · mixto —
+  lado 32 (8 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.78 · por región 4.71
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.23   0.26   0.24   0.21   0.18
+      testCap        0.38    0.4   0.38   0.35   0.32
+      testUmbral    0.083  0.085   0.06  0.035  0.019
+      testReserva    0.28   0.27   0.19   0.18   0.11
+      testigos       0.24   0.25   0.22   0.19   0.16   (media de los cuatro)
+      vel           0.088  0.066  0.031  0.051  0.015
+      cap           0.067  0.073  0.045  0.034  0.019
+      umbral        0.029  0.049   0.06  0.045  0.055
+      reserva       0.037  0.092  0.089  0.066   0.04
+      ataque       0.0072  0.017 0.0075 0.0069 0.0056
+      defensa       0.022 0.0099  0.028  0.012  0.007
+  lado 16 (32 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.78 · por región 4.42
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.32   0.33   0.29   0.29   0.27
+      testCap        0.42   0.45   0.39   0.39   0.38
+      testUmbral     0.15   0.16   0.16   0.15   0.11
+      testReserva    0.39   0.44   0.37   0.34   0.28
+      testigos       0.32   0.34    0.3   0.29   0.26   (media de los cuatro)
+      vel            0.18   0.13  0.057  0.084   0.03
+      cap            0.21    0.2   0.16   0.11   0.11
+      umbral         0.13   0.12   0.13  0.083  0.096
+      reserva        0.18    0.2   0.17   0.15   0.13
+      ataque        0.053  0.051  0.051  0.022  0.027
+      defensa       0.096   0.05  0.065  0.041  0.062
+  lado 8 (128 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.77 · por región 3.73
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.48   0.44    0.4   0.39   0.41
+      testCap        0.53   0.53   0.49   0.48   0.45
+      testUmbral     0.31   0.29   0.28   0.28   0.26
+      testReserva    0.52   0.54   0.45   0.45   0.39
+      testigos       0.46   0.45   0.41    0.4   0.38   (media de los cuatro)
+      vel            0.34   0.22   0.18   0.15   0.15
+      cap            0.34   0.29   0.27   0.22   0.23
+      umbral         0.26   0.23   0.24   0.21   0.18
+      reserva        0.35   0.31   0.31   0.28   0.24
+      ataque        0.096  0.098   0.11    0.1   0.12
+      defensa        0.24   0.14   0.16   0.11   0.15
+
+Semilla 3 · barreras: ninguna · 512 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta — · cazador 2.53 · acorazado 2.44 · mixto —
+  lado 32 (8 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.65 · por región 4.58
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.26   0.29   0.27    0.2   0.14
+      testCap        0.51   0.51   0.52   0.49   0.48
+      testUmbral    0.064    0.1  0.096  0.096  0.072
+      testReserva    0.17   0.14   0.17   0.16   0.14
+      testigos       0.25   0.26   0.27   0.24   0.21   (media de los cuatro)
+      vel           0.047  0.037  0.021  0.009  0.012
+      cap           0.084  0.039  0.033  0.016  0.004
+      umbral        0.081   0.11  0.089   0.08  0.094
+      reserva       0.066  0.069  0.078  0.064  0.043
+      ataque        0.011  0.016      0  0.012 0.0061
+      defensa       0.012  0.019 0.0078 0.0091 0.0051
+  lado 16 (32 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.64 · por región 4.3
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.36   0.41   0.38   0.31   0.31
+      testCap        0.58   0.57   0.57   0.53   0.54
+      testUmbral     0.13   0.17   0.17   0.19   0.15
+      testReserva    0.27   0.25   0.27   0.24   0.22
+      testigos       0.34   0.35   0.35   0.32    0.3   (media de los cuatro)
+      vel            0.12  0.077  0.031  0.025  0.035
+      cap            0.25   0.18   0.21   0.19   0.16
+      umbral         0.15   0.16   0.16   0.16   0.17
+      reserva        0.16   0.17   0.17   0.15   0.13
+      ataque        0.045  0.038  0.025   0.03  0.027
+      defensa       0.079  0.039  0.023  0.044  0.032
+  lado 8 (128 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.63 · por región 3.63
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.49   0.48   0.47   0.41   0.39
+      testCap        0.67   0.63   0.62   0.59   0.58
+      testUmbral     0.24    0.3   0.28   0.29   0.25
+      testReserva    0.42   0.36   0.37   0.33    0.3
+      testigos       0.45   0.44   0.43   0.41   0.38   (media de los cuatro)
+      vel            0.25   0.15   0.11   0.11   0.16
+      cap            0.42   0.31   0.33   0.33   0.26
+      umbral         0.27   0.27   0.29    0.3   0.26
+      reserva        0.33   0.27    0.3   0.28   0.26
+      ataque         0.11  0.087  0.089  0.085   0.11
+      defensa        0.23   0.13   0.13   0.15   0.14
+
+Semilla 4 · barreras: ninguna · 512 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta — · cazador 1.94 · acorazado 2.61 · mixto —
+  lado 32 (8 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.72 · por región 4.62
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.21   0.19   0.16   0.09  0.094
+      testCap        0.25   0.22   0.23   0.25   0.29
+      testUmbral     0.08   0.12  0.089   0.08  0.065
+      testReserva    0.17   0.16   0.11   0.11   0.12
+      testigos       0.18   0.17   0.15   0.13   0.14   (media de los cuatro)
+      vel            0.12  0.096  0.043  0.035  0.033
+      cap           0.088  0.031  0.033  0.043  0.057
+      umbral         0.18   0.15   0.12    0.1    0.1
+      reserva        0.22   0.19   0.17   0.13   0.15
+      ataque        0.051  0.046  0.023  0.008  0.013
+      defensa       0.041  0.033  0.019  0.021  0.022
+  lado 16 (32 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.73 · por región 4.39
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.32   0.28   0.19   0.13   0.14
+      testCap        0.35   0.33   0.32    0.3   0.34
+      testUmbral     0.23   0.23   0.18   0.18   0.14
+      testReserva    0.25   0.24   0.26   0.26   0.24
+      testigos       0.29   0.27   0.24   0.22   0.22   (media de los cuatro)
+      vel            0.23   0.13  0.084  0.066  0.068
+      cap            0.24   0.12  0.093   0.16   0.17
+      umbral         0.35   0.31    0.3   0.23   0.24
+      reserva         0.3   0.26   0.25   0.22   0.24
+      ataque         0.12  0.086  0.068  0.044  0.041
+      defensa       0.081  0.071  0.061  0.033  0.046
+  lado 8 (128 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.73 · por región 3.7
+    separación entre regiones, año:        1     10     20     30     40
+      testVel         0.4    0.4   0.29   0.26   0.24
+      testCap        0.47   0.45   0.45   0.43   0.46
+      testUmbral     0.34   0.37    0.3    0.3   0.28
+      testReserva     0.4   0.36   0.38   0.37   0.35
+      testigos        0.4    0.4   0.35   0.34   0.33   (media de los cuatro)
+      vel             0.3   0.21   0.15   0.15   0.15
+      cap            0.38   0.26   0.25   0.27   0.26
+      umbral         0.43   0.39   0.42   0.32   0.34
+      reserva         0.4   0.34   0.35   0.32   0.35
+      ataque         0.19   0.16   0.12   0.12    0.1
+      defensa         0.2   0.15   0.13   0.12   0.15
+
+Semilla 5 · barreras: ninguna · 512 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta — · cazador 1.77 · acorazado 3.37 · mixto —
+  lado 32 (8 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.7 · por región 4.57
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.19   0.14   0.16   0.13   0.11
+      testCap        0.34   0.34   0.33   0.33   0.39
+      testUmbral     0.12   0.15  0.082  0.097  0.096
+      testReserva    0.26   0.24   0.21   0.17   0.16
+      testigos       0.23   0.22    0.2   0.18   0.19   (media de los cuatro)
+      vel            0.28   0.19   0.12   0.12   0.13
+      cap            0.41   0.37   0.33   0.32   0.36
+      umbral        0.091  0.086  0.087  0.064  0.051
+      reserva        0.12   0.13   0.12    0.1  0.075
+      ataque        0.011 0.0075 0.0095  0.012 0.0084
+      defensa        0.01  0.026  0.018  0.029  0.019
+  lado 16 (32 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.71 · por región 4.33
+    separación entre regiones, año:        1     10     20     30     40
+      testVel         0.3   0.21   0.21   0.18   0.18
+      testCap        0.48   0.48   0.43   0.42   0.46
+      testUmbral     0.23   0.22   0.17   0.18   0.16
+      testReserva    0.37   0.33   0.29   0.24   0.22
+      testigos       0.34   0.31   0.27   0.25   0.26   (media de los cuatro)
+      vel            0.34   0.24   0.14   0.13   0.16
+      cap            0.56   0.48   0.39   0.38   0.41
+      umbral         0.27   0.24    0.2   0.17   0.12
+      reserva        0.24   0.29   0.23   0.21   0.18
+      ataque        0.057  0.044  0.043  0.035   0.03
+      defensa       0.086  0.094   0.07  0.045  0.044
+  lado 8 (128 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.7 · por región 3.69
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.44   0.32   0.32   0.31   0.32
+      testCap        0.61   0.57   0.57   0.56   0.56
+      testUmbral     0.35   0.37   0.31   0.33   0.26
+      testReserva    0.47   0.44    0.4   0.38   0.36
+      testigos       0.47   0.42    0.4   0.39   0.37   (media de los cuatro)
+      vel            0.43   0.32   0.24   0.25   0.24
+      cap            0.65   0.55   0.48   0.48   0.49
+      umbral          0.4   0.33   0.34    0.3   0.24
+      reserva        0.39   0.38   0.37   0.35   0.33
+      ataque         0.18   0.13    0.1   0.11  0.088
+      defensa        0.22    0.2   0.17   0.15   0.13
+
+Semilla 6 · barreras: ninguna · 512 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta — · cazador 1.18 · acorazado 0.59 · mixto —
+  lado 32 (8 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.66 · por región 4.57
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.22    0.2   0.14   0.11    0.1
+      testCap        0.28   0.25   0.25   0.26   0.29
+      testUmbral     0.12   0.17   0.18   0.19   0.22
+      testReserva    0.11   0.12  0.097  0.088  0.095
+      testigos       0.18   0.18   0.17   0.16   0.18   (media de los cuatro)
+      vel            0.11  0.067  0.038   0.05  0.021
+      cap             0.2   0.19   0.17   0.16   0.17
+      umbral        0.044  0.044  0.049  0.064  0.072
+      reserva        0.16   0.13   0.15   0.17   0.19
+      ataque        0.053  0.029  0.011  0.015  0.019
+      defensa       0.013  0.022  0.032  0.019  0.014
+  lado 16 (32 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.65 · por región 4.29
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.38   0.34   0.24    0.2   0.19
+      testCap        0.43   0.43   0.43    0.4   0.41
+      testUmbral     0.29   0.33   0.34    0.3   0.31
+      testReserva    0.25   0.22   0.19   0.18    0.2
+      testigos       0.34   0.33    0.3   0.27   0.28   (media de los cuatro)
+      vel            0.23   0.14   0.11    0.1  0.074
+      cap             0.4   0.37   0.35   0.33    0.3
+      umbral         0.19   0.17   0.17   0.17   0.17
+      reserva        0.36    0.3   0.32   0.29   0.28
+      ataque         0.17  0.091  0.054  0.042  0.035
+      defensa       0.095   0.09   0.07  0.052  0.065
+  lado 8 (128 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.67 · por región 3.68
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.54   0.45   0.36   0.29   0.28
+      testCap        0.57   0.56   0.55   0.55   0.53
+      testUmbral      0.5   0.46   0.44   0.41   0.44
+      testReserva     0.4   0.35   0.33   0.31   0.28
+      testigos        0.5   0.46   0.42   0.39   0.38   (media de los cuatro)
+      vel            0.34   0.25   0.21   0.18   0.14
+      cap            0.56    0.5   0.44   0.43   0.38
+      umbral         0.36    0.3   0.28   0.26   0.28
+      reserva        0.55   0.43   0.42   0.42   0.39
+      ataque         0.31   0.19   0.12   0.11  0.096
+      defensa        0.24   0.19   0.13   0.15   0.12
+
