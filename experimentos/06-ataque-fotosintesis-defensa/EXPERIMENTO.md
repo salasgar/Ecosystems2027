@@ -50,6 +50,11 @@ En el paso 1 del turno, la energía que da la luz se multiplica por la fotosínt
 
 Como antes, no puede pasar de su capacidad de almacenamiento.
 
+Con `capacidades = proporcionales` se puede poner un **freno al tamaño**, `costeReserva` (q):
+además de los gastos de siempre, cada organismo paga en cada ciclo `q · (E / E₀)²`, con la misma
+`E` del principio del turno. La luz crece como la reserva y este gasto como su cuadrado, así que a
+partir de cierto tamaño siempre se pierde energía. Con `q = 0`, su valor por defecto, no hay freno.
+
 ### El ataque (paso 6b del turno)
 
 Después del salto y antes de reproducirse, cada organismo vivo con `A > 0`:
@@ -208,6 +213,7 @@ Contabilidad añadida en `mundo.cont`: `peleasTipo2` (ataques resueltos con el t
 | `frecuenciaAtaque` | 0,05 | probabilidad por ciclo de probar una casilla vecina |
 | `aprovechamientoPresa` | 0,5 | fracción de la energía de la presa que gana quien se la come |
 | `reservaReferencia` | 100 | `E₀` de la variante 1 |
+| `costeReserva` | 0 | `q`, el freno del tamaño en la variante 1: gasto extra por ciclo de `q · (E / E₀)²` (0 = sin freno) |
 | `sigmaCapacidades` | 2 | desviación de la mutación del reparto, en unidades |
 | `parentesco` | `no` | `si` enciende el gen de parentesco |
 | `sigmaUmbralParentesco` | 0,5 | desviación de la mutación del umbral |
@@ -248,7 +254,8 @@ Contabilidad añadida en `mundo.cont`: `peleasTipo2` (ataques resueltos con el t
 | La base no tiene ciclos de luz: ni día y noche, ni estaciones, ni latitud (`modoLuz = uniforme`). Lo demás se queda como estaba | Juan Luis, 2026-12-24 | En este experimento no hacen falta; cada casilla recibe en cada ciclo la mitad de `ganancia`, lo mismo al día que antes en el ecuador |
 | La velocidad no entra en el reparto de las 100 unidades | Juan Luis, 2026-12-24 | Queda apuntada en `experimentos/IDEAS.md` como posibilidad para más adelante |
 | Base sin estaciones (`inclinacion = 0`) y solo errantes | Claude, revisable | Que lo único que actúe sea el reparto; con estaciones es una variante a un `clave=valor` |
-| Freno de la variante 1: la luz que recibe un organismo no pasa de la que cae en su casilla; el factor de reserva es `mín(1, E / E₀)` en vez de `E / E₀`. El combate sigue comparando `A · E` con `D′ · E′`. Será una opción apagada por defecto | Claude, por encargo de Juan Luis (2026-12-25); revisable. Sin implementar todavía | Sin tope, la luz da `0,012 · E` por ciclo (luz 4, F 60) y guardar esa reserva cuesta `0,00002 · E`: crecer rinde unas 600 veces lo que cuesta y la reserva no para. Con el tope se mantiene la idea de la nota (los pequeños producen menos) y desaparece la energía sacada de la nada; ser grande sigue ayudando en el combate, pero ahora cuesta, y el tamaño queda acotado por la luz que entra. Descartado: que el gasto por seguir vivo crezca con la reserva, porque ese gasto ya existe (el de la capacidad) y habría que multiplicarlo por cientos, lo que cambiaría los demás experimentos |
+| Freno de la variante 1: que el gasto por seguir vivo crezca más deprisa que la reserva | Juan Luis, 2026-12-25 | Sin freno, la luz da `0,012 · E` por ciclo (luz 4, F 60) y guardar esa reserva cuesta `0,00002 · E`: crecer rinde unas 600 veces lo que cuesta y la reserva no para. Sustituye al freno que había apuntado Claude ese mismo día y que no se llegó a programar: que la luz no pasara de la que cae en la casilla, con `mín(1, E / E₀)` en vez de `E / E₀` |
+| La fórmula del freno: `costeReserva · (E / E₀)²` de más por ciclo, solo con `capacidades = proporcionales` y apagado por defecto | Propuesta por Claude y aceptada por Juan Luis, 2026-12-25 | El cuadrado es lo más sencillo que crece más deprisa que la luz. Con un parámetro propio, los demás experimentos y los informes ya hechos no cambian |
 
 ## Cómo repetirlo
 
@@ -289,9 +296,13 @@ cabecera del informe dice el tablero que se ha simulado de verdad: conviene mira
 | 11 | la 10 con `eleccionAtaque=hereditaria` (luz 4 y luz 10) | `dos-tipos-gen-g4.txt`, `dos-tipos-gen-g10.txt` |
 | 12 | `node herramientas/capacidades.mjs $LARGO $PEQ ganancia=20 gananciaFinal=2 inicioCambioLuz=20 aniosCambioLuz=80 --salida luz-baja-20a2.csv` | `luz-baja-20a2.txt` y `.csv` |
 | 13 | `node herramientas/capacidades.mjs $LARGO $PEQ ganancia=3 gananciaFinal=20 inicioCambioLuz=20 aniosCambioLuz=80 --salida luz-sube-3a20.csv` | `luz-sube-3a20.txt` y `.csv` |
+| 14 | `node herramientas/capacidades.mjs --parametros $P --hilos 6 --semillas 101,102,103,104,105,106 --anios 20 --muestra 10 --media 5 --salida freno-calibrado-qQ.csv $PEQ capacidades=proporcionales costeReserva=Q`, con Q = 0.01, 0.04 y 0.16 | `freno-calibrado-qQ.txt` y `.csv` |
+| 15 | `node herramientas/capacidades.mjs $COMUN --salida proporcionales-freno-g4.csv $PEQ capacidades=proporcionales costeReserva=0.04` | `proporcionales-freno-g4.txt` y `.csv` |
+| 16 | la 15 con `frecuenciaAtaque=0` (y `--salida proporcionales-freno-sin-ataque-g4.csv`) | `proporcionales-freno-sin-ataque-g4.txt` y `.csv` |
 
 En un portátil de 2024, con el ordenador ocupado en otras cosas, cada orden de 40 años tardó
-unos 5-6 minutos; la 12 y la 13 (110 años), 13-16; la 3, unos 20, y la 4 y la 5, medio minuto. Los
+unos 5-6 minutos; la 12 y la 13 (110 años), 13-16; la 3, unos 20, y la 4 y la 5, medio minuto. La
+15 y la 16, con 3 hilos y prioridad mínima, 11-13. Los
 informes llevan en la cabecera todos los parámetros con que se obtuvieron.
 
 Cómo leer los informes: «parejas comestibles» es la fracción de parejas de vecinos en que uno
@@ -512,6 +523,43 @@ En los últimos 10 años, de 0,020 a 0,114 muertes por organismo y año. El brot
   (Sale de `proporcionales-g4.csv` y `proporcionales-sin-ataque-g4.csv`, última muestra de cada
   año.)
 
+### Variante 1 con freno del tamaño (órdenes 14, 15 y 16)
+
+**Calibración** (orden 14: semillas 101-106, distintas de las del experimento; 20 años). El
+criterio se fijó antes de simular: en ninguna de las seis semillas la reserva media de los años
+16-20 podía superar en más de un 10 % la de los años 11-15, y ninguna podía extinguirse. Si valían
+varios valores, se tomaba 0,04. Valieron los tres:
+
+| `costeReserva` | Reserva media (años 16-20) | Cambio respecto a los años 11-15 | A | F | D | Muertes por organismo y año |
+|---|---|---|---|---|---|---|
+| 0,01 | 8 600 a 10 100 | −1,0 % a +1,5 % | 6,93 | 51,8 | 41,3 | 0,24 a 0,34 |
+| **0,04** | 2 220 a 2 590 | −1,2 % a +1,0 % | 6,35 | 55,6 | 38,0 | 0,20 a 0,38 |
+| 0,16 | 659 a 721 | −1,6 % a +1,3 % | 4,64 | 64,7 | 30,7 | 0,23 a 0,66 |
+
+**Con `costeReserva = 0,04`** (semillas 1-6; 40 años; medias de los últimos 10):
+
+| | Con ataques (`proporcionales-freno-g4`) | Sin ataques (`proporcionales-freno-sin-ataque-g4`) |
+|---|---|---|
+| Reserva media | 2 380 a 2 590 | 743 a 1 580 |
+| Cambio respecto a los 10 años anteriores | −1,0 % a +2,5 % | −4,4 % a +14,6 % |
+| Ataque / fotosíntesis / defensa | 5,78 / 56,0 / 38,2 | 8,89 / 79,1 / 12,1 |
+| Fotosíntesis, según la semilla | 53,8 a 57,8 | 61,0 a 86,5 |
+| Velocidad media | 0,040 a 0,046 | 0,094 a 0,15 |
+| Muertes por depredación, por organismo y año | 0,19 a 0,32 | 0 |
+| Etiqueta | 6 de 6 «equilibrio» | 6 de 6 «equilibrio» |
+
+- **Con ataques, el tamaño se para enseguida.** En el segundo año la reserva media ya está entre
+  el 88 % y el 108 % de la de los últimos 10.
+- **Viven pegados al techo.** El techo de un organismo solo es la reserva a la que la luz que
+  recibe iguala lo que gasta: con `r = E / E₀`, la mayor solución de `2 · (F/100) · r − 1 − q · r² = 0`
+  (luz 4, sin contar el gasto de la capacidad ni el de moverse). Con la F media de cada semilla,
+  la reserva media es el 90-93 % de ese techo con ataques, y solo el 17-39 % sin ellos.
+- **La depredación se apaga.** De 50-102 muertes por organismo en el primer año a 0,19-0,32 al
+  año en los últimos 10, con menos del 0,04 % de parejas comestibles.
+- **Sin ataques, la reserva no está quieta del todo.** En las semillas 2 a 5 sigue subiendo a los
+  40 años (la 3, un 14,6 % de una década a la siguiente); en la 1 y la 6 baja. Todas quedan
+  muy por debajo del techo.
+
 ### Variante 2: gen de parentesco (orden 6)
 
 | | Luz 4 (`parentesco-g4`) | Luz 10 (`parentesco-g10`) | Sin selección |
@@ -628,6 +676,14 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
     y ataques, la reserva media llega en cinco años a entre 6 · 10⁹ y 1,4 · 10¹² en las seis
     semillas; sin ataques se queda entre 498 y 1 530 (`proporcionales-*.csv`). Ser grande da a la
     vez más luz, más ataque y más defensa, y nada lo frena.
+
+    **Con un gasto que crece como el cuadrado de la reserva, la carrera tiene techo** y acaba en
+    otra paz armada: con `costeReserva = 0,04` la reserva media se queda entre 2 380 y 2 590 en
+    las seis semillas durante 40 años, al 90-93 % de lo máximo que un organismo solo podría
+    mantener, y la depredación baja a 0,19-0,32 muertes por organismo y año. Sin ataques nadie se
+    acerca a ese techo (17-39 %): son los ataques los que empujan a ser grande
+    (`proporcionales-freno-*.csv`). El reparto depende de lo fuerte que sea el freno: de F 52 y
+    D 41 con 0,01 a F 65 y D 31 con 0,16 (`freno-calibrado-*.txt`).
 11. **Variante 2: el umbral de parentesco no se fija en un grado, y parte de la paz es porque no
     se quiere.** El umbral medio queda en 15,2 con luz 4 y 12,2 con luz 10, muy distinto entre
     semillas; con las dos luces hay menos organismos que no atacan a nadie que sin selección
@@ -656,10 +712,16 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
   la paz casi no hay selección sobre él. Además, la cadena de 32 bits deja de distinguir a
   partir de unas 10-12 generaciones de separación, así que un umbral de 12 y uno de 16 hacen
   casi lo mismo.
-- **La variante 1 no tiene equilibrio posible tal como está definida**: la ganancia por la luz
+- **La variante 1 no tiene equilibrio posible sin freno**: la ganancia por la luz
   y el coste de la capacidad crecen los dos en proporción al tamaño, así que o compensa ser
-  cada vez mayor o no compensa vivir. El freno está decidido (2026-12-25, ver «Decisiones»: la
-  luz no pasa de la que cae en la casilla), pero falta implementarlo y probarlo.
+  cada vez mayor o no compensa vivir. Con el freno (`costeReserva`) sí lo hay, pero **el tamaño
+  y el reparto a los que se llega dependen del valor elegido**: 0,04 es una elección, no una
+  medida, así que las cifras de la orden 15 valen para ese valor y no para la variante en general.
+- **El freno no quita la energía sacada de la nada.** En la variante 1 la luz que recibe un
+  organismo es proporcional a su reserva, no a su casilla. Con E = 2 500 y F = 56, lo corriente en
+  la orden 15, recibe unas 28 unidades por ciclo cuando en su casilla caen 2.
+- **Falta la cifra sin efecto en la variante con freno**: no se sabe si el ataque que queda (5,8)
+  es selección o solo mutación, como en la base.
 - **No se ha variado** `frecuenciaAtaque`, `aprovechamientoPresa` ni `sigmaCapacidades`, ni se
   ha probado con estaciones (`inclinacion=23.44`), con las otras especies ni con la luz según
   la altura del sol. La luz que cambia solo se ha probado a un ritmo (80 años de cambio).
