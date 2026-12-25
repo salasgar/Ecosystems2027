@@ -14,6 +14,7 @@
 //   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
 //   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
 //       ver capacidades.js
+//   6b. (armas, experimento 16) ataque a una casilla vecina; ver armas.js
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla)
@@ -31,6 +32,7 @@
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { atacarConArmas, nacerConArmas, moverArmas } from './armas.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
 
@@ -125,6 +127,12 @@ export function avanzar(mundo, nCiclos) {
   const dosTipos = hayCap && p.tiposAtaque === 'dos';
   const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
   const p8 = 8 * p.mortalidad;
+  // Armas y talones de Aquiles (experimento 16): con 0 armas, ninguna de las ramas
+  // `conArmas` se ejecuta ni se gasta azar.
+  const conArmas = mundo.armas !== null;
+  const armTotal = conArmas ? mundo.armas.total : null;
+  const armLuz = conArmas ? mundo.armas.factorLuz : null;
+  const armGasto = conArmas && p.defensaDePago === 'si' ? mundo.armas.gasto : null;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
   const beta2 = beta === 2;
@@ -162,6 +170,7 @@ export function avanzar(mundo, nCiclos) {
   let cNacimientos = 0, cInanicion = 0, cAzar = 0;
   let cSaltos = 0, cIntentados = 0, cLogrados = 0;
   let cComida = 0, cAtaque = 0, cSemPerdidas = 0, cPlantasComidas = 0, cAtaques = 0, cCazas = 0, cSemillas = 0;
+  let cGastoDefensa = 0;
 
   let N = mundo.N;
   let t = mundo.t;
@@ -249,6 +258,8 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      // Con armas, lo mismo: la parte (F/100)^γF.
+      if (conArmas && gan > 0) gan *= armLuz[i];
       if (gan > 0) {
         const hueco = C - E;
         if (gan > hueco) {
@@ -272,6 +283,13 @@ export function avanzar(mundo, nCiclos) {
         E -= gr;
         cGastoFijo += gr;
         cGastoReserva += gr;
+      }
+      // Defensa de pago (experimento 16): lo que el gen de cada uno diga, en cada ciclo.
+      if (armGasto !== null) {
+        const gd = armGasto[i];
+        E -= gd;
+        cGastoFijo += gd;
+        cGastoDefensa += gd;
       }
 
       // 3. Coste del salto. Si los testigos pagan, el de la velocidad paga como si
@@ -445,6 +463,25 @@ export function avanzar(mundo, nCiclos) {
             } else {
               E = intentarAtaque(mundo, i, tt & 7, ff, cc, E, C, t, est);
             }
+            nMuertos = mundo.nMuertosCiclo;
+          }
+        }
+
+        // 6b. Ataque con armas (experimento 16). Con probabilidad `frecuenciaAtaque` prueba
+        // una de las 8 casillas vecinas; si hay alguien, se lo come con la probabilidad
+        // que den sus armas y las vulnerabilidades del otro (armas.js, atacarConArmas).
+        if (conArmas && armTotal[i] > 0) {
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
+          if ((tt >>> 3) < umbralAtaque) {
+            mundo.nMuertosCiclo = nMuertos;
+            est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+            E = atacarConArmas(mundo, i, tt & 7, ff, cc, E, C, t, est);
+            ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
             nMuertos = mundo.nMuertosCiclo;
           }
         }
@@ -640,6 +677,7 @@ export function avanzar(mundo, nCiclos) {
                   ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
+                if (conArmas) nacerConArmas(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -730,6 +768,7 @@ export function avanzar(mundo, nCiclos) {
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
         if (vida !== null) vida.copyWithin(4 * hueco, 4 * u, 4 * u + 4);
+        if (conArmas) moverArmas(mundo, hueco, u);
         ataque[hueco] = ataque[u]; fotosintesis[hueco] = fotosintesis[u]; defensa[hueco] = defensa[u];
         parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
@@ -771,5 +810,6 @@ export function avanzar(mundo, nCiclos) {
   cont.ataques += cAtaques;
   cont.cazas += cCazas;
   cont.semillas += cSemillas;
+  cont.gastoDefensa += cGastoDefensa;
   return mundo;
 }

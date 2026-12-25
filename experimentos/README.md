@@ -20,7 +20,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 | Característica | Nº | Experimento | Pregunta | Etiqueta de git |
 |---|---|---|---|---|
 | **1. Biodiversidad** | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
-|  | 16 | [Especialistas y generalistas](16-especialistas-y-generalistas/EXPERIMENTO.md) (diseñado, sin montar) | Con varias armas y un talón de Aquiles obligado, ¿conviven cazadores especialistas y generalistas? | — |
+|  | 16 | [Especialistas y generalistas](16-especialistas-y-generalistas/EXPERIMENTO.md) (motor montado, sin simular) | Con varias armas y un talón de Aquiles obligado, ¿conviven cazadores especialistas y generalistas? | — |
 | **2. Cooperación y comercio** | | *ninguno propio; el 6 la toca con el gen de parentesco* | | |
 | **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
 | **4. Pluricelularidad** | | *ninguno todavía* | | |

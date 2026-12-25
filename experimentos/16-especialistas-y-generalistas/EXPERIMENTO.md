@@ -2,11 +2,13 @@
 
 **Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-25): diseñado. No hay nada montado en el motor ni simulado.** Todo lo que esta
-ficha dice que «pasará» es una predicción sin comprobar. El [parametros.json](parametros.json) de
-la carpeta es, de momento, una copia del del experimento 6 (la base de la que se parte): los
-parámetros nuevos todavía no existen. Las reglas las propuso Claude a partir de la idea de Juan
-Luis y **Juan Luis no las ha revisado en detalle** (ver «Decisiones»).
+**Estado (2026-12-25): motor montado y probado con tests; no hay nada simulado todavía.** Todo lo
+que esta ficha dice que «pasará» es una predicción sin comprobar. El mecanismo está en
+`js/motor/armas.js` y sus tests en `tests/armas.test.js` (39, escritos a partir de esta ficha y no
+del código); con `armas = 0` los experimentos
+anteriores dan lo mismo, número a número. Faltan la herramienta de medida, la interfaz y las
+corridas (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
+dio por buenas las decisiones el 2026-12-25 (ver «Decisiones»).
 
 La idea es de Juan Luis (conversación del 2026-12-25):
 
@@ -57,9 +59,10 @@ probabilidad y repartir el armamento tiene un precio que se regula con un expone
 ## En qué cambia el modelo
 
 Todo lo de [ESPECIFICACION.md](../../ESPECIFICACION.md) sigue igual. Lo nuevo se enciende con el
-parámetro `armas` (número de tipos de arma, `n`); con `armas = 0`, su valor por defecto, nada de
-esto interviene, no se gasta ni un número al azar y el motor hace lo mismo que antes. No se puede
-encender a la vez que `capacidades` (el reparto del experimento 6).
+parámetro `armas` (número de tipos de arma, `n`, de 1 a 8); con `armas = 0`, su valor por defecto,
+nada de esto interviene, no se gasta ni un número al azar y el motor hace lo mismo que antes. No
+se puede encender a la vez que el reparto del experimento 6 ni que la cadena trófica del 4: con
+`armas > 0`, `capacidades` y `cadenaTrofica` quedan en `no`.
 
 ### Los genes
 
@@ -73,7 +76,9 @@ Cada organismo tiene dos repartos, los dos con cifras no negativas:
 
 ### La luz
 
-Recibe `ganancia · (F / 100)^γF`. Con `γF = 1`, como en el experimento 6.
+De la luz que le toque en ese ciclo recibe la parte `(F / 100)^γF`, sin pasar de su capacidad.
+Con `γF = 1`, como en el experimento 6. (Con la luz uniforme de la base, lo que toca en cada ciclo
+es `ganancia / 2`.)
 
 ### La eficacia de las armas
 
@@ -104,13 +109,16 @@ reaparece con `γF > 1`, y por eso el corte entre plantas y animales se deja par
 
 Como el paso 6b del experimento 6: después del salto y antes de reproducirse, cada organismo con
 `W > 0` prueba, con probabilidad `frecuenciaAtaque`, una de las 8 casillas vecinas al azar. Si
-hay alguien, se lo come con probabilidad
+se sale por un polo o está vacía, no pasa nada. Si hay alguien (un «encuentro»), se lo come con
+probabilidad
 
 `p = (e₁ · v′₁ + … + eₙ · v′ₙ) / 100`
 
-donde `v′` son las vulnerabilidades del otro. Gasta un número al azar. Si se lo come, la presa
-muere en el acto y el atacante gana `aprovechamientoPresa · E′` (`E′`, la reserva de la presa),
-sin pasar de su capacidad. Atacar no cuesta nada, se gane o se pierda.
+donde `v′` son las vulnerabilidades del otro. Si se lo come, la presa muere en el acto (muerte
+por depredación), deja libre su casilla y el atacante gana `aprovechamientoPresa · E′` (`E′`, la
+reserva de la presa), sin pasar de su capacidad; el resto se pierde. Atacar no cuesta nada, se
+gane o se pierda, y el atacante no se cambia de casilla. No hay gen de parentesco: se ataca a
+cualquiera, también a las crías propias.
 
 Ejemplos con `n = 3`, `W = 100` y `γ = 2`:
 
@@ -127,22 +135,36 @@ media 1 de cada 3 ataques y el generalista `(1/3)^γ`: empatan con `γ = 1`.
 Al nacer una cría:
 
 - En el reparto de fotosíntesis y armas se elige al azar una pareja de las `n + 1` cifras y se
-  pasan `sigmaCapacidades · N(0,1)` unidades de una a la otra, con rebote en 0, igual que en el
-  experimento 6.
-- En el de vulnerabilidades, lo mismo con una pareja de las `n` y `sigmaVulnerabilidad · N(0,1)`.
+  pasan `sigmaCapacidades · N(0,1)` unidades de una a la otra; las demás no cambian. Si una de las
+  dos fuera a quedar por debajo de 0, rebota hacia dentro, igual que en el experimento 6.
+- En el de vulnerabilidades, lo mismo con una pareja de las `n` y `sigmaVulnerabilidad · N(0,1)`
+  (con una sola arma no hay nada que mutar: la vulnerabilidad es siempre 100).
 
 Sin selección, los dos repartos acabarían uniformes sobre todas las combinaciones posibles.
 
 ### Los repartos testigo
 
-Con `testigosArmas = si`, cada organismo lleva además dos repartos de `n` cifras que suman 100,
-mutan igual que los de verdad y no hacen nada: uno es la vara de medir del reparto entre armas
-(`sᵢ`) y el otro, la de las vulnerabilidades.
+Con `testigosArmas = si`, cada organismo lleva además dos repartos de `n` cifras que suman 100 y
+no hacen nada: uno es la vara de medir del reparto entre armas (`sᵢ`) y el otro, la de las
+vulnerabilidades. Al nacer, en cada uno se pasan unidades entre una pareja de sus `n` cifras,
+elegida al azar: `sigmaCapacidades · N(0,1)` en el primero y `sigmaVulnerabilidad · N(0,1)` en el
+segundo. Los sembrados los reciben uniformes sobre todas las combinaciones. Como cada cría sortea
+más números, la simulación no es la misma con testigos que sin ellos.
+
+**Límite de esta vara de medir.** Sin selección, el testigo de las armas y el reparto de verdad
+(`sᵢ`) acaban con la misma distribución, pero no se mueven al mismo ritmo: el testigo da pasos de
+`σ / 100` en sus proporciones, y `sᵢ` los da de `σ / W` (hasta el doble en un cazador con
+`W = 50`), además de moverse cuando la mutación cae entre la fotosíntesis y un arma. La
+comparación vale en el equilibrio; en linajes jóvenes o tras un cambio brusco, el testigo va por
+detrás. Hay que tenerlo en cuenta al leer el criterio de convivencia (visto al escribir los tests,
+2026-12-25).
 
 ### Población inicial
 
 Los dos repartos de cada organismo sembrado, uniformes sobre todas las combinaciones posibles.
-Fase de arranque con reposición, como en el experimento 6.
+Con `siembraArmas = plantas` todos empiezan sin armas (`F = 100`), y las vulnerabilidades siguen
+saliendo al azar: sirve para ver si los cazadores aparecen por mutación. Fase de arranque con
+reposición, como en el experimento 6.
 
 ### Fase 3: la defensa de pago (idea de Juan Luis, 2026-12-25)
 
@@ -159,8 +181,9 @@ Con `defensaDePago = si`:
 - Su vulnerabilidad total deja de ser 1 y pasa a ser `V = 1 / (1 + m / k)`, con `k` el parámetro
   `costeDefensaMitad`: la energía por ciclo que la reduce a la mitad. Nunca llega a 0.
 - La probabilidad de ser comido se multiplica por ella: `p = V′ · (e₁ · v′₁ + … + eₙ · v′ₙ) / 100`.
-- `m` muta sumándole `sigmaGastoDefensa · N(0,1)`, con rebote en 0. Los sembrados empiezan con
-  `m = 0`.
+- `m` muta sumándole `sigmaGastoDefensa · N(0,1)`; si sale negativo, rebota en 0 (−0,01 queda en
+  0,01). Los sembrados empiezan con `m = 0`.
+- En la contabilidad, lo gastado va al gasto fijo y, aparte, a la partida `gastoDefensa`.
 
 La defensa se paga en energía y no en puntos del reparto para que le cueste lo mismo a una planta
 que a un cazador. La forma es suave, sin umbral, porque un umbral no deja pendiente (es lo que
@@ -170,6 +193,23 @@ pasó con `A > D′` en el experimento 6).
 de cazar no será porque las presas se defiendan demasiado: encarecer la defensa no lo arreglaría
 (ver «Si nadie vive de cazar»). Lo que la defensa de pago añade es la carrera de «más arma, más
 escudo», que las fases 1 y 2 no tienen: allí solo hay persecución entre tipos.
+
+### Los parámetros nuevos
+
+| Parámetro | Por defecto | Qué es |
+|---|---|---|
+| `armas` | 0 | Tipos de arma, `n`. Con 0, todo esto apagado |
+| `exponenteArmas` | 1 | `γ` |
+| `exponenteFotosintesis` | 1 | `γF` |
+| `sigmaVulnerabilidad` | 2 | Mutación de las vulnerabilidades, en unidades |
+| `siembraArmas` | `uniforme` | `uniforme` o `plantas` |
+| `testigosArmas` | `no` | Los dos repartos testigo |
+| `defensaDePago` | `no` | Fase 3 |
+| `costeDefensaMitad` | 0,2 | `k` |
+| `sigmaGastoDefensa` | 0,02 | Mutación de `m` |
+
+Además usa tres que ya existían: `frecuenciaAtaque`, `aprovechamientoPresa` y `sigmaCapacidades`.
+Los dos exponentes y `k` se pueden cambiar con la simulación en marcha.
 
 ## Predicciones (sin comprobar)
 
@@ -212,9 +252,9 @@ La defensa de pago no está en esta lista por lo dicho arriba.
 
 ## Corridas
 
-Base: la del experimento 6 (sin ciclos de luz, tablero de 64 × 32, `ganancia = 4`), con
-`capacidades = no`, `armas = 3`, `γF = 1` y `testigosArmas = si`. Mismas semillas en todas las
-variantes de una fase.
+Base: el [parametros.json](parametros.json) de la carpeta, que es el del experimento 6 (sin ciclos
+de luz, `ganancia = 4`) con el tablero de 64 × 32, `capacidades = no`, `armas = 3`, `γ = 1`,
+`γF = 1` y `testigosArmas = si`. Mismas semillas en todas las variantes de una fase.
 
 | Fase | Qué se cambia | Semillas y años | Para qué |
 |---|---|---|---|
@@ -275,16 +315,19 @@ series anuales y el criterio de persecución usan los últimos 30 años.
 |---|---|
 | Varias armas y varias defensas; desarrollar mucho un arma impide desarrollar el resto; ser muy vulnerable a un arma permite ser inexpugnable al resto; reglas iguales para todos | Juan Luis, 2026-12-25 |
 | Defensa de pago: mantenerla cuesta energía y cuánto se gasta lo decide un gen | Juan Luis, 2026-12-25 |
-| Restricción (repartos que suman 100) en vez de función de costes | Claude, 2026-12-25; Juan Luis lo vio en la conversación y no lo objetó |
-| Vulnerabilidades que suman 100 y combate por probabilidad `Σ eᵢ · v′ᵢ` | Claude, 2026-12-25; ídem |
-| El exponente `γ` sobre el reparto entre armas (`sᵢ^γ`) y no sobre cada arma; `γF` aparte y con valor 1 en las fases 0 y 1 | Claude, 2026-12-25, al escribir la ficha; **sin revisar por Juan Luis** |
-| La defensa de pago como fase 3 y no como remedio de «nadie vive de cazar»; forma `V = 1 / (1 + m / k)` | Claude, 2026-12-25; **sin revisar por Juan Luis** |
-| Corridas, definiciones, umbrales (50, 0,8, 10 %, 5 %) y criterios | Claude, 2026-12-25; **sin revisar por Juan Luis** |
+| Restricción (repartos que suman 100) en vez de función de costes | Claude, 2026-12-25; aprobado por Juan Luis ese día |
+| Vulnerabilidades que suman 100 y combate por probabilidad `Σ eᵢ · v′ᵢ` | Claude, 2026-12-25; aprobado por Juan Luis |
+| El exponente `γ` sobre el reparto entre armas (`sᵢ^γ`) y no sobre cada arma; `γF` aparte y con valor 1 en las fases 0 y 1 | Claude, 2026-12-25; aprobado por Juan Luis |
+| La defensa de pago como fase 3 y no como remedio de «nadie vive de cazar»; forma `V = 1 / (1 + m / k)` | Claude, 2026-12-25; aprobado por Juan Luis |
+| Corridas, definiciones, umbrales (50, 0,8, 10 %, 5 %) y criterios | Claude, 2026-12-25; aprobado por Juan Luis |
+| Al montar el motor: la opción `siembraArmas = plantas`; los valores por defecto `costeDefensaMitad = 0,2` y `sigmaGastoDefensa = 0,02`; hasta 8 armas; sin gen de parentesco | Claude, 2026-12-25; **sin revisar por Juan Luis** |
 | Número 16 | Claude, 2026-12-25: del 9 al 15 están reservados para el reparto EXP y el 7 quedó sin dueño claro al pasar el cromosoma circular al 8 |
 
 ## Lo que falta
 
-1. Que Juan Luis revise las reglas y las decisiones marcadas.
-2. Motor: pasar de uno o dos tipos de ataque escritos a mano (`ataque2`, `defensa2` en
-   `js/motor/capacidades.js`) a `n` tipos, en un archivo nuevo, apagado por defecto.
-3. Herramienta de medida, tests, `parametros.json` definitivo y fase 0.
+1. **Herramienta de medida** (`herramientas/armas.mjs`), con las medidas y los criterios de arriba.
+   Para saber qué grupo se come cada presa, el motor deja el índice del atacante en
+   `mundo.armas.atacante` mientras llama a `mundo.alMorir`.
+2. **Interfaz**: los parámetros ya salen en el panel de la app, pero falta pintar en el mapa las
+   armas y los talones, la opción del selector «Experimento» y la `descripcion.html`.
+3. **Fase 0** (piloto) y, según salga, las demás.

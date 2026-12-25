@@ -177,8 +177,9 @@ cada ciclo, y cuánto se gasta lo decide un gen. Va como fase 3 del experimento.
 remedio si nadie vive de cazar, porque en este diseño la defensa ya no puede ser completa; lo
 que añade es la carrera de «más arma, más escudo».
 
-Estado: diseñado, sin montar ni simular (rama `experimento-16`). Antecedente en las notas
+Estado: motor montado y con tests, sin simular (rama `experimento-16`). Antecedente en las notas
 antiguas: «n armas y n escudos», en [Armas y escudos](#armas-y-escudos).
+
 ### Variantes deterministas del Juego de la Vida
 
 **Característica:** 11 y 5.

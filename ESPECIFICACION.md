@@ -30,6 +30,11 @@ se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y car
 depredación dentro de una sola especie; las dos están apagadas por defecto (ver la ficha del 4 y
 «Ataque, fotosíntesis y defensa»).
 
+El experimento 16 (especialistas y generalistas) es otra forma de depredación dentro de una sola
+especie: varias armas y una vulnerabilidad que se reparte entre ellas pero no se puede eliminar.
+¿Conviven cazadores especialistas y generalistas? También está apagado por defecto (ver «Armas y
+talones de Aquiles»). Motor montado, sin simular.
+
 ## El mundo
 
 - Tablero de `columnas` × `filas` casillas, con forma de cilindro: la última columna es
@@ -278,6 +283,35 @@ decisiones y quién las tomó, está en la
   exactamente la misma simulación, y una simulación guardada continúa idéntica.
 - **Sondeo único.** En la reproducción se prueba una sola casilla por ciclo. En una zona
   medio llena, la tasa de nacimientos es proporcional a la fracción de casillas libres.
+
+## Armas y talones de Aquiles (experimento 16)
+
+Apagado por defecto (`armas = 0`): entonces nada de este apartado interviene ni se gasta azar, y
+el motor hace lo mismo que sin él, número a número. Con `armas > 0` quedan apagados el reparto
+del experimento 6 y la cadena trófica. La descripción completa, con las decisiones y quién las
+tomó, está en la
+[ficha del experimento 16](experimentos/16-especialistas-y-generalistas/EXPERIMENTO.md). En resumen,
+con `armas = n`:
+
+- **Dos repartos** de cifras no negativas por organismo: fotosíntesis y armas,
+  `F + w₁ + … + wₙ = 100`, y vulnerabilidades, `v₁ + … + vₙ = 100`. Al nacer, en cada uno se pasan
+  unidades entre una pareja de cifras elegida al azar (`sigmaCapacidades · N(0,1)` en el primero y
+  `sigmaVulnerabilidad · N(0,1)` en el segundo), rebotando en 0.
+- **Luz** (paso 1): se multiplica por `(F / 100)^γF` (`γF` = `exponenteFotosintesis`).
+- **Eficacia** del arma `i`: `eᵢ = (W / 100)^γF · (wᵢ / W)^γ`, con `W` el armamento total y `γ` =
+  `exponenteArmas`.
+- **Ataque** (paso 6b): con probabilidad `frecuenciaAtaque`, el organismo con `W > 0` prueba una
+  de las 8 casillas vecinas; si hay alguien, se lo come con probabilidad `Σ eᵢ · v′ᵢ / 100` y gana
+  `aprovechamientoPresa · E′`, sin pasar de su capacidad. La presa muere en el acto.
+- **Defensa de pago** (`defensaDePago = si`): el gen `gasto` (`m ≥ 0`) es energía que se paga en
+  cada ciclo (paso 2), y la probabilidad de ser comido se multiplica por
+  `1 / (1 + m / costeDefensaMitad)`. Muta sumando `sigmaGastoDefensa · N(0,1)`, con rebote en 0.
+- **Repartos testigo** (`testigosArmas = si`): dos repartos más de `n` cifras que mutan igual y no
+  hacen nada.
+- **Siembra**: los repartos, uniformes sobre todas las combinaciones; con `siembraArmas = plantas`,
+  todos sin armas.
+- Contabilidad: usa `encuentros`, `muertesDepredacion` e `ingresoPresas`, y añade `gastoDefensa`
+  (que va también dentro del gasto fijo).
 
 ## Contabilidad de energía
 

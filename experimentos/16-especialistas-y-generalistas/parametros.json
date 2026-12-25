@@ -1,8 +1,8 @@
 {
   "semilla": 1,
   "parametros": {
-    "columnas": 128,
-    "filas": 64,
+    "columnas": 64,
+    "filas": 32,
     "ciclosPorDia": 100,
     "diasPorAnio": 356,
     "inclinacion": 0,
@@ -26,7 +26,7 @@
     "sigmaFidelidad": 0.03,
     "sigmaLog": 0.1,
     "mortalidad": 0.0000035,
-    "capacidades": "absolutas",
+    "capacidades": "no",
     "frecuenciaAtaque": 0.05,
     "aprovechamientoPresa": 0.5,
     "reservaReferencia": 100,
@@ -99,6 +99,15 @@
     "diasArranque": 0,
     "minimoArranque": 10,
     "testigos": "uno",
-    "costeTestigos": "si"
+    "costeTestigos": "si",
+    "armas": 3,
+    "exponenteArmas": 1,
+    "exponenteFotosintesis": 1,
+    "sigmaVulnerabilidad": 2,
+    "siembraArmas": "uniforme",
+    "testigosArmas": "si",
+    "defensaDePago": "no",
+    "costeDefensaMitad": 0.2,
+    "sigmaGastoDefensa": 0.02
   }
 }

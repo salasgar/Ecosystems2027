@@ -99,6 +99,15 @@
     "diasArranque": 30,
     "minimoArranque": 10,
     "testigos": "uno",
-    "costeTestigos": "si"
+    "costeTestigos": "si",
+    "armas": 0,
+    "exponenteArmas": 1,
+    "exponenteFotosintesis": 1,
+    "sigmaVulnerabilidad": 2,
+    "siembraArmas": "uniforme",
+    "testigosArmas": "no",
+    "defensaDePago": "no",
+    "costeDefensaMitad": 0.2,
+    "sigmaGastoDefensa": 0.02
   }
 }
