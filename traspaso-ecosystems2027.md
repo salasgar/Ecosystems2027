@@ -82,6 +82,33 @@ Lo demás del 2026-12-24:
    la tarea 10 del reparto.
 5. **`especies`** (worktree `.claude/worktrees/experimento-2/`): ya está entera en `main`. El
    worktree se puede quitar, con el permiso de Juan Luis.
+6. **`experimento-8`** (worktree `.claude/worktrees/experimento-8/`): el **cromosoma circular**,
+   **terminado el 2026-12-25 y sin fusionar**. Tres commits locales, el último `3a6734d` más el de
+   este traspaso; nada subido. Lleva dentro `main` hasta `f16b03d`.
+   - Qué es: cada organismo lleva un cromosoma circular de 150 letras, del que se lee su nivel de
+     fotosíntesis (de 0 a 14). Se siembran al azar y se repone cada día con sorteados y clones.
+     Sale de la nota «Código genético multifunción» y sirve a la característica 5 de
+     `FILOSOFIA.md`. El diseño se acordó con Juan Luis: una sola capacidad útil y otra sin efecto,
+     reproducirse no es una capacidad, los demás genes fijos, y la reposición de la nota con los
+     clones apagables.
+   - El mecanismo es `cromosoma`, apagado por defecto. Con él apagado, los experimentos 1, 2, 3,
+     4 y 6 dan el mismo estado, número a número, que con el motor anterior (comparados 20 000
+     ciclos en 64 × 32). `npm test`: 307 de 307.
+   - Resultado principal: la vida se enciende sola con luz 4 en 6 de 6 semillas, con 6 551
+     organismos donde sorteando harían falta 99 600. Sin herencia, con luz 6 o menos no se
+     enciende. Nueve hallazgos (8.1 a 8.9) en la ficha y en `HALLAZGOS.md`.
+   - Fusión de prueba (`git merge-tree`) el 2026-12-25: sin conflictos con `main` (`96a71c9`),
+     `descripciones`, `experimento-6` y `especies`. Con `barreras` solo choca `index.html`, y ese
+     choque ya lo tienen `barreras` y `main` entre sí.
+   - **Pendiente de Juan Luis:** el número (en `main`, `experimentos/README.md` decía «7» para el
+     cromosoma circular, y él pidió «8»; está como 8 en todo), y si se fusiona en `main` y se
+     publica en la web.
+   - Al fusionar: poner la etiqueta de git `experimento-8`, cambiar en `README.md`,
+     `HALLAZGOS.md`, `IDEAS.md` y la ficha lo de «rama `experimento-8`», y poner al día el
+     estado de la característica 5 en `FILOSOFIA.md`, que en esta rama no se ha tocado.
+   - Lo que queda de la nota, por orden, está en «Lo que queda para después» de la ficha:
+     movimiento y las cuatro lecturas del cromosoma; ataque y defensa por niveles; duplicación
+     de genes; discapacidades; envejecimiento; ataque y defensa por secuencias; sexo.
 
 **Barreras geográficas: el reparto ECO**, en `reparto/` (no se commitea: está en
 `.git/info/exclude`). El tablón es `reparto/_ESTADO.md`, y la ficha, `reparto/proyecto.md`. El
@@ -103,7 +130,10 @@ Las tres fusiones (`experimento-4`, `experimento-6` y `testigos-con-coste`) est�
 - programar el freno de la variante 1 del experimento 6 (**decidido por Juan Luis el 2026-12-25**: el
   gasto por seguir vivo crece más deprisa que la reserva; parámetro nuevo, apagado por defecto, a
   calibrar; lo hace la sesión del 6);
-- algo de `experimentos/IDEAS.md`.
+- algo de `experimentos/IDEAS.md`;
+- el experimento 8 (cromosoma circular), terminado en su rama: preguntarle el número (7 u 8) y si
+  se fusiona en `main` y se publica. Después, si quiere seguir por ahí, el siguiente paso de la
+  nota es añadir el movimiento y las cuatro lecturas del cromosoma.
 
 Antes de tocar nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol
 principal. Ningún commit, fusión ni subida sin que lo pida Juan Luis.
@@ -195,6 +225,16 @@ En la rama `experimento-6` (`.claude/worktrees/experimento-6/`):
   hallazgos, notas y límites), `parametros.json` y `resultados/`.
 - `herramientas/capacidades.mjs` y `tests/capacidades.test.js`.
 
+En la rama `experimento-8` (`.claude/worktrees/experimento-8/`):
+- `experimentos/08-cromosoma-circular/`: `EXPERIMENTO.md` (ficha, cómo repetirlo, resultados,
+  hallazgos, notas y límites, lo que queda para después), `parametros.json`, `descripcion.html`,
+  `imagenes/` y `resultados/` (27 informes, dos CSV y `al-azar.txt`).
+- `js/motor/cromosoma.js`: todo el mecanismo. Enganches pequeños en `mundo.js`, `ciclo.js`,
+  `parametros.js` y `serializar.js`.
+- `herramientas/cromosoma.mjs` (la medida), `cromosoma-al-azar.mjs` (probabilidad de un cromosoma
+  al azar) y `graficas-cromosoma.mjs` (las gráficas de la descripción).
+- `tests/cromosoma.test.js`: 40 tests, con la huella de replicabilidad del experimento.
+
 De la rama `testigos-con-coste`, ya en `main`: `tests/testigos.test.js`,
 `resultados/latitud/` (con su `LEEME.md`), las herramientas `latitud.mjs`, `resumen-latitud.mjs`,
 `capacidad-necesaria.mjs`, `barrido.mjs` y `calibrar.mjs`, y el apartado «Genes testigo» de
@@ -231,6 +271,13 @@ commitear lo que no sea propio.
 `k·v·v·v`. Cambia la última cifra decimal de algunas energías respecto a lo que daba el motor
 anterior, pero no la población, el azar ni los informes comprobados. `tests/replicabilidad.test.js`
 no lo ve, porque no compara energías.
+
+**Node no está en el PATH** de las órdenes que lanza Claude: está en `/opt/homebrew/bin`.
+
+**Copias « 2» de iCloud.** La carpeta del repositorio se sincroniza con iCloud, y al borrar y
+volver a crear un archivo deprisa pueden aparecer duplicados con « 2» en el nombre
+(`luz-g10 2.txt`). Pasó el 2026-12-25 en `resultados/` del experimento 8; se borraron. Conviene
+mirar `git status` antes de commitear resultados.
 
 **Pruebas con zsh.** Para pasar una lista de argumentos guardada en una variable hay que
 escribir `${=v}`: con `$v`, zsh la pasa como un solo argumento.
