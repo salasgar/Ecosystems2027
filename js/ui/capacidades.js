@@ -295,8 +295,14 @@ export function detalleCapacidades(datos, enMundo) {
   if (enMundo.cromosoma === 'si') {
     // Con cromosoma (experimento 8), las cifras son niveles de 0 a 14 leídos de sus letras.
     const nivel = (cifra) => decimal((cifra * 14) / 100, 2);
-    return ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`
-      + ` · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
+    let texto = ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`;
+    // Las capacidades que se encienden por separado (ataque y defensa, movilidad y reproducción).
+    if (enMundo.ataqueCromosoma === 'si') texto += ` · nivel de ataque ${nivel(datos.ataque)} · nivel de defensa ${nivel(datos.defensa)}`;
+    if (enMundo.movilidadCromosoma === 'si' && enMundo.velocidadCromosoma > 0) {
+      texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
+    }
+    if (enMundo.reproduccionCromosoma === 'si' && datos.cria !== undefined) texto += ` · nivel de reproducción ${nivel(datos.cria)}`;
+    return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
   }
   let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
   if (enMundo.tiposAtaque === 'dos') {

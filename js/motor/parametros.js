@@ -139,9 +139,9 @@ export const DEFINICIONES = [
   // --- Cromosoma circular (experimento 8). Con «No», nada de este grupo interviene.
   { clave: 'cromosoma', grupo: 'cromosoma', nombre: 'Cromosoma circular', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No'], ['si', 'Sí: las capacidades se leen de un cromosoma de letras']],
-    ayuda: 'Cada organismo lleva un cromosoma circular de letras (0 a 4; el 0 sale el 40 % de las veces, el 1 el 30 %, el 2 el 20 %, el 3 el 9 % y el 4 el 1 %). Tiene una capacidad si en su cromosoma aparece el código de 4 letras de esa capacidad, y con más nivel cuantas más de las 13 letras siguientes coincidan (de 1 a 14). Hay dos capacidades: la fotosíntesis (de la luz recibe nivel/14; sin el código, nada) y una sin efecto, que sirve de vara de medir. Lo que se hereda y muta son las letras. Con «Sí», el reparto de arriba pasa a «las cifras valen tal cual» con la característica sin efecto, y el ataque y la defensa valen 0.' },
+    ayuda: 'Cada organismo lleva un cromosoma circular de letras (0 a 4; el 0 sale el 40 % de las veces, el 1 el 30 %, el 2 el 20 %, el 3 el 9 % y el 4 el 1 %). Tiene una capacidad si en su cromosoma aparece el código de 4 letras de esa capacidad, y con más nivel cuantas más de las 13 letras siguientes coincidan (de 1 a 14). Siempre hay dos capacidades: la fotosíntesis (de la luz recibe nivel/14; sin el código, nada) y una sin efecto, que sirve de vara de medir. Más abajo se pueden encender el ataque y la defensa, la movilidad y la reproducción. Lo que se hereda y muta son las letras. Con «Sí», el reparto de arriba pasa a «las cifras valen tal cual» con la característica sin efecto.' },
   { clave: 'longitudCromosoma', grupo: 'cromosoma', nombre: 'Letras del cromosoma', defecto: 150, min: 20, max: 2000, entero: true, cambio: 'reiniciar',
-    ayuda: 'Con más letras hay más sitios donde puede aparecer un código por azar.' },
+    ayuda: 'Con más letras hay más sitios donde puede aparecer un código por azar. Cada capacidad completa ocupa 17: con pocas letras no caben todas enteras y tienen que competir por el sitio.' },
   { clave: 'mutacionLetra', grupo: 'cromosoma', nombre: 'Mutación: probabilidad por letra', defecto: 0.002, min: 0, max: 1, cambio: 'nada',
     ayuda: 'En cada nacimiento (y en cada clon), cada letra del cromosoma cambia con esta probabilidad. La letra nueva se sortea con las frecuencias de las letras, así que puede salir la misma.' },
   { clave: 'herenciaCromosoma', grupo: 'cromosoma', nombre: 'Herencia del cromosoma', defecto: 'si', cambio: 'nada',
@@ -152,6 +152,20 @@ export const DEFINICIONES = [
     ayuda: 'Solo con cromosoma y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
   { clave: 'semillaCodigo', grupo: 'cromosoma', nombre: 'Tabla del código (0 = la de la nota)', defecto: 0, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
     ayuda: 'Con 0, la fotosíntesis es la secuencia 1024 1023100201103 de la nota. Con otro número, las secuencias se sortean con él: sirve para comprobar que el resultado no depende de una secuencia concreta.' },
+  // Más capacidades leídas del cromosoma. Con «No» en las tres, todo va como con la fotosíntesis sola.
+  { clave: 'ataqueCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: ataque y defensa', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: nadie ataca a nadie'], ['si', 'Sí: se leen del cromosoma']],
+    ayuda: 'El ataque y la defensa son dos capacidades más, cada una con su secuencia de 17 letras y su nivel de 0 a 14. Se pelea como en el experimento 6: quien tiene ataque prueba de vez en cuando una casilla vecina y, si hay alguien y su ataque supera la defensa del otro, se lo come. Tenerlas no cuesta energía: cuesta el sitio que ocupan en el cromosoma.' },
+  { clave: 'movilidadCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: movilidad', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: la velocidad es el gen de siempre'], ['si', 'Sí: la velocidad se lee del cromosoma']],
+    ayuda: 'La velocidad de cada organismo es la de abajo multiplicada por nivel/14. Sin el código, no se mueve. Moverse cuesta lo de siempre (grupo «Desplazamiento»).' },
+  { clave: 'velocidadCromosoma', grupo: 'cromosoma', nombre: 'Movilidad: velocidad con el nivel máximo', defecto: 0.5, min: 0, max: 100, cambio: 'reiniciar',
+    ayuda: 'Velocidad (casillas por ciclo, en cada eje) de un organismo con las 17 letras de la movilidad. Con menos nivel, en proporción.' },
+  { clave: 'reproduccionCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: reproducción', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: cría quien junta energía, como siempre'], ['si', 'Sí: la probabilidad de criar se lee del cromosoma']],
+    ayuda: 'Un organismo que pasa de su umbral de reproducción no lo intenta en todos los ciclos, sino con una probabilidad que crece con el nivel de esta capacidad: la de abajo sin el código y 1 con las 17 letras, en línea recta.' },
+  { clave: 'probCriaSinCodigo', grupo: 'cromosoma', nombre: 'Reproducción: probabilidad por ciclo sin el código', defecto: 0.002, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Probabilidad de intentar criar en un ciclo, pasado el umbral, para quien no tiene el código de la reproducción. Con 0, sin el código no se cría nunca: quien haga la fotosíntesis y no críe no muere ni deja descendencia, y puede bloquear el arranque.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',

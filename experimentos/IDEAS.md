@@ -15,7 +15,7 @@ Estado a 2026-12-25. Las características son las once de [FILOSOFIA.md](../FILO
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
-**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
@@ -417,9 +417,11 @@ catástrofe desencadenaría otra explosión.
 
 La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md),
 ya hecho: una sola capacidad útil, lectura hacia delante y mutación de una
-letra. Lo que falta de la nota está en su apartado «Lo que queda para después».
+letra. Su segunda parte añade ataque, defensa, movilidad y reproducción leídos del
+mismo cromosoma, para ver si la competencia por el sitio da biodiversidad. Lo que
+falta de la nota está en su apartado «Lo que queda para después».
 
-**Característica:** 5 (y, por partes, 7 y 9).
+**Característica:** 5 (y, por partes, 1, 7 y 9).
 
 *`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt` (editado por última vez en 2026).*
 

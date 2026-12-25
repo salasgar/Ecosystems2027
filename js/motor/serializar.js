@@ -5,6 +5,7 @@
 // JSON y, a continuación, los arrays tipados en binario. En la cabecera, cada
 // array aparece como { __array: tipo, desde, n }.
 
+import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 
@@ -59,6 +60,7 @@ export function mundoDeEstado(e) {
     mundo.cromosoma.set(e.cromosoma);
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
+    rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
   }
   return mundo;
 }

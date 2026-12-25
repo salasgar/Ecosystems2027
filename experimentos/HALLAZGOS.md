@@ -148,6 +148,42 @@ que se diga otra cosa. Las cifras son medianas.
 - **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con seis secuencias
   sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
 
+**Segunda parte** (en la rama `experimento-8`, sin fusionar en `main`). Del mismo cromosoma se
+leen además el ataque, la defensa, la movilidad y la reproducción, cada una con su secuencia de
+17 letras. Ninguna cuesta energía: lo que cuesta es el sitio. Se cambia la longitud del cromosoma
+(34, 51, 68, 102, 150 y 300 letras; en 34 caben dos capacidades enteras y en 102, todas).
+Mortalidad diez veces la de la base, 40 años, 6 semillas; las cifras son medias de los años 20
+a 40 ± error típico.
+
+- **8.10. Las capacidades compiten por el sitio del cromosoma.** La suma de los niveles de las
+  cinco va de 15 con 34 letras a 37 con 300. Al quitar el ataque y la defensa de un cromosoma de
+  51 letras, la reproducción sube de 5,4 a 10,9.
+- **8.11. Con poco sitio, todos renuncian a lo mismo.** La fotosíntesis se queda entre 10 y 11
+  con todas las longitudes; la defensa baja de 12,0 (300 letras) a 1,1 (34), y la reproducción, de
+  10,0 a 3,5.
+- **8.12. Esa competencia no da formas de vida distintas.** El 99,9 % de los organismos vive de
+  la luz con todas las longitudes. Los cazadores (con ataque y sin luz bastante) no pasan del
+  0,7 %. Los tipos que conviven son la misma planta con el código del ataque o sin él.
+- **8.13. Hay más tipos con el cromosoma largo que con el corto,** al revés de lo esperado:
+  número efectivo de tipos 1,57 ± 0,07 con 34, 51 y 68 letras y 2,14 ± 0,19 con 150 y 300.
+- **8.14. Todos los tipos salen del ataque y la defensa.** Sin ellos hay un solo tipo, con 51 y
+  con 150 letras.
+- **8.15. Se seleccionan la reproducción y la defensa; el ataque, a medias; la movilidad, solo
+  si hay depredación continua.** El ataque lo lleva entre el 20 % y el 52 % de la población. La
+  movilidad no se distingue de la capacidad sin efecto salvo con el combate al azar y 150 letras
+  (1,59 ± 0,41 por encima).
+- **8.16. Hay dos estados: paz y todos contra todos.** En el segundo, un solo tipo que hace la
+  fotosíntesis se come a sus vecinos, el tablero se queda entre un tercio y dos tercios y casi
+  todas las muertes (del 87 % al 98 %) son por depredación. Con el combate determinista dura más
+  de diez años seguidos en 3 simulaciones de 36, todas con 34 a 68 letras; con el combate al azar
+  es lo normal (11 de 12).
+- **8.17. Cuando se comen entre sí hay menos tipos y mejor fotosíntesis.** Con el combate al
+  azar, el número efectivo de tipos baja de 1,60 a 1,17 (51 letras) y de 1,89 a 1,40 (150), y la
+  fotosíntesis sube de 11 a 13.
+- **8.18. Puede extinguirse.** En 1 de las 52 simulaciones con ataque, un linaje con ataque y
+  fotosíntesis justo por debajo de lo que hace falta para vivir se come a toda la población y
+  muere de hambre. En el experimento 6 no hubo ninguna extinción en 130 ejecuciones.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
@@ -182,3 +218,11 @@ que se diga otra cosa. Las cifras son medianas.
   a 1 000 años.
 - **En la variante de capacidades proporcionales con freno, ¿el ataque que queda es selección o
   solo mutación?** Falta simularla con la característica sin efecto.
+- **En la segunda parte del experimento 8, ¿qué mantiene juntos a los que llevan el código del
+  ataque y a los que no?** No es solo deriva (lo lleva del 20 % al 52 %, y el de la capacidad sin
+  efecto, del 1 % al 12 %). Lo más probable es que vivan en parte de los que pierden la defensa
+  por mutación; no está medido.
+- **¿Daría formas de vida distintas la competencia por el sitio del cromosoma en un mundo que no
+  sea igual en todas partes?** Con todas las casillas iguales, todos reparten el cromosoma igual
+  (hallazgos 8.11 y 8.12). Falta probar con sustancias tóxicas o nutrientes repartidos de forma
+  desigual.

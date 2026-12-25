@@ -1,0 +1,59 @@
+Cromosoma circular con varias capacidades (experimento 8, segunda parte)
+Tablero 64 × 32 · cromosoma de 51 letras (caben 3 capacidades enteras) · luz 4 · mortalidad 0.000035 · mutación 0.002 por letra · combate determinista · arranque 125
+Capacidades: fotosíntesis, sin efecto, movilidad, reproducción · velocidad con nivel 14: 0.5 · probabilidad de criar sin el código: 0.002
+Semillas 1, 2, 3, 4, 5, 6 · 40 años · una muestra cada 20 días · resumen: de los años 20 a 40
+
+Tabla del código (semillaCodigo = 0):
+  fotosíntesis  1024 1023100201103   código en el 1.2 % de los cromosomas al azar
+  sin efecto    4012 0130211002031   código en el 1.2 % de los cromosomas al azar
+  movilidad     1204 1303220100011   código en el 1.2 % de los cromosomas al azar
+  reproducción  1240 3101001213020   código en el 1.2 % de los cromosomas al azar
+Nivel de fotosíntesis que hace falta para cubrir gastos: más de 7.07 de 14. Distancia genética entre dos cromosomas al azar: 70.2 %.
+
+Tipo: qué capacidades tiene un organismo (nivel mayor que 0), sin contar la que no hace nada. Letras: F fotosíntesis, M movilidad, R reproducción.
+«tipos»: los que son al menos el 5 % de la población. «n.º ef.»: 1 / Σ fracción². «conviven»: parte de las muestras con dos tipos o más de al menos el 10 % cada uno.
+«cazadores»: organismos con ataque a los que la luz no les cubre gastos. «mixtos»: con ataque y con luz bastante. «plantas»: con luz bastante y sin ataque.
+«muertes dep.»: parte de las muertes que son por depredación. «brotes»: parte de las muestras en que pasan del 25 %. «energía presas»: parte de la energía ingresada que viene de comerse a otro.
+
+Por semilla (medias de los años 20 a 40):
+semilla | fin del arranque (día) | extinción (día) | organismos | tipos | n.º ef. | conviven | plantas | mixtos | cazadores | muertes dep. | brotes | energía presas | nivel fotosíntesis | nivel sin efecto | nivel movilidad | nivel reproducción | suma de niveles | distancia genética | fundadores
+1 | 213 | — | 2047 | 1 | 1.01 | 0 % | 99.9 % | 0 % | 0 % | 0 % | 0 % | 0 % | 8.74 | 0.00141 | 0.000223 | 9.05 | 17.8 | 14.3 % | 1
+2 | 349 | — | 2047 | 1 | 1.01 | 0 % | 99.8 % | 0 % | 0 % | 0 % | 0 % | 0 % | 10 | 0.0000849 | 0.000048 | 12.4 | 22.5 | 16.2 % | 1
+3 | 168 | — | 2047 | 1 | 1.01 | 0 % | 99.9 % | 0 % | 0 % | 0 % | 0 % | 0 % | 9.51 | 0.000358 | 0.0000489 | 10.7 | 20.2 | 16.8 % | 1
+4 | 872 | — | 2047 | 1 | 1.01 | 0 % | 99.8 % | 0 % | 0 % | 0 % | 0 % | 0 % | 10.8 | 0.00692 | 0.000669 | 10.7 | 21.5 | 15.2 % | 1
+5 | 420 | — | 2047 | 1 | 1.02 | 0 % | 99.9 % | 0 % | 0 % | 0 % | 0 % | 0 % | 9.65 | 0.000266 | 0.00274 | 10.5 | 20.2 | 16 % | 1
+6 | 275 | — | 2047 | 1 | 1.01 | 0 % | 99.9 % | 0 % | 0 % | 0 % | 0 % | 0 % | 9.52 | 0.00011 | 0.0000316 | 12.2 | 21.7 | 16.1 % | 1
+
+Media de las semillas ± error típico (las mismas columnas):
+  acaban el arranque: 6 de 6 · se extinguen después: 0
+  organismos 2050 ± 0.069 · tipos 1 ± 0 · n.º efectivo de tipos 1.01 ± 0.00043 · conviven 0 ± 0 %
+  plantas 99.8 ± 0.015 % · mixtos 0 ± 0 % · cazadores 0 ± 0 % · muertes por depredación 0 ± 0 % · brotes 0 ± 0 % · energía de presas 0 ± 0 %
+  nivel medio: fotosíntesis 9.71 ± 0.27 · sin efecto 0.00152 ± 0.0011 · movilidad 0.000626 ± 0.00043 · reproducción 10.9 ± 0.51
+  tienen el código: fotosíntesis 100 ± 0.0005 % · sin efecto 0.103 ± 0.066 % · movilidad 0.0369 ± 0.026 % · reproducción 99.4 ± 0.0066 %
+  suma de niveles (sin la que no hace nada) 20.6 ± 0.68 de 42 · distancia genética 15.8 ± 0.35 % · fundadores 1 ± 0
+
+Nivel de cada capacidad menos el de la que no hace nada (media de las semillas ± error típico):
+  fotosíntesis 9.71 ± 0.27 · movilidad -0.000897 ± 0.0012 · reproducción 10.9 ± 0.51
+
+Evolución (media de las semillas en cada tramo de años):
+años | semillas con vida | organismos | tipos | n.º ef. | conviven | cazadores | muertes dep. | brotes | energía presas | nivel fotosíntesis | nivel sin efecto | nivel movilidad | nivel reproducción | distancia genética
+0-3.33 | 6 | 1160 | 1.27 | 1.14 | 21.2 % | 0 % | 0 % | 0 % | 0 % | 7.82 | 0.00666 | 0.00139 | 0.197 | 8.16 %
+3.33-6.67 | 6 | 1930 | 1.09 | 1.06 | 7.34 % | 0 % | 0 % | 0 % | 0 % | 9.3 | 0.0642 | 0.000116 | 1.23 | 8.08 %
+6.67-10 | 6 | 1960 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.6 | 0.0112 | 0.000739 | 2.8 | 12 %
+10-13.3 | 6 | 1960 | 1.05 | 1.03 | 3.95 % | 0 % | 0 % | 0 % | 0 % | 9.75 | 0.000547 | 0.0000474 | 4.15 | 14 %
+13.3-16.7 | 6 | 2020 | 1.06 | 1.04 | 4.52 % | 0 % | 0 % | 0 % | 0 % | 9.63 | 0.000749 | 0.0000171 | 5.53 | 13.7 %
+16.7-20 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.56 | 0.000692 | 0.0000111 | 7.29 | 13.3 %
+20-23.3 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.65 | 0.0000631 | 0.000801 | 8.68 | 14.6 %
+23.3-26.7 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.66 | 0.00104 | 0.00189 | 9.7 | 15.7 %
+26.7-30 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.56 | 0.00486 | 0.00025 | 10.7 | 16.3 %
+30-33.3 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.61 | 0.00228 | 0.000101 | 11.5 | 16.3 %
+33.3-36.7 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.8 | 0.00067 | 0.000432 | 12.2 | 16.1 %
+36.7-40 | 6 | 2050 | 1 | 1.01 | 0 % | 0 % | 0 % | 0 % | 0 % | 9.95 | 0.000194 | 0.000296 | 12.8 | 15.6 %
+
+Al final, por semilla: organismos, tipos más frecuentes y mayor nivel de cada capacidad
+  semilla 1: 2047 organismos · F-R 99.7 %, F-- 0.342 % · mayor nivel: fotosíntesis 11, sin efecto 0, movilidad 0, reproducción 14
+  semilla 2: 2048 organismos · F-R 99.1 %, F-- 0.879 % · mayor nivel: fotosíntesis 14, sin efecto 0, movilidad 0, reproducción 14
+  semilla 3: 2048 organismos · F-R 99.4 %, F-- 0.537 %, --R 0.0488 % · mayor nivel: fotosíntesis 13, sin efecto 0, movilidad 0, reproducción 14
+  semilla 4: 2047 organismos · F-R 99.3 %, F-- 0.489 %, FMR 0.244 % · mayor nivel: fotosíntesis 13, sin efecto 0, movilidad 1.02, reproducción 11
+  semilla 5: 2048 organismos · F-R 99.3 %, F-- 0.635 %, --R 0.0488 % · mayor nivel: fotosíntesis 13, sin efecto 0, movilidad 0, reproducción 14
+  semilla 6: 2048 organismos · F-R 99.2 %, F-- 0.83 % · mayor nivel: fotosíntesis 11.5, sin efecto 0, movilidad 0, reproducción 14

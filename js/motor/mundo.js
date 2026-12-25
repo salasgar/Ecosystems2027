@@ -5,7 +5,7 @@ import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
-import { prepararCromosomas, ponerCromosoma, letrasDeClon, cromosomaDe, nivelDe, CIFRA_POR_NIVEL, LETRAS } from './cromosoma.js';
+import { prepararCromosomas, ponerCromosoma, letrasDeClon, cromosomaDe, fallosDeCromosoma, LETRAS } from './cromosoma.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -170,6 +170,11 @@ export function crearMundo(parametros, semilla = 1) {
     largoCromosoma: 0,
     nFundadores: 0,
     tablaCodigo: null,
+    // Capacidades del cromosoma que se encienden por separado (ver cromosoma.js).
+    cromAtaque: false,
+    cromMovilidad: false,
+    cria: null,
+    umbralCria: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -255,7 +260,8 @@ export function rejillaDe(mundo, nivel) {
  * herederos); sin `especie` es un errante. Con la cadena trófica, además, `nivel`
  * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas). Con
  * cromosoma, `cromosoma` (texto o array con sus letras; sin él, se sortea) y
- * `fundador` (el del organismo del que es clon; sin él, es un fundador nuevo).
+ * `fundador` (el del organismo del que es clon; sin él, es un fundador nuevo); si
+ * la movilidad se lee del cromosoma, su velocidad es la que salga de él y no `vel`.
  * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
  * de su capa está ocupada.
  */
@@ -745,16 +751,12 @@ export function comprobarInvariantes(mundo) {
     if (mundo.energia[i] > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: energía por encima de su capacidad`);
     if (mundo.vel[i] < 0) fallos.push(`organismo ${i}: velocidad negativa`);
     if (mundo.cromosoma !== null) {
-      // Con cromosoma, las cifras son las que se leen de él (no suman 100) y no hay ataque ni defensa.
+      // Con cromosoma, las cifras son las que se leen de él (no suman 100).
       const L = mundo.largoCromosoma;
       for (let k = 0; k < L; k++) {
         if (mundo.cromosoma[i * L + k] >= LETRAS) { fallos.push(`organismo ${i}: letra ${mundo.cromosoma[i * L + k]} en su cromosoma`); break; }
       }
-      const fo = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.fotosintesis);
-      const ne = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.neutra);
-      if (mundo.fotosintesis[i] !== fo) fallos.push(`organismo ${i}: su fotosíntesis (${mundo.fotosintesis[i]}) no es la de su cromosoma (${fo})`);
-      if (mundo.neutra[i] !== ne) fallos.push(`organismo ${i}: su característica sin efecto (${mundo.neutra[i]}) no es la de su cromosoma (${ne})`);
-      if (mundo.ataque[i] !== 0 || mundo.defensa[i] !== 0 || mundo.ataque2[i] !== 0 || mundo.defensa2[i] !== 0) fallos.push(`organismo ${i}: tiene ataque o defensa con cromosoma`);
+      for (const fallo of fallosDeCromosoma(mundo, i)) fallos.push(fallo);
       if (mundo.fundador[i] < 0 || mundo.fundador[i] >= mundo.nFundadores) fallos.push(`organismo ${i}: fundador ${mundo.fundador[i]} fuera de 0..${mundo.nFundadores - 1}`);
     } else if (mundo.p.capacidades !== 'no') {
       const a = mundo.ataque[i];
@@ -896,5 +898,6 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
+    ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
   };
 }
