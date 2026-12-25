@@ -12,7 +12,7 @@
     <li><strong>La luz rinde según la fotosíntesis:</strong> una planta pura (100 de fotosíntesis) aprovecha toda la luz; con 30, aprovecha el 30 %.</li>
     <li><strong>Comerse a otro:</strong> de vez en cuando cada organismo prueba una casilla vecina. Si hay alguien y su ataque es mayor que la defensa del otro, se lo come y gana la mitad de su energía. Atacar no cuesta nada: lo que cuesta es la fotosíntesis a la que se renuncia.</li>
     <li><strong>Arranque protegido:</strong> se empieza con 500 organismos al azar, y se repone hasta 500 cada día hasta que la población se mantiene sola un mes seguido.</li>
-    <li><strong>Lo que sale</strong> (medido con la versión anterior, con día y noche; ver el aviso más abajo): <strong>paz armada.</strong> El tablero se llena, la defensa de cada uno queda por encima del ataque de sus vecinos y casi nadie se come a nadie. No hay ciclos ni extinciones. Con más luz, menos fotosíntesis y más defensa.</li>
+    <li><strong>Lo que sale: paz armada.</strong> El tablero se llena, la defensa de cada uno queda por encima del ataque de sus vecinos y casi nadie se come a nadie. No hay ciclos ni extinciones. Lo que se selecciona es la defensa; el ataque que queda lo pone la mutación. Con más luz, menos fotosíntesis y más defensa.</li>
   </ul>
 </div>
 
@@ -52,64 +52,78 @@
 </div>
 
 <h4>Qué se ha encontrado</h4>
-<p class="aviso-desc"><strong>Aviso.</strong> Estos resultados se obtuvieron con la versión anterior del experimento, que tenía día y noche (con «Luz: Todo o nada»). Desde el 24 de diciembre de 2026 la base no tiene ciclos de luz, y los resultados están <strong>pendientes de repetir</strong>. Una prueba corta con la base nueva (3 semillas, 6 años, luz 4) da un reparto parecido: ataque de 4,4 a 5,7, fotosíntesis de 64 a 67, defensa de 28 a 31. Casi todo se ha simulado en un tablero de 64 × 32, con seis semillas y 40 años.</p>
+<p>Casi todo se ha simulado en un tablero de 64 × 32, con seis semillas y 40 años, y las cifras son medias de los diez últimos.</p>
 <ol>
-  <li><strong>Ni ciclos ni autodestrucción: paz armada.</strong> En las 52 ejecuciones en que el ecosistema arranca no hay ninguna extinción ni ningún ciclo. El tablero se llena y la defensa de cada uno queda por encima del ataque de sus vecinos: con luz 4, menos de 6 de cada 100 000 parejas de vecinos podrían comerse.</li>
-  <li><strong>El ataque no desaparece, pero casi no se usa.</strong> Queda un ataque medio de entre 4 y 12 unidades según la luz, y con luz 4 o más, como mucho una muerte por depredación por cada 20 organismos y año.</li>
-  <li><strong>Con más luz, menos fotosíntesis y más defensa.</strong> De luz 3 a luz 20 la fotosíntesis baja de 77 a 32 y la defensa sube de 19 a 55. Lo que sobra de luz se gasta en armarse.</li>
+  <li><strong>Ni ciclos ni autodestrucción.</strong> En 130 ejecuciones con la luz fija, ninguna se extingue ni tiene ciclos.</li>
+  <li><strong>Paz armada.</strong> El tablero se llena y la defensa de cada uno queda por encima del ataque de sus vecinos: con luz 3 o más, menos de 3 de cada 10 000 parejas de vecinos podrían comerse, y con luz 4 hay menos de una muerte por depredación por cada 12 organismos y año.</li>
+  <li><strong>Lo que se selecciona es la defensa, no el ataque.</strong> Para saberlo se añade una cifra que no sirve para nada: la mutación la repone sin parar, como a cualquier otra. Con luz 3 y 4, el ataque queda al mismo nivel que ella (5,2 frente a 5,0 con luz 4), y la defensa muy por encima (27). El ataque que queda lo pone la mutación. Con mucha luz (10 y 20) el ataque sí queda por encima, y aún no se sabe por qué.</li>
 </ol>
 <figure>
-  <img src="imagenes/reparto-por-luz.svg" alt="Barras apiladas por nivel de luz: al subir la luz, la fotosíntesis baja de 77 a 32 y la defensa sube de 19 a 55" width="640" height="260">
-  <figcaption>Reparto medio de las 100 unidades según la energía por ciclo de luz. Base anterior, con día y noche.</figcaption>
+  <img src="imagenes/ataque-frente-neutra.svg" alt="Barras: con luz 3 y 4, el ataque y la característica sin efecto son casi iguales; con luz 10 y 20 el ataque queda por encima, y con combate al azar también" width="640" height="270">
+  <figcaption>Ataque medio frente a la característica sin efecto, que mide lo que pone la mutación sola.</figcaption>
 </figure>
 <ol start="4">
-  <li><strong>Con poca luz el ecosistema no arranca.</strong> Con 2,4 (la luz de los experimentos 1 a 3) ninguna población se mantiene sola en 40 años: solo vive de la luz quien tiene más de 83 de fotosíntesis, y a esos se los comen los demás antes de que se multipliquen. Con 3 tarda entre 94 y 195 días; con 10 o más no hace falta reponer a nadie.</li>
-  <li><strong>La paz tarda décadas y depende del tamaño del tablero.</strong> En el de 64 × 32 las seis semillas están en paz a los 40 años. En el de 128 × 64 el reparto medio es el mismo, pero en dos de cuatro semillas siguen las oleadas de depredación, que suben y bajan sin un periodo fijo, y en otra hubo un rebrote después de 14 años sin ninguna muerte por depredación.</li>
+  <li><strong>Con más luz, menos fotosíntesis y más defensa.</strong> De luz 3 a luz 20 la fotosíntesis baja de 76 a 33 y la defensa sube de 20 a 55. Lo que sobra de luz se gasta en armarse.</li>
 </ol>
 <figure>
-  <img src="imagenes/depredacion-tablero-grande.svg" alt="Cuatro gráficas de líneas, una por semilla: las muertes por depredación empiezan en más de 200 000 al año; en dos semillas siguen subiendo y bajando, y en otras dos se apagan" width="640" height="330">
-  <figcaption>Muertes por depredación al año en el tablero de 128 × 64, en cada una de las cuatro semillas. Base anterior, con día y noche.</figcaption>
+  <img src="imagenes/reparto-por-luz.svg" alt="Barras apiladas por nivel de luz: al subir la luz, la fotosíntesis baja de 76 a 33 y la defensa sube de 20 a 55" width="640" height="260">
+  <figcaption>Reparto medio de las 100 unidades según la energía por ciclo de luz.</figcaption>
 </figure>
-<ol start="6">
-  <li><strong>Con más recambio, la depredación no se apaga.</strong> Con diez veces más muerte al azar se mantiene en todas las semillas, de 8 a 22 muertes por depredación por organismo y año, y siempre hay un 5-10 % de plantas poco defendidas.</li>
+<ol start="5">
+  <li><strong>Arrancar exige más luz que mantenerse.</strong> Con 2,4 (la luz de los experimentos 1 a 3) el ecosistema no arranca desde el azar en 40 años: solo vive de la luz quien tiene más de 83 de fotosíntesis, y a esos se los comen los demás. Pero si la luz va bajando poco a poco desde 20, la población aguanta con el tablero lleno hasta 2,4, empieza a caer poco después y se extingue al llegar a 2, cuando ni una planta pura cubre sus gastos.</li>
+  <li><strong>El reparto va por detrás de la luz.</strong> Si la luz cambia despacio (unas 0,2 unidades al año), el reparto no llega nunca al que se alcanza con esa luz fija. Cuando la luz sube, la fotosíntesis baja a saltos, con brotes de depredación, y se queda atrás: diez años después de llegar a luz 20 sigue en 44, frente a 33 con luz 20 desde el principio.</li>
+</ol>
+<figure>
+  <img src="imagenes/luz-que-cambia.svg" alt="Fotosíntesis media frente a la luz: la curva de la luz que baja queda por debajo de los puntos de luz fija y la de la luz que sube, por encima; la que baja acaba pegada al mínimo para vivir de la luz" width="640" height="330">
+  <figcaption>Fotosíntesis media cuando la luz baja de 20 a 2 y cuando sube de 3 a 20 a lo largo de 80 años, frente a la que se alcanza con la luz fija desde el azar. La línea discontinua es la fotosíntesis mínima para vivir de la luz.</figcaption>
+</figure>
+<ol start="7">
+  <li><strong>La paz llega pronto, también en el tablero grande.</strong> En el de 128 × 64 el reparto es el mismo, y la depredación pasa de más de 100 000 muertes el primer año a unos cientos al año al cabo de 3 a 5 años, con algún brote suelto de unos pocos miles.</li>
+</ol>
+<figure>
+  <img src="imagenes/depredacion-tablero-grande.svg" alt="Cuatro gráficas de líneas, una por semilla, en escala logarítmica: las muertes por depredación caen de más de 100 000 al año a unos cientos en tres a cinco años, con dos picos aislados en dos semillas" width="640" height="360">
+  <figcaption>Muertes por depredación al año en el tablero de 128 × 64, en cada una de las cuatro semillas.</figcaption>
+</figure>
+<ol start="8">
+  <li><strong>Con más recambio, algo más de depredación.</strong> Con diez veces más muerte al azar la depredación crece casi en la misma proporción, pero sigue siendo poca: entre 0,3 y 0,6 muertes por organismo y año.</li>
 </ol>
 
-<h4>Dos variantes</h4>
-<p><strong>Variante 1: las cifras se multiplican por la reserva</strong> («Reparto en ataque, fotosíntesis y defensa: Sí: las tres cifras se multiplican por la reserva»). Un organismo con poca energía recibe menos luz, ataca peor y se defiende peor. <strong>Resultado: una carrera de tamaño sin techo.</strong> Con ataques, la reserva media se multiplica por unos cien millones en cinco años; sin ataques no crece. Ser grande da a la vez más luz, más ataque y más defensa, y nada lo frena. Tal como está definida, esta variante no puede llegar a un equilibrio: haría falta un freno, y esa decisión de diseño está pendiente.</p>
-<p><strong>Variante 2: el gen de parentesco</strong> («Gen de parentesco: Sí»). Cada organismo lleva una cadena de 32 bits, y a cada cría le cambia uno al azar. El número de bits en que difieren dos organismos funciona como grado de parentesco: 1 entre madre e hija, 2 entre hermanos, unos 16 entre desconocidos. Cada uno tiene además un umbral, que es un gen: no ataca a nadie cuyo grado sea menor que su umbral.</p>
-<ul>
-  <li><strong>No se llega a un grado concreto, pero pocos renuncian a atacar y pocos atacan a los suyos.</strong> Con luz 4 el umbral medio es 11,5. Solo el 6 % no ataca a nadie (sin selección serían el 39 %) y solo el 5 % ataca a sus hermanos o a parientes más cercanos.</li>
-  <li><strong>Parte de la paz es porque no se quiere:</strong> entre el 42 % y el 60 % de los encuentros acaban sin ataque por parentesco.</li>
-</ul>
-<figure>
-  <img src="imagenes/parentesco.svg" alt="Barras: con el gen, el 64 % tiene el umbral entre 8 y 20 y solo el 6 % no ataca a nadie; sin selección serían el 36 % y el 39 %" width="640" height="280">
-  <figcaption>Reparto del umbral de parentesco con luz 4, frente al reparto uniforme al que llevaría la mutación si el umbral no sirviera para nada. Base anterior, con día y noche.</figcaption>
-</figure>
-
-<h4>Cinco opciones más, todavía sin resultados</h4>
+<h4>Cinco opciones más</h4>
 <p>Están en el panel y se pueden combinar entre sí. Apagadas, el experimento da exactamente lo mismo que sin ellas.</p>
 <ul>
-  <li><strong>Combate al azar</strong> («Resultado de un ataque: Se sortea»): cada uno saca un número entre 0 y su cifra, y gana el mayor. Un ataque débil ya puede tener suerte.</li>
-  <li><strong>Luz que cambia con los años</strong> («Cambio de luz»): la luz pasa en línea recta de un valor a otro a lo largo de los años que se elijan.</li>
-  <li><strong>Dos tipos de ataque</strong> («Tipos de ataque: Dos»), cada uno con su propia defensa. Las 100 unidades se reparten entre cinco cifras.</li>
-  <li><strong>El tipo de ataque lo decide un gen</strong> («Quién decide el tipo de ataque: Un gen de cada organismo»).</li>
-  <li><strong>Una característica sin efecto</strong>, que entra en el reparto pero no sirve para nada. Es la vara de medir: si el ataque queda al nivel de ella, el ataque se mantiene solo por mutación; si queda por encima, atacar da ventaja.</li>
+  <li><strong>Combate al azar</strong> («Resultado de un ataque: Se sortea»): cada uno saca un número entre 0 y su cifra, y gana el mayor. Un ataque débil ya puede tener suerte. <strong>Resultado: no hay paz, pero sí equilibrio.</strong> Con luz 4, cada organismo vive de media menos de tres días antes de que se lo coman, y aun así no hay ciclos. Aquí el ataque sí se selecciona, aunque queda más bajo que sin sorteo: con tanta selección, todas las cifras que no sirven quedan más bajas.</li>
+  <li><strong>Luz que cambia con los años</strong> («Cambio de luz»): la luz pasa en línea recta de un valor a otro a lo largo de los años que se elijan. Es la de los hallazgos 5 y 6.</li>
+  <li><strong>Dos tipos de ataque</strong> («Tipos de ataque: Dos»), cada uno con su propia defensa; las 100 unidades se reparten entre cinco cifras. El ataque 1 se usa el doble que el 2, y <strong>sin embargo las dos defensas quedan iguales.</strong> Defenderse de dos ataques cuesta fotosíntesis: con luz 4 baja de 64 a 57.</li>
+  <li><strong>El tipo de ataque lo decide un gen</strong> («Quién decide el tipo de ataque: Un gen de cada organismo»). Con tan poca depredación no hay nada que elegir: el gen se queda en torno a 0,5.</li>
+  <li><strong>Una característica sin efecto</strong>, que entra en el reparto pero no sirve para nada. Es la vara de medir del hallazgo 3: si el ataque queda al nivel de ella, el ataque se mantiene solo por mutación; si queda por encima, atacar da ventaja.</li>
 </ul>
+
+<h4>Dos variantes</h4>
+<p><strong>Variante 1: las cifras se multiplican por la reserva</strong> («Reparto en ataque, fotosíntesis y defensa: Sí: las tres cifras se multiplican por la reserva»). Un organismo con poca energía recibe menos luz, ataca peor y se defiende peor. <strong>Resultado: una carrera de tamaño sin techo.</strong> Con ataques, la reserva media llega a miles de millones en cinco años; sin ataques se queda en unos cientos. Ser grande da a la vez más luz, más ataque y más defensa, y nada lo frena. Tal como está definida, esta variante no puede llegar a un equilibrio: haría falta un freno, y esa decisión de diseño está pendiente.</p>
+<p><strong>Variante 2: el gen de parentesco</strong> («Gen de parentesco: Sí»). Cada organismo lleva una cadena de 32 bits, y a cada cría le cambia uno al azar. El número de bits en que difieren dos organismos funciona como grado de parentesco: 1 entre madre e hija, 2 entre hermanos, unos 16 entre desconocidos. Cada uno tiene además un umbral, que es un gen: no ataca a nadie cuyo grado sea menor que su umbral.</p>
+<ul>
+  <li><strong>No se llega a un grado concreto</strong>, y cada semilla acaba en uno distinto. Con luz 4 hay menos que no atacan a nadie que si el umbral no sirviera para nada (30 % frente a 39 %), y muy pocos atacan a sus hermanos o a parientes más cercanos (4 %).</li>
+  <li><strong>Parte de la paz es porque no se quiere:</strong> entre el 30 % y el 75 % de los encuentros acaban sin ataque por parentesco. Y con el gen hay más defensa que sin él.</li>
+</ul>
+<figure>
+  <img src="imagenes/parentesco.svg" alt="Barras: con el gen, el 47 % tiene el umbral entre 8 y 20 y el 30 % no ataca a nadie; sin selección serían el 36 % y el 39 %" width="640" height="280">
+  <figcaption>Reparto del umbral de parentesco con luz 4, frente al reparto uniforme al que llevaría la mutación si el umbral no sirviera para nada.</figcaption>
+</figure>
 
 <h4>Qué mirar en la app</h4>
 <ul>
   <li>Al cargar el experimento, el mapa pasa solo a «Color: Ataque, fotosíntesis y defensa (RGB)».</li>
   <li>La pestaña «Capacidades» enseña las medias de las tres cifras, las muertes por causa y el triángulo con el reparto de la población: cada vértice es un organismo que lo pone todo en una cifra.</li>
   <li>Al principio un aviso dice que el arranque está reponiendo organismos; desaparece cuando la población se mantiene sola.</li>
-  <li>Para ver la depredación sin apagarse: «Muerte al azar por vecino (μ)» diez veces mayor (<code>3.5e-5</code>).</li>
+  <li>Para ver la depredación sin apagarse: «Resultado de un ataque: Se sortea».</li>
 </ul>
 
 <h4>Lo que no se sabe todavía</h4>
 <ul>
-  <li><strong>Si todo lo anterior se mantiene sin día ni noche.</strong> Hay que repetirlo con la base nueva.</li>
-  <li><strong>Por qué queda ataque.</strong> Puede ser selección (comerse a los mutantes poco defendidos) o solo una deriva lenta desde la siembra. La característica sin efecto está pensada para distinguirlo.</li>
-  <li><strong>Si la paz es definitiva.</strong> 40 años son pocas generaciones; el rebrote del tablero grande sugiere que no.</li>
-  <li>Por qué, con el gen de parentesco y luz 10, hay más defensa y menos fotosíntesis que sin él.</li>
+  <li><strong>Por qué, con mucha luz, el ataque queda por encima de la cifra sin efecto.</strong> Puede ser que atacar sirva, o un resto de los primeros años que se borra despacio.</li>
+  <li><strong>Si la paz es definitiva.</strong> 40 años son pocas generaciones.</li>
+  <li>Por qué, con dos tipos de ataque, el menos usado causa la mitad de las muertes, y por qué con el gen de parentesco hay más defensa.</li>
+  <li>Por qué, en la versión anterior del experimento, con día y noche, la depredación duraba mucho más. El reparto medio salía igual.</li>
 </ul>
 
 <p class="pie-desc">Todas las reglas, los parámetros nuevos, las decisiones y las órdenes para repetirlo: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md">ficha del experimento 6</a>.</p>

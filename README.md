@@ -138,7 +138,10 @@ node herramientas/capacidades.mjs --parametros experimentos/06-ataque-fotosintes
 medio entre ataque, fotosíntesis y defensa, los tipos de organismo, las muertes por depredación y
 en qué parte de las parejas de vecinos uno puede comerse al otro, y al final dice si cada
 ejecución acaba en equilibrio, en ciclos o en extinción. Con el gen de parentesco da también el
-reparto del umbral.
+reparto del umbral. Con las opciones añadidas del experimento añade sus propias tablas: la
+característica sin efecto frente al ataque, las peleas del combate al azar, los dos tipos de
+ataque y, si la luz cambia con los años, la evolución del reparto con la luz. `--salida
+archivo.csv` guarda además la serie de cada semilla.
 
 ## Estructura
 
