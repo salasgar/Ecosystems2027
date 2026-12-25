@@ -320,6 +320,31 @@ export function fondoSustancias(enMundo, n, m) {
   return fondo;
 }
 
+const NOMBRE_SUSTANCIA = { toxico1: 'tóxico 1', toxico2: 'tóxico 2', nutriente1: 'nutriente 1', nutriente2: 'nutriente 2' };
+
+/** Leyenda de esos colores: una entrada por cada mezcla de sustancias que hay en el tablero. */
+export function leyendaSustancias(enMundo) {
+  const caja = $('leyenda-sustancias');
+  if (!caja) return;
+  const fondo = enMundo ? fondoSustancias(enMundo, 2, 2) : null; // una casilla por cuarto
+  caja.hidden = fondo === null;
+  caja.replaceChildren();
+  if (fondo === null) return;
+  const vistas = new Set();
+  for (let k = 0; k < 4; k++) {
+    const hay = sustanciasEn(enMundo, k >> 1, k & 1, 2, 2);
+    const presentes = Object.keys(TINTE).filter((s) => hay[s] > 0);
+    const texto = presentes.length > 0 ? presentes.map((s) => NOMBRE_SUSTANCIA[s]).join(' y ') : 'sin sustancias';
+    if (vistas.has(texto)) continue;
+    vistas.add(texto);
+    const entrada = document.createElement('span');
+    const muestra = document.createElement('i');
+    muestra.style.background = `rgb(${fondo.slice(3 * k, 3 * k + 3).join(', ')})`;
+    entrada.append(muestra, `Vacía, ${texto}`);
+    caja.append(entrada);
+  }
+}
+
 // ---------------------------------------------------------------- Inspector y arranque
 
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */

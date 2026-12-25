@@ -10,7 +10,7 @@ import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
-import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias } from './capacidades.js';
+import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias } from './capacidades.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 
 const CLAVE = 'ecosystems2027.';
@@ -94,6 +94,7 @@ trabajador.onmessage = ({ data }) => {
       }
       mapa.configurar(data.columnas, data.filas);
       mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
+      leyendaSustancias(enMundo);
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);

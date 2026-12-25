@@ -899,10 +899,10 @@ haría que cada sitio premiara un reparto distinto. Es el siguiente paso natural
 
 **Características:** 1, biodiversidad, y 3, el medio físico ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-25): a medias.** Hechos el motor, los tests, la herramienta de medida y los
-pilotos. Fijadas las medidas y el criterio. **Los pilotos han dejado una decisión de diseño
-abierta, que es de Juan Luis** (ver «Lo que queda por decidir»). Después faltan las corridas, las
-gráficas, los resultados y la entrada de la app. Con las sustancias apagadas, que es como
+**Estado (2026-12-26): a medias.** Hechos el motor, los tests, la herramienta de medida y los
+pilotos. Fijadas las medidas, el criterio y, tras los pilotos, los años, la longitud de base y la
+mutación (ver «Lo que se decidió tras los pilotos»). Faltan las corridas, las gráficas, los
+resultados y la descripción de la app. Con las sustancias apagadas, que es como
 están por defecto, la primera y la segunda parte dan lo mismo número a número.
 
 Encargo de Juan Luis del 2026-12-25, en el mismo mensaje que la segunda parte:
@@ -995,7 +995,8 @@ verde y azul los nutrientes). Falta la entrada propia en el selector, con su des
 | Pérdida y ganancia en línea recta con el nivel | Claude, revisable | Como la fotosíntesis |
 | El nutriente se suma a la luz y tiene su mismo tope | Claude, revisable | Una sola reserva de energía, sin regla nueva |
 | Las secuencias nuevas, con la regla solo al derecho | Claude, revisable | No caben más con la regla entera (ver arriba) |
-| `costeToxico` y `gananciaNutriente` para las corridas | sin fijar | Depende de la decisión que han dejado abierta los pilotos |
+| 100 años, 75 letras de base y mutación de 0,005 por letra | Juan Luis, 2026-12-26 | Dar tiempo y ocasiones a que aparezcan los códigos, sin tocar las reglas |
+| `costeToxico` = 1 | Claude, revisable | Con menos, las zonas con un tóxico se pueblan sin resistencia (pilotos) |
 | Un control con las sustancias repartidas por igual | Claude, a propuesta de otra sesión | Separa el efecto de que el tablero sea desigual del de tener más capacidades |
 
 ### Pilotos
@@ -1041,24 +1042,20 @@ Lo que dicen:
   reproducción en la segunda parte, pero aquí hay más códigos que encontrar. Y encontrarlos es
   más fácil con el cromosoma largo, lo que se mezcla con lo que se quiere medir.
 
-### Lo que queda por decidir
+### Lo que se decidió tras los pilotos
 
-Con las reglas tal como están, lo que se mediría en 40 años es sobre todo **cuánto se tarda en
-encontrar cada código**, que depende de la longitud por una razón distinta de la del sitio. Para
-separar las dos cosas hay varias salidas (propuestas de Claude; la decisión es de Juan Luis):
+Con las reglas y los tiempos de los pilotos, lo que se mide es sobre todo **cuánto se tarda en
+encontrar cada código**, que depende de la longitud por una razón distinta de la del sitio. Claude
+propuso cuatro salidas: empezar con las capacidades ya puestas en los organismos del arranque (la que
+recomendaba), inmigración, correr más tiempo o más mutación. **Juan Luis decidió el 2026-12-26 no
+tocar las reglas** y dar más ocasiones de encontrar los códigos:
 
-1. **Empezar con las capacidades ya puestas** (opción nueva, apagada por defecto): cada organismo
-   al azar del arranque lleva escritas, en sitios al azar, las secuencias enteras de unas cuantas
-   capacidades elegidas al azar, tantas como quepan. Así todos los códigos están desde el primer
-   día y lo que decide es qué combinaciones aguantan en cada zona. Es la que prueba más
-   directamente la hipótesis del sitio. Recomendada, con coste 1.
-2. **Inmigración**: que sigan cayendo organismos al azar durante toda la simulación. No quita la
-   ventaja del cromosoma largo (por azar lleva más códigos).
-3. **Dejarlo como está y correr mucho más tiempo** (coste 1, 100 años o más). Lo más fiel a las
-   reglas actuales y lo más caro; el resultado mezclaría las dos cosas.
-4. **Más mutación** (0,01 por letra en vez de 0,002). Acelera el hallazgo, pero cambia también
-   cuánto nivel se pierde por mutación en cada generación.
+- **100 años** en vez de 40;
+- **75 letras** como longitud de base, en vez de 51 (caben 4,4 capacidades enteras);
+- **mutación de 0,005** por letra, en vez de 0,002.
 
+El coste del tóxico se queda en 1, que es el único de los probados con el que la resistencia hace
+falta. El arranque sigue siendo al azar.
 
 ### Medidas, fijadas antes de las corridas
 
@@ -1096,28 +1093,42 @@ control uniforme no pase.
 - Con el cromosoma largo (150 y 300): un generalista con las dos resistencias en todo el tablero.
 - En el control uniforme: un solo nicho con cualquier longitud.
 - Con las reglas tal como están y 40 años: las zonas con tóxico, más pobladas cuanto más largo el
-  cromosoma, que es lo contrario de la hipótesis y por otra razón (ver «Lo que queda por decidir»).
+  cromosoma, que es lo contrario de la hipótesis y por otra razón (lo que se tarda en encontrar
+  cada código).
 
-### Corridas previstas (sin lanzar)
+Predicciones para las corridas de 100 años con mutación 0,005 (de Claude, escritas el 2026-12-26
+antes de lanzarlas, pero viendo ya los primeros 40 años de los pilotos de 75 letras):
 
-La base es la de la segunda parte (`$P`, `$PEQ`, `$CAP` y `$COMUN` de su apartado «Corridas»).
+- Con 34 letras, en la mayoría de las semillas solo se puebla el noroeste.
+- Con 51 y 75, en la mayoría se puebla al menos una zona con un tóxico, con especialistas de esa
+  zona; el cuarto con los dos tóxicos, vacío o casi.
+- Con 150 y 300, las zonas con tóxico se pueblan antes, y con el tiempo ganan los que llevan las dos
+  resistencias: menos nichos efectivos y más zonas por nicho que con 75.
+- En el control uniforme, un solo nicho.
 
-Pendientes de la decisión anterior. Con ella tomada, la serie sería, con `--salida
-$R/sustancias-…csv`:
+### Corridas
 
-| Qué | Añadir a `$PEQ $CAP` |
-|---|---|
-| La longitud del cromosoma, con dos tóxicos | `toxicos=2 costeToxico=C longitudCromosoma=N`, con N = 34, 51, 68, 102, 150 y 300 |
-| Control: las mismas sustancias por igual | lo anterior con `repartoSustancias=uniforme`, con N = 51 y 150 |
-| Control: sin ataque ni defensa | la primera con `ataqueCromosoma=no`, con N = 51 y 150 |
-| Dos nutrientes | `nutrientes=2 gananciaNutriente=G longitudCromosoma=N`, con N = 51, 102 y 300 |
-| Tóxicos y nutrientes a la vez | `toxicos=2 nutrientes=2 …`, con N = 102 y 300 |
+La base es la de la segunda parte (`$P`, `$PEQ` y `$CAP` de su apartado «Corridas»), con seis
+semillas (1 a 6), 100 años y la mutación nueva. El resumen de cada semilla es la media de los años
+50 a 100. Como allí, en `bash` y no en `zsh`.
 
-El control sin sustancias es la serie de la segunda parte (`capacidades-LN`). Un piloto de 20
-años con tres semillas tarda de 1 a 5 minutos; una corrida de 40 años con seis, unos 10.
+```
+SUS="mutacionLetra=0.005 toxicos=2 costeToxico=1"
+COMUN="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 100"
+```
 
-**Tests:** `tests/cromosoma-sustancias.test.js` (31). `npm test`: 373 de 373.
+| Nº | Qué | Orden | Salida en `resultados/` |
+|---|---|---|---|
+| 15 | La longitud del cromosoma, con dos tóxicos | `node herramientas/cromosoma-capacidades.mjs $COMUN --salida $R/sustancias-LN.csv $PEQ $CAP $SUS longitudCromosoma=N`, con N = 34, 51, 75, 102, 150 y 300 | `sustancias-LN.txt` y `.csv` |
+| 16 | Control: los mismos tóxicos por igual en todo el tablero | la 15 con `repartoSustancias=uniforme` al final y `sustancias-uniforme-LN.csv` en `--salida`, con N = 75 y 150 | `sustancias-uniforme-LN.txt` y `.csv` |
+| 17 | Control: sin ataque ni defensa | la 15 con `ataqueCromosoma=no` al final y `sustancias-sin-ataque-LN.csv` en `--salida`, con N = 75 y 150 | `sustancias-sin-ataque-LN.txt` y `.csv` |
 
+Los nutrientes, solos y junto con los tóxicos, quedan para después de ver estas: en los pilotos se
+usaban poco. El control sin sustancias es la serie de la segunda parte (`capacidades-LN`), con la
+salvedad de que allí son 40 años y mutación de 0,002.
+
+**Tests:** `tests/cromosoma-sustancias.test.js` (31). `npm test`: 379 de 379, con `main` ya
+fusionado en la rama.
 
 ## Lo que queda para después
 
