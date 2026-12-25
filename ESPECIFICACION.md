@@ -47,13 +47,22 @@ por defecto (ver «Ataque, fotosíntesis y defensa»).
   tiene luz si su distancia a esa columna es menor que `fracción · columnas / 2`.
 - La luz se calcula una vez al día para cada fila.
 
-Dos modos de luz (`modoLuz`):
+Tres modos de luz (`modoLuz`):
 
 - **Todo o nada** (`binaria`): cada ciclo con luz da `ganancia` unidades de energía.
 - **Según la altura del sol** (`elevacion`): cada ciclo da
   `ganancia · (π/2) · máx(0, sen φ · sen δ + cos φ · cos δ · cos h)`, donde `h` es el ángulo
   horario. El factor `π/2` hace que el ecuador en el equinoccio reciba lo mismo al día que
   en el otro modo.
+- **Uniforme, sin día ni noche** (`uniforme`): todas las casillas reciben en cada ciclo
+  `ganancia / 2`, a cualquier hora, en cualquier latitud y en cualquier época del año; al día,
+  lo mismo que el ecuador con luz todo o nada. Es la base de los experimentos 4 y 6.
+
+**Luz que cambia con los años** (`aniosCambioLuz > 0`; vale con cualquier modo y en cualquier
+experimento). La `ganancia` de cada día pasa a ser la del primer ciclo del día `d`, contado desde
+el principio de la simulación: vale `ganancia` hasta el año `inicioCambioLuz`, pasa en línea
+recta a `gananciaFinal` a lo largo de `aniosCambioLuz` años y se queda en ese valor. Con
+`aniosCambioLuz = 0` (por defecto) no cambia.
 
 Con luz todo o nada, **todas las latitudes tienen luz exactamente la mitad del año**; lo que
 cambia con la latitud es cómo se reparte.
@@ -226,9 +235,22 @@ decisiones y quién las tomó, está en la
 - **Fase de arranque** (`poblacionArranque > 0`; vale también sin capacidades): al sembrar y al
   principio de cada día la población se completa con organismos al azar hasta ese número. Acaba
   cuando pasan `diasEstablesArranque` días seguidos sin tener que añadir a nadie.
+- **Cinco opciones más**, apagadas por defecto y combinables (con ellas apagadas, todo sale igual
+  número a número):
+  - `combate = azar`: el atacante saca un número uniforme entre 0 y su ataque, y el atacado otro
+    entre 0 y su defensa; se lo come si el suyo es mayor.
+  - La luz que cambia con los años (ver «La luz»).
+  - `tiposAtaque = dos`: dos ataques, cada uno con su defensa (`ataque2`, `defensa2`). Al
+    resolverse un ataque se sortea el tipo: el 1 con probabilidad `probAtaque1`.
+  - `eleccionAtaque = hereditaria`: esa probabilidad es el gen `preferenciaAtaque1` de cada
+    organismo, que muta con `sigmaProbAtaque1` y rebota en 0 y en 1.
+  - `caracteristicaNeutra = si`: una cifra más, `neutra`, que entra en el reparto de las 100 y no
+    hace nada; sirve de vara de medir para saber si el ataque se selecciona.
+
+  Con más de tres cifras, la mutación elige la pareja entre todas las cifras que haya.
 - Contabilidad: se añaden `muertesDepredacion`, `encuentros`, `perdonados`, `ingresoPresas`,
-  `repuestos` y `energiaRepuestos`; el balance de energía suma `ingresoPresas` y
-  `energiaRepuestos`.
+  `repuestos`, `energiaRepuestos`, `peleasTipo2` y `muertesTipo2`; el balance de energía suma
+  `ingresoPresas` y `energiaRepuestos`.
 
 ## Detalles de implementación que afectan a los resultados
 

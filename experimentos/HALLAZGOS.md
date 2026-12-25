@@ -71,30 +71,43 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
 ## Experimento 6: ataque, fotosíntesis y defensa
 
 Ficha: [06-ataque-fotosintesis-defensa/EXPERIMENTO.md](06-ataque-fotosintesis-defensa/EXPERIMENTO.md).
-Tablero de 64 × 32 salvo que se diga otra cosa, sin estaciones, 6 semillas y 40 años. Van
-numerados aparte (6.1, 6.2…) porque la rama aún no está fusionada con las de los experimentos 4
-y 5.
+Base sin ciclos de luz (ni día y noche, ni estaciones), tablero de 64 × 32 salvo que se diga otra
+cosa, 6 semillas y 40 años. Los hallazgos 6.1-6.8 que había aquí hasta el 2026-12-24 eran de la
+base anterior, con día y noche; están en el apéndice de la ficha, y la comparación de las dos
+bases, en su apartado «La base anterior, con día y noche». Van numerados aparte (6.1, 6.2…).
 
-- **6.1. Ni ciclos ni autodestrucción: paz armada.** En 52 ejecuciones no hay ninguna extinción
-  ni ningún ciclo. El tablero se llena y casi nadie puede comerse a su vecino: menos del
-  0,006 % de las parejas con luz 4.
-- **6.2. Con más luz, menos fotosíntesis y más defensa.** De luz 3 a luz 20 la fotosíntesis
-  media baja de 77 a 32 y la defensa sube de 19 a 55. El ataque queda entre 4 y 12.
-- **6.3. Con poca luz no arranca.** Con la luz de los experimentos 1-3 (2,4) ninguna población
-  se mantiene sola en 40 años.
-- **6.4. La paz tarda décadas y depende del tamaño.** En el tablero de 128 × 64, dos de cuatro
-  semillas siguen a los 40 años con oleadas de depredación sin periodo fijo, y en otra hubo un
-  rebrote tras 14 años sin ninguna muerte por depredación.
-- **6.5. Con más recambio la depredación no se apaga.** Con diez veces más muerte al azar se
-  mantiene entre 8 y 22 muertes por depredación por organismo y año, sin ciclos.
-- **6.6. Si las capacidades son proporcionales a la reserva, hay una carrera de tamaño sin
-  techo.** La reserva media se multiplica por unos 10⁸ en cinco años; sin ataques no crece.
-- **6.7. El umbral de parentesco no llega a un grado concreto.** Con luz 4 la media es 11,5 y el
-  64 % lo tiene entre 8 y 20. Los que no atacan a nadie son el 6 % (sin selección serían el
-  39 %) y los que atacan a sus hermanos o a parientes más cercanos, el 5,2 % (frente al 7,6 %).
-- **6.8. Con parentesco, parte de la paz es porque no se quiere.** Entre el 42 % y el 60 % de
-  los encuentros acaban sin ataque, y las parejas comestibles pasan de menos del 0,006 % a
-  entre el 0,2 % y el 4,9 %.
+- **6.1. Con la luz fija, ni ciclos ni autodestrucción.** En 130 ejecuciones no hay ninguna
+  extinción ni ningún ciclo.
+- **6.2. Paz armada: se selecciona la defensa, no el ataque.** Con el combate determinista el
+  tablero se llena y casi nadie puede comerse a su vecino (menos del 0,03 % de las parejas con
+  luz 3 o más). Con luz 3 y 4 el ataque queda al nivel de una cifra que no sirve para nada
+  (diferencia 0,15 ± 0,17 con luz 4) y la defensa muy por encima (27,1 frente a 5,0): el ataque
+  que queda lo repone la mutación.
+- **6.3. Con mucha luz el ataque sí queda por encima de esa cifra** (1,34 ± 0,33 con luz 10;
+  5,64 ± 1,3 con luz 20). Sin saber aún si es selección de ahora o un resto de los primeros años.
+- **6.4. Con más luz, menos fotosíntesis y más defensa.** De luz 3 a luz 20 la fotosíntesis
+  media baja de 75,6 a 32,8 y la defensa sube de 20,0 a 54,8.
+- **6.5. Arrancar exige más luz que mantenerse.** Con luz 2,4 no arranca desde el azar; con la
+  luz bajando, una población ya formada sigue llena a 2,43 y se extingue a 2,00-2,03, cuando ni
+  un organismo con toda la fotosíntesis cubre ya sus gastos.
+- **6.6. El reparto va por detrás de la luz y depende de la historia.** Al subir la luz de 3 a
+  20, el reparto cambia a saltos, con brotes de depredación, y se queda atrás: diez años
+  después de llegar a 20, fotosíntesis 43,8, frente a 32,8 con luz 20 desde el principio.
+- **6.7. Con el combate al azar no hay paz, pero sí equilibrio, y el ataque se selecciona**
+  (1,18 ± 0,013 por encima de la cifra sin efecto), aunque queda más bajo que con el combate
+  determinista: la selección, mucho más fuerte, baja todas las cifras inútiles.
+- **6.8. Con dos tipos de ataque, las dos defensas quedan iguales** aunque un ataque se use el
+  doble que el otro, y defenderse de dos cuesta fotosíntesis (de 63,8 a 57,1 con luz 4).
+- **6.9. Sin día y noche, la paz no depende del tamaño ni del recambio.** En el tablero de
+  128 × 64 la depredación se apaga en 3-5 años; con diez veces más muerte al azar crece en
+  proporción, pero sigue siendo poca. Con día y noche duraba mucho más en los dos casos.
+- **6.10. Si las capacidades son proporcionales a la reserva, hay una carrera de tamaño sin
+  techo.** La reserva media llega a entre 6 · 10⁹ y 1,4 · 10¹² en cinco años; sin ataques, a
+  unos cientos.
+- **6.11. El umbral de parentesco no llega a un grado concreto, y parte de la paz es porque no
+  se quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4,
+  frente a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por
+  parentesco. El umbral medio no es robusto: con día y noche salía al revés según la luz.
 
 ## Sobre el propio simulador
 
@@ -122,8 +135,10 @@ y 5.
   hallazgo 12, que por ahora se apoya en el reparto por latitud.
 - **¿Qué pasa con la luz según la altura del sol**, con otros costes o con otro tamaño de
   día? Todo lo anterior es con los parámetros por defecto.
-- **¿Por qué queda ataque en la paz armada del experimento 6?** ¿Selección o deriva lenta desde
-  la siembra? Falta un gen testigo o empezar con todos como plantas puras.
+- **¿Por qué, en el experimento 6 con mucha luz, el ataque queda por encima de la cifra sin
+  efecto?** ¿Selección de ahora o un resto de los primeros años que se borra despacio? Con poca
+  luz ya se sabe que es solo mutación (hallazgo 6.2).
+- **¿Por qué, en el experimento 6, la depredación duraba tanto más con día y noche?**
 - **¿Es definitiva la paz armada?** A los 40 años la evolución sigue; no se ha mirado a 200 ni
   a 1 000 años.
 - **¿Qué freno necesita la variante de capacidades proporcionales** para no acabar en una

@@ -514,6 +514,8 @@ if (!isMainThread) {
     anchos = cols.map((_, k) => (k === 0 ? 13 : 8));
     console.log(fila(cols, anchos));
     const ancho = (anios * diasPorAnio) / TRAMOS_EVOLUCION;
+    // La población, redondeada a la unidad: con tres cifras significativas un tablero lleno de 2 048 salía 2050.
+    const entero = (v) => (Number.isFinite(v) ? String(Math.round(v)) : '—');
     for (let k = 0; k < TRAMOS_EVOLUCION; k++) {
       const desde = k * ancho, hasta = (k + 1) * ancho;
       const porSemilla = resultados.map((r) => r.ms.filter((m) => m.dia > desde && m.dia <= hasta && m.N > 0)).filter((v) => v.length > 0);
@@ -523,7 +525,7 @@ if (!isMainThread) {
         return orgDias > 0 ? (v.reduce((a, m) => a + m.muertesDepredacion, 0) / orgDias) * diasPorAnio : NaN;
       }));
       const todas = resultados.flatMap((r) => r.ms.filter((m) => m.dia > desde && m.dia <= hasta));
-      console.log(fila([`${f(desde / diasPorAnio)}–${f(hasta / diasPorAnio)}`, f(media(todas.map((m) => m.luz))), porSemilla.length, f(med((m) => m.N)),
+      console.log(fila([`${f(desde / diasPorAnio)}–${f(hasta / diasPorAnio)}`, f(media(todas.map((m) => m.luz))), porSemilla.length, entero(med((m) => m.N)),
         f(med((m) => m.mediaA)), ...(dosTipos ? [f(med((m) => m.mediaA2))] : []), ...(conNeutra ? [f(med((m) => m.mediaNe))] : []),
         f(med((m) => m.mediaF)), f(med((m) => m.mediaD)), ...(dosTipos ? [f(med((m) => m.mediaD2))] : []), f(dep)], anchos));
     }
