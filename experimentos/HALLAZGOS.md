@@ -179,7 +179,7 @@ que se diga otra cosa. Las cifras son medianas.
 - **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con seis secuencias
   sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
 
-**Segunda parte** (en la rama `experimento-8`, sin fusionar en `main`). Del mismo cromosoma se
+**Segunda parte.** Del mismo cromosoma se
 leen además el ataque, la defensa, la movilidad y la reproducción, cada una con su secuencia de
 17 letras. Ninguna cuesta energía: lo que cuesta es el sitio. Se cambia la longitud del cromosoma
 (34, 51, 68, 102, 150 y 300 letras; en 34 caben dos capacidades enteras y en 102, todas).

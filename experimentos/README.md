@@ -24,7 +24,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 | **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
 | **4. Pluricelularidad** | | *ninguno todavía* | | |
 | **5. Orden a partir del caos** | 8 | [Cromosoma circular](08-cromosoma-circular/EXPERIMENTO.md) | Si se siembran cromosomas al azar, ¿se enciende la vida sola? | sin etiqueta; está en `main` |
-| | 8, segunda parte (es de la característica 1, biodiversidad) | [Varias capacidades en el cromosoma](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) | Si las capacidades compiten por el sitio del cromosoma, ¿salen formas de vida distintas? | sin etiqueta; rama `experimento-8` |
+| | 8, segunda parte (es de la característica 1, biodiversidad) | [Varias capacidades en el cromosoma](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) | Si las capacidades compiten por el sitio del cromosoma, ¿salen formas de vida distintas? | sin etiqueta; está en `main` |
 | **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
 | **7. Reproducción sexual** | | *ninguno todavía* | | |
 | **8. Ritmo de la evolución** | | *ninguno todavía* | | |

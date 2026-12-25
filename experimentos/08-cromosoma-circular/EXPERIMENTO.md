@@ -8,8 +8,8 @@ parte, la 1, biodiversidad.
 anteriores dan lo mismo, número a número. Está en `main` desde el 2026-12-25.
 
 **La [segunda parte](#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma)** (ataque,
-defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha en la rama
-`experimento-8`, sin fusionar en `main`.
+defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en `main` desde el
+2026-12-25, con su propia entrada en el selector de la app.
 
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
@@ -470,8 +470,8 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
 
 **Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-25): hecho, en la rama `experimento-8` y sin fusionar en `main`.** Motor, tests,
-herramienta de medida, gráficas, descripción de la app y resultados. Con las tres opciones nuevas
+**Estado (2026-12-25): hecho y en `main`.** Motor, tests, herramienta de medida, gráficas,
+entrada propia en el selector de la app, con su descripción, y resultados. Con las tres opciones nuevas
 apagadas, que es como están por defecto, la primera parte da lo mismo número a número.
 
 **En una frase:** las capacidades compiten por el sitio, pero esa competencia no da formas de vida
@@ -590,10 +590,13 @@ uno de 102, las 6 (contando la que no hace nada); en los de 150 y 300 sobra siti
 parte de lo que salga se debe a que unos se comen a otros. La 13 usa la base tal cual (128 × 64,
 arranque de 500).
 
-**En la app:** selector «Experimento» → «8 · Cromosoma circular» y, en el grupo «Cromosoma
-circular» del panel, poner en «Sí» las tres capacidades, cambiar «Letras del cromosoma» y, en
-«Mortalidad», poner 0,000035. Con el mapa en color RGB, el rojo es el ataque, el verde la
-fotosíntesis y el azul la defensa.
+**En la app:** selector «Experimento» → «8 · Segunda parte: capacidades que compiten por el
+cromosoma». Carga `capacidades/parametros.json`: la base de esta parte con el tablero de 64 × 32,
+51 letras y la semilla 1, que es la simulación de la gráfica de más abajo (en paz hasta el año 12
+y «todos contra todos» hasta el 38). La longitud se cambia en «Letras del cromosoma», en el grupo
+«Cromosoma circular» del panel. Con el mapa en color RGB, el rojo es el ataque, el verde la
+fotosíntesis y el azul la defensa. La descripción que enseña la app es
+`capacidades/descripcion.html`.
 
 ### Medidas, fijadas antes de mirar los resultados
 

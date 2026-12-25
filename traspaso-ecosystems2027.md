@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-25 (segunda parte del experimento 8 hecha y commiteada en su rama, sin fusionar; `testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado; montado el reparto EXP con los ocho experimentos siguientes; experimento 8 fusionado en `main` y subido) · Sesiones previas: al menos 10
+Actualizado: 2026-12-25 (segunda parte del experimento 8 hecha, en `main` y subida; `testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado; montado el reparto EXP con los ocho experimentos siguientes; experimento 8 fusionado en `main` y subido) · Sesiones previas: al menos 10
 
 ## Objetivo
 
@@ -106,8 +106,10 @@ Lo demás del 2026-12-24:
    - Lo que queda de la nota, por orden, está en «Lo que queda para después» de la ficha:
      movimiento y las cuatro lecturas del cromosoma; ataque y defensa por niveles; duplicación
      de genes; discapacidades; envejecimiento; ataque y defensa por secuencias; sexo.
-   - **Segunda parte (2026-12-25), commiteada en la rama `experimento-8`** (a petición de Juan
-     Luis, con los CSV de resultados), **sin fusionar en `main` y sin subir**. Encargo
+   - **Segunda parte (2026-12-25), fusionada en `main` y subida** (a petición de Juan Luis, con
+     los CSV de resultados). Antes se trajo `origin/main` a la rama (`ae2a7e9`, sin conflictos).
+     Tiene entrada propia en el selector de la app («8 · Segunda parte: capacidades que compiten
+     por el cromosoma», subcarpeta `capacidades/` con sus parámetros y su descripción). Encargo
      suyo: añadir al cromosoma ataque, defensa, movilidad y reproducción, y comprobar si la
      competencia de las capacidades por el sitio del cromosoma da biodiversidad.
      - Hecho y comprobado: motor (`js/motor/cromosoma.js` y enganches en `ciclo.js`, `mundo.js`,
@@ -122,11 +124,9 @@ Lo demás del 2026-12-24:
        a 37 con 300), pero no sale biodiversidad: con poco sitio todos renuncian a lo mismo
        (defensa y reproducción) y todos viven de la luz. Hay más tipos con el cromosoma largo, al
        revés de la hipótesis. Detalle en «Segunda parte» de la ficha.
-     - Pendiente de Juan Luis: (1) fusionar en `main` y subir; (2) si quiere una entrada propia
-       en el selector de la app para probar estas reglas en la web publicada (ahora hay que
-       encender tres opciones a mano en el experimento 8); (3) el siguiente paso que propone la
-       ficha: un biotopo que no sea igual en todas partes (sustancias tóxicas y nutrientes), que
-       él ya había dejado «para más adelante».
+     - Siguiente, aprobado por Juan Luis el 2026-12-25: un biotopo que no sea igual en todas
+       partes (sustancias tóxicas y nutrientes repartidos de forma desigual), para ver si así la
+       competencia por el sitio da formas de vida distintas.
      - Los 11 CSV de resultados (`resultados/capacidades-*.csv`, 8,7 MB) están en el commit por
        decisión suya del 2026-12-25.
 
