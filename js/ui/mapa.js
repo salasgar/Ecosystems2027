@@ -59,6 +59,9 @@ export class Mapa {
     this.m = 0;
     this.imagen = null;
     this.tablas = new Map();
+    // Color de cada casilla cuando está vacía y es de día (tres números por casilla), o null
+    // para el de siempre. Lo pone la app cuando el tablero no es igual en todas partes.
+    this.fondo = null;
   }
 
   /** Ajusta el lienzo a un tablero de n columnas por m filas. */
@@ -127,6 +130,7 @@ export class Mapa {
         let r, g, b;
         if (v !== v) {
           [r, g, b] = dia ? VACIO_DIA : VACIO_NOCHE;
+          if (dia && this.fondo !== null) { r = this.fondo[3 * k]; g = this.fondo[3 * k + 1]; b = this.fondo[3 * k + 2]; }
         } else {
           let nivel = categorias
             ? Math.round(v)

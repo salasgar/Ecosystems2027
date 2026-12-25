@@ -31,6 +31,14 @@
 //                 reproducción solo intenta criar, en cada ciclo, con una
 //                 probabilidad que va de `probCriaSinCodigo` (nivel 0) a 1
 //                 (nivel 14). Apagada, lo intenta siempre, como hasta ahora.
+// Y otras cuatro para un tablero que no es igual en todas partes (apagadas con
+// `toxicos` = 0 y `nutrientes` = 0, que es como están por defecto):
+//   resistencia al tóxico 1 y al 2 (`toxicos`)   el tóxico 1 está en la mitad
+//                 este del tablero y el 2, en la mitad sur. Estar en una casilla
+//                 con un tóxico cuesta `costeToxico` · (1 − nivel / 14) por ciclo.
+//   absorción del nutriente 1 y del 2 (`nutrientes`)   el nutriente 1 está en la
+//                 mitad oeste y el 2, en la mitad norte. Estar en una casilla con
+//                 un nutriente da `gananciaNutriente` · nivel / 14 por ciclo.
 // Todas tienen las mismas letras que la fotosíntesis en otro orden. Ninguna
 // cuesta energía por tenerla: lo que cuesta es el sitio que ocupa en el cromosoma.
 //
@@ -118,10 +126,13 @@ function contiene(secuencia, codigo) {
  * Capacidades que se leen del cromosoma, en el orden de la tabla del código. Las
  * dos primeras están siempre; las otras, según los parámetros (ver `activas`).
  */
-export const CAPACIDADES_CROMOSOMA = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion'];
+export const CAPACIDADES_CROMOSOMA = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion',
+  'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
 // Las que se añaden a las dos de siempre. Su secuencia se sortea después de las otras
 // dos y con un generador propio de cada una, así que añadirlas no cambia las de antes.
-const EXTRAS = ['ataque', 'defensa', 'movilidad', 'reproduccion'];
+const EXTRAS = ['ataque', 'defensa', 'movilidad', 'reproduccion', 'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
+/** Cuántas sustancias de cada clase puede haber como mucho. */
+export const MAX_SUSTANCIAS = 2;
 const BARAJAS_EXTRA = 200; // intentos de barajar las letras de la fotosíntesis antes de sortear la secuencia
 
 /** Capacidades del cromosoma que están encendidas con los parámetros `p`, en el orden de la tabla. */
@@ -130,7 +141,54 @@ export function activas(p) {
   if (p.ataqueCromosoma === 'si') lista.push('ataque', 'defensa');
   if (p.movilidadCromosoma === 'si') lista.push('movilidad');
   if (p.reproduccionCromosoma === 'si') lista.push('reproduccion');
+  for (let k = 1; k <= p.toxicos; k++) lista.push(`toxico${k}`);
+  for (let k = 1; k <= p.nutrientes; k++) lista.push(`nutriente${k}`);
   return lista;
+}
+
+/**
+ * Qué sustancias hay en la casilla de la fila `f` y la columna `c` de un tablero
+ * de `m` filas y `n` columnas: { toxico1, toxico2, nutriente1, nutriente2 }, cada
+ * una cantidad: 1 si está entera, 0 si no está. Con `repartoSustancias` =
+ * «uniforme» (el control) todas las casillas tienen 0,5 de cada una. Con «zonas»,
+ * el tóxico 1 ocupa la mitad este
+ * (columnas de n/2 en adelante) y el 2, la mitad sur (filas de m/2 en adelante);
+ * el nutriente 1, la mitad oeste, y el 2, la mitad norte. Así, con dos sustancias
+ * de una clase el tablero queda en cuatro cuartos: sin ninguna, con la 1, con la
+ * 2 y con las dos.
+ */
+export function sustanciasEn(p, f, c, n, m) {
+  if (p.repartoSustancias === 'uniforme') {
+    return {
+      toxico1: p.toxicos >= 1 ? 0.5 : 0,
+      toxico2: p.toxicos >= 2 ? 0.5 : 0,
+      nutriente1: p.nutrientes >= 1 ? 0.5 : 0,
+      nutriente2: p.nutrientes >= 2 ? 0.5 : 0,
+    };
+  }
+  const este = c >= n / 2;
+  const sur = f >= m / 2;
+  return {
+    toxico1: p.toxicos >= 1 && este ? 1 : 0,
+    toxico2: p.toxicos >= 2 && sur ? 1 : 0,
+    nutriente1: p.nutrientes >= 1 && !este ? 1 : 0,
+    nutriente2: p.nutrientes >= 2 && !sur ? 1 : 0,
+  };
+}
+
+/**
+ * Energía que gana o pierde en un ciclo un organismo con esos niveles (los de
+ * `nivelesDe`) en una casilla con esas sustancias (lo que da `sustanciasEn`):
+ * luz más nutrientes, menos el gasto de seguir vivo y menos los tóxicos. No
+ * cuenta lo que gane cazando ni lo que deje de ganar con la reserva llena: dice
+ * solo si ese organismo podría vivir en esa casilla sin comerse a nadie.
+ */
+export function balanceEn(p, niveles, capacidad, hay) {
+  const nivel = (c) => (niveles[c] ?? 0) / NIVEL_MAXIMO;
+  return (p.ganancia / 2) * nivel('fotosintesis')
+    + p.gananciaNutriente * (hay.nutriente1 * nivel('nutriente1') + hay.nutriente2 * nivel('nutriente2'))
+    - p.mantenimiento - p.costeCapacidad * capacidad
+    - p.costeToxico * (hay.toxico1 * (1 - nivel('toxico1')) + hay.toxico2 * (1 - nivel('toxico2')));
 }
 
 /** Si `una` y `otra` (17 letras cada una) pueden convivir: ningún código aparece dentro de la otra secuencia. */
@@ -138,14 +196,37 @@ function compatibles(una, otra) {
   return !contiene(una, otra.subarray(0, LARGO_CODIGO)) && !contiene(otra, una.subarray(0, LARGO_CODIGO));
 }
 
+/** Si `codigo` (4 letras) aparece en algún lugar de `secuencia`, leída solo al derecho. */
+function contieneAlDerecho(secuencia, codigo) {
+  for (let i = 0; i + codigo.length <= secuencia.length; i++) {
+    let igual = true;
+    for (let j = 0; j < codigo.length && igual; j++) if (secuencia[i + j] !== codigo[j]) igual = false;
+    if (igual) return true;
+  }
+  return false;
+}
+
+/** Como `compatibles`, pero mirando las secuencias solo al derecho, que es como las lee el motor. */
+function compatiblesAlDerecho(una, otra) {
+  return !contieneAlDerecho(una, otra.subarray(0, LARGO_CODIGO)) && !contieneAlDerecho(otra, una.subarray(0, LARGO_CODIGO));
+}
+
+// Desde esta posición de EXTRAS (las capacidades de las sustancias), si barajando no
+// sale una secuencia que cumpla la regla entera, vale una que la cumpla al derecho.
+// Con las letras de la nota hay 24 códigos posibles y cada capacidad gasta el suyo y
+// su inverso: con la regla entera solo cabe una capacidad más después de las seis.
+const PRIMERA_AL_DERECHO = 4;
+
 /**
  * Secuencia de la capacidad número `indice` de EXTRAS para la tabla `clave`. Son
  * las letras de la fotosíntesis barajadas (las 4 del código entre sí y las 13 del
  * nivel entre sí), de modo que ningún código aparezca dentro de otra secuencia de
  * la tabla, ni al derecho ni al revés: así todas son igual de probables por azar
  * y tener una no da ni quita otra. Si barajando no sale (un código con letras
- * repetidas tiene pocas ordenaciones), se sortea letra a letra, con las
- * frecuencias de las letras. Usa un generador propio.
+ * repetidas tiene pocas ordenaciones), las capacidades de las sustancias prueban
+ * otras tantas barajas exigiendo la regla solo al derecho, que es como lee el
+ * motor. Y si tampoco, se sortea letra a letra, con las frecuencias de las
+ * letras. Usa un generador propio.
  */
 function secuenciaExtra(clave, indice, foto, anteriores) {
   const est = crearAzar((Math.imul(clave ^ 0x0c0d160, 0x9e3779b1) + 0x7f4a7c15 * (indice + 1)) >>> 0);
@@ -162,6 +243,15 @@ function secuenciaExtra(clave, indice, foto, anteriores) {
     barajar(v, 0, LARGO_CODIGO);
     barajar(v, LARGO_CODIGO, total);
     if (vale(v)) return v;
+  }
+  if (indice >= PRIMERA_AL_DERECHO) {
+    const valeAlDerecho = (v) => anteriores.every((otra) => compatiblesAlDerecho(v, otra));
+    for (let intento = 0; intento < BARAJAS_EXTRA; intento++) {
+      const v = foto.slice();
+      barajar(v, 0, LARGO_CODIGO);
+      barajar(v, LARGO_CODIGO, total);
+      if (valeAlDerecho(v)) return v;
+    }
   }
   for (;;) {
     const v = new Uint8Array(total);
@@ -325,6 +415,65 @@ export function prepararCromosomas(mundo) {
     mundo.cria = new Float64Array(mundo.capacidad);       // cifra (0 a 100) de la capacidad de reproducirse
     mundo.umbralCria = new Float64Array(mundo.capacidad); // derivado: su probabilidad de intentarlo en un ciclo, por 2^32
   }
+  // Sustancias repartidas por el tablero. De cada clase que esté encendida se
+  // reservan siempre los dos sitios: el de la sustancia que falte se queda a cero.
+  const casillas = mundo.n * mundo.m;
+  if (p.toxicos > 0) {
+    mundo.campoToxico1 = new Float64Array(casillas);  // lo que cuesta por ciclo estar en la casilla sin resistencia
+    mundo.campoToxico2 = new Float64Array(casillas);
+    mundo.sinResistencia1 = new Float64Array(mundo.capacidad); // de cada organismo: 1 − nivel / 14
+    mundo.sinResistencia2 = new Float64Array(mundo.capacidad);
+  }
+  if (p.nutrientes > 0) {
+    mundo.campoNutriente1 = new Float64Array(casillas); // lo que da por ciclo estar en la casilla con el nivel 14
+    mundo.campoNutriente2 = new Float64Array(casillas);
+    mundo.absorcion1 = new Float64Array(mundo.capacidad);      // de cada organismo: nivel / 14
+    mundo.absorcion2 = new Float64Array(mundo.capacidad);
+  }
+  if (p.toxicos > 0 || p.nutrientes > 0) {
+    for (let f = 0; f < mundo.m; f++) {
+      for (let c = 0; c < mundo.n; c++) {
+        const hay = sustanciasEn(p, f, c, mundo.n, mundo.m);
+        const casilla = f * mundo.n + c;
+        if (hay.toxico1) mundo.campoToxico1[casilla] = hay.toxico1 * p.costeToxico;
+        if (hay.toxico2) mundo.campoToxico2[casilla] = hay.toxico2 * p.costeToxico;
+        if (hay.nutriente1) mundo.campoNutriente1[casilla] = hay.nutriente1 * p.gananciaNutriente;
+        if (hay.nutriente2) mundo.campoNutriente2[casilla] = hay.nutriente2 * p.gananciaNutriente;
+      }
+    }
+  }
+}
+
+/**
+ * Lee del cromosoma del organismo `i` lo que tiene que ver con las sustancias: lo
+ * que le falta de resistencia a cada tóxico y lo que absorbe de cada nutriente.
+ * De una sustancia que no está encendida no se lee nada (su campo es todo ceros).
+ */
+function leerSustancias(mundo, i) {
+  const L = mundo.largoCromosoma;
+  const tabla = mundo.tablaCodigo;
+  const crom = mundo.cromosoma;
+  const p = mundo.p;
+  if (mundo.sinResistencia1 !== null) {
+    mundo.sinResistencia1[i] = 1 - nivelDe(crom, i * L, L, tabla.toxico1) / NIVEL_MAXIMO;
+    mundo.sinResistencia2[i] = p.toxicos >= 2 ? 1 - nivelDe(crom, i * L, L, tabla.toxico2) / NIVEL_MAXIMO : 1;
+  }
+  if (mundo.absorcion1 !== null) {
+    mundo.absorcion1[i] = nivelDe(crom, i * L, L, tabla.nutriente1) / NIVEL_MAXIMO;
+    mundo.absorcion2[i] = p.nutrientes >= 2 ? nivelDe(crom, i * L, L, tabla.nutriente2) / NIVEL_MAXIMO : 0;
+  }
+}
+
+/** Copia del organismo `u` al `h` lo que tiene que ver con las sustancias. */
+function copiarSustancias(mundo, h, u) {
+  if (mundo.sinResistencia1 !== null) {
+    mundo.sinResistencia1[h] = mundo.sinResistencia1[u];
+    mundo.sinResistencia2[h] = mundo.sinResistencia2[u];
+  }
+  if (mundo.absorcion1 !== null) {
+    mundo.absorcion1[h] = mundo.absorcion1[u];
+    mundo.absorcion2[h] = mundo.absorcion2[u];
+  }
 }
 
 /**
@@ -376,19 +525,24 @@ export function leerCromosoma(mundo, i) {
     mundo.cria[i] = cifra;
     mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
   }
+  leerSustancias(mundo, i);
 }
 
 /**
  * Vuelve a calcular lo que se deriva del cromosoma y no se guarda con el estado
- * (la capacidad de reproducirse). Se llama al reconstruir un mundo guardado.
+ * (la capacidad de reproducirse, las resistencias y las absorciones). Se llama al
+ * reconstruir un mundo guardado.
  */
 export function rederivarCromosomas(mundo) {
-  if (mundo.cria === null) return;
+  if (mundo.cromosoma === null) return;
   const L = mundo.largoCromosoma;
   for (let i = 0; i < mundo.N; i++) {
-    const cifra = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.reproduccion);
-    mundo.cria[i] = cifra;
-    mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
+    if (mundo.cria !== null) {
+      const cifra = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.reproduccion);
+      mundo.cria[i] = cifra;
+      mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
+    }
+    leerSustancias(mundo, i);
   }
 }
 
@@ -413,6 +567,15 @@ export function fallosDeCromosoma(mundo, i) {
   if (mundo.cria !== null) {
     comparar('capacidad de reproducirse', mundo.cria[i], cifra('reproduccion'));
     comparar('probabilidad de criar', mundo.umbralCria[i], probabilidadDeCria(mundo.p, cifra('reproduccion')) * DOS32);
+  }
+  const nivel = (nombre) => nivelDe(mundo.cromosoma, i * L, L, tabla[nombre]);
+  if (mundo.sinResistencia1 !== null) {
+    comparar('falta de resistencia al tóxico 1', mundo.sinResistencia1[i], 1 - nivel('toxico1') / NIVEL_MAXIMO);
+    comparar('falta de resistencia al tóxico 2', mundo.sinResistencia2[i], mundo.p.toxicos >= 2 ? 1 - nivel('toxico2') / NIVEL_MAXIMO : 1);
+  }
+  if (mundo.absorcion1 !== null) {
+    comparar('absorción del nutriente 1', mundo.absorcion1[i], nivel('nutriente1') / NIVEL_MAXIMO);
+    comparar('absorción del nutriente 2', mundo.absorcion2[i], mundo.p.nutrientes >= 2 ? nivel('nutriente2') / NIVEL_MAXIMO : 0);
   }
   return fallos;
 }
@@ -494,6 +657,7 @@ export function nacerConCromosoma(mundo, i, j, est) {
       mundo.cria[j] = mundo.cria[i];
       mundo.umbralCria[j] = mundo.umbralCria[i];
     }
+    copiarSustancias(mundo, j, i);
   }
   // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades.
   mundo.parentesco[j] = mundo.parentesco[i];
@@ -526,6 +690,7 @@ export function moverCromosoma(mundo, h, u) {
     mundo.cria[h] = mundo.cria[u];
     mundo.umbralCria[h] = mundo.umbralCria[u];
   }
+  copiarSustancias(mundo, h, u);
 }
 
 /** Cromosoma del organismo `i`, como texto. */
@@ -553,6 +718,14 @@ export function nivelesDe(mundo, i) {
   }
   if (mundo.cromMovilidad) niveles.movilidad = cifraMovilidad(mundo, i) / CIFRA_POR_NIVEL;
   if (mundo.cria !== null) niveles.reproduccion = mundo.cria[i] / CIFRA_POR_NIVEL;
+  if (mundo.sinResistencia1 !== null) {
+    niveles.toxico1 = Math.round((1 - mundo.sinResistencia1[i]) * NIVEL_MAXIMO);
+    if (mundo.p.toxicos >= 2) niveles.toxico2 = Math.round((1 - mundo.sinResistencia2[i]) * NIVEL_MAXIMO);
+  }
+  if (mundo.absorcion1 !== null) {
+    niveles.nutriente1 = Math.round(mundo.absorcion1[i] * NIVEL_MAXIMO);
+    if (mundo.p.nutrientes >= 2) niveles.nutriente2 = Math.round(mundo.absorcion2[i] * NIVEL_MAXIMO);
+  }
   return niveles;
 }
 

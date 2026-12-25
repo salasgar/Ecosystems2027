@@ -23,6 +23,23 @@
 //   brote      muestra en la que al menos la cuarta parte de las muertes desde la
 //              muestra anterior han sido por depredación.
 //
+// Con sustancias repartidas por el tablero (tercera parte: `toxicos` o `nutrientes`
+// mayores que 0) mide además, por zonas:
+//   zona       cada uno de los cuatro cuartos del tablero (noroeste, noreste,
+//              suroeste y sureste), con las sustancias que tiene.
+//   clase      qué capacidades de sustancias tiene un organismo (nivel mayor que 0):
+//              «1» y «2» por las resistencias a los tóxicos, «a» y «b» por las
+//              absorciones de los nutrientes, o una raya.
+//   ajustado   organismo cuya clase es justo la de las sustancias de su casilla;
+//              «le falta» si no tiene alguna de las de su casilla; «le sobra» si
+//              tiene las de su casilla y alguna más.
+//   nicho      las zonas en las que un organismo ganaría energía sin cazar (luz más
+//              nutrientes, menos el gasto de seguir vivo y menos los tóxicos). Los
+//              grupos no se fijan de antemano: salen de esa cuenta. «En su nicho»:
+//              la zona en la que está es una de ellas.
+//   distancia entre zonas / dentro   distancia genética media entre dos organismos
+//              de zonas distintas, dividida por la de dos de la misma zona.
+//
 // Por la salida de errores va el seguimiento (una línea por semilla y año); por la
 // estándar, el informe final. Misma semilla y mismos parámetros dan el mismo
 // informe: todo se ordena por semilla y nada depende del reloj.
@@ -37,7 +54,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { crearAzar, entero32 } from '../js/motor/azar.js';
 import {
   activas, nivelesDe, nivelViable, tablaDeCodigo, textoDeLetras, probabilidadDelCodigo, distanciaGenetica, distanciaAlAzar,
-  LARGO_CODIGO, NIVEL_MAXIMO,
+  sustanciasEn, balanceEn, LARGO_CODIGO, NIVEL_MAXIMO,
 } from '../js/motor/cromosoma.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
 
@@ -56,8 +73,17 @@ const DOS32 = 4294967296;
 const NOMBRES = {
   fotosintesis: 'fotosíntesis', neutra: 'sin efecto', ataque: 'ataque', defensa: 'defensa',
   movilidad: 'movilidad', reproduccion: 'reproducción',
+  toxico1: 'resistencia 1', toxico2: 'resistencia 2', nutriente1: 'absorción 1', nutriente2: 'absorción 2',
 };
-const LETRA = { fotosintesis: 'F', ataque: 'A', defensa: 'D', movilidad: 'M', reproduccion: 'R' };
+const LETRA = {
+  fotosintesis: 'F', ataque: 'A', defensa: 'D', movilidad: 'M', reproduccion: 'R',
+  toxico1: '1', toxico2: '2', nutriente1: 'a', nutriente2: 'b',
+};
+// Las capacidades de las sustancias, con el nombre corto de cada sustancia.
+const SUSTANCIAS = { toxico1: 'T1', toxico2: 'T2', nutriente1: 'N1', nutriente2: 'N2' };
+const ZONAS = ['noroeste', 'noreste', 'suroeste', 'sureste'];
+const SIGLAS = ['NO', 'NE', 'SO', 'SE'];
+const CLASES_FINALES = 4;      // clases que se listan
 const media = (v) => {
   const w = v.filter(Number.isFinite);
   return w.length ? w.reduce((a, b) => a + b, 0) / w.length : NaN;
@@ -81,6 +107,20 @@ const errorTipico = (v) => {
  */
 function medir(mundo, azar, caps) {
   const N = mundo.N;
+  // Sustancias: capacidades que tienen que ver con ellas y zona de cada organismo.
+  const deSustancias = caps.filter((c) => c in SUSTANCIAS);
+  const porZona = deSustancias.length > 0 ? ZONAS.map(() => ({ n: 0, suma: Object.fromEntries(caps.map((c) => [c, 0])), lista: [] })) : null;
+  const clases = new Map();
+  const nichos = new Map();
+  // Las sustancias de cada zona (las de una casilla suya cualquiera: una esquina).
+  const hayEnZona = porZona !== null
+    ? ZONAS.map((_, z) => sustanciasEn(mundo.p, z >= 2 ? mundo.m - 1 : 0, z % 2 === 1 ? mundo.n - 1 : 0, mundo.n, mundo.m)) : null;
+  let enSuNicho = 0;
+  let anchoNicho = 0;
+  let ajustados = 0;
+  let faltos = 0;
+  let sobrados = 0;
+  let generalistas = 0;
   const suma = Object.fromEntries(caps.map((c) => [c, 0]));
   const con = Object.fromEntries(caps.map((c) => [c, 0]));
   const maximo = Object.fromEntries(caps.map((c) => [c, 0]));
@@ -111,6 +151,88 @@ function medir(mundo, azar, caps) {
     if (cubre && ataca) mixtos++;
     else if (cubre) plantas++;
     else if (ataca) cazadores++;
+    if (porZona !== null) {
+      const fila = mundo.fila[i];
+      const col = mundo.col[i];
+      const z = (col >= mundo.n / 2 ? 1 : 0) + (fila >= mundo.m / 2 ? 2 : 0);
+      const zona = porZona[z];
+      let nicho = '';
+      for (let k = 0; k < 4; k++) {
+        if (balanceEn(mundo.p, niveles, mundo.cap[i], hayEnZona[k]) > 0) {
+          nicho += (nicho ? '+' : '') + SIGLAS[k];
+          anchoNicho++;
+          if (k === z) enSuNicho++;
+        }
+      }
+      if (nicho === '') nicho = 'ninguna';
+      nichos.set(nicho, (nichos.get(nicho) ?? 0) + 1);
+      zona.n++;
+      zona.lista.push(i);
+      for (const c of caps) zona.suma[c] += niveles[c];
+      const hay = sustanciasEn(mundo.p, fila, col, mundo.n, mundo.m);
+      let clase = '';
+      let falta = false;
+      let sobra = false;
+      let todas = true;
+      for (const c of deSustancias) {
+        const tiene = niveles[c] > 0;
+        clase += tiene ? LETRA[c] : '-';
+        if (hay[c] && !tiene) falta = true;
+        if (!hay[c] && tiene) sobra = true;
+        if (!tiene) todas = false;
+      }
+      clases.set(clase, (clases.get(clase) ?? 0) + 1);
+      if (falta) faltos++;
+      else if (sobra) sobrados++;
+      else ajustados++;
+      if (todas) generalistas++;
+    }
+  }
+  // Clases de sustancias: número efectivo y si conviven dos o más.
+  let simpsonClases = 0;
+  let clasesConviven = 0;
+  for (const cuenta of clases.values()) {
+    const fr = cuenta / N;
+    simpsonClases += fr * fr;
+    if (fr >= TIPO_CONVIVE) clasesConviven++;
+  }
+  let simpsonNichos = 0;
+  let nichosConviven = 0;
+  for (const cuenta of nichos.values()) {
+    const fr = cuenta / N;
+    simpsonNichos += fr * fr;
+    if (fr >= TIPO_CONVIVE) nichosConviven++;
+  }
+  // Distancia genética entre dos organismos de la misma zona y de zonas distintas.
+  let distanciaDentro = NaN;
+  let distanciaEntre = NaN;
+  if (porZona !== null && N >= 2) {
+    const pobladas = porZona.filter((z) => z.lista.length > 0);
+    const alAzar = (k) => Math.floor((entero32(azar) / DOS32) * k);
+    let dentro = 0, nDentro = 0, entre = 0, nEntre = 0;
+    for (let k = 0; k < PAREJAS_DISTANCIA; k++) {
+      // Dentro: un organismo cualquiera y otro de su zona.
+      const a = alAzar(N);
+      const zona = porZona[(mundo.col[a] >= mundo.n / 2 ? 1 : 0) + (mundo.fila[a] >= mundo.m / 2 ? 2 : 0)];
+      if (zona.lista.length >= 2) {
+        let b = zona.lista[alAzar(zona.lista.length)];
+        if (b === a) b = zona.lista[(zona.lista.indexOf(a) + 1) % zona.lista.length];
+        dentro += distanciaGenetica(mundo, a, b);
+        nDentro++;
+      }
+      // Entre: dos zonas pobladas distintas al azar, y un organismo de cada una.
+      if (pobladas.length >= 2) {
+        const za = alAzar(pobladas.length);
+        let zb = alAzar(pobladas.length - 1);
+        if (zb >= za) zb++;
+        const u = pobladas[za].lista[alAzar(pobladas[za].lista.length)];
+        const v = pobladas[zb].lista[alAzar(pobladas[zb].lista.length)];
+        entre += distanciaGenetica(mundo, u, v);
+        nEntre++;
+      }
+    }
+    if (nDentro > 0) distanciaDentro = dentro / nDentro;
+    if (nEntre > 0) distanciaEntre = entre / nEntre;
   }
   let simpson = 0;
   let presentes = 0;
@@ -152,6 +274,19 @@ function medir(mundo, azar, caps) {
     ingreso: c.ingreso, ingresoPresas: c.ingresoPresas, movimiento: c.movimiento,
     repuestos: c.repuestos, clonados: c.clonados,
     arranque: mundo.arranque.activo,
+    ...(porZona !== null ? {
+      zonas: porZona.map((z) => ({ n: z.n, nivel: Object.fromEntries(caps.map((k) => [k, z.n > 0 ? z.suma[k] / z.n : NaN])) })),
+      clasesEfectivas: N > 0 ? 1 / simpsonClases : NaN,
+      clasesConviven: N > 0 ? (clasesConviven >= 2 ? 1 : 0) : NaN,
+      clases: [...clases].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, CLASES_FINALES).map(([t, k]) => [t, k / N]),
+      ajustados: porN(ajustados), faltos: porN(faltos), sobrados: porN(sobrados), generalistas: porN(generalistas),
+      nichosEfectivos: N > 0 ? 1 / simpsonNichos : NaN,
+      nichosConviven: N > 0 ? (nichosConviven >= 2 ? 1 : 0) : NaN,
+      nichos: [...nichos].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, CLASES_FINALES).map(([t, k]) => [t, k / N]),
+      enSuNicho: porN(enSuNicho), anchoNicho: porN(anchoNicho),
+      distanciaDentro, distanciaEntre,
+      gastoToxicos: c.gastoToxicos, ingresoNutrientes: c.ingresoNutrientes, pasos: c.pasos,
+    } : {}),
   };
 }
 
@@ -210,6 +345,16 @@ if (!isMainThread) {
   }
   const caps = activas(p);
   const funcionales = caps.filter((c) => c !== 'neutra');
+  const deSustancias = caps.filter((c) => c in SUSTANCIAS);
+  const haySustancias = deSustancias.length > 0;
+  // Las cuatro zonas: qué sustancias tiene cada una y cuántas casillas.
+  const zonas = ZONAS.map((nombre, z) => {
+    const hay = sustanciasEn(p, z >= 2 ? p.filas - 1 : 0, z % 2 === 1 ? p.columnas - 1 : 0, p.columnas, p.filas);
+    const contenido = deSustancias.filter((c) => hay[c]).map((c) => (hay[c] === 1 ? '' : `${f(hay[c], 2)}·`) + SUSTANCIAS[c]).join('+') || 'nada';
+    const columnas = z % 2 === 1 ? p.columnas - Math.ceil(p.columnas / 2) : Math.ceil(p.columnas / 2);
+    const filas = z >= 2 ? p.filas - Math.ceil(p.filas / 2) : Math.ceil(p.filas / 2);
+    return { nombre, contenido, casillas: columnas * filas };
+  });
   const A = p.diasPorAnio;
   const desde = opciones.resumen >= 0 ? opciones.resumen : anios / 2;
   const tabla = tablaDeCodigo(p.semillaCodigo);
@@ -251,6 +396,11 @@ if (!isMainThread) {
       const ingresos = d('ingreso') + d('ingresoPresas');
       m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
       m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
+      if (haySustancias) {
+        m.fraccionNutrientes = ingresos > 0 ? d('ingresoNutrientes') / ingresos : NaN;
+        m.toxicoPorCiclo = d('pasos') > 0 ? d('gastoToxicos') / d('pasos') : NaN;
+        m.razonDistancias = m.distanciaDentro > 0 ? m.distanciaEntre / m.distanciaDentro : NaN;
+      }
     }
   }
 
@@ -271,6 +421,27 @@ if (!isMainThread) {
     ['fundadores', (m) => m.fundadores],
     ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
     ...caps.map((c) => [`con.${c}`, (m) => m.con[c]]),
+    ...(haySustancias ? [
+      ['clasesEfectivas', (m) => m.clasesEfectivas],
+      ['clasesConviven', (m) => m.clasesConviven],
+      ['ajustados', (m) => m.ajustados],
+      ['faltos', (m) => m.faltos],
+      ['sobrados', (m) => m.sobrados],
+      ['generalistas', (m) => m.generalistas],
+      ['nichosEfectivos', (m) => m.nichosEfectivos],
+      ['nichosConviven', (m) => m.nichosConviven],
+      ['enSuNicho', (m) => m.enSuNicho],
+      ['anchoNicho', (m) => m.anchoNicho],
+      ['distanciaDentro', (m) => m.distanciaDentro],
+      ['distanciaEntre', (m) => m.distanciaEntre],
+      ['razonDistancias', (m) => m.razonDistancias],
+      ['fraccionNutrientes', (m) => m.fraccionNutrientes],
+      ['toxicoPorCiclo', (m) => m.toxicoPorCiclo],
+      ...zonas.flatMap((zona, z) => [
+        [`zona${z}.ocupacion`, (m) => m.zonas[z].n / zona.casillas],
+        ...caps.map((c) => [`zona${z}.nivel.${c}`, (m) => m.zonas[z].nivel[c]]),
+      ]),
+    ] : []),
   ];
   const resumenDe = (lista, a, b) => {
     const dentro = lista.filter((m) => m.dia > a * A && m.dia <= b * A && m.N > 0);
@@ -281,12 +452,19 @@ if (!isMainThread) {
   // --- Informe.
   const lineas = [];
   const L = p.longitudCromosoma;
-  lineas.push('Cromosoma circular con varias capacidades (experimento 8, segunda parte)');
+  lineas.push(haySustancias
+    ? 'Cromosoma circular con varias capacidades y sustancias repartidas por el tablero (experimento 8, tercera parte)'
+    : 'Cromosoma circular con varias capacidades (experimento 8, segunda parte)');
   lineas.push(`Tablero ${p.columnas} × ${p.filas} · cromosoma de ${L} letras (caben ${f(L / 17, 3)} capacidades enteras) · luz ${p.ganancia}`
     + ` · mortalidad ${p.mortalidad} · mutación ${p.mutacionLetra} por letra · combate ${p.combate} · arranque ${p.poblacionArranque}`);
   lineas.push(`Capacidades: ${caps.map((c) => NOMBRES[c]).join(', ')}`
     + (p.movilidadCromosoma === 'si' ? ` · velocidad con nivel 14: ${p.velocidadCromosoma}` : '')
     + (p.reproduccionCromosoma === 'si' ? ` · probabilidad de criar sin el código: ${p.probCriaSinCodigo}` : ''));
+  if (haySustancias) {
+    lineas.push(`Reparto de las sustancias: ${p.repartoSustancias === 'uniforme' ? 'por igual en todas las casillas, a la mitad (control)' : 'por mitades del tablero'}`);
+    lineas.push(`Sustancias: ${p.toxicos} tóxicos (coste por ciclo sin resistencia: ${p.costeToxico}) y ${p.nutrientes} nutrientes (energía por ciclo con el nivel 14: ${p.gananciaNutriente})`
+      + ` · zonas: ${zonas.map((z) => `${z.nombre} ${z.contenido}`).join(', ')}`);
+  }
   lineas.push(`Semillas ${semillas.join(', ')} · ${anios} años · una muestra cada ${muestra} días · resumen: de los años ${f(desde, 4)} a ${anios}`);
   lineas.push('');
   lineas.push(`Tabla del código (semillaCodigo = ${p.semillaCodigo}):`);
@@ -348,6 +526,53 @@ if (!isMainThread) {
   }).join(' · '));
   lineas.push('');
 
+  if (haySustancias) {
+    lineas.push('Sustancias y zonas');
+    lineas.push('Clase: qué capacidades de sustancias tiene un organismo (nivel mayor que 0). Letras: '
+      + deSustancias.map((c) => `${LETRA[c]} ${NOMBRES[c]}`).join(', ') + '.');
+    lineas.push(`«n.º ef. clases»: 1 / Σ fracción². «clases conviven»: parte de las muestras con dos clases o más de al menos el ${100 * TIPO_CONVIVE} % cada una.`);
+    lineas.push('«ajustados»: su clase es justo la de las sustancias de su casilla. «les falta»: no tienen alguna de las de su casilla. «les sobra»: tienen las de su casilla y alguna más. «generalistas»: tienen todas.');
+    lineas.push('Nicho: las zonas en las que un organismo ganaría energía sin cazar (luz + nutrientes − gasto de seguir vivo − tóxicos). Siglas: '
+      + ZONAS.map((z, k) => `${SIGLAS[k]} ${z}`).join(', ') + '.');
+    lineas.push(`«n.º ef. nichos» y «nichos conviven»: lo mismo que con las clases, contando nichos. «en su nicho»: organismos cuya zona es una de las de su nicho. «zonas por nicho»: en cuántas zonas, de media, podría vivir un organismo.`);
+    lineas.push('«entre / dentro»: distancia genética media entre dos organismos de zonas distintas, dividida por la de dos de la misma zona.');
+    lineas.push('');
+    lineas.push(`Por semilla (medias de los años ${f(desde, 4)} a ${anios}):`);
+    lineas.push('semilla | n.º ef. nichos | nichos conviven | en su nicho | zonas por nicho | n.º ef. clases | clases conviven | ajustados | les falta | les sobra | generalistas | distancia dentro | distancia entre | entre / dentro | energía de nutrientes | tóxico por ciclo | '
+      + zonas.map((z) => `ocupación ${z.nombre} (${z.contenido})`).join(' | '));
+    for (const s of semillas) {
+      const r = resumenes.get(s);
+      lineas.push([
+        s, f(r.nichosEfectivos, 3), pct(r.nichosConviven), pct(r.enSuNicho), f(r.anchoNicho, 3), f(r.clasesEfectivas, 3), pct(r.clasesConviven), pct(r.ajustados), pct(r.faltos), pct(r.sobrados), pct(r.generalistas),
+        pct(r.distanciaDentro), pct(r.distanciaEntre), f(r.razonDistancias, 3), pct(r.fraccionNutrientes), f(r.toxicoPorCiclo, 3),
+        ...zonas.map((_, z) => pct(r[`zona${z}.ocupacion`])),
+      ].join(' | '));
+    }
+    lineas.push('');
+    lineas.push('Media de las semillas ± error típico:');
+    lineas.push(`  n.º efectivo de nichos ${conMargen('nichosEfectivos')} · nichos conviven ${conMargen('nichosConviven', true)}`
+      + ` · en su nicho ${conMargen('enSuNicho', true)} · zonas por nicho ${conMargen('anchoNicho')}`);
+    lineas.push(`  n.º efectivo de clases ${conMargen('clasesEfectivas')} · clases conviven ${conMargen('clasesConviven', true)}`
+      + ` · ajustados ${conMargen('ajustados', true)} · les falta ${conMargen('faltos', true)} · les sobra ${conMargen('sobrados', true)} · generalistas ${conMargen('generalistas', true)}`);
+    lineas.push(`  distancia dentro ${conMargen('distanciaDentro', true)} · distancia entre ${conMargen('distanciaEntre', true)} · entre / dentro ${conMargen('razonDistancias')}`
+      + ` · energía de nutrientes ${conMargen('fraccionNutrientes', true)} · tóxico por ciclo ${conMargen('toxicoPorCiclo')}`);
+    lineas.push('');
+    lineas.push('Por zona (media de las semillas ± error típico): ocupación y nivel medio de cada capacidad');
+    lineas.push('zona | sustancias | ocupación | ' + caps.map((c) => NOMBRES[c]).join(' | '));
+    zonas.forEach((zona, z) => {
+      lineas.push([zona.nombre, zona.contenido, conMargen(`zona${z}.ocupacion`, true), ...caps.map((c) => conMargen(`zona${z}.nivel.${c}`))].join(' | '));
+    });
+    lineas.push('');
+    lineas.push('Al final, por semilla: nichos y clases más frecuentes');
+    for (const s of semillas) {
+      const lista = muestras.get(s);
+      const m = lista[lista.length - 1];
+      const lista2 = (v) => (v ?? []).map(([t, fr]) => `${t} ${f(100 * fr, 3)} %`).join(', ') || '—';
+      lineas.push(`  semilla ${s}: nichos ${lista2(m.nichos)} · clases ${lista2(m.clases)}`);
+    }
+    lineas.push('');
+  }
+
   lineas.push('Evolución (media de las semillas en cada tramo de años):');
   lineas.push('años | semillas con vida | organismos | tipos | n.º ef. | conviven | cazadores | muertes dep. | brotes | energía presas | '
     + caps.map((c) => `nivel ${NOMBRES[c]}`).join(' | ') + ' | distancia genética');
@@ -380,7 +605,11 @@ if (!isMainThread) {
   if (salida) {
     const cab = ['semilla', 'dia', 'anio', 'organismos', 'arranque', 'tipos', 'tipos_efectivos', 'conviven', 'plantas', 'mixtos', 'cazadores',
       'muertes_depredacion', 'energia_presas', 'nacimientos_por_dia', 'suma_niveles', 'distancia_genetica', 'fundadores',
-      ...caps.map((c) => `nivel_${c}`), ...caps.map((c) => `con_${c}`), 'tipo_1', 'fraccion_tipo_1', 'tipo_2', 'fraccion_tipo_2'];
+      ...caps.map((c) => `nivel_${c}`), ...caps.map((c) => `con_${c}`), 'tipo_1', 'fraccion_tipo_1', 'tipo_2', 'fraccion_tipo_2',
+      ...(haySustancias ? ['clases_efectivas', 'clases_conviven', 'ajustados', 'les_falta', 'les_sobra', 'generalistas',
+        'distancia_dentro', 'distancia_entre', 'energia_nutrientes', 'toxico_por_ciclo', 'clase_1', 'fraccion_clase_1', 'clase_2', 'fraccion_clase_2',
+        'nichos_efectivos', 'nichos_conviven', 'en_su_nicho', 'zonas_por_nicho', 'nicho_1', 'fraccion_nicho_1', 'nicho_2', 'fraccion_nicho_2', 'nicho_3', 'fraccion_nicho_3',
+        ...zonas.flatMap((zona) => [`organismos_${zona.nombre}`, ...caps.map((c) => `nivel_${c}_${zona.nombre}`)])] : [])];
     const filas = [cab.join(';')];
     for (const s of semillas) {
       for (const m of muestras.get(s)) {
@@ -390,6 +619,14 @@ if (!isMainThread) {
           num(m.sumaNiveles), num(m.distancia), m.fundadores,
           ...caps.map((c) => num(m.nivel[c])), ...caps.map((c) => num(m.con[c])),
           m.tipos[0]?.[0] ?? '', num(m.tipos[0]?.[1] ?? NaN), m.tipos[1]?.[0] ?? '', num(m.tipos[1]?.[1] ?? NaN),
+          ...(haySustancias ? [
+            num(m.clasesEfectivas), num(m.clasesConviven), num(m.ajustados), num(m.faltos), num(m.sobrados), num(m.generalistas),
+            num(m.distanciaDentro), num(m.distanciaEntre), num(m.fraccionNutrientes), num(m.toxicoPorCiclo),
+            m.clases[0]?.[0] ?? '', num(m.clases[0]?.[1] ?? NaN), m.clases[1]?.[0] ?? '', num(m.clases[1]?.[1] ?? NaN),
+            num(m.nichosEfectivos), num(m.nichosConviven), num(m.enSuNicho), num(m.anchoNicho),
+            m.nichos[0]?.[0] ?? '', num(m.nichos[0]?.[1] ?? NaN), m.nichos[1]?.[0] ?? '', num(m.nichos[1]?.[1] ?? NaN), m.nichos[2]?.[0] ?? '', num(m.nichos[2]?.[1] ?? NaN),
+            ...m.zonas.flatMap((z) => [z.n, ...caps.map((c) => num(z.nivel[c]))]),
+          ] : []),
         ].join(';'));
       }
     }

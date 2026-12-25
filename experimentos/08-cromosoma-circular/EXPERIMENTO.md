@@ -895,6 +895,230 @@ haría que cada sitio premiara un reparto distinto. Es el siguiente paso natural
 
 
 
+## Tercera parte: un biotopo que no es igual en todas partes
+
+**Características:** 1, biodiversidad, y 3, el medio físico ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
+**Estado (2026-12-25): a medias.** Hechos el motor, los tests, la herramienta de medida y los
+pilotos. Fijadas las medidas y el criterio. **Los pilotos han dejado una decisión de diseño
+abierta, que es de Juan Luis** (ver «Lo que queda por decidir»). Después faltan las corridas, las
+gráficas, los resultados y la entrada de la app. Con las sustancias apagadas, que es como
+están por defecto, la primera y la segunda parte dan lo mismo número a número.
+
+Encargo de Juan Luis del 2026-12-25, en el mismo mensaje que la segunda parte:
+
+> Más adelante, añadiremos la capacidad de sobrevivir a sustancias tóxicas, que estarán
+> distribuidas no uniformemente por el biotopo, capacidad de absorber cada nutriente del medio, etc.
+
+La segunda parte acabó en que la competencia por el sitio del cromosoma existe, pero no da formas
+de vida distintas, porque todas las casillas son iguales y hay una sola manera buena de repartir
+el cromosoma (hallazgos 8.12 y 8.13). Aquí cada parte del tablero premia un reparto distinto.
+
+### Preguntas
+
+1. Si cada parte del tablero pide una capacidad distinta, **¿salen formas de vida distintas, cada
+   una en su sitio?**
+2. **¿Depende de que falte sitio en el cromosoma?** Es la hipótesis de Juan Luis, ahora con un
+   mundo en el que puede cumplirse: con un cromosoma corto no caben todas las resistencias a la
+   vez y tendría que haber especialistas de cada zona; con uno largo cabe todo y bastaría un
+   generalista.
+3. ¿Qué parte de lo que salga se debe a que el tablero no es igual en todas partes, y qué parte a
+   que hay más capacidades? Lo dice el control con las mismas sustancias repartidas por igual.
+
+### En qué cambia el modelo
+
+Todo lo de la primera y la segunda parte sigue igual. Lo nuevo son hasta dos tóxicos y dos
+nutrientes, que se encienden con `toxicos` y `nutrientes` (0, 1 o 2; por defecto 0). Resistir
+cada tóxico y absorber cada nutriente es una capacidad más del cromosoma, con su secuencia de 17
+letras y su nivel de 0 a 14.
+
+| Sustancia | Dónde está | Capacidad | Código | Nivel |
+|---|---|---|---|---|
+| Tóxico 1 | mitad este (columnas de la mitad en adelante) | resistencia 1 | `1042` | `0320030101121` |
+| Tóxico 2 | mitad sur (filas de la mitad en adelante) | resistencia 2 | `0412` | `1001200230113` |
+| Nutriente 1 | mitad oeste | absorción 1 | `4021` | `0230123010110` |
+| Nutriente 2 | mitad norte | absorción 2 | `2014` | `2331111200000` |
+
+- **Las zonas.** Con dos sustancias de una clase el tablero queda en cuatro cuartos. Con los dos
+  tóxicos: noroeste sin ninguno, noreste con el 1, suroeste con el 2 y sureste con los dos. Con
+  los dos nutrientes: noroeste con los dos, noreste con el 2, suroeste con el 1 y sureste sin
+  ninguno. El tablero es un cilindro: en el sentido este-oeste cada zona toca a su vecina por
+  los dos lados.
+- **Tóxico.** En cada ciclo, quien está en una casilla con un tóxico pierde
+  `costeToxico · (1 − nivel/14)`: todo sin el código de la resistencia y nada con las 17 letras.
+  Con los dos tóxicos se suman las dos pérdidas.
+- **Nutriente.** En cada ciclo, quien está en una casilla con un nutriente gana
+  `gananciaNutriente · nivel/14`: nada sin el código de la absorción. Se suma a la energía de la
+  luz y tiene el mismo tope (la capacidad de la reserva).
+- **Ninguna capacidad cuesta energía por tenerla**, como en la segunda parte: el coste es el sitio.
+- **Reparto de control** (`repartoSustancias` = `uniforme`): todas las casillas tienen la mitad
+  de cada tóxico y de cada nutriente. En el tablero entero hay lo mismo, pero ningún sitio es
+  distinto de otro.
+- **Las cuentas con luz 4** (que da `2 · nivel/14` por ciclo, con un gasto de seguir vivo de
+  1,01): sin tóxicos hace falta un nivel de fotosíntesis de más de 7,07. Con un tóxico de coste
+  `c`, hace falta `2 · f + c · r > 14,14 + 14 · c`, donde `f` es el nivel de fotosíntesis y `r` el
+  de la resistencia.
+
+**Las secuencias nuevas.** Son, como las de la segunda parte, las letras de la fotosíntesis en
+otro orden, para que por azar sean igual de probables. La regla de la primera parte (que ningún
+código aparezca dentro de otra secuencia ni al derecho ni al revés) no deja sitio para tantas:
+con las letras del código salen 24 códigos, y cada capacidad gasta el suyo y su inverso. Las
+cuatro secuencias nuevas cumplen la regla solo al derecho, que es como lee el motor. Las seis
+anteriores no cambian. (Con `semillaCodigo` de 3 en adelante, algunas secuencias de las
+capacidades añadidas caen en el sorteo letra a letra y dejan de tener las mismas letras: ya
+pasaba en la segunda parte. Todas las corridas usan la tabla 0.)
+
+**Parámetros nuevos**
+
+| Parámetro | Por defecto | Qué es |
+|---|---|---|
+| `toxicos` | 0 | número de tóxicos (0, 1 o 2) |
+| `costeToxico` | 1 | energía que se pierde por ciclo en una casilla con un tóxico, sin resistencia |
+| `nutrientes` | 0 | número de nutrientes (0, 1 o 2) |
+| `gananciaNutriente` | 1 | energía que se gana por ciclo en una casilla con un nutriente, con el nivel 14 |
+| `repartoSustancias` | `zonas` | `uniforme`: la mitad de cada sustancia en todas las casillas (control) |
+
+**Contabilidad:** lo que quitan los tóxicos va dentro del gasto fijo y además aparte
+(`gastoToxicos`); lo que dan los nutrientes, dentro del ingreso y además aparte
+(`ingresoNutrientes`).
+
+**En la app:** la ficha del organismo da sus niveles de resistencia y de absorción, y las casillas
+vacías se tiñen según sus sustancias (malva y naranja los tóxicos, rojizo donde están los dos;
+verde y azul los nutrientes). Falta la entrada propia en el selector, con su descripción.
+
+**Decisiones**
+
+| Decisión | Quién | Por qué |
+|---|---|---|
+| Tóxicos y nutrientes repartidos de forma desigual, con una capacidad para cada uno | Juan Luis, 2026-12-25 | Es el experimento |
+| Reparto por mitades cruzadas, fijo | Claude, revisable | Lo más simple que da zonas con ninguna, una y dos sustancias, y del mismo tamaño |
+| Pérdida y ganancia en línea recta con el nivel | Claude, revisable | Como la fotosíntesis |
+| El nutriente se suma a la luz y tiene su mismo tope | Claude, revisable | Una sola reserva de energía, sin regla nueva |
+| Las secuencias nuevas, con la regla solo al derecho | Claude, revisable | No caben más con la regla entera (ver arriba) |
+| `costeToxico` y `gananciaNutriente` para las corridas | sin fijar | Depende de la decisión que han dejado abierta los pilotos |
+| Un control con las sustancias repartidas por igual | Claude, a propuesta de otra sesión | Separa el efecto de que el tablero sea desigual del de tener más capacidades |
+
+### Pilotos
+
+Antes de fijar nada se hicieron pilotos de 20 años con las semillas 101, 102 y 103 (distintas de
+las de las series), en el tablero de 64 × 32 y con la base de la segunda parte. Sus informes
+están en `resultados/pilotos-sustancias/`.
+
+Medias de los años 10 a 20 (± error típico de las tres semillas). «Ocupación»: organismos por
+casilla en el cuarto sin tóxico, en los dos cuartos con un tóxico y en el cuarto con los dos.
+
+| Piloto | Organismos | Ocupación: sin tóxico / T1 / T2 / T1+T2 | Fotosíntesis | Resistencia 1 | Resistencia 2 |
+|---|---|---|---|---|---|
+| 51 letras, coste 1 | 346 ± 39 | 66 % / 0,5 % / 0,6 % / 0,02 % | 8,6 ± 0,3 | 0,000 | 0,005 |
+| 51 letras, coste 0,75 | 1 390 ± 110 | 92 % / 88 % / 88 % / 1,7 % | 12,7 ± 0,1 | 0,19 ± 0,10 | 0,07 ± 0,04 |
+| 51 letras, coste 0,5 | 1 330 ± 95 | 92 % / 83 % / 81 % / 3,9 % | 11,3 ± 0,6 | 0,004 | 0,001 |
+| 150 letras, coste 1 | 791 ± 190 | 94 % / 35 % / 25 % / 0,5 % | 11,4 ± 0,8 | 1,02 ± 0,97 | 0,49 ± 0,49 |
+| 150 letras, coste 0,75 | 1 000 ± 290 | 93 % / 51 % / 52 % / 0,7 % | 11,0 ± 1,1 | 0,03 ± 0,01 | 0,007 |
+| 150 letras, coste 0,5 | 1 500 ± 75 | 99 % / 91 % / 94 % / 8,3 % | 11,8 ± 0,1 | 0,014 | 0,004 |
+
+| Piloto | Organismos | Fotosíntesis | Absorción 1 | Absorción 2 | Energía que viene de los nutrientes |
+|---|---|---|---|---|---|
+| 51 letras, ganancia 1 | 1 880 ± 73 | 11,1 ± 1,0 | 1,06 ± 0,98 | 0,001 | 2,5 ± 2,3 % |
+| 51 letras, ganancia 2 | 1 970 ± 63 | 8,9 ± 1,4 | 0,26 ± 0,23 | 0,51 ± 0,51 | 7,9 ± 7,7 % |
+| 150 letras, ganancia 1 | 2 040 ± 2 | 10,8 ± 0,1 | 0,05 ± 0,04 | 0,012 | 0,1 % |
+| 150 letras, ganancia 2 | 2 020 ± 22 | 9,5 ± 0,8 | 0,29 ± 0,27 | 0,007 | 1,6 ± 1,4 % |
+
+Lo que dicen:
+
+- **Con coste menor que 1, las zonas con un tóxico se pueblan sin resistencia**, subiendo la
+  fotosíntesis (de 10-11 a 12-13). Es lo que dice la cuenta: con coste 0,5 basta un nivel de
+  10,6, y con 0,75, de 12,3. La resistencia casi no aparece en 20 años.
+- **Con coste 1 la resistencia hace falta** (ni con el nivel 14 de fotosíntesis se cubre), y
+  entonces las zonas con tóxico tardan: con 51 letras no las puebla nadie en 20 años; con 150,
+  en dos de las tres semillas, y ahí sí con resistencia (en una, el 92 % lleva la resistencia 1;
+  en otra conviven los que no llevan ninguna, 40 %, los que llevan la 2, 40 %, y los que llevan
+  las dos, 16 %).
+- **El cuarto con los dos tóxicos queda casi vacío en todos** (menos del 9 %).
+- **Los nutrientes se usan poco**: como mucho el 8 % de la energía. Solo en una semilla (51
+  letras, ganancia 2) hay dos clases de absorción repartidas por el tablero.
+- **Lo que frena es encontrar el código nuevo, no el sitio.** Los códigos de las capacidades
+  nuevas llevan la letra 4, que sale el 1 % de las veces. Es lo que ya pasaba con la defensa y la
+  reproducción en la segunda parte, pero aquí hay más códigos que encontrar. Y encontrarlos es
+  más fácil con el cromosoma largo, lo que se mezcla con lo que se quiere medir.
+
+### Lo que queda por decidir
+
+Con las reglas tal como están, lo que se mediría en 40 años es sobre todo **cuánto se tarda en
+encontrar cada código**, que depende de la longitud por una razón distinta de la del sitio. Para
+separar las dos cosas hay varias salidas (propuestas de Claude; la decisión es de Juan Luis):
+
+1. **Empezar con las capacidades ya puestas** (opción nueva, apagada por defecto): cada organismo
+   al azar del arranque lleva escritas, en sitios al azar, las secuencias enteras de unas cuantas
+   capacidades elegidas al azar, tantas como quepan. Así todos los códigos están desde el primer
+   día y lo que decide es qué combinaciones aguantan en cada zona. Es la que prueba más
+   directamente la hipótesis del sitio. Recomendada, con coste 1.
+2. **Inmigración**: que sigan cayendo organismos al azar durante toda la simulación. No quita la
+   ventaja del cromosoma largo (por azar lleva más códigos).
+3. **Dejarlo como está y correr mucho más tiempo** (coste 1, 100 años o más). Lo más fiel a las
+   reglas actuales y lo más caro; el resultado mezclaría las dos cosas.
+4. **Más mutación** (0,01 por letra en vez de 0,002). Acelera el hallazgo, pero cambia también
+   cuánto nivel se pierde por mutación en cada generación.
+
+
+### Medidas, fijadas antes de las corridas
+
+Las de la segunda parte, y además, por zonas (los cuatro cuartos del tablero):
+
+- **Ocupación** de cada zona (organismos por casilla) y **nivel medio** de cada capacidad en ella.
+- **Nicho** de un organismo: las zonas en las que ganaría energía sin cazar (luz más nutrientes,
+  menos el gasto de seguir vivo y menos los tóxicos). Se escribe con las siglas de las zonas:
+  `NO+NE` puede vivir en el noroeste y en el noreste. No se fijan grupos de antemano: salen de
+  esa cuenta, organismo a organismo.
+- **Número efectivo de nichos** (`1 / Σ fracción²`) y **nichos que conviven** (parte de las
+  muestras con dos nichos o más de al menos el 10 % de la población cada uno).
+- **En su nicho:** organismos cuya zona es una de las de su nicho. **Zonas por nicho:** en
+  cuántas zonas, de media, podría vivir un organismo (de 0 a 4).
+- **Clase:** qué capacidades de sustancias tiene un organismo (nivel mayor que 0). Con ella,
+  *ajustados* (justo las de las sustancias de su casilla), *les falta*, *les sobra* y
+  *generalistas* (las tienen todas). Es la medida por códigos; la de los nichos es la que cuenta.
+- **Distancia genética entre zonas y dentro de una zona**, y su cociente. En el control dice
+  cuánta diferencia sale solo de que las crías nacen al lado de sus padres.
+
+**Qué se considerará biodiversidad:** que en la segunda mitad convivan dos nichos o más (al menos
+el 10 % cada uno) en más de la mitad de las muestras, en 4 semillas de 6 o más, **y** que esos
+nichos no sean uno parte del otro en todos los casos (un organismo que puede vivir en todas
+partes y otro que solo puede en una son el mismo generalista con más o menos nivel, no dos
+maneras de vivir). **Qué apoyaría la hipótesis:** que el número efectivo de nichos y la
+convivencia sean mayores con los cromosomas cortos (34, 51 y 68 letras) que con los largos (150
+y 300), y las zonas por nicho, menores, con diferencias mayores que el error típico; y que en el
+control uniforme no pase.
+
+**Qué se espera** (predicciones de Claude, escritas antes de las corridas):
+
+- Con el cromosoma corto (34 y 51 letras), si los códigos están disponibles: un especialista en
+  cada zona con tóxico (fotosíntesis y su resistencia) y el cuarto con los dos tóxicos vacío o
+  casi, porque no caben tres capacidades enteras con buen nivel.
+- Con el cromosoma largo (150 y 300): un generalista con las dos resistencias en todo el tablero.
+- En el control uniforme: un solo nicho con cualquier longitud.
+- Con las reglas tal como están y 40 años: las zonas con tóxico, más pobladas cuanto más largo el
+  cromosoma, que es lo contrario de la hipótesis y por otra razón (ver «Lo que queda por decidir»).
+
+### Corridas previstas (sin lanzar)
+
+La base es la de la segunda parte (`$P`, `$PEQ`, `$CAP` y `$COMUN` de su apartado «Corridas»).
+
+Pendientes de la decisión anterior. Con ella tomada, la serie sería, con `--salida
+$R/sustancias-…csv`:
+
+| Qué | Añadir a `$PEQ $CAP` |
+|---|---|
+| La longitud del cromosoma, con dos tóxicos | `toxicos=2 costeToxico=C longitudCromosoma=N`, con N = 34, 51, 68, 102, 150 y 300 |
+| Control: las mismas sustancias por igual | lo anterior con `repartoSustancias=uniforme`, con N = 51 y 150 |
+| Control: sin ataque ni defensa | la primera con `ataqueCromosoma=no`, con N = 51 y 150 |
+| Dos nutrientes | `nutrientes=2 gananciaNutriente=G longitudCromosoma=N`, con N = 51, 102 y 300 |
+| Tóxicos y nutrientes a la vez | `toxicos=2 nutrientes=2 …`, con N = 102 y 300 |
+
+El control sin sustancias es la serie de la segunda parte (`capacidades-LN`). Un piloto de 20
+años con tres semillas tarda de 1 a 5 minutos; una corrida de 40 años con seis, unos 10.
+
+**Tests:** `tests/cromosoma-sustancias.test.js` (31). `npm test`: 373 de 373.
+
+
 ## Lo que queda para después
 
 Lo que la nota trae de más, en el orden en que parecía razonable añadirlo (propuesta de Claude,

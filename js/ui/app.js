@@ -10,7 +10,7 @@ import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
-import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque } from './capacidades.js';
+import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias } from './capacidades.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -91,6 +91,7 @@ trabajador.onmessage = ({ data }) => {
         $('i-semilla').value = data.semilla;
       }
       mapa.configurar(data.columnas, data.filas);
+      mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);

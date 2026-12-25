@@ -4,6 +4,7 @@
 import { color } from './paletas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
+import { sustanciasEn } from '../motor/cromosoma.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -287,6 +288,38 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
   }
 }
 
+// ---------------------------------------------------------------- Sustancias en el mapa
+
+const VACIO = [226, 223, 214]; // el color de una casilla vacía de día (el de mapa.js)
+// Lo que cambia ese color cada sustancia: los tóxicos lo tiñen de malva y de naranja (los dos
+// juntos, de rojizo); los nutrientes, de verde y de azul.
+const TINTE = {
+  toxico1: [-10, -38, -6],
+  toxico2: [0, -22, -48],
+  nutriente1: [-40, -4, -16],
+  nutriente2: [-30, -22, 12],
+};
+
+/**
+ * Color de las casillas vacías de un tablero con tóxicos o nutrientes (experimento 8, tercera
+ * parte): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
+ */
+export function fondoSustancias(enMundo, n, m) {
+  if (!enMundo || enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0)) return null;
+  const fondo = new Uint8ClampedArray(n * m * 3);
+  for (let f = 0; f < m; f++) {
+    for (let c = 0; c < n; c++) {
+      const hay = sustanciasEn(enMundo, f, c, n, m);
+      for (let k = 0; k < 3; k++) {
+        let v = VACIO[k];
+        for (const s in TINTE) v += hay[s] * TINTE[s][k];
+        fondo[3 * (f * n + c) + k] = v;
+      }
+    }
+  }
+  return fondo;
+}
+
 // ---------------------------------------------------------------- Inspector y arranque
 
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
@@ -302,6 +335,15 @@ export function detalleCapacidades(datos, enMundo) {
       texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
     }
     if (enMundo.reproduccionCromosoma === 'si' && datos.cria !== undefined) texto += ` · nivel de reproducción ${nivel(datos.cria)}`;
+    // Sustancias repartidas por el tablero (tercera parte): resistencias y absorciones.
+    if (datos.resistencia1 !== undefined) {
+      texto += ` · resistencia al tóxico 1: ${datos.resistencia1}`;
+      if (enMundo.toxicos >= 2) texto += ` · resistencia al tóxico 2: ${datos.resistencia2}`;
+    }
+    if (datos.absorcion1 !== undefined) {
+      texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
+      if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
+    }
     return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
   }
   let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;

@@ -126,7 +126,8 @@ Lo demás del 2026-12-24:
        revés de la hipótesis. Detalle en «Segunda parte» de la ficha.
      - Siguiente, aprobado por Juan Luis el 2026-12-25: un biotopo que no sea igual en todas
        partes (sustancias tóxicas y nutrientes repartidos de forma desigual), para ver si así la
-       competencia por el sitio da formas de vida distintas.
+       competencia por el sitio da formas de vida distintas. **A medias** (motor, tests y pilotos
+       hechos; una decisión de diseño abierta): el estado está en `traspaso-experimento-8.md`.
      - Los 11 CSV de resultados (`resultados/capacidades-*.csv`, 8,7 MB) están en el commit por
        decisión suya del 2026-12-25.
 

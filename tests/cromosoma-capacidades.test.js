@@ -20,6 +20,8 @@ const BASE8 = JSON.parse(readFileSync(new URL('../experimentos/08-cromosoma-circ
 const L = 150;
 const DOS32 = 4294967296;
 const TODAS = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion'];
+// Con las de las sustancias (tercera parte; sus tests están en cromosoma-sustancias.test.js).
+const CON_SUSTANCIAS = [...TODAS, 'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
 const APAGADAS = { ataqueCromosoma: 'no', movilidadCromosoma: 'no', reproduccionCromosoma: 'no' };
 const ENCENDIDAS = { ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si' };
 
@@ -113,7 +115,7 @@ test('parámetros: los cinco nuevos existen y vienen apagados', () => {
 });
 
 test('activas: según lo encendido, en el orden de la tabla', () => {
-  assert.deepEqual(CAPACIDADES_CROMOSOMA, TODAS);
+  assert.deepEqual(CAPACIDADES_CROMOSOMA, CON_SUSTANCIAS);
   assert.deepEqual(activas(APAGADAS), ['fotosintesis', 'neutra']);
   assert.deepEqual(activas(porDefecto()), ['fotosintesis', 'neutra']);
   assert.deepEqual(activas(ENCENDIDAS), TODAS);
@@ -141,7 +143,7 @@ test('nivelesDe: solo las capacidades encendidas, de 0 a 14', () => {
 
 test('tabla: con 0, las seis secuencias fijadas', () => {
   const t = tablaDeCodigo(0);
-  assert.deepEqual(Object.keys(t).sort(), [...TODAS].sort());
+  assert.deepEqual(Object.keys(t).sort(), [...CON_SUSTANCIAS].sort());
   for (const nombre of TODAS) {
     assert.ok(t[nombre] instanceof Uint8Array, nombre);
     assert.equal(textoDeLetras(t[nombre]), SEC[nombre], nombre);

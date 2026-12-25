@@ -131,6 +131,10 @@ export function avanzar(mundo, nCiclos) {
   // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
   const movilidadCromosoma = mundo.cromMovilidad;
   const umbralCria = mundo.umbralCria;
+  // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
+  const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
+  const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
+  let cToxicos = 0, cNutrientes = 0;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -261,14 +265,23 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      // Nutrientes de la casilla: se suman a la luz, según lo que el organismo absorba.
+      let nut = 0;
+      if (campoNutriente1 !== null) {
+        const cc = f * n + cl;
+        nut = campoNutriente1[cc] * absorcion1[i] + campoNutriente2[cc] * absorcion2[i];
+        gan += nut;
+      }
       if (gan > 0) {
         const hueco = C - E;
         if (gan > hueco) {
           cDesperdicio += gan - hueco;
           cIngreso += hueco;
+          if (nut > 0) cNutrientes += (nut * hueco) / gan;
           E = C;
         } else {
           cIngreso += gan;
+          cNutrientes += nut;
           E += gan;
         }
       }
@@ -284,6 +297,16 @@ export function avanzar(mundo, nCiclos) {
         E -= gr;
         cGastoFijo += gr;
         cGastoReserva += gr;
+      }
+      // Tóxicos de la casilla: cuestan según lo que al organismo le falte de resistencia.
+      if (campoToxico1 !== null) {
+        const cc = f * n + cl;
+        const tx = campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i];
+        if (tx > 0) {
+          E -= tx;
+          cGastoFijo += tx;
+          cToxicos += tx;
+        }
       }
 
       // 3. Coste del salto. Si los testigos pagan, el de la velocidad paga como si
@@ -788,6 +811,8 @@ export function avanzar(mundo, nCiclos) {
   cont.nacimientos += cNacimientos;
   cont.muertesInanicion += cInanicion;
   cont.muertesAzar += cAzar;
+  cont.gastoToxicos += cToxicos;
+  cont.ingresoNutrientes += cNutrientes;
   cont.saltos += cSaltos;
   cont.cambiosIntentados += cIntentados;
   cont.cambiosLogrados += cLogrados;

@@ -125,6 +125,8 @@ export function contabilidadVacia() {
     muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
     // Experimento 8 (cromosoma circular):
     clonados: 0,           // clones de organismos vivos añadidos por la reposición del arranque
+    gastoToxicos: 0,       // la parte del gasto fijo que se debe a los tóxicos
+    ingresoNutrientes: 0,  // la parte del ingreso que viene de los nutrientes
   };
 }
 
@@ -175,6 +177,15 @@ export function crearMundo(parametros, semilla = 1) {
     cromMovilidad: false,
     cria: null,
     umbralCria: null,
+    // Sustancias repartidas por el tablero (tóxicos y nutrientes; ver cromosoma.js).
+    campoToxico1: null,
+    campoToxico2: null,
+    sinResistencia1: null,
+    sinResistencia2: null,
+    campoNutriente1: null,
+    campoNutriente2: null,
+    absorcion1: null,
+    absorcion2: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -899,5 +910,8 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     gastoFijo: mundo.gastoFijo[i],
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
+    // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.
+    ...(mundo.sinResistencia1 !== null ? { resistencia1: Math.round((1 - mundo.sinResistencia1[i]) * 14), resistencia2: Math.round((1 - mundo.sinResistencia2[i]) * 14) } : {}),
+    ...(mundo.absorcion1 !== null ? { absorcion1: Math.round(mundo.absorcion1[i] * 14), absorcion2: Math.round(mundo.absorcion2[i] * 14) } : {}),
   };
 }
