@@ -1,5 +1,7 @@
 # Experimento 2: dos especies
 
+**Característica:** 10, dispersión y migración ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
 ## La pregunta
 
 A los errantes del experimento 1 se les añade una segunda especie que avanza en línea recta.

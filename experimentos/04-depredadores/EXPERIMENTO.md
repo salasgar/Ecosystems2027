@@ -1,7 +1,10 @@
 # Experimento 4: plantas, herbívoros y carnívoros
 
-**Estado (2026-12-09): experimento (fase 4) hecho; la medida principal no distingue nada (ver
-«Resultados»). Falta decidir cómo seguir.**
+**Característica:** 6, complejidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
+**Estado (2026-12-25): fase 4 hecha; la medida principal no distingue nada en el punto base (ver
+«Resultados»). Fase 5 (robustez): plan aprobado y lotes lanzados, sin resultados todavía (ver
+«Fase 5: plan»).**
 El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
 mismo, número a número. Juan Luis fijó la medida principal y los parámetros de los carnívoros
 (mantenimiento 0,5 y coste del intento 0,5) a propuesta de Claude, tras el punto 8 de la
@@ -299,7 +302,8 @@ marcha**. El guardar y cargar ya existe.
    parejas desde el instante 0, `T` = 50 años. Lanzado el 2026-12-09. Con 40 parejas se distingue, por ejemplo, un 20 % de extinciones de
    un 50 %.
 5. **Robustez.** Se repite en 3 o 4 puntos de parámetros (más o menos luz, carnívoros más o
-   menos eficientes), porque el resultado puede depender de dónde se esté.
+   menos eficientes), porque el resultado puede depender de dónde se esté. Los puntos y las
+   medidas están en «Fase 5: plan».
 
 ### Qué se puede esperar, y por qué no está decidido
 
@@ -425,12 +429,97 @@ haya parámetros definitivos.
      prefiera a la presa abundante).
    - **Reservas:** 6 semillas y 3 años; la medida principal se fijó para `T` = 50 años.
 
+## Fase 5: plan (fijado el 2026-12-25, antes de lanzar los lotes)
+
+Propuesto por Claude y aprobado por Juan Luis el 2026-12-25, tras la calibración y antes de correr
+ninguna semilla de esta fase.
+
+### Calibración
+
+30 puntos de parámetros, 6 parejas en cada uno (semillas 111-116), 10, 12 o 30 años. Todo lo demás,
+como en la fase 4. Salida, órdenes y resumen en `resultados/calibracion-robustez/` (`resumen.txt`,
+`tandas.sh`).
+
+**Criterio de elección, escrito antes de ver los números:** puntos en los que los herbívoros sin
+carnívoros se extingan en algunas semillas pero no en todas, y en los que los carnívoros
+sobrevivan al arranque. No elegir por la diferencia entre ramas. **Ningún punto cumple las dos
+condiciones**, así que los cuatro elegidos no salen de aplicar el criterio, sino de lo que puede
+enseñar cada uno.
+
+Extinciones de herbívoros en la calibración (de 6 parejas):
+
+| Punto | Sin carnívoros | Con carnívoros | Se extinguen los carnívoros |
+|---|---|---|---|
+| Base (luz 2,4 uniforme) | 0 | 0 | 0 |
+| Luz 1,2 / 1,6 | 5 / 1 | 4 / 3 | 6 / 6 |
+| Luz 3,6 / 4,8 / 7,2 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Eficiencia de los carnívoros 0,5 / 0,65 / 1 | 0 / 0 / 0 | 0 / 0 / 0 | 6 / 2 / 0 |
+| Día y noche, luz 2,4 / 3,6 / 4,8 | 1 / 0 / 0 | 2 / 6 / 6 | 6 / 6 / 6 |
+| Estaciones 23°, luz 2,4 / 3 / 3,6 / 4,8 | 0 / 0 / 0 / 0 | 0 / 0 / 6 / 6 | 6 / 4 / 6 / 6 |
+| Estaciones 45°, luz 2,4 / 3 / 3,6 / 4,8 | 3 / 0 / 0 / 0 | 5 / 2 / 5 / 6 | 6 / 4 / 5 / 6 |
+| Tablero 64 × 32, luz 2,4 / 3,6 / 4,8 / 7,2 | 1 / 0 / 0 / 0 | 5 / 6 / 6 / 6 | 6 / 6 / 6 / 6 |
+| Tablero 48 × 24, luz 4,8 / 7,2 | 0 / 0 | 6 / 6 | 6 / 6 |
+| Eficiencia de los herbívoros 0,8 / 1 | 0 / 0 | 1 / 2 | 1 / 2 |
+| Mantenimiento de los herbívoros 0,5 | 0 | 0 | 0 |
+| Estaciones 45° y eficiencia de los herbívoros 1 | 5 | 6 | 6 |
+
+- Las estaciones llevan también día y noche (`modoLuz = binaria`). Con más luz, basta el día y la
+  noche para el hundimiento: no hacen falta las estaciones.
+- En los tableros pequeños, muchas extinciones caen justo al acabar el arranque (días 30-60). Por
+  eso no se ha elegido ninguno.
+- Los puntos con herbívoros más voraces o que gastan menos se probaron buscando un régimen
+  favorable a la hipótesis. No apareció.
+
+### Los cuatro puntos
+
+| Punto | Cambia respecto a la base | Para qué | Parejas (semillas) |
+|---|---|---|---|
+| `luz4.8` | `ganancia = 4.8` | Si el doble de luz desestabiliza | 20 (241-260) |
+| `carnivoros-100` | `eficienciaCarnivoro = 1` | Si cazar con más provecho desestabiliza | 20 (241-260) |
+| `dia-noche-luz3.6` | `modoLuz = binaria`, `ganancia = 3.6` | Confirmar el hundimiento con lo mínimo que lo provoca | 40 (241-280) |
+| `estaciones45-luz2.4` | `modoLuz = binaria`, `inclinacion = 45` | El único de los cuatro en que los herbívoros solos se extinguen a menudo, así que la hipótesis tiene margen para ganar | 40 (241-280) |
+
+En los dos primeros se espera empate en la medida principal, y lo que interesa es la oscilación. En
+`estaciones45-luz2.4`, los carnívoros de la calibración murieron entre los días 190 y 390: ese punto
+mide sobre todo el efecto de su paso.
+
+`T` = 50 años, tablero de 128 × 64, parejas desde el instante 0, carnívoros al 1 %, arranque de 30
+días y censo cada 10 días, como en la fase 4.
+
+### Medidas
+
+- **Principal**, en cada punto: si la rama se queda sin ningún herbívoro antes de `T`, contando
+  desde que acaba el arranque. McNemar exacto bilateral, con la corrección de Holm por ser cuatro
+  puntos, al 5 %. **A favor de la hipótesis:** se extinguen significativamente más ramas sin
+  carnívoros. **En contra:** más con ellos. **Sin diferencia significativa:** no concluyente.
+- **Control del arranque:** la misma cuenta, sin las parejas en que alguna rama pierde los
+  herbívoros antes del año 1 (día 356).
+- **Oscilación:** desviación típica de `ln H` por la raíz de la media de `H` (`H` = herbívoros). Vale
+  ≈1 si la población solo varía por el azar de contar individuos. La medida de la fase 4 dividía
+  por la media del logaritmo y mezclaba oscilación con tamaño. Se usa la misma ventana en las dos
+  ramas: del día 100 a 100 días antes de la primera extinción de la pareja, o al final. Hacen falta
+  20 censos; se informa de cuántas parejas se quedan fuera. Prueba de los signos, sin corregir.
+- **Otras secundarias:** mínimo de herbívoros en esa ventana, día de extinción, si los carnívoros
+  se extinguen antes o después que los herbívoros, y poblaciones finales.
+
+Programa de análisis, escrito y probado con la calibración antes de lanzar:
+`resultados/robustez/analiza.mjs`.
+
+### Paradas
+
+Cada rama para a los 50 años o al quedarse sin animales; cada tanda de 6 parejas se mata a los 90
+minutos; pasadas 9 horas no empieza ninguna más. El lanzador usa una copia congelada del motor
+(commit `a0b8be5`).
+
 ## Órdenes
 
 ```
 # El experimento (fase 4), en tandas de 6 semillas; luego el análisis, fijado de antemano:
 zsh experimentos/04-depredadores/resultados/experimento/lanza.sh
 node experimentos/04-depredadores/resultados/experimento/analiza.mjs
+# La fase 5 (robustez): los lotes y su análisis, también fijado de antemano:
+zsh experimentos/04-depredadores/resultados/robustez/lanza.sh
+node experimentos/04-depredadores/resultados/robustez/analiza.mjs
 # Una ejecución por semilla, año a año (censo de las 9 especies, genes, extinciones):
 node herramientas/cadena.mjs --parametros experimentos/04-depredadores/parametros.json \
      --semillas 1,2,3,4,5,6 --anios 20 --salida cadena.csv
@@ -491,8 +580,8 @@ cada 10 días.)
   extinción.
 - **Reservas:** es un único punto de parámetros, con luz uniforme. La calibración (punto 8) ya
   apuntaba a que los herbívoros sin carnívoros aguantan 3 años en las 6 semillas; ahora se sabe
-  que aguantan 50. La fase 5 (robustez), con estaciones y con otros niveles de luz, está sin
-  hacer.
+  que aguantan 50. La fase 5 (robustez), con día y noche, estaciones y más luz, está en marcha
+  desde el 2026-12-25.
 
 ### Primera prueba del motor (2026-12-09, parámetros provisionales)
 

@@ -1,5 +1,7 @@
 # Experimento 3: herencia del rumbo
 
+**Característica:** 10, dispersión y migración ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
 ## La pregunta
 
 A las dos especies del experimento 2 se les añade una tercera que puede heredar el rumbo de

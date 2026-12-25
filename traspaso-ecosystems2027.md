@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-25 (`testigos-con-coste` fusionada en `main` y subida) · Sesiones previas: al menos 8
+Actualizado: 2026-12-25 (`testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado) · Sesiones previas: al menos 9
 
 ## Objetivo
 
@@ -8,7 +8,7 @@ Aplicación web de Juan Luis Salas para simular ecosistemas y hacer experimentos
 Los experimentos 1-3 (coste de moverse, dos especies, herencia del rumbo) están en `main`. El
 4 (plantas, herbívoros y carnívoros) y el 6 (ataque, fotosíntesis y defensa que suman 100) están
 hechos, cada uno en su rama. El 5 queda reservado para las **barreras geográficas**, cuyo código
-está hecho en un reparto y cuyo experimento falta diseñar. Los experimentos 4 y 6 y los genes
+está hecho en un reparto y cuyo experimento está diseñado y sin correr. Los experimentos 4 y 6 y los genes
 testigo opcionales (rama `testigos-con-coste`) ya están en `main`. Las ideas de experimentos futuros están en `experimentos/IDEAS.md`.
 
 ## Estado actual
@@ -62,7 +62,7 @@ Lo demás del 2026-12-24:
    - La cadena trófica y las capacidades no están pensadas para encenderse a la vez, y nada lo
      impide.
 3. **`testigos-con-coste`**: **fusionada en `main` y subida** el 2026-12-25 (a petición de Juan
-   Luis). La rama (`036224d`) y su worktree siguen en local; se pueden quitar con su permiso.
+   Luis). La rama y su worktree se quitaron el 2026-12-25, a petición suya.
    - Cómo quedó (decisiones de Juan Luis del 2026-12-24): parámetro `testigos`, `'uno'` por
      defecto (como `main`: solo el testigo de la velocidad, gratis) o `'cinco'` (velocidad,
      capacidad, umbral, reserva y, en los herederos, fidelidad); `costeTestigos` dice si pagan.
@@ -77,26 +77,32 @@ Lo demás del 2026-12-24:
      del 2026-12-09 y no se repite número a número con el actual.
    - Probada la interfaz en Chrome sin ventana, en los dos modos: sin errores, y las gráficas de
      los testigos de más se ocultan con `'uno'`.
-4. **`barreras`**: es del reparto ECO (ver abajo); **no se fusiona** hasta que el reparto lo diga.
+4. **`barreras`**: es del reparto ECO (ver abajo). Lleva dentro `main` hasta `118e5b5` (fusión `0d2f281`,
+   pedida por Juan Luis el 2026-12-25). **No se lleva a `main`** hasta que él lo diga: se le pregunta en
+   la tarea 10 del reparto.
 5. **`especies`** (worktree `.claude/worktrees/experimento-2/`): ya está entera en `main`. El
    worktree se puede quitar, con el permiso de Juan Luis.
 
 **Barreras geográficas: el reparto ECO**, en `reparto/` (no se commitea: está en
 `.git/info/exclude`). El tablón es `reparto/_ESTADO.md`, y la ficha, `reparto/proyecto.md`. El
 código va en la rama `barreras` (worktree `.claude/worktrees/barreras/`).
-- Están terminadas la tarea 01, el motor (`0c45eab`); la 02, el pincel de la interfaz
-  (`7188bea`); y la 03, las herramientas (`0a98cc1`).
-- Queda la 04, que es **manual y de banda ALTO**: diseñar con Juan Luis el experimento 5 en
-  `experimentos/05-barreras-geograficas/`. El reparto sigue activo en el lanzador, pero no tiene
-  tareas automáticas pendientes.
+- El estado de cada tarea está en el tablón. El 2026-12-25 estaban terminadas de la 01 a la 04 (motor,
+  dibujo, herramientas y diseño del experimento 5 con Juan Luis).
+- La ficha del experimento 5, con las medidas fijadas de antemano y quién decidió cada cosa, es
+  `experimentos/05-barreras-geograficas/EXPERIMENTO.md`, en la rama `barreras` (`810f0fc`).
+- De la 05 a la 09 las abre el lanzador (herramienta que mide por regiones, dos herramientas de dibujo
+  más, corridas y análisis). La 10, las conclusiones, es **con Juan Luis** y de banda ALTO.
 
 ## Siguiente paso
 
 Las tres fusiones (`experimento-4`, `experimento-6` y `testigos-con-coste`) están hechas y
 `main` está subido. **Preguntar a Juan Luis por dónde seguir:**
-- la tarea 04 del reparto ECO (diseñar con él el experimento 5, barreras; banda ALTO);
+- el experimento 5 (barreras) avanza solo con el lanzador; con él, solo la tarea 10 del reparto ECO,
+  cuando la 09 esté LISTA (banda ALTO);
 - la fase 5 del experimento 4;
-- el freno de la variante 1 del experimento 6;
+- programar el freno de la variante 1 del experimento 6 (**decidido por Juan Luis el 2026-12-25**: el
+  gasto por seguir vivo crece más deprisa que la reserva; parámetro nuevo, apagado por defecto, a
+  calibrar; lo hace la sesión del 6);
 - algo de `experimentos/IDEAS.md`.
 
 Antes de tocar nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol
@@ -109,7 +115,7 @@ Pendientes de documentación, mejor cuando la sesión del experimento 6 termine:
 - los hallazgos del 6 van numerados aparte (6.1, 6.2…).
 
 Banda de modelo para retomar: MEDIO (Sonnet 5.5 · Medio) para la documentación y tareas
-corrientes; para diseñar el experimento 5 con él, ALTO (Opus 5.5 · Alto).
+corrientes; para las conclusiones del experimento 5 con él, ALTO (Opus 5.5 · Alto).
 
 ## Decisiones tomadas
 
@@ -117,7 +123,7 @@ Las del experimento 4 están todas, con su porqué y quién las tomó, en la tab
 tomadas» de su ficha (`experimentos/04-depredadores/EXPERIMENTO.md`).
 Las del 6 están en su ficha (`experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md` en la
 rama `experimento-6`). Las de las barreras están en `reparto/proyecto.md` («Reglas del modelo
-decididas por Juan Luis (2026-12-24)»). Las más importantes:
+decididas por Juan Luis (2026-12-24)»), y las del experimento 5, en su ficha. Las más importantes:
 
 | Decisión | Por qué |
 |---|---|
@@ -158,6 +164,9 @@ Las de los experimentos 1-3 están en sus fichas y en `experimentos/HALLAZGOS.md
 | Reponer solo durante 100-200 ciclos, o con copias de los supervivientes | Son 1-2 días y las extinciones llegan hasta el día 30. Las copias no sirven si la especie llega a 0 |
 | Medidas «se extingue alguna especie» y «cuántas modalidades de herbívoros quedan» como medida principal | No distinguen: los errantes mueren siempre, y con reposición queda una modalidad en casi todas las ejecuciones |
 | Reutilizar código de sus proyectos antiguos (Ecosystems 2015, `pruebas_cpp` 2020, ecosystem 2016-19) | Arrastraba lo que los hundió (settings interpretados, organismos como diccionarios, orden fijo, toro). Las *ideas* de esos proyectos sí sirven: están en `IDEAS.md` |
+| Experimento 5: partir del 3 o del 4 | Juan Luis eligió el 6 (2026-12-25). En el 4, además, hay unos 80 herbívoros en todo el tablero y con regiones cerradas se extinguen casi todos los animales |
+| Experimento 5: nubes de puntos como control, y contar como especies las de movimiento o los linajes fundadores | Juan Luis, 2026-12-25: solo cuadrículas, y solo cuentan las estrategias. La nube de puntos sí se hace, como herramienta de dibujo |
+| Experimento 5: regiones del todo cerradas, y regiones de 8 con el 4 % de hueco | Juan Luis quiere un único ecosistema conectado, y unir 128 regiones pide al menos un 7 % |
 | Generador mulberry32 | Agota su periodo; se usa sfc32 |
 | Licencia puesta por Claude | La decisión es de Juan Luis y no la ha tomado |
 

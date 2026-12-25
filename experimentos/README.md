@@ -13,13 +13,25 @@ Cada experimento tiene su carpeta, con todo lo necesario para repetirlo sin toca
 Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia de uno a otro
 son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
 
-| Nº | Experimento | Pregunta | Etiqueta de git |
-|---|---|---|---|
-| 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
-| 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
-| 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
-| 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
-| 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
+Los experimentos están clasificados por la característica de los ecosistemas que estudian, de las
+once de [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
+cambia: es el de su carpeta, y va por orden de creación.
+
+| Característica | Nº | Experimento | Pregunta | Etiqueta de git |
+|---|---|---|---|---|
+| **1. Biodiversidad** | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
+| **2. Cooperación y comercio** | | *ninguno propio; el 6 la toca con el gen de parentesco* | | |
+| **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
+| **4. Pluricelularidad** | | *ninguno todavía* | | |
+| **5. Orden a partir del caos** | 7 | Cromosoma circular (previsto, por montar) | Si se siembran genomas al azar, ¿se enciende la vida sola? | — |
+| **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
+| **7. Reproducción sexual** | | *ninguno todavía* | | |
+| **8. Ritmo de la evolución** | | *ninguno todavía* | | |
+| **9. Ciclo vital** | | *ninguno todavía* | | |
+| **10. Dispersión y migración** | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
+|  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
+|  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
+| **11. Complejidad a partir de reglas simples** | | *ninguno todavía* | | |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).
@@ -74,11 +86,14 @@ Hace falta Node 22 o posterior y nada más: no hay dependencias.
 1. Si hace falta un mecanismo nuevo, se añade al motor como una opción que **no cambie nada
    cuando está apagada**, y se comprueba que los experimentos anteriores dan lo mismo.
 2. Carpeta nueva `NN-nombre/` con su `parametros.json` completo (lo exporta la app, o
-   `validar()` de `js/motor/parametros.js`) y su ficha.
+   `validar()` de `js/motor/parametros.js`) y su ficha. Debajo del título, la ficha dice a qué
+   característica de [FILOSOFIA.md](../FILOSOFIA.md) sirve, y el experimento se apunta en la
+   tabla de arriba.
 3. Las órdenes de la ficha se ejecutan y su salida se guarda en `resultados/` sin retocar.
 4. Los hallazgos se apuntan en la ficha y en [HALLAZGOS.md](HALLAZGOS.md), cada uno con la
    cifra que lo sostiene y el archivo donde está.
-5. Una opción más en el selector «Experimento» de `index.html` y una etiqueta de git.
+5. Una opción más en el selector «Experimento» de `index.html`, dentro del grupo de su
+   característica, y una etiqueta de git.
 6. Su `descripcion.html` para la app, con el resumen primero. Sin ella, la app simplemente no
    enseña la sección.
 

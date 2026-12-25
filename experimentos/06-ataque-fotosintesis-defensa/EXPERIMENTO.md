@@ -1,5 +1,8 @@
 # Experimento 6: ataque, fotosíntesis y defensa que suman 100
 
+**Característica:** 1, biodiversidad; también la 2, cooperación, por el gen de parentesco
+([FILOSOFIA.md](../../FILOSOFIA.md)).
+
 **Estado (2026-12-25): hecho. Motor, tests, herramienta, interfaz y resultados con la base sin
 ciclos de luz (ver «Resultados» y «Hallazgos»).** Los experimentos 1-3 siguen dando lo mismo,
 número a número. El motor, la herramienta y la interfaz están en `main` desde el 2026-12-24; los
