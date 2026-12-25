@@ -248,6 +248,7 @@ Contabilidad añadida en `mundo.cont`: `peleasTipo2` (ataques resueltos con el t
 | La base no tiene ciclos de luz: ni día y noche, ni estaciones, ni latitud (`modoLuz = uniforme`). Lo demás se queda como estaba | Juan Luis, 2026-12-24 | En este experimento no hacen falta; cada casilla recibe en cada ciclo la mitad de `ganancia`, lo mismo al día que antes en el ecuador |
 | La velocidad no entra en el reparto de las 100 unidades | Juan Luis, 2026-12-24 | Queda apuntada en `experimentos/IDEAS.md` como posibilidad para más adelante |
 | Base sin estaciones (`inclinacion = 0`) y solo errantes | Claude, revisable | Que lo único que actúe sea el reparto; con estaciones es una variante a un `clave=valor` |
+| Freno de la variante 1: la luz que recibe un organismo no pasa de la que cae en su casilla; el factor de reserva es `mín(1, E / E₀)` en vez de `E / E₀`. El combate sigue comparando `A · E` con `D′ · E′`. Será una opción apagada por defecto | Claude, por encargo de Juan Luis (2026-12-25); revisable. Sin implementar todavía | Sin tope, la luz da `0,012 · E` por ciclo (luz 4, F 60) y guardar esa reserva cuesta `0,00002 · E`: crecer rinde unas 600 veces lo que cuesta y la reserva no para. Con el tope se mantiene la idea de la nota (los pequeños producen menos) y desaparece la energía sacada de la nada; ser grande sigue ayudando en el combate, pero ahora cuesta, y el tamaño queda acotado por la luz que entra. Descartado: que el gasto por seguir vivo crezca con la reserva, porque ese gasto ya existe (el de la capacidad) y habría que multiplicarlo por cientos, lo que cambiaría los demás experimentos |
 
 ## Cómo repetirlo
 
@@ -657,9 +658,8 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
   casi lo mismo.
 - **La variante 1 no tiene equilibrio posible tal como está definida**: la ganancia por la luz
   y el coste de la capacidad crecen los dos en proporción al tamaño, así que o compensa ser
-  cada vez mayor o no compensa vivir. Para estudiarla haría falta un freno (por ejemplo, que el
-  gasto por seguir vivo crezca con la reserva, o que la luz crezca menos que la reserva). Es
-  una decisión de diseño pendiente de Juan Luis.
+  cada vez mayor o no compensa vivir. El freno está decidido (2026-12-25, ver «Decisiones»: la
+  luz no pasa de la que cae en la casilla), pero falta implementarlo y probarlo.
 - **No se ha variado** `frecuenciaAtaque`, `aprovechamientoPresa` ni `sigmaCapacidades`, ni se
   ha probado con estaciones (`inclinacion=23.44`), con las otras especies ni con la luz según
   la altura del sol. La luz que cambia solo se ha probado a un ritmo (80 años de cambio).
