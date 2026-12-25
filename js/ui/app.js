@@ -621,6 +621,11 @@ const CARACTERISTICAS_EXPERIMENTOS = Object.fromEntries(
     .map((o) => [o.value, o.parentElement.label]),
 );
 const FICHAS = 'https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/';
+// La ficha de cada entrada: la de su carpeta, salvo que la opción diga otra con `data-ficha`
+// (la parte de un experimento que tiene entrada propia apunta a su apartado de la ficha).
+const FICHAS_EXPERIMENTOS = Object.fromEntries(
+  [...$('s-experimento').options].filter((o) => o.value).map((o) => [o.value, o.dataset.ficha ?? `${o.value}/EXPERIMENTO.md`]),
+);
 
 const semillaDelPanel = () => Math.max(0, Math.round(Number($('i-semilla').value) || 0));
 
@@ -764,7 +769,7 @@ function actualizarExperimento() {
     sub.append(' · ', aDescripcion);
   }
   const enlace = document.createElement('a');
-  enlace.href = `${FICHAS}${experimento.carpeta}/EXPERIMENTO.md`;
+  enlace.href = `${FICHAS}${FICHAS_EXPERIMENTOS[experimento.carpeta]}`;
   enlace.target = '_blank';
   enlace.rel = 'noopener';
   enlace.textContent = 'ficha';

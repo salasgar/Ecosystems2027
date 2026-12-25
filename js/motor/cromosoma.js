@@ -11,14 +11,28 @@
 // coinciden con su secuencia de nivel (ver `nivelDe`). Lo que se hereda y muta
 // son las letras.
 //
-// En esta versión hay dos capacidades:
+// Siempre hay dos capacidades:
 //   fotosíntesis  la cifra `fotosintesis` del experimento 6 pasa a valer
 //                 100 · nivel / 14: de la luz se recibe esa parte. Sin el código
 //                 (nivel 0), no se recibe luz.
 //   sin efecto    la cifra `neutra`, 100 · nivel / 14. No hace nada: es la vara
 //                 de medir. Tiene las mismas letras que la fotosíntesis en otro
 //                 orden, así que es igual de probable que aparezca por azar.
-// El ataque y la defensa valen 0 en todos: nadie ataca a nadie.
+// Y otras cuatro que se encienden por separado (apagadas, todo va como con las
+// dos de arriba, número a número):
+//   ataque y defensa (`ataqueCromosoma`)   las cifras `ataque` y `defensa` del
+//                 experimento 6 valen 100 · nivel / 14, y el combate es el de
+//                 allí (capacidades.js, intentarAtaque). Apagadas, valen 0 en
+//                 todos: nadie ataca a nadie.
+//   movilidad (`movilidadCromosoma`)       la velocidad del organismo (el gen
+//                 `vel` de siempre) vale `velocidadCromosoma` · nivel / 14, y
+//                 se mueve y paga por ello como cualquier errante.
+//   reproducción (`reproduccionCromosoma`) quien pasa de su umbral de
+//                 reproducción solo intenta criar, en cada ciclo, con una
+//                 probabilidad que va de `probCriaSinCodigo` (nivel 0) a 1
+//                 (nivel 14). Apagada, lo intenta siempre, como hasta ahora.
+// Todas tienen las mismas letras que la fotosíntesis en otro orden. Ninguna
+// cuesta energía por tenerla: lo que cuesta es el sitio que ocupa en el cromosoma.
 //
 // Aquí está lo que ocurre pocas veces (sembrar, nacer, clonar, medir). En el
 // bucle de ciclo.js solo hay dos enganches: el nacimiento y la compactación.
@@ -100,18 +114,78 @@ function contiene(secuencia, codigo) {
   return false;
 }
 
+/**
+ * Capacidades que se leen del cromosoma, en el orden de la tabla del código. Las
+ * dos primeras están siempre; las otras, según los parámetros (ver `activas`).
+ */
+export const CAPACIDADES_CROMOSOMA = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion'];
+// Las que se añaden a las dos de siempre. Su secuencia se sortea después de las otras
+// dos y con un generador propio de cada una, así que añadirlas no cambia las de antes.
+const EXTRAS = ['ataque', 'defensa', 'movilidad', 'reproduccion'];
+const BARAJAS_EXTRA = 200; // intentos de barajar las letras de la fotosíntesis antes de sortear la secuencia
+
+/** Capacidades del cromosoma que están encendidas con los parámetros `p`, en el orden de la tabla. */
+export function activas(p) {
+  const lista = ['fotosintesis', 'neutra'];
+  if (p.ataqueCromosoma === 'si') lista.push('ataque', 'defensa');
+  if (p.movilidadCromosoma === 'si') lista.push('movilidad');
+  if (p.reproduccionCromosoma === 'si') lista.push('reproduccion');
+  return lista;
+}
+
+/** Si `una` y `otra` (17 letras cada una) pueden convivir: ningún código aparece dentro de la otra secuencia. */
+function compatibles(una, otra) {
+  return !contiene(una, otra.subarray(0, LARGO_CODIGO)) && !contiene(otra, una.subarray(0, LARGO_CODIGO));
+}
+
+/**
+ * Secuencia de la capacidad número `indice` de EXTRAS para la tabla `clave`. Son
+ * las letras de la fotosíntesis barajadas (las 4 del código entre sí y las 13 del
+ * nivel entre sí), de modo que ningún código aparezca dentro de otra secuencia de
+ * la tabla, ni al derecho ni al revés: así todas son igual de probables por azar
+ * y tener una no da ni quita otra. Si barajando no sale (un código con letras
+ * repetidas tiene pocas ordenaciones), se sortea letra a letra, con las
+ * frecuencias de las letras. Usa un generador propio.
+ */
+function secuenciaExtra(clave, indice, foto, anteriores) {
+  const est = crearAzar((Math.imul(clave ^ 0x0c0d160, 0x9e3779b1) + 0x7f4a7c15 * (indice + 1)) >>> 0);
+  const total = LARGO_CODIGO + LARGO_NIVEL;
+  const barajar = (v, desde, hasta) => {
+    for (let i = hasta - 1; i > desde; i--) {
+      const j = desde + Math.floor((entero32(est) / DOS32) * (i - desde + 1));
+      const x = v[i]; v[i] = v[j]; v[j] = x;
+    }
+  };
+  const vale = (v) => anteriores.every((otra) => compatibles(v, otra));
+  for (let intento = 0; intento < BARAJAS_EXTRA; intento++) {
+    const v = foto.slice();
+    barajar(v, 0, LARGO_CODIGO);
+    barajar(v, LARGO_CODIGO, total);
+    if (vale(v)) return v;
+  }
+  for (;;) {
+    const v = new Uint8Array(total);
+    for (let k = 0; k < total; k++) v[k] = letraAlAzar(est);
+    if (vale(v)) return v;
+  }
+}
+
 const TABLAS = new Map();
 
 /**
- * Tabla del código para una `semillaCodigo`: { fotosintesis, neutra }, cada una
- * con sus 17 letras (4 de código y 13 de nivel).
+ * Tabla del código para una `semillaCodigo`: una secuencia de 17 letras (4 de
+ * código y 13 de nivel) por cada capacidad de CAPACIDADES_CROMOSOMA.
  *
- * Con 0, las secuencias de la nota. Con otro valor, se sortean con un generador
- * propio (no toca el del mundo): las 17 letras de la fotosíntesis, con las
- * frecuencias de las letras; la capacidad sin efecto son esas mismas letras
- * barajadas (las 4 del código entre sí y las 13 del nivel entre sí), de modo que
- * ningún código aparezca dentro de la otra secuencia. Si no hay forma (por
- * ejemplo, un código 0000), se sortea otra fotosíntesis.
+ * Con 0, la fotosíntesis y la capacidad sin efecto son las de la nota. Con otro
+ * valor, se sortean con un generador propio (no toca el del mundo): las 17 letras
+ * de la fotosíntesis, con las frecuencias de las letras; la capacidad sin efecto
+ * son esas mismas letras barajadas (las 4 del código entre sí y las 13 del nivel
+ * entre sí), de modo que ningún código aparezca dentro de la otra secuencia. Si
+ * no hay forma (por ejemplo, un código 0000), se sortea otra fotosíntesis.
+ *
+ * Las demás capacidades (ataque, defensa, movilidad y reproducción) salen
+ * después, cada una con su generador (ver `secuenciaExtra`): la fotosíntesis y
+ * la capacidad sin efecto de cada tabla son las mismas con ellas que sin ellas.
  */
 export function tablaDeCodigo(semillaCodigo) {
   const clave = semillaCodigo >>> 0;
@@ -141,6 +215,11 @@ export function tablaDeCodigo(semillaCodigo) {
       if (neutra !== null) { tabla = { fotosintesis: foto, neutra }; break; }
     }
   }
+  const anteriores = [tabla.fotosintesis, tabla.neutra];
+  EXTRAS.forEach((nombre, indice) => {
+    tabla[nombre] = secuenciaExtra(clave, indice, tabla.fotosintesis, anteriores);
+    anteriores.push(tabla[nombre]);
+  });
   TABLAS.set(clave, tabla);
   return tabla;
 }
@@ -238,18 +317,104 @@ export function prepararCromosomas(mundo) {
   mundo.fundador = new Int32Array(mundo.capacidad);       // número del organismo al azar del que desciende
   mundo.nFundadores = 0;                                  // organismos al azar creados hasta ahora
   mundo.tablaCodigo = tablaDeCodigo(mundo.p.semillaCodigo);
+  // Las capacidades que se encienden por separado (ver la cabecera).
+  const p = mundo.p;
+  mundo.cromAtaque = p.ataqueCromosoma === 'si';
+  mundo.cromMovilidad = p.movilidadCromosoma === 'si';
+  if (p.reproduccionCromosoma === 'si') {
+    mundo.cria = new Float64Array(mundo.capacidad);       // cifra (0 a 100) de la capacidad de reproducirse
+    mundo.umbralCria = new Float64Array(mundo.capacidad); // derivado: su probabilidad de intentarlo en un ciclo, por 2^32
+  }
 }
 
-/** Calcula las cifras del organismo `i` (fotosíntesis y sin efecto) leyendo su cromosoma. */
+/**
+ * Probabilidad de que un organismo que pasa de su umbral intente reproducirse en
+ * un ciclo, según la cifra (0 a 100) de su capacidad de reproducirse: de
+ * `probCriaSinCodigo` (sin el código) a 1 (las 17 letras), en línea recta.
+ */
+export function probabilidadDeCria(p, cifra) {
+  return p.probCriaSinCodigo + (1 - p.probCriaSinCodigo) * (cifra / 100);
+}
+
+/** Velocidad que da la cifra (0 a 100) de la movilidad: de 0 a `velocidadCromosoma`, en línea recta. */
+export function velocidadDeMovilidad(p, cifra) {
+  return p.velocidadCromosoma * (cifra / 100);
+}
+
+/** Cifra (0 a 100) de la movilidad del organismo `i`, o 0 si la movilidad no se lee del cromosoma. */
+export function cifraMovilidad(mundo, i) {
+  return mundo.cromMovilidad && mundo.p.velocidadCromosoma > 0 ? (100 * mundo.vel[i]) / mundo.p.velocidadCromosoma : 0;
+}
+
+/**
+ * Calcula las cifras del organismo `i` leyendo su cromosoma: la fotosíntesis y la
+ * capacidad sin efecto siempre; el ataque y la defensa, la velocidad y la
+ * capacidad de reproducirse, si están encendidas (si no, el ataque y la defensa
+ * valen 0 y lo demás no se toca).
+ */
 export function leerCromosoma(mundo, i) {
   const L = mundo.largoCromosoma;
   const tabla = mundo.tablaCodigo;
-  mundo.fotosintesis[i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, tabla.fotosintesis);
-  mundo.neutra[i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, tabla.neutra);
-  mundo.ataque[i] = 0;
-  mundo.defensa[i] = 0;
+  const crom = mundo.cromosoma;
+  const desde = i * L;
+  mundo.fotosintesis[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.fotosintesis);
+  mundo.neutra[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.neutra);
+  if (mundo.cromAtaque) {
+    mundo.ataque[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.ataque);
+    mundo.defensa[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.defensa);
+  } else {
+    mundo.ataque[i] = 0;
+    mundo.defensa[i] = 0;
+  }
   mundo.ataque2[i] = 0;
   mundo.defensa2[i] = 0;
+  if (mundo.cromMovilidad) {
+    mundo.vel[i] = velocidadDeMovilidad(mundo.p, CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.movilidad));
+  }
+  if (mundo.cria !== null) {
+    const cifra = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.reproduccion);
+    mundo.cria[i] = cifra;
+    mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
+  }
+}
+
+/**
+ * Vuelve a calcular lo que se deriva del cromosoma y no se guarda con el estado
+ * (la capacidad de reproducirse). Se llama al reconstruir un mundo guardado.
+ */
+export function rederivarCromosomas(mundo) {
+  if (mundo.cria === null) return;
+  const L = mundo.largoCromosoma;
+  for (let i = 0; i < mundo.N; i++) {
+    const cifra = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.reproduccion);
+    mundo.cria[i] = cifra;
+    mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
+  }
+}
+
+/**
+ * Fallos de coherencia entre las cifras del organismo `i` y su cromosoma, para
+ * `comprobarInvariantes` (mundo.js): lista de textos, vacía si todo está bien.
+ */
+export function fallosDeCromosoma(mundo, i) {
+  const fallos = [];
+  const L = mundo.largoCromosoma;
+  const tabla = mundo.tablaCodigo;
+  const cifra = (nombre) => CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, tabla[nombre]);
+  const comparar = (nombre, tiene, debe) => {
+    if (tiene !== debe) fallos.push(`organismo ${i}: su ${nombre} (${tiene}) no es la de su cromosoma (${debe})`);
+  };
+  comparar('fotosíntesis', mundo.fotosintesis[i], cifra('fotosintesis'));
+  comparar('característica sin efecto', mundo.neutra[i], cifra('neutra'));
+  comparar('ataque', mundo.ataque[i], mundo.cromAtaque ? cifra('ataque') : 0);
+  comparar('defensa', mundo.defensa[i], mundo.cromAtaque ? cifra('defensa') : 0);
+  if (mundo.ataque2[i] !== 0 || mundo.defensa2[i] !== 0) fallos.push(`organismo ${i}: tiene ataque 2 o defensa 2 con cromosoma`);
+  if (mundo.cromMovilidad) comparar('velocidad', mundo.vel[i], velocidadDeMovilidad(mundo.p, cifra('movilidad')));
+  if (mundo.cria !== null) {
+    comparar('capacidad de reproducirse', mundo.cria[i], cifra('reproduccion'));
+    comparar('probabilidad de criar', mundo.umbralCria[i], probabilidadDeCria(mundo.p, cifra('reproduccion')) * DOS32);
+  }
+  return fallos;
 }
 
 /**
@@ -299,7 +464,8 @@ export function mutarCromosoma(letras, desde, L, mu, est) {
  * Cromosoma de la cría `j` del organismo `i`, con el generador `est` (el del
  * mundo, ya volcado). Es el del progenitor con sus mutaciones; con
  * `herenciaCromosoma` = «no» (el control), uno nuevo al azar. Desciende del
- * mismo fundador que su progenitor.
+ * mismo fundador que su progenitor. Con la movilidad leída del cromosoma, deja
+ * la velocidad de la cría en `mundo.vel[j]`: ciclo.js la recoge de ahí.
  */
 export function nacerConCromosoma(mundo, i, j, est) {
   const L = mundo.largoCromosoma;
@@ -316,12 +482,18 @@ export function nacerConCromosoma(mundo, i, j, est) {
   if (cambios > 0) {
     leerCromosoma(mundo, j);
   } else {
+    // Mismo cromosoma, mismas cifras: se copian sin volver a leerlo.
     mundo.fotosintesis[j] = mundo.fotosintesis[i];
     mundo.neutra[j] = mundo.neutra[i];
-    mundo.ataque[j] = 0;
-    mundo.defensa[j] = 0;
+    mundo.ataque[j] = mundo.ataque[i];
+    mundo.defensa[j] = mundo.defensa[i];
     mundo.ataque2[j] = 0;
     mundo.defensa2[j] = 0;
+    if (mundo.cromMovilidad) mundo.vel[j] = mundo.vel[i];
+    if (mundo.cria !== null) {
+      mundo.cria[j] = mundo.cria[i];
+      mundo.umbralCria[j] = mundo.umbralCria[i];
+    }
   }
   // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades.
   mundo.parentesco[j] = mundo.parentesco[i];
@@ -350,6 +522,10 @@ export function moverCromosoma(mundo, h, u) {
   const L = mundo.largoCromosoma;
   mundo.cromosoma.copyWithin(h * L, u * L, (u + 1) * L);
   mundo.fundador[h] = mundo.fundador[u];
+  if (mundo.cria !== null) {
+    mundo.cria[h] = mundo.cria[u];
+    mundo.umbralCria[h] = mundo.umbralCria[u];
+  }
 }
 
 /** Cromosoma del organismo `i`, como texto. */
@@ -360,6 +536,24 @@ export function cromosomaDe(mundo, i) {
 /** Nivel (0 a 14) de la fotosíntesis del organismo `i`. */
 export function nivelFotosintesis(mundo, i) {
   return mundo.fotosintesis[i] / CIFRA_POR_NIVEL;
+}
+
+/**
+ * Niveles (0 a 14) de las capacidades del organismo `i`, por nombre: los de las
+ * que están encendidas. Para las herramientas y la interfaz.
+ */
+export function nivelesDe(mundo, i) {
+  const niveles = {
+    fotosintesis: mundo.fotosintesis[i] / CIFRA_POR_NIVEL,
+    neutra: mundo.neutra[i] / CIFRA_POR_NIVEL,
+  };
+  if (mundo.cromAtaque) {
+    niveles.ataque = mundo.ataque[i] / CIFRA_POR_NIVEL;
+    niveles.defensa = mundo.defensa[i] / CIFRA_POR_NIVEL;
+  }
+  if (mundo.cromMovilidad) niveles.movilidad = cifraMovilidad(mundo, i) / CIFRA_POR_NIVEL;
+  if (mundo.cria !== null) niveles.reproduccion = mundo.cria[i] / CIFRA_POR_NIVEL;
+  return niveles;
 }
 
 /** Nivel (0 a 14) de la capacidad sin efecto del organismo `i`. */

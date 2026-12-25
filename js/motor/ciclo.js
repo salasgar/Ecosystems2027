@@ -16,7 +16,8 @@
 //       ver capacidades.js
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
-//   7. reproducción (las plantas de la cadena trófica lanzan una semilla)
+//   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
+//      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad
 //
 // Con la cadena trófica y días de arranque, al empezar cada día del arranque se
 // reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
@@ -135,6 +136,9 @@ export function avanzar(mundo, nCiclos) {
   const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
   const conCromosoma = mundo.cromosoma !== null;
+  // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
+  const movilidadCromosoma = mundo.cromMovilidad;
+  const umbralCria = mundo.umbralCria;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -520,8 +524,19 @@ export function avanzar(mundo, nCiclos) {
           }
         }
 
-        // 7. Reproducción.
-        if (E > umbral[i]) {
+        // 7. Reproducción. Con la capacidad de reproducirse leída del cromosoma, quien
+        // pasa del umbral solo lo intenta con la probabilidad que le dé su nivel.
+        let cria = E > umbral[i];
+        if (cria && umbralCria !== null) {
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
+          cria = (tt >>> 0) < umbralCria[i];
+        }
+        if (cria) {
           const dada = reserva[i];
           const coste = costeFijo + costeProp * dada;
           // El testigo de la reserva paga el coste proporcional, pero no da nada a la cría.
@@ -686,6 +701,7 @@ export function avanzar(mundo, nCiclos) {
                 }
                 if (conCromosoma) {
                   nacerConCromosoma(mundo, i, j, est);
+                  if (movilidadCromosoma) hv = vel[j]; // la velocidad sale del cromosoma de la cría
                 } else if (hayCap) {
                   nacerConCapacidades(mundo, i, j, est);
                 } else {

@@ -25,7 +25,9 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    capacidades y se come a un vecino si su ataque supera la defensa del otro. ¿Equilibrio,
    ciclos o autodestrucción? (El 5 está en otra rama.)
 8. **Cromosoma circular.** Cada organismo lleva un cromosoma de letras y su fotosíntesis se lee de
-   él. Si se siembran cromosomas al azar, ¿se enciende la vida sola?
+   él. Si se siembran cromosomas al azar, ¿se enciende la vida sola? En su segunda parte se leen
+   del cromosoma también el ataque, la defensa, la movilidad y la reproducción: si compiten por
+   el sitio, ¿salen formas de vida distintas?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -280,6 +282,17 @@ decisiones y quién las tomó, está en la
   `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
   (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa
   valen 0. Las cifras no suman 100. `semillaCodigo` distinto de 0 sortea otras secuencias.
+- **Cuatro capacidades más, que se encienden aparte** (apagadas, todo lo anterior va igual,
+  número a número). Sus secuencias son las letras de la fotosíntesis en otro orden. Ninguna
+  cuesta energía por tenerla.
+  - `ataqueCromosoma = si`: las cifras `ataque` (`0214 0020011131230`) y `defensa`
+    (`4210 1100103200123`) valen `100 · nivel / 14`, y se pelea como en el experimento 6.
+  - `movilidadCromosoma = si`: la velocidad vale `velocidadCromosoma · nivel / 14`
+    (`1204 1303220100011`); la de la cría sale de su propio cromosoma. Moverse cuesta lo de
+    siempre.
+  - `reproduccionCromosoma = si`: en el paso 7 del turno, quien pasa de su umbral solo intenta
+    criar con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14`
+    (`1240 3101001213020`); gasta un número al azar por organismo y ciclo en que pasa del umbral.
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
   apagan `parentesco`, los dos tipos de ataque y la cadena trófica.
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
