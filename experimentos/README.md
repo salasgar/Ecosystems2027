@@ -14,7 +14,7 @@ Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia
 son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
 
 Los experimentos están clasificados por la característica de los ecosistemas que estudian, de las
-once de [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
+numeradas en [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
 cambia: es el de su carpeta, y va por orden de creación.
 
 | Característica | Nº | Experimento | Pregunta | Etiqueta de git |
@@ -33,6 +33,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
 | **11. Complejidad a partir de reglas simples** | | *ninguno todavía* | | |
+| **12. Callejones evolutivos sin salida** | | *ninguno todavía; el candidato es una variante del 8* | | |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).

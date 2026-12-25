@@ -68,6 +68,37 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
     año 199). Sin estaciones (inclinación 0) baja a 0,40 en todas. La hace subir el ciclo de
     vaciarse y repoblarse, no la latitud.
 
+## Experimento 4: plantas, herbívoros y carnívoros
+
+Ficha: [04-depredadores/EXPERIMENTO.md](04-depredadores/EXPERIMENTO.md).
+Parejas de mundos con la misma siembra, sin y con carnívoros, 50 años. Punto base: luz uniforme de
+2,4, sin día y noche ni estaciones, 40 parejas. La robustez añade cuatro puntos, con 20 o 40 parejas
+cada uno. Van numerados aparte (4.1, 4.2…). Las cifras son medianas de las parejas.
+
+- **4.1. No aparece ningún caso en que los carnívoros eviten extinciones.** La hipótesis era que un
+  ecosistema con carnívoros es más estable. En el punto base los herbívoros no se extinguen en
+  ninguna rama, y en tres de los cuatro puntos de robustez la comparación no es concluyente.
+- **4.2. Con día y noche y luz 3,6, los carnívoros acaban con los herbívoros.** Se extinguen en las
+  40 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos (p ≈ 7 · 10⁻¹²). Después
+  mueren los carnívoros. Es un punto elegido sabiendo por la calibración que ahí se hundían: no
+  dice lo frecuente que es.
+- **4.3. Con carnívoros, los herbívoros oscilan más.** Pasa en 39 de las 40 parejas del punto base y
+  en las 65 que se pueden medir con luz 4,8, con carnívoros que aprovechan toda la presa y con día
+  y noche. Con estaciones a 45° no hay diferencia (14 de 28).
+- **4.4. La luz de más se la llevan sobre todo los carnívoros.** Al doblar la luz, los herbívoros
+  pasan de 110 a 288 si están solos, pero solo de 91 a 111 con carnívoros, que pasan de 52 a 129.
+- **4.5. Con carnívoros hay más plantas.** En el punto base, un 55 % más de plantas y un 17 % menos
+  de herbívoros.
+- **4.6. Queda una sola modalidad de movimiento de herbívoros**, hacia el día 40, con carnívoros y
+  sin ellos. Ganan la que gira, la que va por tramos o la heredera; la errante, nunca.
+- **4.7. En los herbívoros la fidelidad baja a 0,085**, al revés que en los organismos del
+  experimento 3 (hallazgo 18).
+- **4.8. La fuerza de los carnívoros sube sin que se vea dónde para:** de 1,9 en el día 40 a 4,1 en el
+  año 50.
+
+El punto de estaciones a 45° no sirvió para poner a prueba la hipótesis: los herbívoros se
+extinguen en las 80 ramas. Se había calibrado con 10 años y no con 50.
+
 ## Experimento 6: ataque, fotosíntesis y defensa
 
 Ficha: [06-ataque-fotosintesis-defensa/EXPERIMENTO.md](06-ataque-fotosintesis-defensa/EXPERIMENTO.md).
@@ -210,6 +241,12 @@ a 40 ± error típico.
   hallazgo 12, que por ahora se apoya en el reparto por latitud.
 - **¿Qué pasa con la luz según la altura del sol**, con otros costes o con otro tamaño de
   día? Todo lo anterior es con los parámetros por defecto.
+- **¿Hay algún caso, en el experimento 4, en que los carnívoros eviten la extinción de los
+  herbívoros?** Haría falta un punto en que los herbívoros solos se extingan a veces y los
+  carnívoros duren. No apareció en los 30 de la calibración; habría que buscarlo a 50 años.
+- **¿Por qué, en el experimento 4, los carnívoros hunden a los herbívoros con día y noche y no con
+  luz uniforme?** Lo más natural es que amplifiquen una oscilación que el día y la noche ya hacen
+  mayor; no está comprobado.
 - **¿Por qué, en el experimento 6 con mucha luz, el ataque queda por encima de la cifra sin
   efecto?** ¿Selección de ahora o un resto de los primeros años que se borra despacio? Con poca
   luz ya se sabe que es solo mutación (hallazgo 6.2).
