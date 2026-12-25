@@ -1,7 +1,7 @@
 // Aplicación: une el Worker de la simulación, el mapa, el panel de parámetros
 // y las gráficas.
 
-import { DEFINICIONES, definicion, porDefecto, validar, avisos } from '../motor/parametros.js';
+import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } from '../motor/parametros.js';
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
@@ -59,6 +59,7 @@ let csvPendiente = false;
 // { carpeta, semilla, parametros }, o null si los parámetros son libres.
 let experimento = leer('experimento', null);
 let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
+let avisoImportacion = '';  // el último archivo importado traía parámetros que esta versión no conoce
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
@@ -595,6 +596,7 @@ function actualizarPanel() {
   for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
   const lista = $('avisos');
   const textos = avisos(parametros);
+  if (avisoImportacion) textos.unshift(avisoImportacion);
   lista.textContent = '';
   for (const texto of textos) {
     const li = document.createElement('li');
@@ -790,7 +792,9 @@ function alCambiarParametro(clave, valor) {
   actualizarPanel();
 }
 
-function ponerParametros(nuevos) {
+/** Cambia de golpe todos los parámetros del panel. El aviso solo lo trae la importación. */
+function ponerParametros(nuevos, aviso = '') {
+  avisoImportacion = aviso;
   parametros = validar(nuevos);
   rellenarFormulario($('formulario'), parametros);
   guardar('parametros', parametros);
@@ -922,6 +926,18 @@ $('b-exportar-parametros').addEventListener('click', () => {
   descargar(new Blob([contenido], { type: 'application/json' }), `parametros-${sello()}.json`);
 });
 $('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
+
+/** Aviso para un archivo con parámetros que esta versión no conoce (validar los descarta). */
+function avisoDeDesconocidos(claves) {
+  if (claves.length === 0) return '';
+  const MAXIMO = 8;
+  let lista = claves.slice(0, MAXIMO).join(', ');
+  if (claves.length > MAXIMO) lista += ` y ${claves.length - MAXIMO} más`;
+  const que = claves.length === 1
+    ? 'un parámetro que esta versión de la página no conoce y que se ha ignorado'
+    : `${claves.length} parámetros que esta versión de la página no conoce y que se han ignorado`;
+  return `El archivo importado trae ${que}: ${lista}. Seguramente es de otra versión, así que la simulación puede no salir igual.`;
+}
 $('f-parametros').addEventListener('change', async () => {
   const archivo = $('f-parametros').files[0];
   $('f-parametros').value = '';
@@ -929,7 +945,8 @@ $('f-parametros').addEventListener('change', async () => {
   try {
     const datos = JSON.parse(await archivo.text());
     if (datos.semilla !== undefined) $('i-semilla').value = datos.semilla;
-    ponerParametros(datos.parametros ?? datos);
+    const nuevos = datos.parametros ?? datos;
+    ponerParametros(nuevos, avisoDeDesconocidos(desconocidas(nuevos)));
     mostrarError('');
   } catch {
     mostrarError('Ese archivo no contiene parámetros válidos.');

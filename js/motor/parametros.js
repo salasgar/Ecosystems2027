@@ -323,6 +323,14 @@ export function validar(entrada = {}) {
   return p;
 }
 
+/**
+ * Claves de la entrada que esta versión no conoce: las que validar descarta sin decir
+ * nada. Sirve para avisar al importar un archivo hecho con otra versión.
+ */
+export function desconocidas(entrada = {}) {
+  return Object.keys(entrada).filter((clave) => !POR_CLAVE.has(clave));
+}
+
 /** Avisos sobre combinaciones de parámetros que suelen acabar mal. */
 export function avisos(p) {
   const lista = [];
