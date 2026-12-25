@@ -2,12 +2,12 @@
 
 Es el criterio para decidir qué experimentos merece la pena hacer y cómo plantearlos.
 
-El método y las características 1 a 7 los escribió Juan Luis el 2026-12-25. Lo demás se añadió
+El método y las características 1 a 7 y la 11 los escribió Juan Luis el 2026-12-25. Lo demás se añadió
 ese mismo día a petición suya y lo redactó Claude: las características 8 y 9, a partir de notas
 antiguas de Juan Luis que se citan en cada una; la 10, a partir de las preguntas de sus
 experimentos 1 a 3; y los apartados «Cómo se aplica el método», «Cómo
-sabremos que lo hemos conseguido» y «En qué orden», que son una propuesta y Juan Luis puede
-cambiar.
+sabremos que lo hemos conseguido», «En qué orden» y «Otras características posibles», que son una
+propuesta y Juan Luis puede cambiar.
 
 ## El método
 
@@ -37,7 +37,8 @@ cambiar.
   experimento 6. Para saber si una regla es la causa, se repite sin ella con las mismas semillas.
 - **Varias semillas y más de un valor de los parámetros.** Lo que sale en una sola semilla, o solo
   con unos parámetros muy concretos, es una anécdota. Hasta dónde aguanta el resultado al mover
-  los parámetros es parte del resultado.
+  los parámetros es parte del resultado. En un modelo determinista no hay semillas: lo que se
+  varía es el tablero de partida.
 - **Lo que se va a medir se decide antes de mirar los resultados,** y se escribe en la ficha.
 - **Un resultado negativo también es un hallazgo.** Si la característica no aparece, o si la
   hipótesis no se puede poner a prueba (como en el experimento 4), se anota igual y con la misma
@@ -95,6 +96,11 @@ inviables, pero que, al tener más posibilidades de replicarse aquellos organism
 más coherentes, de repente se encienda la vida y surjan organismos capaces de sobrevivir y
 evolucionar por sí mismos dando lugar a formas de vida sorprendentes y difíciles de prever,
 generando ecosistemas complejos y biodiversos.
+
+Otra forma de simularlo: establecer una serie de rutas metabólicas al azar (el caos) y que los
+organismos, al principio inviables, terminen por escoger aquellos subconjuntos de rutas
+metabólicas que los hacen viables. (El mecanismo está descrito en
+[Rutas metabólicas al azar](experimentos/IDEAS.md#rutas-metabólicas-al-azar).)
 
 ### 6. Complejidad de los ecosistemas
 
@@ -167,6 +173,26 @@ de donde nacieron.
   tiempo? ¿Conviene heredar el rumbo de los padres, y hasta qué punto?
 - ¿Deja más descendencia el que llega primero a una tierra vacía?
 
+### 11. Complejidad a partir de reglas simples
+
+El Juego de la Vida, de Conway, es fascinante porque a partir de reglas muy simples surge una
+complejidad enorme. También me gustaría explorar esta idea con Ecosystems2027.
+
+El Juego de la Vida cumple dos ideas aparentemente contrapuestas:
+
+- **Simplicidad → caos.** Una enorme complejidad emergente a partir de reglas muy simples. Es una
+  complejidad literalmente caótica.
+- **Caos → orden.** De ese caos emerge un orden: aparecen estructuras autorreplicantes, barcos,
+  osciladores…
+
+Reglas simples → comportamiento caótico → espontáneamente surgen estructuras funcionales. Es
+decir: simplicidad → caos → orden.
+
+Ecosystems2027 difiere del Juego de la Vida en que tiene reglas con un componente aleatorio,
+mientras que las leyes de Conway son 100 % deterministas. No obstante, también podemos explorar
+variantes deterministas del Juego de la Vida que tengan que ver con depredador-presa o con otros
+aspectos de los ecosistemas.
+
 ## Cómo sabremos que lo hemos conseguido
 
 *Propuesta de Claude.* Para cada característica, qué tendría que verse y qué se mediría. Las
@@ -179,12 +205,13 @@ experimento.
 | 2 | Cooperación y comercio | Un organismo renuncia a un beneficio propio en favor de otro, y más cuanto más emparentados están. En el comercio: hay intercambios voluntarios que llevan cada recurso de donde abunda a donde falta. | El grado de parentesco a partir del cual se deja de ayudar, comparado con una cifra sin efecto. El recurso que pasa de una zona a otra, y si el intercambio desaparece cuando los recursos se reparten por igual. |
 | 3 | Medio físico | Aquí no hay nada que conseguir, sino que comparar: el mismo ecosistema con el elemento (una barrera, las estaciones, el relieve) y sin él da resultados distintos. | Extinciones, oscilaciones de la población y distancia genética entre regiones, con las mismas semillas en los dos casos. |
 | 4 | Pluricelularidad | Los organismos que viven pegados a otros dejan más descendencia que los que viven solos. Después, los de una misma colonia se diferencian según el sitio que ocupan. | Descendencia de los agrupados frente a los aislados. Diferencia de rasgos entre el borde y el interior de una colonia de parientes. |
-| 5 | Orden a partir del caos | Sembrando genomas al azar, casi todos inviables, aparece una población que se mantiene sola cuando se deja de sembrar. | Qué fracción de los genomas al azar es viable (tiene que ser muy baja, o no hay nada que explicar), cuánto tarda en encenderse y si la población dura sin siembra. |
+| 5 | Orden a partir del caos | Sembrando genomas al azar, casi todos inviables, aparece una población que se mantiene sola cuando se deja de sembrar. Con rutas metabólicas al azar: los organismos se quedan con un subconjunto de rutas que los mantiene. | Qué fracción de los genomas al azar es viable (tiene que ser muy baja, o no hay nada que explicar), cuánto tarda en encenderse y si la población dura sin siembra. Con rutas metabólicas: qué rutas usa la población viable y si ejecuciones distintas llegan al mismo subconjunto. |
 | 6 | Complejidad | Quitar o añadir una especie cambia la suerte de otra con la que no trata directamente. En particular, quitar al depredador lleva a la extinción de su presa. | Extinciones y abundancia de las demás especies, por parejas de ejecuciones con la misma semilla, con la especie y sin ella. |
 | 7 | Reproducción sexual | Pudiendo elegir entre las dos formas, y pagando la sexual su coste, la sexual se mantiene en unos ambientes y en otros no. Después, dos sexos que invierten distinto en cada cría y eligen pareja con distinta exigencia. | La fracción de nacimientos sexuales a lo largo del tiempo y según el ambiente. La inversión por cría y la tolerancia al elegir pareja de cada sexo. |
 | 8 | Ritmo de la evolución | Los genes no cambian a velocidad constante: hay temporadas largas casi quietas y cambios rápidos. La frecuencia de las mutaciones, si se hereda, baja en ambiente estable y sube tras una catástrofe. | El cambio genético por generación a lo largo de un linaje, comparado con el de un gen testigo. La población, la extensión y la duración de los linajes según lo deprisa que cambian. |
 | 9 | Ciclo vital | La longevidad se queda en un valor intermedio, distinto según la estrategia y el ambiente. Con fases: organismos que cambian de forma de vida en un momento de su vida que se repite de una generación a otra. | La edad a la que se muere y el gen que la gobierna, frente a un testigo. A qué edad se cambia de fase y cuánto dura cada una. |
 | 10 | Dispersión y migración | Organismos que pagan por moverse aunque puedan quedarse quietos, y poblaciones o linajes que se desplazan con las estaciones y vuelven. | La velocidad frente a su gen testigo. El desplazamiento de cada organismo en vida y el de los linajes. La ocupación por latitud y fecha. |
+| 11 | Complejidad a partir de reglas simples | Con muy pocas reglas aparecen estructuras que nadie ha escrito y que duran, se desplazan o se copian, como los planeadores del Juego de la Vida. Lo que pasa a gran escala no se adivina leyendo las reglas. | Cuántas reglas y parámetros tiene el modelo, frente a cuántos tipos distintos de estructura o de comportamiento aparecen. Si las estructuras duran más que los organismos que las forman. Se separa lo que aparece solo, partiendo de un tablero al azar, de lo que las reglas permiten construir a propósito. |
 
 ## En qué orden
 
@@ -198,14 +225,121 @@ experimento.
   convivan.
 - **La 2 (cooperación) va antes que la 4 (pluricelularidad):** una colonia es cooperación entre
   parientes que además viven pegados.
-- **La 5 (orden a partir del caos) va por libre,** porque pide otro tipo de genoma. Si sale bien,
-  ese genoma puede servir de base a la 1, la 7 y la 9.
+- **La 5 (orden a partir del caos) va por libre,** porque pide otro tipo de genoma, o sustancias
+  y rutas metabólicas, que el motor no tiene. Si sale bien, ese genoma puede servir de base a la
+  1, la 7 y la 9.
+- **La 11 (complejidad a partir de reglas simples) no depende de ninguna, y enlaza con la 5:** en
+  el Juego de la Vida las reglas simples dan caos y del caos sale el orden, así que un mismo
+  modelo puede servir a las dos. Es el paso 2 del método llevado al extremo, y conviene empezarla
+  con un modelo propio, más pequeño que el de los demás experimentos. Si es determinista, tiene
+  que ser propio a la fuerza, porque el motor de Ecosystems2027 usa el azar.
 - **La 8 y la 9 piden sobre todo herramientas de medida** (linajes, genes testigo, edades). Parte
   de la 8 se puede medir sobre experimentos ya hechos.
+
+## Otras características posibles
+
+*De la cosecha de Claude.* No salen de las notas de Juan Luis ni de sus experimentos, y por eso
+van aparte y sin número. Si alguna pasa a ser una característica, se numera y se sube a la lista.
+
+### A. La aparición de las especies
+
+La vida no es un continuo: está repartida en especies, grupos separados con huecos entre ellos.
+Las especies nuevas aparecen cuando una población se parte en dos que dejan de parecerse, muchas
+veces porque una barrera las ha separado.
+
+- Si la especie no viene dada, ¿se parte sola una población en grupos distintos?
+- ¿Hace falta una barrera, o basta con la distancia?
+- ¿Cuánto tiempo tienen que estar aisladas dos poblaciones para que, al quitar la barrera, sigan
+  siendo dos?
+
+**Qué se mediría:** la distancia genética entre todos los organismos. Hay especies si se reparte
+en dos montones (parientes muy cercanos y extraños muy lejanos) y no en uno solo.
+
+**Relación con las once:** hoy la especie es una etiqueta que se hereda sin cambios, y la 1, la 6
+y la 7 necesitan que las especies salgan solas. El experimento 5 (barreras) pregunta ya por la
+deriva genética entre regiones. En las notas de Juan Luis asoma en «Las dos estrategias de
+adaptación» (una especie que se parte en dos cuando dos poblaciones aisladas divergen) y en
+«Árbol genealógico automático».
+
+### B. Regularidades que se pueden medir
+
+En los ecosistemas reales hay patrones que se repiten y que tienen forma conocida:
+
+- **Abundancias.** Hay pocas especies muy abundantes y muchas especies raras.
+- **Especies y superficie.** Cuanto mayor es un territorio, más especies tiene, y el número crece
+  de una forma regular al aumentar la superficie.
+- **Latitud.** Hay más especies cerca del ecuador que cerca de los polos.
+
+¿Salen solos en un ecosistema virtual? ¿Qué regla hay que quitar para que dejen de salir?
+
+**Qué se mediría:** el número de organismos de cada especie, el número de especies en tableros de
+distinto tamaño y la diversidad genética por franjas de latitud.
+
+**Relación con las once:** más que una característica nueva, son criterios de éxito con cifras
+para la 1 y la 3. Los dos primeros necesitan que haya especies (la A). El tercero se puede mirar
+ya, porque el tablero tiene latitud y estaciones, y por encima de 45° se vacía cada invierno
+(hallazgo 11).
+
+### C. Los organismos cambian el medio
+
+Los seres vivos no solo se adaptan al medio: lo transforman. Los muertos hacen el suelo, la
+fotosíntesis llenó de oxígeno la atmósfera y lo que desecha una especie lo aprovecha otra. La
+materia da vueltas, mientras que la energía se pierde en cada paso, y por eso las cadenas tróficas
+tienen pocos eslabones.
+
+- Si los organismos consumen una sustancia y devuelven otra, ¿se cierra el ciclo solo?
+- ¿Prepara una especie el terreno para la siguiente?
+- ¿Llega la vida a regular alguna condición del medio sin que ningún organismo lo pretenda?
+- ¿Cuántos eslabones aguanta una cadena trófica, y de qué depende?
+
+**Qué se mediría:** la cantidad de cada sustancia en el medio a lo largo del tiempo, y si se
+mantiene estable cuando cambia lo que entra de fuera (la luz, por ejemplo).
+
+**Relación con las once:** amplía la 3, donde el medio influye en la vida pero no al revés, y la
+6. El modelo mínimo conocido es Daisyworld (Watson y Lovelock, 1983): margaritas claras y oscuras
+que mantienen la temperatura de su planeta. En las notas de Juan Luis lo tocan «Sucesión ecológica
+en tierra nueva», «Carroñeros» y el ciclo del oxígeno y el CO₂ de «Parasitismo, simbiosis y
+cooperación entre especies».
+
+### D. Coevolución sin fin
+
+Depredadores y presas, parásitos y hospedadores evolucionan unos contra otros sin llegar nunca a
+un equilibrio: cada mejora de uno obliga al otro a cambiar. Es la hipótesis de la Reina Roja (Van
+Valen, 1973): hay que correr todo lo posible para quedarse en el mismo sitio.
+
+- ¿Qué reglas hacen que la carrera no se pare?
+- ¿Oscilan los genes de ataque y de defensa, además de las poblaciones?
+- ¿Se extingue antes el linaje que deja de cambiar?
+
+**Qué se mediría:** el cambio de los genes de ataque y de defensa a lo largo del tiempo, comparado
+con el de un gen testigo, cuando la población ya está estable.
+
+**Relación con las once:** el experimento 6 da justo lo contrario, una «paz armada» en la que la
+depredación se apaga (hallazgo 6.2). Enlaza con la 1, porque una carrera que no se para mantiene
+la variedad; con la 7, porque defenderse de parásitos que se adaptan es la explicación más
+aceptada de la ventaja del sexo (es la idea de los caracoles de «Reproducción sexual frente a
+asexual»); y con la 8.
+
+### E. Muchas crías baratas o pocas crías caras
+
+Unas especies tienen muchísimas crías a las que no dan casi nada, y casi todas mueren. Otras
+tienen pocas y les dan mucho. Las dos maneras conviven en la naturaleza.
+
+- ¿Gana siempre una de las dos, o depende del ambiente?
+- ¿Se prefieren las crías baratas donde la tierra se vacía y se repuebla cada año, y las caras
+  donde el tablero está siempre lleno?
+- ¿Pueden convivir las dos estrategias en el mismo sitio?
+
+**Qué se mediría:** el reparto del gen de la reserva que se da a cada cría, frente a un gen
+testigo, y por latitud.
+
+**Relación con las once:** cabe dentro de la 9, y si conviven las dos estrategias, también sirve a
+la 1. Es la más barata de probar: el motor ya tiene ese gen (la reserva al nacer), y en el
+experimento 4 las plantas acaban dando menos reserva a la semilla cuando hay herbívoros.
 
 ## Dónde está cada una
 
 Qué se ha hecho ya para cada característica y qué ideas hay recogidas para ella está en
 [experimentos/IDEAS.md](experimentos/IDEAS.md#las-ideas-por-característica), junto con las ideas
-que no entran en ninguna de las diez. Las fichas están en [experimentos/](experimentos/) y los
+que no entran en ninguna de las once. Las fichas están en [experimentos/](experimentos/) y los
 hallazgos, en [HALLAZGOS.md](experimentos/HALLAZGOS.md).

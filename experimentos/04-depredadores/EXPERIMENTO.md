@@ -3,8 +3,8 @@
 **Característica:** 6, complejidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
 **Estado (2026-12-25): fase 4 hecha; la medida principal no distingue nada en el punto base (ver
-«Resultados»). Fase 5 (robustez): plan aprobado y lotes lanzados, sin resultados todavía (ver
-«Fase 5: plan»).**
+«Resultados»). Fase 5 (robustez) hecha: en ningún punto se cumple la hipótesis, y con día y noche y luz
+3,6 ocurre lo contrario en las 40 parejas (ver «Fase 5: robustez» en «Resultados»).**
 El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
 mismo, número a número. Juan Luis fijó la medida principal y los parámetros de los carnívoros
 (mantenimiento 0,5 y coste del intento 0,5) a propuesta de Claude, tras el punto 8 de la
@@ -580,8 +580,63 @@ cada 10 días.)
   extinción.
 - **Reservas:** es un único punto de parámetros, con luz uniforme. La calibración (punto 8) ya
   apuntaba a que los herbívoros sin carnívoros aguantan 3 años en las 6 semillas; ahora se sabe
-  que aguantan 50. La fase 5 (robustez), con día y noche, estaciones y más luz, está en marcha
-  desde el 2026-12-25.
+  que aguantan 50. La fase 5 prueba otros cuatro puntos (ver abajo).
+
+### Fase 5: robustez (2026-12-25)
+
+120 parejas, 50 años, semillas 241 en adelante, con los puntos, las medidas y el análisis de «Fase 5:
+plan». Todas las tandas acabaron. Salida en `resultados/robustez/` (una carpeta por punto) y análisis
+en `resumen.txt`. Tardó 5 horas con 6 hilos.
+
+**Medida principal** (la rama se queda sin herbívoros antes de 50 años):
+
+| Punto | Parejas | Solo sin carnívoros | Solo con carnívoros | Las dos | Ninguna | p (Holm) | Lectura |
+|---|---|---|---|---|---|---|---|
+| Día y noche, luz 3,6 | 40 | 0 | 40 | 0 | 0 | 7·10⁻¹² | en contra de la hipótesis |
+| Estaciones 45°, luz 2,4 | 40 | 0 | 0 | 40 | 0 | 1 | no concluyente |
+| Carnívoros al 100 % | 20 | 0 | 1 | 0 | 19 | 1 | no concluyente |
+| Luz 4,8 uniforme | 20 | 0 | 0 | 0 | 20 | 1 | no concluyente |
+
+**Oscilación** de los herbívoros (≈1 = solo azar de recuento; medianas):
+
+| Punto | Parejas con ventana | Sin carnívoros | Con carnívoros | Más con carnívoros | p (signos) |
+|---|---|---|---|---|---|
+| Día y noche, luz 3,6 | 26 de 40 | 2,42 | 5,66 | 26 de 26 | 3·10⁻⁸ |
+| Estaciones 45°, luz 2,4 | 28 de 40 | 3,05 | 3,09 | 14 de 28 | 1 |
+| Carnívoros al 100 % | 19 de 20 | 1,42 | 2,20 | 19 de 19 | 4·10⁻⁶ |
+| Luz 4,8 uniforme | 20 de 20 | 1,18 | 1,97 | 20 de 20 | 2·10⁻⁶ |
+
+- **Medido, día y noche con luz 3,6:** sin carnívoros, los herbívoros llegan a los 50 años en las 40
+  parejas (mediana, 123). Con ellos se extinguen en las 40, entre los días 40 y 2520 (mediana, 710).
+  En 37 ramas los herbívoros desaparecen antes que los carnívoros, y en las otras 3, en el mismo
+  censo. No se debe solo al arranque: sin las 13 parejas con extinciones el primer año, quedan 27
+  de 27 (p = 1·10⁻⁸).
+- **Medido, luz 4,8 y carnívoros al 100 %:** conviven los tres niveles hasta el final en 39 de 40
+  ramas. En la otra (carnívoros al 100 %), los herbívoros se extinguen el día 50. El mínimo de
+  herbívoros baja mucho con carnívoros: de 209 a 46 con luz 4,8, y de 65 a 21 con carnívoros al
+  100 % (medianas).
+- **Medido, el doble de luz (frente a la fase 4):** sin carnívoros, los herbívoros pasan de 110 a
+  288. Con ellos, de 91 a 111, mientras los carnívoros pasan de 52 a 129 (medianas).
+- **Medido, estaciones a 45°:** los herbívoros se extinguen en las 80 ramas, así que la medida
+  principal no puede distinguir nada. Los carnívoros duran poco (mediana, día 210; como mucho, el
+  760).
+- **Fallo de diseño en ese punto:** se eligió porque en la calibración, de 10 años, solo se
+  extinguían 3 de 6 ramas sin carnívoros. A 50 años se extinguen todas. Había que haber calibrado
+  con el mismo plazo que el experimento.
+- **Análisis añadido después de ver los datos** (no estaba en el plan): en ese punto, la extinción
+  llega antes con carnívoros en 22 parejas y antes sin ellos en 18 (signos, p = 0,64). El primer
+  año, sin embargo, se extinguen 6 ramas con carnívoros y ninguna sin ellos.
+- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. Con
+  luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
+  Que con más luz los carnívoros se lleven casi toda la ganancia encaja con la «paradoja del
+  enriquecimiento».
+- **Reservas:**
+  - Son cuatro puntos elegidos a mano, y el de día y noche se eligió sabiendo por la calibración
+    que ahí se hundían. El resultado confirma el efecto en ese punto, no dice lo frecuente que es.
+  - «Más estable» se mide aquí por la extinción de los herbívoros y por su oscilación. Otras
+    definiciones podrían dar otra cosa; por ejemplo, con carnívoros hay más plantas.
+  - No hay un punto en que los herbívoros solos se extingan a veces y los carnívoros duren, que
+    sería la prueba más justa para la hipótesis. En la calibración (30 puntos) no apareció.
 
 ### Primera prueba del motor (2026-12-09, parámetros provisionales)
 

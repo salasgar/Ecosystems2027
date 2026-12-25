@@ -1,0 +1,17 @@
+# {"columnas":128,"filas":64,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":0,"modoLuz":"uniforme","ganancia":2.4,"aniosCambioLuz":0,"inicioCambioLuz":0,"gananciaFinal":2.4,"mantenimiento":0.4,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"expVelocidad":3,"expPeso":2,"rebotePolos":"si","pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"mortalidad":0.0000035,"capacidades":"no","frecuenciaAtaque":0.05,"aprovechamientoPresa":0.5,"reservaReferencia":100,"sigmaCapacidades":2,"parentesco":"no","sigmaUmbralParentesco":0.5,"combate":"determinista","tiposAtaque":"uno","eleccionAtaque":"fija","probAtaque1":0.6666666666666666,"sigmaProbAtaque1":0.05,"caracteristicaNeutra":"no","ataqueInicialMin":0,"ataqueInicialMax":100,"defensaInicialMin":0,"defensaInicialMax":100,"umbralParentescoInicialMin":0,"umbralParentescoInicialMax":33,"densidadInicial":0.5,"fraccionConRumbo":0.33,"fraccionHerederos":0.33,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1,"poblacionArranque":0,"diasEstablesArranque":30,"cadenaTrofica":"si","costeSemilla":1,"expSemilla":2,"mantenimientoHerbivoro":1,"pesoBaseHerbivoro":10,"eficienciaHerbivoro":0.5,"mantenimientoCarnivoro":0.5,"pesoBaseCarnivoro":10,"eficienciaCarnivoro":1,"pesoMusculo":20,"costeAtaque":0.5,"sigmaFuerza":0.1,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.25,"fraccionTramosAnimales":0.25,"fraccionGiroAnimales":0.25,"sigmaGiro":0.02,"distanciaInicialMin":1,"distanciaInicialMax":8,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":0.2,"tramoInicialMin":10,"tramoInicialMax":1000,"giroInicialMin":0,"giroInicialMax":0.5,"capacidadAnimalInicialMin":100,"capacidadAnimalInicialMax":600,"umbralAnimalInicialMin":50,"umbralAnimalInicialMax":1000,"reservaAnimalInicialMin":20,"reservaAnimalInicialMax":300,"fuerzaInicialMin":0,"fuerzaInicialMax":3,"diasArranque":30,"minimoArranque":10,"testigos":"uno","costeTestigos":"si"}
+# años: 50, por parejas desde el año 0 (carnívoros 0.01)
+# arranque: 30 días con reposición hasta 10 por especie; las extinciones cuentan desde que acaba
+semilla	rama	plantas	H-err	H-her	H-tra	H-giro	C-err	C-her	C-tra	C-giro
+247	sin	2329	† 40	† 40	114	† 60	—	—	—	—
+247	con	4275	† 40	† 40	† 40	74	† 590	† 140	† 250	80
+248	sin	2646	† 40	† 40	84	† 40	—	—	—	—
+248	con	5342	† 40	92	† 40	† 40	† 130	† 320	† 2740	86
+249	sin	2699	† 40	† 50	† 40	82	—	—	—	—
+249	con	4969	† 40	† 40	† 40	80	† 150	† 460	85	† 760
+250	sin	2443	† 40	† 40	† 40	109	—	—	—	—
+250	con	4955	† 40	63	† 40	† 40	† 2030	† 330	94	† 610
+251	sin	2152	† 40	† 40	† 40	142	—	—	—	—
+251	con	8164	† 40	† 50	† 50	† 50	† 60	† 60	† 60	† 60
+252	sin	2409	† 40	† 60	84	† 60	—	—	—	—
+252	con	4470	† 40	58	† 40	† 40	† 230	† 710	† 180	74
+# † d: se extinguió el día d (o antes, desde el censo anterior); un número: los que quedan al final; —: no la hubo nunca.

@@ -30,6 +30,7 @@
     "frecuenciaAtaque": 0.05,
     "aprovechamientoPresa": 0.5,
     "reservaReferencia": 100,
+    "costeReserva": 0,
     "sigmaCapacidades": 2,
     "parentesco": "no",
     "sigmaUmbralParentesco": 0.5,

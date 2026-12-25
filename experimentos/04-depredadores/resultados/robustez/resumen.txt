@@ -1,0 +1,50 @@
+
+## carnivoros-100: 20 parejas
+Principal (sin herbívoros antes de 50 años): las dos 0 · solo sin carnívoros 0 · solo con carnívoros 1 · ninguna 19 · McNemar p = 1
+Control del arranque (19 parejas sin extinciones el primer año): las dos 0 · solo sin carnívoros 0 · solo con carnívoros 0 · ninguna 19 · p = 1
+Rama sin: día de extinción de los herbívoros, mediana — (—)
+   al final, en las 20 ramas con herbívoros: herbívoros 112 · plantas 2521
+Rama con: día de extinción de los herbívoros, mediana 50 (50)
+   al final, en las 19 ramas con herbívoros: herbívoros 76 · plantas 4470 · carnívoros 80
+Rama con, quién se extingue: viven los dos 19 · solo mueren los carnívoros 0 · carnívoros antes 0 · el mismo censo 0 · herbívoros antes 1
+Oscilación (19 parejas con ventana suficiente; 1 = solo azar): sin 1,42 · con 2,2 · más con carnívoros en 19, menos en 0 · signos p = 0,00000381
+Mínimo de herbívoros en esa ventana (mediana): sin 65 · con 21
+
+## dia-noche-luz3.6: 40 parejas
+Principal (sin herbívoros antes de 50 años): las dos 0 · solo sin carnívoros 0 · solo con carnívoros 40 · ninguna 0 · McNemar p = 1,82e-12
+Control del arranque (27 parejas sin extinciones el primer año): las dos 0 · solo sin carnívoros 0 · solo con carnívoros 27 · ninguna 0 · p = 1,49e-8
+Rama sin: día de extinción de los herbívoros, mediana — (—)
+   al final, en las 40 ramas con herbívoros: herbívoros 123 · plantas 2586
+Rama con: día de extinción de los herbívoros, mediana 710 (40, 50, 50, 60, 80, 100, 130, 130, 150, 170, 200, 210, 330, 380, 460, 570, 600, 610, 630, 640, 780, 900, 910, 920, 960, 1040, 1080, 1130, 1170, 1180, 1190, 1200, 1260, 1500, 1530, 1750, 1820, 2260, 2290, 2520)
+   al final, en las 0 ramas con herbívoros: herbívoros — · plantas — · carnívoros —
+Rama con, quién se extingue: viven los dos 0 · solo mueren los carnívoros 0 · carnívoros antes 0 · el mismo censo 3 · herbívoros antes 37
+Oscilación (26 parejas con ventana suficiente; 1 = solo azar): sin 2,42 · con 5,66 · más con carnívoros en 26, menos en 0 · signos p = 2,98e-8
+Mínimo de herbívoros en esa ventana (mediana): sin 61 · con 20,5
+
+## estaciones45-luz2.4: 40 parejas
+Principal (sin herbívoros antes de 50 años): las dos 40 · solo sin carnívoros 0 · solo con carnívoros 0 · ninguna 0 · McNemar p = 1
+Control del arranque (34 parejas sin extinciones el primer año): las dos 34 · solo sin carnívoros 0 · solo con carnívoros 0 · ninguna 0 · p = 1
+Rama sin: día de extinción de los herbívoros, mediana 3840 (360, 360, 370, 380, 1260, 1440, 1440, 1610, 1790, 1790, 1970, 2150, 2360, 2510, 2520, 2680, 2850, 3210, 3570, 3750, 3930, 3930, 4100, 4100, 4280, 4280, 4470, 5530, 5710, 5720, 5890, 6430, 7370, 7490, 7840, 8730, 9300, 9800, 11280, 14780)
+   al final, en las 0 ramas con herbívoros: herbívoros — · plantas —
+Rama con: día de extinción de los herbívoros, mediana 2680 (40, 180, 190, 190, 210, 350, 370, 370, 550, 560, 900, 910, 1070, 1080, 1080, 1090, 1250, 1440, 1970, 2680, 2680, 3390, 3740, 4120, 5350, 5350, 6050, 6240, 6950, 7320, 8730, 9100, 9460, 12130, 13190, 13190, 13900, 14250, 16750, 16920)
+   al final, en las 0 ramas con herbívoros: herbívoros — · plantas — · carnívoros —
+Rama con, quién se extingue: viven los dos 0 · solo mueren los carnívoros 0 · carnívoros antes 36 · el mismo censo 2 · herbívoros antes 2
+Oscilación (28 parejas con ventana suficiente; 1 = solo azar): sin 3,05 · con 3,09 · más con carnívoros en 14, menos en 14 · signos p = 1
+Mínimo de herbívoros en esa ventana (mediana): sin 14,5 · con 19
+
+## luz4.8: 20 parejas
+Principal (sin herbívoros antes de 50 años): las dos 0 · solo sin carnívoros 0 · solo con carnívoros 0 · ninguna 20 · McNemar p = 1
+Control del arranque (20 parejas sin extinciones el primer año): las dos 0 · solo sin carnívoros 0 · solo con carnívoros 0 · ninguna 20 · p = 1
+Rama sin: día de extinción de los herbívoros, mediana — (—)
+   al final, en las 20 ramas con herbívoros: herbívoros 288 · plantas 2521
+Rama con: día de extinción de los herbívoros, mediana — (—)
+   al final, en las 20 ramas con herbívoros: herbívoros 111 · plantas 6243 · carnívoros 129
+Rama con, quién se extingue: viven los dos 20 · solo mueren los carnívoros 0 · carnívoros antes 0 · el mismo censo 0 · herbívoros antes 0
+Oscilación (20 parejas con ventana suficiente; 1 = solo azar): sin 1,18 · con 1,97 · más con carnívoros en 20, menos en 0 · signos p = 0,00000191
+Mínimo de herbívoros en esa ventana (mediana): sin 209 · con 46
+
+## Medida principal con la corrección de Holm (4 puntos)
+dia-noche-luz3.6: p corregida = 7,28e-12 → en contra de la hipótesis
+carnivoros-100: p corregida = 1 → no concluyente
+estaciones45-luz2.4: p corregida = 1 → no concluyente
+luz4.8: p corregida = 1 → no concluyente
