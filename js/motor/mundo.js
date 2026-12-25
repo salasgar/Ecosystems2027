@@ -33,6 +33,7 @@ export const CAMPOS_REALES = [
   'nivel',             // 0 = planta (o autótrofo), 1 = herbívoro, 2 = carnívoro (ver NIVELES)
   'fuerza',            // gen de los carnívoros: probabilidad de cazar F/(1+F); pesa
   'distSemilla',       // gen de las plantas: distancia a la que lanzan la semilla
+  'distCria', 'testigoDistCria', // gen: distancia a la que nacen sus crías, y su testigo (distanciaHeredable = si)
   'tramo',             // gen de los «por tramos»: ciclos que mantienen cada rumbo
   'finTramo',          // ciclo en que el «por tramos» sortea un rumbo nuevo
   'giro',              // gen de los «con giro»: desviación del giro de su rumbo en cada ciclo (radianes)
@@ -83,6 +84,11 @@ export const PLANTA = 0;
 export const HERBIVORO = 1;
 export const CARNIVORO = 2;
 export const NIVELES = ['Plantas', 'Herbívoros', 'Carnívoros'];
+
+/** Si la distancia de nacimiento es un gen (con la cadena trófica no actúa). */
+export function conDistanciaHeredable(p) {
+  return p.distanciaHeredable === 'si' && p.cadenaTrofica !== 'si';
+}
 
 /** Partidas de la contabilidad de energía y contadores de sucesos. */
 export function contabilidadVacia() {
@@ -278,6 +284,9 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.nivel[i] = nivel;
   mundo.fuerza[i] = nivel === CARNIVORO ? (genes.fuerza ?? 0) : 0;
   mundo.distSemilla[i] = nivel === PLANTA ? (genes.distSemilla ?? 0) : 0;
+  const distancia = conDistanciaHeredable(mundo.p);
+  mundo.distCria[i] = distancia ? (genes.distCria ?? 1) : 0;
+  mundo.testigoDistCria[i] = distancia ? (genes.testigoDistCria ?? mundo.distCria[i]) : 0;
   mundo.tramo[i] = mundo.especie[i] === POR_TRAMOS ? (genes.tramo ?? 1) : 0;
   mundo.finTramo[i] = mundo.t + mundo.tramo[i];
   mundo.giro[i] = mundo.especie[i] === CON_GIRO ? (genes.giro ?? 0) : 0;
@@ -369,6 +378,11 @@ export function genesAlAzar(mundo) {
     reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
     testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
   };
+  // Sin distancia heredable, la siembra gasta los mismos números al azar que sin este gen.
+  if (conDistanciaHeredable(p)) {
+    genes.distCria = entre(p.distanciaCriaInicialMin, p.distanciaCriaInicialMax);
+    genes.testigoDistCria = entre(p.distanciaCriaInicialMin, p.distanciaCriaInicialMax);
+  }
   if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
     const u = uniforme(s);
     if (u < p.fraccionConRumbo) {
@@ -739,7 +753,8 @@ export function gananciaEnDia(p, dia) {
 export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigoVel', 'edad', 'especie', 'cadena',
   'ataque', 'fotosintesis', 'defensa', 'umbralParentesco',
   'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1',
-  'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad'];
+  'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad',
+  'distCria', 'testigoDistCria'];
 
 /** Posición de cada modalidad de movimiento en el modo 'cadena' (la «con rumbo», con los herederos). */
 const MODALIDAD_EN_CADENA = [0, 1, 1, 2, 3];
@@ -808,6 +823,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     ataque2: mundo.ataque2[i], defensa2: mundo.defensa2[i], neutra: mundo.neutra[i],
     preferenciaAtaque1: mundo.preferenciaAtaque1[i],
     nivel: mundo.nivel[i], fuerza: mundo.fuerza[i], distSemilla: mundo.distSemilla[i],
+    distCria: mundo.distCria[i], testigoDistCria: mundo.testigoDistCria[i],
     tramo: mundo.tramo[i], giro: mundo.giro[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],

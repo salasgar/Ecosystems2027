@@ -86,6 +86,11 @@ export const DEFINICIONES = [
     ayuda: 'Solo en los herederos. Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro.' },
   { clave: 'sigmaLog', grupo: 'reproduccion', nombre: 'Mutación de los otros genes (σ logarítmica)', defecto: 0.1, min: 0, max: 5, cambio: 'nada',
     ayuda: 'Capacidad, umbral y reserva al nacer se multiplican por e elevado a una normal de esta desviación.' },
+  { clave: 'distanciaHeredable', grupo: 'reproduccion', nombre: 'Distancia de nacimiento como gen', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: vale el radio de nacimiento'], ['si', 'Sí: cada uno hereda la suya']],
+    ayuda: 'La cría nace a la distancia que diga el gen de su progenitor, en una dirección al azar; si esa casilla está ocupada o cae fuera por un polo, no nace. Sustituye al radio de nacimiento. El gen muta como los otros (σ logarítmica), no baja de 1 casilla, no cuesta energía y tiene un testigo. No actúa con la cadena trófica.' },
+  { clave: 'distanciaCriaInicialMin', grupo: 'reproduccion', nombre: 'Distancia de nacimiento inicial, mínimo', defecto: 1, min: 1, max: 1000, cambio: 'reiniciar' },
+  { clave: 'distanciaCriaInicialMax', grupo: 'reproduccion', nombre: 'Distancia de nacimiento inicial, máximo', defecto: 8, min: 1, max: 1000, cambio: 'reiniciar' },
 
   // --- Mortalidad
   { clave: 'mortalidad', grupo: 'mortalidad', nombre: 'Muerte al azar por vecino (μ)', defecto: 3.5e-6, min: 0, max: 0.1, cambio: 'mortalidad',
