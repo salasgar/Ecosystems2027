@@ -29,6 +29,12 @@ export function estadoDeMundo(mundo) {
   };
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
   for (const c of CAMPOS_ENTEROS) e.campos[c] = mundo[c].slice(0, mundo.N);
+  if (mundo.cromosoma !== null) {
+    // Cromosoma circular (experimento 8): las letras de cada organismo y su fundador.
+    e.cromosoma = mundo.cromosoma.slice(0, mundo.N * mundo.largoCromosoma);
+    e.fundador = mundo.fundador.slice(0, mundo.N);
+    e.nFundadores = mundo.nFundadores;
+  }
   return e;
 }
 
@@ -48,6 +54,12 @@ export function mundoDeEstado(e) {
   const campos = e.campos.testigoVel || !e.campos.testigo ? e.campos : { ...e.campos, testigoVel: e.campos.testigo };
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (campos[c]) mundo[c].set(campos[c]);
   for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
+  // Cromosoma circular (experimento 8): letras y fundador de cada organismo.
+  if (mundo.cromosoma !== null && e.cromosoma) {
+    mundo.cromosoma.set(e.cromosoma);
+    mundo.fundador.set(e.fundador);
+    mundo.nFundadores = e.nFundadores;
+  }
   return mundo;
 }
 

@@ -15,6 +15,7 @@ export const GRUPOS = [
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
+  { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'siembra', nombre: 'Población inicial' },
   { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
@@ -134,6 +135,23 @@ export const DEFINICIONES = [
   { clave: 'umbralParentescoInicialMin', grupo: 'capacidades', nombre: 'Umbral de parentesco al empezar: mínimo', defecto: 0, min: 0, max: 33, cambio: 'reiniciar' },
   { clave: 'umbralParentescoInicialMax', grupo: 'capacidades', nombre: 'Umbral de parentesco al empezar: máximo', defecto: 33, min: 0, max: 33, cambio: 'reiniciar',
     ayuda: 'Con umbral 0 se ataca a todos; con más de 32, a nadie.' },
+
+  // --- Cromosoma circular (experimento 8). Con «No», nada de este grupo interviene.
+  { clave: 'cromosoma', grupo: 'cromosoma', nombre: 'Cromosoma circular', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: las capacidades se leen de un cromosoma de letras']],
+    ayuda: 'Cada organismo lleva un cromosoma circular de letras (0 a 4; el 0 sale el 40 % de las veces, el 1 el 30 %, el 2 el 20 %, el 3 el 9 % y el 4 el 1 %). Tiene una capacidad si en su cromosoma aparece el código de 4 letras de esa capacidad, y con más nivel cuantas más de las 13 letras siguientes coincidan (de 1 a 14). Hay dos capacidades: la fotosíntesis (de la luz recibe nivel/14; sin el código, nada) y una sin efecto, que sirve de vara de medir. Lo que se hereda y muta son las letras. Con «Sí», el reparto de arriba pasa a «las cifras valen tal cual» con la característica sin efecto, y el ataque y la defensa valen 0.' },
+  { clave: 'longitudCromosoma', grupo: 'cromosoma', nombre: 'Letras del cromosoma', defecto: 150, min: 20, max: 2000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con más letras hay más sitios donde puede aparecer un código por azar.' },
+  { clave: 'mutacionLetra', grupo: 'cromosoma', nombre: 'Mutación: probabilidad por letra', defecto: 0.002, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'En cada nacimiento (y en cada clon), cada letra del cromosoma cambia con esta probabilidad. La letra nueva se sortea con las frecuencias de las letras, así que puede salir la misma.' },
+  { clave: 'herenciaCromosoma', grupo: 'cromosoma', nombre: 'Herencia del cromosoma', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí: la cría lleva el del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva uno nuevo al azar']],
+    ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
+  { clave: 'clonesArranque', grupo: 'cromosoma', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí: por cada organismo al azar, un clon de uno vivo'], ['no', 'No: solo organismos al azar']],
+    ayuda: 'Solo con cromosoma y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
+  { clave: 'semillaCodigo', grupo: 'cromosoma', nombre: 'Tabla del código (0 = la de la nota)', defecto: 0, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 0, la fotosíntesis es la secuencia 1024 1023100201103 de la nota. Con otro número, las secuencias se sortean con él: sirve para comprobar que el resultado no depende de una secuencia concreta.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
@@ -265,6 +283,16 @@ export function validar(entrada = {}) {
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
   }
   if (p.ataqueInicialMin + p.defensaInicialMin > 100) p.defensaInicialMin = 100 - p.ataqueInicialMin;
+  // Cromosoma (experimento 8): las cifras del reparto se leen del cromosoma. Valen tal
+  // cual, con la característica sin efecto, y no hay nada de lo que el cromosoma no codifica.
+  if (p.cromosoma === 'si') {
+    p.capacidades = 'absolutas';
+    p.caracteristicaNeutra = 'si';
+    p.parentesco = 'no';
+    p.tiposAtaque = 'uno';
+    p.eleccionAtaque = 'fija';
+    p.cadenaTrofica = 'no';
+  }
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
   // Lo mismo entre los animales: ceden las últimas.

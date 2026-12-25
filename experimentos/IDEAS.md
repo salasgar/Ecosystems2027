@@ -31,9 +31,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** Casi nada: el experimento 6 se siembra con repartos al azar, y arrancar exige más luz que mantenerse (hallazgo 6.5). Pero los genomas son unas pocas cifras, no algo que pueda ser incoherente.
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
 
-- Ideas: [Código genético multifunción](#código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
@@ -41,7 +41,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 **7. Reproducción sexual.** Nada: el motor no tiene sexos ni genes con alelos.
 
-- Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#código-genético-multifunción) (recombinación y rechazo de pareja).
+- Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja).
 
 **8. Ritmo de la evolución.** Nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
 
@@ -49,7 +49,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 **9. Ciclo vital.** Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases.
 
-- Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
+- Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
 **10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21) y desaparece sin estaciones (hallazgo 22).
 
@@ -413,7 +413,11 @@ posición. Así, dos especies parecidas pueden mutar de forma muy distinta segú
 estar en una zona muy mutable cuesta energía, con clima estable se alejarían de ella, y una
 catástrofe desencadenaría otra explosión.
 
-#### Código genético multifunción
+#### 🔧 Código genético multifunción
+
+La versión más sencilla es el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md),
+ya hecho: una sola capacidad útil, lectura hacia delante y mutación de una
+letra. Lo que falta de la nota está en su apartado «Lo que queda para después».
 
 **Característica:** 5 (y, por partes, 7 y 9).
 
@@ -472,7 +476,7 @@ El mecanismo, según la nota de 2011:
 - **Versión de 2009.** Todas las rutas guardadas en una función continua f(x) que muta al
   heredarse. Elegir ruta e intensidad se reduce a elegir un número x.
 
-🔗 Es el mismo experimento que el de [Código genético multifunción](#código-genético-multifunción),
+🔗 Es el mismo experimento que el de [Código genético multifunción](#-código-genético-multifunción),
 con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
 [Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
 

@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-25 (`testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado; montado el reparto EXP con los ocho experimentos siguientes) · Sesiones previas: al menos 10
+Actualizado: 2026-12-25 (`testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado; montado el reparto EXP con los ocho experimentos siguientes; experimento 8 fusionado en `main` y subido) · Sesiones previas: al menos 10
 
 ## Objetivo
 
@@ -9,7 +9,7 @@ Los experimentos 1-3 (coste de moverse, dos especies, herencia del rumbo) están
 4 (plantas, herbívoros y carnívoros) y el 6 (ataque, fotosíntesis y defensa que suman 100) están
 hechos, cada uno en su rama. El 5 queda reservado para las **barreras geográficas**, cuyo código
 está hecho en un reparto y cuyo experimento está diseñado y sin correr. Los experimentos 4 y 6 y los genes
-testigo opcionales (rama `testigos-con-coste`) ya están en `main`. Las ideas de experimentos futuros están en `experimentos/IDEAS.md`.
+testigo opcionales (rama `testigos-con-coste`) ya están en `main`, y desde el 2026-12-25 también el **8** (cromosoma circular). Las ideas de experimentos futuros están en `experimentos/IDEAS.md`.
 
 ## Estado actual
 
@@ -82,6 +82,30 @@ Lo demás del 2026-12-24:
    la tarea 10 del reparto.
 5. **`especies`** (worktree `.claude/worktrees/experimento-2/`): ya está entera en `main`. El
    worktree se puede quitar, con el permiso de Juan Luis.
+6. **`experimento-8`** (worktree `.claude/worktrees/experimento-8/`): el **cromosoma circular**,
+   **fusionado en `main` y subido el 2026-12-25**, a petición de Juan Luis, que confirmó además
+   que se queda con el número 8. Se trajo antes `main` a la rama (chocaban `IDEAS.md` y este
+   archivo) y `main` se llevó hasta ahí. La rama y el worktree siguen; se pueden quitar con su
+   permiso.
+   - Qué es: cada organismo lleva un cromosoma circular de 150 letras, del que se lee su nivel de
+     fotosíntesis (de 0 a 14). Se siembran al azar y se repone cada día con sorteados y clones.
+     Sale de la nota «Código genético multifunción» y sirve a la característica 5 de
+     `FILOSOFIA.md`. El diseño se acordó con Juan Luis: una sola capacidad útil y otra sin efecto,
+     reproducirse no es una capacidad, los demás genes fijos, y la reposición de la nota con los
+     clones apagables.
+   - El mecanismo es `cromosoma`, apagado por defecto. Con él apagado, los experimentos 1, 2, 3,
+     4 y 6 dan el mismo estado, número a número, que con el `main` de antes de la fusión
+     (comparados 20 000 ciclos en 64 × 32). `npm test`: 315 de 315.
+   - Resultado principal: la vida se enciende sola con luz 4 en 6 de 6 semillas, con 6 551
+     organismos donde sorteando harían falta 99 600. Sin herencia, con luz 6 o menos no se
+     enciende. Nueve hallazgos (8.1 a 8.9) en la ficha y en `HALLAZGOS.md`.
+   - **Sin etiqueta de git**, como el 4 y el 6: una etiqueta `experimento-8` no puede convivir
+     con la rama del mismo nombre. Si Juan Luis la quiere, se pone al quitar la rama.
+   - La rama `barreras`, cuando se lleve a `main`, chocará con esto solo en `index.html` (ese
+     choque ya lo tenía con `main`); en `serializar.js` se dejó preparado para que no choque.
+   - Lo que queda de la nota, por orden, está en «Lo que queda para después» de la ficha:
+     movimiento y las cuatro lecturas del cromosoma; ataque y defensa por niveles; duplicación
+     de genes; discapacidades; envejecimiento; ataque y defensa por secuencias; sexo.
 
 **Barreras geográficas: el reparto ECO**, en `reparto/` (no se commitea: está en
 `.git/info/exclude`). El tablón es `reparto/_ESTADO.md`, y la ficha, `reparto/proyecto.md`. El
@@ -113,7 +137,7 @@ el lanzador (`~/.claude/lanzador/config.json`, fila `EXP`) con **prioridad baja*
 
 Otras sesiones vivas el 2026-12-25, vistas desde fuera (su estado lo saben ellas): una corre la fase 5
 (robustez) del experimento 4, con resultados sin commitear en `experimentos/04-depredadores/resultados/robustez/`;
-la del experimento 6 calibra el freno de la variante 1; y otra trabaja en la rama `experimento-8` (cromosoma circular).
+la del experimento 6 calibra el freno de la variante 1; y la del experimento 8 (cromosoma circular), que lo fusionó en `main` ese mismo día.
 
 ## Siguiente paso
 
@@ -135,6 +159,8 @@ Las tres fusiones (`experimento-4`, `experimento-6` y `testigos-con-coste`) est�
   gasto por seguir vivo crece más deprisa que la reserva; parámetro nuevo, apagado por defecto, a
   calibrar; lo hace la sesión del 6);
 - algo de `experimentos/IDEAS.md` que no esté ya en el reparto EXP;
+- seguir con el cromosoma circular (experimento 8, ya en `main`): el siguiente paso de la nota es añadir el
+  movimiento y las cuatro lecturas del cromosoma; el diseño es con él (banda ALTO);
 - cuando proceda, decirle a la sesión que toque que quite las esperas `Juan Luis:` de las tareas 22 y 25 del
   reparto EXP (la 22, cuando el trabajo de la sesión del experimento 6 esté en `main` y él dé por buenas las reglas
   del experimento 13; la 25, cuando la tarea 10 del reparto ECO esté cerrada y él diga que procede).
@@ -167,7 +193,8 @@ decididas por Juan Luis (2026-12-24)»), y las del experimento 5, en su ficha. L
 | Las dos fases de arranque (la del 4 y la del 6) conviven y no se unifican | Juan Luis, 2026-12-24. Unificarlas cambiaría el azar y los resultados guardados de uno de los dos dejarían de repetirse |
 | La base del experimento 6 tiene luz uniforme (ni día y noche, ni estaciones, ni latitud) | Juan Luis, 2026-12-24, tras ver los primeros resultados. Los anteriores quedan en `resultados/con-dia-y-noche/` |
 | Los ocho experimentos del plan del 2026-12-25 van en un reparto nuevo (EXP), no como tareas añadidas al ECO | Claude, al montarlo. El ECO es de las barreras, con una sola rama y prioridad media; el EXP es de prioridad baja y tiene una rama por experimento |
-| Números de experimento del 9 al 15 para los del reparto EXP; las simulaciones largas del 3 y del 6 no llevan número | Claude, al montarlo. El 7 estaba previsto para el cromosoma circular y hay una rama `experimento-8` |
+| Números de experimento del 9 al 15 para los del reparto EXP; las simulaciones largas del 3 y del 6 no llevan número | Claude, al montarlo. El 7 estaba previsto para el cromosoma circular y había una rama `experimento-8` |
+| El cromosoma circular es el experimento **8**; el 7 queda sin usar | Juan Luis, 2026-12-25 («déjalo como 8»). El índice de `main` decía «7 … previsto», y él lo encargó como 8 |
 | En el reparto EXP, las listas compartidas (`experimentos/README.md`, `HALLAZGOS.md`, `IDEAS.md`, `index.html`) solo se tocan en los cierres con Juan Luis | Varias ramas a la vez las pisarían; cada experimento deja su propuesta escrita y se juntan en el cierre |
 | El número 5 de experimento es para las barreras | Lo fija la tarea 04 del reparto ECO (`experimentos/05-barreras-geograficas/`); por eso el de ataque, fotosíntesis y defensa es el 6 |
 | Dos capas: una planta y un animal por casilla | Para que el herbívoro pueda estar encima de la planta que se come |
@@ -236,6 +263,16 @@ En la rama `experimento-6` (`.claude/worktrees/experimento-6/`):
   hallazgos, notas y límites), `parametros.json` y `resultados/`.
 - `herramientas/capacidades.mjs` y `tests/capacidades.test.js`.
 
+Del experimento 8, ya en `main`:
+- `experimentos/08-cromosoma-circular/`: `EXPERIMENTO.md` (ficha, cómo repetirlo, resultados,
+  hallazgos, notas y límites, lo que queda para después), `parametros.json`, `descripcion.html`,
+  `imagenes/` y `resultados/` (27 informes, dos CSV y `al-azar.txt`).
+- `js/motor/cromosoma.js`: todo el mecanismo. Enganches pequeños en `mundo.js`, `ciclo.js`,
+  `parametros.js` y `serializar.js`.
+- `herramientas/cromosoma.mjs` (la medida), `cromosoma-al-azar.mjs` (probabilidad de un cromosoma
+  al azar) y `graficas-cromosoma.mjs` (las gráficas de la descripción).
+- `tests/cromosoma.test.js`: 40 tests, con la huella de replicabilidad del experimento.
+
 De la rama `testigos-con-coste`, ya en `main`: `tests/testigos.test.js`,
 `resultados/latitud/` (con su `LEEME.md`), las herramientas `latitud.mjs`, `resumen-latitud.mjs`,
 `capacidad-necesaria.mjs`, `barrido.mjs` y `calibrar.mjs`, y el apartado «Genes testigo» de
@@ -272,6 +309,13 @@ commitear lo que no sea propio.
 `k·v·v·v`. Cambia la última cifra decimal de algunas energías respecto a lo que daba el motor
 anterior, pero no la población, el azar ni los informes comprobados. `tests/replicabilidad.test.js`
 no lo ve, porque no compara energías.
+
+**Node no está en el PATH** de las órdenes que lanza Claude: está en `/opt/homebrew/bin`.
+
+**Copias « 2» de iCloud.** La carpeta del repositorio se sincroniza con iCloud, y al borrar y
+volver a crear un archivo deprisa pueden aparecer duplicados con « 2» en el nombre
+(`luz-g10 2.txt`). Pasó el 2026-12-25 en `resultados/` del experimento 8; se borraron. Conviene
+mirar `git status` antes de commitear resultados.
 
 **Pruebas con zsh.** Para pasar una lista de argumentos guardada en una variable hay que
 escribir `${=v}`: con `$v`, zsh la pasa como un solo argumento.

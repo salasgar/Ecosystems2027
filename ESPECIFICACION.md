@@ -24,11 +24,14 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
 6. **Ataque, fotosíntesis y defensa.** Cada organismo reparte 100 unidades entre las tres
    capacidades y se come a un vecino si su ataque supera la defensa del otro. ¿Equilibrio,
    ciclos o autodestrucción? (El 5 está en otra rama.)
+8. **Cromosoma circular.** Cada organismo lleva un cromosoma de letras y su fotosíntesis se lee de
+   él. Si se siembran cromosomas al azar, ¿se enciende la vida sola?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
-depredación dentro de una sola especie; las dos están apagadas por defecto (ver la ficha del 4 y
-«Ataque, fotosíntesis y defensa»).
+depredación dentro de una sola especie; el 8, un cromosoma de letras del que se leen las
+capacidades. Los tres mecanismos están apagados por defecto (ver la ficha del 4, «Ataque,
+fotosíntesis y defensa» y «Cromosoma circular»).
 
 ## El mundo
 
@@ -257,6 +260,37 @@ decisiones y quién las tomó, está en la
 - Contabilidad: se añaden `muertesDepredacion`, `encuentros`, `perdonados`, `ingresoPresas`,
   `repuestos`, `energiaRepuestos`, `peleasTipo2` y `muertesTipo2`; el balance de energía suma
   `ingresoPresas` y `energiaRepuestos`.
+
+## Cromosoma circular (experimento 8)
+
+Apagado por defecto (`cromosoma = no`): entonces nada de este apartado interviene ni se gasta
+azar, y el motor hace lo mismo que sin él, número a número. La descripción completa, con las
+decisiones y quién las tomó, está en la
+[ficha del experimento 8](experimentos/08-cromosoma-circular/EXPERIMENTO.md). En resumen:
+
+- **El cromosoma.** Cada organismo lleva un cromosoma circular de `longitudCromosoma` letras
+  (0 a 4). Al sortear una letra sale un 0 el 40 % de las veces, un 1 el 30 %, un 2 el 20 %, un 3
+  el 9 % y un 4 el 1 %.
+- **Las capacidades se leen de él.** Cada capacidad tiene un código de 4 letras y una secuencia
+  de nivel de 13. Donde aparece el código (leyendo hacia delante y dando la vuelta), el nivel es
+  1 más la prima por cada letra de nivel que coincide; la prima empieza en 1 y se reduce a la
+  mitad con cada letra que no coincide, y se deja de contar cuando baja de 0,01. Sin el código,
+  0; con las 17 letras, 14; con varias copias, la mejor.
+- **Dos capacidades:** la fotosíntesis (`1024 1023100201103`), cuya cifra `fotosintesis` vale
+  `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
+  (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa
+  valen 0. Las cifras no suman 100. `semillaCodigo` distinto de 0 sortea otras secuencias.
+- **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
+  apagan `parentesco`, los dos tipos de ataque y la cadena trófica.
+- **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
+  probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
+  `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
+- **Reposición con clones** (`clonesArranque = si`, sobre la fase de arranque): cada día, si
+  faltan `n` organismos, además de `n` al azar entran `n` clones de organismos vivos elegidos al
+  azar, con sus mutaciones. Con cromosoma, el arranque no acaba mientras no haya nacido alguien
+  desde la última reposición.
+- Contabilidad: se añade `clonados`; cada organismo lleva `fundador`, el organismo al azar del
+  que desciende.
 
 ## Detalles de implementación que afectan a los resultados
 
