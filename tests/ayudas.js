@@ -18,9 +18,12 @@ export function mundoMudo(extra = {}, semilla = 1) {
   return crearMundo({ ...BASE_MUDA, ...extra }, semilla);
 }
 
-/** Genes de un organismo estéril e inmóvil, salvo lo que se cambie. */
+/** Genes de un organismo estéril e inmóvil, con los testigos a 0 (sin coste), salvo lo que se cambie. */
 export function genes(extra = {}) {
-  return { vel: 0, cap: 1000, umbral: 1e12, reserva: 50, testigo: 0, ...extra };
+  return {
+    vel: 0, cap: 1000, umbral: 1e12, reserva: 50,
+    testigoVel: 0, testigoCap: 0, testigoUmbral: 0, testigoReserva: 0, ...extra,
+  };
 }
 
 /** Comprobaciones directas, además de comprobarInvariantes. */

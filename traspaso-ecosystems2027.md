@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-24 (noche) · Sesiones previas: al menos 7
+Actualizado: 2026-12-25 (`testigos-con-coste` fusionada en `main` y subida) · Sesiones previas: al menos 8
 
 ## Objetivo
 
@@ -8,14 +8,25 @@ Aplicación web de Juan Luis Salas para simular ecosistemas y hacer experimentos
 Los experimentos 1-3 (coste de moverse, dos especies, herencia del rumbo) están en `main`. El
 4 (plantas, herbívoros y carnívoros) y el 6 (ataque, fotosíntesis y defensa que suman 100) están
 hechos, cada uno en su rama. El 5 queda reservado para las **barreras geográficas**, cuyo código
-está hecho en un reparto y cuyo experimento falta diseñar. Ahora toca **llevar las ramas a
-`main`**. Las ideas de experimentos futuros están en `experimentos/IDEAS.md`.
+está hecho en un reparto y cuyo experimento falta diseñar. Los experimentos 4 y 6 y los genes
+testigo opcionales (rama `testigos-con-coste`) ya están en `main`. Las ideas de experimentos futuros están en `experimentos/IDEAS.md`.
 
 ## Estado actual
 
-**`main`** tiene ya el experimento 4: `experimento-4` se fusionó el 2026-12-24 (`b34fa5f`), sin
-conflictos, y `npm test` da 157 de 157, con la replicabilidad de los experimentos 1-3 en verde.
-GitHub va hasta `4f4b5b6`; la fusión no está subida. Lo demás del 2026-12-24:
+**`main`** tiene ya los experimentos 4 y 6 (2026-12-24) y, desde el 2026-12-25, los testigos
+opcionales; está subido a GitHub. Tras las fusiones del 4 y del 6, `npm test` daba 242 de 242, con
+la replicabilidad de los experimentos 1-3 en verde; con los testigos, 265 de 265. Trae además la descripción de cada experimento en la app (rama `descripciones`, de
+otra sesión).
+- El 4 entró sin conflictos (`b34fa5f`).
+- El 6 entró con la fusión que hizo la sesión del experimento 6 (`9e6a3f5`: `main` dentro de
+  `experimento-6`, y `main` llevado hasta ahí). Esta sesión hizo en paralelo otra fusión
+  equivalente (`b3e55cb`) y la quitó de `main` antes de subirla, para no cruzar dos
+  resoluciones distintas.
+- Las dos se comprobaron igual: los experimentos 1-4 dan el mismo estado, número a número, que
+  con el motor de antes; el 6, con día y noche, también, salvo la última cifra decimal de
+  algunas energías (ver «Contexto»). `proporcionales-g4` y `luz-g4` se repitieron idénticos.
+
+Lo demás del 2026-12-24:
 - Experimento 3, fidelidad por latitud (`6ccfe92`: ficha, hallazgo 22 y scripts). El CSV de
   1,9 MB se sacó de git (`1d124e7`) y se regenera con `latitud/fidelidad-por-latitud.mjs`; sigue
   en el historial de GitHub dentro de `6ccfe92`.
@@ -25,11 +36,16 @@ GitHub va hasta `4f4b5b6`; la fusión no está subida. Lo demás del 2026-12-24:
 - La pregunta abierta «¿Por qué heredar el rumbo ayuda?» recoge lo medido sin estaciones, igual
   en `HALLAZGOS.md` y en su copia de `IDEAS.md` (`5c4e3ac`).
 
-**Ramas** (worktrees en `.claude/worktrees/`; en GitHub solo están `main` y `experimento-4`):
-1. **`experimento-4`**: **fusionada en `main`** (`b34fa5f`) y subida a GitHub como rama
-   (`origin/experimento-4`). La fase 5 (robustez, con estaciones y otros niveles de luz) está sin
+**Ramas** (worktrees en `.claude/worktrees/`; en GitHub solo está `main`):
+1. **`experimento-4`**: **fusionada en `main`** (`b34fa5f`) y borrada, con su worktree, en local
+   y en GitHub. La fase 5 (robustez, con estaciones y otros niveles de luz) está sin
    hacer, y la ficha dice «falta decidir cómo seguir».
-2. **`experimento-6`**: hecha el 2026-12-24 con Fable (`04d0687`), sin subir ni fusionar.
+2. **`experimento-6`**: **fusionada en `main`** hasta `9e6a3f5`, pero **sigue viva**: la sesión del
+   experimento 6 (Fable) trabaja en ella. Lo que commitee después hay que volver a llevarlo a
+   `main`, y será sencillo. No subida a GitHub.
+   - Desde el 2026-12-24 (decisión de Juan Luis), la base del 6 tiene luz uniforme. Los
+     informes anteriores, con día y noche, están en `resultados/con-dia-y-noche/`, y los
+     resultados están pendientes de repetir.
    - El mecanismo es `capacidades`, apagado por defecto: con él apagado, los experimentos 1-3
      dan lo mismo número a número. Tiene una variante con proporciones de la reserva y otra con
      gen de parentesco.
@@ -40,30 +56,27 @@ GitHub va hasta `4f4b5b6`; la fusión no está subida. Lo demás del 2026-12-24:
    - Pendiente de Juan Luis: qué freno ponerle a la variante 1, que crece sin techo.
    - Con el mecanismo apagado, uno de los cuatro casos de `herramientas/rendimiento.mjs` va un
      7 % más lento, y no se sabe por qué.
-   - **Con `main` (que ya lleva el experimento 4) choca en 9 archivos**:
-     - los `parametros.json` de los experimentos 1-3;
-     - `index.html` y `js/ui/mapa.js`;
-     - `js/motor/{ciclo,mundo,parametros,serializar}.js`.
-
-     Las dos ramas añaden parámetros y código del motor en los mismos sitios. Además, **las dos
-     traen una fase de arranque que repone organismos**: `diasArranque`/`minimoArranque` en el 4
-     y `poblacionArranque`/`diasEstablesArranque` en el 6. Hay que decidir con Juan Luis si se
-     unifican.
-3. **`testigos-con-coste`**: 2 commits propios (`5650c6b`, `d45101d`, del 2026-12-09, hechos
-   con Fable); le faltan 19 de `main`.
-   - Añade un gen testigo por cada gen, que paga los mismos costes sin hacer nada;
-     `costeTestigos = 'si'` va por defecto, y el `.eco` pasa a la versión 2.
-   - El 2026-12-24 se intentó fusionar `main` dentro y se abortó: 16 conflictos en 7 archivos.
-     La rama nació antes de las especies y del rumbo.
-   - `main` tiene un solo gen `testigo` (el de la velocidad); la rama lo sustituye por
-     `testigoVel`, `testigoCap`, `testigoUmbral` y `testigoReserva`.
-   - Hay que decidir con Juan Luis:
-     - si la fidelidad al rumbo también lleva testigo, y con qué coste;
-     - cómo se nombran los campos;
-     - cómo quedan `MODOS_DE_CAMPO` y el `.eco` v2 con los campos de especie;
-     - el orden de los índices de estadísticas: las de especie «van al final para no mover los
-       índices».
-   - Ojo: con `costeTestigos = 'si'` por defecto, el modelo cambia.
+   - **Las dos fases de arranque conviven** (decisión de Juan Luis): `diasArranque`/
+     `minimoArranque` (experimento 4) y `poblacionArranque`/`diasEstablesArranque` (experimento
+     6).
+   - La cadena trófica y las capacidades no están pensadas para encenderse a la vez, y nada lo
+     impide.
+3. **`testigos-con-coste`**: **fusionada en `main` y subida** el 2026-12-25 (a petición de Juan
+   Luis). La rama (`036224d`) y su worktree siguen en local; se pueden quitar con su permiso.
+   - Cómo quedó (decisiones de Juan Luis del 2026-12-24): parámetro `testigos`, `'uno'` por
+     defecto (como `main`: solo el testigo de la velocidad, gratis) o `'cinco'` (velocidad,
+     capacidad, umbral, reserva y, en los herederos, fidelidad); `costeTestigos` dice si pagan.
+     El campo `testigo` se llama ahora `testigoVel`; los `.eco` antiguos se siguen leyendo y el
+     formato sigue en la versión 1.
+   - Con `'uno'`, los experimentos 1, 2, 3, 4 y 6 (y variantes del 4 y del 6) dan el mismo estado,
+     número a número, que con `main` (comprobado con un comparador sobre 32 × 16, semilla 7).
+   - Con `'cinco'` el azar va por otro camino (los testigos de más sortean y mutan con números
+     propios). Juan Luis propuso un generador aparte para los testigos; quedó **solo anotado** en
+     `experimentos/IDEAS.md` («Herramientas de análisis»).
+   - `resultados/latitud/` se trajo tal cual, con una nota en su `LEEME.md`: se hizo con el motor
+     del 2026-12-09 y no se repite número a número con el actual.
+   - Probada la interfaz en Chrome sin ventana, en los dos modos: sin errores, y las gráficas de
+     los testigos de más se ocultan con `'uno'`.
 4. **`barreras`**: es del reparto ECO (ver abajo); **no se fusiona** hasta que el reparto lo diga.
 5. **`especies`** (worktree `.claude/worktrees/experimento-2/`): ya está entera en `main`. El
    worktree se puede quitar, con el permiso de Juan Luis.
@@ -79,30 +92,29 @@ código va en la rama `barreras` (worktree `.claude/worktrees/barreras/`).
 
 ## Siguiente paso
 
-Juan Luis decidió el 2026-12-24 este orden: **primero llevar `experimento-4` y `experimento-6` a
-`main`, y después adaptar `testigos-con-coste` una sola vez al motor final.** Antes de tocar
-nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol principal.
-1. ~~Fusionar `experimento-4` en `main`~~: hecho el 2026-12-24 (`b34fa5f`).
-2. **Fusionar `experimento-6`** (es lo siguiente). Mejor primero `main` dentro de `experimento-6`, en su worktree,
-   y luego llevarla a `main`.
-   - Antes de resolver los 9 conflictos, proponerle a Juan Luis qué se hace con las dos fases de
-     arranque.
-   - Después, `npm test` (con los 51 de capacidades) y `tests/replicabilidad.test.js`, que
-     cubre los experimentos 1-3.
-3. **Fusionar `main` en `testigos-con-coste`**, proponiéndole antes las decisiones de diseño que
-   hay arriba. Con la fusión hecha, comprobar si los experimentos 1-4 y 6 siguen dando lo mismo
-   con `costeTestigos = 'si'`; si no, decidirlo con él (¿`'no'` por defecto en los experimentos?).
-4. Ninguna fusión se commitea ni se sube sin que lo pida Juan Luis: lo ha ido pidiendo una a una.
-5. Después, con él: la tarea 04 del reparto (experimento 5, barreras), la fase 5 del experimento
-   4, el freno de la variante 1 del experimento 6, o algo de `experimentos/IDEAS.md`.
+Las tres fusiones (`experimento-4`, `experimento-6` y `testigos-con-coste`) están hechas y
+`main` está subido. **Preguntar a Juan Luis por dónde seguir:**
+- la tarea 04 del reparto ECO (diseñar con él el experimento 5, barreras; banda ALTO);
+- la fase 5 del experimento 4;
+- el freno de la variante 1 del experimento 6;
+- algo de `experimentos/IDEAS.md`.
 
-Banda de modelo para retomar: ALTO (Opus 5.5 · Alto). Los pasos 2 y 3 son fusiones de diseño en
-el núcleo del motor.
+Antes de tocar nada, mirar `git status` y los worktrees: hay varias sesiones en el árbol
+principal. Ningún commit, fusión ni subida sin que lo pida Juan Luis.
+
+Pendientes de documentación, mejor cuando la sesión del experimento 6 termine:
+- el índice de `experimentos/README.md` no tiene fila del experimento 4;
+- `experimentos/README.md`, `HALLAZGOS.md`, `IDEAS.md` y la ficha del 6 dicen todavía «rama
+  `experimento-6`» o «sin fusionar»;
+- los hallazgos del 6 van numerados aparte (6.1, 6.2…).
+
+Banda de modelo para retomar: MEDIO (Sonnet 5.5 · Medio) para la documentación y tareas
+corrientes; para diseñar el experimento 5 con él, ALTO (Opus 5.5 · Alto).
 
 ## Decisiones tomadas
 
 Las del experimento 4 están todas, con su porqué y quién las tomó, en la tabla «Decisiones
-tomadas» de su ficha (`experimentos/04-depredadores/EXPERIMENTO.md` en la rama `experimento-4`).
+tomadas» de su ficha (`experimentos/04-depredadores/EXPERIMENTO.md`).
 Las del 6 están en su ficha (`experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md` en la
 rama `experimento-6`). Las de las barreras están en `reparto/proyecto.md` («Reglas del modelo
 decididas por Juan Luis (2026-12-24)»). Las más importantes:
@@ -110,6 +122,10 @@ decididas por Juan Luis (2026-12-24)»). Las más importantes:
 | Decisión | Por qué |
 |---|---|
 | Orden de las fusiones: `experimento-4`, luego `experimento-6`, y `testigos-con-coste` al final | Juan Luis, 2026-12-24. Los dos experimentos traen su mecanismo apagado y no tocan los experimentos 1-3; los testigos cambian el modelo por defecto y así se adaptan una sola vez |
+| Los testigos de más, opcionales: `testigos = 'uno'` por defecto; `'cinco'` añade capacidad, umbral, reserva y fidelidad; el campo `testigo` pasa a `testigoVel` | Juan Luis, 2026-12-24. Así los experimentos 1-6 no cambian y los resultados guardados se repiten |
+| Generador de azar aparte para los testigos: solo anotado en `IDEAS.md`, sin hacer | Juan Luis, 2026-12-24 |
+| Las dos fases de arranque (la del 4 y la del 6) conviven y no se unifican | Juan Luis, 2026-12-24. Unificarlas cambiaría el azar y los resultados guardados de uno de los dos dejarían de repetirse |
+| La base del experimento 6 tiene luz uniforme (ni día y noche, ni estaciones, ni latitud) | Juan Luis, 2026-12-24, tras ver los primeros resultados. Los anteriores quedan en `resultados/con-dia-y-noche/` |
 | El número 5 de experimento es para las barreras | Lo fija la tarea 04 del reparto ECO (`experimentos/05-barreras-geograficas/`); por eso el de ataque, fotosíntesis y defensa es el 6 |
 | Dos capas: una planta y un animal por casilla | Para que el herbívoro pueda estar encima de la planta que se come |
 | El herbívoro se come la planta entera de su casilla; la semilla se paga aunque se pierda; la fuerza es un gen | Decisiones de Juan Luis, 2026-12-08 |
@@ -158,7 +174,8 @@ En `/Users/salasgar/Documents/git/Ecosystems2027/`:
 - `resultados/linajes/`, `resultados/muertes-y-cria/`: medidas sueltas del modelo.
 - `reparto/`: el reparto ECO de las barreras (tablón, ficha, tareas y `hechos/`).
 
-En la rama `experimento-4` (`.claude/worktrees/experimento-4/`):
+Del experimento 4, ya en `main` (la rama `experimento-4` se borró el 2026-12-24, también en
+GitHub):
 - `experimentos/04-depredadores/EXPERIMENTO.md`: la ficha completa.
 - `experimentos/04-depredadores/resultados/`: calibración, `calibracion-arranque/` y
   `experimento/` (`lanza.sh`, `analiza.mjs`, `resumen.txt`, tandas `s*.txt` y `s*.csv.gz`).
@@ -169,8 +186,10 @@ En la rama `experimento-6` (`.claude/worktrees/experimento-6/`):
   hallazgos, notas y límites), `parametros.json` y `resultados/`.
 - `herramientas/capacidades.mjs` y `tests/capacidades.test.js`.
 
-En la rama `testigos-con-coste` (`.claude/worktrees/testigos-con-coste/`): `tests/testigos.test.js`
-y los resultados por latitud del modelo con testigos.
+De la rama `testigos-con-coste`, ya en `main`: `tests/testigos.test.js`,
+`resultados/latitud/` (con su `LEEME.md`), las herramientas `latitud.mjs`, `resumen-latitud.mjs`,
+`capacidad-necesaria.mjs`, `barrido.mjs` y `calibrar.mjs`, y el apartado «Genes testigo» de
+`ESPECIFICACION.md`.
 
 Fuera del repositorio, el material antiguo del que salen las ideas de `IDEAS.md`:
 - `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/PERSONAL/PROGRAMACIÓN/ECOSISTEMAS/`
@@ -198,6 +217,14 @@ Fuera del repositorio, el material antiguo del que salen las ideas de `IDEAS.md`
 vez: esta, una con Sonnet que movió las notas e intentó la fusión de testigos, y una con Fable que
 hizo el experimento 6. Antes de tocar nada, mirar `git status`, `git log` y los worktrees, y no
 commitear lo que no sea propio.
+
+**Redondeo del coste del salto.** Desde el experimento 4, el motor calcula `k·(v·v·v)`; antes,
+`k·v·v·v`. Cambia la última cifra decimal de algunas energías respecto a lo que daba el motor
+anterior, pero no la población, el azar ni los informes comprobados. `tests/replicabilidad.test.js`
+no lo ve, porque no compara energías.
+
+**Pruebas con zsh.** Para pasar una lista de argumentos guardada en una variable hay que
+escribir `${=v}`: con `$v`, zsh la pasa como un solo argumento.
 
 **Rendimiento.** El experimento 4 completo (40 parejas × 50 años, 128 × 64) tardó 76 minutos con
 6 hilos, unos 7 s por pareja y año. La máquina tiene 8 núcleos.

@@ -10,7 +10,8 @@ import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 export const CAMPOS_REALES = [
   'x', 'y',            // posición en coma flotante; la casilla es su redondeo
   'energia',           // reserva energética
-  'vel', 'cap', 'umbral', 'reserva', 'testigo', // genes
+  'vel', 'cap', 'umbral', 'reserva', // genes
+  'testigoVel',        // gen testigo de la velocidad (ver TESTIGO_DE)
   'gastoFijo',         // derivado: mantenimiento + b·capacidad
   'kv3',               // derivado: k·velocidad³
   'pesoFijo',          // derivado: a·capacidad + c
@@ -35,7 +36,26 @@ export const CAMPOS_REALES = [
   'tramo',             // gen de los «por tramos»: ciclos que mantienen cada rumbo
   'finTramo',          // ciclo en que el «por tramos» sortea un rumbo nuevo
   'giro',              // gen de los «con giro»: desviación del giro de su rumbo en cada ciclo (radianes)
+  // Un testigo por gen (testigos = cinco). Con testigos = uno valen 0 y no se usan.
+  'testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad',
+  'gastoTestigo',      // derivado: b·(testigo de la capacidad), si los testigos pagan
+  'kv3Testigo',        // derivado: k·(testigo de la velocidad)^α, si los testigos pagan
+  'pesoTestigo',       // derivado: a·(testigo de la capacidad), si los testigos pagan
 ];
+
+/**
+ * Gen testigo de cada gen. Un testigo muta igual que su gen pero no hace nada: ni
+ * mueve, ni almacena, ni decide cuándo reproducirse, ni da reserva a la cría, ni
+ * influye en el rumbo. Con `testigos = uno` (por defecto) solo hay el de la
+ * velocidad, y es gratis. Con `testigos = cinco` hay uno por gen y, si
+ * `costeTestigos = si`, cada uno paga lo que pagaría su gen con ese valor: el de
+ * la velocidad, el salto; el de la capacidad, su gasto y su peso; el de la
+ * reserva, el coste proporcional de la cría. El umbral y la fidelidad no cuestan
+ * nada, así que sus testigos solo derivan.
+ */
+export const TESTIGO_DE = {
+  vel: 'testigoVel', cap: 'testigoCap', umbral: 'testigoUmbral', reserva: 'testigoReserva', fidelidad: 'testigoFidelidad',
+};
 
 /**
  * Las especies. Solo se distinguen en cómo se mueven:
@@ -73,6 +93,7 @@ export function contabilidadVacia() {
     gastoFijo: 0,        // mantenimiento + capacidad
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
     movimiento: 0,       // coste de los saltos
+    testigos: 0,         // lo que cuestan los genes testigo (capacidad, salto y cría); 0 si son gratis
     reproduccion: 0,     // coste de reproducirse (sin contar lo que recibe la cría)
     recorteCria: 0,      // reserva dada que no cupo en la cría
     energiaMuertos: 0,   // energía que tenían al morir (negativa si fue por inanición)
@@ -156,6 +177,16 @@ export function derivar(mundo, i) {
   // Con α = 3 se multiplica a mano: Math.pow podría diferir en el último bit.
   mundo.kv3[i] = p.costeMovimiento * (p.expVelocidad === 3 ? v * v * v : Math.pow(v, p.expVelocidad));
   mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + base + (nivel === CARNIVORO ? p.pesoMusculo * mundo.fuerza[i] : 0);
+  // Los testigos pagan lo que pagaría su gen con ese valor (si hay uno por gen y
+  // pagan). El de la velocidad de una planta de la cadena trófica no paga: las
+  // plantas no se mueven, su velocidad no es un gen.
+  const pagan = p.testigos === 'cinco' && p.costeTestigos === 'si';
+  const tv = mundo.testigoVel[i];
+  const tc = mundo.testigoCap[i];
+  const planta = nivel === PLANTA && p.cadenaTrofica === 'si';
+  mundo.gastoTestigo[i] = pagan ? p.costeCapacidad * tc : 0;
+  mundo.kv3Testigo[i] = pagan && !planta ? p.costeMovimiento * (p.expVelocidad === 3 ? tv * tv * tv : Math.pow(tv, p.expVelocidad)) : 0;
+  mundo.pesoTestigo[i] = pagan ? p.pesoCapacidad * tc : 0;
   const conRumbo = mundo.especie[i] !== ERRANTE;
   mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
   mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
@@ -203,7 +234,9 @@ export function rejillaDe(mundo, nivel) {
 
 /**
  * Coloca un organismo nuevo en una casilla libre. `genes` = {vel, cap, umbral,
- * reserva, testigo} y, si no es un errante, {especie, rumbo} (y `fidelidad` en los
+ * reserva, testigoVel} (sin `testigoVel`, el de la velocidad es igual a ella);
+ * con `testigos = cinco`, también {testigoCap, testigoUmbral, testigoReserva,
+ * testigoFidelidad} (el que no se da vale 0 y no cuesta nada). Si no es un errante, {especie, rumbo} (y `fidelidad` en los
  * herederos); sin `especie` es un errante. Con la cadena trófica, además, `nivel`
  * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas).
  * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
@@ -226,7 +259,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.cap[i] = genes.cap;
   mundo.umbral[i] = genes.umbral;
   mundo.reserva[i] = genes.reserva;
-  mundo.testigo[i] = genes.testigo ?? genes.vel;
+  mundo.testigoVel[i] = genes.testigoVel ?? genes.vel;
   mundo.especie[i] = [CON_RUMBO, HEREDERO, POR_TRAMOS, CON_GIRO].includes(genes.especie) ? genes.especie : ERRANTE;
   mundo.rumbo[i] = mundo.especie[i] === ERRANTE ? 0 : (genes.rumbo ?? 0);
   mundo.fidelidad[i] = mundo.especie[i] === HEREDERO ? (genes.fidelidad ?? 0) : 0;
@@ -247,6 +280,11 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.tramo[i] = mundo.especie[i] === POR_TRAMOS ? (genes.tramo ?? 1) : 0;
   mundo.finTramo[i] = mundo.t + mundo.tramo[i];
   mundo.giro[i] = mundo.especie[i] === CON_GIRO ? (genes.giro ?? 0) : 0;
+  const cinco = mundo.p.testigos === 'cinco';
+  mundo.testigoCap[i] = cinco ? (genes.testigoCap ?? 0) : 0;
+  mundo.testigoUmbral[i] = cinco ? (genes.testigoUmbral ?? 0) : 0;
+  mundo.testigoReserva[i] = cinco ? (genes.testigoReserva ?? 0) : 0;
+  mundo.testigoFidelidad[i] = cinco && mundo.especie[i] === HEREDERO ? (genes.testigoFidelidad ?? 0) : 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
   mundo.nacimiento[i] = mundo.t;
   mundo.yRef[i] = mundo.y[i];
@@ -291,7 +329,7 @@ export function anotarRastro(mundo, s) {
 
 /**
  * Población inicial: cada casilla se ocupa con probabilidad `densidadInicial`.
- * La velocidad (y el gen testigo) se sortean uniformes en su rango; los otros
+ * La velocidad (y su gen testigo) se sortean uniformes en su rango; los otros
  * genes, uniformes en escala logarítmica. Cada organismo empieza con la energía
  * de su umbral de reproducción (o su capacidad, si es menor). Con probabilidad
  * `fraccionConRumbo` es de la especie con rumbo y con probabilidad
@@ -328,7 +366,7 @@ export function genesAlAzar(mundo) {
     cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
     umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
     reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
-    testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+    testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
   };
   if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
     const u = uniforme(s);
@@ -349,7 +387,32 @@ export function genesAlAzar(mundo) {
     }
     if (p.tiposAtaque === 'dos' && p.eleccionAtaque === 'hereditaria') genes.preferenciaAtaque1 = uniforme(s);
   }
+  sortearTestigos(mundo, genes, false);
   return genes;
+}
+
+/**
+ * Con `testigos = cinco`, añade a `genes` los testigos de la capacidad, el umbral y
+ * la reserva, sorteados en el rango inicial de su gen (el de los animales si
+ * `animal`), y el de la fidelidad si es un heredero. Se sortean después de todo lo
+ * demás, para que con `testigos = uno` la siembra gaste los mismos números al azar.
+ */
+function sortearTestigos(mundo, genes, animal) {
+  const p = mundo.p;
+  if (p.testigos !== 'cinco') return;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  if (animal) {
+    genes.testigoCap = entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax);
+    genes.testigoUmbral = entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax);
+    genes.testigoReserva = entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax);
+  } else {
+    genes.testigoCap = entreLog(p.capacidadInicialMin, p.capacidadInicialMax);
+    genes.testigoUmbral = entreLog(p.umbralInicialMin, p.umbralInicialMax);
+    genes.testigoReserva = entreLog(p.reservaInicialMin, p.reservaInicialMax);
+  }
+  if (genes.especie === HEREDERO) genes.testigoFidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
 }
 
 /**
@@ -413,10 +476,11 @@ function sembrarCadena(mundo, entre, entreLog) {
         cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
         umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
         reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
-        testigo: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+        testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
         nivel: PLANTA,
         distSemilla: entre(p.distanciaInicialMin, p.distanciaInicialMax),
       };
+      sortearTestigos(mundo, genes, false);
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
@@ -440,7 +504,7 @@ function genesAnimal(mundo, nivel, especie) {
     cap: entreLog(p.capacidadAnimalInicialMin, p.capacidadAnimalInicialMax),
     umbral: entreLog(p.umbralAnimalInicialMin, p.umbralAnimalInicialMax),
     reserva: entreLog(p.reservaAnimalInicialMin, p.reservaAnimalInicialMax),
-    testigo: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
+    testigoVel: entre(p.velocidadAnimalInicialMin, p.velocidadAnimalInicialMax),
     nivel,
     especie: ERRANTE,
   };
@@ -459,6 +523,7 @@ function genesAnimal(mundo, nivel, especie) {
     else genes.giro = entre(p.giroInicialMin, p.giroInicialMax);
   }
   if (nivel === CARNIVORO) genes.fuerza = entre(p.fuerzaInicialMin, p.fuerzaInicialMax);
+  sortearTestigos(mundo, genes, true);
   return genes;
 }
 
@@ -622,6 +687,11 @@ export function comprobarInvariantes(mundo) {
       if (pr < 0 || pr > 1) fallos.push(`organismo ${i}: preferencia por el ataque 1 fuera de [0, 1] (${pr})`);
     }
     if (mundo.fuerza[i] < 0) fallos.push(`organismo ${i}: fuerza negativa`);
+    if (mundo.testigoVel[i] < 0 || mundo.testigoCap[i] < 0 || mundo.testigoUmbral[i] < 0 || mundo.testigoReserva[i] < 0) fallos.push(`organismo ${i}: gen testigo negativo`);
+    if (mundo.testigoFidelidad[i] < 0 || mundo.testigoFidelidad[i] > 1) fallos.push(`organismo ${i}: testigo de la fidelidad fuera de [0, 1]`);
+    if (mundo.p.testigos !== 'cinco' && (mundo.testigoCap[i] !== 0 || mundo.testigoUmbral[i] !== 0 || mundo.testigoReserva[i] !== 0 || mundo.testigoFidelidad[i] !== 0)) {
+      fallos.push(`organismo ${i}: tiene testigos de más con testigos = ${mundo.p.testigos}`);
+    }
     if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
   return fallos;
@@ -665,9 +735,10 @@ export function gananciaEnDia(p, dia) {
 }
 
 /** Magnitudes que se pueden pintar en el mapa. */
-export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigo', 'edad', 'especie', 'cadena',
+export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigoVel', 'edad', 'especie', 'cadena',
   'ataque', 'fotosintesis', 'defensa', 'umbralParentesco',
-  'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1'];
+  'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1',
+  'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad'];
 
 /** Posición de cada modalidad de movimiento en el modo 'cadena' (la «con rumbo», con los herederos). */
 const MODALIDAD_EN_CADENA = [0, 1, 1, 2, 3];
@@ -727,7 +798,9 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     fila: mundo.fila[i], col: mundo.col[i],
     energia: mundo.energia[i],
     vel: mundo.vel[i], cap: mundo.cap[i], umbral: mundo.umbral[i],
-    reserva: mundo.reserva[i], testigo: mundo.testigo[i],
+    reserva: mundo.reserva[i], testigoVel: mundo.testigoVel[i],
+    testigoCap: mundo.testigoCap[i], testigoUmbral: mundo.testigoUmbral[i],
+    testigoReserva: mundo.testigoReserva[i], testigoFidelidad: mundo.testigoFidelidad[i],
     especie: mundo.especie[i], rumbo: mundo.rumbo[i], fidelidad: mundo.fidelidad[i],
     ataque: mundo.ataque[i], fotosintesis: mundo.fotosintesis[i], defensa: mundo.defensa[i],
     parentesco: mundo.parentesco[i], umbralParentesco: mundo.umbralParentesco[i],

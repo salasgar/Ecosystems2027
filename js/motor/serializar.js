@@ -44,7 +44,9 @@ export function mundoDeEstado(e) {
   if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
   // se quedan a 0 (errantes; plantas).
-  for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (e.campos[c]) mundo[c].set(e.campos[c]);
+  // El testigo de la velocidad se llamaba `testigo`.
+  const campos = e.campos.testigoVel || !e.campos.testigo ? e.campos : { ...e.campos, testigoVel: e.campos.testigo };
+  for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (campos[c]) mundo[c].set(campos[c]);
   for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
   return mundo;
 }

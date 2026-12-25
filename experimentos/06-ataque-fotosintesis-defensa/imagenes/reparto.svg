@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img" aria-label="Reparto de 100 unidades entre ataque, fotosíntesis y defensa, y la regla para comerse a otro">
+<title>Reparto de 100 unidades entre ataque, fotosíntesis y defensa, y la regla para comerse a otro</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
+  }
+</style>
+<text x="20" y="20" text-anchor="start" class="titulo">Cada organismo reparte 100 unidades entre ataque, fotosíntesis y defensa</text><text x="20" y="54" text-anchor="start">Planta pura</text><text x="20" y="69" text-anchor="start" class="suave" font-size="11">toda la luz, sin armas</text><rect class="fF" x="190" y="42" width="248" height="24" rx="3"/><text x="314" y="58" text-anchor="middle" class="sobre">F 100</text><text x="20" y="94" text-anchor="start">Cazador</text><text x="20" y="109" text-anchor="start" class="suave" font-size="11">ataca fuerte, poca luz</text><rect class="fA" x="190" y="82" width="110.5" height="24" rx="3"/><text x="245.3" y="98" text-anchor="middle" class="sobre">A 45</text><rect class="fF" x="302.5" y="82" width="73" height="24" rx="3"/><text x="339" y="98" text-anchor="middle" class="sobre">F 30</text><rect class="fD" x="377.5" y="82" width="60.5" height="24" rx="3"/><text x="407.8" y="98" text-anchor="middle" class="sobre">D 25</text><text x="20" y="134" text-anchor="start">Acorazado</text><text x="20" y="149" text-anchor="start" class="suave" font-size="11">casi nadie puede comérselo</text><rect class="fA" x="190" y="122" width="10.5" height="24" rx="3"/><rect class="fF" x="202.5" y="122" width="85.5" height="24" rx="3"/><text x="245.3" y="138" text-anchor="middle" class="sobre">F 35</text><rect class="fD" x="290" y="122" width="148" height="24" rx="3"/><text x="364" y="138" text-anchor="middle" class="sobre">D 60</text><text x="460" y="52" text-anchor="start" class="titulo">Se lo come si</text><text x="460" y="70" text-anchor="start" class="suave">su ataque &gt; la defensa</text><text x="460" y="86" text-anchor="start" class="suave">del otro</text><text x="460" y="116" text-anchor="start" class="tinta">Cazador → planta</text><text x="460" y="132" text-anchor="start" class="suave">45 &gt; 0: se la come</text><text x="460" y="156" text-anchor="start" class="tinta">Cazador → acorazado</text><text x="460" y="172" text-anchor="start" class="suave">45 &lt; 60: no puede</text><text x="20" y="186" text-anchor="start" class="suave">La luz rinde en proporción a la fotosíntesis: una planta pura recibe</text><text x="20" y="202" text-anchor="start" class="suave">el 100 %; el cazador de arriba, el 30 %. Lo que se pone en armas</text><text x="20" y="218" text-anchor="start" class="suave">o en coraza se quita de la luz.</text><rect class="fA" x="460" y="190" width="12" height="12" rx="2"/><text x="478" y="200" text-anchor="start">Ataque</text><rect class="fF" x="460" y="208" width="12" height="12" rx="2"/><text x="478" y="218" text-anchor="start">Fotosíntesis</text><rect class="fD" x="460" y="226" width="12" height="12" rx="2"/><text x="478" y="236" text-anchor="start">Defensa</text>
+</svg>

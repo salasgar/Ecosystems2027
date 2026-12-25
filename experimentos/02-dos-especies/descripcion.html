@@ -1,0 +1,89 @@
+<!-- Descripción del experimento 2 que enseña la app debajo de las gráficas.
+     Las rutas son relativas a esta carpeta. Imágenes: herramientas/capturas.mjs y
+     herramientas/graficas-descripciones.mjs. -->
+<h3>2 · Dos especies</h3>
+<p class="pregunta">A los errantes del experimento 1 se les añade una segunda especie que avanza en línea recta. ¿Se extingue una de las dos?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mismo mundo que en el experimento 1:</strong> un cilindro de 128 × 64 casillas, con días, noches y estaciones. Todos viven de la luz y solo compiten por el sitio: no se comen entre ellos.</li>
+    <li><strong>Dos especies, iguales en todo salvo en cómo se mueven.</strong> Los <em>errantes</em> saltan a ciegas. Los <em>de rumbo</em> nacen con una dirección al azar y avanzan en línea recta toda su vida.</li>
+    <li>Las dos pagan lo mismo por moverse y evolucionan igual. La especie se hereda: la cría de un errante es errante.</li>
+    <li><strong>Empiezan a partes iguales.</strong></li>
+    <li><strong>Lo que sale:</strong> los errantes van perdiendo terreno sin parar, del 50 % al 10 % en 60 años. En un tablero más pequeño se extinguen del todo. Los de rumbo ganan colonizando la tierra que el invierno deja vacía cada año.</li>
+  </ul>
+</div>
+
+<figure>
+  <img src="imagenes/movimiento.svg" alt="Esquema: el errante salta al azar; el de rumbo avanza en línea recta" width="420" height="230">
+  <figcaption>Los errantes saltan al azar; los de rumbo avanzan su velocidad en casillas por ciclo, siempre en la misma dirección. Si la casilla de delante está ocupada, o es el borde de un polo, esperan y lo vuelven a intentar al ciclo siguiente.</figcaption>
+</figure>
+
+<h4>Las reglas</h4>
+<p>Todo lo del experimento 1 sigue igual: la luz «todo o nada» que da 2,4 unidades de energía por ciclo de día, el gasto fijo, la muerte al azar más probable cuantos más vecinos, la reproducción en una casilla vecina libre y los genes con mutaciones (velocidad, capacidad, umbral, reserva al nacer y el gen testigo). Lo único nuevo es la segunda manera de moverse:</p>
+<ul>
+  <li><strong>Con rumbo:</strong> cada organismo nace con un rumbo sorteado. No es un gen: <strong>no se hereda</strong>, a cada cría se le sortea uno nuevo.</li>
+  <li>Avanza exactamente <code>v</code> casillas por ciclo en esa dirección, sin azar.</li>
+  <li>Paga lo mismo que un errante de su velocidad y su peso, <code>0,0005 · v³ · peso²</code> por ciclo, consiga moverse o no.</li>
+</ul>
+<p>Al principio, cada organismo sembrado tiene la misma probabilidad de ser de una especie o de la otra.</p>
+
+<h4>Así se ve</h4>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="imagenes/mapa-especie-0_02.png" alt="Mapa al séptimo día: puntos azules y naranjas mezclados" width="512" height="256">
+    <figcaption>Día 7: las dos especies, mezcladas al azar.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-especie-30_25.png" alt="Mapa en junio del año 30: casi todo naranja, con manchas azules en latitudes medias y bajas; la cuarta parte sur, vacía" width="512" height="256">
+    <figcaption>Junio del año 30, verano en el norte. El norte, que estaba vacío en invierno, se ha vuelto a llenar, y el casquete polar es solo de los de rumbo (naranja). Los errantes (azul) aguantan en manchas en latitudes medias y bajas. Abajo, el sur en pleno invierno, vacío.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/mapa-especie-30_75.png" alt="Mapa en diciembre del año 30: la cuarta parte norte vacía y el sur lleno, casi todo naranja" width="512" height="256">
+    <figcaption>Diciembre del año 30: ahora se ha vaciado el norte, y el sur se ha repoblado, de nuevo casi solo con los de rumbo.</figcaption>
+  </figure>
+</div>
+<p class="leyenda-mapa-desc"><span><i style="background:#56B4E9"></i>Errantes</span> <span><i style="background:#D55E00"></i>Con rumbo</span> <span><i style="background:#e2dfd6"></i>Casilla vacía</span></p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Seis semillas, 60 años en el tablero normal y hasta 500 en uno de 64 × 32.</p>
+<ol>
+  <li><strong>Se extinguen los errantes.</strong> En el tablero normal pasan del 50 % al 10 % en 60 años, bajando en las seis semillas. En el tablero pequeño, donde da tiempo a verlo, desaparecen en las seis, entre el año 67 y el 149.</li>
+  <li><strong>Es un relevo lento y constante,</strong> no un golpe al principio: pierden terreno a un ritmo parecido década tras década.</li>
+  <li><strong>La ventaja viene de moverse.</strong> En el control, con la velocidad a 0 y sin mutar, las dos especies son idénticas y no gana ninguna: unas semillas acaban con más errantes y otras con menos.</li>
+</ol>
+<figure>
+  <img src="imagenes/errantes-por-anio.svg" alt="Gráfica de líneas: porcentaje de errantes a lo largo de 60 años, que baja al 10 %, frente al control, que se queda en torno al 50 %" width="640" height="300">
+  <figcaption>Proporción de errantes, año a año. En azul, el experimento; en naranja, el control en que nadie se mueve.</figcaption>
+</figure>
+<ol start="4">
+  <li><strong>Medio tablero se vacía y se repuebla cada año.</strong> Por encima de 45° de latitud no queda casi nadie en invierno y está todo lleno en verano.</li>
+  <li><strong>Los de rumbo ganan colonizando esa tierra.</strong> Los casquetes polares son casi solo suyos (el 99,5 % en el norte y el 98,3 % en el sur); los errantes resisten mejor cuanto más cerca del ecuador, donde nada se vacía.</li>
+</ol>
+<figure>
+  <img src="imagenes/errantes-por-latitud.svg" alt="Gráfica de barras por franja de latitud: ocupación en invierno y porcentaje de errantes en verano" width="640" height="290">
+  <figcaption>Por franjas de latitud, media de los años 56 a 60. Donde el invierno lo vacía casi todo (los extremos), apenas hay errantes en verano.</figcaption>
+</figure>
+<ol start="6">
+  <li><strong>La ventaja está en unos pocos que llegan lejos,</strong> no en el organismo típico. La mitad de los organismos de cada especie se alejan menos de una casilla en toda su vida. Pero uno de cada 33 con rumbo se aleja más de 10 casillas; entre los errantes, uno de cada mil.</li>
+  <li><strong>Los de rumbo no desperdician camino:</strong> recorren 1,6 casillas para alejarse 1,6. El errante suma 559 casillas de ida y vuelta para alejarse 0,67.</li>
+  <li><strong>Colonizar tiene un precio.</strong> Los de rumbo viven menos (88 días de media frente a 115) y mueren más de hambre (76 % frente a 69 %): crían mucho en tierra que no aguanta el invierno.</li>
+  <li><strong>Ninguna especie evoluciona hacia moverse más.</strong> Las dos acaban con la misma velocidad baja, 0,05, y un 20 % de inmóviles, como en el experimento 1.</li>
+  <li><strong>No hay rumbos mejores que otros</strong> entre los supervivientes: apuntan por igual en todas direcciones. Como el rumbo no se hereda, la selección no puede acumularlo. Es lo que explora el experimento 3.</li>
+</ol>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>Con «Color: Especie», ver cada primavera cómo entran en las latitudes altas los de rumbo (naranja).</li>
+  <li>En la pestaña «Especies», la población de cada una año a año. «Parar si se extingue una especie» detiene la simulación cuando desaparece la última de una.</li>
+  <li>Para verlo llegar al final en menos tiempo, poner 64 columnas y 32 filas y reiniciar.</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li>No se ha seguido a los colonizadores uno a uno: <strong>¿cuántas crías deja el que llega primero</strong> a tierra vacía? Sería la prueba directa de que la ventaja está ahí, que ahora se apoya en el reparto por latitud.</li>
+  <li>En el tablero normal no se ha simulado hasta la extinción. Al ritmo medido, el último errante desaparecería entre el año 190 y el 390; es una proyección.</li>
+</ul>
+
+<p class="pie-desc">Parámetros exactos, órdenes para repetirlo y todas las cifras: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/02-dos-especies/EXPERIMENTO.md">ficha del experimento 2</a>.</p>

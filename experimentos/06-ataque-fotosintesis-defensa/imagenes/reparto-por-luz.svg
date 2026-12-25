@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img" aria-label="Reparto medio de ataque, fotosíntesis y defensa según la energía por ciclo de luz">
+<title>Reparto medio de ataque, fotosíntesis y defensa según la energía por ciclo de luz</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
+  }
+</style>
+<rect class="fA" x="70" y="8" width="12" height="12" rx="2"/><text x="88" y="18" text-anchor="start">Ataque (A)</text><rect class="fF" x="180" y="8" width="12" height="12" rx="2"/><text x="198" y="18" text-anchor="start">Fotosíntesis (F)</text><rect class="fD" x="320" y="8" width="12" height="12" rx="2"/><text x="338" y="18" text-anchor="start">Defensa (D)</text><text x="60" y="28" text-anchor="end" class="suave">Luz</text><text x="60" y="58.2" text-anchor="end">3</text><rect class="fA" x="70" y="38" width="19.5" height="30.4" rx="3"/><text x="79.7" y="56.2" text-anchor="middle" class="sobre" font-size="9">3,9</text><rect class="fF" x="91.5" y="38" width="421.5" height="30.4" rx="3"/><text x="302.2" y="57.2" text-anchor="middle" class="sobre">F 77</text><rect class="fD" x="515" y="38" width="102.5" height="30.4" rx="3"/><text x="566.2" y="57.2" text-anchor="middle" class="sobre">D 19</text><text x="60" y="96.6" text-anchor="end">4</text><rect class="fA" x="70" y="76.4" width="30.5" height="30.4" rx="3"/><text x="85.2" y="94.6" text-anchor="middle" class="sobre" font-size="9">5,9</text><rect class="fF" x="102.5" y="76.4" width="350" height="30.4" rx="3"/><text x="277.5" y="95.6" text-anchor="middle" class="sobre">F 64</text><rect class="fD" x="454.5" y="76.4" width="163.5" height="30.4" rx="3"/><text x="536.2" y="95.6" text-anchor="middle" class="sobre">D 30</text><text x="60" y="135" text-anchor="end">6</text><rect class="fA" x="70" y="114.8" width="41.5" height="30.4" rx="3"/><text x="90.7" y="134" text-anchor="middle" class="sobre">A 7,9</text><rect class="fF" x="113.5" y="114.8" width="279.1" height="30.4" rx="3"/><text x="253" y="134" text-anchor="middle" class="sobre">F 51</text><rect class="fD" x="394.5" y="114.8" width="223.5" height="30.4" rx="3"/><text x="506.3" y="134" text-anchor="middle" class="sobre">D 41</text><text x="60" y="173.4" text-anchor="end">10</text><rect class="fA" x="70" y="153.2" width="48.6" height="30.4" rx="3"/><text x="94.3" y="172.4" text-anchor="middle" class="sobre">A 9,2</text><rect class="fF" x="120.6" y="153.2" width="228.5" height="30.4" rx="3"/><text x="234.8" y="172.4" text-anchor="middle" class="sobre">F 42</text><rect class="fD" x="351" y="153.2" width="267.5" height="30.4" rx="3"/><text x="484.8" y="172.4" text-anchor="middle" class="sobre">D 49</text><text x="60" y="211.8" text-anchor="end">20</text><rect class="fA" x="70" y="191.6" width="66.8" height="30.4" rx="3"/><text x="103.4" y="210.8" text-anchor="middle" class="sobre">A 13</text><rect class="fF" x="138.8" y="191.6" width="176.2" height="30.4" rx="3"/><text x="226.9" y="210.8" text-anchor="middle" class="sobre">F 32</text><rect class="fD" x="317" y="191.6" width="301.1" height="30.4" rx="3"/><text x="467.5" y="210.8" text-anchor="middle" class="sobre">D 55</text><text x="345" y="250" text-anchor="middle" class="suave">Reparto medio de las 100 unidades (años 31-40, seis semillas, tablero de 64 × 32)</text>
+</svg>

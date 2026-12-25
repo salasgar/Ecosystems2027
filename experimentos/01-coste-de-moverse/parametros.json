@@ -96,6 +96,8 @@
     "fuerzaInicialMin": 0,
     "fuerzaInicialMax": 3,
     "diasArranque": 0,
-    "minimoArranque": 10
+    "minimoArranque": 10,
+    "testigos": "uno",
+    "costeTestigos": "si"
   }
 }
