@@ -2,9 +2,12 @@
 
 Es el criterio para decidir qué experimentos merece la pena hacer y cómo plantearlos.
 
-El método y las características 1 a 7 los escribió Juan Luis el 2026-12-25. La 8 y la 9 se
-añadieron ese mismo día a petición suya: las redactó Claude a partir de notas antiguas de Juan
-Luis, que se citan en cada una.
+El método y las características 1 a 7 los escribió Juan Luis el 2026-12-25. Lo demás se añadió
+ese mismo día a petición suya y lo redactó Claude: las características 8 y 9, a partir de notas
+antiguas de Juan Luis que se citan en cada una; la 10, a partir de las preguntas de sus
+experimentos 1 a 3; y los apartados «Cómo se aplica el método», «Cómo
+sabremos que lo hemos conseguido» y «En qué orden», que son una propuesta y Juan Luis puede
+cambiar.
 
 ## El método
 
@@ -17,6 +20,28 @@ Luis, que se citan en cada una.
    parámetros arbitrarios.
 4. **Sacamos conclusiones** y, si hemos encontrado hallazgos interesantes, elaboramos un artículo
    científico explicándolos.
+
+## Cómo se aplica el método
+
+*Redactado por Claude a partir de cómo se han hecho los experimentos 1 a 6.*
+
+- **«Natural» quiere decir que la característica no está escrita en las reglas.** Las reglas dicen
+  qué puede hacer un organismo y cuánto le cuesta, nunca qué le conviene. Que haya plantas,
+  herbívoros y carnívoros porque el experimento 4 los define así no es biodiversidad en el sentido
+  de la característica 1; lo sería que salieran solos de una población con las mismas reglas.
+- **«Lo más sencillo posible» quiere decir una regla nueva cada vez.** Cada mecanismo entra como
+  una opción que, apagada, no cambia nada. Así se sabe a qué regla se debe lo que aparece, y los
+  experimentos anteriores siguen dando lo mismo.
+- **Cada medida lleva su control.** Para saber si algo se selecciona, se compara con una cifra
+  igual de cara que no sirve para nada: los genes testigo, o la característica sin efecto del
+  experimento 6. Para saber si una regla es la causa, se repite sin ella con las mismas semillas.
+- **Varias semillas y más de un valor de los parámetros.** Lo que sale en una sola semilla, o solo
+  con unos parámetros muy concretos, es una anécdota. Hasta dónde aguanta el resultado al mover
+  los parámetros es parte del resultado.
+- **Lo que se va a medir se decide antes de mirar los resultados,** y se escribe en la ficha.
+- **Un resultado negativo también es un hallazgo.** Si la característica no aparece, o si la
+  hipótesis no se puede poner a prueba (como en el experimento 4), se anota igual y con la misma
+  precisión. En la ficha se separa siempre lo medido de lo que es una hipótesis sin comprobar.
 
 ## Las características que queremos reproducir
 
@@ -127,35 +152,60 @@ la larva y el adulto comen cosas distintas, y hay adultos que no comen y solo se
   fases? Por ejemplo, una forma inmóvil que vive de la luz y que, cuando no tiene sitio para
   criar, pasa a una forma móvil que come.
 
-## Dónde está cada una (a 2026-12-25)
+### 10. Dispersión y migración
 
-Esta parte no es de Juan Luis: es un cruce con lo hecho, redactado por Claude, y envejece. Lo que
-manda son las fichas de [experimentos/](experimentos/), [HALLAZGOS.md](experimentos/HALLAZGOS.md) e
-[IDEAS.md](experimentos/IDEAS.md).
+*Redactada por Claude a partir de las preguntas de los experimentos 1 a 3, que son de Juan Luis.*
 
-| Nº | Característica | Lo hecho | Ideas ya recogidas en [IDEAS.md](experimentos/IDEAS.md) |
+Los seres vivos se desplazan, y desplazarse cuesta. Hay animales que migran cada año siguiendo las
+estaciones, semillas que viajan lejos de la planta que las dio y organismos que no se mueven nunca
+de donde nacieron.
+
+- ¿Cuándo compensa pagar por moverse? ¿Cuánto se desplazan los organismos a lo largo de su vida?
+- Si el invierno vacía cada año una parte del mundo, ¿quién la repuebla? ¿Aparecen poblaciones o
+  linajes que van y vienen con las estaciones?
+- ¿Qué manera de moverse prevalece: a ciegas, en línea recta, cambiando de rumbo cada cierto
+  tiempo? ¿Conviene heredar el rumbo de los padres, y hasta qué punto?
+- ¿Deja más descendencia el que llega primero a una tierra vacía?
+
+## Cómo sabremos que lo hemos conseguido
+
+*Propuesta de Claude.* Para cada característica, qué tendría que verse y qué se mediría. Las
+cifras concretas (cuántos años, cuántas semillas, qué diferencia) se fijan en la ficha de cada
+experimento.
+
+| Nº | Característica | Qué tendría que verse | Qué se mide |
 |---|---|---|---|
-| 1 | Biodiversidad | El [experimento 6](experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios. | La velocidad dentro del reparto de las 100 unidades (en el apartado del experimento 6) · La biodiversidad como criterio para fijar los costes · Evolución gradual · Armas y escudos · Que el músculo cueste también en reposo · Para la consistencia: Inercia genética y Las dos estrategias de adaptación |
-| 2 | Cooperación y comercio | El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada. | Altruismo y sectarismo · Parasitismo, simbiosis y cooperación entre especies · Armas y escudos (el pacto de no agresión) · Competencia por la luz (las plantas que dejan luz a sus congéneres) · Comercio y aparición del dinero (el trueque; el dinero, las empresas y los seguros van más allá) |
-| 3 | Medio físico | Es lo más trabajado: las estaciones y la latitud en los experimentos 1-3, y la comparación con y sin día y noche en el 6. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar. | Barreras, zonas climáticas y reservas naturales · Sustancias, agua y relieve · Competencia por la luz · Ecosistema lacustre · El frente de expansión: biotopos infinitos · Experimentos abstractos (topología) |
-| 4 | Pluricelularidad | Nada. | Superorganismos y pluricelulares · Colonia de hormigas · Soldados ciegos · Ecosistema lacustre (anclados que se encadenan) |
-| 5 | Orden a partir del caos | Casi nada: el experimento 6 se siembra con repartos al azar, y arrancar exige más luz que mantenerse (hallazgo 6.5). Pero los genomas son unas pocas cifras, no algo que pueda ser incoherente. | Código genético multifunción (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) |
-| 6 | Complejidad | El [experimento 4](experimentos/04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. No salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más. | Especies invasoras · Exclusión competitiva · Sucesión ecológica en tierra nueva · Carroñeros |
-| 7 | Reproducción sexual | Nada: el motor no tiene sexos ni genes con alelos. | Reproducción sexual frente a asexual · Atracción sexual · Fusión de individuos |
-| 8 | Ritmo de la evolución | Nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen. | Mutabilidad que evoluciona: la explosión cámbrica · Escasez de fósiles de formas transicionales · ¿Dónde se evoluciona más deprisa? · Árbol genealógico automático (en Herramientas de análisis) |
-| 9 | Ciclo vital | Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases. | Muerte súbita (la versión en la que reducirla cuesta energía) · Código genético multifunción (el envejecimiento por mutaciones acumuladas) · Ciclos de vida con fases |
+| 1 | Biodiversidad | Partiendo de una población con las mismas reglas para todos, conviven durante mucho tiempo varios grupos con estrategias claramente distintas, y no una sola estrategia con variaciones. Las crías casi siempre siguen en el grupo de sus padres, pero de tarde en tarde un linaje cambia de grupo. | Cuántos grupos separados hay en los genes y cuántos años conviven. Con qué frecuencia cambia de grupo un linaje. |
+| 2 | Cooperación y comercio | Un organismo renuncia a un beneficio propio en favor de otro, y más cuanto más emparentados están. En el comercio: hay intercambios voluntarios que llevan cada recurso de donde abunda a donde falta. | El grado de parentesco a partir del cual se deja de ayudar, comparado con una cifra sin efecto. El recurso que pasa de una zona a otra, y si el intercambio desaparece cuando los recursos se reparten por igual. |
+| 3 | Medio físico | Aquí no hay nada que conseguir, sino que comparar: el mismo ecosistema con el elemento (una barrera, las estaciones, el relieve) y sin él da resultados distintos. | Extinciones, oscilaciones de la población y distancia genética entre regiones, con las mismas semillas en los dos casos. |
+| 4 | Pluricelularidad | Los organismos que viven pegados a otros dejan más descendencia que los que viven solos. Después, los de una misma colonia se diferencian según el sitio que ocupan. | Descendencia de los agrupados frente a los aislados. Diferencia de rasgos entre el borde y el interior de una colonia de parientes. |
+| 5 | Orden a partir del caos | Sembrando genomas al azar, casi todos inviables, aparece una población que se mantiene sola cuando se deja de sembrar. | Qué fracción de los genomas al azar es viable (tiene que ser muy baja, o no hay nada que explicar), cuánto tarda en encenderse y si la población dura sin siembra. |
+| 6 | Complejidad | Quitar o añadir una especie cambia la suerte de otra con la que no trata directamente. En particular, quitar al depredador lleva a la extinción de su presa. | Extinciones y abundancia de las demás especies, por parejas de ejecuciones con la misma semilla, con la especie y sin ella. |
+| 7 | Reproducción sexual | Pudiendo elegir entre las dos formas, y pagando la sexual su coste, la sexual se mantiene en unos ambientes y en otros no. Después, dos sexos que invierten distinto en cada cría y eligen pareja con distinta exigencia. | La fracción de nacimientos sexuales a lo largo del tiempo y según el ambiente. La inversión por cría y la tolerancia al elegir pareja de cada sexo. |
+| 8 | Ritmo de la evolución | Los genes no cambian a velocidad constante: hay temporadas largas casi quietas y cambios rápidos. La frecuencia de las mutaciones, si se hereda, baja en ambiente estable y sube tras una catástrofe. | El cambio genético por generación a lo largo de un linaje, comparado con el de un gen testigo. La población, la extensión y la duración de los linajes según lo deprisa que cambian. |
+| 9 | Ciclo vital | La longevidad se queda en un valor intermedio, distinto según la estrategia y el ambiente. Con fases: organismos que cambian de forma de vida en un momento de su vida que se repite de una generación a otra. | La edad a la que se muere y el gen que la gobierna, frente a un testigo. A qué edad se cambia de fase y cuánto dura cada una. |
+| 10 | Dispersión y migración | Organismos que pagan por moverse aunque puedan quedarse quietos, y poblaciones o linajes que se desplazan con las estaciones y vuelven. | La velocidad frente a su gen testigo. El desplazamiento de cada organismo en vida y el de los linajes. La ocupación por latitud y fecha. |
 
-### Ideas que no entran en ninguna de las nueve
+## En qué orden
 
-- **Comportamiento:** Cinemática: aceleración y rozamiento (las técnicas de caza y de huida) y
-  Sistemas de decisión (en Herramientas de análisis).
-- **Tamaño y forma del cuerpo:** Tamaño, superficie y volumen. Tiene relación con la carrera de
-  tamaño del experimento 6 (hallazgo 6.10).
-- **Patrones espaciales:** Red de colonias.
-- **Cómo conviene moverse:** las preguntas abiertas de los experimentos 1-3 (por qué ayuda heredar
-  el rumbo, hasta dónde sube la fidelidad). Solo rozan el medio físico, porque dependen de las
-  estaciones.
-- **Sin ecosistema:** el algoritmo genético mínimo de Experimentos abstractos e Inversores en
-  bolsa.
-- **Herramientas**, que no son características: el árbol genealógico y el generador de azar aparte
-  para los genes testigo.
+*Propuesta de Claude.* Unas características se apoyan en otras:
+
+- **La 3 (medio físico) no depende de ninguna** y sirve de banco de pruebas para las demás.
+- **La 10 (dispersión y migración) es la más avanzada:** son los experimentos 1 a 3. Se apoya en
+  la 3, porque sin estaciones no hay tierra que se vacíe y se repueble cada año.
+- **La 1 (biodiversidad) va antes que la 6 y la 7.** La 6 pregunta qué pasa al quitar una especie,
+  y la 7 pide un ecosistema «estable y biodiverso»: las dos necesitan varias estrategias que
+  convivan.
+- **La 2 (cooperación) va antes que la 4 (pluricelularidad):** una colonia es cooperación entre
+  parientes que además viven pegados.
+- **La 5 (orden a partir del caos) va por libre,** porque pide otro tipo de genoma. Si sale bien,
+  ese genoma puede servir de base a la 1, la 7 y la 9.
+- **La 8 y la 9 piden sobre todo herramientas de medida** (linajes, genes testigo, edades). Parte
+  de la 8 se puede medir sobre experimentos ya hechos.
+
+## Dónde está cada una
+
+Qué se ha hecho ya para cada característica y qué ideas hay recogidas para ella está en
+[experimentos/IDEAS.md](experimentos/IDEAS.md#las-ideas-por-característica), junto con las ideas
+que no entran en ninguna de las diez. Las fichas están en [experimentos/](experimentos/) y los
+hallazgos, en [HALLAZGOS.md](experimentos/HALLAZGOS.md).

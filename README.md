@@ -33,9 +33,11 @@ npm run servir
 y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
 
 - **Experimento.** El selector «Experimento» carga los parámetros y la semilla de la ficha
-  elegida y reinicia: es la forma rápida de repetir uno. La cabecera dice qué experimento
-  está cargado, con un enlace a su ficha, y avisa si se ha cambiado algo (qué parámetros, o
-  la semilla); «Restaurar el experimento» vuelve a lo de la ficha.
+  elegida y reinicia: es la forma rápida de repetir uno. Los experimentos van agrupados por la
+  característica de los ecosistemas que estudian (las de [FILOSOFIA.md](FILOSOFIA.md)). La
+  cabecera dice qué experimento está cargado y cuál es su característica, con un enlace a su
+  ficha, y avisa si se ha cambiado algo (qué parámetros, o la semilla); «Restaurar el
+  experimento» vuelve a lo de la ficha.
 - **Descripción.** Debajo de las gráficas, «Sobre este experimento» explica el experimento
   cargado: primero un resumen del ecosistema y sus reglas, y después el detalle, capturas,
   gráficas y lo que se ha encontrado. El enlace «descripción» de la cabecera lleva hasta ella.

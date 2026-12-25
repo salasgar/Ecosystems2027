@@ -609,6 +609,12 @@ function actualizarPanel() {
 const NOMBRES_EXPERIMENTOS = Object.fromEntries(
   [...$('s-experimento').options].filter((o) => o.value).map((o) => [o.value, o.textContent]),
 );
+// La característica de FILOSOFIA.md que estudia cada experimento: el grupo del selector.
+const CARACTERISTICAS_EXPERIMENTOS = Object.fromEntries(
+  [...$('s-experimento').options]
+    .filter((o) => o.value && o.parentElement.tagName === 'OPTGROUP')
+    .map((o) => [o.value, o.parentElement.label]),
+);
 const FICHAS = 'https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/';
 
 const semillaDelPanel = () => Math.max(0, Math.round(Number($('i-semilla').value) || 0));
@@ -736,7 +742,8 @@ function actualizarExperimento() {
   } else if (semillaEnMundo !== null && semillaEnMundo !== experimento.semilla) {
     estado = `en marcha con la semilla ${semillaEnMundo}: reinicia para repetirlo tal cual`;
   }
-  sub.append(`Experimento ${nombre}`);
+  const caracteristica = CARACTERISTICAS_EXPERIMENTOS[experimento.carpeta];
+  sub.append(caracteristica ? `${caracteristica} · Experimento ${nombre}` : `Experimento ${nombre}`);
   if (estado) {
     const marca = document.createElement('span');
     marca.className = 'estado-experimento';

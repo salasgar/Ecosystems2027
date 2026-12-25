@@ -1,5 +1,7 @@
 # Experimento 4: plantas, herbívoros y carnívoros
 
+**Característica:** 6, complejidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
 **Estado (2026-12-09): experimento (fase 4) hecho; la medida principal no distingue nada (ver
 «Resultados»). Falta decidir cómo seguir.**
 El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
