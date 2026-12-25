@@ -12,7 +12,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import {
   pintarBarreras, casillasDeTrazo, casillasDeLinea, barrerasATexto, leerBarreras,
-  cargarBarrerasTexto, aplicarMapaDeBarreras, casillasDeDiscontinua, casillasDeNube,
+  cargarBarrerasTexto, aplicarMapaDeBarreras, casillasDeDiscontinua, casillasDeNube, segmentoToca,
 } from '../js/motor/barreras.js';
 import { mundoMudo, genes, verificarEstado, instantanea } from './ayudas.js';
 
@@ -550,6 +550,44 @@ test('discontinua: cruza la costura del cilindro y envuelve las columnas', () =>
   const d = casillasDeDiscontinua(20, 6, [17, 2], [23, 2], 1, 3, 1);
   const columnas = Array.from(d).map((i) => i % 20).sort((a, b) => a - b);
   assert.deepEqual(columnas, [1, 2, 3, 17, 18, 19]);
+});
+
+test('discontinua: todos los huecos se pueden cruzar, con cualquier inclinación, grosor y punto de partida', () => {
+  const n = 120; const m = 120; const largo = 50;
+  for (const [raya, hueco] of [[7, 1], [4, 1], [7, 2], [5, 3]]) {
+    for (const grosor of [1, 2, 3, 6]) {
+      for (let grados = 0; grados < 180; grados += 5) {
+        for (const [ax, ay] of [[60, 40], [60.3, 40.2], [59.5, 40.45]]) {
+          const fin = [ax + largo * Math.cos(grados * Math.PI / 180), ay + largo * Math.sin(grados * Math.PI / 180)];
+          const barrera = new Uint8Array(n * m);
+          const d = casillasDeDiscontinua(n, m, [ax, ay], fin, grosor, raya, hueco);
+          // con grosor par, los extremos se ajustan a la esquina de casilla y la línea gira un poco
+          const [p, q] = [[ax, ay], fin].map((v) => (grosor % 2 === 0 ? v.map((u) => Math.floor(u) + 0.5) : v));
+          const real = Math.hypot(q[0] - p[0], q[1] - p[1]);
+          const ux = (q[0] - p[0]) / real; const uy = (q[1] - p[1]) / real;
+          for (const c of d) barrera[c] = 1;
+          const w = grosor / 2 + 2;
+          for (let mitad = raya + (hueco - 1) / 2; mitad < largo - raya; mitad += raya + hueco) {
+            // el salto perpendicular por la mitad del hueco, medida desde el centro de la casilla inicial
+            const s = (Math.round(ax) - p[0]) * ux + (Math.round(ay) - p[1]) * uy + mitad;
+            const x = p[0] + s * ux; const y = p[1] + s * uy;
+            const pasa = !segmentoToca(barrera, n, m, x - w * uy, y + w * ux, 2 * w * uy, -2 * w * ux);
+            assert.ok(pasa, `raya ${raya}, hueco ${hueco}, grosor ${grosor}, ${grados}°, desde ${ax},${ay}: tapado en ${mitad}`);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('discontinua: en horizontal el hueco mide lo pedido aunque el ratón no empiece en el centro de la casilla', () => {
+  for (const x0 of [2, 2.3, 1.6]) {
+    const c = casillasDeDiscontinua(40, 10, [x0, 5.2], [33, 5.2], 1, 7, 1);
+    const columnas = new Set(Array.from(c).map((i) => i % 40));
+    const libres = [];
+    for (let col = 2; col <= 33; col++) if (!columnas.has(col)) libres.push(col);
+    assert.deepEqual(libres, [9, 17, 25, 33], `desde ${x0}`);
+  }
 });
 
 test('nube: densidad cercana a la pedida, sin repetir, dentro del tablero y reproducible', () => {

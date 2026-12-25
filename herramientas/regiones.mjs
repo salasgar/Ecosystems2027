@@ -59,6 +59,8 @@ const TESTIGOS = [
   ['testUmbral', 'testigoUmbral', true], ['testReserva', 'testigoReserva', true],
 ];
 const SEPARADOS = [...GENES, ...TESTIGOS];
+/** Solo con dos tipos de ataque; van en columnas aparte, al final del CSV. */
+const GENES_DOS = [['ataque2', 'ataque2', false], ['defensa2', 'defensa2', false]];
 
 // ---------------------------------------------------------------------------
 // Medidas (funciones puras, exportadas para las pruebas)
@@ -67,7 +69,8 @@ const SEPARADOS = [...GENES, ...TESTIGOS];
 /**
  * Tipo de un organismo según su reparto (a, fo, d): 0 planta (F ≥ 80), 1 cazador (A la mayor; gana A
  * en un empate), 2 acorazado (D la mayor; gana D frente a F), 3 mixto. Copia de `tipoDe` de
- * herramientas/capacidades.mjs, que no se exporta: si allí cambia, cambiarlo aquí.
+ * herramientas/capacidades.mjs, que no se exporta: si allí cambia, cambiarlo aquí. Con dos tipos de
+ * ataque, `medir` le pasa la suma de los dos ataques y la de las dos defensas (capacidades.mjs, solo el primero).
  */
 export function tipoDe(a, fo, d) {
   if (fo >= FOTOSINTESIS_PLANTA) return 0;
@@ -185,14 +188,18 @@ export function regionDeOrganismos(mundo, regionDeCasilla, n = mundo.N) {
 export function medir(mundo, divisiones, dia, dif, diasIntervalo) {
   const N = mundo.N;
   const A = mundo.p.diasPorAnio;
+  const dos = mundo.p.tiposAtaque === 'dos';
+  const separados = dos ? [...SEPARADOS, ...GENES_DOS] : SEPARADOS;
   const tipos = [0, 0, 0, 0];
-  let sa = 0, sf = 0, sd = 0;
+  let sa = 0, sf = 0, sd = 0, sa2 = 0, sd2 = 0;
   for (let i = 0; i < N; i++) {
     sa += mundo.ataque[i]; sf += mundo.fotosintesis[i]; sd += mundo.defensa[i];
-    tipos[tipoDe(mundo.ataque[i], mundo.fotosintesis[i], mundo.defensa[i])]++;
+    let a = mundo.ataque[i], d = mundo.defensa[i];
+    if (dos) { sa2 += mundo.ataque2[i]; sd2 += mundo.defensa2[i]; a += mundo.ataque2[i]; d += mundo.defensa2[i]; }
+    tipos[tipoDe(a, mundo.fotosintesis[i], d)]++;
   }
   const datos = {};
-  for (const [nombre, campo, logaritmo] of SEPARADOS) {
+  for (const [nombre, campo, logaritmo] of separados) {
     const v = new Float64Array(N);
     for (let i = 0; i < N; i++) v[i] = logaritmo ? Math.log(mundo[campo][i]) : mundo[campo][i];
     datos[nombre] = v;
@@ -202,13 +209,14 @@ export function medir(mundo, divisiones, dia, dif, diasIntervalo) {
     const r = regionDeOrganismos(mundo, region, N);
     const e = estrategias(clase, nClases, r, total, N);
     const seps = {};
-    for (const [nombre] of SEPARADOS) seps[nombre] = separacion(datos[nombre], r, total, N);
+    for (const [nombre] of separados) seps[nombre] = separacion(datos[nombre], r, total, N);
     seps.testMedia = media(TESTIGOS.map(([nombre]) => seps[nombre]).filter(Number.isFinite));
     if (TESTIGOS.some(([nombre]) => !Number.isFinite(seps[nombre]))) seps.testMedia = NaN;
     return { lado, regiones: total, enRegiones: e.organismos, estrategiasTablero: e.tablero, estrategiasRegion: e.region, sep: seps };
   });
   return {
     dia, anio: dia / A, N, A: N ? sa / N : NaN, F: N ? sf / N : NaN, D: N ? sd / N : NaN,
+    ...(dos ? { A2: N ? sa2 / N : NaN, D2: N ? sd2 / N : NaN } : {}),
     tipos: tipos.map((t) => (N > 0 ? t / N : NaN)),
     depredacion: dif.muertesDepredacion, inanicion: dif.muertesInanicion, azar: dif.muertesAzar,
     diasIntervalo, lados,
@@ -308,14 +316,15 @@ function simular({ parametros, semilla, anios, muestra, lados, barreras, estado,
 
 const COLUMNAS_SEP = SEPARADOS.map(([n]) => n);
 
-/** Una fila de CSV por semilla, muestra y lado. */
-export function filaCsv(semilla, barreras, m, l) {
+/** Una fila de CSV por semilla, muestra y lado. `dos`: con las columnas del segundo tipo de ataque. */
+export function filaCsv(semilla, barreras, m, l, dos = false) {
   return [
     semilla, m.dia, num(m.anio), l.lado, barreras, l.regiones, m.N, l.enRegiones,
     num(m.A), num(m.F), num(m.D), ...m.tipos.map(num),
     m.depredacion, m.inanicion, m.azar, m.diasIntervalo,
     num(l.estrategiasTablero), num(l.estrategiasRegion),
     ...COLUMNAS_SEP.map((n) => num(l.sep[n])), num(l.sep.testMedia),
+    ...(dos ? [num(m.A2), num(m.D2), ...GENES_DOS.map(([n]) => num(l.sep[n]))] : []),
   ].join(';');
 }
 
@@ -325,6 +334,7 @@ export const CABECERA_CSV = [
   'muertesDepredacion', 'muertesInanicion', 'muertesAzar', 'diasIntervalo',
   'estrategiasTablero', 'estrategiasRegion', ...COLUMNAS_SEP.map((n) => `sep_${n}`), 'sep_testMedia',
 ].join(';');
+const CABECERA_DOS = ['A2', 'D2', ...GENES_DOS.map(([n]) => `sep_${n}`)].join(';');
 
 /** Año en que el tipo baja de UMBRAL_TIPO y ya no vuelve a superarlo: '—' si al final sigue por encima. */
 export function anioDeBaja(muestras, tipo) {
@@ -336,6 +346,7 @@ export function anioDeBaja(muestras, tipo) {
 
 function informe({ semillas, resultados, barrerasDe, opciones, p, extinciones }) {
   const { anios, muestra, lados } = opciones;
+  const genes = p.tiposAtaque === 'dos' ? [...GENES, ...GENES_DOS] : GENES;
   const cambiados = DEFINICIONES.filter((d) => p[d.clave] !== d.defecto).map((d) => `${d.clave}=${p[d.clave]}`);
   const lineas = [
     `# Mide por regiones: ${semillas.length} semillas, ${anios} años, muestra cada ${muestra} días, lados ${lados.join(',')}`,
@@ -360,7 +371,7 @@ function informe({ semillas, resultados, barrerasDe, opciones, p, extinciones })
       }).join('');
       for (const [nombre] of TESTIGOS) lineas.push(`      ${nombre.padEnd(12)}${filaDe(nombre)}`);
       lineas.push(`      ${'testigos'.padEnd(12)}${filaDe('testMedia')}   (media de los cuatro)`);
-      for (const [nombre] of GENES) lineas.push(`      ${nombre.padEnd(12)}${filaDe(nombre)}`);
+      for (const [nombre] of genes) lineas.push(`      ${nombre.padEnd(12)}${filaDe(nombre)}`);
     });
     lineas.push('');
   }
@@ -444,8 +455,9 @@ async function principal() {
   const texto = informe({ semillas, resultados, barrerasDe: new Map(semillas.map((s) => [s, nombre(s)])), opciones, p, extinciones });
   if (salida) {
     mkdirSync(dirname(resolve(salida)), { recursive: true });
-    const filas = [CABECERA_CSV];
-    for (const s of semillas) for (const m of resultados.get(s)) for (const l of m.lados) filas.push(filaCsv(s, nombre(s), m, l));
+    const dos = p.tiposAtaque === 'dos';
+    const filas = [dos ? `${CABECERA_CSV};${CABECERA_DOS}` : CABECERA_CSV];
+    for (const s of semillas) for (const m of resultados.get(s)) for (const l of m.lados) filas.push(filaCsv(s, nombre(s), m, l, dos));
     writeFileSync(`${salida}.csv`, `${filas.join('\n')}\n`);
     writeFileSync(`${salida}.txt`, `${texto}\n`);
     console.error(`Escrito ${salida}.csv y ${salida}.txt`);

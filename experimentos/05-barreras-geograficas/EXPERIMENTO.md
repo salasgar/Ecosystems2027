@@ -87,7 +87,8 @@ p = 0,03). Son 8 comparaciones por medida: lo que salga en una sola disposición
    Solo el control y las disposiciones más interesantes de la primera. Aquí las regiones de latitudes distintas tienen
    climas distintos: la separación de los genes puede ser adaptación, y hay que compararla con la de los testigos.
    Con cinco cifras en el reparto, las clases de estrategia son tramos de 20 unidades de los dos ataques y las dos
-   defensas.
+   defensas. Los cuatro tipos se deciden con la suma de los dos ataques y la de las dos defensas, y la separación se da
+   también para el segundo ataque y la segunda defensa.
 
 **Cuáles son las más interesantes** (regla fijada de antemano): la disposición que más se aleja del control en estrategias
 en el tablero, la que más se aleja en separación de los testigos y, si es la misma, la segunda en separación.

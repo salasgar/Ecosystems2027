@@ -142,9 +142,13 @@ export function casillasDeLinea(n, m, desde, hasta, grosor = 1) {
 /**
  * Casillas de una línea recta discontinua: las de la recta de `desde` a `hasta`
  * (como `casillasDeTrazo`) cuya posición a lo largo de la línea, medida desde el
- * punto inicial, cae en una raya. Cada periodo son `raya` casillas con barrera
- * seguidas de `hueco` sin ella, y empieza por raya. Las columnas pueden salirse
- * de 0..n−1 como en `casillasDeTrazo`.
+ * centro de la casilla inicial, cae en una raya. Cada periodo son `raya` casillas
+ * con barrera seguidas de `hueco` sin ella, y empieza por raya. Las columnas pueden
+ * salirse de 0..n−1 como en `casillasDeTrazo`.
+ *
+ * Todos los huecos se pueden cruzar, vaya como vaya la línea: además de las casillas
+ * con el centro en el hueco, se quitan las que toca la perpendicular por su mitad.
+ * Por eso, con la línea inclinada, un hueco de 1 puede quitar alguna casilla más.
  */
 export function casillasDeDiscontinua(n, m, desde, hasta, grosor = 1, raya = 7, hueco = 1) {
   const g = Math.max(1, Math.round(grosor));
@@ -162,6 +166,11 @@ export function casillasDeDiscontinua(n, m, desde, hasta, grosor = 1, raya = 7, 
   const uy = by - ay;
   const largo = Math.hypot(ux, uy);
   const periodo = r + h;
+  // Posición de la casilla inicial: las distancias se miden desde su centro.
+  const t0 = largo > 0 ? ((Math.round(desde[0]) - ax) * ux + (Math.round(desde[1]) - ay) * uy) / largo : 0;
+  const mitad = r + (h - 1) / 2; // la del primer hueco
+  // Lo que ocupa media casilla a lo largo de la línea: 0,5 en horizontal, 0,71 en diagonal.
+  const media = largo > 0 ? (Math.abs(ux) + Math.abs(uy)) / (2 * largo) : 0.5;
   const salida = [];
   for (const c of todas) {
     const fila = Math.floor(c / n);
@@ -179,8 +188,11 @@ export function casillasDeDiscontinua(n, m, desde, hasta, grosor = 1, raya = 7, 
         t = largo > 0 ? ((col - ax) * ux + (fila - ay) * uy) / largo : 0;
       }
     }
-    t = Math.min(largo, Math.max(0, t));
-    if (t % periodo < r - EPS) salida.push(c);
+    t = Math.min(largo, Math.max(0, t)) - t0;
+    const k = Math.max(0, Math.round((t - mitad) / periodo)); // el hueco más cercano
+    const d = t - (mitad + k * periodo);
+    const enHueco = d >= -h / 2 - EPS && d < h / 2 - EPS;
+    if (!enHueco && Math.abs(d) > media + EPS) salida.push(c);
   }
   return Int32Array.from(salida);
 }

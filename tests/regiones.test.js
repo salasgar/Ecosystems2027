@@ -108,6 +108,24 @@ test('medir da lo mismo sobre un mundo pequeño con y sin barreras donde no hay 
   for (const l of a.lados) assert.ok(l.enRegiones <= mundo.N && l.estrategiasTablero >= 1);
 });
 
+test('con dos tipos de ataque, los tipos cuentan los dos ataques y las dos defensas, y se separan los segundos', async () => {
+  const { medir } = await import('../herramientas/regiones.mjs');
+  const mundo = crearMundo({ columnas: 32, filas: 16, poblacionArranque: 60, capacidades: 'absolutas', tiposAtaque: 'dos', testigos: 'cinco', ganancia: 4 }, 1);
+  sembrar(mundo);
+  const divisiones = [{ lado: 16, ...regionesDeCuadricula(32, 16, 16) }];
+  const dif = { muertesDepredacion: 0, muertesInanicion: 0, muertesAzar: 0 };
+  const poner = (a, f, d, a2, d2) => {
+    for (let i = 0; i < mundo.N; i++) { mundo.ataque[i] = a; mundo.fotosintesis[i] = f; mundo.defensa[i] = d; mundo.ataque2[i] = a2; mundo.defensa2[i] = d2; }
+    return medir(mundo, divisiones, 0, dif, 0);
+  };
+  assert.ok(mundo.N > 0);
+  assert.deepEqual(poner(5, 20, 5, 70, 0).tipos, [0, 1, 0, 0], 'cazador con el segundo ataque');
+  const m = poner(5, 20, 5, 0, 70);
+  assert.deepEqual(m.tipos, [0, 0, 1, 0], 'acorazado con la segunda defensa');
+  casi(m.A2, 0); casi(m.D2, 70);
+  assert.ok('ataque2' in m.lados[0].sep && 'defensa2' in m.lados[0].sep);
+});
+
 // ---- La herramienta entera, con un mundo muy pequeño ----
 
 const parametrosPequenos = ['columnas=32', 'filas=16', 'diasPorAnio=10', 'ciclosPorDia=20', 'poblacionArranque=60', 'testigos=cinco', 'capacidades=absolutas'];
@@ -146,6 +164,17 @@ test('el CSV tiene una fila por semilla, muestra y lado, con la columna barreras
   // 4 años de 10 días, muestras cada 3 días y al final de cada año: días 3,6,9,10,12,15,18,20,21,24,27,30,33,36,39,40
   assert.equal(lineas.length - 1, 3 * 16 * 2);
   assert.match(lineas[1], /^1;3;0,3;16;ninguna;2;/);
+});
+
+test('el CSV solo lleva las columnas del segundo ataque cuando hay dos', () => {
+  const r = regiones('--semillas', '1', '--anios', '1', '--muestra', '5', '--lados', '16', '--hilos', '1', ...parametrosPequenos,
+    'tiposAtaque=dos', '--barreras', 'ninguna', '--salida', join(carpeta, 'dos'));
+  assert.equal(r.estado, 0, r.errores);
+  const [cabecera, ...filas] = readFileSync(join(carpeta, 'dos.csv'), 'utf8').trim().split('\n').map((l) => l.split(';'));
+  assert.deepEqual(cabecera.slice(-5), ['sep_testMedia', 'A2', 'D2', 'sep_ataque2', 'sep_defensa2']);
+  assert.ok(filas.length > 0 && filas.every((f) => f.length === cabecera.length));
+  assert.match(readFileSync(join(carpeta, 'dos.txt'), 'utf8'), /defensa2/);
+  assert.ok(!readFileSync(join(carpeta, 'entero.csv'), 'utf8').split('\n')[0].includes('ataque2'));
 });
 
 test('con otros parámetros que los del estado guardado, para con un error', () => {
