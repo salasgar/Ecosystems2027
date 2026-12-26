@@ -12,7 +12,7 @@ import { numeroCsv } from './argumentos.mjs';
 
 const i0 = process.argv.indexOf('--dir');
 const dir = i0 > 0 ? process.argv[i0 + 1] : 'experimentos/22-crias-baratas-o-caras/resultados';
-const CONDICIONES = ['base', 'sinest', 'fijo5', 'fijo5-sinest'];
+const CONDICIONES = ['base', 'sinest', 'diacorto', 'diacorto-sinest'];
 const FRANJAS = ['0-22,5°', '22,5-45°', '45-67,5°', '67,5-90°'];
 const OTONIO = 2, VERANO = 1;
 
@@ -43,7 +43,10 @@ function cifras(r, banda, est = OTONIO) {
   }
   c.dtTestigos = media([c.dt_testigoReserva, c.dt_testigoCap, c.dt_testigoUmbral].filter((x) => x != null));
   c.fundadores = prom(ms, (m) => m.fundadores100);
-  c.marcasCorto = prom(ms.filter((m) => m.anio % 10 === 0), (m) => m.marcas100);
+  // Medio año después de repartir las marcas solo vale el otoño del norte (cuarto 2):
+  // el del sur cae el día del reparto.
+  c.marcasCorto = est === OTONIO ? prom(ms.filter((m) => m.anio % 10 === 0 && m.cuarto === 2), (m) => m.marcas100)
+    : prom(ms.filter((m) => m.anio % 10 === 0), (m) => m.marcas100);
   c.marcasLargo = prom(ms.filter((m) => m.anio % 10 === 9), (m) => m.marcas100);
   return c;
 }
@@ -59,24 +62,33 @@ di('condición     franja      reserva  testigo   ocup.  semilla a semilla (rese
 for (const c of conds) {
   for (let b = 0; b < 4; b++) {
     const v = porCond(c).map((r) => cifras(r, b));
-    di(`${c.padEnd(13)} ${FRANJAS[b].padEnd(10)} ${f(Math.exp(media(v.map((x) => x.reserva))), 1).padStart(7)} ${f(Math.exp(media(v.map((x) => x.testigoReserva))), 1).padStart(8)} ${f(media(v.map((x) => x.ocupacion)), 2).padStart(6)}  ${v.map((x) => f(Math.exp(x.reserva), 0)).join(' ')}`);
+    di(`${c.padEnd(16)} ${FRANJAS[b].padEnd(10)} ${f(Math.exp(media(v.map((x) => x.reserva))), 1).padStart(7)} ${f(Math.exp(media(v.map((x) => x.testigoReserva))), 1).padStart(8)} ${f(media(v.map((x) => x.ocupacion)), 2).padStart(6)}  ${v.map((x) => f(Math.exp(x.reserva), 0)).join(' ')}`);
   }
 }
 
-di('\nCriterio 1: D = ln reserva (67,5-90°) − ln reserva (0-22,5°); Dt, lo mismo con el testigo.');
+di('\nCriterio 1: D = ln reserva (67,5-90°) − ln reserva (0-22,5°); Dt, lo mismo con el testigo. Decide D − Dt.');
 const resumen1 = {};
 for (const c of conds) {
   const D = porCond(c).map((r) => cifras(r, 3).reserva - cifras(r, 0).reserva);
   const Dt = porCond(c).map((r) => cifras(r, 3).testigoReserva - cifras(r, 0).testigoReserva);
-  resumen1[c] = { D: media(D), Dt: media(Dt), neg: D.filter((x) => x < 0).length, n: D.length };
-  di(`${c.padEnd(13)} D = ${f(media(D))} ± ${f(dt(D) / Math.sqrt(D.length))} (negativo en ${resumen1[c].neg} de ${D.length}: ${D.map((x) => f(x, 2)).join(' ')})   Dt = ${f(media(Dt))} ± ${f(dt(Dt) / Math.sqrt(Dt.length))} (${Dt.map((x) => f(x, 2)).join(' ')})`);
+  const E = D.map((x, i) => x - Dt[i]);
+  resumen1[c] = { E: media(E), neg: E.filter((x) => x < 0).length, n: E.length };
+  di(`${c.padEnd(16)} D = ${f(media(D))} (${D.map((x) => f(x, 2)).join(' ')})   Dt = ${f(media(Dt))} (${Dt.map((x) => f(x, 2)).join(' ')})`);
+  di(`${''.padEnd(16)} D − Dt = ${f(media(E))} ± ${f(dt(E) / Math.sqrt(E.length))} (negativo en ${resumen1[c].neg} de ${E.length}: ${E.map((x) => f(x, 2)).join(' ')})`);
 }
-for (const [con, sin] of [['base', 'sinest'], ['fijo5', 'fijo5-sinest']]) {
+for (const [con, sin] of [['base', 'sinest'], ['diacorto', 'diacorto-sinest']]) {
   if (!resumen1[con]) continue;
   const a = resumen1[con], s = resumen1[sin];
   const signo = Math.max(a.neg, a.n - a.neg);
-  const cumple = signo >= 5 && Math.abs(a.D) >= 0.1 && Math.abs(a.D) > Math.abs(a.Dt) && s && Math.abs(s.D) < Math.abs(a.D) / 2;
-  di(`  ${con}: mismo signo en ${signo} de ${a.n}; |D| ≥ 0,10: ${Math.abs(a.D) >= 0.1 ? 'sí' : 'no'}; |D| > |Dt|: ${Math.abs(a.D) > Math.abs(a.Dt) ? 'sí' : 'no'}; control sin estaciones < mitad: ${s ? (Math.abs(s.D) < Math.abs(a.D) / 2 ? 'sí' : 'no') : '—'} → ${cumple ? 'HAY' : 'NO hay'} diferencia por latitud según el criterio`);
+  const cumple = a.n === 6 && signo === 6 && Math.abs(a.E) >= 0.1 && s && Math.abs(s.E) < Math.abs(a.E) / 2;
+  di(`  ${con}: D − Dt con el mismo signo en ${signo} de ${a.n}; |media| ≥ 0,10: ${Math.abs(a.E) >= 0.1 ? 'sí' : 'no'}; control sin estaciones < mitad: ${s ? (Math.abs(s.E) < Math.abs(a.E) / 2 ? 'sí' : 'no') : '—'} → ${cumple ? 'HAY' : 'NO hay'} diferencia por latitud según el criterio`);
+}
+di('\nLn reserva − ln testigo en cada franja, equinoccio de otoño (negativo = reserva por debajo de su testigo)');
+for (const c of conds) {
+  di(`${c.padEnd(16)} ` + [0, 1, 2, 3].map((b) => {
+    const v = porCond(c).map((r) => { const x = cifras(r, b); return x.reserva - x.testigoReserva; });
+    return `${FRANJAS[b]}: ${f(media(v))} (neg. en ${v.filter((x) => x < 0).length} de ${v.length})`;
+  }).join('  '));
 }
 
 di('\n== 2. Vida y crías (nacidos en los años medidos, menos los dos últimos), por franja de nacimiento ==');
@@ -105,14 +117,14 @@ for (const c of conds) {
 
 di('\n== 3. ¿Una joroba o dos? Fracción de muestras con dos jorobas (todas las fechas) ==');
 for (const c of conds) {
-  di(`${c.padEnd(13)} ` + [0, 1, 2, 3].map((b) => {
+  di(`${c.padEnd(16)} ` + [0, 1, 2, 3].map((b) => {
     const ms = porCond(c).flatMap((r) => [0, 1, 2, 3].flatMap((e) => de(r, b, e))).filter((m) => m.reservaJorobas != null);
     return `${FRANJAS[b]}: ${f(100 * media(ms.map((m) => m.reservaJorobas)), 1)} % (testigo ${f(100 * media(ms.map((m) => m.testigoReservaJorobas)), 1)} %, ${ms.length} muestras)`;
   }).join('  '));
 }
 
 di('\n== 4. Variedad por franja (media de las semillas) ==');
-const MEDIDAS = [['dtTestigos', 'desv. de ln de los testigos (reserva, capacidad, umbral)', 3],
+const MEDIDAS = [['dtTestigos', 'MEDIDA PRINCIPAL: desv. de ln de los testigos (reserva, capacidad, umbral)', 3],
   ['marcasCorto', 'marcas distintas en 100, medio año después de repartirlas', 1],
   ['marcasLargo', 'marcas distintas en 100, nueve años y medio después', 1],
   ['fundadores', 'fundadores distintos en 100', 2],
@@ -125,7 +137,7 @@ for (const est of [OTONIO, VERANO]) {
     for (const c of conds) {
       const v = porCond(c).map((r) => [0, 1, 2, 3].map((b) => cifras(r, b, est)[clave]));
       const razon = v.map((x) => x[0] / x[3]).filter(Number.isFinite);
-      di(`  ${c.padEnd(13)} ` + [0, 1, 2, 3].map((b) => f(media(v.map((x) => x[b]).filter((x) => x != null)), d).padStart(7)).join(' ') +
+      di(`  ${c.padEnd(16)} ` + [0, 1, 2, 3].map((b) => f(media(v.map((x) => x[b]).filter((x) => x != null)), d).padStart(7)).join(' ') +
         `   ecuador/polo ${f(media(razon), 2)} (≥1,2 en ${razon.filter((x) => x >= 1.2).length} de ${razon.length})`);
     }
   }
@@ -136,7 +148,7 @@ for (const g of ['cap', 'umbral', 'vel']) {
   const G = g[0].toUpperCase() + g.slice(1);
   di(g);
   for (const c of conds) {
-    di(`  ${c.padEnd(13)} ` + [0, 1, 2, 3].map((b) => {
+    di(`  ${c.padEnd(16)} ` + [0, 1, 2, 3].map((b) => {
       const v = porCond(c).map((r) => cifras(r, b));
       const u = (x) => (g === 'vel' ? f(x, 3) : f(Math.exp(x), 0));
       return `${u(media(v.map((x) => x[g])))}|${u(media(v.map((x) => x['testigo' + G])))}`.padStart(13);

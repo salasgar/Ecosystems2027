@@ -134,7 +134,7 @@ function principal() {
         const g = grupos[local * BANDAS + b];
         if (!(local === cuarto || local === (cuarto + 2) % 4)) continue;
         // En cada fecha cada hemisferio está en una estación: la franja es media franja.
-        const fila = { anio, est: local, banda: b, n: g.length, ocupacion: r4(g.length / (casillasPorBanda / 2)) };
+        const fila = { anio, cuarto, est: local, banda: b, n: g.length, ocupacion: r4(g.length / (casillasPorBanda / 2)) };
         if (g.length >= 20) {
           for (const gen of [...NOMBRES_GENES, ...TESTIGOS]) {
             const v = g.map((i) => (enLog(gen) ? Math.log(mundo[gen][i]) : mundo[gen][i]));
@@ -195,11 +195,11 @@ function principal() {
     }
   }
 
-  // Historias de vida: nacidos en la ventana, menos los dos últimos años (aún no han vivido).
+  // Historias de vida: nacidos en la ventana, menos los cinco últimos años (aún no han vivido, ni sus hijos).
   if (base !== null) {
     const total = siguienteId - base;
     const porBanda = Array.from({ length: BANDAS }, () => []);
-    for (let k = 0; k < total; k++) if (vAnio[k] < o.anios - 2) porBanda[vBanda[k]].push(k);
+    for (let k = 0; k < total; k++) if (vAnio[k] < o.anios - 5) porBanda[vBanda[k]].push(k);
     resultado.vidas = porBanda.map((ks, banda) => {
       ks.sort((a, b) => vReserva[a] - vReserva[b]);
       const resumen = (sel) => {
