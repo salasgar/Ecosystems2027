@@ -131,8 +131,8 @@ export const mediana = (v) => {
 const CONTADORES = ['nacimientos', 'muertesInanicion', 'muertesAzar', 'muertesDepredacion', 'encuentros', 'perdonados', 'repuestos',
   'peleasTipo2', 'muertesTipo2'];
 
-/** Error típico de la media de una lista. */
-export const errorTipicoDe = (d) => desviacion(d) / Math.sqrt(Math.max(1, d.length));
+/** Error típico de la media de una lista: desviación con n − 1 / raíz de n (NaN con menos de dos). */
+export const errorTipicoDe = (d) => (d.length > 1 ? desviacion(d) / Math.sqrt(d.length - 1) : NaN);
 
 /** Correlación lineal entre dos listas de la misma longitud (NaN si alguna no varía). */
 export function correlacion(x, y) {
