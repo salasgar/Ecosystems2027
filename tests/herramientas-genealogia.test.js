@@ -181,14 +181,30 @@ test('genealogia-cromosoma no acepta una longitud que cambia: guardaría los cro
   await assert.rejects(salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA, 'mutacionLongitud=0.001', 'longitudMaxima=200'])), /longitud/);
 });
 
-test('linajes: dos cazadores sin antepasado y de fundadores distintos son dos linajes', async () => {
-  const cazador = (fundador) => ({ ...org(0, 3, 0), fundador });
-  const d = await analiza(escribir('sembrados', [[org(14, 0, 0)], [cazador(1), cazador(2)]]));
-  assert.equal(d.linajes.total, 2);
+const cazadorDe = (fundador, padre = -1) => ({ ...org(0, 3, 0, padre), fundador });
+const planta = (padre = -1) => org(14, 0, 0, padre);
+
+/**
+ * Tres pasos de planta a cazador, contados a mano: los dos primeros de la muestra 1 (cada uno de
+ * una planta) y uno en la muestra 2 (de la planta hija). No lo son: el cazador del arranque y su
+ * hijo, los dos sembrados sin antepasado ni los descendientes de ninguno de ellos.
+ */
+const conPasos = () => [
+  [planta(), cazadorDe(9), planta()],
+  [cazadorDe(0, 0), cazadorDe(2, 2), cazadorDe(7), cazadorDe(8), cazadorDe(9, 1), planta(0)],
+  [cazadorDe(0, 0), cazadorDe(0, 5), cazadorDe(7, 2), cazadorDe(9, 4)],
+];
+
+test('--linajes pasos: solo cuenta quien viene de un antepasado que no cazaba', async () => {
+  const d = await analiza(escribir('pasos', conPasos()), ['--linajes', 'pasos']);
+  assert.equal(d.linajes.pasos, 3);
+  assert.equal(d.linajes.sinPaso, 3); // los de los fundadores 7 y 8, y el del cazador del arranque
+  assert.equal(d.linajes.total, 6);
 });
 
-test('linajes: las crías de un mismo sembrado, también sin antepasado en la muestra anterior, son un linaje', async () => {
-  const cazador = (fundador) => ({ ...org(0, 3, 0), fundador });
-  const d = await analiza(escribir('hermanos', [[org(14, 0, 0)], [cazador(1), cazador(1), cazador(1)]]));
-  assert.equal(d.linajes.total, 1);
+test('linajes por defecto, como en el artículo: los que no tienen antepasado van juntos', async () => {
+  const d = await analiza(escribir('grupos', conPasos()));
+  // Muestra 1: antepasados 0, 2, 1 y ninguno. Muestra 2: el de la planta hija.
+  assert.equal(d.linajes.total, 5);
+  assert.equal(d.linajes.pasos, undefined);
 });

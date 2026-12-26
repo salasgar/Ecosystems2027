@@ -4,6 +4,7 @@
 //
 //   node herramientas/analizar-genealogia.mjs --entrada carpeta [--desde 10] [--hasta 999]
 //        [--arbol 90] [--json salida.json] [--umbral-luz ecuador|fila]
+//        [--linajes grupos|pasos]
 //
 //   --desde, --hasta   años entre los que se calculan las medidas
 //   --arbol            organismos vivos al final con los que se dibuja el árbol genealógico
@@ -11,6 +12,10 @@
 //                      (por defecto, el del artículo): la misma para todo el tablero. «fila»:
 //                      la de la luz que llega a cada fila; entonces es cazadora también toda
 //                      planta con algo de ataque que esté donde su luz no le basta.
+//   --linajes          qué cuenta el apartado 4. «grupos» (por defecto, el del artículo): todo
+//                      linaje de cazadores; los que no tienen antepasado en la muestra anterior,
+//                      juntos. «pasos»: cuenta aparte como paso de planta a cazador solo el
+//                      linaje cuyo antepasado en la muestra anterior existe y no cazaba.
 //
 // Por la salida estándar, el informe; en el JSON, lo mismo y los datos de las gráficas.
 
@@ -32,7 +37,8 @@ const NOMBRES = ['cazadores', 'plantas expuestas', 'plantas protegidas', 'ni luz
 
 // El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
 export async function programa(argumentos) {
-const { opciones: o } = leerArgumentos(argumentos, { entrada: null, desde: 10, hasta: 999, arbol: 90, json: null, 'umbral-luz': 'ecuador' });
+const { opciones: o } = leerArgumentos(argumentos, { entrada: null, desde: 10, hasta: 999, arbol: 90, json: null, 'umbral-luz': 'ecuador', linajes: 'grupos' });
+if (!['grupos', 'pasos'].includes(o.linajes)) throw new Error('--linajes tiene que ser grupos o pasos.');
 if (!['ecuador', 'fila'].includes(o['umbral-luz'])) throw new Error('--umbral-luz tiene que ser ecuador o fila.');
 const J = JSON.parse(readFileSync(join(o.entrada, 'indice.json'), 'utf8'));
 const p = J.parametros;
@@ -49,7 +55,8 @@ const celda = new Int32Array(leer('celdas').slice(0, 4 * ini[T]));
 const escala = J.escalaNiveles ?? 10;
 const niv = J.escalaNiveles ? new Uint16Array(leer('niveles')) : new Uint8Array(leer('niveles'));
 const crom = new Uint8Array(leer('cromosomas'));
-const fundador = J.fundadores ? new Int32Array(leer('fundadores').slice(0, 4 * ini[T])) : null; // las antiguas no lo tienen
+const porPasos = o.linajes === 'pasos';
+const fundador = porPasos && J.fundadores ? new Int32Array(leer('fundadores').slice(0, 4 * ini[T])) : null; // las antiguas no lo tienen
 const tabla = tablaDeCodigo(p.semillaCodigo);
 const viable = nivelViable(p, p.capacidadInicialMax); // con la luz uniforme
 const porLatitud = p.modoLuz === 'elevacion';
@@ -194,11 +201,11 @@ for (let t = 1; t < T; t++) {
     if (a >= 0 && clase[a] === CAZADOR && origen[a] >= 0) { origen[g] = origen[a]; lleva[g] = lleva[a] + 1; } else {
       // Los que se hacen cazadores en el mismo tramo desde el mismo antepasado cuentan como un linaje.
       // Sin antepasado en la muestra anterior (q < 0: sembrado, repuesto, clonado o cría suya de
-      // este tramo) se juntan los del mismo fundador; en las genealogías antiguas, todos.
+      // este tramo) van juntos; con --linajes pasos, los del mismo fundador (si está guardado).
       const clave = q < 0 && fundador ? `${t}:f${fundador[g]}` : `${t}:${q}`;
       let k = linajes.length - 1;
       while (k >= 0 && linajes[k].t0 === t && linajes[k].clave !== clave) k--;
-      if (k < 0 || linajes[k].t0 !== t) { k = linajes.length; linajes.push({ clave, t0: t, t1: t, maximo: 0, tamanos: new Map() }); }
+      if (k < 0 || linajes[k].t0 !== t) { k = linajes.length; linajes.push({ clave, paso: a >= 0 && clase[a] !== CAZADOR, t0: t, t1: t, maximo: 0, tamanos: new Map() }); }
       origen[g] = k;
     }
     const l = linajes[origen[g]];
@@ -212,7 +219,11 @@ const letras = (g) => textoDeLetras(crom, g * L, L);
 const azar = crearAzar(20261226);
 const alguno = (n) => Math.floor((entero32(azar) / 4294967296) * n);
 datos.linajes = { total: linajes.length, grandes: [] };
-lineas.push(`4. Veces que un linaje de plantas se hace cazador: ${linajes.length}. Llegan a ${MINIMO_CAZADORES} cazadores: ${grandes.length}. Los mayores:`);
+const pasos = linajes.filter((l) => l.paso).length;
+if (porPasos) Object.assign(datos.linajes, { pasos, sinPaso: linajes.length - pasos });
+lineas.push((porPasos
+  ? `4. Veces que un linaje de plantas se hace cazador (su antepasado en la muestra anterior no cazaba): ${pasos}. Linajes de cazadores sin ese paso (sembrados, repuestos, clonados o crías suyas, y los que ya cazaban al principio): ${linajes.length - pasos}.`
+  : `4. Veces que un linaje de plantas se hace cazador: ${linajes.length}.`) + ` Llegan a ${MINIMO_CAZADORES} cazadores: ${grandes.length}. Los mayores:`);
 lineas.push('   nace (año) | dura (años) | máximo | cromosomas distintos en su máximo | letras distintas entre dos cualesquiera | ataque al nacer → en su máximo | sigue vivo al final');
 for (const l of grandes.slice(0, 12)) {
   const tm = [...l.tamanos].find(([, n]) => n === l.maximo)[0];
