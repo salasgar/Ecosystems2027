@@ -125,7 +125,7 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   // Experimento 28: lo que no aprovecha quien se lo come queda en la casilla como carroña.
   if (mundo.carrona !== null) {
     mundo.cazaDe[i] += comido;
-    dejarCarrona(mundo, mundo.celda[j], presa - comido);
+    dejarCarrona(mundo, mundo.celda[j], presa - comido, i);
   }
   // Los dos últimos datos son quién se lo come y cuánta energía gana (para medir; no cambian nada).
   if (mundo.alMorir !== null) mundo.alMorir(j, t, false, false, true, i, comido);

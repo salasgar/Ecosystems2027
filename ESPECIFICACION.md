@@ -382,7 +382,9 @@ apaga sola con el cromosoma circular y con la cadena trófica. El código está 
 - `carronero` (G) es una cifra más del reparto: se siembra, muta y suma 100 con las demás.
 - Paso 6c del turno, después de atacar y antes de criar: quien tiene G > 0 prueba una casilla al azar entre la suya y las 8 vecinas (gasta un número al
   azar, haya carroña o no) y se come la parte (G/100)^`exponenteCarronero` de la que haya, sin pasar de su capacidad. No importa que la casilla esté ocupada.
-- Anotaciones por organismo, solo para medir: `luzDe`, `cazaDe` y `carronaDe` (lo ingresado en su vida por cada vía) y `marcaCarrona` (se hereda).
+- Anotaciones por organismo, solo para medir: `luzDe`, `cazaDe` y `carronaDe` (lo ingresado en su vida por cada vía), `marcaCarrona` (se hereda) y de quién
+  era la carroña que ha comido: `propiaDe` (de presas suyas), `dudosaDe` (de presas que ya no se sabe quién mató), `restosDe` (de comidos por cualquiera) y
+  `altosDe` (de comidos por alguien con G de 25 o más). Para eso cada casilla lleva qué parte de su carroña es de cada clase.
 
 Contadores: `carronaGenerada` = `ingresoCarrona` (la comida) + `carronaDescompuesta` + la que hay en el tablero. `ingresoCarrona` entra en el balance como un
 ingreso más. Si `cuerpoCarrona` no pasa de `costeCriaFijo`, la carroña no crea energía: el cuerpo es una parte de lo que costó criarlo.

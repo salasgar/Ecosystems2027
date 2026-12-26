@@ -221,6 +221,18 @@ export function crearMundo(parametros, semilla = 1) {
     cazaDe: null,
     carronaDe: null,
     marcaCarrona: null,
+    // Anotaciones de quién era la carroña que hay en cada casilla y la que ha comido cada uno.
+    parteCaza: null,
+    parteAltos: null,
+    parteDudosa: null,
+    parteAutor: null,
+    autor: null,
+    propiaDe: null,
+    dudosaDe: null,
+    restosDe: null,
+    altosDe: null,
+    numeroCarrona: null,
+    numerosCarrona: 0,
     // Rutas metabólicas (experimento 17; ver rutas.js). Sin ellas, null.
     tablaRutas: null,
     rutasDe: null,

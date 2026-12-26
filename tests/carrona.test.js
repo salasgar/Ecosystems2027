@@ -160,6 +160,7 @@ test('carroña: al simular, los invariantes y el balance de energía cuadran', (
     // Lo que ha ingresado cada uno en su vida: nunca negativo, y no más que lo de todos juntos.
     assert.ok(suma(m.luzDe.subarray(0, m.N)) <= c.ingreso);
     assert.ok(suma(m.carronaDe.subarray(0, m.N)) <= c.ingresoCarrona * (1 + 1e-9));
+    assert.ok(suma(m.propiaDe.subarray(0, m.N)) > 0 && suma(m.restosDe.subarray(0, m.N)) > suma(m.altosDe.subarray(0, m.N)));
   }
 });
 
@@ -189,6 +190,38 @@ test('carroña: la cría empieza con sus ingresos a cero y la marca de su progen
   assert.deepEqual([m.luzDe[0], m.cazaDe[0], m.carronaDe[0]], [5, 6, 8]);
 });
 
+test('carroña: se anota si la que se come es de presas propias, de presas ajenas o de otros muertos', () => {
+  const m = crearMundo({ ...quieto, exponenteCarronero: 1 }, 3);
+  colocar(m, 5, 5, genes({ carronero: 50, cap: 1e6 }), 100); // 0, de G alta
+  colocar(m, 5, 7, genes({ carronero: 10, cap: 1e6 }), 100); // 1, de G baja
+  const aqui = 5 * 16 + 6; // la casilla entre los dos
+  const come = (i) => { // hasta que pruebe esa casilla; las demás están vacías
+    const antes = m.carronaDe[i];
+    while (m.carronaDe[i] === antes) comerCarrona(m, i, 5, i === 0 ? 5 : 7, 0, 1e6, m.azar);
+    return m.carronaDe[i] - antes;
+  };
+  const cuentas = (i) => [m.propiaDe[i], m.dudosaDe[i], m.altosDe[i], m.restosDe[i], m.carronaDe[i]];
+  const igual = (a, b) => a.forEach((v, k) => cerca(v, b[k]));
+  dejarCarrona(m, aqui, 300, 0); // la mata 0
+  dejarCarrona(m, aqui, 100); // y otro muere solo
+  cerca(come(0), 200); // la mitad: tres cuartas partes son de su presa
+  igual(cuentas(0), [150, 0, 150, 150, 200]);
+  cerca(come(1), 20); // y para 1 es toda ajena
+  igual(cuentas(1), [0, 0, 15, 15, 20]);
+  descomponer(m);
+  dejarCarrona(m, aqui, 180, 1); // ahora mata 1: quedaban 180, 135 de la presa de 0
+  cerca(come(1), 36);
+  igual(cuentas(1), [18, 0, 15 + 13.5, 15 + 31.5, 56]);
+  cerca(come(0), 162);
+  igual(cuentas(0), [150 + 60.75, 0, 150 + 60.75, 150 + 141.75, 362]);
+  // Caben ocho autores por casilla: con el noveno se borra el que menos tenía, y lo suyo queda dudoso.
+  const otra = 9 * 16 + 9;
+  for (let k = 0; k < 9; k++) { colocar(m, 12, k, genes({ carronero: 0, cap: 1e6 }), 100); dejarCarrona(m, otra, 10 * (k + 1), 2 + k); }
+  cerca(m.parteDudosa[otra], 10 / 450);
+  cerca(suma(m.parteAutor.subarray(8 * otra, 8 * otra + 8)) + m.parteDudosa[otra], m.parteCaza[otra]);
+  assert.deepEqual(comprobarInvariantes(m).filter((f) => !f.includes('la carroña no cuadra')), []);
+});
+
 test('carroña: guardar y cargar continúa igual, y las dos ramas de una bifurcación salen del mismo estado', () => {
   const m = crearMundo(base, 11);
   sembrar(m);
@@ -201,7 +234,9 @@ test('carroña: guardar y cargar continúa igual, y las dos ramas de una bifurca
   for (const x of [m, copia, sin]) avanzar(x, 4000);
   assert.deepEqual(Array.from(copia.azar), Array.from(m.azar));
   assert.equal(energiaTotal(copia), energiaTotal(m));
-  assert.deepEqual(Array.from(copia.carronaDe.subarray(0, m.N)), Array.from(m.carronaDe.subarray(0, m.N)));
+  for (const c of ['carronaDe', 'propiaDe', 'dudosaDe', 'restosDe', 'altosDe', 'numeroCarrona']) assert.deepEqual(Array.from(copia[c].subarray(0, m.N)), Array.from(m[c].subarray(0, m.N)), c);
+  for (const c of ['parteCaza', 'parteAltos', 'parteDudosa', 'parteAutor', 'autor']) assert.deepEqual(Array.from(copia[c]), Array.from(m[c]), c);
+  assert.equal(new Set(m.numeroCarrona.subarray(0, m.N)).size, m.N); // un número para cada uno
   assert.deepEqual(comprobarInvariantes(sin), []);
   assert.ok(sin.cont.carronaGenerada < m.cont.carronaGenerada);
 });
