@@ -3,7 +3,7 @@
 //   node experimentos/comprobaciones-16-19/analisis.mjs [carpeta de resultados]
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { media, varianza, intervalo, diferencia, proporcion, fisher, convivencia, dosMontones, giro } from './calculos.mjs';
+import { media, varianza, intervalo, diferencia, proporcion, exacta, convivencia, dosMontones, giro } from './calculos.mjs';
 
 const R = process.argv[2] ?? fileURLToPath(new URL('./resultados', import.meta.url));
 const f = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d).replace('.', ',') : '—');
@@ -18,26 +18,26 @@ const MITADES = ['a', 'b'];
 const resumenes = (serie) => (MITADES.every((m) => existsSync(`${R}/longitud/${serie}-${m}.json`))
   ? MITADES.flatMap((m) => leerJson(`${R}/longitud/${serie}-${m}.json`).resumenes) : null);
 const validos = (v) => v.filter((x) => typeof x === 'number' && Number.isFinite(x));
-di('## C1. Hallazgo 19.5: ¿acorta el cromosoma el coste del tóxico, o tener dos capacidades más en el código?');
+di('## C1. Hallazgo 19.5: ¿es más corto el cromosoma con tóxicos? ¿Basta para acortarlo un gasto parecido al que no se puede resistir?');
 {
-  const s = Object.fromEntries(['base', 'toxicos', 'toxicos-gratis'].map((n) => [n, resumenes(n)]));
-  if (Object.values(s).some((x) => !x)) di('Faltan series: sin veredicto.');
+  const s = Object.fromEntries(['base', 'toxicos', 'gasto'].map((n) => [n, resumenes(n)]));
+  const l = Object.fromEntries(Object.entries(s).filter(([, v]) => v).map(([k, v]) => [k, validos(v.map((r) => r.letras))]));
+  for (const k of Object.keys(l)) di(`${k}: ${ic(intervalo(l[k]))} letras (${l[k].length} de ${s[k].length} semillas con vida) · ocupación ${f(media(validos(s[k].map((r) => r.ocupacion))), 2)} · nivel de fotosíntesis ${f(media(validos(s[k].map((r) => r.nivel?.fotosintesis))))} · semillas ${s[k].map((r) => f(r.letras)).join(' ')}`);
+  const MITAD = 8.75; // la mitad de la diferencia publicada
+  const pocas = (...n) => n.some((k) => l[k].length < 8);
+  let repite = false;
+  if (!l.base || !l.toxicos) di('Faltan series: sin veredicto.');
   else {
-    const l = Object.fromEntries(Object.entries(s).map(([k, v]) => [k, validos(v.map((r) => r.letras))]));
-    for (const [k, v] of Object.entries(s)) di(`${k}: ${ic(intervalo(l[k]))} letras (${l[k].length} de ${v.length} semillas con vida) · ocupación ${f(media(validos(v.map((r) => r.ocupacion))), 2)} · semillas ${v.map((r) => f(r.letras)).join(' ')}`);
-    const total = diferencia(l.base, l.toxicos), coste = diferencia(l['toxicos-gratis'], l.toxicos), codigo = diferencia(l.base, l['toxicos-gratis']);
-    di(`Efecto total (base − tóxicos): ${ic(total)}`, `Efecto del coste (tóxicos gratis − tóxicos): ${ic(coste)}`, `Efecto de las dos capacidades de más (base − tóxicos gratis): ${ic(codigo)}`);
-    const MITAD = 8.75; // la mitad de la diferencia publicada
-    let v;
-    if (Object.values(l).some((x) => x.length < 8)) v = 'NO CONCLUYENTE: menos de 8 semillas con vida en alguna serie';
-    else if (!(total.min > 0)) v = 'EL ACORTAMIENTO NO SE REPITE con semillas nuevas';
-    else if (coste.min > 0 && codigo.max < MITAD) v = 'SE CONFIRMA que acorta el coste del tóxico; las capacidades de más explican menos de la mitad';
-    else if (coste.min > 0 && codigo.min > 0) v = 'CAMBIAR LA FRASE: acortan las dos cosas, el coste y las capacidades de más';
-    else if (coste.min > 0) v = 'EL COSTE ACORTA; no se puede descartar que las capacidades de más también';
-    else if (codigo.min > 0 && coste.max < MITAD) v = 'CAMBIAR LA FRASE: acorta tener dos capacidades más en el código, no el coste';
-    else v = 'NO CONCLUYENTE sobre la causa';
-    di(`VEREDICTO C1: ${v}.`);
+    const total = diferencia(l.base, l.toxicos);
+    repite = !pocas('base', 'toxicos') && total.min > 0;
+    di(`Base menos tóxicos: ${ic(total)}`);
+    di(`VEREDICTO C1: ${pocas('base', 'toxicos') ? 'NO CONCLUYENTE, menos de 8 semillas con vida' : repite ? 'SE CONFIRMA: con tóxicos es más corto, y lo causa que cuesten (sin coste, la simulación es la base)' : total.max < MITAD ? 'NO SE REPITE con semillas nuevas: como mucho, la mitad de lo publicado' : 'NO CONCLUYENTE'}.`);
   }
+  if (repite && l.gasto) {
+    const g = diferencia(l.base, l.gasto), r = diferencia(l.gasto, l.toxicos);
+    di(`Base menos gasto que no se puede resistir: ${ic(g)}. Gasto menos tóxicos: ${ic(r)}`);
+    di(`VEREDICTO C1b: ${pocas('gasto') ? 'NO CONCLUYENTE, menos de 8 semillas con vida' : g.min > 0 ? `UN GASTO PARECIDO BASTA PARA ACORTARLO${r.min > 0 ? ', pero los tóxicos acortan más' : ''}` : g.max < MITAD ? 'EL GASTO POR SÍ SOLO NO LO EXPLICA' : 'NO CONCLUYENTE'}.`);
+  } else di('C1b: sin veredicto (falta la serie del gasto o el acortamiento no está confirmado).');
 }
 
 // ------------------------------------------------------------ C2 y C3. Las tres formas de vida
@@ -58,8 +58,10 @@ function leerMundos(lista) {
       // Linaje duradero, con la definición y la clasificación del artículo: 2 años o más y el 1 % de la población.
       duradero: g.linajes.grandes.some((l) => l.dura >= 2 && l.maximo >= 0.01 * Math.max(...m.map((x) => x.N))),
       asentados: ventana.length > 0 && con.length / ventana.length >= 0.5,
-      montonesD: media(con.map((x) => (dosMontones(porNiveles(x.fila.defensa)) ? 1 : 0))),
-      montonesN: media(con.map((x) => (dosMontones(porNiveles(x.fila.neutra)) ? 1 : 0))),
+      montonesD: media(con.map((x) => (dosMontones(porNiveles(x.fila.defensa), x.fila.u) ? 1 : 0))),
+      montonesN: media(con.map((x) => (dosMontones(porNiveles(x.fila.neutra), x.fila.u) ? 1 : 0))),
+      // Cuánto se hereda la forma al cabo de un año, sin contar lo que tocaría por azar (0 = nada, 1 = siempre). Clasificación del artículo.
+      herencia: [1, 2].map((k) => { const { M, azar } = g.consistencia[1], de = M[k].reduce((a, b) => a + b, 0); return (M[k][k] / de - azar[k]) / (1 - azar[k]); }),
       // De cada forma, latitud media (sin signo) y parte que está en las dos filas extremas; pesan los organismos.
       donde: [0, 1, 2].map((k) => ({ lat: con.reduce((a, x) => a + (x.fila.lat[k] ?? 0) * x.fila.c[k], 0) / suma('c', k), polo: suma('polo', k) / suma('c', k) })),
     };
@@ -67,20 +69,20 @@ function leerMundos(lista) {
 }
 const cumple = (x, corte, q = 'fila') => x.conv[q][corte].parte > 0.5;
 function tablaMundos(v) {
-  di('mundo | encendido | N final | máximo de cazadores | tiempo que conviven, años 10-20 (3 % / 5 % / 10 %) | lo mismo con el umbral del ecuador | racha más larga con el 5 % | linaje duradero | dos montones: defensa / sin efecto | latitud media de cazadores, expuestas y protegidas (parte en las filas extremas)');
+  di('mundo | encendido | N final | máximo de cazadores | tiempo que conviven, años 10-20 (3 % / 5 % / 10 %) | lo mismo con el umbral del ecuador | racha más larga con el 5 % | linaje duradero | dos montones en el corte: defensa / sin efecto | herencia de expuestas y protegidas | latitud media de cazadores, expuestas y protegidas (parte en las filas extremas)');
   for (const x of v) {
     if (x.falta) { di(`t${x.t}-s${x.s} | falta`); continue; }
     const partes = (q) => [0.03, ...CORTES].map((c) => pct(x.conv[q][c].parte)).join(' / ');
-    di(`t${x.t}-s${x.s} | ${x.encendido ? 'sí' : 'no'} | ${x.final} | ${pct(x.cazadores)} | ${partes('fila')} | ${partes('ecuador')} | ${f(x.conv.fila[0.05].racha)} años | ${x.duradero ? 'sí' : 'no'} | ${x.asentados ? `${pct(x.montonesD)} / ${pct(x.montonesN)}` : 'sin cazadores bastantes'} | ${x.donde.map((q) => `${f(q.lat, 0)}° (${f(100 * q.polo, 1)} %)`).join(', ')}`);
+    di(`t${x.t}-s${x.s} | ${x.encendido ? 'sí' : 'no'} | ${x.final} | ${pct(x.cazadores)} | ${partes('fila')} | ${partes('ecuador')} | ${f(x.conv.fila[0.05].racha)} años | ${x.duradero ? 'sí' : 'no'} | ${x.asentados ? `${pct(x.montonesD)} / ${pct(x.montonesN)}` : 'sin cazadores bastantes'} | ${x.herencia.map((h) => f(h, 2)).join(' y ')} | ${x.donde.map((q) => `${f(q.lat, 0)}° (${f(100 * q.polo, 1)} %)`).join(', ')}`);
   }
 }
 function frecuencia(k, n) {
   const p = proporcion(k, n), t = `${k} de ${n} (IC del 95 %: de ${pct(p.min)} a ${pct(p.max)})`;
   if (n < 12) return `NO CONCLUYENTE, faltan mundos: ${t}`;
-  if (p.min > 0.25) return `ES FRECUENTE: ${t}`;
+  if (p.min > 0.5) return `PASA EN MÁS DE LA MITAD DE LOS MUNDOS: ${t}`;
   if (k === 0) return `NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: ${t}`;
   if (p.max < 0.5) return `ES POCO FRECUENTE, menos de la mitad de los mundos: ${t}`;
-  return `PASA A VECES, y con 12 mundos no se puede decir si es raro o frecuente: ${t}`;
+  return `PASA A VECES, y con 12 mundos no se puede decir si en más o en menos de la mitad: ${t}`;
 }
 function informeMundos(lista, letra) {
   const v = leerMundos(lista);
@@ -103,20 +105,23 @@ tablaMundos(leerMundos([[0, 1]]));
 di('', '## C2b. ¿Son «expuestas» y «protegidas» dos grupos, o dos lados de un corte?');
 {
   const w = (c2 ?? []).filter((x) => x.asentados);
+  let v = null;
   if (c2 === null || c2.length < 12) di('Faltan mundos: sin veredicto.');
-  else if (w.length < 8) di(`Mundos con cazadores bastantes: ${w.length}. VEREDICTO C2b: NO CONCLUYENTE, hacen falta 8.`);
-  else {
-    const d = intervalo(w.map((x) => x.montonesD - x.montonesN)); // dos medidas del mismo mundo: se restan
-    const mitad = w.filter((x) => x.montonesD > 0.5).length;
-    di(`Tiempo con dos montones, defensa menos capacidad sin efecto: ${ic({ m: 100 * d.m, min: 100 * d.min, max: 100 * d.max })} puntos. Defensa con dos montones más de la mitad del tiempo en ${mitad} de ${w.length} mundos.`);
-    di(`VEREDICTO C2b: ${d.min > 0 && mitad >= w.length / 2 ? 'SON DOS GRUPOS: la defensa tiene dos montones más a menudo que una capacidad que no hace nada' : d.max < 0.1 ? 'NO SE VEN DOS GRUPOS propios de la defensa' : 'NO CONCLUYENTE'}.`);
+  else if (w.length < 8) { v = 'NC'; di(`Mundos con cazadores bastantes: ${w.length}. VEREDICTO C2b: NO CONCLUYENTE, hacen falta 8.`); } else {
+    const k = w.filter((x) => x.montonesD > 0.5).length, q = proporcion(k, w.length);
+    v = k >= w.length / 2 ? 'SÍ' : q.max < 0.5 ? 'NO' : 'NC';
+    di(`La defensa tiene dos montones, separados por el corte, más de la mitad del tiempo en ${k} de ${w.length} mundos con cazadores (IC del 95 %: de ${pct(q.min)} a ${pct(q.max)}).`);
+    di(`VEREDICTO C2b: ${{ SÍ: 'EN LA MITAD DE LOS MUNDOS O MÁS SON DOS GRUPOS', NO: 'NO SON DOS GRUPOS en la mayoría de los mundos', NC: 'NO CONCLUYENTE' }[v]}.`);
   }
+  if (v !== null) di(v === 'SÍ' ? 'En la frase de C2 se puede escribir «las tres formas de vida».' : 'En la frase de C2 NO se puede escribir «tres formas de vida», sino «cazadores y plantas a los dos lados de su ataque típico».');
 }
-di('', '## C3. El mismo mundo con las tablas de código 1, 2 y 3');
-const c3 = informeMundos([2, 3, 4, 5].flatMap((s) => [1, 2, 3].map((t) => [t, s])), 'C3');
+di('', '## C3. El mismo mundo con las tablas de código 1, 2 y 10');
+const c3 = informeMundos([2, 3, 4, 5].flatMap((s) => [1, 2, 10].map((t) => [t, s])), 'C3');
 if (c2?.length === 12 && c3?.length === 12) {
-  const a = c2.filter((x) => cumple(x, 0.05)).length, b = c3.filter((x) => cumple(x, 0.05)).length, p = fisher(a, 12, b, 12);
-  di(`Tabla 0 frente a las otras tres juntas: ${a} de 12 y ${b} de 12, p = ${f(p, 3)} (Fisher). VEREDICTO C3b: ${p < 0.05 ? 'DEPENDE DE LA TABLA' : 'NO SE HA VISTO que dependa de la tabla, y con 12 y 12 mundos solo se vería una diferencia grande'}.`);
+  const grupos = [c2, ...[1, 2, 10].map((t) => c3.filter((x) => x.t === t))];
+  const k = grupos.map((g) => g.filter((x) => cumple(x, 0.05)).length), n = grupos.map((g) => g.length), p = exacta(k, n);
+  di(`Cumplen, por tabla: ${[0, 1, 2, 10].map((t, i) => `la ${t}, ${k[i]} de ${n[i]}`).join('; ')}. Prueba exacta de que las cuatro son iguales: p = ${f(p, 3)}.`);
+  di(`VEREDICTO C3b: ${p < 0.05 ? 'DEPENDE DE LA TABLA (o de lo fácil que es encontrar en ella los códigos, que cambia a la vez)' : 'NO CONCLUYENTE: no se ha visto que dependa de la tabla, pero solo se vería una diferencia grande'}.`);
 }
 
 // ------------------------------------------------------------ C4. El 19.1: tres longitudes de partida
@@ -145,7 +150,7 @@ di('', '## C4. Hallazgo 19.1: ¿hay una longitud óptima? ¿Deja huella la de pa
       const antes = diferencia(x.map((q) => q.d50), y.map((q) => q.d50));
       const cambio = diferencia(x.map((q) => q.d110 - q.d50), y.map((q) => q.d110 - q.d50));
       const j = x.length < 8 || y.length < 8 ? 'no concluyente' : final.min > 0 || final.max < 0 ? 'distintas' : estrecho.min > -10 && estrecho.max < 10 ? 'iguales' : 'no concluyente';
-      const huella = j === 'distintas' ? (final.m > 0 && antes.min > 0 ? 'deja huella' : 'se separaron después: no es huella') : j === 'iguales' ? 'no deja huella' : 'no concluyente';
+      const huella = j === 'distintas' ? (final.m > 0 && antes.min > 0 ? 'deja huella' : antes.max < 10 ? 'se separaron después: no es huella' : 'no concluyente (en los años 50-60 no se ve si ya eran distintas)') : j === 'iguales' ? 'no deja huella' : 'no concluyente';
       const paso = cambio.max < 0 ? 'se acercan' : cambio.min > 0 ? 'se separan' : 'no se ve que se acerquen ni que se separen';
       di(`${b} menos ${a}: años 90-120, ${ic(final)} (98,3 %) → ${j}. Años 50-60, ${ic(antes)}. Cambio entre los años 50-60 y 110-120, ${ic(cambio)} → ${paso}. Huella: ${huella}.`);
       return { j, huella };
@@ -158,6 +163,7 @@ di('', '## C4. Hallazgo 19.1: ¿hay una longitud óptima? ¿Deja huella la de pa
 
 // ------------------------------------------------------------ C5. El 16-b: ¿hay persecución?
 di('', '## C5. Experimento 16: ¿hay persecución entre armas y talones? (3 armas, últimos 30 de 40 años)');
+const VENTANAS = [60, 120, 360]; // días; decide la primera
 for (const g of ['1', '1.5']) {
   const rutas = MITADES.map((m) => `${R}/armas/g${g}-${m}.csv`);
   if (!rutas.every(existsSync)) { di(`γ = ${g}: faltan series, sin veredicto.`); continue; }
@@ -178,11 +184,14 @@ for (const g of ['1', '1.5']) {
   };
   const s = [...porSemilla.values()].map((m) => m.filter((x) => x.dia > 10 * DIAS && x.N > 0)).filter((m) => m.length > 1000).map((m) => {
     const r = m.filter((x) => x.dia % 10 === 0);
-    return { real: cambios(m, 'e'), testigo: cambios(m, 'te'), giro: giro(r.map((x) => x.e), r.map((x) => x.v), 36), giroT: giro(r.map((x) => x.te), r.map((x) => x.tv), 36) };
+    return { real: cambios(m, 'e'), testigo: cambios(m, 'te'), giros: VENTANAS.map((d) => giro(r.map((x) => x.e), r.map((x) => x.v), d / 10)), girosT: VENTANAS.map((d) => giro(r.map((x) => x.te), r.map((x) => x.tv), d / 10)) };
   });
   di(`γ = ${g}, ${s.length} semillas. Cambios del arma más eficaz: ${ic(intervalo(s.map((x) => x.real)))}; en los repartos testigo, ${ic(intervalo(s.map((x) => x.testigo)))}; sorteándola cada año, 19,3.`);
-  const G = intervalo(s.map((x) => x.giro)), T = intervalo(s.map((x) => x.giroT)), D = intervalo(s.map((x) => x.giro - x.giroT));
-  di(`Giro: ${ic(G, 3)}; en los testigos, ${ic(T, 3)}; diferencia, ${ic(D, 3)}.`);
+  const [[G, D]] = VENTANAS.map((d, k) => {
+    const [a, b, c] = [(x) => x.giros[k], (x) => x.girosT[k], (x) => x.giros[k] - x.girosT[k]].map((q) => intervalo(s.map(q))); // resta dentro del mismo mundo
+    di(`Giro con retrasos de hasta ${d} días${k === 0 ? ' (el que decide)' : ''}: ${ic(a, 3)}; en los testigos, ${ic(b, 3)}; diferencia, ${ic(c, 3)}.`);
+    return [a, c];
+  });
   di(`VEREDICTO C5 (γ = ${g}): ${s.length < 8 ? 'NO CONCLUYENTE, menos de 8 semillas' : G.min > 0 && D.min > 0 ? (G.max < 0.1 ? 'HAY PERSECUCIÓN, PERO MUY DÉBIL' : 'SE CONFIRMA que hay persecución') : G.max < 0.1 ? 'CAMBIAR LA FRASE: no hay persecución medible' : 'NO CONCLUYENTE'}.`);
 }
 console.log(L.join('\n'));

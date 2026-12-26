@@ -19,7 +19,8 @@ nice -n 5 "$NODO" herramientas/analizar-genealogia.mjs --entrada "$D" --desde 10
 ok=$?; rmdir "$T/analizando"
 if [ $ok -eq 0 ]; then
   mv "$D/a.json" "$R/mundos/$n.json"; mv "$D/a.txt" "$R/mundos/$n.txt"; mv "$D/m.br" "$R/mundos/$n-crudo.br"; mv "$D/m.json" "$R/mundos/$n-formas.json" # este, el último: dice que está entero
-  m=$(( ($(date +%s) - i) / 60 + 3 )); echo "$n: hecho en $((m - 3)) min"
+  m=$(( ($(date +%s) - i) / 60 + 1 )); echo "$(date '+%d-%m %H:%M') $n: hecho en $m min"
+  "$NODO" $E/analisis.mjs "$R" > "$T/informe-$n" && mv "$T/informe-$n" "$R/informe.txt" # tras cada mundo, por si la tanda se corta
   [ "$m" -gt "$(cat "$T/minutos-mundo" 2>/dev/null || echo 0)" ] && echo "$m" > "$T/minutos-mundo"
 else echo "$n: el análisis ha fallado; ver $T/$n.log"; fi
 rm -rf "$D"

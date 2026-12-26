@@ -5,37 +5,47 @@ la auditoría `notas/jornada-2026-12-26/auditoria-hallazgos-16-17-19.md`. No hay
 predicciones son de Claude, sin revisar por Juan Luis. Los criterios no se cambian después: si alguno resulta mal elegido, se dice y se
 añade otro análisis, marcado como posterior.
 
+**Corregido el mismo día, también antes de simular,** tras una revisión independiente: qué cambió está en «Cambios tras la revisión».
+
 Todo lo lanza `bash experimentos/comprobaciones-16-19/lanza.sh 120 6`, por la cola, y los veredictos los escribe `analisis.mjs` en
 `resultados/informe.txt` con las reglas de este plan. En todos, si falta una parte de las simulaciones no hay veredicto.
 
 **Muestras independientes.** La misma semilla en dos condiciones no da mundos emparejados: todas las comparaciones entre condiciones usan el
-intervalo de Welch (o Fisher, si son recuentos). Solo se restan por parejas dos medidas hechas **dentro del mismo mundo** (C2b y C5).
+intervalo de Welch (o una prueba exacta, si son recuentos). Solo se restan por parejas dos medidas hechas **dentro del mismo mundo** (C5).
 
 ## C1. Hallazgo 19.5: «Con tóxicos, el cromosoma es más corto»
 
 > 44 letras frente a 62. Aguantarlos pide una fotosíntesis de casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
 
-**Pregunta.** ¿Lo acorta lo que cuesta el tóxico, o basta con que el código tenga dos capacidades más?
+**Preguntas.** ¿Se repite con semillas nuevas? Y (C1b), ¿basta para acortarlo un gasto parecido al que nadie se pueda resistir?
 
-**Corridas.** Tres series de 40 años con las semillas 7 a 18 (el hallazgo usó las 1 a 6): `base`, `toxicos` (`toxicos=2`) y `toxicos-gratis`
-(`toxicos=2 costeToxico=0`: las mismas dos capacidades de más, y un tóxico que no cuesta). Cada una, en dos mitades de seis semillas:
+**Lo que no hace falta simular.** La auditoría pedía la serie `toxicos=2 costeToxico=0`, por si acortaba tener dos capacidades más en el código. En este motor
+esa serie **es la base**: sin coste, las resistencias no hacen nada ni gastan azar (`tests/cromosoma-sustancias.test.js`; comprobado además con la semilla 101,
+2 años: población y longitudes idénticas). Así que, si hay acortamiento, lo causa que los tóxicos cuesten. La duda de la auditoría queda resuelta.
 
-    node herramientas/longitud-cromosoma.mjs --parametros experimentos/19-longitud-del-cromosoma/parametros.json --hilos 6 --semillas 7,8,9,10,11,12 --anios 40 … toxicos=2 costeToxico=0
+**Corridas.** Series de 40 años con las semillas 7 a 18 (el hallazgo usó las 1 a 6), en dos mitades de seis: `base`, `toxicos` (`toxicos=2`) y, después de los mundos de
+C2 y C3, `gasto` (`mantenimiento=1.67`):
 
-**Medida.** La de la ficha: letras de media en los años 20 a 40. Total = base − tóxicos. Coste = tóxicos gratis − tóxicos.
-Capacidades = base − tóxicos gratis. Intervalos del 95 %. La vara para «pequeño» es 8,75 letras, la mitad de la diferencia publicada (17,5).
+    node herramientas/longitud-cromosoma.mjs --parametros experimentos/19-longitud-del-cromosoma/parametros.json --hilos 6 --semillas 7,8,9,10,11,12 --anios 40 … toxicos=2
 
-| Resultado | Veredicto |
+El 0,67 de más es lo que paga de media, sin resistencia, un organismo repartido por los tres cuartos del tablero que se ocupan con tóxicos (un cuarto sin tóxico y dos con uno;
+5 de las 6 semillas publicadas ocupan el 75-76 %). No es un control perfecto: el gasto es igual en todas partes, y el tóxico va por zonas.
+
+**Medida.** La de la ficha: letras de media en los años 20 a 40. Intervalos del 95 %. La vara para «pequeño» es 8,75 letras, la mitad de la diferencia publicada (17,5).
+
+| Base − tóxicos | Veredicto C1 |
 |---|---|
-| El intervalo del total no queda por encima de 0 | El acortamiento **no se repite** |
-| Coste por encima de 0, y capacidades por debajo de 8,75 | **Se confirma**, y la causa es el coste: se puede quitar «no está comprobado» |
-| Coste y capacidades, los dos por encima de 0 | **Cambiar la frase**: acortan las dos cosas, con sus cifras |
-| Coste por encima de 0; capacidades, ni una cosa ni otra | El coste acorta; que las capacidades también, no se descarta |
-| Capacidades por encima de 0, y coste por debajo de 8,75 | **Cambiar la frase**: acorta tener más capacidades en el código, no el coste |
-| Otra cosa, o menos de 8 semillas con vida en alguna serie | **No concluyente** sobre la causa |
+| Intervalo por encima de 0 | **Se confirma**, y lo causa que cuesten |
+| No por encima de 0, y todo él por debajo de 8,75 | **No se repite** |
+| Lo demás, o menos de 8 semillas con vida | **No concluyente** |
 
-**Predicción.** Las dos cosas: el coste, unas 12 letras; las capacidades, unas 5, que con 12 semillas quizá no se distingan de 0. No se
-comprueba *por qué* acorta el coste (si es por la energía que queda).
+| Base − gasto (solo si C1 se confirma) | Veredicto C1b |
+|---|---|
+| Intervalo por encima de 0 | Un gasto parecido **basta** para acortarlo: apoya la explicación de la ficha (queda poca energía para letras). Se dice si los tóxicos acortan más |
+| No por encima de 0, y todo él por debajo de 8,75 | El gasto por sí solo **no lo explica** |
+| Lo demás | **No concluyente** |
+
+**Predicción.** Se confirma, con unas 17 letras. El gasto también acorta, unas 12.
 
 ## C2. Artículo: «Las tres formas de vida conviven de forma prolongada en un solo mundo»
 
@@ -67,41 +77,56 @@ coinciden, se dice. También se dan siempre:
 |---|---|---|
 | 0 | 0 a 26 % | **No se repite**: «en un mundo, y en ninguna de 12 repeticiones»; el caso del artículo no es típico ni de su mundo |
 | 1 o 2 | hasta 48 % | **Poco frecuente**: «en menos de la mitad de las repeticiones» |
-| 3 a 6 | de 5 a 79 % | **Pasa a veces**; con 12 mundos no se dice si es raro o frecuente |
-| 7 o más | desde 28 % | **Es frecuente** en ese mundo: el artículo puede decir que se repite, con su cifra |
+| 3 a 9 | de 5 a 95 % | **Pasa a veces**: «en k de 12», con su intervalo, sin decir si es más o menos de la mitad |
+| 10 o más | desde 52 % | **Pasa en más de la mitad** de las repeticiones |
 | Menos de 12 mundos terminados | — | **No concluyente** |
+
+**La frase depende de C2b.** Solo se puede escribir «las tres formas de vida» si C2b dice que las plantas son dos grupos. Si no, es «cazadores y plantas a los dos lados
+de su ataque típico», conviva lo que conviva.
+
+**Ya se conoce un mundo casi igual que no cumple.** El de las 02:57 solo se diferencia del de las 03:32 en los días que tiene el año (356 y 456; comprobado), y
+ninguna de sus 8 semillas cumple: conviven, como mucho, el 15 % del tiempo. Habrá que decirlo junto al resultado.
 
 Si la tanda se corta, solo cuentan las semillas del principio de la lista sin huecos: los mundos que acaban antes no son una muestra al azar.
 Los 12 mundos son del mismo juego de parámetros: el veredicto no dice nada de otros.
 
-**Predicción.** Cumplen 3 o 4 de 12 con el 5 %, y 0 o 1 con el 10 %. El umbral por fila cambia el veredicto en un mundo como mucho.
+**Predicción.** Cumplen 1 o 2 de 12 con el 5 %, y ninguno con el 10 % (antes de caer en lo del mundo de las 02:57 había escrito 3 o 4, y 0 o 1). El umbral por fila cambia el veredicto en un mundo como mucho.
 
-**El mundo del artículo.** Al final de todo, si cabe, se repite la semilla 1 para clasificarla con el umbral por fila. No cuenta para el veredicto.
+**El mundo del artículo.** Justo detrás de los 12 se repite la semilla 1 para clasificarla con el umbral por fila. No cuenta para el veredicto.
 Si con él deja de cumplir, hay que decirlo en el artículo.
 
 ### C2b. ¿Son «expuestas» y «protegidas» dos grupos, o dos lados de un corte móvil?
 
 En cada muestra de los años 10 a 20 con 50 cazadores o más se mira el reparto de la defensa de las plantas, en tramos de un nivel. Hay **dos
-montones** si hay un tramo con la mitad de organismos, o menos, que el mayor de cada lado, y a cada lado queda al menos el 5 % de las plantas.
-**Control:** lo mismo con la capacidad que no hace nada, porque una población de pocos linajes también da montones por azar.
+montones en el corte** si hay un tramo con la mitad de organismos, o menos, que el mayor de cada lado; a cada lado queda al menos el 5 % de las plantas; **y el centro
+de ese tramo está a un nivel o menos del ataque mediano de los cazadores**, que es lo que separa expuestas de protegidas. Dos montones que quedan los dos del mismo lado no cuentan.
 
-- **Son dos grupos:** el tiempo con dos montones es mayor en la defensa que en el control (intervalo del 95 % de la diferencia por encima de
-  0) y, en la mitad de los mundos o más, la defensa los tiene más de la mitad del tiempo.
-- **No se ven dos grupos propios de la defensa:** el intervalo de la diferencia queda por debajo de 10 puntos.
-- **No concluyente:** lo demás, o menos de 8 mundos con cazadores en la mitad de las muestras.
+Se cuentan los mundos en que eso pasa más de la mitad del tiempo, entre los que tienen cazadores en la mitad de las muestras o más:
 
-**Predicción:** no concluyente; el control dará montones a menudo.
+- **Son dos grupos:** en la mitad de esos mundos o más.
+- **No son dos grupos en la mayoría:** el intervalo exacto del 95 % queda por debajo del 50 %.
+- **No concluyente:** lo demás, o menos de 8 mundos con cazadores.
 
-## C3. El mismo mundo con las tablas de código 1, 2 y 3
+De apoyo, sin decidir: cuánto se hereda ser expuesta o protegida al cabo de un año, descontado el azar; y lo mismo con la capacidad sin efecto, que con la tabla 0
+casi nadie lleva (nivel medio de 0,005 y 0,07 en el mundo del artículo) y por eso no sirve de control. **Límite:** dos montones pueden ser solo dos linajes
+numerosos, o plantas con y sin el gen de la defensa; dice que están separadas, no por qué.
+
+**Predicción:** no concluyente, por falta de mundos con cazadores.
+
+## C3. El mismo mundo con las tablas de código 1, 2 y 10
 
 **Pregunta.** Todo el artículo usa la tabla 0. ¿Conviven las tres formas con otras?
 
-**Corridas.** Las mismas órdenes con `semillaCodigo=1`, `2` y `3`, semillas 2 a 5 de cada una: 12 mundos. **Veredicto** sobre los 12 juntos, con la tabla de
-C2. Con 4 mundos por tabla no se dice nada de cada tabla por separado. **C3b, si depende de la tabla:** Fisher de dos colas, 12 mundos de la tabla 0 contra 12
-de las otras. Con p < 0,05, «depende de la tabla»; si no, «no se ha visto que dependa», que no es «no depende»: con estos números solo
-se ve una diferencia grande (5 contra 0, por ejemplo). Son tres tablas: no representan a todas.
+**Corridas.** Las mismas órdenes con `semillaCodigo=1`, `2` y `10`, semillas 2 a 5 de cada una: 12 mundos. La auditoría proponía la 3, pero en ella el código de la
+reproducción es más raro que los demás; en la 1, la 2 y la 10, como en la 0, todas las capacidades son igual de fáciles de encontrar.
 
-**Predicción.** Cumplen 2 o 3 de 12, repartidos de forma desigual entre las tablas, y p > 0,05.
+**Veredicto** sobre los 12 juntos, con la tabla de C2. **C3b, si depende de la tabla:** prueba exacta con las cuatro tablas por separado (12, 4, 4 y 4 mundos) y la cuenta de
+cada una. Con p < 0,05, «depende de la tabla»; si no, **no concluyente**: solo se vería una diferencia grande.
+
+**Límite.** Con la tabla cambia también lo fácil que es encontrar los códigos: son 9, 13,5 y 6 veces más corrientes en la 1, la 2 y la 10 que en la 0. No se pueden separar
+las dos cosas. Y son tres tablas: no representan a todas.
+
+**Predicción.** Cumplen 2 o 3 de 12, repartidos de forma desigual entre las tablas, y C3b no concluyente.
 
 ## C4. Hallazgo 19.1: «No aparece una longitud óptima única, ni en 120 años»
 
@@ -116,7 +141,8 @@ se ve una diferencia grande (5 contra 0, por ejemplo). Son tres tablas: no repre
 - **Óptimo único.** Alguna pareja distinta: **se confirma** que en 120 años no se llega a una longitud única. Las tres iguales: **cambiar la frase**, las
   tres partidas llegan a lo mismo. Si no, **no concluyente**.
 - **Huella.** Se juzga aparte de 20 a 40 y de 40 a 80. **Deja huella** si la pareja es distinta al final **y ya lo era en los años 50 a 60** (intervalo
-  del 95 % por encima de 0). Distinta al final pero no en los años 50 a 60: se separaron después, y eso **no es huella**. Igual: **no hay huella**.
+  del 95 % por encima de 0). Distinta al final y, en los años 50 a 60, un intervalo todo por debajo de 10 letras: se separaron después, y eso **no es huella**. Distinta al final sin que se vea si
+  ya lo era: **no concluyente**. Igual: **no hay huella**.
 - Se da también el cambio de cada diferencia entre los años 50-60 y 110-120. Si se acercan, la frase tiene que decirlo.
 
 **Predicción.** De 20 a 40, distinta, con huella y acercándose. De 40 a 80, no concluyente. La frase quedaría en «la serie que empieza en 20 sigue más corta».
@@ -134,14 +160,15 @@ heredan igual y no hacen nada. Comprobado: con la semilla 1 da los mismos dos pr
 
 1. Cambios del arma más eficaz de un año al siguiente, en las armas, en los testigos y por sorteo (19,3 en 29 cambios posibles). Solo se describe.
 2. **Giro.** Si las armas persiguen a los talones, primero sube un talón y después el arma que lo aprovecha; y cuando sube un arma, después baja ese
-   talón. Giro = media, para retrasos de 10 días a un año, de corr(talón ahora, arma después) − corr(arma ahora, talón después). Una fluctuación sin
-   orden en el tiempo da 0 aunque armas y talones estén relacionados. Decide esta.
+   talón. Giro = media, para retrasos de 10 a **60 días**, de corr(talón ahora, arma después) − corr(arma ahora, talón después). Una fluctuación sin
+   orden en el tiempo da 0 aunque armas y talones estén relacionados. Decide esta. Al lado se dan las ventanas de 120 y 360 días: la de un año no ve los ciclos de
+   un año o menos, porque lo positivo y lo negativo se anulan (hay un test).
 
 | Giro, media de 12 semillas (intervalo del 95 %) | Veredicto |
 |---|---|
 | Por encima de 0 y por encima del de los testigos, y el intervalo no queda entero bajo 0,1 | **Se confirma** que hay persecución |
 | Lo mismo, pero todo el intervalo por debajo de 0,1 | Hay persecución, **pero muy débil** |
-| No está por encima de 0 o del testigo, y todo el intervalo queda por debajo de 0,1 | **Cambiar la frase**: el arma más eficaz cambia sin que se mida persecución |
+| No está por encima de 0 o del testigo, y todo el intervalo queda por debajo de 0,1 | **Cambiar la frase**: el arma más eficaz cambia sin que se mida persecución, con ciclos de unos tres meses a dos años |
 | Lo demás, o menos de 8 semillas con vida | **No concluyente** |
 
 **Predicción.** Con γ = 1, giro positivo y pequeño (0,05 a 0,2) y por encima del testigo; con γ = 1,5, algo mayor. El testigo cambia de arma menos veces.
@@ -157,11 +184,11 @@ heredan igual y no hacen nada. Comprobado: con la semilla 1 da los mismos dos pr
 ## Presupuesto y orden
 
 Tres tandas de 120 minutos como mucho, `compB-1` a `compB-3`, con la misma orden: cada una sigue donde se quedó la anterior. Antes de cada simulación se mira
-si cabe; el informe se rehace tras cada bloque; y nada pasa del **lunes 28 a las 10:45**. Orden: C1, C2, C3, C4, C5 y la semilla 1 del artículo.
+si cabe; el informe se rehace tras cada bloque; y nada pasa del **lunes 28 a las 13:30**. Orden: C1, C2, la semilla 1 del artículo, C3, C1b, C4 y C5. Los mundos van en una sola lista, para que ningún hilo espere al más lento, y el
+informe se rehace tras cada uno.
 
-Estimación con 6 hilos: C1, 24 min; C2, de 50 a 90 (dos rondas de seis mundos); C3, lo mismo; C4, 90; C5, 50; la semilla 1, de 25 a 45. En total, de
-290 a 390 minutos de 348: **C5 o la semilla 1 pueden quedarse fuera**. Al encolar (20:44 del día 26) había
-17 tandas delante: si todas agotaran su tope, el turno llegaría el lunes a las 12:50 y no se simularía nada. Lo que no quepa se dice, no se da por hecho.
+Estimación con 6 hilos: C1, 16 min; los 25 mundos, de 105 a 190; C1b, 8; C4, 90; C5, 50. En total, de 270 a 355 minutos, y no todos los 348 de las tres tandas se
+aprovechan: **C5, y quizá C4, pueden quedarse fuera**. Si un mundo tarda 45 minutos, los 12 de C2 caben justos en `compB-1`. Lo que no quepa se dice, no se da por hecho.
 
 ## Lo que ya se había visto al escribir este plan
 
@@ -170,7 +197,8 @@ Estimación con 6 hilos: C1, 24 min; C2, de 50 a 90 (dos rondas de seis mundos);
 - **Tres de los 18 mundos del artículo no llegan al año 10** (00:45, 01:02 y 01:24 acaban en los años 8,2, 6 y 4,8), así que no podían cumplir su criterio: el
   «1 de 18» es en realidad 1 de 15. Visto en los datos guardados al preparar esto.
 - Pilotos, que no cuentan: semilla 1 del mundo de las 03:32, 3,7 años (idéntico al del artículo); tabla 1, semilla 2, hasta 1,3 años, que no se usó
-  más que para medir el tiempo y probar los análisis, aunque se repetirá entero en C3; `toxicos-gratis`, semilla 7, 4 años, igual en C1 (35 letras a los 2-4 años);
+  más que para medir el tiempo y probar los análisis, aunque se repetirá entero en C3; la semilla 7 de la base del 19, 4 años (35 letras a los 2-4 años), que también se repite en C1; `gasto`,
+  semillas 101 a 103, 3 años, para ver que se enciende (36 ± 3 letras);
   y la semilla 1 del 16, 2 y 3 años.
 - El guion se ensayó entero con un simulador de mentira que inventa resultados.
 
@@ -179,3 +207,22 @@ Estimación con 6 hilos: C1, 24 min; C2, de 50 a 90 (dos rondas de seis mundos);
 - Repetir el 19.2 y el 19.3 con otras tablas, y el 17.3 y el 17.4 con más semillas o tablas (puntos 5, 7 y 8 de la auditoría): no caben, y casi todo se arregla con la redacción.
 - El 16-a, el 16-d, el 17.1, el 17.2 y los demás del artículo: la auditoría dice que no hace falta simular.
 - La «puerta trasera»: la replica otro agente (`08-replica-puerta-trasera.md`).
+
+## Cambios tras la revisión
+
+Revisión independiente del 2026-12-26 (`notas/jornada-2026-12-26/revisiones/diseno-compB.md`), aplicada antes de que corriera nada. La versión anterior está en el commit `8557c3f`.
+
+| Qué decía la revisión | Qué se ha hecho |
+|---|---|
+| C1: `toxicos-gratis` es la base, número a número | Comprobado. Fuera la serie; el veredicto es sobre el total. Se añade `gasto` (C1b), que sí puede dar algo distinto |
+| C2b: el control sin efecto está casi vacío, y el valle puede no caer en el corte | El valle tiene que caer en el corte; el control ya no decide |
+| C2 podía decir «tres formas» aunque C2b dijera que no | La frase depende de C2b |
+| C2: faltaba decir que el mundo de las 02:57, casi igual, no cumple en ninguna de 8 | Comprobado y dicho; la predicción baja |
+| C2: «frecuente» con 7 de 12 decía más que su intervalo | «Más de la mitad», solo desde 10 de 12; de 3 a 9, la cuenta y su intervalo |
+| C3b: juntar las tablas esconde las diferencias; en la 3 una capacidad es más rara | Prueba exacta con las cuatro tablas; la 10 en vez de la 3 |
+| C4: «no es huella» podía salir por falta de datos | Solo si el intervalo de los años 50 a 60 queda por debajo de 10 letras |
+| C5: la ventana de un año no ve ciclos de un año o menos | Decide la de 60 días |
+| Presupuesto: la segunda ronda de mundos podía no caber en la primera tanda | Una sola lista de mundos, con la semilla 1 detrás de C2 |
+
+**No se ha aplicado** no simular dos veces los primeros 40 años de `base` (están también en C4): son 8 minutos, y así C1 no depende de que C4 llegue a correr. Tampoco la serie
+opcional con `costeToxico=0.5`: diría si hay gradación, pero no por qué vía acorta, que es lo que se pregunta C1b.

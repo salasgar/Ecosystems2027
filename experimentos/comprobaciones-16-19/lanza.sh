@@ -7,7 +7,7 @@ cd "$(dirname "$0")/../.." || exit 1
 export PATH=/opt/homebrew/bin:$PATH
 E=experimentos/comprobaciones-16-19; export R="${SALIDA:-$E/resultados}" T="${TRABAJO:-/tmp/eco-cola/compB-trabajo}"; H=${2:-6}
 FIN=$(( $(date +%s) + (${1:-120} - 4) * 60 ))
-LUNES=$(date -j -f '%Y-%m-%d %H:%M:%S' '2026-12-28 10:45:00' +%s) # nada corre más allá del lunes a las 11:00
+LUNES=$(date -j -f '%Y-%m-%d %H:%M:%S' '2026-12-28 13:30:00' +%s) # el Mac está despierto hasta las 14:00
 [ $FIN -gt "$LUNES" ] && FIN=$LUNES
 export FIN NODO="${NODO:-node}"
 mkdir -p "$R/longitud" "$R/mundos" "$R/armas" "$T"
@@ -43,13 +43,13 @@ mundos() { printf '%s\n' "$@" | xargs -n 1 -P "$H" bash -c 'bash '$E'/mundo.sh $
 
 dicho "Tanda hasta las $(date -r "$FIN" '+%d-%m %H:%M')"
 for m in a b; do
-  longitud toxicos-gratis $m 6 40 toxicos=2 costeToxico=0
   longitud toxicos $m 6 40 toxicos=2
   longitud base $m 6 40
 done
 informe
-mundos 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13; informe
-mundos 1-2 2-2 3-2 1-3 2-3 3-3 1-4 2-4 3-4 1-5 2-5 3-5; informe
+# En una sola llamada, para que ningún hilo espere al mundo más lento: C2, el del artículo (0-1) y C3.
+mundos 0-2 0-3 0-4 0-5 0-6 0-7 0-8 0-9 0-10 0-11 0-12 0-13 0-1 1-2 2-2 10-2 1-3 2-3 10-3 1-4 2-4 10-4 1-5 2-5 10-5; informe
+for m in a b; do longitud gasto $m 6 40 mantenimiento=1.67; done; informe
 for m in a b; do
   longitud base-120 $m 18 120
   longitud desde-20-120 $m 18 120 longitudCromosoma=20
@@ -57,5 +57,4 @@ for m in a b; do
   informe
 done
 for g in 1 1.5; do armas $g a; armas $g b; informe; done
-mundos 0-1; informe # el del artículo, para volver a clasificarlo
 dicho 'Fin de la tanda'; cat "$R/informe.txt"

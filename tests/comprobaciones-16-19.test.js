@@ -2,14 +2,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tDe, proporcion, diferencia, fisher, convivencia, dosMontones, giro, nivelViablePorFila, clasificar } from '../experimentos/comprobaciones-16-19/calculos.mjs';
+import { tDe, proporcion, diferencia, exacta, convivencia, dosMontones, giro, nivelViablePorFila, clasificar } from '../experimentos/comprobaciones-16-19/calculos.mjs';
 
 const cerca = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} no es ${b}`);
 
 test('comprobaciones: los intervalos dan lo de las tablas', () => {
   cerca(tDe(11), 2.201); cerca(tDe(5), 2.571); cerca(tDe(22, 0.9), 1.717);
   cerca(proporcion(0, 12).max, 0.2646); cerca(proporcion(7, 12).min, 0.2767); cerca(proporcion(3, 10).max, 0.6525);
-  cerca(fisher(5, 12, 0, 12), 0.0373); cerca(fisher(4, 12, 4, 12), 1);
+  cerca(exacta([5, 0], [12, 12]), 0.0373); cerca(exacta([4, 4], [12, 12]), 1); cerca(exacta([4, 0, 4, 0], [12, 4, 4, 4]), 0.009);
   const d = diferencia([1, 2, 3, 4], [2, 4, 6, 8]);
   cerca(d.m, -2.5); cerca(d.min, -6.364);
 });
@@ -26,6 +26,9 @@ test('comprobaciones: dos montones solo si hay un valle de verdad y los dos pesa
   assert.equal(dosMontones([10, 20, 40, 20, 10]), false);
   assert.equal(dosMontones([0, 97, 0, 3, 0]), false);
   assert.equal(dosMontones([0, 0, 0]), false);
+  const presas = [30, 10, 5, 55, 0, 0, 0]; // montones en 0 y en 3: con el corte en 5 los dos quedan del mismo lado
+  assert.equal(dosMontones(presas, 2.5), true);
+  assert.equal(dosMontones(presas, 5), false);
 });
 
 test('comprobaciones: el giro es positivo si las armas siguen a los talones y nulo si no hay orden', () => {
@@ -33,6 +36,10 @@ test('comprobaciones: el giro es positivo si las armas siguen a los talones y nu
   const onda = (fase) => Array.from({ length: n }, (_, t) => [0, 1, 2].map((a) => 1 + 0.3 * Math.cos(w * t - fase - (a * 2 * Math.PI) / 3)));
   assert.ok(giro(onda(Math.PI / 2), onda(0), 36) > 0.5); // el arma, un cuarto de vuelta detrás
   assert.ok(giro(onda(0), onda(Math.PI / 2), 36) < -0.5);
+  // Con ciclos de un año, la ventana de un año no ve nada y la de 60 días sí.
+  const anual = (fase) => Array.from({ length: n }, (_, t) => [0, 1, 2].map((a) => 1 + 0.3 * Math.cos((2 * Math.PI * t) / 35.6 - fase - (a * 2 * Math.PI) / 3)));
+  assert.ok(Math.abs(giro(anual(Math.PI / 2), anual(0), 36)) < 0.05);
+  assert.ok(giro(anual(Math.PI / 2), anual(0), 6) > 0.5);
   let x = 1; const azar = () => { x = (x * 48271) % 2147483647; return x / 2147483647; };
   const ruido = Array.from({ length: n }, () => [0, 1, 2].map(() => 1 + azar()));
   const contraria = ruido.map((v) => v.map((y) => 3 - y)); // muy relacionadas, pero sin orden en el tiempo

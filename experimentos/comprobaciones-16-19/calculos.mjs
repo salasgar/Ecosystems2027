@@ -52,15 +52,6 @@ export const proporcion = (k, n, confianza = 0.95) => {
     max: k === n ? 1 : biseccion((p) => beta(k + 1, n - k, p) - (1 - c), 0, 1),
   };
 };
-/** Prueba exacta de Fisher, dos colas: a de n frente a b de m. */
-export function fisher(a, n, b, m) {
-  const lnC = (x, y) => lnGamma(x + 1) - lnGamma(y + 1) - lnGamma(x - y + 1);
-  const k = a + b, p = (i) => Math.exp(lnC(n, i) + lnC(m, k - i) - lnC(n + m, k));
-  let s = 0;
-  for (let i = Math.max(0, k - m); i <= Math.min(n, k); i++) if (p(i) <= p(a) * (1 + 1e-7)) s += p(i);
-  return Math.min(1, s);
-}
-
 /** Convivencia de las tres formas en un mundo. `serie`: [{a: año, N, c: [cazadores, expuestas, protegidas, …]}]. */
 export function convivencia(serie, corte, desde = 10, muestras = 114) {
   const vale = (x) => x.N > 0 && Math.min(x.c[0], x.c[1], x.c[2]) / x.N >= corte;
@@ -77,11 +68,29 @@ export function convivencia(serie, corte, desde = 10, muestras = 114) {
   return { parte, racha };
 }
 
-/** ¿Tiene un histograma (tramos de un nivel) dos montones separados por un valle? */
-export function dosMontones(h, minimo = 0.05) {
+/**
+ * Prueba exacta de que la proporción es la misma en varios grupos (Fisher para una tabla de 2 columnas).
+ * `k` y `n`: aciertos y tamaño de cada grupo. Suma los repartos de los mismos aciertos no más probables que el visto.
+ */
+export function exacta(k, n) {
+  const lnC = (x, y) => lnGamma(x + 1) - lnGamma(y + 1) - lnGamma(x - y + 1);
+  const K = k.reduce((a, b) => a + b, 0), N = n.reduce((a, b) => a + b, 0), todos = lnC(N, K);
+  const visto = k.reduce((a, x, g) => a + lnC(n[g], x), 0) - todos;
+  let s = 0;
+  const seguir = (g, quedan, ln) => {
+    if (g === n.length) { if (quedan === 0 && ln - todos <= visto + 1e-7) s += Math.exp(ln - todos); return; }
+    for (let x = 0; x <= Math.min(n[g], quedan); x++) seguir(g + 1, quedan - x, ln + lnC(n[g], x));
+  };
+  seguir(0, K, 0);
+  return Math.min(1, s);
+}
+
+/** ¿Tiene un histograma (tramos de un nivel) dos montones separados por un valle? Con `corte`, el valle tiene que caer a un nivel de él o menos. */
+export function dosMontones(h, corte = null, minimo = 0.05) {
   const total = h.reduce((a, b) => a + b, 0);
   if (!(total > 0)) return false;
   for (let v = 1; v < h.length - 1; v++) {
+    if (corte !== null && Math.abs(v + 0.5 - corte) > 1) continue;
     const izq = h.slice(0, v), der = h.slice(v + 1);
     const bajo = Math.min(Math.max(...izq), Math.max(...der));
     const parte = Math.min(izq.reduce((a, b) => a + b, 0), der.reduce((a, b) => a + b, 0)) / total;
