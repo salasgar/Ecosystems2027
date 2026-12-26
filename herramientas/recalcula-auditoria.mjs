@@ -81,6 +81,7 @@ const titulo = (t) => di(`\n## ${t}\n`);
 const S6 = [1, 2, 3, 4, 5, 6];
 
 di('Recálculo de cifras tras las auditorías del 26-12-2026 (herramientas/recalcula-auditoria.mjs). No simula: lee experimentos/.');
+di('Aquí están solo las cifras que se rehacen con este guion. Otras de las corregidas ese día vienen de los guiones de los auditores (los\nintervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el hallazgo 19) y no salen aquí.');
 di('± = error típico entre semillas (con n − 1); [ ] = intervalo de confianza del 95 %.');
 
 // ================= Experimentos 2 y 3 =================
@@ -183,6 +184,40 @@ titulo('Experimento 8 · muertes por depredación (%): media de los cocientes de
     const q = depredacion(porSemilla(csv(`${dir8}capacidades-L${l}.csv`)).get(s), a, b);
     return `${l} letras, semilla ${s}, años ${a}-${b}: ${f(q.cocientes, 0)}→${f(q.totales, 0)}`;
   }).join(' · '));
+}
+// Tipos de ataque: los CSV guardan una muestra de cada 20 (veinte días de cada cuatrocientos), así que los totales no se pueden
+// rehacer. Lo más parecido es pesar el cociente de cada muestra por los nacimientos de sus días, que con el tablero lleno son casi las muertes.
+titulo('Experimento 8 · varios tipos de ataque (hallazgos 8.26 a 8.30), años 50-100: ESTIMACIÓN con una muestra de cada 20');
+{
+  const dt = `${dir8}tipos/`, nulo = (x) => (x === null || x === undefined ? NaN : x);
+  const serie = (n) => {
+    const S = porSemilla(csv(`${dt}${n}.csv`)), json = JSON.parse(texto(`${dt}${n}.json`)).porSemilla, r = [];
+    for (const q of json) {
+      const v = tramo(S.get(q.semilla) ?? [], 50, 100).filter((x) => x.organismos > 0 && Number.isFinite(x.muertes_depredacion));
+      if (!v.length) continue;
+      const w = v.reduce((a, x) => a + x.nacimientos_por_dia, 0);
+      r.push({ s: q.semilla, pub: 100 * nulo(q.fraccionDepredacion), sin: 100 * media(v.map((x) => x.muertes_depredacion)), con: 100 * v.reduce((a, x) => a + x.nacimientos_por_dia * x.muertes_depredacion, 0) / w });
+    }
+    return r;
+  };
+  for (const L of [150, 300]) {
+    const p = [], por = {};
+    for (const t of ['t1', 't2', 't3', 't4', 't4-mejor']) {
+      const r = por[t] = serie(`L${L}-${t}`);
+      if (t !== 't4-mejor') for (const x of r) p.push([Number(t[1]), x.con]);
+      di(`${L} letras, ${t} (${r.length} semillas): publicado, media de cocientes ${pm(una(r.map((x) => x.pub)), 1)} · la misma con las muestras guardadas ${pm(una(r.map((x) => x.sin)), 1)} · pesada por nacimientos ${pm(una(r.map((x) => x.con)), 1)}   por semilla: ${r.map((x) => `${x.s}: ${f(x.pub, 0)}→${f(x.con, 0)}`).join(' · ')}`);
+    }
+    const mx = media(p.map((x) => x[0])), my = media(p.map((x) => x[1])), sxx = p.reduce((a, [x]) => a + (x - mx) ** 2, 0), b = p.reduce((a, [x, y]) => a + (x - mx) * (y - my), 0) / sxx;
+    const e = Math.sqrt(p.reduce((a, [x, y]) => a + (y - my - b * (x - mx)) ** 2, 0) / (p.length - 2) / sxx);
+    di(`   por cada tipo más: ${f(b, 1)} ± ${f(e, 1)} puntos · «mejor» − «azar», con 4 tipos: ${con(welch(por['t4-mejor'].map((x) => x.con), por.t4.map((x) => x.con)), 1)}`);
+  }
+}
+titulo('Experimento 8 · cuánto sube la reproducción al quitar el ataque y la defensa, años 20-40 (8.10 y 8.14)');
+{
+  const rep = (n) => [...porSemilla(csv(`${dir8}${n}.csv`)).values()].map((v) => tramo(v, 20, 40)).filter((v) => v.length).map((v) => media(v.map((x) => x.nivel_reproduccion)));
+  const q = [51, 150].map((l) => welch(rep(`capacidades-sin-ataque-L${l}`), rep(`capacidades-L${l}`)));
+  [51, 150].forEach((l, i) => di(`${l} letras, sin ataque ni defensa − con ellos: ${con(q[i], 1)}`));
+  di(`subida con 51 letras − subida con 150 (cuatro grupos independientes): ${f(q[0].m - q[1].m, 1)} ± ${f(Math.hypot(q[0].e, q[1].e), 1)}`);
 }
 titulo('Experimento 8 · reproducción y códigos por semilla, años 20-40 (hallazgos 8.11, 8.12 y 8.15)');
 for (const l of [34, 51, 68, 102, 150, 300]) {

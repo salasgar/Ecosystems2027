@@ -1,4 +1,6 @@
 Recálculo de cifras tras las auditorías del 26-12-2026 (herramientas/recalcula-auditoria.mjs). No simula: lee experimentos/.
+Aquí están solo las cifras que se rehacen con este guion. Otras de las corregidas ese día vienen de los guiones de los auditores (los
+intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el hallazgo 19) y no salen aquí.
 ± = error típico entre semillas (con n − 1); [ ] = intervalo de confianza del 95 %.
 
 ## Experimento 2 · hallazgo 9: puntos que pierden los errantes en cada década (6 semillas)
@@ -65,6 +67,27 @@ parentesco-l4-hered, años 10-20 (6 semillas): 7,3 ± 1,7 → 12,9 ± 4,2   por 
    l4, fijo − sin: 4,6 ± 19,6 [−39,1; 48,4], 0,2 veces su error típico
    l4, heredable − sin: −4,2 ± 13,2 [−36,4; 28,0], −0,3 veces su error típico
 rachas largas: 34 letras, semilla 4, años 7-18: 93→97 · 51 letras, semilla 1, años 13-38: 97→98 · 68 letras, semilla 2, años 9-40: 86→93
+
+## Experimento 8 · varios tipos de ataque (hallazgos 8.26 a 8.30), años 50-100: ESTIMACIÓN con una muestra de cada 20
+
+150 letras, t1 (6 semillas): publicado, media de cocientes 5,4 ± 0,3 · la misma con las muestras guardadas 5,4 ± 0,3 · pesada por nacimientos 5,6 ± 0,3   por semilla: 1: 4→4 · 2: 5→5 · 3: 6→6 · 4: 5→7 · 5: 6→6 · 6: 6→5
+150 letras, t2 (6 semillas): publicado, media de cocientes 12,7 ± 0,3 · la misma con las muestras guardadas 12,6 ± 0,8 · pesada por nacimientos 17,2 ± 1,5   por semilla: 1: 12→15 · 2: 11→17 · 3: 13→17 · 4: 13→13 · 5: 13→16 · 6: 14→24
+150 letras, t3 (6 semillas): publicado, media de cocientes 19,3 ± 1,9 · la misma con las muestras guardadas 19,6 ± 2,0 · pesada por nacimientos 27,2 ± 3,8   por semilla: 1: 16→15 · 2: 16→27 · 3: 20→26 · 4: 17→27 · 5: 28→44 · 6: 19→24
+150 letras, t4 (5 semillas): publicado, media de cocientes 30,9 ± 3,2 · la misma con las muestras guardadas 30,6 ± 3,0 · pesada por nacimientos 45,8 ± 4,7   por semilla: 1: 40→57 · 2: 29→40 · 3: 36→57 · 4: 21→35 · 5: 29→41
+150 letras, t4-mejor (6 semillas): publicado, media de cocientes 29,4 ± 2,8 · la misma con las muestras guardadas 29,6 ± 3,2 · pesada por nacimientos 42,6 ± 5,5   por semilla: 1: 29→43 · 2: 34→59 · 3: 40→59 · 4: 23→29 · 5: 23→29 · 6: 27→36
+   por cada tipo más: 12,9 ± 1,3 puntos · «mejor» − «azar», con 4 tipos: −3,2 ± 7,3 [−19,6; 13,2]
+300 letras, t1 (6 semillas): publicado, media de cocientes 5,9 ± 0,4 · la misma con las muestras guardadas 5,9 ± 0,2 · pesada por nacimientos 7,1 ± 0,6   por semilla: 1: 4→6 · 2: 6→6 · 3: 6→10 · 4: 7→6 · 5: 6→7 · 6: 7→8
+300 letras, t2 (6 semillas): publicado, media de cocientes 11,8 ± 0,6 · la misma con las muestras guardadas 12,5 ± 1,1 · pesada por nacimientos 17,2 ± 2,4   por semilla: 1: 12→13 · 2: 11→13 · 3: 13→26 · 4: 10→11 · 5: 12→20 · 6: 13→21
+300 letras, t3 (6 semillas): publicado, media de cocientes 19,6 ± 0,8 · la misma con las muestras guardadas 20,3 ± 1,1 · pesada por nacimientos 30,4 ± 2,5   por semilla: 1: 19→28 · 2: 19→27 · 3: 16→23 · 4: 21→39 · 5: 21→30 · 6: 21→36
+300 letras, t4 (4 semillas): publicado, media de cocientes 24,8 ± 1,0 · la misma con las muestras guardadas 24,2 ± 0,8 · pesada por nacimientos 36,2 ± 1,8   por semilla: 1: 27→34 · 2: 25→37 · 4: 23→33 · 6: 24→41
+300 letras, t4-mejor (6 semillas): publicado, media de cocientes 29,8 ± 1,5 · la misma con las muestras guardadas 29,3 ± 2,1 · pesada por nacimientos 40,3 ± 2,7   por semilla: 1: 28→39 · 2: 30→45 · 3: 32→37 · 4: 35→47 · 5: 24→29 · 6: 29→44
+   por cada tipo más: 10,3 ± 1,0 puntos · «mejor» − «azar», con 4 tipos: 4,1 ± 3,2 [−3,4; 11,5]
+
+## Experimento 8 · cuánto sube la reproducción al quitar el ataque y la defensa, años 20-40 (8.10 y 8.14)
+
+51 letras, sin ataque ni defensa − con ellos: 5,6 ± 1,2 [2,8; 8,4]
+150 letras, sin ataque ni defensa − con ellos: 2,0 ± 1,0 [−0,2; 4,2]
+subida con 51 letras − subida con 150 (cuatro grupos independientes): 3,6 ± 1,5
 
 ## Experimento 8 · reproducción y códigos por semilla, años 20-40 (hallazgos 8.11, 8.12 y 8.15)
 
