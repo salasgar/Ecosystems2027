@@ -2,10 +2,14 @@
 // un mundo de juguete.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recuento, perfil } from '../herramientas/especies.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { recuento, perfil, programa } from '../herramientas/especies.mjs';
 import { ERRANTE, CON_RUMBO, HEREDERO } from '../js/motor/mundo.js';
 import { mundoMudo, genes, colocar } from './ayudas.js';
-import { cerca } from './herramientas-ayudas.js';
+import { salidaDe, carpetaTemporal, cerca, leerCsv } from './herramientas-ayudas.js';
+
+const carpeta = carpetaTemporal();
 
 function juguete() {
   const m = mundoMudo({ columnas: 16, filas: 16 });
@@ -46,4 +50,17 @@ test('perfil: franjas de latitud de norte a sur', () => {
   assert.deepEqual(p[0].slice(0, 3), [2, 0, 0]);
   assert.deepEqual(p[4].slice(0, 3), [0, 3, 0]);
   assert.deepEqual(p[7].slice(0, 3), [0, 0, 2]);
+});
+
+test('CSV: tantas columnas en cada fila como nombres en la cabecera', { todo: 'auditoría (encargo): 27 nombres para 33 columnas' }, async () => {
+  const csv = join(carpeta, 'e.csv');
+  const base = new URL('../experimentos/02-dos-especies/parametros.json', import.meta.url).pathname;
+  await salidaDe(() => programa(['--parametros', base, 'columnas=16', 'filas=16', '--semillas', '1', '--anios', '0', '--hilos', '1', '--salida', csv]));
+  const { cabecera, filas } = leerCsv(readFileSync(csv, 'utf8'));
+  assert.equal(filas.length, 1);
+  assert.equal(filas[0].length, cabecera.length);
+  // Cada columna, con su nombre: a la siembra no hay nadie por tramos ni con giro, y sí errantes.
+  const de = (nombre) => filas[0][cabecera.indexOf(nombre)];
+  assert.equal(de('n_porTramos'), '0');
+  assert.ok(Number(de('vel_conRumbo').replace(',', '.')) > 0, `vel_conRumbo = ${de('vel_conRumbo')}`);
 });
