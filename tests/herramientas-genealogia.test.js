@@ -143,3 +143,8 @@ test('genealogia-cromosoma guarda los niveles con precisión de sobra para compa
   assert.ok(con > 20, `organismos con algún nivel: ${con}`);
   assert.ok(peor <= 0.005 + 1e-9, `error máximo ${peor}`);
 });
+
+test('genealogia-cromosoma no acepta una longitud que cambia: guardaría los cromosomas descolocados', { todo: 'auditoría 11: supone longitud fija y no avisa' }, async () => {
+  const dir = join(carpeta, 'largo');
+  await assert.rejects(salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA, 'mutacionLongitud=0.001', 'longitudMaxima=200'])), /longitud/);
+});
