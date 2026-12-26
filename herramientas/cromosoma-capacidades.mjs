@@ -142,6 +142,7 @@ export function medir(mundo, azar, caps) {
   let cazadores = 0;
   let plantas = 0;
   let mixtos = 0;
+  let nada = 0; // ni la luz le cubre gastos ni tiene ataque
   let sumaNiveles = 0;
   let sumaUmbral = 0;
   // Varios tipos de ataque: cuántos ataques y cuántas defensas lleva cada organismo.
@@ -180,6 +181,7 @@ export function medir(mundo, azar, caps) {
     if (cubre && ataca) mixtos++;
     else if (cubre) plantas++;
     else if (ataca) cazadores++;
+    else nada++;
     if (porZona !== null) {
       const fila = mundo.fila[i];
       const col = mundo.col[i];
@@ -294,7 +296,7 @@ export function medir(mundo, azar, caps) {
     tiposPresentes: N > 0 ? presentes : NaN,
     tiposEfectivos: N > 0 ? 1 / simpson : NaN,
     conviven: N > 0 ? (conviven >= 2 ? 1 : 0) : NaN,
-    cazadores: porN(cazadores), plantas: porN(plantas), mixtos: porN(mixtos),
+    cazadores: porN(cazadores), plantas: porN(plantas), mixtos: porN(mixtos), nada: porN(nada),
     fundadores: fundadores.size,
     distancia,
     tipos: [...tipos].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, TIPOS_FINALES).map(([t, k]) => [t, k / N]),
@@ -435,6 +437,7 @@ export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, 
     ['plantas', (m) => m.plantas],
     ['mixtos', (m) => m.mixtos],
     ['cazadores', (m) => m.cazadores],
+    ['nada', (m) => m.nada],
     ['fraccionDepredacion', del('depredacion'), del('muertes')],
     ['brote', (m) => m.brote],
     ['fraccionPresas', del('ingresoPresas'), del('ingresos')],
@@ -630,7 +633,7 @@ export async function programa(argumentos) {
     + funcionales.map((c) => `${LETRA[c]} ${NOMBRES[c]}`).join(', ') + '.');
   lineas.push(`«tipos»: los que son al menos el ${100 * TIPO_PRESENTE} % de la población. «n.º ef.»: 1 / Σ fracción². «conviven»: parte de las muestras`
     + ` con dos tipos o más de al menos el ${100 * TIPO_CONVIVE} % cada uno.`);
-  lineas.push('«cazadores»: organismos con ataque a los que la luz no les cubre gastos. «mixtos»: con ataque y con luz bastante. «plantas»: con luz bastante y sin ataque.');
+  lineas.push('«cazadores»: organismos con ataque a los que la luz no les cubre gastos. «mixtos»: con ataque y con luz bastante. «plantas»: con luz bastante y sin ataque. «ni luz bastante ni ataque»: el resto.');
   lineas.push('Las partes de muertes, de energía, de peleas y el tóxico por ciclo de un periodo son totales del periodo entre totales, no medias de las muestras.');
   lineas.push(`«muertes dep.»: parte de las muertes que son por depredación. «brotes»: parte de las muestras en que pasan del ${100 * BROTE} %. «energía presas»: parte de la energía ingresada que viene de comerse a otro.`);
   lineas.push('');
@@ -659,7 +662,7 @@ export async function programa(argumentos) {
   const extinguidas = semillas.filter((s) => finales.get(s).extincion !== null).length;
   lineas.push(`  acaban el arranque: ${encendidas} de ${semillas.length} · se extinguen después: ${extinguidas}`);
   lineas.push(`  organismos ${conMargen('N')} · tipos ${conMargen('tiposPresentes')} · n.º efectivo de tipos ${conMargen('tiposEfectivos')} · conviven ${conMargen('conviven', true)}`);
-  lineas.push(`  plantas ${conMargen('plantas', true)} · mixtos ${conMargen('mixtos', true)} · cazadores ${conMargen('cazadores', true)}`
+  lineas.push(`  plantas ${conMargen('plantas', true)} · mixtos ${conMargen('mixtos', true)} · cazadores ${conMargen('cazadores', true)} · ni luz bastante ni ataque ${conMargen('nada', true)}`
     + ` · muertes por depredación ${conMargen('fraccionDepredacion', true)} · brotes ${conMargen('brote', true)} · energía de presas ${conMargen('fraccionPresas', true)}`);
   lineas.push('  nivel medio: ' + caps.map((c) => `${NOMBRES[c]} ${conMargen(`nivel.${c}`)}`).join(' · '));
   lineas.push('  tienen el código: ' + caps.map((c) => `${NOMBRES[c]} ${conMargen(`con.${c}`, true)}`).join(' · '));
