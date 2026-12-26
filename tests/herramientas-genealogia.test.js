@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { programa as analizar } from '../herramientas/analizar-genealogia.mjs';
 import { programa as genealogia } from '../herramientas/genealogia-cromosoma.mjs';
+import { umbralesPorFila } from '../herramientas/viable.mjs';
 import { crearMundo } from '../js/motor/mundo.js';
 import { salidaDe, carpetaTemporal, cerca } from './herramientas-ayudas.js';
 
@@ -96,10 +97,24 @@ test('genealogia-cromosoma: escribe una ficha por muestra y archivos del tamaño
   assert.equal(readFileSync(join(dir, 'cromosomas.bin')).length, 150 * total);
 });
 
-test('con luz por latitud, «vive de la luz» se decide con la luz de su fila', { todo: 'auditoría 4: se usa el umbral de luz uniforme para todo el tablero' }, async () => {
+test('con luz por latitud, «vive de la luz» se decide con la luz de su fila', async () => {
   // Fotosíntesis 10 y ataque: en el ecuador cubre gastos; en la fila polar, no.
   const muestra = [org(10, 5, 0, -1, 0), org(10, 5, 0, -1, 8)];
   const d = await analiza(escribir('latitud', [muestra, muestra.map((o, i) => ({ ...o, padre: i }))], { modoLuz: 'elevacion' }));
   // cazadores, expuestas, protegidas, ni luz ni ataque, sin decidir
   assert.deepEqual(d.serie[1].c, [1, 0, 0, 0, 1]);
+});
+
+test('umbralesPorFila: uniforme, el de siempre; por latitud, lo que da la auditoría del mundo de las 03:32', () => {
+  // Los parámetros de ese mundo: eje inclinado 8°, gasto 1,01, luz 25.
+  const p = crearMundo({ ...BASE, filas: 180, inclinacion: 8, ganancia: 25, costeCapacidad: 2e-5 }, 1).p;
+  const uniforme = umbralesPorFila(p, 500);
+  cerca(uniforme[0], 1.131, 0.001);
+  assert.ok(uniforme.every((u) => u === uniforme[0]));
+  const u = umbralesPorFila({ ...p, modoLuz: 'elevacion' }, 500);
+  // Umbral uniforme 1,13 → ecuador 1,14 · 45° 1,59 · 60° 2,20 (cocientes).
+  const en = (lat) => (u[90 - lat - 1] + u[90 - lat]) / 2 / uniforme[0];
+  cerca(en(0), 1.14 / 1.13, 0.01);
+  cerca(en(45), 1.59 / 1.13, 0.01);
+  cerca(en(60), 2.20 / 1.13, 0.025); // la auditoría miró la fila de su tablero más cercana a 60°
 });

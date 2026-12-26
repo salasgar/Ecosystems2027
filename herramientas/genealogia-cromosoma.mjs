@@ -20,7 +20,8 @@ import { openSync, writeSync, closeSync, writeFileSync, mkdirSync } from 'node:f
 import { join } from 'node:path';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
-import { nivelesDe, nivelViable, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
+import { nivelesDe, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
+import { umbralesPorFila } from './viable.mjs';
 import { leerArgumentos } from './argumentos.mjs';
 import { esPrograma } from './programa.mjs';
 
@@ -45,12 +46,12 @@ mundo.rastro = new Int32Array(mundo.capacidad).fill(-1);
 // Quién se come a quién, acumulado desde el principio. Atacante: 0, sin el código de la
 // fotosíntesis; 1, con él pero sin cubrir gastos; 2, cubre gastos con la luz. Por cada
 // uno, presas y energía ganada, y presas según la parte entera de su nivel de defensa.
-const viable = nivelViable(p, p.capacidadInicialMax);
+const umbralFila = umbralesPorFila(p, p.capacidadInicialMax); // con luz por latitud, cada fila el suyo
 const caza = { presas: [0, 0, 0], energia: [0, 0, 0], defensa: [0, 1, 2].map(() => Array(15).fill(0)) };
 mundo.alMorir = (j, t, a, b, comido, i, gana) => {
   if (comido !== true) return;
   const f = mundo.fotosintesis[i] / CIFRA_POR_NIVEL;
-  const k = f === 0 ? 0 : f <= viable ? 1 : 2;
+  const k = f === 0 ? 0 : f <= umbralFila[mundo.fila[i]] ? 1 : 2;
   caza.presas[k]++;
   caza.energia[k] += gana;
   caza.defensa[k][Math.floor(mundo.defensa[j] / CIFRA_POR_NIVEL + 1e-9)]++;
