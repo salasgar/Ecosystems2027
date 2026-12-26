@@ -265,6 +265,22 @@ simular.
   población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
   Juan Luis decidió el 2026-12-26 dejar la regla como está.
 
+## Experimento 18: callejones evolutivos en el cromosoma
+
+Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
+Falta una de las tablas de código.
+
+- **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
+  7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
+- **18.2. Con la tabla de la nota, el callejón no se abrió en 1 400 años de linaje:** 0 salidas de 20, menos de un 0,21 % por año.
+- **18.3. Que las copias se sumen abre la salida, si el solape es fuerte.** A 10 letras salen los 10 linajes en menos de siete
+  años; a 12, ninguno de 6 en 40 años.
+- **18.4. El solape solo estorba si su techo está por debajo de donde llegaría el gen libre.** A 14 letras no se nota.
+- **18.5. Con otra tabla de código el callejón tiene puerta.** Sale 1 linaje de 4 y otros 2 van de camino, después de echar a
+  perder la reproducción.
+- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas,** y casi siempre el gen que se queda corto es la
+  reproducción.
+
 ## Experimento 19: la longitud del cromosoma
 
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
@@ -332,5 +348,7 @@ ecosistema. Sin revisar por Juan Luis.
   está medido.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
+- **En el experimento 18, ¿qué decide si un callejón tiene puerta?** Con la tabla de la nota no salió nadie; con la 2, sí. Puede
+  ser lo a menudo que aparece el código por azar; no está comprobado.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.

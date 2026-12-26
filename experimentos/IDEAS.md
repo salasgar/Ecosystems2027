@@ -61,7 +61,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), preparado y sin ejecutar: en el cromosoma del 8, dos genes pegados se estorban.
+**12. Callejones evolutivos sin salida.** Hecho, el [experimento 18](18-callejones/EXPERIMENTO.md): en el cromosoma del 8, un gen pegado a otro se queda corto, y que las copias se sumen le abre la salida (hallazgos 18.1 a 18.6).
 
 - Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
@@ -223,7 +223,7 @@ los dos casos se compara a otro organismo con un modelo heredado, con una tolera
 
 ### 🔧 Callejones evolutivos sin salida
 
-Es el [experimento 18](18-callejones/EXPERIMENTO.md), preparado y sin ejecutar. Compara la regla de hoy con
+Es el [experimento 18](18-callejones/EXPERIMENTO.md), hecho el 2026-12-26. Compara la regla de hoy con
 que las copias se sumen; copiar trozos y recombinar quedan para después.
 
 **Característica:** 12. La idea general está en
@@ -344,7 +344,8 @@ los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no
 
 #### 🔧 d) Que las copias de un gen se sumen
 
-Está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md).
+Hecha: está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md). Con los genes a 10
+letras, salen del callejón los 10 linajes de 10; a 12 letras, ninguno de 6 en 40 años.
 
 > En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
 > sume (como pasa a veces en la vida real cuando se duplica un gen).

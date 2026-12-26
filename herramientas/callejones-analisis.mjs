@@ -215,6 +215,7 @@ function historia(bloque, nombre) {
   const w = 720, h = 330, ancho = reglas.length === 2 ? 290 : 606, arriba = 62, abajo = 46;
   const y = (v) => h - abajo - ((v - 6) / 8) * (h - arriba - abajo);
   let s = texto(10, 20, 'Nivel medio de fotosíntesis con los años (una línea fina por semilla)', 'start', 'titulo');
+  const paso = Math.ceil(b.serie('libre', reglas[0], b.semillas[0]).length / 150); // unos 150 puntos por línea
   reglas.forEach((r, k) => {
     const x0 = 36 + k * (ancho + 26);
     const x = (v) => x0 + (v / b.anios) * ancho;
@@ -222,7 +223,7 @@ function historia(bloque, nombre) {
     for (let v = 6; v <= 14; v += 2) s += `<line x1="${x0}" x2="${x0 + ancho}" y1="${r1(y(v))}" y2="${r1(y(v))}" class="rejilla"/>${k === 0 ? texto(x0 - 6, y(v) + 4, v, 'end', 'suave') : ''}`;
     for (let v = 0; v <= b.anios; v += b.anios / 4) s += texto(x(v), h - abajo + 16, v, 'middle', 'suave');
     s += texto(x0 + ancho / 2, h - 10, 'años', 'middle', 'suave');
-    const camino = (q) => q.map(([a, v], i) => `${i ? 'L' : 'M'}${r1(x(a))},${r1(y(v))}`).join('');
+    const camino = (q) => q.filter((_, i) => i % paso === 0 || i === q.length - 1).map(([a, v], i) => `${i ? 'L' : 'M'}${r1(x(a))},${r1(y(v))}`).join('');
     for (const his of ['libre', 'pegado']) {
       const lineas = b.semillas.map((sem) => b.serie(his, r, sem).filter((m) => m.N > 0).map((m) => [m['año'], m.F]));
       for (const l of lineas) s += `<path d="${camino(l)}" class="fina ${his}"/>`;
@@ -271,4 +272,21 @@ if (bloques.d10 && bloques.d12 && bloques.d14) {
   });
   s += `<rect x="90" y="124" width="11" height="11" class="flibre"/>${texto(106, 134, 'fotosíntesis (10 letras de 17)')}<rect x="300" y="124" width="11" height="11" class="fpegado"/>${texto(316, 134, 'reproducción (entera)')}<rect x="470" y="124" width="11" height="11" fill="none" stroke-dasharray="3 3" class="libre"/>${texto(486, 134, 'sitio para las 7 que faltan')}`;
   guardar('partidas', w, h, 'Cromosomas de partida: en el pegado, la reproducción ocupa el sitio de las siete letras que le faltan a la fotosíntesis; en el libre está lejos', s);
+}
+
+// 4. El linaje que salió con la tabla 2 (visto después de mirar los datos): los dos niveles, año a año.
+if (bloques['tabla-2']) {
+  const b = bloques['tabla-2']; const serie = b.serie('pegado', 'mejor', 2).filter((m) => m.N > 0);
+  const w = 720, h = 310, izq = 40, der = 110, arriba = 44, abajo = 46;
+  const x = (v) => izq + (v / b.anios) * (w - izq - der), y = (v) => h - abajo - ((v - 6) / 8) * (h - arriba - abajo);
+  let s = texto(10, 20, 'Un linaje pegado que sale: niveles medios con los años (otra tabla de código, semilla 2)', 'start', 'titulo');
+  for (let v = 6; v <= 14; v += 2) s += `<line x1="${izq}" x2="${w - der}" y1="${r1(y(v))}" y2="${r1(y(v))}" class="rejilla"/>${texto(izq - 6, y(v) + 4, v, 'end', 'suave')}`;
+  for (let v = 0; v <= b.anios; v += 10) s += texto(x(v), h - abajo + 16, v, 'middle', 'suave');
+  const cambio = serie.find((m) => m.separacion >= LARGO && b.L - m.separacion >= LARGO && m.conEsaSeparacion > 0.5);
+  s += `<line x1="${r1(x(cambio['año']))}" x2="${r1(x(cambio['año']))}" y1="${arriba}" y2="${h - abajo}" class="error" stroke-dasharray="4 3"/>${texto(x(cambio['año']) + 6, arriba + 12, 'más de la mitad tiene ya', 'start', 'suave')}${texto(x(cambio['año']) + 6, arriba + 27, 'la fotosíntesis en otro sitio', 'start', 'suave')}`;
+  for (const [campo, clase, nombre] of [['F', 'libre', 'fotosíntesis'], ['R', 'pegado', 'reproducción']]) {
+    s += `<path d="${serie.map((m, i) => `${i ? 'L' : 'M'}${r1(x(m['año']))},${r1(y(m[campo]))}`).join('')}" class="linea ${clase}"/>${texto(w - der + 6, y(serie.at(-1)[campo]) + 4, nombre)}`;
+  }
+  s += texto((izq + w - der) / 2, h - 10, 'años', 'middle', 'suave');
+  guardar('salida-tabla-2', w, h, 'Niveles de fotosíntesis y de reproducción del linaje que sale del callejón: la reproducción baja de 14 a 7, el gen de la fotosíntesis aparece en otro sitio y la reproducción se recupera', s);
 }
