@@ -244,9 +244,12 @@ test('recursos, análisis: cada veredicto sale cuando toca, y sin ocho semillas 
   assert.equal(juzgar(ocho(() => ({ testigo: TRES }))).veredicto, 'no concluyente', 'si el testigo también se parte, no vale');
   assert.equal(juzgar(ocho(() => ({})).slice(0, 7)).veredicto, 'sin datos');
   assert.equal(juzgar(ocho(() => ({})), 12).veredicto, 'sin datos', 'faltan semillas de las previstas');
-  assert.match(haceFalta(estable, uno, uno), /^hace falta/);
-  assert.equal(haceFalta(estable, estable, uno), 'no hace falta');
-  assert.equal(haceFalta(estable, mitad, uno), 'no concluyente');
-  assert.match(haceFalta(uno, uno, uno), /^no se puede decir/);
-  assert.match(haceFalta(estable, uno, estable), /control neutro/);
+  assert.match(haceFalta(estable, [uno], uno), /^hace falta/);
+  assert.equal(haceFalta(estable, [estable], uno), 'no hace falta');
+  assert.match(haceFalta(estable, [mitad, uno], uno), /^hace falta/);
+  assert.match(haceFalta(estable, [estable, uno], uno), /se contradicen/);
+  assert.equal(haceFalta(estable, [undefined], uno), 'sin datos');
+  assert.equal(haceFalta(estable, [mitad], uno), 'no concluyente');
+  assert.match(haceFalta(uno, [uno], uno), /^no se puede decir/);
+  assert.match(haceFalta(estable, [uno], estable), /control neutro/);
 });

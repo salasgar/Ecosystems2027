@@ -45,7 +45,7 @@ ventaja y no habría nada que probar.
 
 ## Pilotos
 
-Semilla 901, una por caso, de 4 a 10 años. **No cuentan como resultado.** Las cifras están en [pilotos/simulaciones.csv](pilotos/simulaciones.csv).
+Semilla 901, una por caso, de 4 a 8 años. **No cuentan como resultado.** Las cifras están en [pilotos/simulaciones.csv](pilotos/simulaciones.csv) (`r3` es comer a 3 casillas y `r1`, a 1).
 
 - Con s = 1,5 y comiendo a 3 casillas, la población se parte en tres especialistas de un tercio cada uno antes del año 1,5. Si a uno se le
   deja en el 8 %, vuelve al 33 % en un cuarto de año.
@@ -54,6 +54,7 @@ Semilla 901, una por caso, de 4 a 10 años. **No cuentan como resultado.** Las c
 - Con s = 1 y 1,1, un solo grupo de generalistas. Con 1,17, un solo grupo ancho. Con 1,25, tres grupos desde el año 2.
 - Con diez veces más de todo, o sin agotamiento y con las existencias en 20, sobra comida: todos están casi llenos y las aptitudes se
   dispersan casi como el testigo.
+- Sin agotamiento y con las existencias fijas en 8 salen tres especialistas en medio año, pero desiguales, y van desapareciendo.
 - Con s = 3 y comiendo a 1 casilla, los generalistas del principio se mueren de hambre en medio año. Por eso no se pasa de 2,25.
 
 Las predicciones de abajo están escritas **después** de ver estos pilotos y **antes** de la tanda. Para `completo`, `sin-coste`, `abundante` y `neutro`,
@@ -61,13 +62,14 @@ por tanto, no tienen mucho mérito: la tanda dice si se repiten con ocho semilla
 
 ## Series
 
-Tablero de 64 × 32, tres recursos, semillas 1 a 8 en todas (ninguna se ha usado en pilotos). El plan está en [series.json](series.json), en orden de importancia: si la
+Tablero de 64 × 32, tres recursos, ocho semillas por serie: 1 a 8, y 11 a 18 en las dos series de 2 años (ninguna se ha usado en pilotos). El plan está en [series.json](series.json), en orden de importancia: si la
 tanda se queda sin tiempo, falta lo último.
 
 | Serie | Qué cambia | Años |
 |---|---|---|
 | **`completo`** | los tres ingredientes | 24 |
 | `sin-agotar` | comer no baja las existencias, que están siempre en 8 | 24 |
+| `sin-agotar-2`, `completo-2` | como las dos anteriores, y se acaban en el año 2 | 2 |
 | `sin-coste` | s = 1 | 24 |
 | `abundante` | reposición y tope por 10 | 24 |
 | `neutro` | control: las aptitudes no sirven para nada | 24 |
@@ -75,12 +77,15 @@ tanda se queda sin tiempo, falta lo último.
 | `desde-uno`, `sin-agotar-desde-uno` | todos empiezan especializados en el mismo recurso | 16 |
 | `s1.1`, `s1.25`, `s1.2`, `s2` | otros costes | 16 |
 | `radio1-s2`, `radio1-s2.25` | se come a 1 casilla, con otros costes | 16 |
-| `medio` | reposición y tope por 2 | 16 |
-| `solo-escasez`, `solo-coste`, `solo-agotamiento`, `nada` | se quitan dos ingredientes, o los tres | 16 |
+| `medio` | reposición y tope por 2 | 12 |
+| `solo-escasez`, `solo-coste`, `solo-agotamiento`, `nada` | se quitan dos ingredientes, o los tres | 12 |
 
 **Por qué `sin-agotar` está en 8 y no en 20.** Con agotamiento, las existencias se quedan cerca de 6. Sin agotamiento y con el tope de 20 habría tres veces
 más comida, y se estarían quitando dos ingredientes a la vez. Con 6 justos los generalistas del principio no llegarían a mantenerse
 (comerían 0,87 por ciclo y gastan 1,01); con 8 comen 1,15.
+
+**Por qué hay dos series de 2 años.** En el piloto sin agotamiento también salieron tres especialistas enseguida, y el azar los fue borrando: 61, 27 y 11 % en el
+año 0,5, y 93 y 7 % en el año 4. A los 24 años puede no quedar ningún segundo grupo que enrarecer, y no se podría mirar si vuelve. En el año 2 todavía hay varios (66, 20 y 14 % en el piloto).
 
 La misma semilla en dos series **no** da mundos emparejados: se comparan como muestras independientes.
 
@@ -92,18 +97,18 @@ Las cuentas están en `herramientas/recursos-analisis.mjs` y `herramientas/recur
 unidad que habría que cambiar de recurso. Dos organismos van juntos si hay entre ellos una cadena de organismos con pasos de 0,1 o menos,
 contando solo los que tienen cerca al menos el 2 % de la población. Así, unos pocos mutantes a medio camino no juntan dos grupos. No se dice de antemano cuántos ni dónde.
 
-1. **Presencia.** Una simulación pasa si tiene **dos grupos o más del 10 %** en el 90 % de las muestras de la segunda mitad (unas 640 generaciones en las
-   series de 24 años y 420 en las de 16). La serie da **sí** con 7 semillas o más de 8, y si además el testigo no pasa en más de una; **no** con 1 o ninguna;
+1. **Presencia.** Una simulación pasa si tiene **dos grupos o más del 10 %** en el 90 % de las muestras de la segunda mitad (con el tablero medio vacío, unas 640 generaciones
+   en las series de 24 años y 420 en las de 16; con el tablero lleno, el doble). La serie da **sí** con 7 semillas o más de 8, y si además el testigo no pasa en más de una; **no** con 1 o ninguna;
    si no, **a veces**. Al lado se da la misma cuenta con el corte del 5 %, que no decide.
 2. **Vuelta.** Al acabar, de cada mundo salen ramas: una intacta y una por cada grupo. En cada una, a tres de cada cuatro organismos de ese grupo se
-   les cambian las aptitudes por las de organismos de los otros grupos, sin matar a nadie, y se sigue 2 años (unas 100 generaciones). La **recuperación** es 0 si el grupo se queda donde se
+   les cambian las aptitudes por las de organismos de los otros grupos, sin matar a nadie, y se sigue 2 años (de 100 a 220 generaciones). La **recuperación** es 0 si el grupo se queda donde se
    dejó y 1 si vuelve a su parte de antes; se usa la media del segundo año y se promedian los grupos de cada mundo. Si el intervalo del 95 % entre semillas queda entero
    **por encima de 0,5, sí**; entero por debajo, **no**; si no, no concluyente. Solo se mira si hay ramas en 7 semillas o más.
    - Al promediar todos los grupos de un mundo, un grupo que sea mejor sin más no cuenta como vuelta: lo que gana él lo pierden los otros.
 3. **Veredicto de cada serie.** «Oficios estables»: presencia y vuelta. «Oficios sin equilibrio»: presencia y no vuelta. «Un oficio»: no hay presencia. Lo demás, no concluyente.
    **Con menos de 8 semillas acabadas no hay veredicto.**
 4. **Qué ingredientes hacen falta.** Uno hace falta si `completo` da oficios estables y la serie sin él, no. No hace falta si sin él también
-   salen. Si `neutro` no da un solo oficio, la medida no sirve y no se contesta.
+   salen. El agotamiento se mira en `sin-agotar` y en `sin-agotar-2`: basta con que una lo conteste, si la otra no la contradice. Si `neutro` no da un solo oficio, la medida no sirve y no se contesta.
 5. **Umbral del coste.** Entre el mayor s que da «un oficio» y el menor que da «oficios estables».
 
 **Sin criterio, para entender lo que pase:** de qué come cada grupo; desde qué año hay grupos y cuánto dura cada uno; existencias; cuánto gana por generación el
@@ -115,8 +120,8 @@ presas y depredadores.
 
 1. `completo`: tres grupos de un tercio cada uno en las ocho semillas, cada uno con más del 90 % de su comida de un solo recurso. Oficios estables. Sin
    mutación siguen los tres.
-2. `sin-agotar`: los generalistas se especializan, porque especializarse rinde, pero ningún recurso premia al raro. Los grupos que haya **no vuelven** si se enrarecen. Dudo
-   de la presencia: con 2000 organismos, 24 años pueden no bastar para que el azar deje uno solo.
+2. `sin-agotar`: salen especialistas, porque especializarse rinde, pero nada premia al raro y el azar los va borrando. A los 24 años queda uno solo en la mayoría de las
+   semillas. En `sin-agotar-2` hay varios y **no vuelven** si se enrarecen (recuperación cerca de 0); en `completo-2`, sí (cerca de 1). **Es la predicción que más importa.**
 3. `sin-coste` y `abundante`: un oficio. En `abundante`, las aptitudes se dispersan como el testigo, porque a nadie le falta comida.
 4. `neutro`: un grupo ancho, como el testigo.
 5. `radio1`: un oficio, de generalistas.
@@ -133,7 +138,7 @@ que en `completo`: entonces los grupos no se deberían a que los recursos se ago
 ## Límites conocidos de antemano
 
 - **Tres recursos como mucho dan tres oficios.** No dice nada de cuántos saldrían con más.
-- **24 años son unas 1270 generaciones.** «Conviven» quiere decir en ese plazo. La prueba de la vuelta es lo que permite esperar que sigan, y solo dice que ningún grupo se pierde por escasear una vez.
+- **24 años son unas 1270 generaciones** con el tablero medio vacío, y el doble con el tablero lleno. «Conviven» quiere decir en ese plazo. La prueba de la vuelta es lo que permite esperar que sigan, y solo dice que ningún grupo se pierde por escasear una vez.
 - **Sin agotamiento el tablero se llena** (unos 2000 organismos en vez de 1000), porque lo que limita ya no es la comida sino el sitio. Es otra diferencia con
   `completo`, y no se puede evitar: sin agotamiento, que haya muchos no quita comida a nadie.
 - **Los polos** tienen menos vecinas y se muere menos en ellos. Comer no les da ventaja: todas las casillas reciben las mismas visitas. No se mide por latitud.

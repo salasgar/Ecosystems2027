@@ -2,6 +2,8 @@
   "series": [
     {"serie":"completo","que":"los tres ingredientes","semillas":[1,2,3,4,5,6,7,8],"anios":24,"rama":2,"ramasin":10,"cambios":{}},
     {"serie":"sin-agotar","que":"sin agotamiento: existencias fijas en 8","semillas":[1,2,3,4,5,6,7,8],"anios":24,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":8}},
+    {"serie":"sin-agotar-2","que":"como sin-agotar, y los grupos se enrarecen en el año 2","semillas":[11,12,13,14,15,16,17,18],"anios":2,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":8}},
+    {"serie":"completo-2","que":"como completo, y los grupos se enrarecen en el año 2","semillas":[11,12,13,14,15,16,17,18],"anios":2,"rama":2,"ramasin":0,"cambios":{}},
     {"serie":"sin-coste","que":"sin coste de ser generalista: exponente 1","semillas":[1,2,3,4,5,6,7,8],"anios":24,"rama":2,"ramasin":0,"cambios":{"exponenteRecursos":1}},
     {"serie":"abundante","que":"sin escasez: reposición y tope por 10","semillas":[1,2,3,4,5,6,7,8],"anios":24,"rama":2,"ramasin":0,"cambios":{"reposicionRecurso":2,"topeRecurso":200}},
     {"serie":"neutro","que":"control: las aptitudes no sirven para nada","semillas":[1,2,3,4,5,6,7,8],"anios":24,"rama":2,"ramasin":0,"cambios":{"efectoRecursos":"no"}},
@@ -14,10 +16,10 @@
     {"serie":"s2","que":"exponente 2","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"exponenteRecursos":2}},
     {"serie":"radio1-s2","que":"se come a una casilla, exponente 2","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"radioRecurso":1,"exponenteRecursos":2}},
     {"serie":"radio1-s2.25","que":"se come a una casilla, exponente 2,25","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"radioRecurso":1,"exponenteRecursos":2.25}},
-    {"serie":"medio","que":"escasez intermedia: reposición y tope por 2","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"reposicionRecurso":0.4,"topeRecurso":40}},
-    {"serie":"solo-escasez","que":"sin agotamiento ni coste","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":8,"exponenteRecursos":1}},
-    {"serie":"solo-coste","que":"sin agotamiento ni escasez","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":200}},
-    {"serie":"solo-agotamiento","que":"sin escasez ni coste","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"reposicionRecurso":2,"topeRecurso":200,"exponenteRecursos":1}},
-    {"serie":"nada","que":"sin ninguno de los tres","semillas":[1,2,3,4,5,6,7,8],"anios":16,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":200,"exponenteRecursos":1}}
+    {"serie":"medio","que":"escasez intermedia: reposición y tope por 2","semillas":[1,2,3,4,5,6,7,8],"anios":12,"rama":2,"ramasin":0,"cambios":{"reposicionRecurso":0.4,"topeRecurso":40}},
+    {"serie":"solo-escasez","que":"sin agotamiento ni coste","semillas":[1,2,3,4,5,6,7,8],"anios":12,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":8,"exponenteRecursos":1}},
+    {"serie":"solo-coste","que":"sin agotamiento ni escasez","semillas":[1,2,3,4,5,6,7,8],"anios":12,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":200}},
+    {"serie":"solo-agotamiento","que":"sin escasez ni coste","semillas":[1,2,3,4,5,6,7,8],"anios":12,"rama":2,"ramasin":0,"cambios":{"reposicionRecurso":2,"topeRecurso":200,"exponenteRecursos":1}},
+    {"serie":"nada","que":"sin ninguno de los tres","semillas":[1,2,3,4,5,6,7,8],"anios":12,"rama":2,"ramasin":0,"cambios":{"agotamientoRecursos":"no","topeRecurso":200,"exponenteRecursos":1}}
   ]
 }

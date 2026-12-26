@@ -135,17 +135,21 @@ export function juzgar(sims, previstas = sims.length) {
   return { n, previstas, pasa, pasaBajo, pasaTestigo, presencia, recuperacion, vuelta, veredicto };
 }
 
-/** ¿Hace falta el ingrediente que se quita en `sin`? */
+/** ¿Hace falta el ingrediente que se quita en las series `sin`? Basta con que una lo conteste, si ninguna la contradice. */
 export function haceFalta(completo, sin, neutro) {
-  if (!completo || !sin || !neutro || [completo, sin, neutro].some((x) => x.veredicto === 'sin datos')) return 'sin datos';
+  const listas = sin.filter((x) => x && x.veredicto !== 'sin datos');
+  if (!completo || !neutro || !listas.length || completo.veredicto === 'sin datos' || neutro.veredicto === 'sin datos') return 'sin datos';
   if (neutro.veredicto !== 'un oficio') return 'no concluyente: el control neutro no da un solo grupo';
   if (completo.veredicto !== 'oficios estables') return 'no se puede decir: con todo puesto no hay oficios estables';
-  if (sin.veredicto === 'oficios estables') return 'no hace falta';
-  if (sin.veredicto === 'un oficio' || sin.veredicto === 'oficios sin equilibrio') return `hace falta (sin él, ${sin.veredicto})`;
+  const estables = listas.filter((x) => x.veredicto === 'oficios estables');
+  const caen = listas.filter((x) => x.veredicto === 'un oficio' || x.veredicto === 'oficios sin equilibrio');
+  if (estables.length && caen.length) return 'no concluyente: las series sin él se contradicen';
+  if (estables.length) return 'no hace falta';
+  if (caen.length) return `hace falta (sin él, ${[...new Set(caen.map((x) => x.veredicto))].join(' y ')})`;
   return 'no concluyente';
 }
 
-const INGREDIENTES = [['agotamiento', 'sin-agotar'], ['escasez', 'abundante'], ['coste de ser generalista', 'sin-coste'], ['comer lejos (radio 3 en vez de 1)', 'radio1']];
+const INGREDIENTES = [['agotamiento', ['sin-agotar', 'sin-agotar-2']], ['escasez', ['abundante']], ['coste de ser generalista', ['sin-coste']], ['comer lejos (radio 3 en vez de 1)', ['radio1']]];
 const esc = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '–');
 
 export function informar(crudos, carpeta, rutaPlan = null) {
@@ -164,7 +168,7 @@ export function informar(crudos, carpeta, rutaPlan = null) {
   const faltan = [...J].filter(([, j]) => j.n < j.previstas).map(([s, j]) => `${s} (${j.n} de ${j.previstas})`);
   L.push(faltan.length ? `**Series sin acabar:** ${faltan.join(', ')}.` : 'Todas las series están acabadas.', '');
   L.push('## ¿Qué ingredientes hacen falta?', '', '| Ingrediente | Serie sin él | Resultado |', '|---|---|---|');
-  for (const [que, serie] of INGREDIENTES) L.push(`| ${que} | \`${serie}\` | ${haceFalta(J.get('completo'), J.get(serie), J.get('neutro'))} |`);
+  for (const [que, series] of INGREDIENTES) L.push(`| ${que} | ${series.map((s) => `\`${s}\``).join(', ')} | ${haceFalta(J.get('completo'), series.map((s) => J.get(s)), J.get('neutro'))} |`);
   L.push('', '## Veredicto de cada serie', '',
     'Dos grupos: semillas en las que hay dos grupos o más del 10 % en el 90 % de las muestras de la segunda mitad; entre paréntesis, con el corte del 5 %. Testigo: lo mismo con el reparto que muta igual y no hace nada. Recuperación: 1 si el grupo enrarecido recupera su parte, 0 si se queda donde se dejó (media e intervalo del 95 % entre semillas).', '',
     '| Serie | Semillas | Dos grupos | Testigo | Recuperación | ¿Vuelve? | Veredicto |', '|---|---|---|---|---|---|---|');
