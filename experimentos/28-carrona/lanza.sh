@@ -2,6 +2,7 @@
 # Series del experimento 28 (carroña). Desde la raíz del repositorio:
 #   bash experimentos/28-carrona/lanza.sh [hilos]
 # Cada semilla deja su JSON en CRUDOS y no se repite si ya está: se puede cortar y volver a lanzar.
+# Con HASTA=AAAAMMDDhhmm en el entorno, no empieza ninguna serie después de ese momento.
 # El orden es el de importancia: si la tanda llega a su tope, falta lo último.
 set -u
 cd "$(dirname "$0")/../.." || exit 1
@@ -41,6 +42,7 @@ analiza() { "$NODE" herramientas/carrona-analisis.mjs "$CRUDOS" "$E/resultados" 
 for s in "${SERIES[@]}"; do
   # Pasados 100 minutos no se empieza otra serie: la cola mata la tanda a los 120, y tiene que quedar hecho el informe.
   [ $SECONDS -gt 6000 ] && { echo "Sin tiempo para $s y las siguientes"; break; }
+  [ -n "${HASTA:-}" ] && [ "$(date +%Y%m%d%H%M)" -ge "$HASTA" ] && { echo "Pasada la hora límite para $s y las siguientes"; break; }
   read -r nombre semillas resto <<< "$s"
   # shellcheck disable=SC2086
   nice -n 5 "$NODE" herramientas/carrona.mjs --parametros "$E/parametros.json" --serie "$nombre" --salida "$CRUDOS" \
