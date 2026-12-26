@@ -17,6 +17,7 @@ export const GRUPOS = [
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
+  { clave: 'parasitos', nombre: 'Parásitos con un hospedador modelo (experimento 24)' },
   { clave: 'siembra', nombre: 'Población inicial' },
   { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
@@ -97,6 +98,8 @@ export const DEFINICIONES = [
   // --- Mortalidad
   { clave: 'mortalidad', grupo: 'mortalidad', nombre: 'Muerte al azar por vecino (μ)', defecto: 3.5e-6, min: 0, max: 0.1, cambio: 'mortalidad',
     ayuda: 'Probabilidad de morir en cada ciclo = μ · número de casillas ocupadas de las 8 de alrededor. Aislado, no muere por azar.' },
+  { clave: 'vecinasMinimas', grupo: 'mortalidad', nombre: 'Vecinas que se cuentan como mínimo', defecto: 0, min: 0, max: 8, entero: true, cambio: 'nada',
+    ayuda: 'Con 0, cada organismo muere según las vecinas que tenga de verdad, y uno aislado no muere nunca por azar. Con 8, todos mueren con la misma probabilidad (8 · μ por ciclo), estén rodeados o solos.' },
 
   // --- Ataque, fotosíntesis y defensa (experimento 6). Con «No», nada de este grupo interviene.
   { clave: 'capacidades', grupo: 'capacidades', nombre: 'Reparto en ataque, fotosíntesis y defensa', defecto: 'no', cambio: 'reiniciar',
@@ -218,6 +221,33 @@ export const DEFINICIONES = [
     opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
 
+  // --- Parásitos con un hospedador modelo (experimento 24). Con «No», nada de este grupo interviene.
+  { clave: 'parasitos', grupo: 'parasitos', nombre: 'Parásitos', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: viven dentro de los organismos y les roban energía']],
+    ayuda: 'Solo con el cromosoma circular. Un parásito no ocupa casilla: vive dentro de un organismo. Lleva un modelo, que es una cadena de letras como un cromosoma, y solo puede entrar en organismos que se parezcan a su modelo. En cada ciclo roba energía a su hospedador; cuando junta bastante, tiene una cría que intenta entrar en un organismo vecino. Muere con su hospedador. El modelo se hereda y muta.' },
+  { clave: 'umbralInfeccion', grupo: 'parasitos', nombre: 'Diferencia máxima con el modelo para poder infectar', defecto: 0.1, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Fracción de letras distintas, comparando el modelo del parásito y el cromosoma del organismo posición a posición. Con 0,1 y 150 letras, puede entrar si difieren en menos de 15. Con 1, los parásitos infectan a cualquiera: es el control sin especialización. Dos cromosomas al azar se diferencian en un 70 %.' },
+  { clave: 'energiaCriaParasito', grupo: 'parasitos', nombre: 'Energía que gasta el parásito en cada cría', defecto: 50, min: 1e-3, max: 1e6, cambio: 'nada',
+    ayuda: 'En cuanto ha robado esta cantidad, la gasta en una cría. Si la cría no encuentra un vecino en el que entrar, se pierde y la energía también.' },
+  { clave: 'radioContagio', grupo: 'parasitos', nombre: 'Radio de contagio (casillas)', defecto: 1, min: 1, max: 50, entero: true, cambio: 'reiniciar',
+    ayuda: 'La cría del parásito busca hospedador en el cuadrado de este radio. Con 1, en las 8 casillas vecinas.' },
+  { clave: 'parasitosPorHospedador', grupo: 'parasitos', nombre: 'Parásitos que caben en un organismo', defecto: 1, min: 1, max: 8, entero: true, cambio: 'reiniciar' },
+  { clave: 'tipoRobo', grupo: 'parasitos', nombre: 'Qué dice el gen del robo', defecto: 'fraccion', cambio: 'reiniciar',
+    opciones: [['fraccion', 'La parte de la energía del hospedador que roba por ciclo'], ['cantidad', 'La cantidad de energía que roba por ciclo']],
+    ayuda: 'Con una parte, cuanto menos le queda al hospedador menos se le quita. Con una cantidad fija, el que robe más de lo que el hospedador gana acaba con él.' },
+  { clave: 'roboInicialMin', grupo: 'parasitos', nombre: 'Robo al empezar: mínimo', defecto: 0.0003, min: 1e-7, max: 1e6, cambio: 'reiniciar' },
+  { clave: 'roboInicialMax', grupo: 'parasitos', nombre: 'Robo al empezar: máximo', defecto: 0.03, min: 1e-7, max: 1e6, cambio: 'reiniciar',
+    ayuda: 'El de cada parásito inicial se sortea entre los dos (uniforme en escala logarítmica). Con 0,01, roba en cada ciclo el 1 % de la energía que tenga su hospedador.' },
+  { clave: 'sigmaRobo', grupo: 'parasitos', nombre: 'Mutación del robo (σ, en escala logarítmica)', defecto: 0.1, min: 0, max: 10, cambio: 'nada' },
+  { clave: 'mutacionModelo', grupo: 'parasitos', nombre: 'Mutación del modelo: probabilidad por letra', defecto: 0.002, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'En cada cría del parásito, cada letra de su modelo cambia con esta probabilidad, igual que las del cromosoma de los organismos.' },
+  { clave: 'anioParasitos', grupo: 'parasitos', nombre: 'Año en que aparecen', defecto: 5, min: 0, max: 1e6, cambio: 'reiniciar',
+    ayuda: 'Si la fase de arranque no ha acabado todavía, aparecen en cuanto acabe.' },
+  { clave: 'parasitosIniciales', grupo: 'parasitos', nombre: 'Cuántos aparecen', defecto: 100, min: 0, max: 1000000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Cada uno, en un organismo elegido al azar, con el cromosoma de ese organismo de modelo.' },
+  { clave: 'transmisionVertical', grupo: 'parasitos', nombre: 'Probabilidad de pasar a las crías del hospedador', defecto: 0, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Con 0, los organismos nacen sin parásitos. Con otro valor, cada parásito del progenitor mete en la cría, con esta probabilidad y sin gastar energía, una cría suya, si encaja con su modelo.' },
+
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Fracción del tablero.' },
@@ -336,7 +366,7 @@ export function validar(entrada = {}) {
     p[d.clave] = d.clave in entrada ? valorValido(d.clave, entrada[d.clave]) : d.defecto;
   }
   for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'velocidadAnimal', 'fuerza', 'tramo', 'giro',
-    'capacidadAnimal', 'umbralAnimal', 'reservaAnimal']) {
+    'capacidadAnimal', 'umbralAnimal', 'reservaAnimal', 'robo']) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
@@ -359,6 +389,10 @@ export function validar(entrada = {}) {
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
   }
+  // Parásitos (experimento 24): su modelo se compara con el cromosoma del hospedador; sin cromosoma no puede haberlos.
+  if (p.cromosoma !== 'si') p.parasitos = 'no';
+  if (p.tipoRobo === 'fraccion' && p.roboInicialMax > 1) p.roboInicialMax = 1;
+  if (p.roboInicialMin > p.roboInicialMax) p.roboInicialMin = p.roboInicialMax;
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
   if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;

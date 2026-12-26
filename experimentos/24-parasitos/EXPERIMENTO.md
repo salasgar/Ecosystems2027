@@ -1,0 +1,224 @@
+# Experimento 24: parásitos con un hospedador modelo
+
+**Características:** 1 (biodiversidad) y 6 (complejidad), y la D (coevolución sin fin) de
+[FILOSOFIA.md](../../FILOSOFIA.md#d-coevolución-sin-fin).
+
+**Estado (2026-12-26):** motor, tests, herramienta y diseño hechos. Falta la tanda principal.
+
+La idea es de Juan Luis, del 2026-12-25 (está copiada literalmente en
+[IDEAS.md](../IDEAS.md#parásitos-con-un-hospedador-modelo)). Los experimentos 6, 8 (segunda parte) y 16 buscaron
+biodiversidad con las mismas reglas para todos y un tablero igual en todas partes, y no la encontraron.
+
+**La hipótesis.** Si cada parásito solo puede infectar a organismos parecidos a su modelo, los parásitos abundan
+allí donde abunda su tipo de hospedador. Entonces **ser raro protege**, y eso premia ser distinto de los vecinos
+aunque todas las casillas sean iguales.
+
+**No es una idea nueva: es una reproducción, con controles.** En Avida ya se ha visto que los parásitos digitales producen y mantienen
+diversidad (Zaman, Devangam y Ofria, 2011) y que hacen más complejos a los hospedadores (Zaman y otros, 2014). Allí un parásito
+infecta si comparte alguna función con el hospedador. Aquí lleva un cromosoma modelo que se hereda, y se compara la **secuencia
+entera**, también las letras que no sirven para nada, que pasan a servir para esconderse. [Los antecedentes](#antecedentes), al final.
+
+**Lo que este experimento no puede demostrar.** Solo hay una capacidad útil, la fotosíntesis. Aunque salga bien, dará muchos
+cromosomas distintos que viven de lo mismo, y la característica 1 pide **formas de vida** distintas. Por eso se da también cuánto se
+diferencian los organismos en su nivel de fotosíntesis, que es lo único en lo que pueden diferenciarse por fuera.
+
+## Preguntas
+
+1. ¿Se mantienen los parásitos, sin extinguirse ni extinguir a los hospedadores? ¿Con qué umbrales?
+2. ¿Ser raro protege?
+3. ¿Da biodiversidad?
+4. ¿Hay una carrera sin fin entre los cromosomas de los hospedadores y los modelos de los parásitos?
+5. ¿Se queda el robo en un valor intermedio? ¿En cuál, según la mortalidad de los hospedadores?
+
+## En qué cambia el modelo
+
+Base: el cromosoma circular del [experimento 8](../08-cromosoma-circular/EXPERIMENTO.md), con la fotosíntesis como
+única capacidad útil y sin ataque entre organismos. Lo nuevo se enciende con `parasitos = si`; apagado, no se gasta
+azar y todo da lo mismo número a número. El código está en `js/motor/parasitos.js`.
+
+- **Un parásito no ocupa casilla: vive dentro de un organismo**, su hospedador. Cabe uno por hospedador
+  (`parasitosPorHospedador = 1`).
+- Lleva un **modelo**, que es una cadena de letras como un cromosoma, y sus genes: el **robo** (la parte de la energía
+  de su hospedador que le quita en cada ciclo) y un **testigo del robo**, que muta igual y no hace nada.
+- **Robar.** En cada ciclo, antes de los turnos de los organismos, cada parásito pasa a su reserva la parte de la
+  energía de su hospedador que diga su gen.
+- **Criar.** Cuando su reserva llega a `energiaCriaParasito` (50), la gasta en una cría. La cría lleva el modelo y los
+  genes con sus mutaciones y busca un organismo en las 8 casillas vecinas que no tenga parásito y que **se diferencie
+  de su modelo en menos de `umbralInfeccion`** (fracción de letras distintas, posición a posición). Si hay varios, entra
+  en uno al azar. Si no hay ninguno, se pierde, y la energía se ha gastado igual.
+- **Morir.** El parásito muere con su hospedador. Las crías del hospedador nacen sin parásitos.
+- **Mutación.** Cada letra del modelo cambia con la misma probabilidad que las del cromosoma de los hospedadores. El
+  robo se multiplica por exp(0,1 · normal).
+- **Aparecen** en el año 5, sobre una población ya asentada: 100 organismos al azar reciben uno, con su propio
+  cromosoma de modelo y el robo sorteado entre 0,0003 y 0,03 (uniforme en escala logarítmica).
+
+Opciones apagadas: varios parásitos por hospedador, robar una cantidad fija (`tipoRobo = cantidad`), buscar hospedador
+más lejos (`radioContagio`) y pasar a las crías del hospedador (`transmisionVertical`).
+
+Dos cosas de la base que no son las del experimento 8:
+
+- **Día y noche** (`modoLuz = binaria`, inclinación 0: doce horas de luz en todas partes, todo el año). Con luz constante,
+  un parásito que se lleva un porcentaje no mata nunca a su hospedador: lo deja sin energía para criar, pero vivo. Con
+  noches, el hospedador necesita reservas para llegar a la mañana. Calculado sin simular, con luz 6:
+
+  | Nivel de fotosíntesis | No le deja criar si roba más de | Lo mata si roba más de |
+  |---|---|---|
+  | 8 | 0,005 | 0,017 |
+  | 10 | 0,009 | 0,023 |
+  | 12 | 0,013 | 0,028 |
+  | 14 | 0,018 | 0,031 |
+
+- **Todos mueren con la misma probabilidad, tengan o no vecinos** (parámetro nuevo `vecinasMinimas = 8`; con 0, como
+  siempre). Con la regla de siempre, un organismo aislado no muere nunca por azar, y un piloto acabó en 250 organismos
+  sueltos, todos infectados, que ni morían ni criaban.
+
+## Pilotos
+
+Semillas 1 y 101 a 106, casi siempre una por caso, de 8 a 18 años. No cuentan como resultado. Han servido para fijar la base:
+
+- Con mutación de 0,005 por letra, los cromosomas se diversifican solos (distancia media 0,55 en 10 años, sin parásitos): no queda
+  sitio para ver si los parásitos añaden algo. Con 0,0005, la distancia es 0,18 a los 17 años y **sigue subiendo**.
+- Con umbral 0,05 y 0,1, los parásitos infectaron a casi todos, los hospedadores que se salían del umbral se multiplicaron y los
+  parásitos se extinguieron en pocos años (en una semilla, con 0,1, seguían a los 10). Con 0,2 seguían allí a los 14.
+- Con umbral 1, casi todos los hospedadores viven infectados, la fotosíntesis sube a su tope (14) y el robo a 0,016, justo por
+  debajo de lo que no deja criar con ese nivel (0,018).
+- **Los parásitos pueden acabar con todo.** Si todos empiezan robando 0,01, o si el contagio llega a 3 casillas o más, se mueren
+  hospedadores y parásitos en pocos meses. Empezando en 0,001, con radio 4 se salvan y con todo el tablero no.
+- Con luz constante y umbral 1, se extinguieron todos en meses.
+
+Las predicciones de abajo están escritas **después** de ver estos pilotos y **antes** de la tanda.
+
+## Series
+
+Tablero de 64 × 32, cromosoma de 150 letras, luz 6, mortalidad 10⁻⁴ por vecina (8 · 10⁻⁴ por ciclo: unos 12 días de
+vida). El orden de la tabla es el de [lanza.sh](lanza.sh). Si la tanda llega a su tope de 150 minutos, falta lo último.
+
+| Serie | Qué cambia | Semillas | Años |
+|---|---|---|---|
+| `sin` | control 1: sin parásitos | 8 | 50 |
+| `todos` | control 2: umbral 1, el parásito infecta a cualquiera | 8 | 50 |
+| **`u0.2`** | **serie principal: umbral 0,2** | 8 | 50 |
+| `u0.2-fijo` | control 3: los modelos no mutan (el robo sí) | 8 | 50 |
+| `u0.1`, `u0.15`, `u0.3`, `u0.05` | otros umbrales | 8 | 50 |
+| `todos-poco` | umbral 1; todos los parásitos empiezan robando 0,001 | 6 | 30 |
+| `todos-m0.25`, `-m4`, `-m0.5`, `-m2` | umbral 1 y la mortalidad por ese número | 6 | 30 |
+| `todos-poco-r2`, `-r4`, `-tablero` | como `todos-poco`, y el contagio llega a 2 casillas, a 4 o a todo el tablero | 6 | 30 |
+| `todos-r4` | umbral 1 y contagio a 4 casillas, con el robo inicial de siempre | 6 | 30 |
+| `u0.2-r2` | umbral 0,2 y contagio a 2 casillas | 6 | 50 |
+| `todos-mucho` | umbral 1; todos empiezan robando 0,01 | 6 | 30 |
+| `todos-constante`, `todos-cantidad` | umbral 1; luz constante, o robo de una cantidad fija (0,05 a 2) | 6 | 30 |
+| `u0.2-m0.25`, `u0.2-m4` | umbral 0,2 y la mortalidad por ese número | 6 | 30 |
+| `u0.1-muta` | umbral 0,1 y el modelo muta cuatro veces más que el hospedador | 8 | 50 |
+| `grande-sin`, `grande-u0.2` | tablero de 128 × 64, con cuatro veces más parásitos iniciales | 3 | 30 |
+
+- **Semillas:** 2 a 9 donde hay ocho, 2 a 6 y 9 donde hay seis. Son las primeras, quitando la 1 (usada en pilotos), que acaban el
+  arranque antes del año 4 con todas las mortalidades: la 7 y la 8 tardan más con alguna. No se cambia ninguna después.
+- Las series con la misma semilla y la misma mortalidad son **el mismo mundo hasta el año 5**, así que se comparan por parejas.
+- **Si los parásitos se extinguen, la corrida se corta 5 años después** y cuenta como «no se mantienen». Sus demás medidas quedan en
+  blanco: sin parásitos no dicen nada de los parásitos.
+- **`u0.2` es la única serie con la que se contestan las preguntas 2, 3 y 4**, elegida antes de la tanda. Con cinco umbrales y
+  tres medidas, alguna saldría por azar: lo que se vea en las otras es exploratorio y se dirá así.
+
+## Medidas y criterios, fijados antes de la tanda
+
+Las cuentas están en `herramientas/parasitos-analisis.mjs`, comiteado a la vez que esta ficha. Cada 90 días se mide el estado. Cada año
+se hace una foto de toda la población y, con una marca que heredan las crías, se sabe de quién desciende cada organismo un año después.
+
+**Regla común.** Las comparaciones son por semillas emparejadas. Una pasa si cumple dos cosas: la media llega al tamaño que se
+pide, y el intervalo del 95 % (t de Student, con 6 semillas o más) deja fuera la igualdad. En las preguntas 2, 3 y 4 hay que pasar
+**frente a los dos controles**: `sin` dice si hacen algo los parásitos, y `todos` si es por estar especializados o solo por robar energía.
+
+1. **Mantenerse.** Los parásitos siguen vivos al acabar en el 75 % de las semillas o más.
+2. **Ser raro protege.** Raro es el tercio de la población con más distancia media a los demás; común, el que tiene menos. La **ventaja
+   de los raros** es la descendencia un año después de los raros menos la de los comunes (1 es lo que toca de media), promediada en los
+   años 11 en adelante que empiezan con un 5 % de infectados o más. Se pide **0,3 más** que en cada control. Los raros llevan más
+   mutaciones, también dañinas, así que sin parásitos se espera un valor algo negativo: por eso no se compara con cero.
+   - Como apoyo, lo mismo con otra definición de raro: el tercio cuyo tipo abunda menos. Dos organismos son del mismo **tipo** si se
+     diferencian en menos del 15 % de las letras, corte igual para todas las series.
+   - También se guarda qué parte de los parásitos encaja con cada tercio. Eso **no prueba nada**: sale casi solo de la
+     regla. Sirve para comprobar que el mecanismo funciona.
+3. **Diversidad.** **Tipos efectivos:** 1 / (probabilidad de que dos organismos al azar sean del mismo tipo), media geométrica
+   de los años 25 a 50. Se pide **1,5 veces** la de cada control. Aparte se dan, sin criterio, la distancia media, la variedad de las letras
+   que no son de la fotosíntesis, los tipos con el doble de corte, los **linajes que conviven** (cuántos organismos de hace 10 años
+   tienen hoy al menos el 5 % de la población cada uno) y la desviación del nivel de fotosíntesis.
+4. **Carrera.** **Ritmo de cambio** de las letras que no son de la fotosíntesis: letras cambiadas a lo largo de cada línea de
+   antepasados, por generación, partidas por lo que daría la mutación sola (0,0005 · 0,702). Vale 1 si esas letras no importan y más si
+   conviene cambiar. Años 11 a 50. Se pide **1,15 veces** el de cada control, con los parásitos vivos al final en 6 semillas o más.
+   En 40 años cambian unas 40 a 60 letras de la línea común, así que cada semilla tiene un error del 15 % y la media de ocho cocientes,
+   del 7 %: una carrera más floja que un 15 % no se podría ver. Aparte se dan el ritmo de los modelos y los **relevos**, que son los años en
+   que casi todos descienden de menos de 5 organismos del año anterior (número efectivo).
+5. **Virulencia.** Hay valor intermedio si, en `todos`, se cumplen las cuatro: el robo está parado (último tercio entre el del
+   medio, de 0,8 a 1,25); las semillas coinciden (la que más entre la que menos, menos de 1,5); el testigo del robo, que no
+   hace nada, se dispersa (más de 2); y empezando en 0,001 se acaba igual (a menos de un factor 1,5).
+6. **Alcance del contagio.** Boots y Sasaki (1999) predicen que, cuanto más lejos llega el contagio, más daña el parásito. Se compara el robo
+   final con radio 2, 4 y todo el tablero con el de radio 1, todos empezando en 0,001. Se pide **1,1 veces**. Si se extinguen, se dice, y no
+   cuenta ni a favor ni en contra del valor del robo.
+
+## Predicciones
+
+1. Los parásitos se extinguen con 0,05 y 0,1, y se mantienen con 0,2, 0,3 y 1. Con 0,15, dudo. **Con los modelos fijos se
+   extinguen**, en cuanto escapa el primer hospedador.
+2. Ser raro protege con 0,2 y no con `todos`.
+3. Con 0,2 hay más tipos que con `todos`. Frente a `sin`, dudo, y apuesto a que **no** llega a 1,5 veces: sin parásitos los cromosomas se
+   siguen separando solos por azar, y cada escape hace que casi todos desciendan de unos pocos. Menos linajes que convivan 10 años que en `sin`.
+4. El ritmo de cambio de los hospedadores está entre 1,2 y 1,6 con 0,2, y cerca de 1 con `sin` y con `todos`.
+5. Hay valor intermedio, entre 0,014 y 0,018 con `todos`, pegado al robo que no deja criar. Con parásitos especializados, menos: entre 0,004
+   y 0,009. A más mortalidad, más robo.
+6. Con todo el tablero se extinguen todos. Con radio 2 y 4, por el piloto, el robo sale parecido al de radio 1 o menor: **en contra** de
+   Boots y Sasaki.
+
+**Qué se vería si la hipótesis fuera falsa.** Con `u0.2`, la descendencia de los raros sería la misma que en los controles, habría los mismos
+tipos o menos, y las letras que no sirven cambiarían al ritmo de la mutación. También puede pasar que ser raro proteja y aun así no haya
+más diversidad, porque el raro que escapa se queda con todo el tablero: por eso las preguntas 2 y 3 van por separado.
+
+## Límites conocidos de antemano
+
+- **50 años no bastan para que `sin` llegue a su equilibrio**: su diversidad sigue subiendo. La pregunta 3 se contesta para los años 25 a
+  50, no «a la larga».
+- La fotosíntesis tiene un tope de 14 y, con parásitos, se llega a él. El robo que se alcance depende de ese tope.
+- Raro y sano van juntos: la ventaja de los raros no separa «se infecta menos» de «desciende de alguien que escapó». Las dos cosas son
+  efecto de los parásitos, y para eso están los controles.
+- El umbral es el mismo para todos los parásitos y no evoluciona. Si pudiera, quizá todos se volvieran generalistas.
+
+## Cómo repetirlo
+
+```
+node --test tests/parasitos.test.js
+bash experimentos/24-parasitos/lanza.sh 6          # unas dos horas con 6 hilos; deja los datos en /tmp/eco-cola/exp24-crudos
+node herramientas/parasitos-analisis.mjs /tmp/eco-cola/exp24-crudos
+```
+
+Se puede cortar y volver a lanzar: no repite lo que ya está. Una semilla suelta:
+`node herramientas/parasitos.mjs --parametros experimentos/24-parasitos/parametros.json --serie prueba --semillas 2 --anios 20 umbralInfeccion=0.2`.
+
+## Decisiones tomadas
+
+Todas de Claude, 2026-12-26, **sin revisar por Juan Luis**.
+
+| Decisión | Por qué | Alternativa |
+|---|---|---|
+| Día y noche | Con luz constante, robar un porcentaje no mata nunca | Robar una cantidad fija (`todos-cantidad`) |
+| Todos mueren igual, con vecinos o sin ellos (`vecinasMinimas = 8`) | Los aislados e infectados no morían ni criaban | 0, la regla de siempre |
+| Mutación de 0,0005 por letra, diez veces menos que en el primer piloto | Con más, la diversidad se satura sola | 0,005 |
+| Un parásito por hospedador | Más simple; el que llega primero se queda | `parasitosPorHospedador` |
+| Serie principal con umbral 0,2 | Es la única que se mantenía en los pilotos sin infectar a cualquiera | Otro umbral |
+| Los parásitos aparecen en el año 5 | Con la población asentada, se compara con el mismo mundo sin ellos | `anioParasitos` |
+
+## Antecedentes
+
+Buscados en la jornada del 2026-12-26 (`notas/jornada-2026-12-26/bibliografia.md`, apartado 12). «Resumen»: solo se ha leído el resumen.
+«Sin leer»: solo se ha comprobado que existe.
+
+- **Parásitos y diversidad en Avida:** Zaman, Devangam y Ofria (2011), *GECCO 2011*, 219-226, [doi](https://doi.org/10.1145/2001576.2001607)
+  (sin leer). Zaman y otros (2014), *PLoS Biology* 12, e1002023, [doi](https://doi.org/10.1371/journal.pbio.1002023) (resumen).
+- **Ser raro protege:** «matar al ganador», Thingstad (2000), *Limnology and Oceanography* 45, 1320-1328,
+  [doi](https://doi.org/10.4319/lo.2000.45.6.1320) (sin leer); Janzen (1970), *The American Naturalist* 104, 501-528,
+  [doi](https://doi.org/10.1086/282687) (sin leer).
+- **La diversidad se deshace si las dos partes no evolucionan:** Xue y Goldenfeld (2017), *Physical Review Letters* 119, 268101,
+  [doi](https://doi.org/10.1103/PhysRevLett.119.268101) (resumen). De aquí sale el control `u0.2-fijo`.
+- **Cuánto conviene dañar:** Anderson y May (1982), *Parasitology* 85, 411-426, [doi](https://doi.org/10.1017/S0031182000055360) (sin leer);
+  Alizon y otros (2009), *Journal of Evolutionary Biology* 22, 245-259, [doi](https://doi.org/10.1111/j.1420-9101.2008.01658.x) (resumen).
+- **Contagio de cerca o de lejos:** Boots y Sasaki (1999), *Proceedings of the Royal Society B* 266, 1933-1938,
+  [doi](https://doi.org/10.1098/rspb.1999.0869) (resumen). De aquí salen las series del alcance.
+- **Modelos de alelos que encajan:** Thrall y otros (2015), *Frontiers in Plant Science* 6, 1084,
+  [doi](https://doi.org/10.3389/fpls.2015.01084) (resumen).

@@ -9,6 +9,8 @@
 //      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
 //      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
 //      (va dentro de su gasto fijo).
+//      Con parásitos (experimento 24), también antes de los turnos cada parásito roba
+//      a su hospedador y, si le llega, cría (parasitos.js, vivirParasitos).
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -38,6 +40,7 @@
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
+import { vivirParasitos, nacerConParasitos, enterrarParasitos, moverParasitos } from './parasitos.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
@@ -118,6 +121,7 @@ export function avanzar(mundo, nCiclos) {
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
+  const conParasitos = mundo.parasitos !== null; // parásitos (experimento 24): tampoco hay ninguna rama en el turno
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -162,6 +166,7 @@ export function avanzar(mundo, nCiclos) {
   const letras = mundo.letras;
   let cGastoCrom = 0;
   const p8 = 8 * p.mortalidad;
+  const kMinimo = p.vecinasMinimas;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
   const beta2 = beta === 2;
@@ -256,6 +261,7 @@ export function avanzar(mundo, nCiclos) {
     if (N0 === 0) { t++; continue; }
     cPasos += N0;
     est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+    if (conParasitos) vivirParasitos(mundo, N0, t);
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
@@ -392,6 +398,7 @@ export function avanzar(mundo, nCiclos) {
           if (rej[b2 + este] >= 0) k++;
         }
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+        if (k < kMinimo) k = kMinimo; // como si tuviera al menos esas vecinas (0: nada cambia)
         if (entero32(est) < k * 536870912) { // k/8 de 2^32
           vivo = false;
           cAzar++;
@@ -762,6 +769,7 @@ export function avanzar(mundo, nCiclos) {
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 if (conRutas) nacerConRutas(mundo, i, j, est);
+                if (conParasitos) nacerConParasitos(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -834,6 +842,7 @@ export function avanzar(mundo, nCiclos) {
       else if (i < 0) i = N0 - 1;
     }
 
+    if (conParasitos && nMuertos > 0) enterrarParasitos(mundo, muertos, nMuertos);
     // --- Compactación: cada hueco se rellena con el último organismo vivo.
     for (let h = 0; h < nMuertos; h++) {
       const hueco = muertos[h];
@@ -863,6 +872,7 @@ export function avanzar(mundo, nCiclos) {
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
+        if (conParasitos) moverParasitos(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }

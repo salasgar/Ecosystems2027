@@ -7,6 +7,7 @@ import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
+import { prepararParasitos, ponerSinParasitos, fallosDeParasitos, parasitosDe } from './parasitos.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -142,6 +143,16 @@ export function contabilidadVacia() {
     // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
     gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
     quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
+    // Experimento 24 (parásitos). Lo robado sale de la energía de los hospedadores y entra en la reserva de los parásitos.
+    robado: 0,
+    gastoCriasParasitos: 0,       // lo que gastan los parásitos en criar, entre la cría o se pierda
+    energiaParasitosMuertos: 0,   // la reserva que tenían los parásitos al morir
+    energiaParasitosSembrados: 0, // la reserva con la que entraron los sembrados (0 en la siembra normal)
+    parasitosSembrados: 0,
+    criasParasitos: 0,            // crías de parásito que han encontrado hospedador
+    criasParasitosPerdidas: 0,    // y las que no
+    muertesParasitos: 0,
+    muertesInfectados: 0,         // organismos que han muerto con algún parásito dentro
   };
 }
 
@@ -219,6 +230,8 @@ export function crearMundo(parametros, semilla = 1) {
     intermedias: 0,
     bitsRutas: 0,
     mascaraRutas: 0,
+    // Parásitos (experimento 24; ver parasitos.js). Sin ellos, null.
+    parasitos: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -231,6 +244,7 @@ export function crearMundo(parametros, semilla = 1) {
     prepararRutas(mundo);
     mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
   }
+  if (p.parasitos === 'si') prepararParasitos(mundo); // después de los cromosomas: usa su longitud
   return mundo;
 }
 
@@ -379,6 +393,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
   // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
   if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
+  if (mundo.parasitos !== null) ponerSinParasitos(mundo, i);
   derivar(mundo, i);
   return i;
 }
@@ -867,6 +882,7 @@ export function comprobarInvariantes(mundo) {
     }
     if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
+  if (mundo.parasitos !== null) for (const fallo of fallosDeParasitos(mundo)) fallos.push(fallo);
   return fallos;
 }
 
@@ -1000,5 +1016,6 @@ export function organismoEn(mundo, celda, capa = 'animales') {
       rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
       sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),
     } : {}),
+    ...(mundo.parasitos !== null ? { parasitos: parasitosDe(mundo, i) } : {}),
   };
 }
