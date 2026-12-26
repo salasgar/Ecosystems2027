@@ -7,6 +7,7 @@ import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
 import { clavesVisibles, colorConSentido, conLoVivido } from './visibles.js';
+import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
@@ -52,6 +53,7 @@ let modoColor = leer('color', 'vel');
 if (modoColor === 'testigo') modoColor = 'testigoVel'; // el testigo de la velocidad se llamaba así
 let coloresRgb = leer('coloresRgb', COLORES_RGB); // qué capacidad se ha elegido para cada color del mapa RGB
 let pestana = 'poblacion';
+const enUso = new GraficasEnUso(); // qué gráficas y qué líneas enseñan algo en el mundo en marcha
 let ultimoFotograma = null;
 let bufer = null;          // búfer del mapa, que va y vuelve del Worker
 let esperandoFotograma = false;
@@ -95,6 +97,8 @@ trabajador.onmessage = ({ data }) => {
       vivido = conLoVivido(enMundo);
       semillaEnMundo = data.semilla;
       tocadoEnMarcha = false;
+      enUso.reiniciar(enMundo, data.cambios);
+      mostrarGraficas();
       if (data.restaurada) {
         parametros = validar(data.parametros);
         rellenarFormulario($('formulario'), parametros);
@@ -116,6 +120,8 @@ trabajador.onmessage = ({ data }) => {
     case 'parametros':
       enMundo = data.parametros;
       vivido = conLoVivido(enMundo, vivido);
+      enUso.anotar(enMundo);
+      mostrarGraficas();
       actualizarPanel();
       mapaSucio = true;
       break;
@@ -398,6 +404,25 @@ function remuestrear(valores, pasoOrigen, columnas, pasoDestino) {
   return salida;
 }
 
+/** Esconde las gráficas que no enseñan nada en el mundo en marcha, y las pestañas que se quedan sin ninguna. */
+function mostrarGraficas() {
+  for (const lienzo of document.querySelectorAll('canvas.grafica')) lienzo.hidden = !enUso.ve(lienzo.id);
+  // Las notas que explican unas gráficas concretas, solo con alguna de ellas.
+  for (const nota of document.querySelectorAll('[data-explica]')) {
+    nota.hidden = !nota.dataset.explica.split(' ').some((id) => enUso.ve(id));
+  }
+  for (const boton of $('pestanas').querySelectorAll('[data-pestana]')) {
+    boton.hidden = !document.querySelector(`[data-hoja="${boton.dataset.pestana}"] canvas.grafica:not([hidden])`);
+    if (boton.hidden && boton.dataset.pestana === pestana) elegirPestana('poblacion');
+  }
+}
+
+/** Dibuja una gráfica de líneas, si está a la vista, con las líneas que enseñan algo (`canal`: su nombre en ESCALARES). */
+function lineasDe(id, { series, ...resto }) {
+  if ($(id).hidden) return;
+  dibujarLineas($(id), { ...resto, series: series.filter((serie) => !serie.canal || enUso.ve(serie.canal)) });
+}
+
 function dibujarPestana() {
   const s = ultimasSeries;
   if (!s) return;
@@ -407,29 +432,20 @@ function dibujarPestana() {
   const X = 'Año';
 
   if (pestana === 'poblacion' && esc) {
-    dibujarLineas($('g-poblacion'), {
+    lineasDe('g-poblacion', {
       x, series: [{ nombre: 'Organismos', y: e('poblacion') }],
       etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Población',
     });
-    dibujarLineas($('g-sucesos'), {
+    lineasDe('g-sucesos', {
       x,
       series: [
         { nombre: 'Nacimientos', y: e('nacimientos') },
         { nombre: 'Muertes por inanición', y: e('muertesInanicion') },
-        { nombre: 'Muertes al azar', y: e('muertesAzar') },
+        { nombre: 'Muertes al azar', y: e('muertesAzar'), canal: 'muertesAzar' },
+        { nombre: 'Muertes por depredación', y: e('muertesDepredacion'), canal: 'muertesDepredacion' },
       ],
       etiquetaX: X, etiquetaY: 'Por día', titulo: 'Nacimientos y muertes por día',
     });
-  }
-
-  if (pestana === 'genes') {
-    // Con un solo testigo, los de la capacidad, el umbral y la reserva no existen.
-    const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
-    for (const gen of GENES) {
-      $(`g-gen-${gen.clave}`).hidden = gen.distancia
-        ? !(enMundo && conDistanciaHeredable(enMundo))
-        : Boolean(gen.testigoDe) && gen.clave !== 'testigoVel' && !cinco;
-    }
   }
 
   if (pestana === 'genes' && esc && s.genes) {
@@ -467,7 +483,7 @@ function dibujarPestana() {
     const x1 = periodo === 'reciente' ? diaFinal / s.diasPorAnio : (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio;
     // Latitud subsolar: solo tiene sentido si cada columna resume pocos días.
     let lineas;
-    if (enMundo && serie.paso * 8 <= s.diasPorAnio) {
+    if (enMundo && enUso.ve('declinacion') && serie.paso * 8 <= s.diasPorAnio) {
       const y = new Float32Array(serie.longitud);
       for (let j = 0; j < serie.longitud; j++) {
         const anio = x0 + ((j + 0.5) * (x1 - x0)) / serie.longitud;
@@ -479,22 +495,22 @@ function dibujarPestana() {
       columnas: serie.longitud, filas: s.bandas, x0, x1, y0: 90, y1: -90,
       etiquetaX: X, etiquetaY: 'Latitud (°)', lineas,
     };
-    dibujarMapaCalor($('g-lat-densidad'), {
+    if (!$('g-lat-densidad').hidden) dibujarMapaCalor($('g-lat-densidad'), {
       ...comun, datos: grupo.densidad.datos, etiquetaValor: 'Casillas ocupadas',
       titulo: 'Ocupación por latitud', minValor: 0, maxValor: 1,
     });
-    dibujarMapaCalor($('g-lat-vel'), {
+    if (!$('g-lat-vel').hidden) dibujarMapaCalor($('g-lat-vel'), {
       ...comun, datos: grupo.vel.datos, etiquetaValor: 'Velocidad media',
       titulo: 'Velocidad media por latitud', paleta: 'secuencialCalida',
     });
-    dibujarMapaCalor($('g-lat-cap'), {
+    if (!$('g-lat-cap').hidden) dibujarMapaCalor($('g-lat-cap'), {
       ...comun, datos: grupo.cap.datos, etiquetaValor: 'Capacidad',
       titulo: 'Capacidad de almacenamiento por latitud (media geométrica)', paleta: 'secuencialFria', valorLog: true,
     });
   }
 
   if (pestana === 'migracion' && esc) {
-    dibujarLineas($('g-mig-latitud'), {
+    lineasDe('g-mig-latitud', {
       x,
       series: [
         { nombre: 'Latitud media de la población', y: e('latitudMedia') },
@@ -502,24 +518,24 @@ function dibujarPestana() {
       ],
       etiquetaX: X, etiquetaY: 'Latitud (°)', titulo: 'La población y el sol',
     });
-    dibujarLineas($('g-mig-linaje'), {
+    lineasDe('g-mig-linaje', {
       x,
       series: [
         { nombre: 'Desplazamiento total', y: e('desplTotal') },
-        { nombre: 'Debido a saltos', y: e('desplSaltos') },
+        { nombre: 'Debido a saltos', y: e('desplSaltos'), canal: 'desplSaltos' },
       ],
       etiquetaX: X, etiquetaY: 'Grados hacia el norte',
       titulo: 'Desplazamiento de los linajes desde el último solsticio',
     });
-    dibujarLineas($('g-mig-velocidad'), {
+    lineasDe('g-mig-velocidad', {
       x,
       series: [
         { nombre: 'Velocidad (media)', y: e('velMedia') },
-        { nombre: 'Su gen testigo (media)', y: e('testigoVelMedia'), discontinua: true },
+        { nombre: 'Su gen testigo (media)', y: e('testigoVelMedia'), discontinua: true, canal: 'testigoVelMedia' },
       ],
       etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente a su gen testigo',
     });
-    dibujarLineas($('g-mig-fracciones'), {
+    lineasDe('g-mig-fracciones', {
       x,
       series: [
         { nombre: 'Velocidad exactamente 0', y: e('inmoviles') },
@@ -534,19 +550,19 @@ function dibujarPestana() {
     dibujarApiladas($('g-energia'), {
       x,
       series: [
-        { nombre: 'Seguir vivo', y: e('gastoBase') },
-        { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
-        ...(enMundo && enMundo.cromosoma === 'si' && enMundo.costeLetra > 0 ? [{ nombre: 'Letras del cromosoma', y: e('gastoCromosoma') }] : []),
-        { nombre: 'Moverse', y: e('movimiento') },
+        { nombre: nombreGastoBase(enMundo), y: e('gastoBase') },
+        { nombre: 'Mantener la capacidad', y: e('gastoCapacidad'), canal: 'gastoCapacidad' },
+        { nombre: 'Letras del cromosoma', y: e('gastoCromosoma'), canal: 'gastoCromosoma' },
+        { nombre: 'Moverse', y: e('movimiento'), canal: 'movimiento' },
         { nombre: 'Reproducirse', y: e('reproduccion') },
-        ...(enMundo && enMundo.testigos === 'cinco' ? [{ nombre: 'Genes testigo', y: e('gastoTestigos') }] : []),
-        { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria') },
+        { nombre: 'Genes testigo', y: e('gastoTestigos'), canal: 'gastoTestigos' },
+        { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria'), canal: 'recorteCria' },
         { nombre: 'Luz que no cupo (reserva llena)', y: e('desperdicio') },
-      ],
+      ].filter((serie) => !serie.canal || enUso.ve(serie.canal)),
       etiquetaX: X, etiquetaY: 'Energía por organismo y ciclo',
       titulo: 'En qué se va la energía', normalizar: $('c-normalizar').checked,
     });
-    dibujarLineas($('g-llenado'), {
+    lineasDe('g-llenado', {
       x,
       series: [
         { nombre: 'Reserva media (energía / capacidad)', y: e('llenado') },
@@ -570,15 +586,15 @@ function dibujarPestana() {
     const marcasX = extinciones.map(({ especie, dia }) => ({
       x: (dia + 1) / s.diasPorAnio, color: colores[especie], nombre: `Extinción · ${nombres[especie] ?? especie}`,
     }));
-    dibujarLineas($('g-esp-poblacion'), {
+    lineasDe('g-esp-poblacion', {
       x, series: elegir(poblaciones), marcasX,
       etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Organismos de cada especie',
     });
-    dibujarLineas($('g-esp-velocidad'), {
+    lineasDe('g-esp-velocidad', {
       x, series: elegir(velocidades),
       etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad media de cada especie',
     });
-    dibujarLineas($('g-esp-fidelidad'), {
+    lineasDe('g-esp-fidelidad', {
       x,
       series: presentes[2]
         ? [
@@ -592,7 +608,7 @@ function dibujarPestana() {
     });
   }
 
-  if (pestana === 'capacidades' && esc) dibujarCapacidades({ s, x, e, enMundo, X });
+  if (pestana === 'capacidades' && esc) dibujarCapacidades({ s, x, e, enMundo, X, lineasDe });
 
   if (pestana === 'estrategias' && s.hist2d) {
     const datos = Float32Array.from(s.hist2d, (v) => (v > 0 ? v : NaN));
@@ -982,18 +998,21 @@ $('mapa').addEventListener('click', (suceso) => {
   trabajador.postMessage({ tipo: 'inspeccionar', celda: celdaElegida });
 });
 
-$('pestanas').addEventListener('click', (suceso) => {
-  const boton = suceso.target.closest('[data-pestana]');
-  if (!boton) return;
-  pestana = boton.dataset.pestana;
+function elegirPestana(nombre) {
+  pestana = nombre;
   for (const b of $('pestanas').querySelectorAll('[data-pestana]')) {
-    b.setAttribute('aria-selected', String(b === boton));
+    b.setAttribute('aria-selected', String(b.dataset.pestana === nombre));
   }
   for (const hoja of document.querySelectorAll('[data-hoja]')) {
     hoja.hidden = hoja.dataset.hoja !== pestana;
   }
   seriesSucias = true;
   pedirSeries();
+}
+
+$('pestanas').addEventListener('click', (suceso) => {
+  const boton = suceso.target.closest('[data-pestana]');
+  if (boton) elegirPestana(boton.dataset.pestana);
 });
 
 $('b-exportar-parametros').addEventListener('click', () => {

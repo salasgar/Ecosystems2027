@@ -145,6 +145,7 @@ function anunciarMundo(extra = {}) {
   postMessage({
     tipo: 'creado',
     parametros: { ...mundo.p },
+    cambios: mundo.historial.cambios, // los hechos en marcha, si viene de un archivo
     semilla: mundo.semilla,
     columnas: mundo.n,
     filas: mundo.m,
