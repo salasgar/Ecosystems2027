@@ -35,8 +35,10 @@ function escribir(nombre, muestras, parametros = {}) {
   writeFileSync(join(dir, 'celdas.bin'), binario(Int32Array.from(todos, (o) => o.fila * p.columnas)));
   writeFileSync(join(dir, 'niveles.bin'), binario(niveles));
   writeFileSync(join(dir, 'cromosomas.bin'), Buffer.alloc(L * todos.length, 3));
+  const conFundador = todos.some((o) => o.fundador !== undefined);
+  if (conFundador) writeFileSync(join(dir, 'fundadores.bin'), binario(Int32Array.from(todos, (o) => o.fundador ?? 0)));
   writeFileSync(join(dir, 'indice.json'), JSON.stringify({
-    semilla: 1, muestra: p.diasPorAnio, parametros: p,
+    semilla: 1, muestra: p.diasPorAnio, parametros: p, fundadores: conFundador,
     muestras: muestras.map((m, t) => ({ dia: t * p.diasPorAnio, N: m.length, muertesDepredacion: t * 30, muertesAzar: t * 60, muertesInanicion: t * 10 })),
   }));
   return dir;
@@ -147,4 +149,16 @@ test('genealogia-cromosoma guarda los niveles con precisión de sobra para compa
 test('genealogia-cromosoma no acepta una longitud que cambia: guardaría los cromosomas descolocados', async () => {
   const dir = join(carpeta, 'largo');
   await assert.rejects(salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA, 'mutacionLongitud=0.001', 'longitudMaxima=200'])), /longitud/);
+});
+
+test('linajes: dos cazadores sin antepasado y de fundadores distintos son dos linajes', { todo: 'auditoría 11: los que no tienen antepasado se juntan en un linaje' }, async () => {
+  const cazador = (fundador) => ({ ...org(0, 3, 0), fundador });
+  const d = await analiza(escribir('sembrados', [[org(14, 0, 0)], [cazador(1), cazador(2)]]));
+  assert.equal(d.linajes.total, 2);
+});
+
+test('linajes: las crías de un mismo sembrado, también sin antepasado en la muestra anterior, son un linaje', async () => {
+  const cazador = (fundador) => ({ ...org(0, 3, 0), fundador });
+  const d = await analiza(escribir('hermanos', [[org(14, 0, 0)], [cazador(1), cazador(1), cazador(1)]]));
+  assert.equal(d.linajes.total, 1);
 });
