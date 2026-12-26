@@ -91,24 +91,35 @@ Parejas de mundos con la misma siembra, sin y con carnívoros, 50 años. Punto b
 2,4, sin día y noche ni estaciones, 40 parejas. La robustez añade cuatro puntos, con 20 o 40 parejas
 cada uno. Van numerados aparte (4.1, 4.2…). Las cifras son medianas de las parejas.
 
-- **4.1. No aparece ningún caso en que los carnívoros eviten extinciones.** La hipótesis era que un
-  ecosistema con carnívoros es más estable. En el punto base los herbívoros no se extinguen en
-  ninguna rama, y en tres de los cuatro puntos de robustez la comparación no es concluyente.
-- **4.2. Con día y noche y luz 3,6, los carnívoros acaban con los herbívoros.** Se extinguen en las
-  40 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos (p ≈ 7 · 10⁻¹²). Después
+- **4.1. En los cinco puntos simulados a 50 años, los carnívoros no evitan ninguna extinción** (0
+  de 160 parejas). La hipótesis era que un ecosistema con carnívoros es más estable. Pero casi no
+  había qué evitar: en cuatro puntos los herbívoros no se extinguen nunca sin carnívoros, y en el
+  quinto se extinguen siempre, con ellos y sin ellos. Así que la hipótesis no ha llegado a ponerse
+  a prueba. En la calibración, más corta, hay una excepción entre las 264 parejas con datos
+  guardados: con luz 1,2 y la semilla 111, los herbívoros se extinguen el día 40 sin carnívoros y
+  con ellos queda uno a los diez años.
+- **4.2. Con día y noche y luz 3,6, los carnívoros acaban con los herbívoros.** Se extinguen en
+  las 40 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos (p ≈ 7 · 10⁻¹²). Después
   mueren los carnívoros. Es un punto elegido sabiendo por la calibración que ahí se hundían: no
-  dice lo frecuente que es.
-- **4.3. Con carnívoros, los herbívoros oscilan más.** Pasa en 39 de las 40 parejas del punto base y
-  en las 65 que se pueden medir con luz 4,8, con carnívoros que aprovechan toda la presa y con día
-  y noche. Con estaciones a 45° no hay diferencia (14 de 28).
-- **4.4. La luz de más se la llevan sobre todo los carnívoros.** Al doblar la luz, los herbívoros
-  pasan de 110 a 288 si están solos, pero solo de 91 a 111 con carnívoros, que pasan de 52 a 129.
+  dice lo frecuente que es. *En revisión: en la calibración, en un tablero de 64 × 32, también se
+  hunden con luz uniforme (en 5 o 6 de 6 parejas con carnívoros y en 0 o 1 sin ellos); falta
+  separar el efecto del día y la noche del del tamaño del tablero.*
+- **4.3. Con carnívoros, los herbívoros oscilan más.** Pasa en 39 de las 40 parejas del punto base
+  y en las 65 que se pueden medir con luz 4,8, con carnívoros que aprovechan toda la presa y con
+  día y noche. En el punto base el efecto es pequeño (de 1,45 a 1,91, donde 1 es el azar de contar
+  individuos). Con estaciones a 45° no se puede medir: los carnívoros mueren hacia el día 210 y
+  casi toda la ventana de medida es posterior.
+- **4.4. Con carnívoros, la luz de más casi no aumenta los herbívoros.** Al doblar la luz, pasan
+  de 110 a 288 si están solos, pero solo de 91 a 111 con carnívoros; los que crecen son los
+  carnívoros (de 52 a 129) y las plantas (de 3 920 a 6 243). Son números de organismos, no
+  energía, y la comparación, entre semillas distintas, no estaba prevista en el plan.
 - **4.5. Con carnívoros hay más plantas.** En el punto base, un 55 % más de plantas y un 17 % menos
   de herbívoros.
 - **4.6. Queda una sola modalidad de movimiento de herbívoros**, hacia el día 40, con carnívoros y
   sin ellos. Ganan la que gira, la que va por tramos o la heredera; la errante, nunca.
-- **4.7. En los herbívoros la fidelidad baja a 0,085**, al revés que en los organismos del
-  experimento 3 (hallazgo 18).
+- **4.7. En los herbívoros herederos la fidelidad baja a 0,085**, con carnívoros y sin ellos (21
+  ramas en que ganan los herederos). Este experimento no tiene estaciones; en el experimento 3,
+  sin estaciones, también bajaba, a 0,40 (hallazgo 22), y con ellas subía (hallazgo 18).
 - **4.8. La fuerza de los carnívoros sube sin que se vea dónde para:** de 1,9 en el día 40 a 4,1 en el
   año 50.
 
@@ -343,10 +354,12 @@ ecosistema. Sin revisar por Juan Luis.
   día? Todo lo anterior es con los parámetros por defecto.
 - **¿Hay algún caso, en el experimento 4, en que los carnívoros eviten la extinción de los
   herbívoros?** Haría falta un punto en que los herbívoros solos se extingan a veces y los
-  carnívoros duren. No apareció en los 30 de la calibración; habría que buscarlo a 50 años.
+  carnívoros duren. Ninguno de los 30 de la calibración cumplía las dos cosas (hay una pareja
+  suelta en que sí pasa: hallazgo 4.1); habría que buscarlo a 50 años.
 - **¿Por qué, en el experimento 4, los carnívoros hunden a los herbívoros con día y noche y no con
-  luz uniforme?** Lo más natural es que amplifiquen una oscilación que el día y la noche ya hacen
-  mayor; no está comprobado.
+  luz uniforme, en el tablero de 128 × 64?** (En el de 64 × 32 los hunden también con luz
+  uniforme: hallazgo 4.2.) Lo más natural es que amplifiquen una oscilación que el día y la noche
+  ya hacen mayor; no está comprobado.
 - **¿Por qué, en el experimento 6 con mucha luz, el ataque queda por encima de la cifra sin
   efecto?** ¿Selección de ahora o un resto de los primeros años que se borra despacio? Con poca
   luz ya se sabe que es solo mutación (hallazgo 6.2).
