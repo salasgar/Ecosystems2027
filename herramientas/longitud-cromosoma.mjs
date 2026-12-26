@@ -49,7 +49,11 @@ export const errorTipico = (v) => {
 };
 
 /** «media ± error típico» de los valores de las semillas, con `n` cifras en la media. */
-export const mediaConError = (v, n = 4) => `${f(media(v), n)} ± ${f(errorTipico(v), 2)}`;
+export const mediaConError = (v, n = 4) => {
+  const con = v.filter(Number.isFinite).length;
+  const falta = con > 0 && con < v.length ? ` (n = ${con} de ${v.length})` : '';
+  return `${f(media(v), n)} ± ${f(errorTipico(v), 2)}${falta}`;
+};
 
 /** Medidas del estado actual. No gasta azar ni cambia nada del mundo. */
 export function medir(mundo, caps) {
