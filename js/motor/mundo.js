@@ -129,6 +129,10 @@ export function contabilidadVacia() {
     energiaRepuestos: 0,   // la energía con la que entraron
     peleasTipo2: 0,        // ataques resueltos con el ataque 2 (solo con dos tipos de ataque)
     muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
+    peleasTipo3: 0,        // lo mismo con los ataques 3 y 4 (solo con cromosoma)
+    muertesTipo3: 0,
+    peleasTipo4: 0,
+    muertesTipo4: 0,
     // Experimento 8 (cromosoma circular):
     clonados: 0,           // clones de organismos vivos añadidos por la reposición del arranque
     gastoToxicos: 0,       // la parte del gasto fijo que se debe a los tóxicos
@@ -180,6 +184,8 @@ export function crearMundo(parametros, semilla = 1) {
     tablaCodigo: null,
     // Capacidades del cromosoma que se encienden por separado (ver cromosoma.js).
     cromAtaque: false,
+    ataques: null,  // con varios tipos de ataque: la cifra de cada tipo, un array por tipo
+    defensas: null, // y la de su defensa
     cromMovilidad: false,
     cria: null,
     umbralCria: null,
@@ -932,6 +938,8 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     gastoFijo: mundo.gastoFijo[i],
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
+    // Con varios tipos de ataque leídos del cromosoma: las cifras de cada tipo, por orden.
+    ...(mundo.ataques !== null ? { ataques: mundo.ataques.map((a) => a[i]), defensas: mundo.defensas.map((d) => d[i]) } : {}),
     // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.
     ...(mundo.sinResistencia1 !== null ? { resistencia1: Math.round((1 - mundo.sinResistencia1[i]) * 14), resistencia2: Math.round((1 - mundo.sinResistencia2[i]) * 14) } : {}),
     ...(mundo.absorcion1 !== null ? { absorcion1: Math.round(mundo.absorcion1[i] * 14), absorcion2: Math.round(mundo.absorcion2[i] * 14) } : {}),

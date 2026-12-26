@@ -1048,6 +1048,55 @@ entre corchetes, la diferencia con «sin» por semilla dividida por su error tí
   60. El umbral se pone de golpe en un mundo que ha evolucionado sin él.
 
 
+### Opción: varios tipos de ataque
+
+Pedida por Juan Luis el 2026-12-26: poder poner varios tipos de ataque, cada uno con su defensa. Es
+la idea «n armas y n escudos» de [IDEAS.md](../IDEAS.md#armas-y-escudos). **Por defecto hay un solo
+tipo**, y entonces todo da lo mismo que antes, número a número.
+
+- **Se enciende** con `tiposAtaqueCromosoma` (de 1 a 4; 1 por defecto), y solo cuenta con
+  `ataqueCromosoma = si`. Cada tipo añade dos capacidades al cromosoma, un ataque y su defensa, cada
+  una con su secuencia de 17 letras y su nivel de 0 a 14.
+- **Una defensa solo sirve contra el ataque de su tipo.** El ataque 2 se compara con la defensa 2 de
+  la presa, tenga la que tenga de las demás. Lo demás del combate no cambia: gana el nivel
+  estrictamente mayor, o el sorteo si `combate = azar`, y el parentesco perdona igual.
+- **Con qué ataque ataca quien tiene varios** lo dice `usoAtaques`: con `azar` (por defecto), con uno
+  de los que tiene, todos con la misma probabilidad; con `mejor`, con el que más ventaja le da contra
+  esa presa (su nivel menos el de la defensa de ese tipo; si empatan, el de número más bajo). Con
+  `mejor`, a la presa le basta que le falte una defensa para estar en peligro. Quien tiene un solo
+  ataque usa siempre ese.
+- **No cuesta energía** tener un ataque o una defensa, como las demás capacidades. Con cuatro tipos
+  hacen falta 68 letras solo para las cuatro defensas enteras: para que quepa todo, hay que alargar
+  el cromosoma.
+
+| Tipo | Ataque | Defensa |
+|---|---|---|
+| 1 | `0214 0020011131230` | `4210 1100103200123` |
+| 2 | `4120 1031100020123` | `1402 2312010030110` |
+| 3 | `2401 3010031010221` | `4201 1023110201300` |
+| 4 | `1420 3121020113000` | `0421 1300122103010` |
+
+- **Las secuencias** son, como las otras, las letras de la fotosíntesis en otro orden, así que todas
+  son igual de probables por azar. Eso vale con `semillaCodigo = 0`: con otra tabla, las de los tipos
+  2 a 4 casi siempre se tienen que sortear con otras letras, y unos tipos son más fáciles de
+  encontrar por azar que otros.
+- **En la app:** grupo «Cromosoma circular», «Tipos de ataque, cada uno con su defensa» (hay que
+  reiniciar). El mapa se puede colorear por el ataque o por la defensa de más nivel de cada
+  organismo; en el color RGB, el rojo y el azul son el tipo en que tiene más nivel. La pestaña
+  «Capacidades» dibuja la media de cada tipo, y al pulsar en un organismo salen todos sus niveles.
+- **Para medir:** `herramientas/cromosoma-capacidades.mjs` añade cuántos ataques y cuántas defensas
+  lleva cada organismo, y qué parte de las peleas y de los comidos es de cada tipo.
+- **Sin corridas todavía.** Solo se ha comprobado que funciona (dos semillas, 3 años, 150 letras, tres
+  tipos): no hay resultados sobre si con más tipos hay más biodiversidad.
+- Tests: `tests/cromosoma-tipos-ataque.test.js` (18).
+
+| Decisión | Quién | Por qué |
+|---|---|---|
+| Varios tipos de ataque, cada uno con su defensa | Juan Luis, 2026-12-26 | Es el encargo |
+| Hasta cuatro tipos | Claude, revisable | Con las letras de la nota hay 24 códigos posibles, y con cuatro tipos ya se usan 16 |
+| Solo se ataca con los ataques que se tienen | Claude, revisable | En el experimento 6 el tipo se sortea aunque no se tenga ese ataque; aquí, el que se especializara en uno perdería casi todos los intentos |
+| Al azar entre los que tiene, por defecto | Claude, revisable | Es lo más parecido al experimento 6. La otra regla queda como opción |
+
 ## Tercera parte: un biotopo que no es igual en todas partes
 
 **Características:** 1, biodiversidad, y 3, el medio físico ([FILOSOFIA.md](../../FILOSOFIA.md)).

@@ -66,6 +66,9 @@ const VECINA_DC = Int32Array.of(-1, 0, 1, -1, 1, -1, 0, 1);
  * se multiplica por un número al azar entre 0 y 1 (dos números de `est`: primero
  * el del atacante). Sin esas dos opciones no se gasta azar. `est` es el generador
  * del mundo, ya volcado.
+ *
+ * Con el cromosoma circular y varios tipos de ataque (experimento 8), se usa uno de
+ * los que tenga el atacante, contra la defensa de ese tipo (ver `elegirAtaque`).
  */
 export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   const vf = f + VECINA_DF[k];
@@ -87,6 +90,7 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   let a = mundo.ataque[i];
   let d = mundo.defensa[j];
   let tipo2 = false;
+  let tipo = 0; // con cromosoma y varios tipos, el que se usa (0 es el primero)
   if (p.tiposAtaque === 'dos') {
     const q = p.eleccionAtaque === 'hereditaria' ? mundo.preferenciaAtaque1[i] : p.probAtaque1;
     if (!(entero32(est) < q * DOS32)) {
@@ -95,6 +99,12 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
       d = mundo.defensa2[j];
       cont.peleasTipo2++;
     }
+  }
+  if (mundo.ataques !== null) {
+    tipo = elegirAtaque(mundo, i, j, est);
+    a = mundo.ataques[tipo][i];
+    d = mundo.defensas[tipo][j];
+    if (tipo > 0) cont[PELEAS_TIPO[tipo]]++;
   }
   if (p.combate === 'azar') {
     a *= entero32(est) / DOS32;
@@ -108,11 +118,52 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   cont.energiaMuertos += presa;
   cont.muertesDepredacion++;
   if (tipo2) cont.muertesTipo2++;
+  if (tipo > 0) cont[MUERTES_TIPO[tipo]]++;
   if (mundo.alMorir !== null) mundo.alMorir(j, t, false, false, true);
   mundo.rejilla[mundo.celda[j]] = -1;
   mundo.celda[j] = -1;
   mundo.muertos[mundo.nMuertosCiclo++] = j;
   return E + comido;
+}
+
+// Contadores de los ataques de cada tipo (los del primero son el resto hasta el total).
+const PELEAS_TIPO = [null, 'peleasTipo2', 'peleasTipo3', 'peleasTipo4'];
+const MUERTES_TIPO = [null, 'muertesTipo2', 'muertesTipo3', 'muertesTipo4'];
+
+/**
+ * Tipo de ataque (0 es el primero) que usa el organismo `i` contra el `j`, con
+ * cromosoma y varios tipos. Solo cuentan los que tiene (cifra mayor que 0). Con
+ * `usoAtaques` = «mejor», el que más ventaja le da: el de mayor ataque menos
+ * defensa (el primero, si empatan). Con «azar», uno de ellos, todos con la misma
+ * probabilidad; gasta un número de `est`, y ninguno si solo tiene uno.
+ */
+function elegirAtaque(mundo, i, j, est) {
+  const { ataques, defensas } = mundo;
+  let elegido = 0;
+  if (mundo.p.usoAtaques === 'mejor') {
+    let ventaja = -Infinity;
+    for (let k = 0; k < ataques.length; k++) {
+      const a = ataques[k][i];
+      if (a > 0 && a - defensas[k][j] > ventaja) {
+        ventaja = a - defensas[k][j];
+        elegido = k;
+      }
+    }
+    return elegido;
+  }
+  let cuantos = 0;
+  for (let k = 0; k < ataques.length; k++) {
+    if (ataques[k][i] > 0) {
+      cuantos++;
+      elegido = k;
+    }
+  }
+  if (cuantos <= 1) return elegido;
+  let quedan = Math.floor((entero32(est) / DOS32) * cuantos);
+  for (let k = 0; k < ataques.length; k++) {
+    if (ataques[k][i] > 0 && quedan-- === 0) return k;
+  }
+  return elegido;
 }
 
 /**

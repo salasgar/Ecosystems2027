@@ -4,7 +4,7 @@
 import { color } from './paletas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
-import { sustanciasEn } from '../motor/cromosoma.js';
+import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -14,6 +14,13 @@ const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDi
 export const COLOR_ATAQUE = '#e03a3a';
 export const COLOR_FOTOSINTESIS = '#2da44e';
 export const COLOR_DEFENSA = '#2f6fdb';
+
+// Colores de los tipos de ataque 1 a 4 (y de sus defensas) en el mapa; delante, el de no tener ninguno.
+const COLORES_TIPO = ['#3f4650', '#e03a3a', '#e8a13a', '#8e5bd0', '#1fa8b8'];
+const categoriasDeTipo = (ninguno, nombre) => COLORES_TIPO.map((c, k) => ({ nombre: k === 0 ? ninguno : `${nombre} ${k}`, color: c }));
+
+/** Cuántos tipos de ataque leídos del cromosoma hay en el mundo en marcha (0 sin cromosoma). */
+export const tiposEnCromosoma = (p) => (p && p.cromosoma === 'si' ? tiposDeAtaque(p) : 0);
 
 /** Escalas de mapa que se suman a las de `mapa.js`. */
 export const ESCALAS_CAPACIDADES = {
@@ -38,6 +45,10 @@ export const ESCALAS_CAPACIDADES = {
       { nombre: 'A los dos', color: '#00b894' },
     ],
   },
+  // Categóricas (experimento 8 con varios tipos de ataque): en qué tipo tiene más nivel cada
+  // organismo. El valor, de 0 (ninguno) a 4, lo calcula trabajador/capacidades.js.
+  tipoAtaque: { nombre: 'Ataque de más nivel', categorias: categoriasDeTipo('Sin ataque', 'Ataque') },
+  tipoDefensa: { nombre: 'Defensa de más nivel', categorias: categoriasDeTipo('Sin defensa', 'Defensa') },
 };
 
 // ---------------------------------------------------------------- Triángulo
@@ -132,6 +143,7 @@ export function leyendaRgb(escala, enMundo) {
   if (!escala.rgb) return false;
   let nombre = 'Ataque, fotosíntesis y defensa';
   if (enMundo && enMundo.tiposAtaque === 'dos') nombre += ' (rojo y azul suman los dos tipos)';
+  if (tiposEnCromosoma(enMundo) > 1) nombre += ' (rojo y azul: el tipo en que tiene más nivel)';
   if (enMundo && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
   $('leyenda-nombre').textContent = nombre;
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max', 'leyenda-categorias']) $(id).hidden = true;
@@ -269,6 +281,11 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
     medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
     if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
   }
+  const COLORES_MAS_TIPOS = [['#e8913a', '#27a4b8'], ['#b0487e', '#6f86c9'], ['#8c5a2b', '#5a4fb0']];
+  for (let k = 2; k <= tiposEnCromosoma(enMundo); k++) {
+    const [deAtaque, deDefensa] = COLORES_MAS_TIPOS[k - 2];
+    medias.push({ nombre: `Ataque ${k}`, y: e(`ataque${k}Media`), color: deAtaque }, { nombre: `Defensa ${k}`, y: e(`defensa${k}Media`), color: deDefensa });
+  }
   if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
   dibujarLineas($('g-cap-medias'), {
     x,
@@ -367,6 +384,9 @@ export function detalleCapacidades(datos, enMundo) {
     let texto = ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`;
     // Las capacidades que se encienden por separado (ataque y defensa, movilidad y reproducción).
     if (enMundo.ataqueCromosoma === 'si') texto += ` · nivel de ataque ${nivel(datos.ataque)} · nivel de defensa ${nivel(datos.defensa)}`;
+    if (datos.ataques !== undefined) {
+      for (let k = 1; k < datos.ataques.length; k++) texto += ` · ataque ${k + 1}: ${nivel(datos.ataques[k])} · defensa ${k + 1}: ${nivel(datos.defensas[k])}`;
+    }
     if (enMundo.movilidadCromosoma === 'si' && enMundo.velocidadCromosoma > 0) {
       texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
     }

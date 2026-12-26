@@ -31,7 +31,7 @@
 // en que nacen.
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
-import { nacerConCromosoma, moverCromosoma } from './cromosoma.js';
+import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
@@ -133,7 +133,8 @@ export function avanzar(mundo, nCiclos) {
   // Freno del tamaño (costeReserva): gasto extra por ciclo = frenoReserva · E². 0 = apagado.
   const frenoReserva = capProporcional ? p.costeReserva / (p.reservaReferencia * p.reservaReferencia) : 0;
   const dosTipos = hayCap && p.tiposAtaque === 'dos';
-  const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
+  const variosAtaques = mundo.ataques !== null; // varios tipos de ataque leídos del cromosoma
+  const azarEnAtaque = dosTipos || variosAtaques || p.combate === 'azar'; // el ataque gasta números al azar
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
   const conCromosoma = mundo.cromosoma !== null;
   // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
@@ -472,7 +473,7 @@ export function avanzar(mundo, nCiclos) {
         // 6b. Ataque. Con probabilidad `frecuenciaAtaque` prueba una de las 8 casillas
         // vecinas; si hay alguien, no es un pariente al que respete y su ataque
         // supera la defensa del otro, se lo come (capacidades.js, intentarAtaque).
-        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0))) {
+        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0) || (variosAtaques && tieneOtroAtaque(mundo, i)))) {
           tt = (((ra + rb) | 0) + rd) | 0;
           rd = (rd + 1) | 0;
           ra = rb ^ (rb >>> 9);

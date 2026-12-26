@@ -22,6 +22,8 @@ const DOS32 = 4294967296;
 const TODAS = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion'];
 // Con las de las sustancias (tercera parte; sus tests están en cromosoma-sustancias.test.js).
 const CON_SUSTANCIAS = [...TODAS, 'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
+// Y con los tipos de ataque 2 a 4 (sus tests están en cromosoma-tipos-ataque.test.js).
+const TABLA_ENTERA = [...CON_SUSTANCIAS, 'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
 const APAGADAS = { ataqueCromosoma: 'no', movilidadCromosoma: 'no', reproduccionCromosoma: 'no' };
 const ENCENDIDAS = { ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si' };
 
@@ -115,7 +117,7 @@ test('parámetros: los cinco nuevos existen y vienen apagados', () => {
 });
 
 test('activas: según lo encendido, en el orden de la tabla', () => {
-  assert.deepEqual(CAPACIDADES_CROMOSOMA, CON_SUSTANCIAS);
+  assert.deepEqual(CAPACIDADES_CROMOSOMA, TABLA_ENTERA);
   assert.deepEqual(activas(APAGADAS), ['fotosintesis', 'neutra']);
   assert.deepEqual(activas(porDefecto()), ['fotosintesis', 'neutra']);
   assert.deepEqual(activas(ENCENDIDAS), TODAS);
@@ -143,7 +145,7 @@ test('nivelesDe: solo las capacidades encendidas, de 0 a 14', () => {
 
 test('tabla: con 0, las seis secuencias fijadas', () => {
   const t = tablaDeCodigo(0);
-  assert.deepEqual(Object.keys(t).sort(), [...CON_SUSTANCIAS].sort());
+  assert.deepEqual(Object.keys(t).sort(), [...TABLA_ENTERA].sort());
   for (const nombre of TODAS) {
     assert.ok(t[nombre] instanceof Uint8Array, nombre);
     assert.equal(textoDeLetras(t[nombre]), SEC[nombre], nombre);

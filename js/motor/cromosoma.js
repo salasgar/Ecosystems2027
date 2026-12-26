@@ -23,7 +23,10 @@
 //   ataque y defensa (`ataqueCromosoma`)   las cifras `ataque` y `defensa` del
 //                 experimento 6 valen 100 · nivel / 14, y el combate es el de
 //                 allí (capacidades.js, intentarAtaque). Apagadas, valen 0 en
-//                 todos: nadie ataca a nadie.
+//                 todos: nadie ataca a nadie. Puede haber hasta cuatro tipos de
+//                 ataque (`tiposAtaqueCromosoma`), cada uno con su defensa: son
+//                 otras dos capacidades por tipo, y la defensa de un tipo solo
+//                 sirve contra el ataque de ese tipo.
 //   movilidad (`movilidadCromosoma`)       la velocidad del organismo (el gen
 //                 `vel` de siempre) vale `velocidadCromosoma` · nivel / 14, y
 //                 se mueve y paga por ello como cualquier errante.
@@ -133,10 +136,15 @@ function contiene(secuencia, codigo) {
  * dos primeras están siempre; las otras, según los parámetros (ver `activas`).
  */
 export const CAPACIDADES_CROMOSOMA = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion',
-  'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
+  'toxico1', 'toxico2', 'nutriente1', 'nutriente2',
+  'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
 // Las que se añaden a las dos de siempre. Su secuencia se sortea después de las otras
 // dos y con un generador propio de cada una, así que añadirlas no cambia las de antes.
-const EXTRAS = ['ataque', 'defensa', 'movilidad', 'reproduccion', 'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
+const EXTRAS = ['ataque', 'defensa', 'movilidad', 'reproduccion', 'toxico1', 'toxico2', 'nutriente1', 'nutriente2',
+  'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
+/** Nombre de la capacidad de ataque (y de la de defensa) de cada tipo, hasta cuatro; el primero no lleva número. */
+export const ATAQUES = ['ataque', 'ataque2', 'ataque3', 'ataque4'];
+export const DEFENSAS = ['defensa', 'defensa2', 'defensa3', 'defensa4'];
 /** Cuántas sustancias de cada clase puede haber como mucho. */
 export const MAX_SUSTANCIAS = 2;
 const BARAJAS_EXTRA = 200; // intentos de barajar las letras de la fotosíntesis antes de sortear la secuencia
@@ -149,7 +157,14 @@ export function activas(p) {
   if (p.reproduccionCromosoma === 'si') lista.push('reproduccion');
   for (let k = 1; k <= p.toxicos; k++) lista.push(`toxico${k}`);
   for (let k = 1; k <= p.nutrientes; k++) lista.push(`nutriente${k}`);
+  for (let k = 1; k < tiposDeAtaque(p); k++) lista.push(ATAQUES[k], DEFENSAS[k]);
   return lista;
+}
+
+/** Cuántos tipos de ataque se leen del cromosoma con los parámetros `p`: de 0 (sin ataque) a 4. */
+export function tiposDeAtaque(p) {
+  if (p.ataqueCromosoma !== 'si') return 0;
+  return p.tiposAtaqueCromosoma ?? 1;
 }
 
 /**
@@ -217,7 +232,7 @@ function compatiblesAlDerecho(una, otra) {
   return !contieneAlDerecho(una, otra.subarray(0, LARGO_CODIGO)) && !contieneAlDerecho(otra, una.subarray(0, LARGO_CODIGO));
 }
 
-// Desde esta posición de EXTRAS (las capacidades de las sustancias), si barajando no
+// Desde esta posición de EXTRAS (las sustancias y los tipos de ataque 2 a 4), si barajando no
 // sale una secuencia que cumpla la regla entera, vale una que la cumpla al derecho.
 // Con las letras de la nota hay 24 códigos posibles y cada capacidad gasta el suyo y
 // su inverso: con la regla entera solo cabe una capacidad más después de las seis.
@@ -229,10 +244,10 @@ const PRIMERA_AL_DERECHO = 4;
  * nivel entre sí), de modo que ningún código aparezca dentro de otra secuencia de
  * la tabla, ni al derecho ni al revés: así todas son igual de probables por azar
  * y tener una no da ni quita otra. Si barajando no sale (un código con letras
- * repetidas tiene pocas ordenaciones), las capacidades de las sustancias prueban
- * otras tantas barajas exigiendo la regla solo al derecho, que es como lee el
- * motor. Y si tampoco, se sortea letra a letra, con las frecuencias de las
- * letras. Usa un generador propio.
+ * repetidas tiene pocas ordenaciones), las capacidades de las sustancias y las de
+ * los tipos de ataque 2 a 4 prueban otras tantas barajas exigiendo la regla solo
+ * al derecho, que es como lee el motor. Y si tampoco, se sortea letra a letra, con
+ * las frecuencias de las letras. Usa un generador propio.
  */
 function secuenciaExtra(clave, indice, foto, anteriores) {
   const est = crearAzar((Math.imul(clave ^ 0x0c0d160, 0x9e3779b1) + 0x7f4a7c15 * (indice + 1)) >>> 0);
@@ -416,6 +431,14 @@ export function prepararCromosomas(mundo) {
   // Las capacidades que se encienden por separado (ver la cabecera).
   const p = mundo.p;
   mundo.cromAtaque = p.ataqueCromosoma === 'si';
+  // Varios tipos de ataque: las cifras de cada tipo, por orden. Los dos primeros usan los
+  // campos de siempre; los demás, uno propio. Con un solo tipo, null: todo va como sin ellos.
+  const tipos = tiposDeAtaque(p);
+  if (tipos > 1) {
+    const cifras = (nombres) => nombres.slice(0, tipos).map((nombre, k) => (k < 2 ? mundo[nombre] : new Float64Array(mundo.capacidad)));
+    mundo.ataques = cifras(ATAQUES);
+    mundo.defensas = cifras(DEFENSAS);
+  }
   mundo.cromMovilidad = p.movilidadCromosoma === 'si';
   if (p.reproduccionCromosoma === 'si') {
     mundo.cria = new Float64Array(mundo.capacidad);       // cifra (0 a 100) de la capacidad de reproducirse
@@ -448,6 +471,34 @@ export function prepararCromosomas(mundo) {
       }
     }
   }
+}
+
+/** Lee del cromosoma del organismo `i` el ataque y la defensa de los tipos desde el número `desde` (0 es el primero). */
+function leerAtaques(mundo, i, desde) {
+  if (mundo.ataques === null) return;
+  const L = mundo.largoCromosoma;
+  for (let k = desde; k < mundo.ataques.length; k++) {
+    mundo.ataques[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[ATAQUES[k]]);
+    mundo.defensas[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[DEFENSAS[k]]);
+  }
+}
+
+/** Copia del organismo `u` al `h` el ataque y la defensa de los tipos desde el número `desde`. */
+function copiarAtaques(mundo, h, u, desde) {
+  if (mundo.ataques === null) return;
+  for (let k = desde; k < mundo.ataques.length; k++) {
+    mundo.ataques[k][h] = mundo.ataques[k][u];
+    mundo.defensas[k][h] = mundo.defensas[k][u];
+  }
+}
+
+/**
+ * Si el organismo `i` tiene algún ataque de los tipos 2 en adelante. Se llama solo
+ * con varios tipos de ataque.
+ */
+export function tieneOtroAtaque(mundo, i) {
+  for (let k = 1; k < mundo.ataques.length; k++) if (mundo.ataques[k][i] > 0) return true;
+  return false;
 }
 
 /**
@@ -523,6 +574,7 @@ export function leerCromosoma(mundo, i) {
   }
   mundo.ataque2[i] = 0;
   mundo.defensa2[i] = 0;
+  leerAtaques(mundo, i, 1);
   if (mundo.cromMovilidad) {
     mundo.vel[i] = velocidadDeMovilidad(mundo.p, CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.movilidad));
   }
@@ -536,8 +588,8 @@ export function leerCromosoma(mundo, i) {
 
 /**
  * Vuelve a calcular lo que se deriva del cromosoma y no se guarda con el estado
- * (la capacidad de reproducirse, las resistencias y las absorciones). Se llama al
- * reconstruir un mundo guardado.
+ * (la capacidad de reproducirse, las resistencias, las absorciones y los tipos de
+ * ataque 3 y 4 con sus defensas). Se llama al reconstruir un mundo guardado.
  */
 export function rederivarCromosomas(mundo) {
   if (mundo.cromosoma === null) return;
@@ -549,6 +601,7 @@ export function rederivarCromosomas(mundo) {
       mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
     }
     leerSustancias(mundo, i);
+    leerAtaques(mundo, i, 2);
   }
 }
 
@@ -568,7 +621,14 @@ export function fallosDeCromosoma(mundo, i) {
   comparar('característica sin efecto', mundo.neutra[i], cifra('neutra'));
   comparar('ataque', mundo.ataque[i], mundo.cromAtaque ? cifra('ataque') : 0);
   comparar('defensa', mundo.defensa[i], mundo.cromAtaque ? cifra('defensa') : 0);
-  if (mundo.ataque2[i] !== 0 || mundo.defensa2[i] !== 0) fallos.push(`organismo ${i}: tiene ataque 2 o defensa 2 con cromosoma`);
+  if (mundo.ataques === null) {
+    if (mundo.ataque2[i] !== 0 || mundo.defensa2[i] !== 0) fallos.push(`organismo ${i}: tiene ataque 2 o defensa 2 con un solo tipo de ataque`);
+  } else {
+    for (let k = 1; k < mundo.ataques.length; k++) {
+      comparar(`ataque ${k + 1}`, mundo.ataques[k][i], cifra(ATAQUES[k]));
+      comparar(`defensa ${k + 1}`, mundo.defensas[k][i], cifra(DEFENSAS[k]));
+    }
+  }
   if (mundo.cromMovilidad) comparar('velocidad', mundo.vel[i], velocidadDeMovilidad(mundo.p, cifra('movilidad')));
   if (mundo.cria !== null) {
     comparar('capacidad de reproducirse', mundo.cria[i], cifra('reproduccion'));
@@ -658,6 +718,7 @@ export function nacerConCromosoma(mundo, i, j, est) {
     mundo.defensa[j] = mundo.defensa[i];
     mundo.ataque2[j] = 0;
     mundo.defensa2[j] = 0;
+    copiarAtaques(mundo, j, i, 1);
     if (mundo.cromMovilidad) mundo.vel[j] = mundo.vel[i];
     if (mundo.cria !== null) {
       mundo.cria[j] = mundo.cria[i];
@@ -721,6 +782,7 @@ export function moverCromosoma(mundo, h, u) {
     mundo.umbralCria[h] = mundo.umbralCria[u];
   }
   copiarSustancias(mundo, h, u);
+  copiarAtaques(mundo, h, u, 2); // los dos primeros tipos los copia ciclo.js con los demás campos
 }
 
 /** Cromosoma del organismo `i`, como texto. */
@@ -755,6 +817,12 @@ export function nivelesDe(mundo, i) {
   if (mundo.absorcion1 !== null) {
     niveles.nutriente1 = Math.round(mundo.absorcion1[i] * NIVEL_MAXIMO);
     if (mundo.p.nutrientes >= 2) niveles.nutriente2 = Math.round(mundo.absorcion2[i] * NIVEL_MAXIMO);
+  }
+  if (mundo.ataques !== null) {
+    for (let k = 1; k < mundo.ataques.length; k++) {
+      niveles[ATAQUES[k]] = mundo.ataques[k][i] / CIFRA_POR_NIVEL;
+      niveles[DEFENSAS[k]] = mundo.defensas[k][i] / CIFRA_POR_NIVEL;
+    }
   }
   return niveles;
 }

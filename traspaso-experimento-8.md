@@ -21,6 +21,8 @@ capacidades que compiten. Tercera: tóxicos (y nutrientes) repartidos de forma d
 - Los hallazgos 8.19 a 8.25 están **sin revisar por Juan Luis**.
 - **Nutrientes:** reglas y tests hechos; solo pilotos de 20 años.
 - El umbral de parentesco con cromosoma lo lleva otra sesión (apartado propio en la ficha).
+- **Varios tipos de ataque, cada uno con su defensa** (`tiposAtaqueCromosoma`, `usoAtaques`; 2026-12-26):
+  opción hecha, con tests y en la app; apagada por defecto. Sin corridas (apartado propio en la ficha).
 
 ## Siguiente paso
 

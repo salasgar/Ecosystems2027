@@ -73,6 +73,9 @@ export const ESCALARES = [
   'testigoFidelidadMedia', // media del testigo de la fidelidad entre los herederos
   'gastoTestigos',         // lo que cuestan los genes testigo, por organismo y ciclo
   'distCriaMedia', 'testigoDistCriaMedia', // medias (distanciaHeredable = si; sin ella, sin dato)
+  // Tipos de ataque 3 y 4 leídos del cromosoma (experimento 8); sin ellos, sin dato:
+  'ataque3Media', 'defensa3Media', 'ataque4Media', 'defensa4Media',
+  'muertesTipo3', 'muertesTipo4', // comidos ese día por un ataque de ese tipo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -83,6 +86,13 @@ function intervalo(valor, lnMin, factor, total) {
   if (!(valor > 0)) return 0;
   const k = Math.floor((Math.log(valor) - lnMin) * factor);
   return k < 0 ? 0 : k >= total ? total - 1 : k;
+}
+
+/** Media de los `N` primeros valores de un array. */
+function mediaDe(valores, N) {
+  let suma = 0;
+  for (let i = 0; i < N; i++) suma += valores[i];
+  return suma / N;
 }
 
 /** Cuantil q de un histograma de frecuencias, interpolado en escala log. */
@@ -305,6 +315,12 @@ export class Registro {
     esc[IDX.gastoTestigos] = porPaso('testigos');
     esc[IDX.distCriaMedia] = distancia ? sinPoblacion * (sumaDist / N) : NaN;
     esc[IDX.testigoDistCriaMedia] = distancia ? sinPoblacion * (sumaTestigoDist / N) : NaN;
+    for (const tipo of [3, 4]) {
+      const existe = mundo.ataques !== null && mundo.ataques.length >= tipo;
+      esc[IDX[`ataque${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.ataques[tipo - 1], N) : NaN;
+      esc[IDX[`defensa${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.defensas[tipo - 1], N) : NaN;
+      esc[IDX[`muertesTipo${tipo}`]] = existe ? c[`muertesTipo${tipo}`] - a[`muertesTipo${tipo}`] : NaN;
+    }
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 
