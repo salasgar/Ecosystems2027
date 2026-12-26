@@ -237,6 +237,34 @@ años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin
   con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
 - **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
 
+## Experimento 17: rutas metabólicas al azar
+
+Ficha: [17-rutas-metabolicas](17-rutas-metabolicas/EXPERIMENTO.md). Tablero de 64 × 32, cuatro tablas de rutas
+sorteadas (4, 7, 14 y 88), 12 semillas por tabla y 20 años después del arranque. Los criterios se fijaron antes de
+simular.
+
+- **17.1. Con una química sorteada, la vida se enciende.** En 46 de 48 ejecuciones, cuando solo es viable 1 de
+  cada 15 500 a 38 800 organismos al azar. Las 46 poblaciones siguen vivas 20 años después de dejar de sembrar.
+- **17.2. Se enciende antes que sorteando, pero menos de lo que se fijó como criterio.** Hasta el primer nacimiento
+  se crean de 5 a 15 veces menos organismos que sorteando; el criterio pedía 10 veces en 3 de las 4 tablas y solo
+  lo cumple una. Sin clonar a los vivos tarda como sorteando (de 0,96 a 1,32 veces) y sin herencia no se enciende
+  ninguna de 24.
+- **17.3. Cuanto más improbable es la vida, más pesa la selección.** En la tabla 88, con luz 2 es viable 1 de cada
+  4 millones y se enciende con 9 446 organismos creados, 294 veces menos que sorteando; con luz 6, 3 veces menos.
+- **17.4. Casi todas acaban en la cadena de más margen, pero solo una tabla lo distingue del azar.** 42 de 46. En
+  tres tablas esa cadena es también la más fácil de encontrar por azar; en la 88 no, y la llevan 11 de 12 cuando
+  por azar se esperaban 6,6.
+- **17.5. La cadena se decide durante el arranque y no cambia después.** En las 46, la del primer año es la de
+  los 20 años. Dos poblaciones llevan 20 años en la peor cadena de su tabla (margen 0,065 frente a 1,03, y 0,034
+  frente a 1,88).
+- **17.6. Lo que sobra no se limpia mientras haya margen para pagarlo.** Los organismos llevan de 4,7 a 7,2 rutas
+  cuando su cadena pide 2 o 3, y de 1 a 1,6 rutas testigo de 4. Las dos poblaciones sin margen llevan 3,04 rutas
+  y casi ningún testigo.
+- **17.7. Hay organismos que ni mueren ni crían, y pueden atascar el arranque.** Llevan una cadena completa y una
+  ruta que quema la reserva. En la tabla 88 son 94 de cada 200 000 al azar, frente a 18 que crían. Si llenan la
+  población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
+  Juan Luis decidió el 2026-12-26 dejar la regla como está.
+
 ## Experimento 19: la longitud del cromosoma
 
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por

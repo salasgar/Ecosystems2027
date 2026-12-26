@@ -8,9 +8,10 @@
 import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
+import { derivarRutas } from './rutas.js';
 
 const TIPOS = {
-  Float64Array, Float32Array, Int32Array, Uint8Array,
+  Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
 };
 const MAGIA = 'ECO1';
 
@@ -35,6 +36,13 @@ export function estadoDeMundo(mundo) {
     // Cromosoma circular (experimento 8): las letras de cada organismo y su fundador.
     e.cromosoma = mundo.cromosoma.slice(0, mundo.N * mundo.largoCromosoma);
     e.letras = mundo.letras.slice(0, mundo.N);
+    e.fundador = mundo.fundador.slice(0, mundo.N);
+    e.nFundadores = mundo.nFundadores;
+  }
+  if (mundo.rutasDe !== null) {
+    // Rutas metabólicas (experimento 17): el genoma de cada organismo, sus reservas y su fundador.
+    e.rutasDe = mundo.rutasDe.slice(0, mundo.N);
+    e.sustancias = mundo.sustancias.slice(0, mundo.N * mundo.intermedias);
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
   }
@@ -68,6 +76,14 @@ export function mundoDeEstado(e) {
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
     rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
+  }
+  // Rutas metabólicas (experimento 17). El coste de las rutas es un derivado: se recalcula.
+  if (mundo.rutasDe !== null && e.rutasDe) {
+    mundo.rutasDe.set(e.rutasDe);
+    mundo.sustancias.set(e.sustancias);
+    mundo.fundador.set(e.fundador);
+    mundo.nFundadores = e.nFundadores;
+    for (let i = 0; i < mundo.N; i++) derivarRutas(mundo, i);
   }
   return mundo;
 }

@@ -16,6 +16,7 @@ export const GRUPOS = [
   { clave: 'mortalidad', nombre: 'Mortalidad' },
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
+  { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
   { clave: 'siembra', nombre: 'Población inicial' },
   { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
@@ -160,7 +161,7 @@ export const DEFINICIONES = [
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
   { clave: 'clonesArranque', grupo: 'cromosoma', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: por cada organismo al azar, un clon de uno vivo'], ['no', 'No: solo organismos al azar']],
-    ayuda: 'Solo con cromosoma y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
+    ayuda: 'Solo con cromosoma o con rutas metabólicas, y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
   { clave: 'semillaCodigo', grupo: 'cromosoma', nombre: 'Tabla del código (0 = la de la nota)', defecto: 0, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
     ayuda: 'Con 0, la fotosíntesis es la secuencia 1024 1023100201103 de la nota. Con otro número, las secuencias se sortean con él: sirve para comprobar que el resultado no depende de una secuencia concreta.' },
   // Más capacidades leídas del cromosoma. Con «No» en las tres, todo va como con la fotosíntesis sola.
@@ -194,6 +195,28 @@ export const DEFINICIONES = [
   { clave: 'repartoSustancias', grupo: 'cromosoma', nombre: 'Reparto de tóxicos y nutrientes', defecto: 'zonas', cambio: 'reiniciar',
     opciones: [['zonas', 'Por mitades del tablero'], ['uniforme', 'Por igual en todas las casillas, a la mitad']],
     ayuda: 'Con «por igual», todas las casillas tienen la mitad de cada tóxico y de cada nutriente: en el tablero entero hay lo mismo que con las mitades, pero ningún sitio es distinto de otro. Sirve de control para saber qué se debe a que el tablero no sea igual en todas partes.' },
+
+  // --- Rutas metabólicas al azar (experimento 17). Con «No», nada de este grupo interviene.
+  { clave: 'rutas', grupo: 'rutas', nombre: 'Rutas metabólicas', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: la luz la transforman las rutas de cada organismo']],
+    ayuda: 'El mundo tiene una tabla de rutas sorteada al azar. Cada ruta transforma una sustancia en otra con un rendimiento entre 0 y 1; las sustancias son la luz, la energía (la reserva de siempre) y varias intermedias. La luz ya no va directa a la reserva: solo llega la que las rutas del organismo consigan llevar hasta la energía. Lo que se hereda es qué rutas se tienen. Para el experimento, organismos inmóviles e iguales en todo lo demás, y fase de arranque (en «Población inicial»).' },
+  { clave: 'semillaRutas', grupo: 'rutas', nombre: 'Tabla de rutas', defecto: 1, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
+    ayuda: 'Cada número da una tabla distinta. Unas no admiten vida, otras tienen una ruta directa de la luz a la energía y otras solo admiten cadenas de varias rutas.' },
+  { clave: 'sustancias', grupo: 'rutas', nombre: 'Sustancias', defecto: 6, min: 2, max: 26, entero: true, cambio: 'reiniciar',
+    ayuda: 'Contando la luz y la energía. Las demás son intermedias: A, B, C…' },
+  { clave: 'numeroRutas', grupo: 'rutas', nombre: 'Rutas de la tabla', defecto: 24, min: 1, max: 32, entero: true, cambio: 'reiniciar',
+    ayuda: 'De cada una se sortean el reactivo, el producto (otra sustancia) y el rendimiento.' },
+  { clave: 'rutasTestigo', grupo: 'rutas', nombre: 'Rutas testigo', defecto: 4, min: 0, max: 16, entero: true, cambio: 'reiniciar',
+    ayuda: 'Rutas que cuestan lo mismo que las demás y no hacen nada: la vara de medir. Entre rutas y testigos no pueden pasar de 32.' },
+  { clave: 'capacidadRuta', grupo: 'rutas', nombre: 'Lo que transforma cada ruta por ciclo, como mucho', defecto: 4, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades de su reactivo. Si varias rutas del organismo piden la misma sustancia y no hay para todas, se la reparten a partes iguales.' },
+  { clave: 'costeRuta', grupo: 'rutas', nombre: 'Gasto por cada ruta que se tiene', defecto: 0.1, min: 0, max: 1000, cambio: 'derivados',
+    ayuda: 'Unidades de energía por ciclo, por cada ruta y por cada testigo. Se suma al gasto por seguir vivo.' },
+  { clave: 'mutacionRuta', grupo: 'rutas', nombre: 'Mutación: probabilidad por ruta', defecto: 0.01, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'En cada nacimiento (y en cada clon), cada ruta se gana o se pierde con esta probabilidad.' },
+  { clave: 'herenciaRutas', grupo: 'rutas', nombre: 'Herencia de las rutas', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
+    ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
@@ -336,6 +359,8 @@ export function validar(entrada = {}) {
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
   }
+  // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
+  if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
   if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
