@@ -4,6 +4,7 @@
 import { avanzar } from './ciclo.js';
 import { gananciaEnDia, conDistanciaHeredable } from './mundo.js';
 import { SerieDiezmada, SerieReciente } from './serie.js';
+import { genomaMedio } from './genoma.js';
 
 /** Número de intervalos de los histogramas de genes. */
 export const INTERVALOS = 44;
@@ -79,6 +80,9 @@ export const ESCALARES = [
   // Longitud del cromosoma (experimento 19); sin cromosoma, sin dato:
   'letrasMedia', 'letrasMinima', 'letrasMaxima',
   'gastoCromosoma',        // lo que cuestan las letras, por organismo y ciclo
+  // Qué parte del cromosoma no codifica nada (ADN basura) y cuál codifica una, dos y tres
+  // capacidades o más: fracciones que suman 1. Si la longitud no cambia, sin dato:
+  'genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres',
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -338,6 +342,8 @@ export class Registro {
     esc[IDX.letrasMinima] = hayLetras ? pocas : NaN;
     esc[IDX.letrasMaxima] = hayLetras ? muchas : NaN;
     esc[IDX.gastoCromosoma] = porPaso('gastoCromosoma');
+    const genoma = mundo.cambiaLongitud ? genomaMedio(mundo) : null;
+    ['genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres'].forEach((nombre, k) => { esc[IDX[nombre]] = genoma ? genoma[k] : NaN; });
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 

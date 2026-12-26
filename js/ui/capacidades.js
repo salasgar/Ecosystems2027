@@ -6,6 +6,7 @@ import { gananciaEnDia } from '../motor/mundo.js';
 import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
 import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
+import { dibujarApiladas } from './graficas/apiladas.js';
 
 const $ = (id) => document.getElementById(id);
 const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
@@ -322,6 +323,18 @@ export function dibujarCapacidades({ s, x, e, enMundo, X, lineasDe }) {
     ],
     etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
   });
+  if (!$('g-cap-genoma').hidden) {
+    dibujarApiladas($('g-cap-genoma'), {
+      x,
+      series: [
+        { nombre: 'ADN basura', y: e('genomaBasura'), color: '#8a8f98' },
+        { nombre: 'Una capacidad', y: e('genomaUna'), color: '#257de0' },
+        { nombre: 'Dos a la vez', y: e('genomaDos'), color: '#d28e05' },
+        { nombre: 'Tres o más', y: e('genomaTres'), color: '#b0487e' },
+      ],
+      etiquetaX: X, etiquetaY: 'Porcentaje del genoma', titulo: 'Cuántas capacidades codifica cada parte del genoma', normalizar: true,
+    });
+  }
   lineasDe('g-cap-muertes', {
     x,
     series: [

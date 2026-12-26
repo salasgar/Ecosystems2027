@@ -87,6 +87,7 @@ const REGLAS = {
   preferenciaAtaque1Media: (p) => conDosTipos(p) && p.eleccionAtaque === 'hereditaria',
   neutraMedia: (p) => p.capacidades !== 'no' && p.caracteristicaNeutra === 'si',
   'g-cap-letras': (p) => conCromosoma(p) && p.herenciaCromosoma === 'si' && p.mutacionLongitud > 0,
+  'g-cap-genoma': (p) => conCromosoma(p) && p.herenciaCromosoma === 'si' && p.mutacionLongitud > 0,
   'g-cap-muertes': conAtaque,
   // En el triángulo, la fotosíntesis es lo que les falta al ataque y a la defensa para sumar
   // 100. Con cromosoma son niveles sueltos, que no suman 100: diría una fotosíntesis falsa.

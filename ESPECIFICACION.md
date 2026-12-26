@@ -335,6 +335,11 @@ decisiones y quién las tomó, está en la
   desde la última reposición.
 - Contabilidad: se añade `clonados`; cada organismo lleva `fundador`, el organismo al azar del
   que desciende.
+- **Reparto del genoma** (solo se mide si la longitud cambia; `js/motor/genoma.js`). Una letra codifica una
+  capacidad si está en las 17 de la copia que cuenta, la de más nivel, aunque no coincida con la secuencia.
+  Los genes pueden solaparse, así que puede codificar varias. Es **ADN basura** la que no codifica ninguna:
+  también las copias peores de un gen repetido y el gen de la capacidad sin efecto. Se da la fracción del
+  cromosoma que codifica 0, 1, 2 y 3 capacidades o más, de media entre los organismos.
 
 ## Rutas metabólicas al azar (experimento 17)
 
