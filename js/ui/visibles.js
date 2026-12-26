@@ -1,0 +1,227 @@
+// Qué parámetros del panel y qué colores del mapa tienen sentido con lo que hay puesto.
+//
+// La regla no es una lista por experimento, sino por mecanismo: un parámetro se
+// esconde cuando, con los valores de los demás, cambiarlo no hace nada (o cuando es el
+// interruptor de un mecanismo incompatible con el que ya está encendido). Así vale
+// también para los parámetros libres y para los experimentos que vengan. Los
+// interruptores de los demás mecanismos se ven siempre, para poder combinarlos.
+//
+// Un parámetro que no esté en REGLAS se ve siempre: al añadir uno que solo cuente con
+// otro encendido, hay que ponerle aquí su regla. tests/visibles.test.js comprueba que
+// cambiar lo que se esconde no cambia la simulación.
+//
+// Sin DOM: se prueba en Node.
+
+import { DEFINICIONES } from '../motor/parametros.js';
+import { conDistanciaHeredable } from '../motor/mundo.js';
+
+// --- Qué hay encendido. `p` son unos parámetros ya validados. Se exportan para que las
+// gráficas y las pestañas puedan decidir con las mismas reglas.
+
+export const conCadena = (p) => p.cadenaTrofica === 'si';
+export const conCromosoma = (p) => p.cromosoma === 'si';
+export const conRutas = (p) => p.rutas === 'si';
+/** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
+export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
+export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
+export const conAtaqueCromosoma = (p) => conCromosoma(p) && p.ataqueCromosoma === 'si';
+/** Unos organismos pueden comerse a otros por su ataque y su defensa. */
+export const conAtaque = (p) => conReparto(p) || conAtaqueCromosoma(p);
+export const conParentesco = (p) => conAtaque(p) && p.parentesco === 'si';
+export const conArranque = (p) => p.poblacionArranque > 0;
+/** Se siembran organismos de los de siempre (con la cadena trófica, solo si hay población de arranque). */
+export const conSiembraNormal = (p) => !conCadena(p) || conArranque(p);
+export const testigosPagan = (p) => p.testigos === 'cinco' && p.costeTestigos === 'si';
+export const conMovilidadCromosoma = (p) => conCromosoma(p) && p.movilidadCromosoma === 'si';
+/** La velocidad es un gen (o, si sale del cromosoma, al menos cuenta lo que paga su testigo). */
+export const velocidadEsGen = (p) => !conMovilidadCromosoma(p) || testigosPagan(p);
+/** Alguien puede moverse. */
+export const seMueven = (p) => (conMovilidadCromosoma(p) && p.velocidadCromosoma > 0)
+  || (velocidadEsGen(p) && (p.sigmaVelocidad > 0
+    || (conSiembraNormal(p) && p.velocidadInicialMax > 0)
+    || (conCadena(p) && p.velocidadAnimalInicialMax > 0)));
+export const conHerederos = (p) => seMueven(p) && ((conSiembraNormal(p) && p.fraccionHerederos > 0)
+  || (conCadena(p) && p.fraccionHerederosAnimales > 0));
+export const conRumbo = (p) => conHerederos(p) || (seMueven(p) && ((conSiembraNormal(p) && p.fraccionConRumbo > 0)
+  || (conCadena(p) && p.fraccionTramosAnimales + p.fraccionGiroAnimales > 0)));
+
+/**
+ * Si los organismos pueden ser distintos en un gen (`capacidad`, `umbral` o `reserva`):
+ * porque muta o porque se siembra con valores distintos. En la cadena trófica, siempre:
+ * las plantas y los animales tienen cada uno su rango.
+ */
+export const varia = (p, gen) => p.sigmaLog > 0 || conCadena(p)
+  || (conSiembraNormal(p) && p[`${gen}InicialMin`] < p[`${gen}InicialMax`]);
+
+/**
+ * Los parámetros del mundo en marcha, con la mayor mutación que ha tenido desde que se
+ * creó: si se pone a 0 en marcha, los que ya se mueven o ya son distintos lo siguen siendo.
+ * `antes` es lo que devolvió esta función con los parámetros anteriores del mismo mundo,
+ * o null si se acaba de crear.
+ */
+export function conLoVivido(enMundo, antes = null) {
+  return {
+    ...enMundo,
+    sigmaVelocidad: Math.max(enMundo.sigmaVelocidad, antes?.sigmaVelocidad ?? 0),
+    sigmaLog: Math.max(enMundo.sigmaLog, antes?.sigmaLog ?? 0),
+  };
+}
+
+// --- Cuándo interviene cada parámetro.
+
+const REGLAS = {
+  // Tablero y energía
+  inclinacion: (p) => p.modoLuz !== 'uniforme',
+  inicioCambioLuz: (p) => p.aniosCambioLuz > 0,
+  gananciaFinal: (p) => p.aniosCambioLuz > 0,
+  costeTestigos: (p) => p.testigos === 'cinco',
+
+  // Desplazamiento
+  costeMovimiento: seMueven,
+  expVelocidad: seMueven,
+  expPeso: seMueven,
+  pesoCapacidad: seMueven,
+  // Es el peso de las plantas de la cadena trófica, que no se mueven.
+  pesoBase: (p) => seMueven(p) && conSiembraNormal(p),
+  rebotePolos: conRumbo,
+
+  // Reproducción y mutación
+  radioCria: (p) => !conDistanciaHeredable(p),
+  sigmaVelocidad: velocidadEsGen,
+  sigmaFidelidad: conHerederos,
+  distanciaHeredable: (p) => !conCadena(p),
+  distanciaCriaInicialMin: conDistanciaHeredable,
+  distanciaCriaInicialMax: conDistanciaHeredable,
+
+  // Ataque, fotosíntesis y defensa. El reparto y la cadena trófica son dos maneras
+  // distintas de decidir quién se come a quién: con una encendida, la otra no se ofrece.
+  capacidades: (p) => conReparto(p) || (!conCromosoma(p) && !conCadena(p)),
+  frecuenciaAtaque: conAtaque,
+  aprovechamientoPresa: conAtaque,
+  reservaReferencia: (p) => p.capacidades === 'proporcionales',
+  costeReserva: (p) => p.capacidades === 'proporcionales',
+  sigmaCapacidades: conReparto,
+  parentesco: conAtaque,
+  sigmaUmbralParentesco: conParentesco,
+  combate: conAtaque,
+  tiposAtaque: conReparto,
+  eleccionAtaque: conDosTipos,
+  // Con la cadena trófica, las plantas sembradas toman de aquí el gen aunque lo decida un gen.
+  probAtaque1: (p) => conDosTipos(p) && (p.eleccionAtaque === 'fija' || conCadena(p)),
+  sigmaProbAtaque1: (p) => conDosTipos(p) && p.eleccionAtaque === 'hereditaria',
+  caracteristicaNeutra: conReparto,
+  ataqueInicialMin: (p) => conReparto(p) && conSiembraNormal(p),
+  ataqueInicialMax: (p) => conReparto(p) && conSiembraNormal(p),
+  defensaInicialMin: (p) => conReparto(p) && conSiembraNormal(p),
+  defensaInicialMax: (p) => conReparto(p) && conSiembraNormal(p),
+  umbralParentescoInicialMin: (p) => conParentesco(p) && conSiembraNormal(p),
+  umbralParentescoInicialMax: (p) => conParentesco(p) && conSiembraNormal(p),
+
+  // Cromosoma circular. Encenderlo apaga la cadena trófica: con ella puesta no se ofrece.
+  cromosoma: (p) => !conCadena(p),
+  longitudCromosoma: conCromosoma,
+  mutacionLetra: (p) => conCromosoma(p) && p.herenciaCromosoma === 'si',
+  mutacionLongitud: (p) => conCromosoma(p) && p.herenciaCromosoma === 'si',
+  costeLetra: conCromosoma,
+  longitudMaxima: (p) => conCromosoma(p) && p.herenciaCromosoma === 'si' && p.mutacionLongitud > 0,
+  herenciaCromosoma: conCromosoma,
+  semillaCodigo: conCromosoma,
+  ataqueCromosoma: conCromosoma,
+  tiposAtaqueCromosoma: conAtaqueCromosoma,
+  usoAtaques: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
+  movilidadCromosoma: conCromosoma,
+  velocidadCromosoma: conMovilidadCromosoma,
+  reproduccionCromosoma: conCromosoma,
+  probCriaSinCodigo: (p) => conCromosoma(p) && p.reproduccionCromosoma === 'si',
+  toxicos: conCromosoma,
+  costeToxico: (p) => conCromosoma(p) && p.toxicos > 0,
+  nutrientes: conCromosoma,
+  gananciaNutriente: (p) => conCromosoma(p) && p.nutrientes > 0,
+  repartoSustancias: (p) => conCromosoma(p) && p.toxicos + p.nutrientes > 0,
+
+  // Rutas metabólicas
+  semillaRutas: conRutas,
+  sustancias: conRutas,
+  numeroRutas: conRutas,
+  rutasTestigo: conRutas,
+  capacidadRuta: conRutas,
+  costeRuta: conRutas,
+  mutacionRuta: (p) => conRutas(p) && p.herenciaRutas === 'si',
+  herenciaRutas: conRutas,
+
+  // Población inicial. Las especies solo se distinguen en cómo se mueven.
+  fraccionConRumbo: (p) => conSiembraNormal(p) && seMueven(p),
+  fraccionHerederos: (p) => conSiembraNormal(p) && seMueven(p),
+  velocidadInicialMin: (p) => conSiembraNormal(p) && velocidadEsGen(p),
+  velocidadInicialMax: (p) => conSiembraNormal(p) && velocidadEsGen(p),
+  fidelidadInicialMin: conHerederos,
+  fidelidadInicialMax: conHerederos,
+  // La cadena trófica tiene su propio arranque (diasArranque).
+  poblacionArranque: conSiembraNormal,
+  diasEstablesArranque: conArranque,
+  clonesArranque: (p) => conArranque(p) && (conCromosoma(p) || conRutas(p)),
+
+  // Cadena trófica
+  cadenaTrofica: (p) => conCadena(p) || p.capacidades === 'no',
+  tramoInicialMin: (p) => conCadena(p) && p.fraccionTramosAnimales > 0,
+  tramoInicialMax: (p) => conCadena(p) && p.fraccionTramosAnimales > 0,
+  giroInicialMin: (p) => conCadena(p) && p.fraccionGiroAnimales > 0,
+  giroInicialMax: (p) => conCadena(p) && p.fraccionGiroAnimales > 0,
+  sigmaGiro: (p) => conCadena(p) && p.fraccionGiroAnimales > 0,
+  minimoArranque: (p) => conCadena(p) && p.diasArranque > 0,
+};
+// Lo demás de la cadena trófica, solo con ella.
+for (const d of DEFINICIONES) if (d.grupo === 'cadena') REGLAS[d.clave] ??= conCadena;
+
+/** Si el parámetro `clave` hace algo con los parámetros `p` (ya validados). */
+export function interviene(clave, p) {
+  return REGLAS[clave]?.(p) ?? true;
+}
+
+/**
+ * Claves de los parámetros que tiene que enseñar el panel. Los que solo se aplican al
+ * reiniciar dependen de lo que dice el panel; los que se aplican en marcha, también del
+ * mundo que está corriendo (`enMundo`, de conLoVivido, o null), porque sobre él siguen actuando.
+ */
+export function clavesVisibles(panel, enMundo = null) {
+  return new Set(DEFINICIONES
+    .filter((d) => interviene(d.clave, panel) || (enMundo && d.cambio !== 'reiniciar' && interviene(d.clave, enMundo)))
+    .map((d) => d.clave));
+}
+
+// --- Colores del mapa. Los que no están aquí se ofrecen siempre.
+
+const REGLAS_COLORES = {
+  cap: (p) => varia(p, 'capacidad'),
+  umbral: (p) => varia(p, 'umbral'),
+  reserva: (p) => varia(p, 'reserva'),
+  vel: seMueven,
+  testigoVel: (p) => seMueven(p) && velocidadEsGen(p),
+  testigoCap: (p) => p.testigos === 'cinco' && varia(p, 'capacidad'),
+  testigoUmbral: (p) => p.testigos === 'cinco' && varia(p, 'umbral'),
+  testigoReserva: (p) => p.testigos === 'cinco' && varia(p, 'reserva'),
+  fidelidad: conHerederos,
+  testigoFidelidad: (p) => p.testigos === 'cinco' && conHerederos(p),
+  distCria: conDistanciaHeredable,
+  testigoDistCria: conDistanciaHeredable,
+  especie: conRumbo,
+  cadena: conCadena,
+  rgb: (p) => p.capacidades !== 'no',
+  resistencias: (p) => conCromosoma(p) && p.toxicos > 0,
+  letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
+  tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
+  tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
+  ataque: conAtaque,
+  fotosintesis: (p) => p.capacidades !== 'no',
+  defensa: conAtaque,
+  ataque2: conDosTipos,
+  defensa2: conDosTipos,
+  neutra: (p) => p.capacidades !== 'no' && p.caracteristicaNeutra === 'si',
+  preferenciaAtaque1: (p) => conDosTipos(p) && p.eleccionAtaque === 'hereditaria',
+  umbralParentesco: conParentesco,
+};
+
+/** Si el mapa tiene algo que enseñar con el color `modo` en un mundo con los parámetros `p`. */
+export function colorConSentido(modo, p) {
+  return REGLAS_COLORES[modo]?.(p) ?? true;
+}

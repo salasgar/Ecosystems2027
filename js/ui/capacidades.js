@@ -5,12 +5,13 @@ import { color } from './paletas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
 import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
+import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 
 const $ = (id) => document.getElementById(id);
 const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 
-/** Colores de las tres capacidades, como en el mapa RGB: rojo, verde y azul. */
+/** Colores de las tres capacidades en las gráficas: los que tienen en el mapa RGB si no se eligen otros. */
 export const COLOR_ATAQUE = '#e03a3a';
 export const COLOR_FOTOSINTESIS = '#2da44e';
 export const COLOR_DEFENSA = '#2f6fdb';
@@ -25,7 +26,8 @@ export const tiposEnCromosoma = (p) => (p && p.cromosoma === 'si' ? tiposDeAtaqu
 /** Escalas de mapa que se suman a las de `mapa.js`. */
 export const ESCALAS_CAPACIDADES = {
   // `rgb`: el Worker manda rojo·65536 + verde·256 + azul en cada casilla (ver trabajador/capacidades.js).
-  rgb: { nombre: 'Ataque, fotosíntesis y defensa (RGB)', rgb: true, min: 0, max: 1, paleta: 'secuencial' },
+  // Qué capacidad es cada color se elige junto al triángulo de la leyenda.
+  rgb: { nombre: 'Tres capacidades (RGB)', rgb: true, min: 0, max: 1, paleta: 'secuencial' },
   ataque: { nombre: 'Ataque', min: 0, max: 100, log: false, paleta: 'secuencial' },
   fotosintesis: { nombre: 'Fotosíntesis', min: 0, max: 100, log: false, paleta: 'secuencial' },
   defensa: { nombre: 'Defensa', min: 0, max: 100, log: false, paleta: 'secuencial' },
@@ -85,12 +87,13 @@ function trazarTriangulo(ctx, g) {
 }
 
 /**
- * Pinta un triángulo de color: cada punto, con el rojo de su ataque, el verde de su
- * fotosíntesis y el azul de su defensa. Sirve de leyenda del mapa RGB.
+ * Pinta un triángulo de color: cada vértice es una capacidad (`rotulos`: { rojo, verde, azul })
+ * y cada punto lleva la mezcla de las tres que le toca. Un color sin usar (rótulo null) se
+ * queda en negro. Sirve de leyenda del mapa RGB.
  */
-function pintarTrianguloDeColor(lienzo) {
+function pintarTrianguloDeColor(lienzo, rotulos) {
   const dpr = window.devicePixelRatio || 1;
-  const w = 150;
+  const w = 180;
   const h = 150;
   lienzo.width = Math.round(w * dpr);
   lienzo.height = Math.round(h * dpr);
@@ -99,8 +102,10 @@ function pintarTrianguloDeColor(lienzo) {
   const ctx = lienzo.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
-  const g = geometria(w, h, { x: 22, arriba: 16, abajo: 16 });
+  const g = geometria(w, h, { x: 37, arriba: 16, abajo: 16 });
   const paso = 2;
+  // En la geometría, `a` es el vértice de abajo a la izquierda (rojo), `f` el de arriba (verde) y `d` el de abajo a la derecha (azul).
+  const intensidad = (canal, unidades) => (rotulos[canal] === null ? 0 : Math.round(unidades * 2.55));
   ctx.save();
   trazarTriangulo(ctx, g);
   ctx.clip();
@@ -108,7 +113,7 @@ function pintarTrianguloDeColor(lienzo) {
     for (let x = 0; x < w; x += paso) {
       const c = composicionEn(g, x + paso / 2, y + paso / 2);
       if (!c) continue;
-      ctx.fillStyle = `rgb(${Math.round(c.a * 2.55)},${Math.round(c.f * 2.55)},${Math.round(c.d * 2.55)})`;
+      ctx.fillStyle = `rgb(${intensidad('rojo', c.a)},${intensidad('verde', c.f)},${intensidad('azul', c.d)})`;
       ctx.fillRect(x, y, paso, paso);
     }
   }
@@ -123,31 +128,51 @@ function pintarTrianguloDeColor(lienzo) {
   const [ax, ay] = g.punto(100, 0);
   const [dx, dy] = g.punto(0, 100);
   const [fx, fy] = g.punto(0, 0);
-  ctx.textBaseline = 'top';
-  ctx.textAlign = 'left';
-  ctx.fillText('Ataque', Math.max(0, ax - 18), ay + 3);
-  ctx.textAlign = 'right';
-  ctx.fillText('Defensa', Math.min(w, dx + 18), dy + 3);
   ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText(rotulos.rojo ?? '—', ax, ay + 3);
+  ctx.fillText(rotulos.azul ?? '—', dx, dy + 3);
   ctx.textBaseline = 'bottom';
-  ctx.fillText('Fotosíntesis', fx, fy - 3);
+  ctx.fillText(rotulos.verde ?? '—', fx, fy - 3);
+}
+
+/** Rellena los tres selectores de color con las capacidades del mundo y marca la de cada uno. */
+function rellenarSelectores(caja, capacidades, colores) {
+  const opciones = [...capacidades, { clave: SIN_CAPACIDAD, nombre: 'Nada' }];
+  const firma = JSON.stringify(opciones);
+  for (const canal of CANALES_RGB) {
+    const selector = caja.querySelector(`[data-canal="${canal}"]`);
+    // Solo si han cambiado: rehacer la lista cerraría el desplegable que esté abierto.
+    if (selector._firma !== firma) {
+      selector._firma = firma;
+      selector.replaceChildren(...opciones.map((o) => new Option(o.nombre, o.clave)));
+    }
+    selector.value = colores[canal];
+  }
 }
 
 /**
  * Gancho de `actualizarLeyenda`: con el mapa RGB sustituye la escala por el triángulo
- * de color y devuelve true. Con cualquier otro, lo oculta y devuelve false.
+ * de color, con los selectores de lo que es cada color (`colores`, los de `coloresEnMundo`),
+ * y devuelve true. Con cualquier otro, los oculta y devuelve false.
  */
-export function leyendaRgb(escala, enMundo) {
+export function leyendaRgb(escala, enMundo, colores) {
   const lienzo = $('leyenda-triangulo');
+  const selectores = $('leyenda-colores');
   lienzo.hidden = !escala.rgb;
+  selectores.hidden = !escala.rgb;
   if (!escala.rgb) return false;
-  let nombre = 'Ataque, fotosíntesis y defensa';
-  if (enMundo && enMundo.tiposAtaque === 'dos') nombre += ' (rojo y azul suman los dos tipos)';
-  if (tiposEnCromosoma(enMundo) > 1) nombre += ' (rojo y azul: el tipo en que tiene más nivel)';
-  if (enMundo && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
+  const capacidades = capacidadesRgb(enMundo);
+  const rotulos = {};
+  for (const canal of CANALES_RGB) rotulos[canal] = capacidades.find((c) => c.clave === colores[canal])?.corto ?? null;
+  rellenarSelectores(selectores, capacidades, colores);
+  let nombre = escala.nombre;
+  const lasDeSiempre = CANALES_RGB.every((canal) => Object.values(COLORES_RGB).includes(colores[canal]));
+  if (lasDeSiempre && enMundo && enMundo.cromosoma !== 'si' && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
   $('leyenda-nombre').textContent = nombre;
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max', 'leyenda-categorias']) $(id).hidden = true;
-  pintarTrianguloDeColor(lienzo);
+  lienzo.setAttribute('aria-label', `Triángulo de color: ${CANALES_RGB.map((canal) => `${canal}, ${rotulos[canal] ?? 'nada'}`).join('; ')}`);
+  pintarTrianguloDeColor(lienzo, rotulos);
   return true;
 }
 

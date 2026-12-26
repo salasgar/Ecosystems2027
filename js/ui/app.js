@@ -5,11 +5,13 @@ import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } f
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
-import { construirFormulario, rellenarFormulario, marcarPendientes } from './controles.js';
+import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros } from './controles.js';
+import { clavesVisibles, colorConSentido, conLoVivido } from './visibles.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
+import { COLORES_RGB, coloresEnMundo, ponerColor } from '../trabajador/capacidades.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
@@ -43,10 +45,12 @@ function guardar(clave, valor) {
 
 let parametros = validar(leer('parametros', porDefecto())); // lo que muestra el panel
 let enMundo = null;        // parámetros del mundo en marcha
+let vivido = null;         // los mismos, con la mayor mutación que ha tenido (ver conLoVivido)
 let enMarcha = false;
 let extinguida = false;
 let modoColor = leer('color', 'vel');
 if (modoColor === 'testigo') modoColor = 'testigoVel'; // el testigo de la velocidad se llamaba así
+let coloresRgb = leer('coloresRgb', COLORES_RGB); // qué capacidad se ha elegido para cada color del mapa RGB
 let pestana = 'poblacion';
 let ultimoFotograma = null;
 let bufer = null;          // búfer del mapa, que va y vuelve del Worker
@@ -88,6 +92,7 @@ trabajador.onmessage = ({ data }) => {
   switch (data.tipo) {
     case 'creado':
       enMundo = data.parametros;
+      vivido = conLoVivido(enMundo);
       semillaEnMundo = data.semilla;
       tocadoEnMarcha = false;
       if (data.restaurada) {
@@ -99,6 +104,7 @@ trabajador.onmessage = ({ data }) => {
       mapa.configurar(data.columnas, data.filas);
       mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
       leyendaSustancias(enMundo);
+      revisarColor();
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);
@@ -109,6 +115,7 @@ trabajador.onmessage = ({ data }) => {
       break;
     case 'parametros':
       enMundo = data.parametros;
+      vivido = conLoVivido(enMundo, vivido);
       actualizarPanel();
       mapaSucio = true;
       break;
@@ -264,10 +271,19 @@ function pintarMapa() {
   mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
 }
 
+/** Si el color elegido no enseña nada en el mundo que se acaba de crear, pone otro que sí. */
+function revisarColor() {
+  if (colorConSentido(modoColor, vivido)) return;
+  modoColor = colorConSentido('vel', vivido) ? 'vel' : 'llenado';
+  $('s-color').value = modoColor;
+  guardar('color', modoColor);
+  mapaSucio = true;
+}
+
 function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
-  if (leyendaRgb(escala, enMundo)) return;
+  if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
   const categorica = Boolean(escala.categorias);
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
@@ -295,7 +311,7 @@ function fotogramas() {
   esperandoFotograma = true;
   mapaSucio = false;
   const transferir = bufer ? [bufer.buffer] : [];
-  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer }, transferir);
+  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer, colores: coloresEnMundo(coloresRgb, enMundo) }, transferir);
   bufer = null;
 }
 
@@ -599,14 +615,12 @@ setInterval(() => {
 // ---------------------------------------------------------------- Panel
 
 function actualizarPanel() {
-  // Los colores de los testigos que solo existen con uno por gen, solo entonces.
-  const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
-  for (const op of $('s-color').querySelectorAll('[data-testigos="cinco"]')) op.hidden = !cinco;
-  const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
-  for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-longitud="si"]')) op.hidden = !conLongitud(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
+  // Solo lo que hace algo con lo que hay puesto: los parámetros y los colores del mapa.
+  mostrarParametros($('formulario'), clavesVisibles(parametros, vivido));
+  for (const op of $('s-color').options) {
+    op.hidden = !colorConSentido(op.value, vivido ?? parametros);
+    op.disabled = op.hidden; // Safari no esconde las opciones: al menos, que no se puedan elegir
+  }
   const lista = $('avisos');
   const textos = avisos(parametros);
   if (avisoImportacion) textos.unshift(avisoImportacion);
@@ -900,6 +914,14 @@ $('s-ritmo').addEventListener('change', () => {
 $('s-color').addEventListener('change', () => {
   modoColor = $('s-color').value;
   guardar('color', modoColor);
+  mapaSucio = true;
+  actualizarLeyenda();
+});
+$('leyenda-colores').addEventListener('change', (suceso) => {
+  const { canal } = suceso.target.dataset;
+  if (!canal) return;
+  coloresRgb = ponerColor(coloresEnMundo(coloresRgb, enMundo), canal, suceso.target.value);
+  guardar('coloresRgb', coloresRgb);
   mapaSucio = true;
   actualizarLeyenda();
 });

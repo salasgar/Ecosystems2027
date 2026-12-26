@@ -175,6 +175,13 @@ body {
 
 .leyenda-extremo { font-variant-numeric: tabular-nums; }
 #leyenda-triangulo[hidden] { display: none; }
+.leyenda-colores { display: grid; gap: 6px; }
+.leyenda-colores[hidden] { display: none; }
+.leyenda-colores label { display: grid; grid-template-columns: 12px 3em 1fr; align-items: center; gap: 6px; }
+.leyenda-colores i { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--borde); }
+.leyenda-colores .rojo { background: #f00; }
+.leyenda-colores .verde { background: #0f0; }
+.leyenda-colores .azul { background: #00f; }
 .marcador dd.arranque { min-width: 0; font-size: 0.7rem; font-weight: 400; color: var(--tinta-suave); }
 .marcador dd.arranque[hidden] { display: none; }
 .leyenda-nota { margin-left: auto; }
@@ -486,6 +493,8 @@ summary:focus-visible {
 }
 
 .campo.ancho { grid-template-columns: minmax(0, 1fr); }
+
+.campo[hidden] { display: none; }
 
 .campo .pendiente {
   grid-column: 1 / -1;
