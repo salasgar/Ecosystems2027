@@ -139,7 +139,8 @@ llegar» el 98 %; con 0,67, «sí» el 97 %. Si la dispersión fuera de 0,08, en
   `sin-efecto` en 0,05 descendientes o más en 10 días, con el intervalo por encima de 0; por debajo de 0,025, no. Esto último es un indicio, porque el sesgo que se resta puede no ser igual en las dos.
 - **7. Se cría más en la frontera** si en F hay un 10 % o más de crías por organismo que en D, y esa cifra supera en 10 puntos la de `sin-efecto`, con los intervalos por encima de 0. Con los intervalos
   por encima de 0 y menos de un 10 %, «sí, pero sin llegar». «No», si alguno queda entero por debajo de un 3 %.
-- **8. Con huecos** se pide lo mismo que en la 1, en todo el tablero y frente a `huecos-nada`, con contraste 0,8 y con 0,4.
+- **8. Con huecos** se pide lo mismo que en la 1, en todo el tablero y frente a `huecos-nada`, con contraste 0,8 y con 0,4. Con 0,4 el control no es exacto: `huecos-nada` tiene contraste 0,8 y menos organismos (724 frente a 1191 en los pilotos). Por eso ahí
+  pesan más las otras dos condiciones, el exceso y pasar de 0,5.
 - **9. Se corre más para ir a buscar minerales** si en `huecos` la velocidad supera a su testigo en 0,15 o más, y a la de `huecos-ralo` en otro tanto, con los intervalos por encima de 0 (y las mismas
   cuatro respuestas). No se contesta si una de las dos series tiene más de 1,25 veces los organismos de la otra. **No es por el trueque** si la diferencia de velocidad entre `huecos` y `huecos-nada` cabe en ±0,10.
   Un sí en la 9 habla de moverse, **no de transportistas**.
@@ -159,12 +160,12 @@ Un «sí, pero sin llegar» cuenta como sí, añadiendo cuánto. Un «no concluy
 
 ## Pilotos
 
-Semilla 1, 4 años (6 en `contraste 0`; 3 en las filas de `huecos-ralo`), último año. Las cifras, en [pilotos.csv](pilotos.csv). No cuentan como resultado, pero los criterios y las predicciones están escritos **después** de verlos:
+Semilla 1, 4 años (6 en `contraste 0`), último año. Las cifras, en [pilotos.csv](pilotos.csv). No cuentan como resultado, pero los criterios y las predicciones están escritos **después** de verlos:
 
 | Piloto | Disposición en F (testigo) | Disposición en D (testigo) | Tratos por organismo y año |
 |---|---|---|---|
 | **contraste 0,8** | **0,64** (0,36) | 0,33 (0,35) | 15 |
-| sin efecto | 0,27 (0,39) | 0,32 (0,36) | 7 |
+| sin efecto | 0,30 (0,31) | 0,32 (0,32) | 8 |
 | neutro | 0,31 (0,34) | 0,41 (0,35) | 8 |
 | contraste 0 | 0,25 (0,51) | 0,25 (0,44) | 0 |
 | contraste 0,2 | 0,23 (0,39) | 0,29 (0,43) | 1 |
@@ -178,15 +179,17 @@ Semilla 1, 4 años (6 en `contraste 0`; 3 en las filas de `huecos-ralo`), últim
 | 16 zonas de 4 columnas | 0,71 (0,31) | — | 128 |
 | **huecos** | **0,83** (0,49) | **0,83** (0,48) | 117 |
 | huecos, sin efecto | 0,59 (0,40) | 0,58 (0,42) | 86 |
+| huecos, contraste 0,4 | 0,75 (0,50) | 0,74 (0,47) | 75 |
 | huecos, contraste 0 | 0,48 (0,60) | 0,47 (0,58) | 0 |
 | huecos, sin moverse | 0,69 (0,49) | 0,40 (0,46) | 13 |
 
 - **Con una semilla, un gen sin efecto puede separarse 0,17 de su testigo** (huecos, sin efecto): por eso hay 12 semillas y se compara con un control.
 - Con huecos, la velocidad media fue de 0,73 (testigo 0,38). Sin contraste, de 0,44 (testigo 0,55). La población media fue de 761 con trueque, 724 con tratos que no mueven nada, 419 si nadie
   puede moverse y 1722 sin contraste.
-- **Para `huecos-ralo`** se probaron cuatro aportes de mineral durante 3 años: con 0,02, 0,03, 0,04 y 0,05 quedaron 436, 561, 691 y 913 organismos. De ahí el 0,045.
+- **Para `huecos-ralo`** se probaron cinco aportes de mineral: con 0,02, 0,03, 0,04 y 0,05 (3 años) quedaron 436, 561, 691 y 913 organismos, y con 0,045 (4 años), 821, un 8 % más que en `huecos`.
+- Los pilotos de contraste 0,8 y sin efecto se han repetido para guardar sus datos. El primero da lo mismo. Del segundo, antes se citaba el año 6, y ahora el 4, como en los demás.
 - **Con huecos se corre igual cuando los tratos no mueven nada** (velocidad 0,76, frente a 0,73). Lo que hace correr es ir a buscar el mineral.
-- Junto a la frontera se criaba un 7 % más que dentro, con contraste 0,8 (37,4 frente a 34,8 crías por organismo al año, en `desde 1`). Con huecos cabían un 5 % más de
+- Junto a la frontera se criaba un 7 % más que dentro, con contraste 0,8 empezando en 1 (37,4 frente a 34,8 crías por organismo al año), y un 9 % empezando en 0. Con huecos cabían un 5 % más de
   organismos que si los tratos no mueven nada.
 - El trueque aportó con huecos, como mucho, un 45 % del mineral escaso que pedían las crías.
 
@@ -203,9 +206,10 @@ se gradúan se eligieron también por los pilotos.
 4. Ofrecer cuesta: exceso entre −0,05 y −0,20 con contraste 0, donde casi siempre se está listo para criar, y menos en `sin-efecto`.
 5. Se llega a lo mismo desde los dos extremos con 0,8. Con 0,6 no lo sé: si cada uno gana más cuanto más dispuestos están los demás, podría mantenerse alto si empieza alto.
 6. El más dispuesto deja más descendientes, pero con la disposición ya alta la pendiente será pequeña, y es fácil que salga «no concluyente».
-7. Se cría entre un 20 % y un 40 % más pegado a la frontera (distancia 1). En F, que incluye la distancia 2, entre un 5 % y un 10 %: «sí, pero sin llegar» (el
-   piloto dio un 7 %).
-8. Con huecos la disposición sube en todo el tablero, hasta 0,8 o más. Con contraste 0,4 también sube, porque ofrecer casi no cuesta.
+7. Se cría entre un 20 % y un 40 % más pegado a la frontera (distancia 1). En F, que incluye la distancia 2, entre un 5 % y un 10 %: «sí, pero sin llegar» (los
+   pilotos dieron un 7 y un 9 %).
+8. Con huecos la disposición sube en todo el tablero, hasta 0,8 o más. Con contraste 0,4 también, porque ofrecer casi no cuesta (escrito antes de su
+   piloto, que dio 0,75).
 9. Con huecos se corre más que en `huecos-ralo`, y lo mismo que en `huecos-nada`: no es por el trueque. **Lo que cruza la frontera a pie es más de diez veces lo que cruza por trueque**: cada uno va a buscar lo suyo. Eso no es un oficio de transportista, porque
    lo hacen todos.
 10. Caben más, pero por poco: entre un 3 % y un 10 % (el piloto dio un 5 %).
