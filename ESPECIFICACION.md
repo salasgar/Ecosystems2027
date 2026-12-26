@@ -29,6 +29,8 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    del cromosoma también el ataque, la defensa, la movilidad y la reproducción: si compiten por
    el sitio, ¿salen formas de vida distintas? En la tercera hay tóxicos en unas zonas del tablero
    y no en otras, y resistirlos es una capacidad más.
+19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
+   cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la

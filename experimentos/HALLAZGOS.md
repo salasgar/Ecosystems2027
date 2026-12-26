@@ -237,6 +237,23 @@ años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin
   con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
 - **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
 
+## Experimento 19: la longitud del cromosoma
+
+Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
+ecosistema. Sin revisar por Juan Luis.
+
+- **19.1. No aparece una longitud óptima en 40 años.** Con cinco capacidades, desde 20, 40 y 80 letras se llega a
+  38, 65 y 72. Dos de las tres series seguían creciendo.
+- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
+  gastos de 0, 0,01 y 0,02.
+- **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
+  se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
+  más alto crece menos.
+- **19.4. Siempre sobran letras.** Ni con un solo gen y el gasto más alto se llega a 17: quedan unas 6 de más, y
+  bajando.
+- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
+  casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
@@ -287,3 +304,5 @@ años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin
   está medido.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
+- **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
+  años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.

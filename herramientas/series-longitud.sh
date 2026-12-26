@@ -1,5 +1,5 @@
 #!/bin/bash
-# Series del experimento 19 (longitud del cromosoma). Doce series de 40 años, semillas 1 a 6.
+# Series del experimento 19 (longitud del cromosoma). Trece series de 40 años, semillas 1 a 6.
 #
 #   bash herramientas/series-longitud.sh [hilos]          (6 por defecto: una semilla en cada uno)
 #
@@ -41,3 +41,5 @@ serie coste-0.02 costeLetra=0.02
 serie coste-0.005 costeLetra=0.005
 serie gratis costeLetra=0
 serie solo-luz-coste-0.02 $SOLO costeLetra=0.02
+# Añadida después de ver las otras doce: el control que faltaba para saber si es el gasto lo que acorta.
+serie solo-luz-gratis $SOLO costeLetra=0

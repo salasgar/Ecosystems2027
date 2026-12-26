@@ -16,7 +16,7 @@ const I = process.argv[3] ?? `${E}imagenes`;
 const SERIES = [
   ['solo-luz', 'Solo fotosíntesis'], ['base', 'Cinco capacidades (base)'], ['toxicos', 'Con dos tóxicos'], ['nutrientes', 'Con dos nutrientes'],
   ['mas-luz', 'Doble de luz'], ['poco-recambio', 'Poca mortalidad'],
-  ['gratis', 'Letras gratis'], ['coste-0.005', 'Gasto 0,005 por letra'], ['coste-0.02', 'Gasto 0,02 por letra'], ['solo-luz-coste-0.02', 'Solo fotosíntesis, gasto 0,02'],
+  ['gratis', 'Letras gratis'], ['coste-0.005', 'Gasto 0,005 por letra'], ['coste-0.02', 'Gasto 0,02 por letra'], ['solo-luz-gratis', 'Solo fotosíntesis, gratis'], ['solo-luz-coste-0.02', 'Solo fotosíntesis, gasto 0,02'],
   ['desde-20', 'Empezando en 20 letras'], ['desde-80', 'Empezando en 80 letras'],
 ];
 const DISTANCIA_MAXIMA = 0.15; // criterio de la ficha
