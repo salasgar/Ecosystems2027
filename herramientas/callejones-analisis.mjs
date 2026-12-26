@@ -13,11 +13,15 @@ const E = fileURLToPath(new URL('../experimentos/18-callejones/', import.meta.ur
 const R = process.argv[2] ?? `${E}resultados`;
 const I = process.argv[3] ?? `${E}imagenes`;
 const LARGO = 17; // letras de un gen
+const SOLAPE_FUERTE = 11; // hasta 11 letras de un gen a otro, los dos niveles juntos no pueden pasar de unos 22 (de 28)
 const LETRAS = { azar: 68 }; // letras del cromosoma en cada bloque; en los demás, 150
 const REGLAS = ['mejor', 'suma'];
 
-const media = (v) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN);
-const error = (v) => { const m = media(v); return v.length < 2 ? NaN : Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1) / v.length); };
+// Lo que falta (una población extinguida, una regla que no se ha corrido) es NaN y no cuenta; se avisa aparte.
+const validos = (v) => v.filter(Number.isFinite);
+const media = (v0) => { const v = validos(v0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN; };
+const error = (v0) => { const v = validos(v0); const m = media(v); return v.length < 2 ? NaN : Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1) / v.length); };
+const pasa = (v) => media(v) > 2 * error(v); // más de dos veces su error típico por encima de 0
 const mas = (v) => `${f(media(v), 3)} ± ${f(error(v), 2)}`.replaceAll('.', ',');
 const num = (t) => (t === '' ? NaN : Number(t.replace(',', '.')));
 const siNo = (x) => (x ? 'SÍ' : 'NO');
@@ -43,88 +47,139 @@ function leer(bloque) {
 }
 /** Media de un campo en la cuarta parte `q` (1 a 4) de la simulación. */
 const cuarto = (b, h, r, s, campo, q) => media(b.serie(h, r, s).filter((m) => m['año'] > ((q - 1) * b.anios) / 4 && m['año'] <= (q * b.anios) / 4 + 1e-9 && m.N > 0).map((m) => (typeof campo === 'function' ? campo(m) : m[campo])));
-const hueco = (b, r, q, semillas = b.semillas) => semillas.map((s) => cuarto(b, 'libre', r, s, 'F', q) - cuarto(b, 'pegado', r, s, 'F', q));
-const sePisan = (m, L) => m.separacion >= 0 && Math.min(m.separacion, L - m.separacion) < LARGO;
+const FR = (m) => m.F + m.R; // la suma de los dos niveles
+const hueco = (b, r, q, semillas = b.semillas, campo = 'F') => semillas.map((s) => cuarto(b, 'libre', r, s, campo, q) - cuarto(b, 'pegado', r, s, campo, q));
+const reglasDe = (b, h = 'pegado') => REGLAS.filter((r) => b.semillas.some((s) => b.serie(h, r, s).length > 0));
+/** Techo de la fotosíntesis pegada sin tocar la reproducción: es el nivel del que parte. */
+const techoDe = (b) => b.serie('pegado', reglasDe(b)[0], b.semillas[0])[0].F;
 
-/** Si un linaje ha salido del callejón cambiando un gen de sitio, y desde qué año lo está sin volver a entrar. */
-function salida(b, h, r, s) {
-  const serie = b.serie(h, r, s);
-  const fuera = (m) => m.separacion >= 0 && !sePisan(m, b.L);
+/**
+ * Si el linaje pegado de una semilla ha salido: en más de la mitad de las muestras de la última cuarta
+ * parte, su fotosíntesis pasa de techo + 1 y su reproducción no queda más de 2 niveles por debajo de la del
+ * libre de su semilla. Devuelve null o { anio, como }: desde qué año lo cumple sin volver atrás y por qué vía.
+ */
+function salida(b, r, s) {
+  const serie = b.serie('pegado', r, s);
+  const minimoF = techoDe(b) + 1;
+  const minimoR = cuarto(b, 'libre', r, s, 'R', 4) - 2;
+  const fuera = (m) => m.N > 0 && m.F > minimoF && m.R >= minimoR;
   const ultima = serie.filter((m) => m['año'] > 0.75 * b.anios);
-  if (!(ultima.filter(fuera).length > ultima.length / 2)) return null;
+  const cumplen = ultima.filter(fuera);
+  if (!(cumplen.length > ultima.length / 2)) return null;
   let k = serie.length - 1;
   while (k > 0 && fuera(serie[k - 1])) k--;
-  return serie[fuera(serie.at(-1)) ? k : serie.findIndex(fuera)]['año'];
+  const anio = serie[fuera(serie.at(-1)) ? k : serie.findIndex(fuera)]['año'];
+  const separados = cumplen.filter((m) => m.separacion >= 0 && Math.min(m.separacion, b.L - m.separacion) >= LARGO).length > cumplen.length / 2;
+  const como = separados ? 'la mejor copia está en otro sitio' : media(cumplen.map((m) => m.mejorF)) < minimoF ? 'suman varias copias' : 'otra';
+  return { anio, como };
+}
+/** Intervalo exacto del 95 % (Poisson) para `n` sucesos: [mínimo, máximo] del número esperado. */
+function poisson(n) {
+  const hasta = (k, x) => { let t = Math.exp(-x), s = t; for (let i = 1; i <= k; i++) { t *= x / i; s += t; } return s; }; // P(X <= k)
+  const cero = (g) => { let a = 0, c = 200; for (let i = 0; i < 100; i++) { const m = (a + c) / 2; if (g(m) > 0) a = m; else c = m; } return a; };
+  return [n === 0 ? 0 : cero((x) => 0.025 - (1 - hasta(n - 1, x))), cero((x) => hasta(n, x) - (n === 0 ? 0.05 : 0.025))]; // con 0 sucesos, cota de un solo lado
 }
 
 const L = [];
 const di = (...x) => L.push(x.join(''));
-di('Análisis del experimento 18 con los criterios de la ficha. «Hueco»: nivel de fotosíntesis del libre menos el del pegado, por parejas de semilla.');
-const bloques = Object.fromEntries(['d10', 'd12', 'd14', 'tabla-1', 'tabla-2', 'tabla-5', 'largo', 'azar'].map((n) => [n, leer(n)]));
+di('Análisis del experimento 18 con los criterios de la ficha. «Hueco»: nivel del libre menos el del pegado, por parejas de semilla; si no se dice otra cosa, de la fotosíntesis.');
+const CON_HUECO = ['d10', 'd12', 'd14', 'tabla-1', 'tabla-2', 'tabla-5', 'largo', 'largo-suma'];
+const bloques = Object.fromEntries([...CON_HUECO, 'azar'].map((n) => [n, leer(n)]));
 
-for (const n of ['d10', 'd12', 'd14', 'tabla-1', 'tabla-2', 'tabla-5', 'largo']) {
+for (const n of CON_HUECO) {
   const b = bloques[n];
   if (!b) { di('', `== ${n}: no está`); continue; }
-  const inicial = b.serie('pegado', 'mejor', b.semillas[0])[0].F;
-  di('', `== ${n}: ${b.semillas.length} semillas, ${b.anios} años, nivel de partida de la fotosíntesis ${f(inicial)} (hueco máximo posible, ${f(14 - inicial)})`);
-  for (const r of REGLAS) {
+  const techo = techoDe(b); const reglas = reglasDe(b); const maxSalidas = Math.floor(0.2 * b.semillas.length);
+  di('', `== ${n}: ${b.semillas.length} semillas, ${b.anios} años, techo del pegado (y nivel de partida) ${f(techo)}`);
+  for (const r of reglas) {
+    for (const h of ['pegado', 'libre']) {
+      const muertas = b.semillas.filter((s) => b.serie(h, r, s).at(-1).N === 0);
+      if (muertas.length) di(`  AVISO: con «${r}», ${h}, se han extinguido las semillas ${muertas.join(', ')}. No cuentan en las medias.`);
+    }
     di(`  hueco con «${r}» por cuartas partes: ${[1, 2, 3, 4].map((q) => mas(hueco(b, r, q))).join(' | ')}`);
     di(`    por semilla, última cuarta parte: ${hueco(b, r, 4).map((x) => f(x)).join('  ')}`);
+    di(`    última cuarta parte: hueco de la reproducción ${mas(hueco(b, r, 4, b.semillas, 'R'))} · de la suma de los dos ${mas(hueco(b, r, 4, b.semillas, FR))}`);
     for (const h of ['pegado', 'libre']) {
       const de = (c) => mas(b.semillas.map((s) => cuarto(b, h, r, s, c, 4)));
-      const salidas = b.semillas.map((s) => [s, salida(b, h, r, s)]).filter((x) => x[1] !== null);
       di(`    ${h}: fotosíntesis ${de('F')} · mejor copia ${de('mejorF')} · copias ${de('copiasF')} · reproducción ${de('R')} · copias ${de('copiasR')} · sin efecto ${de('sin')} · organismos ${de('N')}`);
-      if (h === 'pegado') di(`    han salido cambiando un gen de sitio: ${salidas.length} de ${b.semillas.length}${salidas.length ? ` (semilla: año) ${salidas.map(([s, a]) => `${s}: ${f(a)}`).join(', ')}` : ''}`);
     }
+    const salidas = b.semillas.map((s) => [s, salida(b, r, s)]).filter((x) => x[1]);
+    di(`    linajes pegados que han salido: ${salidas.length} de ${b.semillas.length}${salidas.map(([s, x]) => `; semilla ${s}, año ${f(x.anio)} (${x.como})`).join('')}`);
+    const siguen = b.semillas.filter((s) => !salidas.some((x) => x[0] === s));
+    const sube = siguen.map((s) => cuarto(b, 'pegado', r, s, 'F', 4) - cuarto(b, 'pegado', r, s, 'F', 2));
+    const [m4, m2] = [hueco(b, r, 4), hueco(b, r, 2)];
+    const hay = pasa(m4) && media(m4) >= media(m2) / 2;
+    di(`    criterio del 25-12 (hueco > 2 errores típicos y no menor que la mitad del de la segunda): ${siNo(hay)} (${f(media(m4) / error(m4), 2)} errores típicos; razón ${f(media(m4) / media(m2), 2)})`);
+    di(`    criterio reforzado (además, hueco de más de 0.5, salidas <= ${maxSalidas} y los que siguen dentro suben menos de 0.5): ${siNo(hay && media(m4) > 0.5 && salidas.length <= maxSalidas && media(sube) < 0.5)} (salidas ${salidas.length}; los que siguen dentro suben ${mas(sube)} de la segunda a la última)`);
+    const cambio = m4.map((x, k) => x - hueco(b, r, 3)[k]);
+    di(`    ¿sigue cambiando el hueco? ${siNo(Math.abs(media(cambio)) > 2 * error(cambio))} (última cuarta parte menos la tercera: ${mas(cambio)})`);
   }
-  const [m4, m2] = [hueco(b, 'mejor', 4), hueco(b, 'mejor', 2)];
-  const s4 = hueco(b, 'suma', 4);
-  const abre = m4.map((x, k) => x - s4[k]);
-  const hay = media(m4) > 2 * error(m4);
-  di(`  ¿Hay callejón? ${siNo(hay && media(m4) >= media(m2) / 2)} (hueco ${f(media(m4) / error(m4), 2)} veces su error típico; es ${f(media(m4) / media(m2), 2)} veces el de la segunda cuarta parte)`);
-  di(`  ¿La suma abre la salida? ${siNo(media(abre) > 2 * error(abre))} (diferencia ${mas(abre)}). ¿Del todo? ${siNo(media(abre) > 2 * error(abre) && media(s4) < 0.5)} (hueco con la suma ${mas(s4)})`);
-  for (const r of REGLAS) {
-    const cambio = hueco(b, r, 4).map((x, k) => x - hueco(b, r, 3)[k]);
-    di(`  ¿Sigue cambiando el hueco con «${r}»? ${siNo(Math.abs(media(cambio)) > 2 * error(cambio))} (última cuarta parte menos la tercera: ${mas(cambio)})`);
+  if (reglas.length === 2) {
+    const abre = (campo) => { const s4 = hueco(b, 'suma', 4, b.semillas, campo); return hueco(b, 'mejor', 4, b.semillas, campo).map((x, k) => x - s4[k]); };
+    const [a, c] = [abre('F'), abre(FR)]; const s4 = hueco(b, 'suma', 4);
+    di(`  ¿La suma abre la salida? Criterio del 25-12 (fotosíntesis): ${siNo(pasa(a))} (${mas(a)}). Reforzado (también la suma de los dos niveles): ${siNo(pasa(a) && pasa(c))} (${mas(c)}). ¿Del todo? ${siNo(pasa(a) && pasa(c) && media(s4) < 0.5)} (hueco con la suma ${mas(s4)})`);
   }
+}
+
+// Con qué frecuencia sale un linaje, con 10 letras y la tabla de la nota.
+di('', '== Tasa de salida (10 letras): linajes que salen por año de los que siguen dentro, con su intervalo del 95 %');
+for (const [r, nombres] of [['mejor', ['d10', 'largo']], ['suma', ['d10', 'largo-suma']]]) {
+  let n = 0, linajes = 0, anios = 0;
+  for (const b of nombres.map((x) => bloques[x]).filter(Boolean)) for (const s of b.semillas) {
+    const x = salida(b, r, s); linajes++; anios += x ? x.anio : b.serie('pegado', r, s).at(-1)['año']; if (x) n++;
+  }
+  if (!linajes) continue;
+  const [a, c] = poisson(n).map((x) => (100 * x) / anios);
+  di(`  «${r}»: ${n} salidas en ${linajes} linajes y ${f(anios, 4)} años de linaje: ${f((100 * n) / anios)} % por año (${n === 0 ? 'menos de ' : `de ${f(a, 2)} a `}${f(c, 2)} %)`);
 }
 
 if (bloques.d10 && bloques.d14) {
-  di('', '== La distancia entre los genes (última cuarta parte, semillas 1 a 6)');
+  di('', '== La distancia entre los genes (última cuarta parte, semillas de d14)');
+  const sem = bloques.d14.semillas;
   for (const r of REGLAS) {
+    const finales = {};
     for (const n of ['d10', 'd12', 'd14']) {
       const b = bloques[n];
       if (!b) continue;
-      const h = hueco(b, r, 4, bloques.d14.semillas);
-      di(`  «${r}», ${n.slice(1)} letras: hueco ${mas(h)} · ${f((100 * media(h)) / (14 - b.serie('pegado', r, b.semillas[0])[0].F), 2)} % del máximo posible`);
+      const libre = sem.map((s) => cuarto(b, 'libre', r, s, 'F', 4)); finales[n] = libre;
+      const sitio = media(libre) - techoDe(b);
+      di(`  «${r}», ${n.slice(1)} letras: techo del pegado ${f(techoDe(b))} · el libre acaba en ${mas(libre)} · hueco esperado si el pegado se queda en su techo ${f(sitio)} · hueco medido ${mas(hueco(b, r, 4, sem))}${sitio < 1 ? ' · NO INFORMA: el libre no pasa del techo ni en un nivel' : ''}`);
     }
-    const d = hueco(bloques.d10, r, 4, bloques.d14.semillas).map((x, k) => x - hueco(bloques.d14, r, 4)[k]);
-    di(`  «${r}»: el de 10 menos el de 14, ${mas(d)}. ¿Depende de la distancia? ${siNo(media(d) > 2 * error(d))}`);
+    for (const n of ['d12', 'd14']) if (finales[n]) { const d = finales[n].map((x, k) => x - finales.d10[k]); di(`    ¿el libre acaba igual que con 10 letras partiendo de ${n.slice(1)}? ${siNo(Math.abs(media(d)) <= 2 * error(d))} (${mas(d)})`); }
+    const d = hueco(bloques.d10, r, 4, sem).map((x, k) => x - hueco(bloques.d14, r, 4)[k]);
+    di(`  «${r}»: el hueco de 10 menos el de 14, ${mas(d)}. Criterio de la mañana: ${siNo(pasa(d))}; leerlo junto con el hueco esperado.`);
   }
 }
 
-const alAzar = [];
 if (bloques.azar) {
   const b = bloques.azar;
-  di('', `== Sembrando al azar (${b.semillas.length} semillas, ${b.L} letras). Grupos, los de azar.txt: según la separación la primera vez, acabado el arranque, que más de la mitad tiene los dos genes a la misma distancia`);
-  const texto = readFileSync(`${R}/azar.txt`, 'utf8').split('\n').map((l) => l.split(' | '));
-  for (const r of REGLAS) {
-    const grupos = { si: [], no: [] };
+  di('', `== Sembrando al azar (${b.semillas.length} semillas, ${b.L} letras). La separación es la primera, acabado el arranque, que tiene más de la mitad de la población (de azar.txt)`);
+  const texto2 = readFileSync(`${R}/azar.txt`, 'utf8').split('\n').map((l) => l.split(' | '));
+  const comparar = (r, a, c, nombreA, nombreC) => {
+    for (const [nombre, v] of [[nombreA, a], [nombreC, c]]) {
+      di(`    ${nombre}: ${v.length} semillas (${v.map((x) => x.s).join(', ')}) · fotosíntesis ${mas(v.map((x) => x.F))} · reproducción ${mas(v.map((x) => x.R))} · suma ${mas(v.map((x) => x.F + x.R))}`);
+    }
+    const [x, y] = [a, c].map((v) => v.map((z) => z.F + z.R));
+    const d = media(y) - media(x), e = Math.hypot(error(x), error(y));
+    di(`      diferencia de la suma ${f(d)} ± ${f(e, 2)}: ${x.length >= 4 && y.length >= 4 ? siNo(d > 2 * e) : 'no se puede decir (menos de 4 semillas en un grupo)'}`);
+  };
+  for (const r of reglasDe(b, 'azar')) {
+    const v = [];
     for (const s of b.semillas) {
-      const fila = texto.find((v) => v.length > 8 && v[0] === r && v[1] === String(s));
-      const g = fila?.[5];
-      if (!grupos[g]) continue;
-      const x = { s, F: cuarto(b, 'azar', r, s, 'F', 4), R: cuarto(b, 'azar', r, s, 'R', 4), sale: g === 'si' ? salida(b, 'azar', r, s) : null };
-      grupos[g].push(x); alAzar.push({ r, g, ...x });
+      const fila = texto2.find((x) => x.length > 8 && x[0] === r && x[1] === String(s));
+      if (!fila || !/^\d+$/.test(fila[4])) continue;
+      const sep = Number(fila[4]);
+      const ultima = b.serie('azar', r, s).filter((m) => m['año'] > 0.75 * b.anios);
+      v.push({ s, sep, anio: Number(fila[3]), solape: Math.min(sep, b.L - sep), F: cuarto(b, 'azar', r, s, 'F', 4), R: cuarto(b, 'azar', r, s, 'R', 4),
+        igual: ultima.filter((m) => m.separacion === sep).length > ultima.length / 2 });
     }
-    for (const g of ['si', 'no']) {
-      const v = grupos[g];
-      di(`  «${r}», ${g === 'si' ? 'se pisan' : 'no se pisan'}: ${v.length} semillas (${v.map((x) => x.s).join(', ')}) · fotosíntesis ${mas(v.map((x) => x.F))} · reproducción ${mas(v.map((x) => x.R))} · suma ${mas(v.map((x) => x.F + x.R))}${g === 'si' ? ` · han dejado de pisarse ${v.filter((x) => x.sale !== null).length}` : ''}`);
-    }
-    const [a, c] = ['si', 'no'].map((g) => grupos[g].map((x) => x.F + x.R));
-    const d = media(c) - media(a); const e = Math.hypot(error(a), error(c));
-    const bastan = a.length >= 4 && c.length >= 4;
-    di(`    diferencia de la suma: ${f(d)} ± ${f(e, 2)}. ${r === 'mejor' ? `¿Salen solos? ${bastan ? siNo(d > 2 * e) : 'no se puede decir (menos de 4 semillas en un grupo)'}` : ''}`);
+    di(`  «${r}»: ${v.length} semillas clasificadas, ${b.semillas.length - v.length} sin clasificar (nunca comparten separación más de la mitad)`);
+    for (const x of v) di(`    semilla ${x.s}: año ${f(x.anio)}, ${x.solape} letras con ${x.sep === x.solape ? 'la fotosíntesis' : 'la reproducción'} delante, ${x.solape <= SOLAPE_FUERTE ? 'solape fuerte' : x.solape < LARGO ? 'solape leve' : 'no se pisan'}${x.igual ? ', igual al final' : ', distinta al final'} · fotosíntesis ${f(x.F)} · reproducción ${f(x.R)}`);
+    di('   Criterio de la mañana (se pisan o no):');
+    comparar(r, v.filter((x) => x.solape < LARGO), v.filter((x) => x.solape >= LARGO), 'se pisan', 'no se pisan');
+    di('   Criterio reforzado (callejón: solape fuerte que sigue igual al final; el resto, con solape leve o ninguno al principio):');
+    comparar(r, v.filter((x) => x.solape <= SOLAPE_FUERTE && x.igual), v.filter((x) => x.solape > SOLAPE_FUERTE), 'callejón', 'sin solape fuerte');
+    di(`    con solape fuerte al principio y otra separación al final: ${v.filter((x) => x.solape <= SOLAPE_FUERTE && !x.igual).map((x) => x.s).join(', ') || 'ninguna'}`);
   }
 }
 console.log(L.join('\n').replace(/(\d)\.(\d)/g, '$1,$2'));
@@ -155,10 +210,11 @@ const NOMBRE = { mejor: 'Cuenta solo la mejor copia', suma: 'Las copias se suman
 function historia(bloque, nombre) {
   const b = bloques[bloque];
   if (!b) return;
-  const w = 720, h = 330, ancho = 290, arriba = 62, abajo = 46;
+  const reglas = reglasDe(b);
+  const w = 720, h = 330, ancho = reglas.length === 2 ? 290 : 606, arriba = 62, abajo = 46;
   const y = (v) => h - abajo - ((v - 6) / 8) * (h - arriba - abajo);
   let s = texto(10, 20, 'Nivel medio de fotosíntesis con los años (una línea fina por semilla)', 'start', 'titulo');
-  REGLAS.forEach((r, k) => {
+  reglas.forEach((r, k) => {
     const x0 = 36 + k * (ancho + 26);
     const x = (v) => x0 + (v / b.anios) * ancho;
     s += texto(x0, 46, NOMBRE[r], 'start', 'suave');
@@ -169,10 +225,10 @@ function historia(bloque, nombre) {
     for (const his of ['libre', 'pegado']) {
       const lineas = b.semillas.map((sem) => b.serie(his, r, sem).filter((m) => m.N > 0).map((m) => [m['año'], m.F]));
       for (const l of lineas) s += `<path d="${camino(l)}" class="fina ${his}"/>`;
-      const n = Math.min(...lineas.map((l) => l.length));
-      const m = Array.from({ length: n }, (_, i) => [lineas[0][i][0], media(lineas.map((l) => l[i][1]))]);
+      const n = Math.max(...lineas.map((l) => l.length)); // las extinguidas dejan de contar
+      const m = Array.from({ length: n }, (_, i) => { const q = lineas.map((l) => l[i]).filter(Boolean); return [q[0][0], media(q.map((z) => z[1]))]; });
       s += `<path d="${camino(m)}" class="linea ${his}"/>`;
-      if (k === 1) s += texto(x0 + ancho + 5, y(m[n - 1][1]) + (his === 'libre' ? -2 : 10), his);
+      if (k === reglas.length - 1) s += texto(x0 + ancho + 5, y(m[n - 1][1]) + (his === 'libre' ? -2 : 10), his);
     }
   });
   guardar(nombre, w, h, 'Nivel de fotosíntesis con los años del linaje pegado y del libre, con las dos reglas', s);

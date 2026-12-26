@@ -81,7 +81,7 @@ Cada historia se simula con las dos reglas y las mismas semillas: cuatro condici
 - **De apoyo:** el nivel de la reproducción (por si la fotosíntesis mejora a su costa), el de la
   capacidad sin efecto, cuántas copias hay de cada gen y el nivel de la mejor copia.
 - **Si el hueco sigue cambiando al acabar** (la última cuarta parte se aparta de la tercera más de dos
-  errores típicos), se alarga a 100 años con 4 semillas antes de concluir.
+  errores típicos), se alarga a 100 años con 4 semillas antes de concluir. (Cambiado el 26-12, antes de simular: ver abajo.)
 
 ### Lo que faltaba por fijar, añadido el 2026-12-26 antes de la tanda
 
@@ -110,6 +110,49 @@ niveles que no se cierra, y como mucho 3 de 10 linajes que salen; (2) con `suma`
 mitad, pero no de 0,5; (3) hueco de 10 > de 12 > de 14; (4) al azar, los genes se pisan en entre 4 y 8 semillas
 de 16, y la diferencia va en el sentido esperado pero no llega a dos errores típicos.
 
+### Cambios tras una revisión independiente, también antes de los datos (2026-12-26)
+
+Otro agente leyó el diseño mientras la tanda esperaba su turno, sin que se hubiera simulado nada. Encontró
+fallos en los criterios de arriba y se han reforzado. **Los de antes no se borran:** el análisis da los dos, y para
+las conclusiones manda el reforzado.
+
+- **Hay callejón** si, además de lo del 25-12: (a) han salido como mucho dos de cada diez linajes; (b) los que
+  siguen dentro suben menos de 0,5 niveles de la segunda a la última cuarta parte, y (c) el hueco pasa de 0,5
+  niveles. Sin (a), que la mitad de los linajes saliera seguiría contando como callejón; sin (b), también dos
+  linajes que suben despacio en paralelo; sin (c), una diferencia ínfima. Lo (c) es añadido de Claude. En (b) el
+  revisor proponía todos los pegados; se miran los que siguen dentro porque dos salidas de diez, que (a) permite, bastarían
+  para subir la media más de 0,5.
+- **Un linaje ha salido** si, en más de la mitad de las muestras de la última cuarta parte, su fotosíntesis pasa
+  de su techo más 1 y su reproducción no queda más de 2 niveles por debajo de la del libre de su semilla. El
+  techo es el nivel de partida (7,5 con 10 letras): probando todas las combinaciones de las letras
+  compartidas, no hay forma de pasar de él sin cambiar un gen de sitio y con la reproducción en 12 o más. La separación
+  entre los genes, que era el criterio de la mañana, queda solo para decir por dónde se ha salido: con `suma`, una segunda
+  copia lejana abre la salida y la mejor puede seguir siendo la pegada. Una segunda copia que solo tenga el código da
+  justo el techo más 1 y no cuenta.
+- **La suma abre la salida** si lo dicho se cumple también con la suma de los dos niveles: subir la fotosíntesis
+  a costa de la reproducción no es salir.
+- **La distancia.** Con 14 letras se parte de 12, quizá por encima de donde se queda un linaje libre (en el experimento
+  8, con 150 letras, la fotosíntesis acaba entre 10 y 12). Entonces el hueco será casi 0 haya o no sitio. Por eso se compara
+  con el **hueco esperado**, que es el nivel final del libre menos el techo del pegado, y se mira si el libre
+  acaba igual en las tres distancias. Si el libre no pasa del techo en al menos un nivel, esa distancia no dice nada
+  sobre si hay callejón. El «10 mayor que 14» se da, pero sale casi por construcción.
+- **Al azar.** «Se pisan» mezclaba solapes que apenas estorban. Se separan los **solapes fuertes**, de hasta 11 letras de un
+  gen a otro, en los que los dos niveles juntos no pueden pasar de unos 22 (de 28), y se llama callejón solo a los que
+  siguen con la misma separación al final. Salen solos si hay al menos 4 y la suma de sus niveles es menor, en más de
+  dos errores típicos, que la de las semillas sin solape fuerte. Se dan el año en que aparecen los dos genes y las semillas que quedan sin
+  clasificar.
+- **Cuánto tiempo.** Cuarenta años sin salidas no son «por mucho tiempo que pase»: salir es un suceso raro, y la media apenas
+  lo nota. La corrida `largo` deja de ser condicional y cambia a **100 años con 10 semillas nuevas (11 a 20) y la regla
+  `mejor`**. La conclusión se da como tasa de salida por año, con su intervalo del 95 %. Con `suma` se mantiene lo del 25-12: si el
+  hueco sigue cambiando, se alarga a 100 años con 4 semillas (11 a 14, bloque `largo-suma`).
+- **Las tablas** llevan 4 semillas: que una no llegue a dos errores típicos no es prueba en contra.
+
+Un punto de la revisión no se da por bueno del todo: que sin solape la suma de los dos niveles se quede en unos 20 y, por tanto, de 12
+letras en adelante el solape casi no estorbe. En las pruebas cortas el libre ya suma 22,6, cerca del techo a 12 letras (23,25). El corte en 11
+letras se mantiene, pero los solapes de 12 a 14 pueden estorbar algo.
+
+Las predicciones con cifras de arriba son las de la mañana y no se han tocado. «Salen» se lee ahora con la definición nueva.
+
 **Lo que se espera (hipótesis).** Con `mejor`, un hueco que no se cierra. Con `suma`, segundas copias
 en los pegados y un hueco mucho menor. A más distancia entre los genes, menos hueco.
 
@@ -131,14 +174,15 @@ COMUN="--parametros $C/parametros.json --anios 40 --hilos 6"
 | 2 | La distancia entre los genes | la 1 con 6 semillas y `--distancia D`, con D = 12 y 14 | `dD.txt` y `.csv` |
 | 3 | Sembrando al azar | `node herramientas/callejones.mjs $COMUN --historias azar --semillas 1,…,16 --salida $C/resultados/azar.csv longitudCromosoma=68` | `azar.txt` y `.csv` |
 | 4 | Otras tablas de código | la 1 con 4 semillas y `semillaCodigo=T`, con T = 1, 2 y 5 | `tabla-T.txt` y `.csv` |
-| 5 | Alargar, solo si lo pide el criterio | la 1 con 4 semillas y `--anios 100` | `largo.txt` y `.csv` |
+| 5 | Larga (siempre, tras la revisión) | la 1 con `--reglas mejor --semillas 11,…,20 --anios 100` | `largo.txt` y `.csv` |
+| 6 | Larga con la suma, solo si lo pide el criterio | la 1 con `--reglas suma --semillas 11,12,13,14 --anios 100` | `largo-suma.txt` y `.csv` |
 
-Todas seguidas: `bash experimentos/18-callejones/lanza.sh 6`, que se salta las que ya estén hechas. La 5, con
-`bash experimentos/18-callejones/lanza.sh 6 largo`.
+Todas seguidas: `bash experimentos/18-callejones/lanza.sh 6`, que se salta las que ya estén hechas. La 6, con
+`bash experimentos/18-callejones/lanza.sh 6 largo-suma`.
 
 **Presupuesto (2026-12-26):** 150 minutos de reloj con 6 hilos. Una prueba de 4 años da unos 5 segundos de
-procesador por año con 150 letras y 3,4 con 68: unas 9 horas de procesador, o de 90 a 140 minutos. No se recorta nada
-de antemano. El orden es 1, 2, 3 y 4, con un tope de 130 minutos: si no da tiempo, lo que se queda fuera son las tablas.
+procesador por año con 150 letras y 3,4 con 68: unas 12 horas de procesador con la corrida larga, o de 115 a 170 minutos. No se recorta
+nada de antemano. El orden es 1, 5, 2, 3 y 4, con un tope de 130 minutos: si no da tiempo, las tablas se quedan para otra tanda.
 
 En la 3, el cromosoma es de 68 letras para que los genes caigan cerca a menudo: a menos de 17 letras,
 una de cada dos veces si se repartieran al azar. Se mira a qué distancia están la primera vez que más
