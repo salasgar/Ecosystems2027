@@ -15,6 +15,9 @@ LIBRE="${LIBRE:-600}"; MAXIMO="${MAXIMO:-43200}"; CADA="${CADA:-30}"
 enMarcha() { ps -axo command= | grep -E "$PATRON" | grep -vcE 'servidor|servir'; }
 PATRON="${PATRON:-^([^ ]*/)?node .*herramientas/[^ ]*\.mjs}"
 
+# Que el Mac no entre en reposo mientras dure esto, espera y orden incluidas. Con la tapa cerrada, sí.
+caffeinate -i -w $$ &
+
 inicio=$(date +%s); desde=$inicio; antes=-1
 while :; do
   ahora=$(date +%s); n=$(enMarcha)
