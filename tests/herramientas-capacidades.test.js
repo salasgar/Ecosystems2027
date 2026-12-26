@@ -80,3 +80,16 @@ test('errorTipicoDe: desviación con n − 1 dividida por la raíz de n', () => 
   cerca(errorTipicoDe([1, 2, 3]), 1 / Math.sqrt(3));
   cerca(errorTipicoDe([4, 6]), 1);
 });
+
+test('analizarSerie: encuentra un ciclo de 1 000 días aunque la serie tenga una deriva', { todo: 'auditoría 5: con deriva no ve ningún ciclo' }, () => {
+  // 10 000 días con una muestra cada 5: onda de amplitud 2 y periodo 1 000, y una subida de 10 unidades.
+  const serie = Array.from({ length: 2000 }, (_, i) => 10 + 2 * Math.sin((2 * Math.PI * i) / 200) + (10 * i) / 2000);
+  const a = analizarSerie(serie, 5);
+  assert.equal(a.claro, true, `autocorrelación ${a.valor}`);
+  assert.ok(Math.abs(a.periodo - 1000) <= 50, `periodo ${a.periodo}`);
+});
+
+test('analizarSerie: una deriva sin onda no se toma por un ciclo', () => {
+  const serie = Array.from({ length: 2000 }, (_, i) => 10 + (10 * i) / 2000);
+  assert.equal(analizarSerie(serie, 5).claro, false);
+});
