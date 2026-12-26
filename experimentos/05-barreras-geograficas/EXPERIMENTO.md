@@ -99,8 +99,20 @@ en el tablero, la que más se aleja en separación de los testigos y, si es la m
 node experimentos/05-barreras-geograficas/hacer-barreras.mjs      # rehace los 48 mapas de barreras/
 ```
 
-Las órdenes de las corridas se añadirán aquí cuando exista la herramienta que mide por regiones
-(`herramientas/regiones.mjs`, tarea 05 del reparto ECO).
+**Tanda 1** (9 disposiciones, 6 semillas, 40 años; salida en `resultados/tanda-1/`). Una disposición, por ejemplo `r16-h08`
+(`--lados` es el de la disposición: `r32` → 32, `r16` → 16, `r08` → 8):
+
+```
+node herramientas/regiones.mjs --parametros experimentos/05-barreras-geograficas/parametros.json \
+  --barreras "experimentos/05-barreras-geograficas/barreras/r16-h08-s{s}.txt" --lados 16 \
+  --semillas 1,2,3,4,5,6 --anios 40 --muestra 30 --hilos 6 \
+  --estado /tmp/eco5-estado/r16-h08 --limite-minutos 8 \
+  --salida experimentos/05-barreras-geograficas/resultados/tanda-1/r16-h08
+```
+
+Sale con código 3 si se para por el límite de tiempo: repetir la misma orden hasta que salga 0. Una carpeta de `--estado`
+por disposición. El control: `--barreras ninguna --lados 32,16,8` y `--salida .../control` (su `.csv` va comprimido, `.csv.gz`).
+Corridas con el commit `127da92` (`regiones.mjs` cambió en `68a7012`, sin efecto en la salida con un solo tipo de ataque).
 
 **En la app:** «Importar parámetros» con `parametros.json`, «Importar barreras» con cualquiera de los mapas, y «Reiniciar».
 
