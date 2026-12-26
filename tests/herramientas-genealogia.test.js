@@ -1,0 +1,97 @@
+// Tests de herramientas/genealogia-cromosoma.mjs y analizar-genealogia.mjs (las
+// genealogías del experimento 8 y del artículo de los callejones). Las entradas del
+// análisis se escriben a mano: pocas muestras con organismos de papel conocido.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { programa as analizar } from '../herramientas/analizar-genealogia.mjs';
+import { programa as genealogia } from '../herramientas/genealogia-cromosoma.mjs';
+import { crearMundo } from '../js/motor/mundo.js';
+import { salidaDe, carpetaTemporal, cerca } from './herramientas-ayudas.js';
+
+const carpeta = carpetaTemporal();
+const L = 150;
+const BASE = {
+  columnas: 16, filas: 16, cromosoma: 'si', longitudCromosoma: L, ataqueCromosoma: 'si', movilidadCromosoma: 'si',
+  reproduccionCromosoma: 'si', ganancia: 4, mantenimiento: 1, costeCapacidad: 0, modoLuz: 'uniforme', diasPorAnio: 356,
+};
+
+/** Organismo de papel: niveles de fotosíntesis, ataque y defensa, casilla y antepasado en la muestra anterior. */
+const org = (F, A, D, padre = -1, fila = 8) => ({ F, A, D, padre, fila });
+
+/** Escribe una genealogía a mano, con las muestras separadas un año. */
+function escribir(nombre, muestras, parametros = {}) {
+  const dir = join(carpeta, nombre);
+  mkdirSync(dir);
+  const p = crearMundo({ ...BASE, ...parametros }, 1).p;
+  const todos = muestras.flat();
+  const niveles = new Uint8Array(6 * todos.length);
+  todos.forEach((o, g) => { niveles.set([10 * o.F, 10 * o.A, 10 * o.D, 0, 0, 0], 6 * g); });
+  const binario = (v) => Buffer.from(v.buffer);
+  writeFileSync(join(dir, 'genealogia.bin'), binario(Int32Array.from(todos, (o) => o.padre)));
+  writeFileSync(join(dir, 'celdas.bin'), binario(Int32Array.from(todos, (o) => o.fila * p.columnas)));
+  writeFileSync(join(dir, 'niveles.bin'), binario(niveles));
+  writeFileSync(join(dir, 'cromosomas.bin'), Buffer.alloc(L * todos.length, 3));
+  writeFileSync(join(dir, 'indice.json'), JSON.stringify({
+    semilla: 1, muestra: p.diasPorAnio, parametros: p,
+    muestras: muestras.map((m, t) => ({ dia: t * p.diasPorAnio, N: m.length, muertesDepredacion: t * 30, muertesAzar: t * 60, muertesInanicion: t * 10 })),
+  }));
+  return dir;
+}
+
+async function analiza(dir, extra = []) {
+  const json = join(dir, 'salida.json');
+  await salidaDe(() => analizar(['--entrada', dir, '--desde', '0.5', '--arbol', '0', '--json', json, ...extra]));
+  return JSON.parse(readFileSync(json, 'utf8'));
+}
+
+/** 60 cazadores (30 con ataque 3 y 30 con 5), 20 plantas con defensa 0, 10 con defensa 3 y 10 sin nada. */
+const poblacion = (padre) => [
+  ...Array.from({ length: 30 }, () => org(0, 3, 0)), ...Array.from({ length: 30 }, () => org(0, 5, 0)),
+  ...Array.from({ length: 20 }, () => org(14, 0, 0)), ...Array.from({ length: 10 }, () => org(14, 0, 3)),
+  ...Array.from({ length: 10 }, () => org(0, 0, 0)),
+].map((o, i) => ({ ...o, padre: padre ? i : -1 }));
+
+test('clases, defensa que protege (la mediana del ataque de los cazadores), convivencia y herencia', async () => {
+  const d = await analiza(escribir('clases', [poblacion(false), poblacion(true), poblacion(true)]));
+  assert.equal(d.viable, 7);
+  // cazadores, expuestas, protegidas, ni luz ni ataque, sin decidir
+  assert.deepEqual(d.serie[1].c, [60, 20, 10, 10, 0]);
+  assert.equal(d.serie[1].u, 3, 'con defensa 3 ya no puede la mitad');
+  cerca(d.serie[1].dep, 30 / 100);
+  assert.deepEqual(d.medias, [0.6, 0.2, 0.1, 0.1, 0]);
+  assert.equal(d.convivencia, 1);
+  // Con genealogía identidad, los descendientes siguen en su grupo.
+  assert.deepEqual(d.consistencia[1].M[0], [60, 0, 0, 0]);
+  assert.deepEqual(d.consistencia[1].M[1], [0, 20, 0, 0]);
+  assert.deepEqual(d.consistencia[1].azar, [0.6, 0.2, 0.1, 0.1]);
+});
+
+test('con menos de 50 cazadores no se decide qué defensa protege', async () => {
+  const pocos = [...Array.from({ length: 49 }, () => org(0, 3, 0)), org(14, 0, 5)];
+  const d = await analiza(escribir('pocos', [pocos, pocos]));
+  assert.deepEqual(d.serie[0].c, [49, 0, 0, 0, 1]);
+  assert.equal(d.serie[0].u, null);
+});
+
+test('linajes: las crías cazadoras de un cazador siguen en su linaje', async () => {
+  const t0 = [org(14, 0, 0)];
+  const t1 = [org(0, 3, 0, 0), org(0, 3, 0, 0)]; // dos hijos cazadores de la misma planta: un linaje
+  const t2 = [org(0, 3, 0, 0), org(0, 3, 0, 1)];
+  const d = await analiza(escribir('linajes', [t0, t1, t2]));
+  assert.equal(d.linajes.total, 1);
+});
+
+test('genealogia-cromosoma: escribe una ficha por muestra y archivos del tamaño que toca', async () => {
+  const dir = join(carpeta, 'mundo');
+  await salidaDe(() => genealogia(['--salida', dir, '--anios', '0.5', '--muestra', '10', 'columnas=16', 'filas=16', 'diasPorAnio=40',
+    'cromosoma=si', 'longitudCromosoma=150', 'ataqueCromosoma=si', 'movilidadCromosoma=si', 'reproduccionCromosoma=si',
+    'poblacionArranque=50', 'ganancia=4']));
+  const J = JSON.parse(readFileSync(join(dir, 'indice.json'), 'utf8'));
+  assert.deepEqual(J.muestras.map((m) => m.dia), [0, 10, 20]);
+  const total = J.muestras.reduce((a, m) => a + m.N, 0);
+  assert.equal(readFileSync(join(dir, 'genealogia.bin')).length, 4 * total);
+  assert.equal(readFileSync(join(dir, 'celdas.bin')).length, 4 * total);
+  assert.equal(readFileSync(join(dir, 'cromosomas.bin')).length, 150 * total);
+});
