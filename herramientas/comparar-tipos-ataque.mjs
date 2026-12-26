@@ -59,6 +59,8 @@ const DEFENSAS = ['defensa', 'defensa2', 'defensa3', 'defensa4'];
 
 // Un valor por semilla; un null del JSON (una medida sin dato) queda como NaN.
 const de = (serie, campo) => (serie ? serie.porSemilla.map((r) => r[campo] ?? NaN) : []);
+// Estas dos se cuentan año a año desde el principio: una simulación que se extingue tiene menos años y se deja fuera.
+const deVivas = (serie, campo) => (serie ? serie.porSemilla.map((r) => (r.extincion === null ? r[campo] ?? NaN : NaN)) : []);
 const mediaDe = (serie, campos) => (serie ? serie.porSemilla.map((r) => campos.reduce((s, c) => s + (r[c] ?? NaN), 0) / campos.length) : []);
 
 // Cada medida: nombre, si es un porcentaje y sus valores en la serie `s` contando `t` tipos.
@@ -77,8 +79,8 @@ const MEDIDAS = [
   ['nivel de reproducción', false, (s) => de(s, 'nivel.reproduccion')],
   ['nivel medio de sus defensas', false, (s, t) => mediaDe(s, DEFENSAS.slice(0, t).map((c) => `nivel.${c}`))],
   ['nivel medio de sus ataques', false, (s, t) => mediaDe(s, ATAQUES.slice(0, t).map((c) => `nivel.${c}`))],
-  ['años de caza', false, (s) => de(s, 'aniosDeCaza')],
-  ['relevos del ataque que más mata', false, (s) => de(s, 'relevos')],
+  ['años de caza', false, (s) => deVivas(s, 'aniosDeCaza')],
+  ['relevos del ataque que más mata', false, (s) => deVivas(s, 'relevos')],
 ];
 
 function informe(carpeta) {

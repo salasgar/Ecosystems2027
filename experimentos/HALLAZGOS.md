@@ -237,6 +237,20 @@ años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin
   con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
 - **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
 
+**Varios tipos de ataque, cada uno con su defensa** (hallazgos sin revisar por Juan Luis). De 1 a 4 tipos, con
+cromosomas de 150 y de 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los años 50
+a 100. *Arma*: un ataque que supera la defensa de al menos el 10 % de la población.
+
+- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con un tipo
+  al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Todos siguen viviendo de la luz.
+- **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con armas distintas
+  en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio pedía más de la mitad.
+- **8.28. Se llevan todas las defensas, pero flojas.** Con cuatro tipos, del 71 % al 84 % tienen el código de
+  las cuatro, pero su nivel medio baja de 11 a 5 y 6 sobre 14.
+- **8.29. No es solo por falta de sitio.** Con 300 letras cabe todo y las defensas también se aflojan.
+- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18: 1 de las 10
+  simulaciones con cuatro tipos que superan el arranque.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
