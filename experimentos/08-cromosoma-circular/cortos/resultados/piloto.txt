@@ -1,0 +1,17 @@
+Piloto de «Los cromosomas cortos», 2026-12-26, semilla 901, tablero de 64 × 32. Una simulación por condición: no prueba nada.
+Simulaciones cortadas por tiempo, no por haber acabado, salvo las de 51 y 150 letras, que cruzaron. En la de 150 (*), hasta el año 16 la vía del código incluye a las pocas madres ya adaptadas al otro tóxico.
+
+Tiempo de procesador por año simulado, en segundos: 1,6 (34 letras), 2,0 (34, alivio), 2,2 (150, primeros diez años). De reloj, un hilo y el Mac con carga de 300 a 450: 4,9; 4,3 y 10.
+
+condición | años simulados | tramo de años | nacimientos al año | códigos ganados por millón de nacimientos | con madre de fotosíntesis bastante % | sin romperla % | crías capaces esperadas al año | parte por ganar el código % | capaces nacidas y contadas | fotosíntesis de las madres | madres con 13 o más % | letras libres
+34 letras | 35 | 1-10 | 4228 | 865 | 0,00716 | 0,0517 | 1,35e-7 | 100 | 0 | 8,18 | 0,125 | 19,5
+34 letras | 35 | 11-20 | 5433 | 548 | 0,117 | 81,9 | 0,0038 | 74,9 | 0 | 9,94 | 0,234 | 18,9
+34 letras | 35 | 21-35 | 14032 | 909 | 0,00115 | 5,04 | 0,00000739 | 100 | 0 | 10,5 | 0,02 | 5,96
+34, alivio | 34 | 1-10 | 11783 | 76,3 | 15,5 | 10,3 | 0,0143 | 100 | 0 | 10,4 | 21,4 | 19
+34, alivio | 34 | 11-20 | 12715 | 161 | 20,2 | 32,9 | 0,136 | 100 | 0 | 11,5 | 43,8 | 18,8
+34, alivio | 34 | 21-34 | 12632 | 123 | 24,4 | 18,2 | 0,0702 | 97,9 | 0 | 12 | 49,4 | 18,7
+34, zona exigente | 10 | 1-10 | 7227 | 157 | 0,14 | 100 | 0,00159 | 100 | 0 | 11,1 | 0,888 | 16,2
+51 letras | 20 | 1-10 | 4263 | 430 | 12,5 | 96,5 | 0,231 | 95,9 | 0 | 8,27 | 3,76 | 35,4
+51 letras | 20 | 11-20 | 8237 | 750 | 11,4 | 85,2 | 0,603 | 99,5 | 7 | 9,51 | 25,6 | 21,5
+150 letras * | 17 | 1-10 | 12180 | 1180 | 14,9 | 83,7 | 3,12 | 57,4 | 17 | 11,4 | 40,6 | 122
+150 letras * | 17 | 11-17 | 31110 | 1710 | 9,84 | 93,9 | 5,29 | 93,2 | 23 | 10,6 | 21,4 | 112

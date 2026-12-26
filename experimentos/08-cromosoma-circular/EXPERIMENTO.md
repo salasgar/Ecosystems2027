@@ -1660,6 +1660,140 @@ tablero es desigual.
 **Tests:** `tests/cromosoma-sustancias.test.js`. Comprobado el 2026-12-26: `npm test` en verde, y los
 experimentos anteriores, iguales a los de `main`.
 
+### Los cromosomas cortos: qué les falta para poblar las zonas con tóxico
+
+**Estado (2026-12-26): diseño, criterios y predicciones escritos antes de la tanda; sin resultados.** Encargo de la sesión
+que coordina la jornada del 26 de diciembre, para cerrar la primera de las notas de arriba. No cambia ninguna regla.
+
+**Pregunta.** Con 34 letras no se puebla ninguna zona con tóxico en 100 años (0 de 6 semillas) y con 51, en 2 de 6. Para vivir con
+un tóxico hace falta `2 · f + r > 28,14` (`f`, nivel de fotosíntesis; `r`, el de la resistencia), que son unas 22 letras: caben en 34. ¿Qué falla?
+
+| | Hipótesis | Qué la apoyaría | Qué iría en contra |
+|---|---|---|---|
+| a | **Falta sitio:** no quedan letras libres donde ensayar un código sin romper lo que sirve | Veredicto 2 «se cruza antes», con el 3 «sobre todo el sitio» (faltan letras para el código) o con el 3 bis (faltan para la fotosíntesis) | Veredicto 2 «aliviar el sitio no basta» |
+| b | **Solo falta tiempo** | Veredicto 1: cruzan 7 de 8 o más en 300 años | Cruza 1 de 8 o ninguna |
+| c | **Falta fotosíntesis:** en la zona limpia no hace falta mucha, y sin ella alta la resistencia no basta | Veredicto 3 «sobre todo la fotosíntesis» y veredicto 4 «se cruza antes» | Veredicto 4 «no basta» (con reservas, abajo) |
+| d | **Nacen menos:** sin sitio para la reproducción hay menos crías y menos ocasiones | Veredicto 3 «sobre todo que nacen menos» | Que el ritmo de nacimientos sea parecido |
+| e | **Nacen y no prosperan:** salen crías capaces, pero no fundan población | Veredicto 5 | Que prosperen igual que con 150 letras |
+
+**La fotosíntesis puede ser baja por dos razones** que hay que distinguir: porque le quita el sitio otra capacidad (entonces c es una forma de a) o porque en la zona limpia no se selecciona más. Lo dice
+el veredicto 3 bis.
+
+a, c y d no se excluyen, y cualquiera de ellas puede dar además que con más tiempo se cruce: b solo dice si 300 años bastan. La
+hipótesis de que el código es demasiado raro la prueba otra tanda, con otras tablas de código (`comprobaciones-8`), y aquí no se repite.
+
+#### Cómo se mide
+
+Cada simulación acaba al **cruzar**: cuando una de las dos zonas con un solo tóxico pasa de la mitad de sus casillas ocupadas (lo mismo
+que «se puebla» en la tabla de arriba). Lo que se mide es cuánto se tarda y qué pasa hasta entonces. Lo hace
+`herramientas/cromosoma-cruce.mjs`, con las cuentas de `herramientas/vecindario.mjs`.
+
+**El vecindario mutacional.** Un día de cada veinte se toma a las madres de todos los que han nacido ese día (no a la población entera: las que
+más crían son las del borde) y se calcula, sin sortear nada, qué parte de las crías que podría dar cada una:
+
+1. **gana el código** de una resistencia que la madre no tiene;
+2. y además **a la madre le bastaría su fotosíntesis** para vivir con la resistencia que sale;
+3. y además **el código nuevo no pisa la fotosíntesis**: la cría podría vivir en la zona del tóxico;
+4. y además no pierde nada de reproducción ni de defensa (solo descriptivo).
+
+Aparte se cuenta la otra vía, **mejorar** un código que la madre ya tenía. Con eso, las crías capaces que se esperan al año son un producto:
+
+`nacimientos al año × códigos ganados por nacimiento × parte con madre de fotosíntesis bastante × parte sin romperla`
+
+y la diferencia entre 150 y 34 letras se reparte, en logaritmos, entre **sitio** (códigos ganados y no romper), **fotosíntesis** y **ritmo** de nacimientos. Las
+partes suman 1. El reparto se hace con los años que van del fin del arranque al 100 (o al cruce), que son los de la tabla que se quiere explicar.
+
+Son cuentas de primer orden: no descuentan que otra mutación de la misma cría la estropee (más o menos una de cada diez, igual con
+todas las longitudes). `tests/vecindario.test.js` las compara con sortear 400 000 crías con la mutación del motor. **Controles:** ganar el código de la capacidad sin efecto; y las crías
+capaces que de verdad nacen, contadas una a una al acabar su primer día, frente a las que se esperan de los nacidos que llegan vivos a ese momento.
+
+#### Series
+
+Ocho semillas nuevas (301 a 308) en cada una; entre series son muestras independientes. Lo demás, como en la serie 15.
+
+| Serie | Letras | Años como mucho | Qué cambia | Para qué |
+|---|---|---|---|---|
+| `base-L34` | 34 | 300 | nada | 1, 2, 3, 4 y 5 |
+| `alivio-L34` | 34 | 300 | sin ataque, defensa, movilidad ni reproducción leídas del cromosoma | 2 |
+| `base-L150` | 150 | 100 | nada | 3 y 5 |
+| `base-L51` | 51 | 300 | nada | 1 |
+| `alivio-L150` | 150 | 100 | como `alivio-L34` | control de 2 |
+| `exigente-L34` | 34 | 300 | luz 3 y coste del tóxico 0,5 | 4 |
+
+- **El alivio** deja libres las 17 letras de la reproducción y las de la defensa, pero cambia también el ritmo de cría: sin esa capacidad todos lo intentan en
+  cada ciclo. Por eso la comparación se hace por años y **por nacimientos**, y se repite con 150 letras, donde sobra sitio.
+- **La zona limpia exigente** sube la fotosíntesis que hace falta para vivir en ella de 7,07 a 9,43 sin tocar el cromosoma. La frontera
+  con el tóxico queda en `3 · f + r > 42,28`, algo más dura: con `f` = 13,5 pide `r` > 1,8 en vez de 1,1, y con 13, 3,3 en vez de 2,1. Así que un «sí» vale, y un «no»
+  vale menos. No hay manera de subir una sin mover la otra con los parámetros que existen.
+
+#### Criterios
+
+Los aplica `cortos/analiza.mjs`, comiteado con este plan. **Sin las ocho simulaciones terminadas en todas las series de un criterio no hay veredicto.**
+
+| Nº | Se mide | Sí | No | No concluyente |
+|---|---|---|---|---|
+| 1 (b) | Cuántas cruzan en 300 años, con 34 y con 51 letras, aparte | 7 u 8 de 8: «basta con esperar» | 0 o 1: «no basta con 300 años» | De 2 a 6: se da la frecuencia con su intervalo |
+| 2 (a) | `alivio-L34` frente a `base-L34`: qué grupo cruza antes (rangos logarítmicos, permutación exacta, una cola) | p < 0,05 **y** más cruces por nacimiento (límite inferior del 90 % sobre 1). Con lo primero y sin lo segundo: «puede ser solo porque nacen más» | Con el alivio cruzan 0 o 1, o el intervalo del 95 % no llega al doble por año | Lo demás |
+| 2, control | Lo mismo con 150 letras | Si el alivio también acelera ahí (intervalo sobre 1), lo de 34 no se atribuye al sitio | El intervalo no llega al doble | Lo demás |
+| 3 (a, c, d) | Reparto de la diferencia entre 150 y 34 letras; intervalos del 95 % remuestreando simulaciones | «Sobre todo X» si el límite inferior de su parte pasa de 0,5. «Las dos cosas» si sitio y fotosíntesis pasan de 0,1 | — | Lo demás. También si no está claro que con 150 salgan más del doble de crías capaces, o si en alguna de las dos series la mayoría viene de mejorar un código que ya había |
+| 3 bis | Si falta fotosíntesis, ¿es porque compite por el sitio? Parte de las madres con 13 o más, por simulación, `alivio-L34` frente a `base-L34` (permutación exacta, una cola) | p < 0,05: «sube cuando no compite» | — | Lo demás |
+| 4 (c) | `exigente-L34` frente a `base-L34`, como en 2 | Como en 2 | Cruzan 0 o 1 | Lo demás. La prueba no vale si la fotosíntesis de las madres no sube al menos 1 |
+| 5 (e) | Cruces por cada cría capaz nacida, 34 frente a 150 letras | Intervalo entero por debajo de 1: «nacen y prosperan menos» | Entero por encima de 0,5: «prosperan igual o más» | Lo demás, o si nacen menos de 20 con 34 letras |
+
+**Fuerza de la prueba 2.** Con 8 y 8 semillas, si sin alivio cruzaran una vez cada 1 000 años, un alivio que multiplicara el ritmo por 3 saldría el 36 % de las veces; por 5,
+el 72 %, y por 10, el 95 %. Si cruzaran una vez cada 3 300 años, por 10 saldría el 67 %. Un efecto pequeño del sitio se quedará en «no concluyente».
+
+#### Lo que ya se sabía al escribir esto
+
+- **De los CSV publicados**, mirados para diseñar: en la zona limpia y **antes de cruzar**, la fotosíntesis media es casi la misma con todas las longitudes (de 9,5 a 10,9 con 34 letras
+  y de 9,3 a 11,0 con 150, según la semilla). La diferencia de la ficha (10,4 y 11,8) es de los años 50 a 100, cuando con 300 letras las zonas con tóxico ya están
+  pobladas. Rebaja la hipótesis c, pero una media no dice cuántos tienen 13 o más.
+- **De un piloto por condición** (semilla 901, `cortos/resultados/piloto.txt`):
+  - Con 34 letras, en 35 años, no nació ninguna cría capaz ni se esperaba (menos de 0,004 al año): los códigos sí se ganan (de 550 a 910 por millón de nacimientos), pero menos del
+    0,3 % de las madres tenía la fotosíntesis en 13 o más. Hacia el año 25 apareció la reproducción y las letras libres bajaron de 19 a 6.
+  - Con 34 letras y el alivio, esa parte sube al 44-49 %. Entonces lo que frena es otra cosa: se ganan menos códigos (de 80 a 160 por millón) y de cada diez que valdrían, de siete a nueve pisan la
+    fotosíntesis. Se esperaba una cría capaz cada siete a catorce años; en 34 años no cruzó.
+  - La de 51 letras cruzó en el año 20 y la de 150, en el 17, con 7 y 40 crías capaces nacidas antes (con 150 se esperaban 60 de todos los nacimientos, y con mucha depredación una de cada cuatro crías no llega viva al final de su primer día). O sea que la mayoría de las crías capaces no llega a fundar una población.
+  - La zona exigente llevó la fotosíntesis de las madres a 11,1 en los diez primeros años; en la base, 8,2.
+
+#### Predicciones (de Claude, antes de la tanda y con lo de arriba a la vista)
+
+1. Con 34 letras cruzan de 0 a 3 de 8 en 300 años: «no basta» o «no concluyente», a partes iguales; que cruzaran 7 me sorprendería mucho. Con 51, de 4 a 7.
+2. El alivio acelera el cruce con 34 letras (sale que sí la mitad de las veces; si no, «no concluyente»). Con 150 letras no se nota.
+3. «Sobre todo la fotosíntesis» (seis de cada diez), por lo visto en el piloto; si no, «las dos cosas» o «no concluyente».
+   3 bis: la fotosíntesis sube con el alivio (ocho de cada diez). Si salen las dos, la respuesta es que falta sitio, pero no para el código nuevo: para tener a la vez la fotosíntesis alta y la reproducción.
+4. La zona exigente sube la fotosíntesis más de 1 nivel, pero no llega a dar un «sí» (una de cada tres que sí).
+5. No se podrá decir: con 34 letras nacerán menos de 20 crías capaces.
+
+#### Cómo repetirlo
+
+```
+bash experimentos/08-cromosoma-circular/cortos/lanza.sh 6 110     # la tanda; repetida, sigue donde se quedó
+node experimentos/08-cromosoma-circular/cortos/analiza.mjs        # el informe, también en cortos/resultados/informe.txt
+```
+
+La orden de una simulación, con `N` letras y semilla `S`, está en `una`, en `lanza.sh`:
+
+```
+node herramientas/cromosoma-cruce.mjs --parametros experimentos/08-cromosoma-circular/parametros.json --semilla S --anios 300 --salida F.json
+  columnas=64 filas=32 poblacionArranque=125 ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si mortalidad=3.5e-5
+  mutacionLetra=0.005 toxicos=2 costeToxico=1 longitudCromosoma=N
+```
+
+con `ataqueCromosoma=no movilidadCromosoma=no reproduccionCromosoma=no` detrás en las de alivio y `ganancia=3 costeToxico=0.5` en la exigente.
+
+**Coste.** Calculado con el piloto (de 1,6 a 2,2 segundos de procesador por año simulado) y con los 3 segundos de reloj por año que midió `comprobaciones-8` con 34 letras y otras seis simulaciones en marcha: unos
+440 minutos de un hilo, **de 80 a 90 minutos con 6 hilos**; si no cruzara ninguna, unos 110. Con el Mac saturado como la noche del 26 (de 4 a 5 segundos por año con 34 letras, y 10 o más con 150), de 120 a 150. Las simulaciones que no
+acaben guardan su estado y la misma orden las sigue; van de más a menos necesarias, y si algo se queda fuera son la exigente (4) y el control de 150 letras.
+
+| Decisión | Quién | Alternativa |
+|---|---|---|
+| Parar al cruzar | Claude, 2026-12-26, sin revisar por Juan Luis | Correr hasta el final: más caro, y lo de después no contesta a la pregunta |
+| Medir a las madres de los nacidos, no a toda la población | Claude, ídem | La población entera, que da mucho peso al interior, donde casi no se cría |
+| Aliviar quitando tres capacidades a la vez | Claude, ídem | Una a una: más limpio y el triple de caro |
+| Ocho semillas | Claude, ídem | Doce solo en las dos primeras series, si el veredicto 2 queda en el aire |
+| No probar a poner el código a mano en poblaciones ya evolucionadas | Claude, por la decisión de Juan Luis del 2026-12-26 sobre el arranque | Sería la prueba más directa de c y de e |
+
 ## Lo que queda para después
 
 Lo que la nota trae de más, en el orden en que parecía razonable añadirlo (propuesta de Claude,
