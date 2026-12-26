@@ -237,6 +237,8 @@ export const DEFINICIONES = [
   { clave: 'pedirInicialMax', grupo: 'suelo', nombre: 'Lo que se pide al empezar: máximo', defecto: 1.8, min: 0, max: 1e6, cambio: 'reiniciar' },
   { clave: 'tierraNueva', grupo: 'suelo', nombre: 'Tierra nueva (parte de las columnas)', defecto: 0, min: 0, max: 0.95, cambio: 'reiniciar',
     ayuda: 'Son las últimas columnas del tablero. Ahí no se siembra a nadie.' },
+  { clave: 'restosTierraNueva', grupo: 'suelo', nombre: 'Parte de lo cogido que queda al morir, en la tierra nueva', defecto: 0.9, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Lo mismo que la parte que queda en el resto del tablero, pero para los que mueren en la tierra nueva.' },
   { clave: 'sueloInicial', grupo: 'suelo', nombre: 'Suelo por casilla al empezar', defecto: 0, min: 0, max: 1e9, cambio: 'reiniciar' },
   { clave: 'sueloTierraNueva', grupo: 'suelo', nombre: 'Suelo por casilla al empezar en la tierra nueva', defecto: 0, min: 0, max: 1e9, cambio: 'reiniciar' },
 

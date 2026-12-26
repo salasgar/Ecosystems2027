@@ -1,0 +1,24 @@
+{
+  "series": [
+    {"serie":"base","que":"suelo que hacen los muertos, roca pelada al lado","semillas":[1,2,3,4,5,6,7,8,9,10,11,12],"ciclos":150000,"cambios":{}},
+    {"serie":"restos-0","que":"en la tierra nueva, los muertos no dejan nada","semillas":[1,2,3,4,5,6,7,8,9,10,11,12],"ciclos":100000,"cambios":{"restosTierraNueva":0}},
+    {"serie":"suelo-hecho","que":"la tierra nueva empieza con el mismo suelo que la vieja","semillas":[1,2,3,4,5,6,7,8,9,10,11,12],"ciclos":60000,"cambios":{"sueloTierraNueva":1000}},
+    {"serie":"no-sirve","que":"pedir cuesta igual y no sirve de nada","semillas":[1,2,3,4,5,6,7,8],"ciclos":80000,"cambios":{"rendimientoSuelo":0}},
+    {"serie":"con-1.1","que":"piden 0,1 o 1,1, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.1,1.1],"cambios":{"sigmaPedir":0}},
+    {"serie":"solos-1.1","que":"todos piden 1,1, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[1.1],"cambios":{"sigmaPedir":0}},
+    {"serie":"con-0.7","que":"piden 0,1 o 0,7, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.1,0.7],"cambios":{"sigmaPedir":0}},
+    {"serie":"solos-0.7","que":"todos piden 0,7, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.7],"cambios":{"sigmaPedir":0}},
+    {"serie":"con-0.9","que":"piden 0,1 o 0,9, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.1,0.9],"cambios":{"sigmaPedir":0}},
+    {"serie":"solos-0.9","que":"todos piden 0,9, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.9],"cambios":{"sigmaPedir":0}},
+    {"serie":"con-0.5","que":"piden 0,1 o 0,5, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.1,0.5],"cambios":{"sigmaPedir":0}},
+    {"serie":"solos-0.5","que":"todos piden 0,5, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.5],"cambios":{"sigmaPedir":0}},
+    {"serie":"con-1.3","que":"piden 0,1 o 1,3, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.1,1.3],"cambios":{"sigmaPedir":0}},
+    {"serie":"solos-1.3","que":"todos piden 1,3, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[1.3],"cambios":{"sigmaPedir":0}},
+    {"serie":"restos-0.8","que":"en la tierra nueva, queda el 80 % de lo cogido","semillas":[1,2,3,4,5,6,7,8],"ciclos":120000,"cambios":{"restosTierraNueva":0.8}},
+    {"serie":"restos-0.5","que":"en la tierra nueva, queda el 50 % de lo cogido","semillas":[1,2,3,4,5,6,7,8],"ciclos":80000,"cambios":{"restosTierraNueva":0.5}},
+    {"serie":"restos-0.95","que":"en la tierra nueva, queda el 95 % de lo cogido","semillas":[1,2,3,4,5,6,7,8],"ciclos":150000,"cambios":{"restosTierraNueva":0.95}},
+    {"serie":"restos-0.7","que":"en la tierra nueva, queda el 70 % de lo cogido","semillas":[1,2,3,4,5,6,7,8],"ciclos":100000,"cambios":{"restosTierraNueva":0.7}},
+    {"serie":"lava","que":"tablero asentado 60 000 ciclos y borrado por la lava","semillas":[1,2,3,4,5,6,7,8],"ciclos":70000,"lava":60000,"cambios":{}},
+    {"serie":"sin-efecto","que":"pedir no cuesta ni sirve: como si no hubiera regla","semillas":[1,2,3,4,5,6,7,8],"ciclos":80000,"cambios":{"rendimientoSuelo":0,"costePedir":0}}
+  ]
+}

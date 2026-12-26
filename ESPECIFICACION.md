@@ -441,3 +441,17 @@ sus puntos de dos en dos y siguen, así que cubren toda la historia sin crecer.
 
 Con el salto a ciegas, ningún individuo puede seguir al sol a propósito. Lo que se observa
 es migración de linaje: sobreviven y se reproducen los que casualmente fueron hacia la luz.
+
+## Suelo que hacen los muertos (experimento 30; `suelo = si`)
+
+Con `suelo = no` (por defecto) nada de esto interviene ni gasta azar. El código está en `js/motor/suelo.js`.
+
+- Cada casilla tiene una cantidad de suelo. La roca suelta `rocaPorCiclo` por casilla y ciclo; lo que no coge el ocupante en ese ciclo se pierde.
+- Cada organismo hereda `pide`, lo que intenta coger por ciclo (mutación normal de desviación `sigmaPedir`, con rebote en 0). Coge primero de la roca y
+  después del suelo de su casilla, y nada que no le sirva. Un gen testigo se sortea y muta igual, no cuesta y no hace nada.
+- De la luz que llega, L, aprovecha `luzSinSuelo`·L + `rendimientoSuelo`·(lo cogido), como mucho L.
+- Paga `costePedir`·`pide` por ciclo, encuentre suelo o no. Va en `gastoFijo`, y aparte en `gastoPedir`.
+- Lo cogido se queda en el cuerpo. Al acabar el ciclo en que muere, por la causa que sea, `restosSuelo` de ello (`restosTierraNueva` en la tierra nueva) pasa al suelo de su
+  casilla y el resto se pierde. Las crías nacen sin nada.
+- La tierra nueva son las últimas `tierraNueva`·columnas: no se siembra en ella y su suelo empieza en `sueloTierraNueva`; el del resto, en `sueloInicial`.
+- Cuenta: suelo + cuerpos = suelo inicial + cogido de la roca − perdido al morir (`comprobarInvariantes`).

@@ -1,0 +1,1205 @@
+piloto;que;semilla;ciclo;franja;organismos;suelo;pedido;piden_mucho
+g55;principal (70 000 ciclos), semilla 1;1;0;0;381;1000;0,8271;288
+g55;principal (70 000 ciclos), semilla 1;1;0;1;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;0;2;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;0;3;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;0;4;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;0;5;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;0;6;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;5000;0;718;675,7;0,751;626
+g55;principal (70 000 ciclos), semilla 1;1;5000;1;331;86,59;0,3035;84
+g55;principal (70 000 ciclos), semilla 1;1;5000;2;92;3,749;0,1054;0
+g55;principal (70 000 ciclos), semilla 1;1;5000;3;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;5000;4;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;5000;5;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;5000;6;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;10000;0;719;845,8;0,6619;593
+g55;principal (70 000 ciclos), semilla 1;1;10000;1;360;313,8;0,314;87
+g55;principal (70 000 ciclos), semilla 1;1;10000;2;357;162,9;0,1856;25
+g55;principal (70 000 ciclos), semilla 1;1;10000;3;272;31,14;0,1146;2
+g55;principal (70 000 ciclos), semilla 1;1;10000;4;12;0,0115;0,09508;0
+g55;principal (70 000 ciclos), semilla 1;1;10000;5;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;10000;6;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;15000;0;720;1043;0,6274;579
+g55;principal (70 000 ciclos), semilla 1;1;15000;1;359;611,4;0,3274;112
+g55;principal (70 000 ciclos), semilla 1;1;15000;2;359;445;0,2405;49
+g55;principal (70 000 ciclos), semilla 1;1;15000;3;358;253,7;0,1822;13
+g55;principal (70 000 ciclos), semilla 1;1;15000;4;345;89,44;0,1292;2
+g55;principal (70 000 ciclos), semilla 1;1;15000;5;108;4,486;0,1098;0
+g55;principal (70 000 ciclos), semilla 1;1;15000;6;0;0;;0
+g55;principal (70 000 ciclos), semilla 1;1;20000;0;719;1213;0,6355;609
+g55;principal (70 000 ciclos), semilla 1;1;20000;1;360;807,7;0,4537;201
+g55;principal (70 000 ciclos), semilla 1;1;20000;2;360;714,9;0,329;139
+g55;principal (70 000 ciclos), semilla 1;1;20000;3;359;539,8;0,2452;64
+g55;principal (70 000 ciclos), semilla 1;1;20000;4;359;355,1;0,2059;28
+g55;principal (70 000 ciclos), semilla 1;1;20000;5;358;187,7;0,1599;5
+g55;principal (70 000 ciclos), semilla 1;1;20000;6;304;32,12;0,1266;0
+g55;principal (70 000 ciclos), semilla 1;1;25000;0;719;1348;0,6748;610
+g55;principal (70 000 ciclos), semilla 1;1;25000;1;359;1040;0,4823;227
+g55;principal (70 000 ciclos), semilla 1;1;25000;2;360;971;0,4087;198
+g55;principal (70 000 ciclos), semilla 1;1;25000;3;360;778,2;0,3573;131
+g55;principal (70 000 ciclos), semilla 1;1;25000;4;360;614,7;0,2962;74
+g55;principal (70 000 ciclos), semilla 1;1;25000;5;358;481,7;0,2111;34
+g55;principal (70 000 ciclos), semilla 1;1;25000;6;358;298,2;0,1759;8
+g55;principal (70 000 ciclos), semilla 1;1;30000;0;720;1520;0,7009;626
+g55;principal (70 000 ciclos), semilla 1;1;30000;1;360;1226;0,5641;266
+g55;principal (70 000 ciclos), semilla 1;1;30000;2;359;1181;0,4517;225
+g55;principal (70 000 ciclos), semilla 1;1;30000;3;358;1010;0,4311;200
+g55;principal (70 000 ciclos), semilla 1;1;30000;4;358;903,5;0,3598;137
+g55;principal (70 000 ciclos), semilla 1;1;30000;5;358;747,2;0,3033;97
+g55;principal (70 000 ciclos), semilla 1;1;30000;6;359;563;0,2464;53
+g55;principal (70 000 ciclos), semilla 1;1;35000;0;720;1593;0,7211;659
+g55;principal (70 000 ciclos), semilla 1;1;35000;1;360;1432;0,5731;272
+g55;principal (70 000 ciclos), semilla 1;1;35000;2;360;1406;0,5197;261
+g55;principal (70 000 ciclos), semilla 1;1;35000;3;360;1199;0,529;270
+g55;principal (70 000 ciclos), semilla 1;1;35000;4;360;1104;0,4577;197
+g55;principal (70 000 ciclos), semilla 1;1;35000;5;360;1016;0,3582;139
+g55;principal (70 000 ciclos), semilla 1;1;35000;6;358;870,7;0,3108;102
+g55;principal (70 000 ciclos), semilla 1;1;40000;0;719;1693;0,7452;664
+g55;principal (70 000 ciclos), semilla 1;1;40000;1;360;1584;0,6213;293
+g55;principal (70 000 ciclos), semilla 1;1;40000;2;360;1602;0,5793;273
+g55;principal (70 000 ciclos), semilla 1;1;40000;3;360;1388;0,5397;273
+g55;principal (70 000 ciclos), semilla 1;1;40000;4;360;1357;0,4733;213
+g55;principal (70 000 ciclos), semilla 1;1;40000;5;360;1266;0,4151;192
+g55;principal (70 000 ciclos), semilla 1;1;40000;6;359;1119;0,3515;131
+g55;principal (70 000 ciclos), semilla 1;1;45000;0;720;1799;0,7976;689
+g55;principal (70 000 ciclos), semilla 1;1;45000;1;360;1721;0,7103;308
+g55;principal (70 000 ciclos), semilla 1;1;45000;2;359;1783;0,6342;303
+g55;principal (70 000 ciclos), semilla 1;1;45000;3;360;1551;0,6236;316
+g55;principal (70 000 ciclos), semilla 1;1;45000;4;360;1557;0,5212;255
+g55;principal (70 000 ciclos), semilla 1;1;45000;5;359;1492;0,4673;234
+g55;principal (70 000 ciclos), semilla 1;1;45000;6;360;1399;0,3968;182
+g55;principal (70 000 ciclos), semilla 1;1;50000;0;720;1885;0,8328;706
+g55;principal (70 000 ciclos), semilla 1;1;50000;1;359;1802;0,7296;331
+g55;principal (70 000 ciclos), semilla 1;1;50000;2;359;1849;0,6645;307
+g55;principal (70 000 ciclos), semilla 1;1;50000;3;360;1705;0,6633;318
+g55;principal (70 000 ciclos), semilla 1;1;50000;4;359;1730;0,5578;267
+g55;principal (70 000 ciclos), semilla 1;1;50000;5;359;1714;0,5476;257
+g55;principal (70 000 ciclos), semilla 1;1;50000;6;358;1608;0,4847;244
+g55;principal (70 000 ciclos), semilla 1;1;55000;0;718;1922;0,8633;698
+g55;principal (70 000 ciclos), semilla 1;1;55000;1;357;1940;0,738;320
+g55;principal (70 000 ciclos), semilla 1;1;55000;2;360;1927;0,7246;335
+g55;principal (70 000 ciclos), semilla 1;1;55000;3;360;1867;0,7082;316
+g55;principal (70 000 ciclos), semilla 1;1;55000;4;359;1925;0,5969;313
+g55;principal (70 000 ciclos), semilla 1;1;55000;5;360;1862;0,5958;297
+g55;principal (70 000 ciclos), semilla 1;1;55000;6;360;1739;0,5737;297
+g55;principal (70 000 ciclos), semilla 1;1;60000;0;720;1985;0,8464;693
+g55;principal (70 000 ciclos), semilla 1;1;60000;1;358;2047;0,7964;341
+g55;principal (70 000 ciclos), semilla 1;1;60000;2;357;2106;0,762;336
+g55;principal (70 000 ciclos), semilla 1;1;60000;3;360;1917;0,7459;332
+g55;principal (70 000 ciclos), semilla 1;1;60000;4;360;2060;0,6386;319
+g55;principal (70 000 ciclos), semilla 1;1;60000;5;359;2052;0,6196;299
+g55;principal (70 000 ciclos), semilla 1;1;60000;6;360;1916;0,6094;321
+g55;principal (70 000 ciclos), semilla 1;1;65000;0;720;2090;0,877;702
+g55;principal (70 000 ciclos), semilla 1;1;65000;1;359;2087;0,8469;355
+g55;principal (70 000 ciclos), semilla 1;1;65000;2;359;2141;0,7925;338
+g55;principal (70 000 ciclos), semilla 1;1;65000;3;360;2067;0,7867;331
+g55;principal (70 000 ciclos), semilla 1;1;65000;4;360;2220;0,69;334
+g55;principal (70 000 ciclos), semilla 1;1;65000;5;360;2215;0,6476;303
+g55;principal (70 000 ciclos), semilla 1;1;65000;6;356;2084;0,6396;314
+g55;principal (70 000 ciclos), semilla 1;1;70000;0;718;2122;0,8921;687
+g55;principal (70 000 ciclos), semilla 1;1;70000;1;359;2095;0,8865;350
+g55;principal (70 000 ciclos), semilla 1;1;70000;2;360;2222;0,8778;351
+g55;principal (70 000 ciclos), semilla 1;1;70000;3;360;2067;0,8362;347
+g55;principal (70 000 ciclos), semilla 1;1;70000;4;358;2354;0,7205;326
+g55;principal (70 000 ciclos), semilla 1;1;70000;5;360;2239;0,7146;325
+g55;principal (70 000 ciclos), semilla 1;1;70000;6;360;2226;0,6955;346
+base;principal, semilla 101;101;0;0;343;1000;0,8392;267
+base;principal, semilla 101;101;0;1;0;0;;0
+base;principal, semilla 101;101;0;2;0;0;;0
+base;principal, semilla 101;101;0;3;0;0;;0
+base;principal, semilla 101;101;0;4;0;0;;0
+base;principal, semilla 101;101;0;5;0;0;;0
+base;principal, semilla 101;101;0;6;0;0;;0
+base;principal, semilla 101;101;5000;0;718;663,4;0,7731;602
+base;principal, semilla 101;101;5000;1;264;48,5;0,4913;128
+base;principal, semilla 101;101;5000;2;17;1,302;0,1254;0
+base;principal, semilla 101;101;5000;3;0;0;;0
+base;principal, semilla 101;101;5000;4;0;0;;0
+base;principal, semilla 101;101;5000;5;0;0;;0
+base;principal, semilla 101;101;5000;6;0;0;;0
+base;principal, semilla 101;101;10000;0;718;849,3;0,6451;556
+base;principal, semilla 101;101;10000;1;359;245,3;0,3586;133
+base;principal, semilla 101;101;10000;2;343;92,79;0,1846;9
+base;principal, semilla 101;101;10000;3;120;8,752;0,1017;0
+base;principal, semilla 101;101;10000;4;0;0;;0
+base;principal, semilla 101;101;10000;5;0;0;;0
+base;principal, semilla 101;101;10000;6;0;0;;0
+base;principal, semilla 101;101;15000;0;720;1015;0,6161;556
+base;principal, semilla 101;101;15000;1;360;487,8;0,3915;150
+base;principal, semilla 101;101;15000;2;359;359;0,2224;37
+base;principal, semilla 101;101;15000;3;358;177,9;0,1706;7
+base;principal, semilla 101;101;15000;4;304;51,48;0,1262;0
+base;principal, semilla 101;101;15000;5;54;1,387;0,1169;0
+base;principal, semilla 101;101;15000;6;0;0;;0
+base;principal, semilla 101;101;20000;0;720;1163;0,654;584
+base;principal, semilla 101;101;20000;1;360;739,9;0,4168;177
+base;principal, semilla 101;101;20000;2;358;659,7;0,3032;101
+base;principal, semilla 101;101;20000;3;359;462,4;0,2295;44
+base;principal, semilla 101;101;20000;4;357;303,8;0,1743;11
+base;principal, semilla 101;101;20000;5;354;135,9;0,1536;4
+base;principal, semilla 101;101;20000;6;246;25,65;0,126;0
+base;principal, semilla 101;101;25000;0;720;1336;0,6724;598
+base;principal, semilla 101;101;25000;1;358;969,3;0,4963;235
+base;principal, semilla 101;101;25000;2;359;896,9;0,387;164
+base;principal, semilla 101;101;25000;3;359;701,1;0,3237;119
+base;principal, semilla 101;101;25000;4;356;621,6;0,2412;51
+base;principal, semilla 101;101;25000;5;358;401;0,2194;40
+base;principal, semilla 101;101;25000;6;359;244,2;0,1804;19
+base;principal, semilla 101;101;30000;0;720;1461;0,7149;641
+base;principal, semilla 101;101;30000;1;359;1186;0,5565;277
+base;principal, semilla 101;101;30000;2;360;1136;0,459;219
+base;principal, semilla 101;101;30000;3;358;940,2;0,4141;190
+base;principal, semilla 101;101;30000;4;360;843,3;0,3226;108
+base;principal, semilla 101;101;30000;5;360;684,5;0,2847;61
+base;principal, semilla 101;101;30000;6;357;542,7;0,258;60
+base;principal, semilla 101;101;35000;0;719;1614;0,6979;620
+base;principal, semilla 101;101;35000;1;359;1322;0,5686;270
+base;principal, semilla 101;101;35000;2;359;1348;0,5025;265
+base;principal, semilla 101;101;35000;3;359;1181;0,4956;234
+base;principal, semilla 101;101;35000;4;359;1115;0,3953;150
+base;principal, semilla 101;101;35000;5;359;983,7;0,3526;135
+base;principal, semilla 101;101;35000;6;360;809,2;0,3072;82
+base;principal, semilla 101;101;40000;0;719;1713;0,7433;661
+base;principal, semilla 101;101;40000;1;360;1487;0,616;310
+base;principal, semilla 101;101;40000;2;360;1524;0,5652;309
+base;principal, semilla 101;101;40000;3;360;1378;0,5252;270
+base;principal, semilla 101;101;40000;4;360;1308;0,4672;213
+base;principal, semilla 101;101;40000;5;359;1230;0,4065;174
+base;principal, semilla 101;101;40000;6;360;1074;0,3957;152
+base;principal, semilla 101;101;45000;0;719;1829;0,7612;674
+base;principal, semilla 101;101;45000;1;360;1636;0,6847;323
+base;principal, semilla 101;101;45000;2;360;1644;0,635;322
+base;principal, semilla 101;101;45000;3;359;1593;0,5492;282
+base;principal, semilla 101;101;45000;4;360;1564;0,5038;229
+base;principal, semilla 101;101;45000;5;359;1446;0,4768;226
+base;principal, semilla 101;101;45000;6;360;1301;0,4783;219
+base;principal, semilla 101;101;50000;0;717;1923;0,7934;662
+base;principal, semilla 101;101;50000;1;360;1817;0,6833;332
+base;principal, semilla 101;101;50000;2;360;1809;0,6981;341
+base;principal, semilla 101;101;50000;3;360;1693;0,6397;318
+base;principal, semilla 101;101;50000;4;358;1727;0,582;275
+base;principal, semilla 101;101;50000;5;360;1584;0,5564;266
+base;principal, semilla 101;101;50000;6;360;1472;0,546;250
+base;principal, semilla 101;101;55000;0;718;1978;0,8501;687
+base;principal, semilla 101;101;55000;1;360;1875;0,7441;340
+base;principal, semilla 101;101;55000;2;360;1912;0,6933;339
+base;principal, semilla 101;101;55000;3;359;1838;0,665;327
+base;principal, semilla 101;101;55000;4;360;1871;0,6312;314
+base;principal, semilla 101;101;55000;5;360;1742;0,6462;305
+base;principal, semilla 101;101;55000;6;359;1649;0,6293;278
+base;principal, semilla 101;101;60000;0;719;2059;0,8321;707
+base;principal, semilla 101;101;60000;1;359;2033;0,7637;344
+base;principal, semilla 101;101;60000;2;359;2107;0,7125;331
+base;principal, semilla 101;101;60000;3;359;2014;0,6621;316
+base;principal, semilla 101;101;60000;4;359;1932;0,7065;330
+base;principal, semilla 101;101;60000;5;360;1872;0,6776;317
+base;principal, semilla 101;101;60000;6;360;1736;0,7251;324
+base;principal, semilla 101;101;65000;0;718;2110;0,8575;699
+base;principal, semilla 101;101;65000;1;359;2148;0,7967;336
+base;principal, semilla 101;101;65000;2;359;2165;0,7478;337
+base;principal, semilla 101;101;65000;3;360;2159;0,6912;332
+base;principal, semilla 101;101;65000;4;360;2115;0,6992;337
+base;principal, semilla 101;101;65000;5;360;2055;0,6829;314
+base;principal, semilla 101;101;65000;6;359;1872;0,6959;325
+base;principal, semilla 101;101;70000;0;718;2196;0,9007;707
+base;principal, semilla 101;101;70000;1;358;2174;0,8581;353
+base;principal, semilla 101;101;70000;2;359;2208;0,7989;346
+base;principal, semilla 101;101;70000;3;360;2283;0,7229;350
+base;principal, semilla 101;101;70000;4;360;2200;0,77;346
+base;principal, semilla 101;101;70000;5;359;2128;0,6989;306
+base;principal, semilla 101;101;70000;6;359;2006;0,7606;328
+base;principal, semilla 101;101;75000;0;719;2275;0,8934;702
+base;principal, semilla 101;101;75000;1;360;2196;0,8554;353
+base;principal, semilla 101;101;75000;2;360;2391;0,8625;350
+base;principal, semilla 101;101;75000;3;360;2346;0,7753;354
+base;principal, semilla 101;101;75000;4;360;2310;0,801;357
+base;principal, semilla 101;101;75000;5;360;2185;0,8402;342
+base;principal, semilla 101;101;75000;6;359;2097;0,768;329
+base;principal, semilla 101;101;80000;0;719;2247;0,9238;708
+base;principal, semilla 101;101;80000;1;360;2319;0,9138;345
+base;principal, semilla 101;101;80000;2;359;2385;0,9032;353
+base;principal, semilla 101;101;80000;3;360;2453;0,8465;352
+base;principal, semilla 101;101;80000;4;359;2379;0,7953;349
+base;principal, semilla 101;101;80000;5;359;2300;0,8194;335
+base;principal, semilla 101;101;80000;6;360;2197;0,8053;326
+hecho;tierra nueva con 1000 de suelo;1;0;0;381;1000;0,8271;288
+hecho;tierra nueva con 1000 de suelo;1;0;1;0;1000;;0
+hecho;tierra nueva con 1000 de suelo;1;0;2;0;1000;;0
+hecho;tierra nueva con 1000 de suelo;1;0;3;0;1000;;0
+hecho;tierra nueva con 1000 de suelo;1;0;4;0;1000;;0
+hecho;tierra nueva con 1000 de suelo;1;0;5;0;1000;;0
+hecho;tierra nueva con 1000 de suelo;1;0;6;0;1000;;0
+hecho;tierra nueva con 1000 de suelo;1;5000;0;719;719;0,7166;593
+hecho;tierra nueva con 1000 de suelo;1;5000;1;358;549,9;1,054;332
+hecho;tierra nueva con 1000 de suelo;1;5000;2;359;447,7;1,33;358
+hecho;tierra nueva con 1000 de suelo;1;5000;3;359;468,2;1,385;359
+hecho;tierra nueva con 1000 de suelo;1;5000;4;359;457,2;1,369;359
+hecho;tierra nueva con 1000 de suelo;1;5000;5;359;434;1,451;359
+hecho;tierra nueva con 1000 de suelo;1;5000;6;358;423,4;1,516;358
+hecho;tierra nueva con 1000 de suelo;1;10000;0;718;855,4;0,6729;590
+hecho;tierra nueva con 1000 de suelo;1;10000;1;359;656,8;0,7887;320
+hecho;tierra nueva con 1000 de suelo;1;10000;2;358;423,2;1,105;356
+hecho;tierra nueva con 1000 de suelo;1;10000;3;360;426,8;1,119;360
+hecho;tierra nueva con 1000 de suelo;1;10000;4;359;434,7;1,11;359
+hecho;tierra nueva con 1000 de suelo;1;10000;5;360;439,4;1,216;360
+hecho;tierra nueva con 1000 de suelo;1;10000;6;357;410,4;1,307;357
+hecho;tierra nueva con 1000 de suelo;1;15000;0;717;994,8;0,7185;630
+hecho;tierra nueva con 1000 de suelo;1;15000;1;360;778,7;0,7858;329
+hecho;tierra nueva con 1000 de suelo;1;15000;2;358;542,6;0,876;340
+hecho;tierra nueva con 1000 de suelo;1;15000;3;360;483,1;0,9751;358
+hecho;tierra nueva con 1000 de suelo;1;15000;4;360;503,2;0,8669;360
+hecho;tierra nueva con 1000 de suelo;1;15000;5;359;439,9;1,004;358
+hecho;tierra nueva con 1000 de suelo;1;15000;6;359;410,9;1,008;359
+hecho;tierra nueva con 1000 de suelo;1;20000;0;720;1117;0,7164;638
+hecho;tierra nueva con 1000 de suelo;1;20000;1;358;961,5;0,6512;314
+hecho;tierra nueva con 1000 de suelo;1;20000;2;360;587,8;0,7966;343
+hecho;tierra nueva con 1000 de suelo;1;20000;3;359;558,2;0,8435;353
+hecho;tierra nueva con 1000 de suelo;1;20000;4;358;577,6;0,7915;354
+hecho;tierra nueva con 1000 de suelo;1;20000;5;359;508;0,8314;357
+hecho;tierra nueva con 1000 de suelo;1;20000;6;360;505,9;0,8883;356
+hecho;tierra nueva con 1000 de suelo;1;25000;0;720;1255;0,704;666
+hecho;tierra nueva con 1000 de suelo;1;25000;1;359;1085;0,6472;319
+hecho;tierra nueva con 1000 de suelo;1;25000;2;360;771,4;0,6959;323
+hecho;tierra nueva con 1000 de suelo;1;25000;3;360;738,6;0,7055;332
+hecho;tierra nueva con 1000 de suelo;1;25000;4;359;803,2;0,7034;342
+hecho;tierra nueva con 1000 de suelo;1;25000;5;359;690,4;0,709;349
+hecho;tierra nueva con 1000 de suelo;1;25000;6;359;627,6;0,7513;352
+hecho;tierra nueva con 1000 de suelo;1;30000;0;719;1413;0,6884;667
+hecho;tierra nueva con 1000 de suelo;1;30000;1;359;1283;0,7073;321
+hecho;tierra nueva con 1000 de suelo;1;30000;2;360;912,8;0,6798;304
+hecho;tierra nueva con 1000 de suelo;1;30000;3;360;912,2;0,6768;341
+hecho;tierra nueva con 1000 de suelo;1;30000;4;360;933,3;0,6471;316
+hecho;tierra nueva con 1000 de suelo;1;30000;5;360;861,2;0,6561;328
+hecho;tierra nueva con 1000 de suelo;1;30000;6;359;748,2;0,6882;341
+hecho;tierra nueva con 1000 de suelo;1;35000;0;719;1551;0,7121;676
+hecho;tierra nueva con 1000 de suelo;1;35000;1;360;1387;0,7255;305
+hecho;tierra nueva con 1000 de suelo;1;35000;2;360;1068;0,7222;315
+hecho;tierra nueva con 1000 de suelo;1;35000;3;359;1057;0,648;316
+hecho;tierra nueva con 1000 de suelo;1;35000;4;356;1165;0,616;315
+hecho;tierra nueva con 1000 de suelo;1;35000;5;360;1064;0,6836;332
+hecho;tierra nueva con 1000 de suelo;1;35000;6;360;965,5;0,6304;316
+hecho;tierra nueva con 1000 de suelo;1;40000;0;718;1634;0,7728;685
+hecho;tierra nueva con 1000 de suelo;1;40000;1;359;1593;0,6857;320
+hecho;tierra nueva con 1000 de suelo;1;40000;2;360;1236;0,7145;320
+hecho;tierra nueva con 1000 de suelo;1;40000;3;360;1214;0,6538;316
+hecho;tierra nueva con 1000 de suelo;1;40000;4;360;1313;0,6784;333
+hecho;tierra nueva con 1000 de suelo;1;40000;5;360;1116;0,7098;335
+hecho;tierra nueva con 1000 de suelo;1;40000;6;360;1102;0,6662;330
+f0;los muertos no dejan nada en ningún sitio;1;0;0;381;1000;0,8271;288
+f0;los muertos no dejan nada en ningún sitio;1;0;1;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;0;2;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;0;3;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;0;4;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;0;5;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;0;6;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;5000;0;642;49,66;0,1688;13
+f0;los muertos no dejan nada en ningún sitio;1;5000;1;289;0;0,1207;0
+f0;los muertos no dejan nada en ningún sitio;1;5000;2;56;0;0,1103;0
+f0;los muertos no dejan nada en ningún sitio;1;5000;3;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;5000;4;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;5000;5;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;5000;6;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;10000;0;705;22,16;0,1345;1
+f0;los muertos no dejan nada en ningún sitio;1;10000;1;349;0;0,1055;0
+f0;los muertos no dejan nada en ningún sitio;1;10000;2;347;0;0,1005;0
+f0;los muertos no dejan nada en ningún sitio;1;10000;3;214;0;0,1007;0
+f0;los muertos no dejan nada en ningún sitio;1;10000;4;7;0;0,07998;0
+f0;los muertos no dejan nada en ningún sitio;1;10000;5;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;10000;6;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;0;702;13,37;0,1158;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;1;350;0;0,1133;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;2;355;0;0,1098;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;3;351;0;0,1016;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;4;323;0;0,1049;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;5;84;0;0,09159;0
+f0;los muertos no dejan nada en ningún sitio;1;15000;6;0;0;;0
+f0;los muertos no dejan nada en ningún sitio;1;20000;0;692;9,347;0,1089;0
+f0;los muertos no dejan nada en ningún sitio;1;20000;1;353;0;0,1084;0
+f0;los muertos no dejan nada en ningún sitio;1;20000;2;351;0;0,1038;0
+f0;los muertos no dejan nada en ningún sitio;1;20000;3;355;0;0,1033;0
+f0;los muertos no dejan nada en ningún sitio;1;20000;4;352;0;0,11;1
+f0;los muertos no dejan nada en ningún sitio;1;20000;5;353;0;0,1157;0
+f0;los muertos no dejan nada en ningún sitio;1;20000;6;270;0;0,1097;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;0;705;6,176;0,1131;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;1;350;0;0,1082;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;2;347;0;0,09503;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;3;356;0;0,1109;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;4;349;0;0,1212;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;5;339;0;0,1085;0
+f0;los muertos no dejan nada en ningún sitio;1;25000;6;356;0;0,1126;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;0;698;4,155;0,1107;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;1;355;0;0,1163;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;2;355;0;0,1011;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;3;355;0;0,09546;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;4;349;0;0,1009;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;5;351;0;0,1016;0
+f0;los muertos no dejan nada en ningún sitio;1;30000;6;352;0;0,1004;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;0;710;2,046;0,1117;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;1;353;0;0,1126;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;2;343;0;0,1041;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;3;356;0;0,1023;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;4;353;0;0,1106;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;5;353;0;0,1022;0
+f0;los muertos no dejan nada en ningún sitio;1;35000;6;351;0;0,1094;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;0;697;1,358;0,1122;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;1;351;0;0,1134;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;2;354;0;0,103;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;3;352;0;0,1087;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;4;352;0;0,1025;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;5;352;0;0,1115;0
+f0;los muertos no dejan nada en ningún sitio;1;40000;6;351;0;0,1062;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;0;381;1000;0,8271;288
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;1;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;2;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;3;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;4;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;5;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;0;6;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;0;720;693,5;0,7626;579
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;1;307;62,26;0,4199;107
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;2;70;3,135;0,0937;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;3;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;4;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;5;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;5000;6;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;0;720;849,9;0,6607;585
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;1;359;266,4;0,3165;101
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;2;345;140,9;0,1086;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;3;229;36,96;0,08567;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;4;49;4,164;0,09991;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;5;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;10000;6;0;0;;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;0;720;999,4;0,6375;588
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;1;358;521,2;0,3602;99
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;2;357;418,8;0,1452;16
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;3;351;290,9;0,1024;3
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;4;344;148;0,1001;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;5;170;42,25;0,1079;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;15000;6;47;1,98;0,1043;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;0;717;1158;0,6277;593
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;1;359;755,6;0,4051;114
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;2;355;693,2;0,2241;46
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;3;359;606,5;0,111;5
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;4;357;473,6;0,1039;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;5;358;311,1;0,1103;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;20000;6;351;185,7;0,1104;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;0;720;1359;0,6101;603
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;1;359;937,3;0,4978;179
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;2;359;930,5;0,3336;96
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;3;359;923,9;0,1343;16
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;4;359;836,8;0,11;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;5;359;689,7;0,1131;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;25000;6;358;594,7;0,115;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;0;719;1587;0,6214;618
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;1;360;1117;0,5647;242
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;2;360;1147;0,4033;150
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;3;359;1193;0,2336;72
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;4;358;1185;0,1105;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;5;356;1079;0,1152;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;30000;6;354;1027;0,1191;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;0;720;1694;0,6508;663
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;1;357;1315;0,6062;267
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;2;360;1316;0,5007;218
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;3;360;1495;0,3008;109
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;4;359;1559;0,1432;19
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;5;360;1495;0,1177;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;35000;6;358;1458;0,1228;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;0;719;1858;0,6762;681
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;1;359;1508;0,6501;305
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;2;359;1550;0,5386;239
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;3;358;1673;0,4363;204
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;4;358;1852;0,231;74
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;5;359;1931;0,1227;3
+todos0;sin mutación, sembrados de 0 a 1,65;1;40000;6;356;1901;0,1251;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;0;720;1981;0,6932;700
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;1;359;1579;0,7013;324
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;2;359;1655;0,6237;311
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;3;360;1847;0,5421;273
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;4;360;2110;0,3348;134
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;5;359;2326;0,1399;11
+todos0;sin mutación, sembrados de 0 a 1,65;1;45000;6;360;2325;0,1251;0
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;0;719;2134;0,6847;685
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;1;360;1723;0,7255;333
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;2;360;1825;0,6515;341
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;3;360;1980;0,6047;316
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;4;359;2363;0,4253;198
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;5;360;2672;0,2326;71
+todos0;sin mutación, sembrados de 0 a 1,65;1;50000;6;358;2758;0,1294;2
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;0;718;2341;0,6938;700
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;1;360;1865;0,7256;356
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;2;359;1978;0,6737;349
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;3;359;2096;0,6536;337
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;4;360;2526;0,5123;259
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;5;360;2918;0,3218;128
+todos0;sin mutación, sembrados de 0 a 1,65;1;55000;6;357;3168;0,1544;16
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;0;719;2404;0,719;714
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;1;360;1989;0,7411;351
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;2;360;2144;0,6715;350
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;3;360;2272;0,6832;353
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;4;360;2629;0,6249;323
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;5;359;3176;0,4155;186
+todos0;sin mutación, sembrados de 0 a 1,65;1;60000;6;358;3438;0,2655;88
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;0;381;1000;1,076;381
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;1;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;2;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;3;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;4;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;0;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;0;717;583;0,9098;717
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;1;177;36,35;0,904;177
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;2;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;3;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;4;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;5000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;0;720;703,5;0,7664;720
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;1;326;117,1;0,6943;326
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;2;31;2,035;0,6536;31
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;3;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;4;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;10000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;0;720;854,5;0,7158;720
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;1;358;251,7;0,618;358
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;2;181;38,64;0,607;181
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;3;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;4;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;15000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;0;717;976,8;0,7107;717
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;1;359;438,7;0,6081;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;2;339;141,7;0,5815;339
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;3;35;2,472;0,5804;35
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;4;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;20000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;0;720;1118;0,6873;720
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;1;359;596,4;0,5976;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;2;360;304,3;0,58;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;3;208;40,95;0,5752;208
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;4;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;25000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;0;720;1252;0,6857;720
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;1;359;783,1;0,6015;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;2;359;535,8;0,5799;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;3;349;170,3;0,5768;349
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;4;46;7,929;0,5591;46
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;30000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;0;716;1463;0,6776;716
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;1;360;990,7;0,6021;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;2;359;689;0,5747;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;3;360;346,3;0,5712;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;4;245;54,8;0,5618;245
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;5;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;35000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;0;716;1592;0,6774;716
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;1;360;1143;0,6117;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;2;360;866,1;0,5722;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;3;359;517,7;0,5699;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;4;346;176,7;0,5721;346
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;5;86;10,5;0,5446;86
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;40000;6;0;0;;0
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;0;718;1760;0,6737;718
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;1;360;1356;0,6251;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;2;360;1053;0,5797;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;3;358;698,6;0,5684;358
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;4;359;386,8;0,57;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;5;255;84,97;0,5608;255
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;45000;6;2;0;0,5427;2
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;0;719;1907;0,6846;719
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;1;360;1515;0,6416;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;2;360;1259;0,5784;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;3;359;910,9;0,5687;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;4;360;571,2;0,5634;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;5;339;201,7;0,5727;339
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;50000;6;119;18,45;0,5474;119
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;0;720;2063;0,6981;720
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;1;358;1710;0,6378;358
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;2;359;1456;0,5835;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;3;359;1101;0,5685;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;4;359;763,9;0,5633;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;5;360;402;0,5743;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;55000;6;286;95,98;0,5598;286
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;0;719;2201;0,7148;719
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;1;360;1792;0,6435;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;2;358;1722;0,591;358
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;3;360;1348;0,5684;360
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;4;359;942,9;0,5669;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;5;359;574,6;0,5695;359
+exig0;sin mutación, sembrados de 0,5 a 1,65;1;60000;6;359;252,2;0,5666;359
+x11con;sin mutación, 0,1 y 1,1;1;0;0;381;1000;0,6486;209
+x11con;sin mutación, 0,1 y 1,1;1;0;1;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;0;2;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;0;3;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;0;4;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;0;5;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;0;6;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;5000;0;720;685,6;0,9069;581
+x11con;sin mutación, 0,1 y 1,1;1;5000;1;353;145,5;0,2926;68
+x11con;sin mutación, 0,1 y 1,1;1;5000;2;234;30,87;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;5000;3;4;0;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;5000;4;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;5000;5;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;5000;6;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;10000;0;720;656,9;1,029;669
+x11con;sin mutación, 0,1 y 1,1;1;10000;1;359;509,8;0,2504;54
+x11con;sin mutación, 0,1 y 1,1;1;10000;2;357;392,3;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;10000;3;354;186,9;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;10000;4;242;26,48;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;10000;5;11;0;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;10000;6;0;0;;0
+x11con;sin mutación, 0,1 y 1,1;1;15000;0;718;695,9;1,054;685
+x11con;sin mutación, 0,1 y 1,1;1;15000;1;357;816,3;0,4333;119
+x11con;sin mutación, 0,1 y 1,1;1;15000;2;358;824,3;0,1447;16
+x11con;sin mutación, 0,1 y 1,1;1;15000;3;359;630,7;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;15000;4;356;409,1;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;15000;5;355;190,8;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;15000;6;298;35,01;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;20000;0;720;672,3;1,083;708
+x11con;sin mutación, 0,1 y 1,1;1;20000;1;357;869,9;0,7499;232
+x11con;sin mutación, 0,1 y 1,1;1;20000;2;358;1146;0,2983;71
+x11con;sin mutación, 0,1 y 1,1;1;20000;3;359;1063;0,1279;10
+x11con;sin mutación, 0,1 y 1,1;1;20000;4;358;850,3;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;20000;5;359;628,9;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;20000;6;357;442,7;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;25000;0;716;663,1;1,099;715
+x11con;sin mutación, 0,1 y 1,1;1;25000;1;360;869,3;0,9722;314
+x11con;sin mutación, 0,1 y 1,1;1;25000;2;360;1299;0,5833;174
+x11con;sin mutación, 0,1 y 1,1;1;25000;3;353;1411;0,2501;53
+x11con;sin mutación, 0,1 y 1,1;1;25000;4;358;1270;0,1307;11
+x11con;sin mutación, 0,1 y 1,1;1;25000;5;358;1081;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;25000;6;356;881,9;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;30000;0;718;669,3;1,1;718
+x11con;sin mutación, 0,1 y 1,1;1;30000;1;358;824,4;1,041;337
+x11con;sin mutación, 0,1 y 1,1;1;30000;2;360;1197;0,8917;285
+x11con;sin mutación, 0,1 y 1,1;1;30000;3;358;1602;0,4883;139
+x11con;sin mutación, 0,1 y 1,1;1;30000;4;360;1639;0,25;54
+x11con;sin mutación, 0,1 y 1,1;1;30000;5;358;1528;0,1028;1
+x11con;sin mutación, 0,1 y 1,1;1;30000;6;356;1329;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;35000;0;720;649,6;1,1;720
+x11con;sin mutación, 0,1 y 1,1;1;35000;1;359;806,9;1,1;359
+x11con;sin mutación, 0,1 y 1,1;1;35000;2;360;1154;1,031;335
+x11con;sin mutación, 0,1 y 1,1;1;35000;3;358;1651;0,7425;230
+x11con;sin mutación, 0,1 y 1,1;1;35000;4;360;1933;0,3194;79
+x11con;sin mutación, 0,1 y 1,1;1;35000;5;360;1925;0,1778;28
+x11con;sin mutación, 0,1 y 1,1;1;35000;6;359;1773;0,1;0
+x11con;sin mutación, 0,1 y 1,1;1;40000;0;719;628,6;1,1;719
+x11con;sin mutación, 0,1 y 1,1;1;40000;1;360;780,8;1,1;360
+x11con;sin mutación, 0,1 y 1,1;1;40000;2;360;1129;1,064;347
+x11con;sin mutación, 0,1 y 1,1;1;40000;3;359;1570;0,9663;311
+x11con;sin mutación, 0,1 y 1,1;1;40000;4;358;2026;0,5721;169
+x11con;sin mutación, 0,1 y 1,1;1;40000;5;360;2234;0,2806;65
+x11con;sin mutación, 0,1 y 1,1;1;40000;6;359;2191;0,1362;13
+x11con;sin mutación, 0,1 y 1,1;1;45000;0;716;673,8;1,1;716
+x11con;sin mutación, 0,1 y 1,1;1;45000;1;359;764,7;1,094;357
+x11con;sin mutación, 0,1 y 1,1;1;45000;2;360;1106;1,094;358
+x11con;sin mutación, 0,1 y 1,1;1;45000;3;359;1491;1,047;340
+x11con;sin mutación, 0,1 y 1,1;1;45000;4;360;1930;0,9056;290
+x11con;sin mutación, 0,1 y 1,1;1;45000;5;360;2400;0,4917;141
+x11con;sin mutación, 0,1 y 1,1;1;45000;6;359;2483;0,2838;66
+x11con;sin mutación, 0,1 y 1,1;1;50000;0;720;652,4;1,1;720
+x11con;sin mutación, 0,1 y 1,1;1;50000;1;360;785,8;1,1;360
+x11con;sin mutación, 0,1 y 1,1;1;50000;2;360;1124;1,089;356
+x11con;sin mutación, 0,1 y 1,1;1;50000;3;358;1423;1,092;355
+x11con;sin mutación, 0,1 y 1,1;1;50000;4;359;1818;1,025;332
+x11con;sin mutación, 0,1 y 1,1;1;50000;5;360;2275;0,8306;263
+x11con;sin mutación, 0,1 y 1,1;1;50000;6;360;2596;0,5417;159
+x11con;sin mutación, 0,1 y 1,1;1;55000;0;719;659,6;1,1;719
+x11con;sin mutación, 0,1 y 1,1;1;55000;1;359;723,2;1,1;359
+x11con;sin mutación, 0,1 y 1,1;1;55000;2;360;1076;1,081;353
+x11con;sin mutación, 0,1 y 1,1;1;55000;3;360;1415;1,1;360
+x11con;sin mutación, 0,1 y 1,1;1;55000;4;360;1785;1,075;351
+x11con;sin mutación, 0,1 y 1,1;1;55000;5;360;2060;1,044;340
+x11con;sin mutación, 0,1 y 1,1;1;55000;6;360;2432;0,9083;291
+x11con;sin mutación, 0,1 y 1,1;1;60000;0;718;667,4;1,1;718
+x11con;sin mutación, 0,1 y 1,1;1;60000;1;360;751,4;1,1;360
+x11con;sin mutación, 0,1 y 1,1;1;60000;2;360;1057;1,094;358
+x11con;sin mutación, 0,1 y 1,1;1;60000;3;359;1396;1,097;358
+x11con;sin mutación, 0,1 y 1,1;1;60000;4;360;1783;1,097;359
+x11con;sin mutación, 0,1 y 1,1;1;60000;5;360;2096;1,086;355
+x11con;sin mutación, 0,1 y 1,1;1;60000;6;359;2298;1,069;348
+x11sin;sin mutación, solo 1,1;1;0;0;381;1000;1,1;381
+x11sin;sin mutación, solo 1,1;1;0;1;0;0;;0
+x11sin;sin mutación, solo 1,1;1;0;2;0;0;;0
+x11sin;sin mutación, solo 1,1;1;0;3;0;0;;0
+x11sin;sin mutación, solo 1,1;1;0;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;0;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;0;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;5000;0;719;509,5;1,1;719
+x11sin;sin mutación, solo 1,1;1;5000;1;167;33,88;1,1;167
+x11sin;sin mutación, solo 1,1;1;5000;2;0;0;;0
+x11sin;sin mutación, solo 1,1;1;5000;3;0;0;;0
+x11sin;sin mutación, solo 1,1;1;5000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;5000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;5000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;10000;0;716;542,1;1,1;716
+x11sin;sin mutación, solo 1,1;1;10000;1;283;74,38;1,1;283
+x11sin;sin mutación, solo 1,1;1;10000;2;2;0;1,1;2
+x11sin;sin mutación, solo 1,1;1;10000;3;0;0;;0
+x11sin;sin mutación, solo 1,1;1;10000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;10000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;10000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;15000;0;718;541,4;1,1;718
+x11sin;sin mutación, solo 1,1;1;15000;1;344;123;1,1;344
+x11sin;sin mutación, solo 1,1;1;15000;2;71;12,95;1,1;71
+x11sin;sin mutación, solo 1,1;1;15000;3;0;0;;0
+x11sin;sin mutación, solo 1,1;1;15000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;15000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;15000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;20000;0;719;530,4;1,1;719
+x11sin;sin mutación, solo 1,1;1;20000;1;354;167,2;1,1;354
+x11sin;sin mutación, solo 1,1;1;20000;2;175;43,35;1,1;175
+x11sin;sin mutación, solo 1,1;1;20000;3;0;0;;0
+x11sin;sin mutación, solo 1,1;1;20000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;20000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;20000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;25000;0;719;534,7;1,1;719
+x11sin;sin mutación, solo 1,1;1;25000;1;357;204,4;1,1;357
+x11sin;sin mutación, solo 1,1;1;25000;2;278;76,53;1,1;278
+x11sin;sin mutación, solo 1,1;1;25000;3;5;0,129;1,1;5
+x11sin;sin mutación, solo 1,1;1;25000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;25000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;25000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;30000;0;720;542,1;1,1;720
+x11sin;sin mutación, solo 1,1;1;30000;1;358;242;1,1;358
+x11sin;sin mutación, solo 1,1;1;30000;2;348;127,9;1,1;348
+x11sin;sin mutación, solo 1,1;1;30000;3;71;19,91;1,1;71
+x11sin;sin mutación, solo 1,1;1;30000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;30000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;30000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;35000;0;719;538,5;1,1;719
+x11sin;sin mutación, solo 1,1;1;35000;1;359;265,6;1,1;359
+x11sin;sin mutación, solo 1,1;1;35000;2;358;164,3;1,1;358
+x11sin;sin mutación, solo 1,1;1;35000;3;177;47,61;1,1;177
+x11sin;sin mutación, solo 1,1;1;35000;4;0;0;;0
+x11sin;sin mutación, solo 1,1;1;35000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;35000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;40000;0;718;549,1;1,1;718
+x11sin;sin mutación, solo 1,1;1;40000;1;358;312,7;1,1;358
+x11sin;sin mutación, solo 1,1;1;40000;2;351;214,2;1,1;351
+x11sin;sin mutación, solo 1,1;1;40000;3;292;87,72;1,1;292
+x11sin;sin mutación, solo 1,1;1;40000;4;9;1,251;1,1;9
+x11sin;sin mutación, solo 1,1;1;40000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;40000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;45000;0;718;545,7;1,1;718
+x11sin;sin mutación, solo 1,1;1;45000;1;354;317,4;1,1;354
+x11sin;sin mutación, solo 1,1;1;45000;2;359;229,1;1,1;359
+x11sin;sin mutación, solo 1,1;1;45000;3;351;135;1,1;351
+x11sin;sin mutación, solo 1,1;1;45000;4;76;22,82;1,1;76
+x11sin;sin mutación, solo 1,1;1;45000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;45000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;50000;0;719;550,3;1,1;719
+x11sin;sin mutación, solo 1,1;1;50000;1;360;349,3;1,1;360
+x11sin;sin mutación, solo 1,1;1;50000;2;356;310,4;1,1;356
+x11sin;sin mutación, solo 1,1;1;50000;3;357;158,1;1,1;357
+x11sin;sin mutación, solo 1,1;1;50000;4;203;48,09;1,1;203
+x11sin;sin mutación, solo 1,1;1;50000;5;0;0;;0
+x11sin;sin mutación, solo 1,1;1;50000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;55000;0;719;576,4;1,1;719
+x11sin;sin mutación, solo 1,1;1;55000;1;358;383,5;1,1;358
+x11sin;sin mutación, solo 1,1;1;55000;2;359;329,4;1,1;359
+x11sin;sin mutación, solo 1,1;1;55000;3;359;218,5;1,1;359
+x11sin;sin mutación, solo 1,1;1;55000;4;299;95,27;1,1;299
+x11sin;sin mutación, solo 1,1;1;55000;5;20;3,284;1,1;20
+x11sin;sin mutación, solo 1,1;1;55000;6;0;0;;0
+x11sin;sin mutación, solo 1,1;1;60000;0;717;574,5;1,1;717
+x11sin;sin mutación, solo 1,1;1;60000;1;358;391;1,1;358
+x11sin;sin mutación, solo 1,1;1;60000;2;359;314,5;1,1;359
+x11sin;sin mutación, solo 1,1;1;60000;3;360;256,8;1,1;360
+x11sin;sin mutación, solo 1,1;1;60000;4;345;134,8;1,1;345
+x11sin;sin mutación, solo 1,1;1;60000;5;101;24,89;1,1;101
+x11sin;sin mutación, solo 1,1;1;60000;6;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;0;0;381;1000;0,484;209
+x8con;sin mutación, 0,1 y 0,8;1;0;1;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;0;2;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;0;3;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;0;4;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;0;5;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;0;6;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;5000;0;719;749,7;0,7338;651
+x8con;sin mutación, 0,1 y 0,8;1;5000;1;331;135;0,3094;99
+x8con;sin mutación, 0,1 y 0,8;1;5000;2;212;21,38;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;5000;3;5;0;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;5000;4;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;5000;5;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;5000;6;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;10000;0;718;847;0,7669;684
+x8con;sin mutación, 0,1 y 0,8;1;10000;1;360;423,3;0,3236;115
+x8con;sin mutación, 0,1 y 0,8;1;10000;2;356;373,6;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;10000;3;358;176,7;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;10000;4;241;28,65;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;10000;5;16;0,123;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;10000;6;0;0;;0
+x8con;sin mutación, 0,1 y 0,8;1;15000;0;719;967,7;0,7708;689
+x8con;sin mutación, 0,1 y 0,8;1;15000;1;360;694,8;0,4092;159
+x8con;sin mutación, 0,1 y 0,8;1;15000;2;356;809,8;0,1295;15
+x8con;sin mutación, 0,1 y 0,8;1;15000;3;358;610,5;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;15000;4;359;406,9;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;15000;5;356;215,1;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;15000;6;282;42,38;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;20000;0;718;1034;0,7942;712
+x8con;sin mutación, 0,1 y 0,8;1;20000;1;359;851,3;0,5836;248
+x8con;sin mutación, 0,1 y 0,8;1;20000;2;351;1172;0,2276;64
+x8con;sin mutación, 0,1 y 0,8;1;20000;3;355;1030;0,1315;16
+x8con;sin mutación, 0,1 y 0,8;1;20000;4;358;848;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;20000;5;357;654,2;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;20000;6;355;441,7;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;25000;0;718;1133;0,7971;715
+x8con;sin mutación, 0,1 y 0,8;1;25000;1;359;881,5;0,7435;330
+x8con;sin mutación, 0,1 y 0,8;1;25000;2;360;1383;0,4558;183
+x8con;sin mutación, 0,1 y 0,8;1;25000;3;358;1473;0,143;22
+x8con;sin mutación, 0,1 y 0,8;1;25000;4;357;1293;0,1078;4
+x8con;sin mutación, 0,1 y 0,8;1;25000;5;354;1087;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;25000;6;358;887,2;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;30000;0;718;1227;0,8;718
+x8con;sin mutación, 0,1 y 0,8;1;30000;1;360;963,9;0,7806;350
+x8con;sin mutación, 0,1 y 0,8;1;30000;2;360;1316;0,6833;300
+x8con;sin mutación, 0,1 y 0,8;1;30000;3;359;1775;0,2774;91
+x8con;sin mutación, 0,1 y 0,8;1;30000;4;359;1706;0,1292;15
+x8con;sin mutación, 0,1 y 0,8;1;30000;5;359;1541;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;30000;6;359;1328;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;35000;0;720;1314;0,8;720
+x8con;sin mutación, 0,1 y 0,8;1;35000;1;358;1118;0,7961;356
+x8con;sin mutación, 0,1 y 0,8;1;35000;2;360;1388;0,7728;346
+x8con;sin mutación, 0,1 y 0,8;1;35000;3;359;1888;0,5348;223
+x8con;sin mutación, 0,1 y 0,8;1;35000;4;360;2093;0,2128;58
+x8con;sin mutación, 0,1 y 0,8;1;35000;5;356;1989;0,1039;2
+x8con;sin mutación, 0,1 y 0,8;1;35000;6;354;1773;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;40000;0;720;1432;0,8;720
+x8con;sin mutación, 0,1 y 0,8;1;40000;1;360;1200;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;40000;2;360;1509;0,7981;359
+x8con;sin mutación, 0,1 y 0,8;1;40000;3;360;1919;0,6989;308
+x8con;sin mutación, 0,1 y 0,8;1;40000;4;357;2233;0,4373;172
+x8con;sin mutación, 0,1 y 0,8;1;40000;5;356;2404;0,1315;16
+x8con;sin mutación, 0,1 y 0,8;1;40000;6;357;2223;0,1;0
+x8con;sin mutación, 0,1 y 0,8;1;45000;0;718;1503;0,8;718
+x8con;sin mutación, 0,1 y 0,8;1;45000;1;359;1261;0,8;359
+x8con;sin mutación, 0,1 y 0,8;1;45000;2;360;1616;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;45000;3;360;1962;0,7689;344
+x8con;sin mutación, 0,1 y 0,8;1;45000;4;357;2327;0,6431;277
+x8con;sin mutación, 0,1 y 0,8;1;45000;5;360;2740;0,2458;75
+x8con;sin mutación, 0,1 y 0,8;1;45000;6;359;2649;0,1156;8
+x8con;sin mutación, 0,1 y 0,8;1;50000;0;715;1572;0,8;715
+x8con;sin mutación, 0,1 y 0,8;1;50000;1;359;1412;0,8;359
+x8con;sin mutación, 0,1 y 0,8;1;50000;2;360;1751;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;50000;3;360;2053;0,7922;356
+x8con;sin mutación, 0,1 y 0,8;1;50000;4;360;2398;0,7494;334
+x8con;sin mutación, 0,1 y 0,8;1;50000;5;357;2900;0,4412;174
+x8con;sin mutación, 0,1 y 0,8;1;50000;6;360;3075;0,1506;26
+x8con;sin mutación, 0,1 y 0,8;1;55000;0;719;1729;0,8;719
+x8con;sin mutación, 0,1 y 0,8;1;55000;1;360;1486;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;55000;2;360;1733;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;55000;3;359;2127;0,7981;358
+x8con;sin mutación, 0,1 y 0,8;1;55000;4;359;2404;0,7864;352
+x8con;sin mutación, 0,1 y 0,8;1;55000;5;360;2863;0,7242;321
+x8con;sin mutación, 0,1 y 0,8;1;55000;6;358;3349;0,364;135
+x8con;sin mutación, 0,1 y 0,8;1;60000;0;720;1817;0,8;720
+x8con;sin mutación, 0,1 y 0,8;1;60000;1;360;1578;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;60000;2;359;1817;0,8;359
+x8con;sin mutación, 0,1 y 0,8;1;60000;3;359;2247;0,8;359
+x8con;sin mutación, 0,1 y 0,8;1;60000;4;360;2514;0,8;360
+x8con;sin mutación, 0,1 y 0,8;1;60000;5;360;2946;0,7708;345
+x8con;sin mutación, 0,1 y 0,8;1;60000;6;359;3254;0,6772;296
+x8sin;sin mutación, solo 0,8;1;0;0;381;1000;0,8;381
+x8sin;sin mutación, solo 0,8;1;0;1;0;0;;0
+x8sin;sin mutación, solo 0,8;1;0;2;0;0;;0
+x8sin;sin mutación, solo 0,8;1;0;3;0;0;;0
+x8sin;sin mutación, solo 0,8;1;0;4;0;0;;0
+x8sin;sin mutación, solo 0,8;1;0;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;0;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;5000;0;717;656,5;0,8;717
+x8sin;sin mutación, solo 0,8;1;5000;1;224;36,07;0,8;224
+x8sin;sin mutación, solo 0,8;1;5000;2;0;0;;0
+x8sin;sin mutación, solo 0,8;1;5000;3;0;0;;0
+x8sin;sin mutación, solo 0,8;1;5000;4;0;0;;0
+x8sin;sin mutación, solo 0,8;1;5000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;5000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;10000;0;719;753;0,8;719
+x8sin;sin mutación, solo 0,8;1;10000;1;342;120,9;0,8;342
+x8sin;sin mutación, solo 0,8;1;10000;2;51;6,75;0,8;51
+x8sin;sin mutación, solo 0,8;1;10000;3;0;0;;0
+x8sin;sin mutación, solo 0,8;1;10000;4;0;0;;0
+x8sin;sin mutación, solo 0,8;1;10000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;10000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;15000;0;718;841,5;0,8;718
+x8sin;sin mutación, solo 0,8;1;15000;1;359;223,2;0,8;359
+x8sin;sin mutación, solo 0,8;1;15000;2;189;45,29;0,8;189
+x8sin;sin mutación, solo 0,8;1;15000;3;0;0;;0
+x8sin;sin mutación, solo 0,8;1;15000;4;0;0;;0
+x8sin;sin mutación, solo 0,8;1;15000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;15000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;20000;0;720;942,9;0,8;720
+x8sin;sin mutación, solo 0,8;1;20000;1;359;319;0,8;359
+x8sin;sin mutación, solo 0,8;1;20000;2;329;128,5;0,8;329
+x8sin;sin mutación, solo 0,8;1;20000;3;32;8,078;0,8;32
+x8sin;sin mutación, solo 0,8;1;20000;4;0;0;;0
+x8sin;sin mutación, solo 0,8;1;20000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;20000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;25000;0;718;1058;0,8;718
+x8sin;sin mutación, solo 0,8;1;25000;1;360;436,8;0,8;360
+x8sin;sin mutación, solo 0,8;1;25000;2;358;201,9;0,8;358
+x8sin;sin mutación, solo 0,8;1;25000;3;205;34,31;0,8;205
+x8sin;sin mutación, solo 0,8;1;25000;4;0;0;;0
+x8sin;sin mutación, solo 0,8;1;25000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;25000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;30000;0;719;1128;0,8;719
+x8sin;sin mutación, solo 0,8;1;30000;1;360;531,1;0,8;360
+x8sin;sin mutación, solo 0,8;1;30000;2;358;321,6;0,8;358
+x8sin;sin mutación, solo 0,8;1;30000;3;333;121,7;0,8;333
+x8sin;sin mutación, solo 0,8;1;30000;4;40;5,751;0,8;40
+x8sin;sin mutación, solo 0,8;1;30000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;30000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;35000;0;718;1236;0,8;718
+x8sin;sin mutación, solo 0,8;1;35000;1;359;649,6;0,8;359
+x8sin;sin mutación, solo 0,8;1;35000;2;360;429,3;0,8;360
+x8sin;sin mutación, solo 0,8;1;35000;3;356;222,9;0,8;356
+x8sin;sin mutación, solo 0,8;1;35000;4;186;37,65;0,8;186
+x8sin;sin mutación, solo 0,8;1;35000;5;0;0;;0
+x8sin;sin mutación, solo 0,8;1;35000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;40000;0;720;1350;0,8;720
+x8sin;sin mutación, solo 0,8;1;40000;1;360;751,6;0,8;360
+x8sin;sin mutación, solo 0,8;1;40000;2;359;547,3;0,8;359
+x8sin;sin mutación, solo 0,8;1;40000;3;359;292,4;0,8;359
+x8sin;sin mutación, solo 0,8;1;40000;4;326;109;0,8;326
+x8sin;sin mutación, solo 0,8;1;40000;5;32;6,102;0,8;32
+x8sin;sin mutación, solo 0,8;1;40000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;45000;0;719;1386;0,8;719
+x8sin;sin mutación, solo 0,8;1;45000;1;360;882,1;0,8;360
+x8sin;sin mutación, solo 0,8;1;45000;2;360;624,2;0,8;360
+x8sin;sin mutación, solo 0,8;1;45000;3;360;412,8;0,8;360
+x8sin;sin mutación, solo 0,8;1;45000;4;359;200,2;0,8;359
+x8sin;sin mutación, solo 0,8;1;45000;5;188;37,08;0,8;188
+x8sin;sin mutación, solo 0,8;1;45000;6;0;0;;0
+x8sin;sin mutación, solo 0,8;1;50000;0;719;1512;0,8;719
+x8sin;sin mutación, solo 0,8;1;50000;1;359;931,4;0,8;359
+x8sin;sin mutación, solo 0,8;1;50000;2;360;736,7;0,8;360
+x8sin;sin mutación, solo 0,8;1;50000;3;360;508,9;0,8;360
+x8sin;sin mutación, solo 0,8;1;50000;4;358;336,2;0,8;358
+x8sin;sin mutación, solo 0,8;1;50000;5;325;103,7;0,8;325
+x8sin;sin mutación, solo 0,8;1;50000;6;32;5,387;0,8;32
+x8sin;sin mutación, solo 0,8;1;55000;0;720;1614;0,8;720
+x8sin;sin mutación, solo 0,8;1;55000;1;358;1028;0,8;358
+x8sin;sin mutación, solo 0,8;1;55000;2;360;834,1;0,8;360
+x8sin;sin mutación, solo 0,8;1;55000;3;359;647,2;0,8;359
+x8sin;sin mutación, solo 0,8;1;55000;4;360;431,1;0,8;360
+x8sin;sin mutación, solo 0,8;1;55000;5;358;204,4;0,8;358
+x8sin;sin mutación, solo 0,8;1;55000;6;170;38,72;0,8;170
+x8sin;sin mutación, solo 0,8;1;60000;0;719;1698;0,8;719
+x8sin;sin mutación, solo 0,8;1;60000;1;360;1134;0,8;360
+x8sin;sin mutación, solo 0,8;1;60000;2;360;933,4;0,8;360
+x8sin;sin mutación, solo 0,8;1;60000;3;360;722,2;0,8;360
+x8sin;sin mutación, solo 0,8;1;60000;4;358;505,1;0,8;358
+x8sin;sin mutación, solo 0,8;1;60000;5;358;312;0,8;358
+x8sin;sin mutación, solo 0,8;1;60000;6;338;114,7;0,8;338
+lava;lava tras 40 000 ciclos;1;0;0;719;1693;0,7452;664
+lava;lava tras 40 000 ciclos;1;0;1;0;0;;0
+lava;lava tras 40 000 ciclos;1;0;2;0;0;;0
+lava;lava tras 40 000 ciclos;1;0;3;0;0;;0
+lava;lava tras 40 000 ciclos;1;0;4;0;0;;0
+lava;lava tras 40 000 ciclos;1;0;5;0;0;;0
+lava;lava tras 40 000 ciclos;1;0;6;0;0;;0
+lava;lava tras 40 000 ciclos;1;5000;0;720;1831;0,782;658
+lava;lava tras 40 000 ciclos;1;5000;1;288;60,03;0,4862;157
+lava;lava tras 40 000 ciclos;1;5000;2;45;2,105;0,1302;0
+lava;lava tras 40 000 ciclos;1;5000;3;0;0;;0
+lava;lava tras 40 000 ciclos;1;5000;4;0;0;;0
+lava;lava tras 40 000 ciclos;1;5000;5;0;0;;0
+lava;lava tras 40 000 ciclos;1;5000;6;0;0;;0
+lava;lava tras 40 000 ciclos;1;10000;0;717;1903;0,7998;676
+lava;lava tras 40 000 ciclos;1;10000;1;356;249;0,4119;166
+lava;lava tras 40 000 ciclos;1;10000;2;335;118,7;0,1492;10
+lava;lava tras 40 000 ciclos;1;10000;3;159;10,06;0,1131;0
+lava;lava tras 40 000 ciclos;1;10000;4;1;0;0,04857;0
+lava;lava tras 40 000 ciclos;1;10000;5;0;0;;0
+lava;lava tras 40 000 ciclos;1;10000;6;0;0;;0
+lava;lava tras 40 000 ciclos;1;15000;0;720;1992;0,8196;680
+lava;lava tras 40 000 ciclos;1;15000;1;359;480,4;0,3848;146
+lava;lava tras 40 000 ciclos;1;15000;2;355;409,6;0,208;32
+lava;lava tras 40 000 ciclos;1;15000;3;357;209,2;0,1675;7
+lava;lava tras 40 000 ciclos;1;15000;4;316;61,83;0,1251;1
+lava;lava tras 40 000 ciclos;1;15000;5;73;1,715;0,1131;0
+lava;lava tras 40 000 ciclos;1;15000;6;0;0;;0
+lava;lava tras 40 000 ciclos;1;20000;0;720;2061;0,8411;693
+lava;lava tras 40 000 ciclos;1;20000;1;360;737,9;0,4401;184
+lava;lava tras 40 000 ciclos;1;20000;2;360;674,6;0,3103;97
+lava;lava tras 40 000 ciclos;1;20000;3;358;503,7;0,2154;38
+lava;lava tras 40 000 ciclos;1;20000;4;355;351,4;0,1889;13
+lava;lava tras 40 000 ciclos;1;20000;5;358;149,8;0,1362;8
+lava;lava tras 40 000 ciclos;1;20000;6;281;26,25;0,1224;0
+lava;lava tras 40 000 ciclos;1;25000;0;719;2172;0,8564;662
+lava;lava tras 40 000 ciclos;1;25000;1;360;929,6;0,5124;233
+lava;lava tras 40 000 ciclos;1;25000;2;360;896,3;0,3843;170
+lava;lava tras 40 000 ciclos;1;25000;3;359;778,9;0,2958;82
+lava;lava tras 40 000 ciclos;1;25000;4;360;598,2;0,2819;64
+lava;lava tras 40 000 ciclos;1;25000;5;359;436,1;0,2027;20
+lava;lava tras 40 000 ciclos;1;25000;6;358;278,3;0,1802;17
+lava;lava tras 40 000 ciclos;1;30000;0;715;2157;0,9335;664
+lava;lava tras 40 000 ciclos;1;30000;1;360;1145;0,566;262
+lava;lava tras 40 000 ciclos;1;30000;2;359;1115;0,4582;217
+lava;lava tras 40 000 ciclos;1;30000;3;360;1042;0,3611;136
+lava;lava tras 40 000 ciclos;1;30000;4;360;867,5;0,3395;124
+lava;lava tras 40 000 ciclos;1;30000;5;360;716,7;0,2841;80
+lava;lava tras 40 000 ciclos;1;30000;6;360;563,5;0,2458;40
+lava;lava tras 40 000 ciclos;1;35000;0;719;2230;0,9364;699
+lava;lava tras 40 000 ciclos;1;35000;1;359;1330;0,6051;274
+lava;lava tras 40 000 ciclos;1;35000;2;359;1323;0,5144;259
+lava;lava tras 40 000 ciclos;1;35000;3;360;1252;0,463;204
+lava;lava tras 40 000 ciclos;1;35000;4;357;1139;0,3839;167
+lava;lava tras 40 000 ciclos;1;35000;5;359;962,1;0,3543;126
+lava;lava tras 40 000 ciclos;1;35000;6;359;855,6;0,2965;89
+lava;lava tras 40 000 ciclos;1;40000;0;718;2210;0,94;699
+lava;lava tras 40 000 ciclos;1;40000;1;359;1505;0,6362;282
+lava;lava tras 40 000 ciclos;1;40000;2;360;1505;0,5435;269
+lava;lava tras 40 000 ciclos;1;40000;3;360;1460;0,5024;244
+lava;lava tras 40 000 ciclos;1;40000;4;360;1417;0,4264;187
+lava;lava tras 40 000 ciclos;1;40000;5;360;1201;0,4381;197
+lava;lava tras 40 000 ciclos;1;40000;6;360;1132;0,3765;142
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;0;343;1000;0,8392;267
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;1;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;2;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;3;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;4;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;5;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;0;6;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;0;717;672,1;0,7856;617
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;1;196;0;0,2773;42
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;2;33;0;0,1441;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;3;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;4;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;5;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;5000;6;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;0;718;795,7;0,7227;613
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;1;337;0;0,1675;22
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;2;302;0;0,1258;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;3;160;0;0,09099;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;4;6;0;0,09633;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;5;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;10000;6;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;0;720;939,8;0,6945;624
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;1;357;0;0,1459;15
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;2;353;0;0,1188;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;3;349;0;0,1011;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;4;299;0;0,09788;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;5;103;0;0,1089;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;15000;6;0;0;;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;0;720;1085;0,6614;622
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;1;347;0;0,1542;23
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;2;353;0;0,1115;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;3;350;0;0,1129;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;4;355;0;0,0979;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;5;340;0;0,1055;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;20000;6;274;0;0,1169;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;0;718;1244;0,6773;664
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;1;353;0;0,1419;19
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;2;351;0;0,1228;1
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;3;355;0;0,1114;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;4;348;0;0,103;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;5;339;0;0,1155;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;25000;6;355;0;0,1152;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;0;718;1396;0,6801;641
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;1;353;0;0,1507;21
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;2;352;0;0,1156;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;3;347;0;0,1237;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;4;349;0;0,1108;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;5;355;0;0,1165;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;30000;6;354;0;0,1141;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;0;720;1561;0,6838;629
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;1;357;0;0,1493;20
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;2;346;0;0,1025;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;3;350;0;0,1143;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;4;343;0;0,103;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;5;355;0;0,1085;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;35000;6;358;0;0,1002;1
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;0;719;1693;0,7254;669
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;1;346;0;0,1417;19
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;2;345;0;0,1013;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;3;352;0;0,1085;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;4;347;0;0,1036;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;5;353;0;0,1067;0
+restos-0;los muertos no dejan nada en la tierra nueva;101;40000;6;354;0;0,1086;0
+no-sirve;pedir no sirve;101;0;0;343;1000;0,8392;310
+no-sirve;pedir no sirve;101;0;1;0;0;;0
+no-sirve;pedir no sirve;101;0;2;0;0;;0
+no-sirve;pedir no sirve;101;0;3;0;0;;0
+no-sirve;pedir no sirve;101;0;4;0;0;;0
+no-sirve;pedir no sirve;101;0;5;0;0;;0
+no-sirve;pedir no sirve;101;0;6;0;0;;0
+no-sirve;pedir no sirve;101;5000;0;218;1015;0,07441;7
+no-sirve;pedir no sirve;101;5000;1;14;0,02139;0,07488;0
+no-sirve;pedir no sirve;101;5000;2;0;0;;0
+no-sirve;pedir no sirve;101;5000;3;0;0;;0
+no-sirve;pedir no sirve;101;5000;4;0;0;;0
+no-sirve;pedir no sirve;101;5000;5;0;0;;0
+no-sirve;pedir no sirve;101;5000;6;0;0;;0
+no-sirve;pedir no sirve;101;10000;0;461;1120;0,06445;5
+no-sirve;pedir no sirve;101;10000;1;98;18,33;0,05682;1
+no-sirve;pedir no sirve;101;10000;2;3;0,006121;0,04704;0
+no-sirve;pedir no sirve;101;10000;3;0;0;;0
+no-sirve;pedir no sirve;101;10000;4;0;0;;0
+no-sirve;pedir no sirve;101;10000;5;0;0;;0
+no-sirve;pedir no sirve;101;10000;6;0;0;;0
+no-sirve;pedir no sirve;101;15000;0;503;1292;0,06282;2
+no-sirve;pedir no sirve;101;15000;1;213;91,21;0,05763;1
+no-sirve;pedir no sirve;101;15000;2;56;7,246;0,05395;1
+no-sirve;pedir no sirve;101;15000;3;0;0;;0
+no-sirve;pedir no sirve;101;15000;4;0;0;;0
+no-sirve;pedir no sirve;101;15000;5;0;0;;0
+no-sirve;pedir no sirve;101;15000;6;0;0;;0
+no-sirve;pedir no sirve;101;20000;0;509;1460;0,06486;7
+no-sirve;pedir no sirve;101;20000;1;251;241,1;0,06472;4
+no-sirve;pedir no sirve;101;20000;2;189;64,38;0,05453;1
+no-sirve;pedir no sirve;101;20000;3;39;2,044;0,07398;0
+no-sirve;pedir no sirve;101;20000;4;2;0;0,03227;0
+no-sirve;pedir no sirve;101;20000;5;0;0;;0
+no-sirve;pedir no sirve;101;20000;6;0;0;;0
+no-sirve;pedir no sirve;101;25000;0;496;1642;0,06154;2
+no-sirve;pedir no sirve;101;25000;1;259;424,1;0,06042;2
+no-sirve;pedir no sirve;101;25000;2;252;198;0,06036;2
+no-sirve;pedir no sirve;101;25000;3;139;40,64;0,06288;0
+no-sirve;pedir no sirve;101;25000;4;19;2,944;0,08593;1
+no-sirve;pedir no sirve;101;25000;5;3;0;0,05873;0
+no-sirve;pedir no sirve;101;25000;6;0;0;;0
+no-sirve;pedir no sirve;101;30000;0;541;1815;0,06177;4
+no-sirve;pedir no sirve;101;30000;1;252;594,6;0,06912;3
+no-sirve;pedir no sirve;101;30000;2;246;360,3;0,07151;5
+no-sirve;pedir no sirve;101;30000;3;216;147;0,07076;4
+no-sirve;pedir no sirve;101;30000;4;63;20,5;0,0658;1
+no-sirve;pedir no sirve;101;30000;5;8;4,029;0,04824;0
+no-sirve;pedir no sirve;101;30000;6;0;0;;0
+no-sirve;pedir no sirve;101;35000;0;539;1993;0,06537;7
+no-sirve;pedir no sirve;101;35000;1;232;777,6;0,06741;0
+no-sirve;pedir no sirve;101;35000;2;246;531,9;0,06362;6
+no-sirve;pedir no sirve;101;35000;3;250;309,6;0,06609;2
+no-sirve;pedir no sirve;101;35000;4;145;84,75;0,06393;0
+no-sirve;pedir no sirve;101;35000;5;36;17,19;0,06803;0
+no-sirve;pedir no sirve;101;35000;6;5;0,01856;0,1026;0
+no-sirve;pedir no sirve;101;40000;0;538;2183;0,05774;5
+no-sirve;pedir no sirve;101;40000;1;259;949,1;0,0653;8
+no-sirve;pedir no sirve;101;40000;2;261;711,8;0,05744;0
+no-sirve;pedir no sirve;101;40000;3;271;499,2;0,06102;1
+no-sirve;pedir no sirve;101;40000;4;250;200,3;0,06257;2
+no-sirve;pedir no sirve;101;40000;5;108;53,3;0,06164;1
+no-sirve;pedir no sirve;101;40000;6;34;7,242;0,07361;0
+no-sirve;pedir no sirve;101;45000;0;535;2364;0,0585;2
+no-sirve;pedir no sirve;101;45000;1;252;1123;0,06845;4
+no-sirve;pedir no sirve;101;45000;2;245;888,6;0,06149;4
+no-sirve;pedir no sirve;101;45000;3;275;681,9;0,0657;4
+no-sirve;pedir no sirve;101;45000;4;257;376,3;0,06316;3
+no-sirve;pedir no sirve;101;45000;5;197;142,6;0,06785;1
+no-sirve;pedir no sirve;101;45000;6;84;32,14;0,06232;0
+no-sirve;pedir no sirve;101;50000;0;531;2529;0,06181;6
+no-sirve;pedir no sirve;101;50000;1;287;1306;0,05887;3
+no-sirve;pedir no sirve;101;50000;2;238;1068;0,06059;2
+no-sirve;pedir no sirve;101;50000;3;247;863,3;0,06144;1
+no-sirve;pedir no sirve;101;50000;4;259;546,5;0,06024;1
+no-sirve;pedir no sirve;101;50000;5;238;296,9;0,06577;1
+no-sirve;pedir no sirve;101;50000;6;162;102,9;0,06581;2
+no-sirve;pedir no sirve;101;55000;0;542;2703;0,06102;2
+no-sirve;pedir no sirve;101;55000;1;263;1486;0,06224;1
+no-sirve;pedir no sirve;101;55000;2;251;1246;0,0626;4
+no-sirve;pedir no sirve;101;55000;3;269;1043;0,06197;2
+no-sirve;pedir no sirve;101;55000;4;264;708,6;0,06482;2
+no-sirve;pedir no sirve;101;55000;5;238;469,7;0,06824;3
+no-sirve;pedir no sirve;101;55000;6;245;233;0,06879;1
+no-sirve;pedir no sirve;101;60000;0;495;2879;0,05947;4
+no-sirve;pedir no sirve;101;60000;1;256;1666;0,06449;4
+no-sirve;pedir no sirve;101;60000;2;267;1418;0,06176;1
+no-sirve;pedir no sirve;101;60000;3;269;1218;0,06562;4
+no-sirve;pedir no sirve;101;60000;4;276;888,7;0,06527;1
+no-sirve;pedir no sirve;101;60000;5;259;653,7;0,05963;2
+no-sirve;pedir no sirve;101;60000;6;252;407,4;0,06231;1
+restos-0.5;queda el 50 % en la tierra nueva;101;0;0;343;1000;0,8392;267
+restos-0.5;queda el 50 % en la tierra nueva;101;0;1;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;0;2;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;0;3;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;0;4;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;0;5;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;0;6;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;0;717;643,4;0,8153;631
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;1;234;11,38;0,2792;50
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;2;36;0,6354;0,1053;0
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;3;2;0;0,04253;0
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;4;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;5;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;5000;6;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;0;718;803,1;0,6939;593
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;1;350;78,53;0,1952;34
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;2;356;50,6;0,1292;1
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;3;173;7,704;0,1219;4
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;4;13;0,05856;0,08713;0
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;5;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;10000;6;0;0;;0
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;0;717;952,2;0,6626;596
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;1;357;128;0,2175;35
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;2;358;126,7;0,1784;13
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;3;358;90,93;0,1422;14
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;4;301;30,62;0,1254;2
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;5;79;2,254;0,1133;0
+restos-0.5;queda el 50 % en la tierra nueva;101;15000;6;2;0;0,1879;0
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;0;719;1108;0,7211;622
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;1;359;146,9;0,2419;37
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;2;359;154,1;0,2048;18
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;3;358;166,1;0,1694;13
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;4;358;105;0,1588;3
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;5;354;56,97;0,1295;1
+restos-0.5;queda el 50 % en la tierra nueva;101;20000;6;228;14,16;0,1062;1
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;0;719;1203;0,7045;638
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;1;358;138,9;0,2703;52
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;2;357;182,8;0,2125;21
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;3;358;187,8;0,2148;19
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;4;359;168,4;0,1781;7
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;5;360;134,4;0,1638;11
+restos-0.5;queda el 50 % en la tierra nueva;101;25000;6;356;97,19;0,1447;4
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;0;720;1370;0,6807;610
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;1;358;133,9;0,266;53
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;2;358;196,1;0,2156;17
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;3;359;166,9;0,2427;32
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;4;357;191,1;0,2074;25
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;5;360;189,3;0,1929;11
+restos-0.5;queda el 50 % en la tierra nueva;101;30000;6;359;154,2;0,1813;4
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;0;719;1492;0,7429;645
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;1;359;130;0,2896;71
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;2;354;167,3;0,2606;51
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;3;360;166,7;0,245;35
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;4;356;207,5;0,2169;16
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;5;357;200;0,2111;14
+restos-0.5;queda el 50 % en la tierra nueva;101;35000;6;357;167;0,2116;21
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;0;718;1606;0,7717;641
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;1;355;132,2;0,2637;49
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;2;360;155,5;0,2405;23
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;3;359;158,7;0,2408;31
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;4;358;205,8;0,2277;28
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;5;358;198;0,2244;32
+restos-0.5;queda el 50 % en la tierra nueva;101;40000;6;356;162,5;0,2352;22
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;0;719;1695;0,8045;646
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;1;357;119,4;0,2925;55
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;2;360;162,9;0,229;33
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;3;359;168,6;0,221;26
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;4;360;191,8;0,229;21
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;5;359;187,4;0,2131;22
+restos-0.5;queda el 50 % en la tierra nueva;101;45000;6;358;150,8;0,2544;37
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;0;720;1767;0,8411;670
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;1;359;123,5;0,2652;48
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;2;359;179;0,208;15
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;3;355;166,5;0,2352;35
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;4;359;182,4;0,2404;40
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;5;360;165,7;0,2403;28
+restos-0.5;queda el 50 % en la tierra nueva;101;50000;6;360;156,2;0,2379;40
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;0;717;1814;0,8569;672
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;1;359;114,7;0,2992;64
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;2;357;169,2;0,2407;32
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;3;359;174,5;0,2231;31
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;4;356;186,2;0,2253;26
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;5;359;159,5;0,2361;43
+restos-0.5;queda el 50 % en la tierra nueva;101;55000;6;357;171,5;0,2249;26
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;0;717;1868;0,9155;680
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;1;356;139,7;0,2332;25
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;2;357;179,4;0,2311;27
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;3;359;171;0,2439;30
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;4;357;183,3;0,232;36
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;5;358;145,8;0,235;38
+restos-0.5;queda el 50 % en la tierra nueva;101;60000;6;360;183,5;0,215;29
