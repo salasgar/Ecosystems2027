@@ -1,9 +1,12 @@
 # Hallazgos
 
-Lo que se ha encontrado hasta ahora, en orden. Cada hallazgo lleva la cifra que lo sostiene y
-la ficha donde están los datos y la orden para repetirlo. Todo es con los parámetros por
-defecto (tablero de 128 × 64, luz todo o nada) salvo que se diga otra cosa. Las cifras son
-medias de varias semillas.
+Lo que se ha encontrado hasta ahora, en orden. Cada hallazgo lleva la cifra que lo sostiene y la
+ficha donde están los datos y la orden para repetirlo. Todo es con los parámetros por defecto
+(tablero de 128 × 64, luz todo o nada) salvo que se diga otra cosa. Las cifras son medias de
+varias semillas: 3 en el experimento 1 y en los hallazgos 13 y 14; 6 en los demás de los
+experimentos 2 y 3. Los avisos «en revisión» y las correcciones del 26-12-2026 vienen de una
+auditoría de los datos; las cifras que se han vuelto a calcular salen de
+`herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)).
 
 ## Experimento 1: el coste de moverse
 
@@ -11,16 +14,17 @@ Ficha: [01-coste-de-moverse/EXPERIMENTO.md](01-coste-de-moverse/EXPERIMENTO.md)
 
 1. **Un organismo acaba a menos de una casilla de donde nació.** Desplazamiento neto en vida:
    media 0,78 casillas, mediana 0,47. El 61 % muere en la casilla en que nació.
-2. **Andan mucho para no ir a ningún sitio.** Suman 520 casillas de saltos de media para
-   alejarse 0,78.
+2. **Andan mucho para no ir a ningún sitio.** Suman 520 casillas de saltos de media para alejarse
+   0,78 (medianas: 20,5 y 0,47).
 3. **El tablero está lleno donde hay vida.** Solo el 1 % de los saltos a otra casilla la
-   encuentran libre. Se alejan ocho veces menos de lo que podrían en un tablero vacío.
+   encuentran libre. Se alejan ocho veces menos de lo que les tocaría en un tablero vacío, según
+   una cuenta con su velocidad y lo que viven (no se ha simulado).
 4. **Hay selección en contra de moverse.** La velocidad queda en 0,058; el gen testigo, que
    muta igual y no hace nada, en 0,28.
 5. **Moverse a ciegas perjudica incluso gratis.** Con el salto casi gratis la velocidad sigue
    por debajo del testigo: 0,146 frente a 0,252.
-6. **El coste lo empeora.** Explica la bajada de 0,146 a 0,058. Moverse se lleva el 11 % de
-   la energía que ingresan.
+6. **El coste lo empeora.** Con el coste por defecto queda en 0,058, y con el salto casi gratis,
+   en 0,146 (50 y 25 años de simulación). Moverse se lleva el 11 % de la energía que ingresan.
 7. **La mayoría muere joven y de hambre.** Vida media de 92 días, mediana de 7; el 75 % muere
    de inanición.
 
@@ -28,21 +32,26 @@ Ficha: [01-coste-de-moverse/EXPERIMENTO.md](01-coste-de-moverse/EXPERIMENTO.md)
 
 Ficha: [02-dos-especies/EXPERIMENTO.md](02-dos-especies/EXPERIMENTO.md)
 
-8. **Los errantes se extinguen.** En 60 años pasan del 50 % al 10 %, bajando en las seis
-   semillas. En un tablero de 64 × 32 desaparecen en las seis, entre el año 67 y el 149.
-9. **Es un relevo lento y constante.** Extrapolando, en el tablero por defecto el último
-   errante desaparecería entre el año 190 y el 390 (proyección, no simulado).
+8. **Los errantes pierden terreno, y en el tablero pequeño se extinguen.** En 60 años pasan del 50
+   % al 10 %, bajando en las seis semillas. En un tablero de 64 × 32 desaparecen en las seis,
+   entre el año 67 y el 149.
+9. **Es un relevo lento: más rápido en la primera década y despacio después.** De una década a la
+   siguiente pierden 16, 4, 7, 3, 6 y 3 puntos. Si siguieran al mismo ritmo, en el tablero por
+   defecto el último errante desaparecería entre el año 190 y el 390 (proyección, no simulado).
 10. **La ventaja viene de moverse.** En el control en que nadie se mueve no gana ninguna:
     a los 60 años los errantes son entre el 28 % y el 64 %, media del 51 %.
 11. **Medio tablero se vacía y se repuebla cada año.** Por encima de 45° de latitud, la
     ocupación pasa de menos del 3 % en invierno al 100 % en verano.
 12. **Los que tienen rumbo ganan colonizando esa tierra.** Son el 99,5 % y el 98,3 % de los
-    casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador.
-13. **La ventaja está en unos pocos que llegan lejos, no en el organismo típico.** La mediana
-    del desplazamiento no llega a una casilla en ninguna especie, pero se aleja más de 10
-    casillas el 3,0 % de los que tienen rumbo y el 0,09 % de los errantes.
+    casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador. *En revisión:
+    se apoya en el reparto por latitud; falta el control, la misma competencia sin estaciones.*
+13. **Lo que distingue a los que tienen rumbo son unos pocos que llegan lejos, no el organismo
+    típico.** La mediana del desplazamiento no llega a una casilla en ninguna especie, pero se
+    aleja más de 10 casillas el 3,0 % de los que tienen rumbo y el 0,09 % de los errantes.
 14. **Colonizar tiene un precio.** Los que tienen rumbo viven menos (88 días frente a 115) y
-    mueren más de inanición (76 % frente a 69 %).
+    mueren más de inanición (76 % frente a 69 %). *En revisión: los errantes solos del experimento
+    1 dan casi lo mismo (92 días y 75 %), así que puede deberse al sitio en que vive cada uno y no
+    a colonizar.*
 15. **Ninguna especie evoluciona hacia moverse más.** Las dos acaban con velocidad media de
     0,05 y un 20 % de inmóviles, como en el experimento 1.
 
@@ -50,19 +59,26 @@ Ficha: [02-dos-especies/EXPERIMENTO.md](02-dos-especies/EXPERIMENTO.md)
 
 Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.md)
 
-16. **A la larga ganan los herederos.** En un tablero de 64 × 32 quedan solos en las seis
-    semillas: los errantes desaparecen entre el año 30 y el 117, y los que tienen rumbo,
-    entre el 255 y el 370.
-17. **La ventaja de heredar el rumbo es pequeña.** En el tablero por defecto, a los 60 años
-    hay empate entre los que tienen rumbo (50 %) y los herederos (44 %).
-18. **La fidelidad evoluciona hacia valores altos.** Con solo herederos pasa de 0,50 a 0,64
-    en 200 años, subiendo en las seis semillas; en el tablero pequeño acaba entre 0,64 y
-    0,81.
-19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo.
-20. **Al principio baja.** En los primeros 10 años la fidelidad cae a 0,44 en las seis
-    semillas, y luego se recupera.
-21. **En 60 años el efecto no se ve.** La fidelidad parece un gen sin efecto (media 0,49,
-    reparto plano). Hacen falta siglos.
+16. **A la larga ganan los herederos, en el tablero pequeño.** En 64 × 32 quedan solos en las seis
+    semillas (p = 0,03 si las dos especies con rumbo fueran equivalentes): los errantes
+    desaparecen entre el año 30 y el 117, y los que tienen rumbo, entre el 255 y el 370. En el
+    tablero por defecto no se ha simulado hasta el final.
+17. **A los 60 años, la ventaja de heredar el rumbo no se distingue.** En el tablero por defecto
+    hay un 50 % de organismos con rumbo y un 44 % de herederos: de los dos, los herederos son el
+    47 % (intervalo del 95 %, del 36 % al 58 %).
+18. **La fidelidad evoluciona hacia valores altos.** Con solo herederos pasa de 0,50 a 0,64 en 200
+    años, subiendo en las seis semillas; en el tablero pequeño acaba entre 0,64 y 0,81. Se compara
+    con 0,5, que es lo que daría la teoría sin selección: este experimento no lleva un gen testigo
+    de la fidelidad.
+19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo. *En
+    revisión: en el tablero de 64 × 32 los datos guardados se paran en torno a 0,70 desde el año
+    100; falta alargar la simulación del tablero por defecto.*
+20. **Al principio baja.** En los primeros 10 años la fidelidad cae a 0,44 en las seis semillas, y
+    luego se recupera. *En revisión: solo pasa en este montaje, con solo herederos en el tablero
+    por defecto; en los otros tres el cambio no se distingue de cero.*
+21. **En 60 años, con las tres especies, el efecto no se ve.** La fidelidad no se distingue de la
+    de un gen sin efecto (media 0,49; intervalo del 95 %, de 0,40 a 0,58; reparto plano). Hacen
+    falta siglos.
 22. **Sin estaciones, la fidelidad baja.** En el tablero de 64 × 32, con solo herederos, la
     fidelidad sube en todas las franjas de latitud, también en el ecuador (0,69 de media en el
     año 199). Sin estaciones (inclinación 0) baja a 0,40 en todas. La hace subir el ciclo de
@@ -303,8 +319,9 @@ ecosistema. Sin revisar por Juan Luis.
     especificación decía otra cosa y se ha corregido el texto, no el código. Para probar un
     salto gratis hay que poner un coste ínfimo, como `1e-9`.
 24. **Los experimentos son replicables al número.** Repetir el experimento 2 dio los mismos
-    recuentos año a año en las seis semillas, y la herramienta del repositorio reprodujo las
-    cifras del experimento 1 obtenidas antes con una copia instrumentada del motor.
+    recuentos año a año en las seis semillas (la segunda ejecución no está guardada; desde
+    entonces lo vigila `tests/replicabilidad.test.js`), y la herramienta del repositorio reprodujo
+    las cifras del experimento 1 obtenidas antes con una copia instrumentada del motor.
 
 ## Preguntas abiertas
 
@@ -314,8 +331,9 @@ ecosistema. Sin revisar por Juan Luis.
   estaciones, y por tanto sin tierra que se vacíe, la fidelidad baja (hallazgo 22). Los rumbos
   se miden juntando los dos hemisferios y siempre en marzo; falta mirarlos respecto al polo más
   cercano, por hemisferio y por estación.
-- **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? Hacen falta más
-  de 200 años de simulación.
+- **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? En el tablero de 64 ×
+  32 parece pararse en torno a 0,70 desde el año 100; en el tablero por defecto hacen falta más de
+  200 años de simulación (en revisión).
 - **¿Por qué baja la fidelidad al principio?**
 - **¿Por qué perjudica el salto a ciegas aunque sea gratis?** Lo más probable es que aleje a
   las crías del sitio donde su progenitor ha demostrado que se puede vivir; no está medido.
