@@ -52,7 +52,7 @@ test('perfil: franjas de latitud de norte a sur', () => {
   assert.deepEqual(p[7].slice(0, 3), [0, 0, 2]);
 });
 
-test('CSV: tantas columnas en cada fila como nombres en la cabecera', { todo: 'auditoría (encargo): 27 nombres para 33 columnas' }, async () => {
+test('CSV: tantas columnas en cada fila como nombres en la cabecera', async () => {
   const csv = join(carpeta, 'e.csv');
   const base = new URL('../experimentos/02-dos-especies/parametros.json', import.meta.url).pathname;
   await salidaDe(() => programa(['--parametros', base, 'columnas=16', 'filas=16', '--semillas', '1', '--anios', '0', '--hilos', '1', '--salida', csv]));

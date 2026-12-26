@@ -244,7 +244,7 @@ export async function programa(argumentos) {
 
   if (salida) {
     // CSV para hoja de cálculo en español: «;» y coma decimal. Una fila por semilla y año.
-    const clave = ['errantes', 'conRumbo', 'herederos'];
+    const clave = ['errantes', 'conRumbo', 'herederos', 'porTramos', 'conGiro']; // en el orden de ESPECIES
     const filas = [['semilla', 'anio', 'dia',
       ...clave.map((c) => `n_${c}`), ...clave.map((c) => `vel_${c}`), ...clave.map((c) => `inmoviles_${c}`),
       'senAbs_conRumbo', 'senAbs_herederos', 'cos_conRumbo', 'cos_herederos', 'fidelidad',
