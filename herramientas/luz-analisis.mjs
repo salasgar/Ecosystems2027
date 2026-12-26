@@ -103,6 +103,7 @@ function resumir(j) {
       r[`luz_${q}`] = v[3] / v[0];
     }
     r.ventajaPrimero = r.cria_primero - r.cria_ultimo;
+    r.ventajaNeta = r.ventajaPrimero - (r.muere_primero - r.muere_ultimo); // lo mismo, descontando las muertes
   }
   r.vale = r.vivo && r.generaciones >= GENERACIONES;
   return r;
@@ -253,7 +254,7 @@ di('5. ¿Sale cara a todos la carrera? (luz aprovechada con altura gratis menos 
 di('6. Sin nadie con quien competir en la zona (una casilla por zona)');
 { const [r, i] = carrera('lado1'); linea('carrera por la altura', r, i); }
 di('7. ¿Cría más el primero que el último, a igual número de vecinos, en el mismo mundo, zona y momento?');
-for (const s of ['altura', 'sorteo', 'edad']) { const i = intervalo(de(s, 'ventajaPrimero')); linea(s, si('ventajaPrimero', [s], () => encima(i, 0)), i); }
+for (const s of ['altura', 'sorteo', 'edad']) { const i = intervalo(de(s, 'ventajaPrimero')); linea(s, si('ventajaPrimero', [s], () => encima(i, 0)), i); di(`  (informativo) crías menos muertes, el primero menos el último: ${ver(intervalo(de(s, 'ventajaNeta')))}`); }
 di('8. ¿Acaparar gana dentro de la zona y pierde entre zonas? (selección de la captura, menos la de su testigo)');
 for (const s of ['sorteo', 'sorteo-r16', 'altura']) {
   const resta = (c) => contraste([1, (series.get(s) ?? []).filter((r) => r.vale && Number.isFinite(r[`${c}Captura`])).map((r) => r[`${c}Captura`] - r[`${c}TestigoCaptura`])]);

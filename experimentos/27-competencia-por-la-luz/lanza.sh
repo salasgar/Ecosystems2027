@@ -11,6 +11,9 @@ NODE="${NODE:-node}" # NODE=echo enseña las órdenes sin ejecutarlas
 E=experimentos/27-competencia-por-la-luz
 CRUDOS="${CRUDOS:-/tmp/eco-cola/exp27-crudos}"
 CORTE="${CORTE:-5400}" # segundos: pasados 90 minutos no se empieza otra serie (el tope de la cola son 110)
+# Hora a partir de la cual tampoco se empieza ninguna (la cola tiene que quedar libre el lunes 28 a las 11:00).
+# LIMITE=0 lo quita.
+LIMITE="${LIMITE:-$(date -j -f "%Y-%m-%d %H:%M" "2026-12-28 10:45" +%s)}"
 mkdir -p "$CRUDOS"; : > "$CRUDOS/previstas.txt"
 trap 'echo Cortado; exit 130' INT TERM
 
@@ -60,6 +63,7 @@ serie sorteo-libres     $S 8 3 $SORTEO sigmaLog=0.1
 analiza() { "$NODE" herramientas/luz-analisis.mjs "$CRUDOS" "$E/resultados" > /dev/null || echo "análisis: ERROR"; }
 for s in "${SERIES[@]}"; do
   [ $SECONDS -gt "$CORTE" ] && { echo "Sin tiempo para ${s%% *} y las siguientes"; break; }
+  [ "$LIMITE" -gt 0 ] && [ "$(date +%s)" -gt "$LIMITE" ] && { echo "Pasada la hora límite: no se empieza ${s%% *}"; break; }
   read -r nombre semillas anios ventana resto <<< "$s"
   # shellcheck disable=SC2086
   nice -n 5 "$NODE" herramientas/luz.mjs --parametros "$E/parametros.json" --serie "$nombre" --salida "$CRUDOS" \

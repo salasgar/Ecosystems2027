@@ -69,7 +69,7 @@ El orden es el de [lanza.sh](lanza.sh). Si falta tiempo, falta lo último. «Añ
 - **El mundo sin la regla** no necesita tanda: con `zonasLuz = no`, estos parámetros y los de los 12 archivos de experimentos anteriores dan lo mismo, número a número, que el motor de `origin/main`
   (commit `3cd49dd`; tablero de 48 × 24, 90 días, semillas 1 y 2).
 - **Presupuesto.** Contado por rondas de 6 hilos y con lo que tardaron los pilotos (de 1 a 17 segundos por año, según cuánta gente viva), salen unos 65 minutos. Pasados 90 no se empieza otra
-  serie; el tope es de 110. El informe se rehace tras cada serie y la tanda se puede cortar y seguir.
+  serie, y tampoco después de las 10:45 del lunes 28 (`LIMITE=0` lo quita); el tope es de 110. El informe se rehace tras cada serie y la tanda se puede cortar y seguir.
 
 ## Medidas
 
@@ -135,7 +135,8 @@ al menos 0,2 mayor con las crías al lado. **Dejan luz a los parientes** si adem
 
 **6. Sin competencia no hay carrera** si en `lado1` el gasto en altura queda por debajo de 0,15.
 
-**7. El primero cría más que el último**, a igual número de vecinos, si el intervalo de la diferencia queda por encima de 0. Que reciba más luz está puesto en las reglas: esto comprueba el mecanismo, no es un hallazgo.
+**7. El primero cría más que el último**, a igual número de vecinos, si el intervalo de la diferencia queda por encima de 0. Que reciba más luz está puesto en las reglas: en `sorteo` y `edad`, donde
+ir delante no cuesta, esto comprueba el mecanismo y no es un hallazgo. En `altura` sí se pone algo a prueba, porque el primero es el que más gasta. Al lado se da la misma diferencia descontando las muertes.
 
 **8. Acaparar gana dentro de la zona y pierde entre zonas** si la selección de la captura, menos la de su testigo en el mismo mundo, es positiva dentro y negativa entre zonas, con los intervalos enteros a cada lado de 0.
 
@@ -153,7 +154,9 @@ al menos 0,2 mayor con las crías al lado. **Dejan luz a los parientes** si adem
    organismo y año, y una ventaja minúscula, repetida tantas veces, basta.*
 5. **Sale muy cara:** con altura gratis se aprovecha alrededor del 42 % de la luz; con altura que cuesta, el 10 %.
 6. En `lado1`, sin carrera: gasto por debajo de 0,10.
-7. y 8. Sí en las tres series de cada una; en `altura`, las dos fuerzas mucho más flojas, porque casi no hay zonas con varios.
+7. Sí en `sorteo` y `edad`. En `altura`, **no**: el primero criará lo mismo o menos que el último, porque se gasta en altura lo que tendría para criar; lo que gana es no morir. *(Cambiada el
+   2026-12-26, antes de la tanda: había escrito que sí, y la última prueba de la herramienta, con dos semillas y tres años, dio 6 crías por año del primero y 21 del último, con 8 y 155 muertes.)*
+8. Sí en las tres; en `altura`, las dos fuerzas mucho más flojas, porque casi no hay zonas con varios.
 
 **Qué me haría decir lo contrario.** De «dejan luz a los parientes»: que la diferencia de la 2 fuera la misma con las crías lejos. De «hay carrera»: que en `altura` el gasto se quedara como en `sorteo`.
 
@@ -186,7 +189,7 @@ Buscados el 2026-12-26. Salvo que se diga otra cosa, he leído resúmenes o fich
 
 ```
 node --test tests/luz.test.js
-bash experimentos/27-competencia-por-la-luz/lanza.sh 6     # alrededor de una hora con 6 hilos; deja los datos en /tmp/eco-cola/exp27-crudos
+LIMITE=0 bash experimentos/27-competencia-por-la-luz/lanza.sh 6     # alrededor de una hora con 6 hilos; deja los datos en /tmp/eco-cola/exp27-crudos
 node herramientas/luz-analisis.mjs /tmp/eco-cola/exp27-crudos
 ```
 
