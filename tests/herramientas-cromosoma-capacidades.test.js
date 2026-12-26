@@ -149,7 +149,7 @@ test('medir: quien no vive de nada en ninguna zona no cuenta como un nicho', () 
   cerca(m.sinNicho, 0.5);
 });
 
-test('resumen: el nivel de una zona pesa cada muestra por los organismos que había en ella', { todo: 'auditoría 7: una muestra con 1 organismo pesa como una con la zona llena' }, () => {
+test('resumen: el nivel de una zona pesa cada muestra por los organismos que había en ella', () => {
   const medidas = medidasDelResumen({ caps: ['fotosintesis'], tiposAtaque: 0, haySustancias: true, conArmas: false, zonas: [{ casillas: 100 }] });
   const lista = [[1, 14], [9, 4], [0, NaN]].map(([n, nivel], k) => ({ ...muestra(10 * (k + 1)), zonas: [{ n, nivel: { fotosintesis: nivel } }] }));
   cerca(resumirMuestras(lista, 0, 10, 10, medidas)['zona0.nivel.fotosintesis'], (14 + 9 * 4) / 10);

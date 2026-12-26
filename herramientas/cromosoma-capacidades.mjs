@@ -491,7 +491,8 @@ export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, 
       ['toxicoPorCiclo', del('gastoToxicos'), del('pasos')],
       ...zonas.flatMap((zona, z) => [
         [`zona${z}.ocupacion`, (m) => m.zonas[z].n / zona.casillas],
-        ...caps.map((c) => [`zona${z}.nivel.${c}`, (m) => m.zonas[z].nivel[c]]),
+        // Nivel medio por organismo de la zona, no por muestra: suma de niveles entre organismos.
+        ...caps.map((c) => [`zona${z}.nivel.${c}`, (m) => m.zonas[z].n * m.zonas[z].nivel[c], (m) => m.zonas[z].n]),
       ]),
     ] : []),
   ];
