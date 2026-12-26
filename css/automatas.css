@@ -1,0 +1,32 @@
+/* Página del autómata de presa y depredador. Los colores comunes vienen de estilos.css. */
+#tablero {
+  display: block;
+  width: min(100%, 60vh);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 4px;
+  background: #12161b;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+}
+.estado { margin: 8px 0 0; min-height: 1.4em; text-align: center; font-size: 0.85rem; color: var(--tinta-suave); }
+#grafica { display: block; width: 100%; height: 190px; border-radius: 4px; background: #12161b; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 0.85rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.leyenda i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 2px; }
+.leyenda .presa { background: #3f9fd8; }
+.leyenda .depredador { background: #e76624; }
+#lectura { margin-left: auto; }
+.lateral h2 { margin-top: 18px; }
+.lateral .campo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lateral .campo select, .lateral .campo input { min-width: 0; }
+#s-ejemplo { flex: 1; }
+.reglas { margin: 0 0 8px; padding-left: 1.3em; }
+.reglas li { margin-bottom: 8px; line-height: 1.7; }
+.reglas input { font: inherit; padding: 1px 6px; color: var(--tinta); background: var(--fondo); border: 1px solid var(--borde); border-radius: 6px; }
+.reglas input[type="number"] { width: 3.4em; padding: 1px 4px 1px 6px; }
+.reglas input:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.partida { display: grid; gap: 6px; }
+.partida input { width: 6.5em; }
+.nota { font-size: 0.85rem; color: var(--tinta-suave); }
+.nota.error { color: var(--error); }

@@ -249,7 +249,7 @@ body {
   border-radius: 2px;
 }
 
-.titulo a { color: var(--acento); }
+.titulo a, .panel-parametros .nota a { color: var(--acento); }
 .titulo .estado-experimento { color: var(--aviso); }
 
 .mandos label,

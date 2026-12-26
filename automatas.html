@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Juego de la Vida con depredadores · Ecosystems 2027</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/automatas.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="titulo">
+      <h1>El Juego de la Vida con depredadores</h1>
+      <p>Presas y depredadores con cuatro reglas y nada de azar. <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/20-automatas-presa-depredador/EXPERIMENTO.md">Ficha del experimento 20</a> · <a href="index.html">Volver al simulador</a></p>
+    </div>
+    <dl class="marcador">
+      <div><dt>Paso</dt><dd id="m-paso">0</dd></div>
+      <div><dt>Presas</dt><dd id="m-presas">0</dd></div>
+      <div><dt>Depredadores</dt><dd id="m-depredadores">0</dd></div>
+    </dl>
+  </header>
+
+  <main class="disposicion">
+    <section class="columna-principal">
+      <div class="panel">
+        <canvas id="tablero" aria-label="Tablero del autómata. Se puede dibujar con el ratón o con el dedo."></canvas>
+        <p class="estado" id="estado" role="status"></p>
+        <div class="mandos">
+          <button id="b-marcha" class="principal" type="button">Reproducir</button>
+          <button id="b-paso" type="button">+1 paso</button>
+          <button id="b-reiniciar" type="button" title="Vuelve al tablero de partida">Reiniciar</button>
+          <button id="b-vaciar" type="button" title="Quita todo para dibujar desde cero">Vaciar</button>
+          <label>Ritmo
+            <select id="s-ritmo">
+              <option value="4">4 pasos/s</option>
+              <option value="15" selected>15 pasos/s</option>
+              <option value="60">60 pasos/s</option>
+              <option value="600">600 pasos/s</option>
+            </select>
+          </label>
+          <label>Dibujar
+            <select id="s-pincel">
+              <option value="presa">Presas</option>
+              <option value="depredador">Depredadores</option>
+              <option value="borrar">Borrar</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Las dos poblaciones</h2>
+        <p class="leyenda"><span><i class="presa"></i>Presas</span><span><i class="depredador"></i>Depredadores</span><span id="lectura"></span></p>
+        <canvas id="grafica" aria-label="Porcentaje del tablero ocupado por presas y por depredadores en los últimos 600 pasos"></canvas>
+      </div>
+    </section>
+
+    <aside class="panel lateral">
+      <label class="campo">Ejemplo <select id="s-ejemplo"></select></label>
+      <p class="nota" id="ejemplo-texto"></p>
+      <h2>Las reglas</h2>
+      <ol class="reglas">
+        <li>En una casilla vacía nace una presa si tiene <input id="i-nace" size="8" inputmode="numeric" aria-label="Números de presas vecinas con los que nace una presa"> presas vecinas.</li>
+        <li>Una presa con <input id="i-a" type="number" min="0" max="8" aria-label="Depredadores vecinos con los que una presa es comida"> depredadores vecinos o más es comida, y en su casilla sale un depredador. Si no la comen, sigue viva con <input id="i-vive" size="8" inputmode="numeric" aria-label="Números de presas vecinas con los que una presa sobrevive"> presas vecinas.</li>
+        <li>Un depredador con <input id="i-b" type="number" min="1" max="8" aria-label="Presas vecinas que necesita un depredador para comer"> presas vecinas o más come y sigue vivo.</li>
+        <li>Si no come, aguanta <input id="i-h" type="number" min="0" max="6" aria-label="Pasos que aguanta un depredador sin comer"> pasos y muere.</li>
+      </ol>
+      <p class="nota">Las vecinas son las 8 casillas de alrededor. En la primera y la segunda, cada cifra es un número que vale: 23 quiere decir «2 o 3». Con 0 depredadores en la segunda, nadie es comido y no se siembran depredadores.</p>
+      <p class="nota error" id="error" role="alert" hidden></p>
+      <h2>El tablero de partida</h2>
+      <div class="partida">
+        <label class="campo">Semilla <input id="i-semilla" type="number" min="0" step="1"></label>
+        <label class="campo">Presas (%) <input id="i-presas" type="number" min="0" max="100"></label>
+        <label class="campo">Depredadores (%) <input id="i-depredadores" type="number" min="0" max="100"></label>
+        <label class="campo">Lado <select id="s-lado"><option>64</option><option>128</option><option>256</option></select></label>
+      </div>
+      <p><button id="b-otra" type="button">Otra sopa al azar</button> <button id="b-enlace" type="button">Copiar enlace</button></p>
+    </aside>
+  </main>
+  <script type="module" src="js/automatas/pagina.js"></script>
+</body>
+</html>

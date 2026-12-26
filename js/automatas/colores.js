@@ -1,7 +1,8 @@
 // Los colores del autómata, iguales en la página y en las imágenes de la ficha.
 import { DEPREDADOR, PRESA, VACIA } from './regla.js';
 
-export const COLORES = { vacia: [18, 22, 27], presa: [88, 180, 130], depredador: [226, 96, 58] };
+// Azul y naranja, y no verde y rojo, para que los distinga quien no ve bien el rojo y el verde.
+export const COLORES = { vacia: [18, 22, 27], presa: [63, 159, 216], depredador: [231, 102, 36] };
 
 /** [r, g, b] de una casilla: el depredador se apaga con cada paso que pasa sin comer. */
 export function colorDe(casilla) {
