@@ -161,7 +161,8 @@ Muertes de los años 21 a 30, tres semillas: 121 361 errantes y 609 491 con rumb
    días de media frente a 115) y mueren más de inanición (76 % frente a 69 %). Crían mucho en
    terreno que no aguanta el invierno. *En revisión (auditoría del 26-12-2026): los errantes solos
    del experimento 1 dan casi lo mismo (92 días y 75 %), así que la diferencia puede venir del
-   sitio en que vive cada especie.*
+   sitio en que vive cada especie. Falta medir a cada una sola en el mismo tablero (tanda
+   `comprobaciones-1-a-6`).*
 8. **Ninguna de las dos especies evoluciona hacia moverse más.** Las dos acaban con la misma
    velocidad, baja, y la misma proporción de inmóviles que en el experimento 1.
 9. **No hay rumbos mejores que otros entre los supervivientes.** Apuntan por igual en todas

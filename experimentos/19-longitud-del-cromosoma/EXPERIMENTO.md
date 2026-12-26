@@ -170,11 +170,13 @@ Dos explicaciones, ninguna comprobada del todo:
 - **Tóxicos: más corto, no más largo.** Las resistencias apenas aparecen (las tienen el 16 % y el
   5 %, con un nivel medio de 0,2 a 0,3). Aguantan el tóxico con una fotosíntesis casi entera
   (12,9), y puede que les sobre poca energía para letras; no está comprobado, y con nutrientes
-  también sale más corto. Al final la longitud ya casi no se mueve (deriva 0,1 ± 0,9).
+  también sale más corto. Lo que acorta es que los tóxicos cuesten, no que haya dos capacidades
+  más en el código: con `costeToxico=0` la simulación sale idéntica a la base (comprobado con las
+  semillas 1, 250 días, y 101, 2 años, en la revisión y en `comprobaciones-16-19`). Al final la
+  longitud ya casi no se mueve (deriva 0,1 ± 0,9).
 - **Nutrientes:** apenas se usan (los absorbe el 3 % y el 10 %). La longitud sale 11 letras menor
-  que en la base (10,3 [3,5; 17,2]) y no sabemos por qué. Puede ser cosa de añadir dos capacidades
-  al código, y entonces contaría también en los tóxicos: entre tóxicos y nutrientes hay 7,2 letras
-  [−0,1; 14,5] (en los años 30 a 40, 9,5 [2,0; 16,9]).
+  que en la base (10,3 [3,5; 17,2]) y no sabemos por qué. Entre tóxicos y nutrientes hay 7,2
+  letras [−0,1; 14,5] (en los años 30 a 40, 9,5 [2,0; 16,9]).
 - **Doble de luz:** igual que la base. La luz de más no se gasta en letras, sino en dejar caer la fotosíntesis
   a 6,6.
 - **Poca mortalidad:** 43 letras, pero en 40 años hay 595 generaciones y no 1 611. En la misma
@@ -236,7 +238,8 @@ medio 9,6).
   más. *En revisión: que la longitud de partida deje huella no está demostrado. Las series de 40 y
   80 letras coinciden en los años 50 a 60 (diferencia, 0,6 [−12,8; 14,0]) y se separan después
   (11,9 [0,7; 23,1] en los años 110 a 120); la de 20 sigue más corta que la de 40, pero la
-  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]).*
+  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]). Falta repetir las tres con 12
+  semillas nuevas (tanda `comprobaciones-16-19`).*
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** A los
   40 años, 43, 32 y 23 letras con gastos de 0, 0,01 y 0,02. No son cifras de equilibrio: con gasto
   seguían bajando.
@@ -252,8 +255,10 @@ medio 9,6).
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una
   fotosíntesis de casi 13, y puede que quede poca energía para letras; no está comprobado. *En
   revisión: con dos nutrientes, que apenas se usan, también sale más corto (51; diferencia en los
-  años 20 a 40, 10,3 [3,5; 17,2]), así que parte del efecto puede venir de añadir dos capacidades
-  al código. Falta el control con un tóxico que no cueste.*
+  años 20 a 40, 10,3 [3,5; 17,2]), y no se sabe por qué. Tener dos capacidades más en el código no
+  acorta nada por sí solo: con tóxicos que no cuestan, la simulación sale idéntica a la base.
+  Falta repetirlo con semillas nuevas y ver si basta un gasto parecido que nadie pueda resistir
+  (tanda `comprobaciones-16-19`).*
 
 ## Notas y límites
 

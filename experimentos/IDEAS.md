@@ -53,7 +53,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
-**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21). Sin estaciones, la fidelidad al rumbo baja en vez de subir (hallazgo 22).
+**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja que tarda siglos en verse, comprobada solo en el tablero pequeño (hallazgos 16-21). Sin estaciones, la fidelidad al rumbo baja en vez de subir (hallazgo 22).
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 

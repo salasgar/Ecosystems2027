@@ -5,8 +5,11 @@ ficha donde están los datos y la orden para repetirlo. Todo es con los parámet
 (tablero de 128 × 64, luz todo o nada) salvo que se diga otra cosa. Las cifras son medias de
 varias semillas: 3 en el experimento 1 y en los hallazgos 13 y 14; 6 en los demás de los
 experimentos 2 y 3. Los avisos «en revisión» y las correcciones del 26-12-2026 vienen de una
-auditoría de los datos; las cifras que se han vuelto a calcular salen de
-`herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)). De la
+auditoría de los datos; la mayoría de las cifras que se han vuelto a calcular salen de
+`herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)), y las
+demás, de los guiones de los auditores: los intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y
+los ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el 19. Las tandas `comprobaciones-…`
+son las simulaciones, en marcha el 26-12-2026, que tienen que resolver los avisos. De la
 característica 12 (callejones evolutivos) no hay hallazgos numerados: está en el artículo
 [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html).
 
@@ -53,7 +56,8 @@ Ficha: [02-dos-especies/EXPERIMENTO.md](02-dos-especies/EXPERIMENTO.md)
 14. **Colonizar tiene un precio.** Los que tienen rumbo viven menos (88 días frente a 115) y
     mueren más de inanición (76 % frente a 69 %). *En revisión: los errantes solos del experimento
     1 dan casi lo mismo (92 días y 75 %), así que puede deberse al sitio en que vive cada uno y no
-    a colonizar.*
+    a colonizar. Falta medir a cada especie sola en el mismo tablero (tanda
+    `comprobaciones-1-a-6`).*
 15. **Ninguna especie evoluciona hacia moverse más.** Las dos acaban con velocidad media de
     0,05 y un 20 % de inmóviles, como en el experimento 1.
 
@@ -73,11 +77,15 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
     con 0,5, que es lo que daría la teoría sin selección: este experimento no lleva un gen testigo
     de la fidelidad.
 19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo. *En
-    revisión: en el tablero de 64 × 32 los datos guardados se paran en torno a 0,70 desde el año
-    100; falta alargar la simulación del tablero por defecto.*
+    revisión: en el tablero de 64 × 32 los datos guardados parecen pararse en torno a 0,70 desde
+    el año 100, aunque no descartan que siga subiendo despacio. Falta ver si allí baja cuando
+    empieza cerca de 1 (tanda `comprobaciones-1-a-6`) y alargar la simulación del tablero por
+    defecto, que no está previsto.*
 20. **Al principio baja.** En los primeros 10 años la fidelidad cae a 0,44 en las seis semillas, y
-    luego se recupera. *En revisión: solo pasa en este montaje, con solo herederos en el tablero
-    por defecto; en los otros tres el cambio no se distingue de cero.*
+    luego se recupera. *En revisión: solo se ha visto en este montaje, con solo herederos en el
+    tablero por defecto; en los otros tres no se puede decir, porque sus intervalos incluyen tanto
+    el cero como una bajada parecida. Falta repetirlo con 12 semillas nuevas (tanda
+    `comprobaciones-1-a-6`).*
 21. **En 60 años, con las tres especies, el efecto no se ve.** La fidelidad no se distingue de la
     de un gen sin efecto (media 0,49; intervalo del 95 %, de 0,40 a 0,58; reparto plano). Hacen
     falta siglos.
@@ -96,8 +104,9 @@ cada uno. Van numerados aparte (4.1, 4.2…). Las cifras son medianas de las par
 - **4.1. En los cinco puntos simulados a 50 años, los carnívoros no evitan ninguna extinción** (0
   de 160 parejas). La hipótesis era que un ecosistema con carnívoros es más estable. Pero casi no
   había qué evitar: en cuatro puntos los herbívoros no se extinguen nunca sin carnívoros, y en el
-  quinto se extinguen siempre, con ellos y sin ellos. Así que la hipótesis no ha llegado a ponerse
-  a prueba. En la calibración, más corta, hay una excepción entre las 264 parejas con datos
+  quinto se extinguen siempre, con ellos y sin ellos. Así que no se ha podido ver si evitan
+  extinciones; en el único punto de los cinco en que hay diferencia, va en contra de la hipótesis
+  (4.2). En la calibración, más corta, hay una excepción entre las 264 parejas con datos
   guardados: con luz 1,2 y la semilla 111, los herbívoros se extinguen el día 40 sin carnívoros y
   con ellos queda uno a los diez años.
 - **4.2. Con día y noche y luz 3,6, los carnívoros acaban con los herbívoros.** Se extinguen en
@@ -306,19 +315,24 @@ organismo ganaría energía sin cazar.
   solo caben dos nichos, «todas» o «ninguna». La idea se apoya en otras cifras, miradas después de
   ver los datos: con 75 letras, la resistencia cambia de unas zonas a otras 2,3 ± 0,9 y 2,5 ± 0,7
   puntos si el tablero es desigual y 0,00 ± 0,04 y −0,05 ± 0,13 si es igual, y hay más clases de
-  organismos (2,30 frente a 1,36), aunque en el tablero igual tampoco hay una sola.*
+  organismos (2,30 frente a 1,36), aunque en el tablero igual tampoco hay una sola. Falta medir
+  con otras tablas de código cuánto se especializan las zonas (tanda `comprobaciones-8`); el
+  tablero igual solo puede decir cuánto ruido tiene esa medida.*
 - **8.21. La falta de sitio en el cromosoma no la favorece: es al revés.** El número efectivo de
   nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300. Con 34 letras nadie sale de la
   zona sin tóxicos en 100 años. *En revisión: con 75, 102 y 150 letras no se distingue. Y no se
   sabe si es por el sitio, porque en un cromosoma corto cuesta más encontrar un código nuevo o
-  porque 100 años son pocos.*
+  porque 100 años son pocos. Falta repetirlo con tablas en que los códigos sean más corrientes
+  (tanda `comprobaciones-8`); más años no se han previsto.*
 - **8.22. Hay especialistas aunque quepa todo.** Con 300 letras, entre los años 50 y 100, solo el
   23 ± 8 % lleva las dos resistencias, y esa parte ha ido creciendo (3, 9, 20 y 25 % en los cuatro
   cuartos de siglo). Lo más probable es que en cada zona se pierda por mutación la que no sirve;
   no está medido.
 - **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo:** en 2 semillas
   de 6 con 300 letras. Con 150 o menos no pasa del 5 % de media. *En revisión: dos de seis es poco
-  (intervalo del 95 %, del 4 % al 78 %), y son 100 años.*
+  (intervalo del 95 %, del 4 % al 78 %), y son 100 años. Falta ver si con otras tablas de código
+  se puebla también con 75 o 150 letras (tanda `comprobaciones-8`); con 300 harían falta más
+  semillas, que no están previstas.*
 - **8.24. La depredación puede deshacer la diversidad.** Con ataque, en 8 de las 24 simulaciones
   en que se puebla alguna zona con un tóxico se vacía después al menos una (13 de 47 zonas), casi
   siempre tras una época de mucha depredación, y a veces se repuebla; sin ataque, en ninguna de 12
@@ -327,19 +341,25 @@ organismo ganaría energía sin cazar.
 - **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
   Mirado después de ver los datos.
 
-**Varios tipos de ataque, cada uno con su defensa** (hallazgos sin revisar por Juan Luis). De 1 a 4 tipos, con
-cromosomas de 150 y de 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los años 50
-a 100. *Arma*: un ataque que supera la defensa de al menos el 10 % de la población.
+**Varios tipos de ataque, cada uno con su defensa** (hallazgos sin revisar por Juan Luis). De 1 a
+4 tipos, con cromosomas de 150 y de 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas
+(con cuatro tipos quedan 5 y 4); medias de los años 50 a 100. Una sola tabla de código. *Arma*: un
+ataque que supera la defensa de al menos el 10 % de la población.
 
-- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con un tipo
-  al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Todos siguen viviendo de la luz.
+- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con
+  un tipo al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Todos siguen viviendo de la
+  luz. *En revisión: esas cifras son medias de los cocientes de cada muestra y están rebajadas,
+  como lo estaban las de la segunda parte. Con lo que hay guardado, una muestra de cada 20, solo
+  se puede estimar el cociente de los totales: del 6-7 % con un tipo a cerca del 46 % con cuatro y
+  150 letras, y del 36 % con 300. Para tener la cifra buena hay que repetir las series guardando
+  los totales; no está previsto.*
 - **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con armas distintas
   en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio pedía más de la mitad.
 - **8.28. Se llevan todas las defensas, pero flojas.** Con cuatro tipos, del 71 % al 84 % tienen el código de
   las cuatro, pero su nivel medio baja de 11 a 5 y 6 sobre 14.
 - **8.29. No es solo por falta de sitio.** Con 300 letras cabe todo y las defensas también se aflojan.
-- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18: 1 de las 10
-  simulaciones con cuatro tipos que superan el arranque.
+- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18: 1 de las
+  10 simulaciones con cuatro tipos que superan el arranque. Un solo caso no da una frecuencia.
 
 ## Experimento 17: rutas metabólicas al azar
 
@@ -392,7 +412,8 @@ Entre corchetes, el intervalo del 95 %. Sin revisar por Juan Luis.
   más. *En revisión: que la longitud de partida deje huella no está demostrado. Las series de 40 y
   80 letras coinciden en los años 50 a 60 (diferencia, 0,6 [−12,8; 14,0]) y se separan después
   (11,9 [0,7; 23,1] en los años 110 a 120); la de 20 sigue más corta que la de 40, pero la
-  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]).*
+  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]). Falta repetir las tres con 12
+  semillas nuevas (tanda `comprobaciones-16-19`).*
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** A los
   40 años, 43, 32 y 23 letras con gastos de 0, 0,01 y 0,02. No son cifras de equilibrio: con gasto
   seguían bajando.
@@ -408,8 +429,10 @@ Entre corchetes, el intervalo del 95 %. Sin revisar por Juan Luis.
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una
   fotosíntesis de casi 13, y puede que quede poca energía para letras; no está comprobado. *En
   revisión: con dos nutrientes, que apenas se usan, también sale más corto (51; diferencia en los
-  años 20 a 40, 10,3 [3,5; 17,2]), así que parte del efecto puede venir de añadir dos capacidades
-  al código. Falta el control con un tóxico que no cueste.*
+  años 20 a 40, 10,3 [3,5; 17,2]), y no se sabe por qué. Tener dos capacidades más en el código no
+  acorta nada por sí solo: con tóxicos que no cuestan, la simulación sale idéntica a la base.
+  Falta repetirlo con semillas nuevas y ver si basta un gasto parecido que nadie pueda resistir
+  (tanda `comprobaciones-16-19`).*
 
 ## Sobre el propio simulador
 
