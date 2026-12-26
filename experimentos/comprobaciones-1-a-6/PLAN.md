@@ -166,7 +166,8 @@ parte (cuenta aproximada, con 3 o 4 generaciones al año).
 el intervalo queda por debajo de 0,85; a «se queda arriba» si queda por encima de 0,9; si no, *no concluyente*.
 Si además en la décima más alta hay más del 10 % de los organismos (intervalo entero), se añade que lo más
 frecuente es la fidelidad más alta: la media sería intermedia porque la mutación la aparta de 1, no porque
-haya un óptimo intermedio. **Las dos juntas:** *un solo punto de llegada* si la diferencia cabe entre −0,1 y
+haya un óptimo intermedio. Y si el cambio entre los años 81-100 y 131-150 se distingue de 0, no se dice «se detiene», sino
+«a los 150 años va por… y aún cambia». **Las dos juntas:** *un solo punto de llegada* si la diferencia cabe entre −0,1 y
 0,1; *a los 150 años no se han juntado* si supera 0,1; si no, *no concluyente*. En el tablero por defecto,
 nada de esto se comprueba.
 

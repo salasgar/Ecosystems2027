@@ -203,12 +203,12 @@ seguro('Hallazgo 19: dónde se detiene la fidelidad (64 × 32)', () => {
     const t = conDatos(serie, S).map((s) => especies(serie, s));
     const tramo = (a, b, g) => t.map((x) => media(x.filter((y) => y.anio > a && y.anio <= b).map(g)));
     const fin = tramo(130, 150, (y) => y.fidelidad), antes = tramo(80, 100, (y) => y.fidelidad);
-    r[serie] = { fin, m: una(fin), alto: una(tramo(130, 150, (y) => y.deciles[9])) };
-    di(`  ${serie}: años 131-150, ${ic(r[serie].m)}; cambio por siglo desde los años 81-100, ${ic(una(fin.map((x, i) => (x - antes[i]) * 2)))}`);
+    r[serie] = { fin, m: una(fin), ritmo: una(fin.map((x, i) => (x - antes[i]) * 2)), alto: una(tramo(130, 150, (y) => y.deciles[9])) };
+    di(`  ${serie}: años 131-150, ${ic(r[serie].m)}; cambio por siglo desde los años 81-100, ${ic(r[serie].ritmo)}`);
     di(`    reparto por décimas, de menor a mayor (%): ${rango(0, 9).map((k) => f(100 * media(tramo(130, 150, (y) => y.deciles[k])))).join(' · ')}; en la más alta, ${ic(una(tramo(130, 150, (y) => 100 * y.deciles[9])))}`);
   }
   const a = r[A], b = r[B];
-  if (a) veredicto(ok[A], `desde arriba: ${a.m.b < 0.85 ? 'HAY QUE CAMBIAR LA FRASE: la media no se queda cerca de 1, baja hasta un valor intermedio' : a.m.a > 0.9 ? 'HAY QUE CAMBIAR LA FRASE: empezando arriba se queda arriba' : 'no concluyente'}${a.m.b < 0.85 && a.alto.a > 0.1 ? '; pero lo más frecuente sigue siendo la fidelidad más alta' : ''}`);
+  if (a) veredicto(ok[A], `desde arriba: ${a.m.b < 0.85 ? 'HAY QUE CAMBIAR LA FRASE: la media no se queda cerca de 1, baja hasta un valor intermedio' : a.m.a > 0.9 ? 'HAY QUE CAMBIAR LA FRASE: empezando arriba se queda arriba' : 'no concluyente'}${a.m.b < 0.85 && a.alto.a > 0.1 ? '; pero lo más frecuente sigue siendo la fidelidad más alta' : ''}${a.ritmo.a > 0 || a.ritmo.b < 0 ? '; y a los 150 años aún cambiaba: no decir «se detiene»' : ''}`);
   if (a && b) { const d = dos(a.fin, b.fin); di(`  desde arriba − desde abajo: ${ic(d)}`);
     veredicto(ok[A] && ok[B], d.a > -0.1 && d.b < 0.1 ? 'las dos se juntan: hay un solo punto de llegada' : d.a > 0.1 ? 'a los 150 años no se han juntado: el punto de llegada queda entre las dos' : 'no concluyente sobre si se juntan'); }
 });
