@@ -1,7 +1,7 @@
 # Experimento 8: cromosoma circular
 
 **Característica:** 5, orden a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)). La segunda
-parte, la 1, biodiversidad.
+parte y la tercera, la 1, biodiversidad.
 
 **Estado (2026-12-25): hecho. Motor, tests, herramientas, interfaz y resultados (ver «Resultados» y
 «Hallazgos»).** Con el cromosoma apagado, que es como está por defecto, los experimentos
@@ -10,6 +10,10 @@ anteriores dan lo mismo, número a número. Está en `main` desde el 2026-12-25.
 **La [segunda parte](#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma)** (ataque,
 defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en `main` desde el
 2026-12-25, con su propia entrada en el selector de la app.
+
+**La [tercera parte](#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes)** (tóxicos en unas
+zonas del tablero y no en otras) está hecha y en `main` desde el 2026-12-26, también con entrada propia.
+Faltan las corridas largas con nutrientes.
 
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
@@ -25,7 +29,8 @@ La idea es de la nota «Código genético multifunción»
 > la clonación artificial y seguirán siendo objeto de mutación.
 
 La primera parte es la versión más sencilla, acordada con Juan Luis el 2026-12-25: una sola
-capacidad útil. La segunda añade cuatro capacidades más. Lo demás que trae la nota está en «Lo que
+capacidad útil. La segunda añade cuatro capacidades más, y la tercera, tóxicos y
+nutrientes. Lo demás que trae la nota está en «Lo que
 queda para después».
 
 ## Preguntas
@@ -917,11 +922,74 @@ Pedida por Juan Luis el 2026-12-26, para que los cazadores no se coman a su prop
 - **Al arrancar casi siempre queda un solo fundador**, así que el umbral de toda la población sale
   del de ese organismo: con el rango de 0 a 33, puede tocar uno tan alto que casi nadie ataque a
   nadie durante mucho tiempo.
-- **Sin corridas sistemáticas todavía.** Solo hay una prueba previa con dos semillas, sobre los
-  parámetros de Juan Luis del 2026-12-26 (75 letras, luz 4 u 8), que no se guardó: apuntaba a más
-  depredación con el umbral, y a que la selección lo baja cuando se hereda. En otra prueba suelta,
-  con luz 20 y un tablero de 64 × 32, subió de unos 4 a unos 8. No es un hallazgo.
 - Tests: `tests/cromosoma-parentesco.test.js` (8).
+
+#### Corridas del umbral de parentesco
+
+Pregunta: con el umbral, ¿hay más depredación y más biodiversidad que sin él?
+
+Dos configuraciones de Juan Luis del 2026-12-26, en un tablero de 64 × 32 (la suya es de
+264 × 132): cromosoma de 75 letras, mutación de 0,005 por letra y arranque de 125, con
+
+- **luz 4 y mortalidad 3,5 · 10⁻⁵** (la primera), o
+- **luz 8 y mortalidad 0,00235** (la segunda).
+
+En cada una, tres casos: **sin** umbral; umbral **fijo** de 5 para todos; y umbral **heredable**, de
+2 a 8 al empezar y con σ 0,5. Seis semillas, 20 años.
+
+```
+P=experimentos/08-cromosoma-circular/capacidades/parametros.json
+R=experimentos/08-cromosoma-circular/resultados
+COMUN="--parametros $P --hilos 3 --semillas 1,2,3,4,5,6 --anios 20"
+L4="longitudCromosoma=75 mutacionLetra=0.005 ganancia=4 mortalidad=3.5e-5"
+L8="longitudCromosoma=75 mutacionLetra=0.005 ganancia=8 mortalidad=0.00235"
+FIJO="parentesco=si umbralParentescoInicialMin=5 umbralParentescoInicialMax=5 sigmaUmbralParentesco=0"
+HERED="parentesco=si umbralParentescoInicialMin=2 umbralParentescoInicialMax=8"
+node herramientas/cromosoma-capacidades.mjs $COMUN --salida $R/parentesco-l8-sin.csv $L8 > $R/parentesco-l8-sin.txt
+```
+
+y lo mismo con `$L8 $FIJO`, `$L8 $HERED`, `$L4`, `$L4 $FIJO` y `$L4 $HERED` (en `bash`, no en `zsh`).
+
+**Fijado antes de mirar los resultados.** Se comparan las medias de los años 10 a 20 de cada semilla.
+Depredación: parte de las muertes que son por depredación, parte de la energía que viene de presas y
+parte de cazadores. Biodiversidad: número efectivo de tipos y distancia genética media. Se dirá que el
+umbral aumenta algo si la diferencia de medias con el caso sin umbral pasa del doble de su error
+típico; entre una y dos veces, que apunta a ello; por debajo, que no se ve diferencia. Son 20
+comparaciones: alguna puede pasar del doble por azar, así que cuenta más lo que salga igual en las dos
+configuraciones o en los dos tipos de umbral.
+
+**Resultado (sin revisar por Juan Luis).** El umbral no aumenta de forma general ni la depredación ni
+la biodiversidad. Medias de las seis semillas ± error típico, y entre corchetes la diferencia con «sin»
+dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| **Luz 8** · muertes por depredación | 4,2 ± 0,3 % | 5,5 ± 0,4 % [+2,8] | 10,1 ± 5,5 % [+1,1] |
+| energía de presas | 1,08 ± 0,07 % | 1,40 ± 0,06 % [+3,5] | 2,8 ± 1,6 % [+1,1] |
+| cazadores | 0,56 ± 0,02 % | 0,55 ± 0,05 % [−0,1] | 0,65 ± 0,09 % [+1,0] |
+| n.º efectivo de tipos | 2,33 ± 0,05 | 2,46 ± 0,07 [+1,6] | 2,26 ± 0,04 [−1,0] |
+| distancia genética | 25,9 ± 1,7 % | 25,4 ± 1,4 % [−0,2] | 24,6 ± 1,7 % [−0,6] |
+| **Luz 4** · muertes por depredación | 12,3 ± 8,3 % | 21 ± 15 % [+0,5] | 7,3 ± 1,7 % [−0,6] |
+| energía de presas | 0,8 ± 0,7 % | 2,8 ± 2,7 % [+0,7] | 0,3 ± 0,1 % [−0,7] |
+| cazadores | 0,50 ± 0,28 % | 0,47 ± 0,31 % [−0,1] | 0,37 ± 0,12 % [−0,4] |
+| n.º efectivo de tipos | 2,04 ± 0,04 | 1,77 ± 0,09 [−2,7] | 1,86 ± 0,08 [−2,0] |
+| distancia genética | 26,5 ± 1,7 % | 24,0 ± 0,9 % [−1,4] | 25,3 ± 1,4 % [−0,6] |
+
+- **Depredación:** solo aumenta, según el criterio, con luz 8 y umbral fijo, y poco: del 4,2 % al 5,5 %
+  de las muertes. No se repite con luz 4. Lo que apunta el heredable con luz 8 se debe a una sola
+  semilla (la 5, con el 38 %); las otras cinco están entre el 3 y el 5,5 %, como sin umbral.
+- **Biodiversidad:** no aumenta en ningún caso. Con luz 4 hay menos tipos efectivos: baja con el umbral
+  fijo y apunta a bajar con el heredable (1,99 veces). Con luz 8 y umbral fijo apunta a subir.
+- **Las etapas de mucha depredación dependen de la semilla.** Con más del 35 % de las muertes hay una
+  semilla de seis en tres casos: luz 4 sin umbral (la 2, 54 %), luz 4 con umbral fijo (la 6, 96 %) y luz 8
+  heredable (la 5, 38 %). Aparecen con umbral y sin él; seis semillas no bastan para saber si el umbral
+  cambia su frecuencia.
+- **El umbral sí actúa:** descarta por parentesco entre el 27 y el 36 % de los encuentros
+  de un organismo con ataque con un vecino (muchos de los demás tampoco acaban en caza, por la defensa). El heredable, que empieza
+  entre 2 y 8, queda de media en 6,2 ± 0,3 con luz 8 y en 4,9 ± 0,5 con luz 4.
+- **Límites:** seis semillas, 20 años y un tablero 17 veces menor que el de Juan Luis (264 × 132). En el
+  suyo caben más grupos a la vez y las etapas de depredación podrían ser más frecuentes o durar más. No
+  se ha medido cuánto duran las poblaciones pequeñas de cazadores, que era la pregunta de partida.
 
 
 ## Tercera parte: un biotopo que no es igual en todas partes
