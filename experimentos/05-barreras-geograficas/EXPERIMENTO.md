@@ -1,7 +1,8 @@
 # Experimento 5: barreras geográficas
 
-**Estado (2026-12-25): diseñado, sin correr.** Las cifras de «Piloto» son de una sola semilla y dos años: sirven para
-elegir tamaños y duraciones, no como resultado.
+**Estado (2026-12-26): primera tanda corrida y analizada (ver «Resultados de la primera tanda» y «Hallazgos»); la
+segunda, preparada y sin correr.** Las cifras de «Piloto» son de una sola semilla y dos años: sirven para elegir tamaños y
+duraciones, no como resultado.
 
 La pregunta es de Juan Luis (nota del 2026-12-09, `notas/Barreras geográficas/`):
 
@@ -60,7 +61,7 @@ de la entropía de Shannon. Vale 1 si todos son de la misma clase y k si hay k c
 | **Estrategias en el tablero** (principal de la pregunta 1) | número efectivo con todos los organismos juntos, media de los últimos 10 años |
 | Estrategias por región | lo mismo dentro de cada región, promediado. Si el tablero gana y la región pierde, la convivencia viene de que cada región se queda con lo suyo |
 | **Duración de cada tipo** | año en que planta, cazador, acorazado y mixto (los tipos de `herramientas/capacidades.mjs`) bajan del 0,1 % de la población y no vuelven a superarlo |
-| Extinciones de la población | en el experimento 6 no hubo ninguna en 52 ejecuciones; se anota si la hay |
+| Extinciones de la población | en el experimento 6 no hubo ninguna en 130 ejecuciones con luz fija (la base sin día ni noche, en `main`; las 52 que se citaban aquí eran de la base anterior); se anota si la hay |
 | Muertes por depredación, por organismo y año | si las barreras acortan o alargan la llegada de la «paz armada» |
 
 **Deriva.** Para cada testigo (velocidad, y los logaritmos de capacidad, umbral y reserva), la *separación entre regiones*:
@@ -93,6 +94,13 @@ p = 0,03). Son 8 comparaciones por medida: lo que salga en una sola disposición
 **Cuáles son las más interesantes** (regla fijada de antemano): la disposición que más se aleja del control en estrategias
 en el tablero, la que más se aleja en separación de los testigos y, si es la misma, la segunda en separación.
 
+**Aplicada a la primera tanda (2026-12-26): salen regiones de 8 con hueco del 8 % (`r08-h08`) y regiones de 16 con hueco
+del 4 % (`r16-h04`).** La `r08-h08` es la que más se aleja en las dos medidas (+0,30 estrategias en el tablero y +0,30 de
+separación de los testigos en el año 40), así que entra la segunda en separación: `r16-h04`, con +0,2326, casi empatada
+con `r08-h16`, +0,2318 (la diferencia es cien veces menor que el intervalo). La regla da `r16-h04`, que además es de otro
+tamaño de región. En 228 × 164 la cuadrícula de 8 tiene 609 regiones y 699 huecos (el mínimo para unirlas son 608): como
+en la primera tanda, casi en el mínimo. La de 16 tiene 140 regiones y 169 huecos. Mapas en `barreras-tanda-2/`.
+
 ## Cómo repetirlo
 
 ```
@@ -114,7 +122,199 @@ Sale con código 3 si se para por el límite de tiempo: repetir la misma orden h
 por disposición. El control: `--barreras ninguna --lados 32,16,8` y `--salida .../control` (su `.csv` va comprimido, `.csv.gz`).
 Corridas con el commit `127da92` (`regiones.mjs` cambió en `68a7012`, sin efecto en la salida con un solo tipo de ataque).
 
+**Análisis:** `node experimentos/05-barreras-geograficas/analisis/analiza.mjs --tanda 1 > experimentos/05-barreras-geograficas/analisis/tanda-1.md`
+(con `--tanda 2`, lo mismo para la segunda).
+
+**Tanda 2** (control y dos disposiciones, 6 semillas, 40 años; salida en `resultados/tanda-2/`). Los mapas, de 228 × 164:
+
+```
+node experimentos/05-barreras-geograficas/hacer-barreras.mjs --columnas 228 --filas 164 --lados 8 --huecos 8 \
+  --carpeta experimentos/05-barreras-geograficas/barreras-tanda-2
+node experimentos/05-barreras-geograficas/hacer-barreras.mjs --columnas 228 --filas 164 --lados 16 --huecos 4 \
+  --carpeta experimentos/05-barreras-geograficas/barreras-tanda-2
+```
+
+Las tres corridas. **Siempre con `--barreras`**: el `barreras.txt` de la carpeta es de 128 × 64 y no vale aquí.
+
+```
+node herramientas/regiones.mjs --parametros experimentos/05-barreras-geograficas/parametros-tanda-2.json \
+  --barreras ninguna --lados 16,8 \
+  --semillas 1,2,3,4,5,6 --anios 40 --muestra 30 --hilos 6 \
+  --estado /tmp/eco5-estado-t2/control --limite-minutos 8 \
+  --salida experimentos/05-barreras-geograficas/resultados/tanda-2/control
+
+node herramientas/regiones.mjs --parametros experimentos/05-barreras-geograficas/parametros-tanda-2.json \
+  --barreras "experimentos/05-barreras-geograficas/barreras-tanda-2/r08-h08-s{s}.txt" --lados 8 \
+  --semillas 1,2,3,4,5,6 --anios 40 --muestra 30 --hilos 6 \
+  --estado /tmp/eco5-estado-t2/r08-h08 --limite-minutos 8 \
+  --salida experimentos/05-barreras-geograficas/resultados/tanda-2/r08-h08
+
+node herramientas/regiones.mjs --parametros experimentos/05-barreras-geograficas/parametros-tanda-2.json \
+  --barreras "experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s{s}.txt" --lados 16 \
+  --semillas 1,2,3,4,5,6 --anios 40 --muestra 30 --hilos 6 \
+  --estado /tmp/eco5-estado-t2/r16-h04 --limite-minutos 8 \
+  --salida experimentos/05-barreras-geograficas/resultados/tanda-2/r16-h04
+```
+
+Como en la primera: código 3 si se para por tiempo, y se repite la misma orden hasta que salga 0.
+
+**Cuánto tarda** (medido el 2026-12-26, máquina sin otra carga, 6 hilos con `nice 10`, control con regiones de 16): los
+dos primeros años, 102 y 112 s con las seis semillas a la vez. La misma medida con la tanda 1 dio 26 y 29 s, y su media en
+los 40 años fue de unos 25 s por año: los primeros años no engañan. Son unos 110 s por año, unos 75 minutos por
+disposición y **unas 3,7 horas la tanda**, por debajo de las 6: no se recortan años. Es unas 4,4 veces la tanda 1: 4,6
+veces más casillas y 1,8 veces más días por año (656 frente a 356), pero la mitad de ciclos por día (50 frente a 100) y el
+tablero sin llenar (entre 13 000 y 29 000 organismos en 37 392 casillas en los dos primeros años, subiendo y bajando con
+las estaciones, y mucha depredación: entre 75 y 171 muertes por organismo y año según la semilla, frente a menos de 1 en
+la tanda 1). Si el ecosistema cambia de régimen más adelante, puede tardar más o menos.
+
 **En la app:** «Importar parámetros» con `parametros.json`, «Importar barreras» con cualquiera de los mapas, y «Reiniciar».
+
+## Resultados de la primera tanda (2026-12-26)
+
+Corridas por la tarea 07 con el commit `127da92`: 8 disposiciones y el control, semillas 1-6, 40 años
+(`resultados/tanda-1/`). Todas las cifras de esta sección salen de
+`node experimentos/05-barreras-geograficas/analisis/analiza.mjs --tanda 1`; su salida entera, con la diferencia de cada
+semilla, está en [analisis/tanda-1.md](analisis/tanda-1.md). «Diferencia»: disposición menos control, con la misma semilla
+y medidas con las mismas regiones; media ± intervalo del 95 % y, entre paréntesis, en cuántas semillas sale positiva y en
+cuántas negativa. **Efecto** solo si van las seis en el mismo sentido.
+
+**Ninguna extinción** en las 54 simulaciones. Es lo esperable: con esta base (luz fija, sin día ni noche) el experimento 6
+no tuvo ninguna en 130 ejecuciones (`git show main:experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md`, hallazgo
+1). El control reproduce el 6 con luz 4: reparto A / F / D de 6,36 / 63,6 / 30,1 en los últimos 10 años (allí, 6,42 /
+63,8 / 29,7), y la depredación se apaga en 3-5 años.
+
+**El tablero está lleno en todas.** La población de los últimos 10 años es exactamente el número de casillas libres, en
+las seis semillas: 8 192 sin barreras, y con barreras 8 192 menos las casillas de pared sin hueco (de 319 menos con
+regiones de 32 y hueco del 16 % a 1 663 menos con regiones de 8 y hueco del 8 %).
+
+### Pregunta 1: estabilidad
+
+Estrategias (número efectivo), media de los últimos 10 años. Control: 4,73 en el tablero; por región, 4,63, 4,37 y 3,70
+con regiones de 32, 16 y 8.
+
+| Disposición | En el tablero | Diferencia | Por región | Diferencia |
+|---|---:|---:|---:|---:|
+| Regiones de 32, hueco 4 % | 4,74 | +0,003 ± 0,095 (3+ 3−) | 4,60 | −0,035 ± 0,09 (2+ 4−) |
+| Regiones de 32, hueco 8 % | 4,75 | +0,014 ± 0,18 (3+ 3−) | 4,62 | −0,008 ± 0,16 (2+ 4−) |
+| Regiones de 32, hueco 16 % | 4,78 | +0,05 ± 0,087 (4+ 2−) | 4,66 | +0,027 ± 0,08 (4+ 2−) |
+| Regiones de 16, hueco 4 % | 4,75 | +0,023 ± 0,076 (4+ 2−) | 4,22 | −0,15 ± 0,10 (1+ 5−) |
+| Regiones de 16, hueco 8 % | 4,71 | −0,021 ± 0,15 (2+ 4−) | 4,17 | **−0,20 ± 0,16 (0+ 6−)** |
+| Regiones de 16, hueco 16 % | 4,75 | +0,02 ± 0,16 (3+ 3−) | 4,29 | −0,085 ± 0,15 (2+ 4−) |
+| Regiones de 8, hueco 8 % | 5,03 | **+0,30 ± 0,065 (6+ 0−)** | 3,30 | **−0,40 ± 0,06 (0+ 6−)** |
+| Regiones de 8, hueco 16 % | 4,85 | +0,12 ± 0,13 (5+ 1−) | 3,32 | **−0,38 ± 0,049 (0+ 6−)** |
+
+- **Más estrategias en el tablero solo con las regiones más pequeñas y menos huecos** (regiones de 8, hueco 8 %): +0,30,
+  un 6 % más, en las seis semillas. Con hueco del 16 %, +0,12 en cinco de seis (indicio). Con regiones de 16 o de 32, nada.
+- Por región hay **menos** estrategias que en las mismas regiones del control. Es el caso que «Qué se mide» dejó previsto:
+  el tablero gana y la región pierde, así que lo que convive de más convive porque cada región se queda con lo suyo.
+- **Duración de los tipos: no sale nada.** Aquí casi todos son «mixtos» (F la mayor, pero por debajo de 80): entre el 97
+  y el 99,8 % al final. Las plantas (entre el 0,2 y el 3 % al final) y los mixtos no bajan del 0,1 % en ninguna simulación. Cazadores y acorazados
+  desaparecen en los primeros años con barreras y sin ellas (control: años 2,1 y 2,4 de media; con barreras, entre 0,9 y
+  10 de media, pero en ninguna disposición van las seis semillas en el mismo sentido).
+- **Depredación: las barreras suavizan la guerra del principio.** De 0 a 40 años hay 0,92 muertes por depredación por
+  organismo y año sin barreras; con barreras, menos en todas las disposiciones, y en las seis semillas con regiones de 8
+  (0,23; −0,69 ± 0,27) y con regiones de 16 y huecos del 4 y del 8 % (0,33 y 0,42). Casi todo es de los cinco primeros
+  años: 7,2 sin barreras, 1,4-1,6 con regiones de 8.
+- *Exploratorio:* **pero alargan la guerra.** Sin barreras, la depredación cae de unas 25 muertes por organismo en el
+  primer año a 0,02 hacia el quinto y se queda ahí: ningún año pasa de 0,1 después del quinto, en ninguna semilla. Con
+  barreras el primer año es mucho más suave (unas 6 muertes por organismo con regiones de 8, de 10 a 16 con regiones de
+  16 y de 20 a 23 con regiones de 32), pero siguen brotes durante años: con regiones de 8 y hueco del 8 %, entre 3 y 8
+  años por semilla pasan de 0,1 después del quinto. La última vez que un año pasa de 0,1 muertes por organismo es más tarde que en el control en las
+  seis semillas con la barrera menos permeable de cada tamaño (regiones de 32 y 16 con hueco del 4 %; de 8 con el 8 %):
+  de 17 a 25 años más tarde de media. De los años 20 a 40 hay más depredación con regiones de 8 y hueco del 8 % y con
+  regiones de 16 y hueco del 4 % (+0,018, seis de seis), aunque sigue siendo muy poca (0,04).
+
+### Pregunta 4: deriva
+
+Separación de los testigos (media de los cuatro) entre regiones:
+
+| Tablero | Año 1 | Año 40 | Diferencia en el año 1 | Diferencia en el año 40 (principal) |
+|---|---:|---:|---:|---:|
+| Sin barreras, regiones de 32 | 0,20 | 0,16 | | |
+| Regiones de 32, hueco 4 % | 0,33 | 0,25 | +0,13 ± 0,093 (5+ 1−) | **+0,082 ± 0,055 (6+ 0−)** |
+| Regiones de 32, hueco 8 % | 0,35 | 0,29 | +0,15 ± 0,084 (5+ 1−) | **+0,12 ± 0,061 (6+ 0−)** |
+| Regiones de 32, hueco 16 % | 0,27 | 0,23 | +0,072 ± 0,057 (5+ 1−) | **+0,062 ± 0,035 (6+ 0−)** |
+| Sin barreras, regiones de 16 | 0,31 | 0,25 | | |
+| Regiones de 16, hueco 4 % | 0,62 | 0,49 | **+0,31 ± 0,071 (6+ 0−)** | **+0,23 ± 0,066 (6+ 0−)** |
+| Regiones de 16, hueco 8 % | 0,51 | 0,42 | **+0,19 ± 0,039 (6+ 0−)** | **+0,16 ± 0,076 (6+ 0−)** |
+| Regiones de 16, hueco 16 % | 0,45 | 0,38 | **+0,14 ± 0,02 (6+ 0−)** | **+0,12 ± 0,022 (6+ 0−)** |
+| Sin barreras, regiones de 8 | 0,45 | 0,37 | | |
+| Regiones de 8, hueco 8 % | 0,76 | 0,67 | **+0,31 ± 0,05 (6+ 0−)** | **+0,30 ± 0,045 (6+ 0−)** |
+| Regiones de 8, hueco 16 % | 0,65 | 0,60 | **+0,21 ± 0,05 (6+ 0−)** | **+0,23 ± 0,037 (6+ 0−)** |
+
+- **Con barreras las regiones se separan más, en las 8 disposiciones y en las 48 parejas de simulaciones**: de +0,06 a
+  +0,30 en el año 40.
+- **Pero es efecto de los fundadores, no deriva.** La diferencia con el control ya está casi entera en el año 1, y después
+  no crece. La separación **baja** del año 1 al 40 en los 54 tableros, con barreras y sin ellas (sin barreras, de −0,036 a
+  −0,078 según el tamaño de región), y con barreras baja lo mismo o más: −0,073 ± 0,03 más que el control con regiones
+  de 16 y hueco del 4 %, en las seis semillas; en las demás disposiciones, sin efecto.
+- Sin barreras ya hay separación (de 0,16 a 0,37 en el año 40): las crías nacen junto a sus padres, y vecinos de casilla
+  son parientes. Las barreras la suben por encima de eso.
+- **Genes de verdad.** Con barreras se separan más que sin ellas (con regiones de 8, los seis genes en las seis semillas;
+  con regiones de 32, casi ninguno), pero menos que sus testigos: la velocidad y la capacidad, en casi todos los tableros
+  y también sin barreras (de −0,06 a −0,31; la selección las sujeta igual en todas las regiones). El umbral y la reserva se
+  separan como sus testigos sin barreras y algo menos con algunas barreras (tabla «Genes de verdad frente a su testigo»
+  de `analisis/tanda-1.md`). El ataque y la defensa, que no tienen testigo con que compararlos, se separan poco sin
+  barreras (0,10 y 0,14 en el año 40, con regiones de 8) y más con ellas (0,23 y 0,33 con regiones de 8 y hueco del 8 %).
+
+### Pregunta 2: permeabilidad (huecos, con el mismo tamaño de región)
+
+Comparación limpia: de un hueco a otro la pared cambia en menos del 2 % del tablero.
+
+- **Menos huecos, más separación**, sobre todo en el año 1: con regiones de 16, hueco 4 % menos hueco 16 %, +0,17 en el
+  año 1 y +0,11 en el año 40; hueco 4 % menos 8 %, +0,068 en el año 40; con regiones de 8, hueco 8 % menos 16 %, +0,067.
+  Todas en las seis semillas. Con regiones de 32 no sale (cinco de seis como mucho).
+- **Estrategias: solo con regiones de 8** cambia algo: con hueco del 8 %, +0,19 ± 0,092 en el tablero frente al hueco del
+  16 %, en las seis semillas. Con 16 y 32, nada.
+- Depredación de 0 a 40 años, de menos a más huecos: 0,33 / 0,42 / 0,53 con regiones de 16 y 0,67 / 0,70 / 0,85 con
+  regiones de 32 (sin barreras, 0,92). Va en orden, pero las diferencias entre huecos no llegan a seis de seis.
+
+### Pregunta 3: cantidad (tamaños de región, con el mismo hueco)
+
+Comparación no del todo limpia: más barreras es también menos sitio (las de 8 quitan un 20 % del tablero; las de 32, un 4 %).
+
+- **Regiones más pequeñas, más separación**: 8 frente a 32, +0,37 y +0,38 en el año 40; 8 frente a 16, +0,22 y +0,25; 16
+  frente a 32, de +0,13 a +0,24. Seis de seis en todas salvo 16 frente a 32 con hueco del 8 % (cinco de seis).
+- **Regiones más pequeñas, menos estrategias por región** (seis de seis en todas las comparaciones; de 32 a 8, −1,3).
+- **En el tablero, más estrategias solo con regiones de 8 y hueco del 8 %**: +0,29 frente a regiones de 32 y +0,32 frente a
+  16, seis de seis. Con hueco del 16 % las diferencias entre tamaños no llegan a seis de seis.
+- **Regiones más pequeñas, menos depredación** de 0 a 40 años: seis de seis en cinco de las siete comparaciones (de −0,20
+  a −0,61 muertes por organismo y año).
+
+### Hipótesis (no medidas)
+
+- **Por qué baja la separación.** Los fundadores dejan a cada región con su media; después la mutación añade variedad
+  dentro de cada región y los que cruzan por los huecos mezclan las medias. La separación tendería a un equilibrio entre
+  las dos cosas. En 40 años no ha llegado: no se sabe si en el equilibrio las barreras la dejarían por encima del control
+  ni cuánto. Haría falta correr mucho más tiempo.
+- **Por qué hay más estrategias en el tablero con regiones de 8.** Cada región se queda con lo que tenía y en el tablero se
+  suman. Que con el mismo tamaño el hueco del 8 % dé más que el del 16 % apunta a que es el aislamiento y no solo el sitio
+  que se quita.
+- **Por qué la guerra es más suave y más larga.** Una pared corta el avance de quien ataca: cada región tiene su guerra,
+  pequeña, y la paz llega a cada una a su tiempo; de vez en cuando uno cruza un hueco y empieza un brote en la región de al
+  lado.
+
+### Lo que no sale
+
+- Ninguna disposición cambia la duración de los tipos, y ninguna simulación se extingue: en esta base, la estabilidad en
+  ese sentido no tiene margen para cambiar.
+- Con regiones de 32 no cambia nada salvo la separación (pequeña) y la depredación del principio (sin llegar a seis de seis).
+- No hay deriva que se acumule después del año 1.
+
+## Hallazgos
+
+1. **Las barreras separan las regiones, pero por los fundadores, no por deriva.** En el año 40 la separación de los testigos
+   es mayor que sin barreras en las 8 disposiciones y en las seis semillas (de +0,06 a +0,30); casi toda esa diferencia ya
+   está en el año 1, y después la separación baja, con barreras y sin ellas (`analisis/tanda-1.md`).
+2. **Cuanto más aíslan, más separan**: menos huecos o regiones más pequeñas, más separación, en seis de seis en casi todas
+   las comparaciones. El tamaño pesa más que el hueco.
+3. **Más estrategias en todo el tablero solo con mucho aislamiento** (regiones de 8, hueco del 8 %: +0,30, un 6 %), y
+   porque cada región se queda con lo suyo: dentro de cada región hay menos estrategias que sin barreras.
+4. **Las barreras hacen la guerra del principio más suave y más larga.** Con regiones de 8, la depredación de los cinco
+   primeros años baja de 7,2 a 1,4-1,6 muertes por organismo y año, en las seis semillas; pero la paz llega de 17 a 25 años más tarde con la barrera
+   menos permeable de cada tamaño (exploratorio).
+5. **Ninguna extinción y ningún cambio en los tipos**: con esta base, la estabilidad en el sentido de «tardar más en
+   extinguirse» no se puede medir, porque nada se extingue.
 
 ## Piloto (2026-12-25; semilla 1, año 2)
 
@@ -147,6 +347,8 @@ Corridas con el commit `127da92` (`regiones.mjs` cambió en `68a7012`, sin efect
 | Un reparto de huecos distinto por semilla | Claude, revisable | Que el resultado no dependa de un mapa concreto |
 | Las opciones de saltar y criar a través, en «no» | Claude, revisable | Que solo se pase por los huecos |
 | Las medidas concretas, 6 semillas y 40 años | Claude, revisable | Lo mismo que en el experimento 6; hay testigos para cuatro genes |
+| Segunda tanda: `r08-h08` y `r16-h04` | La regla fijada de antemano, aplicada por Claude el 2026-12-26; revisable | `r16-h04` y `r08-h16` quedan casi empatadas en separación (0,2326 y 0,2318); la regla da la primera |
+| «Paz armada»: desde el año en que todos los años tienen menos de 0,1 muertes por depredación por organismo | Claude, 2026-12-26; exploratorio | No estaba en «Qué se mide»; el umbral queda entre la depredación de fondo (0,02-0,04) y los brotes |
 
 ## Límites
 
