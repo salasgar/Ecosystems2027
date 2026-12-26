@@ -229,8 +229,11 @@ export function medir(mundo, azar, caps) {
   }
   let simpsonNichos = 0;
   let nichosConviven = 0;
-  for (const cuenta of nichos.values()) {
-    const fr = cuenta / N;
+  // «ninguna» (no ganaría energía sin cazar en ningún sitio) no es un nicho: se da aparte.
+  const sinNicho = nichos.get('ninguna') ?? 0;
+  for (const [nicho, cuenta] of nichos) {
+    if (nicho === 'ninguna') continue;
+    const fr = cuenta / (N - sinNicho);
     simpsonNichos += fr * fr;
     if (fr >= TIPO_CONVIVE) nichosConviven++;
   }
@@ -315,8 +318,9 @@ export function medir(mundo, azar, caps) {
       clasesConviven: N > 0 ? (clasesConviven >= 2 ? 1 : 0) : NaN,
       clases: [...clases].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, CLASES_FINALES).map(([t, k]) => [t, k / N]),
       ajustados: porN(ajustados), faltos: porN(faltos), sobrados: porN(sobrados), generalistas: porN(generalistas),
-      nichosEfectivos: N > 0 ? 1 / simpsonNichos : NaN,
-      nichosConviven: N > 0 ? (nichosConviven >= 2 ? 1 : 0) : NaN,
+      nichosEfectivos: N > sinNicho ? 1 / simpsonNichos : NaN,
+      nichosConviven: N > sinNicho ? (nichosConviven >= 2 ? 1 : 0) : NaN,
+      sinNicho: porN(sinNicho),
       nichos: [...nichos].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, CLASES_FINALES).map(([t, k]) => [t, k / N]),
       enSuNicho: porN(enSuNicho), anchoNicho: porN(anchoNicho),
       distanciaDentro, distanciaEntre,
@@ -477,6 +481,7 @@ export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, 
       ['generalistas', (m) => m.generalistas],
       ['nichosEfectivos', (m) => m.nichosEfectivos],
       ['nichosConviven', (m) => m.nichosConviven],
+      ['sinNicho', (m) => m.sinNicho],
       ['enSuNicho', (m) => m.enSuNicho],
       ['anchoNicho', (m) => m.anchoNicho],
       ['distanciaDentro', (m) => m.distanciaDentro],
@@ -727,7 +732,7 @@ export async function programa(argumentos) {
     lineas.push('«ajustados»: su clase es justo la de las sustancias de su casilla. «les falta»: no tienen alguna de las de su casilla. «les sobra»: tienen las de su casilla y alguna más. «generalistas»: tienen todas.');
     lineas.push('Nicho: las zonas en las que un organismo ganaría energía sin cazar (luz + nutrientes − gasto de seguir vivo − tóxicos). Siglas: '
       + ZONAS.map((z, k) => `${SIGLAS[k]} ${z}`).join(', ') + '.');
-    lineas.push(`«n.º ef. nichos» y «nichos conviven»: lo mismo que con las clases, contando nichos. «en su nicho»: organismos cuya zona es una de las de su nicho. «zonas por nicho»: en cuántas zonas, de media, podría vivir un organismo.`);
+    lineas.push(`«n.º ef. nichos» y «nichos conviven»: lo mismo que con las clases, contando nichos y solo a quienes tienen alguno («sin nicho»: la parte que no tiene ninguno). «en su nicho»: organismos cuya zona es una de las de su nicho. «zonas por nicho»: en cuántas zonas, de media, podría vivir un organismo.`);
     lineas.push('«entre / dentro»: distancia genética media entre dos organismos de zonas distintas, dividida por la de dos de la misma zona.');
     lineas.push('');
     lineas.push(`Por semilla (medias de los años ${f(desde, 4)} a ${anios}):`);
@@ -743,7 +748,7 @@ export async function programa(argumentos) {
     }
     lineas.push('');
     lineas.push('Media de las semillas ± error típico:');
-    lineas.push(`  n.º efectivo de nichos ${conMargen('nichosEfectivos')} · nichos conviven ${conMargen('nichosConviven', true)}`
+    lineas.push(`  n.º efectivo de nichos ${conMargen('nichosEfectivos')} · nichos conviven ${conMargen('nichosConviven', true)} · sin nicho ${conMargen('sinNicho', true)}`
       + ` · en su nicho ${conMargen('enSuNicho', true)} · zonas por nicho ${conMargen('anchoNicho')}`);
     lineas.push(`  n.º efectivo de clases ${conMargen('clasesEfectivas')} · clases conviven ${conMargen('clasesConviven', true)}`
       + ` · ajustados ${conMargen('ajustados', true)} · les falta ${conMargen('faltos', true)} · les sobra ${conMargen('sobrados', true)} · generalistas ${conMargen('generalistas', true)}`);
