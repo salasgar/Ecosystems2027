@@ -8,7 +8,8 @@
 //
 // Escribe en la carpeta:
 //   indice.json      parámetros, semilla y, por muestra, el día, N, los contadores del motor y
-//                    quién se ha comido a quién hasta entonces
+//                    quién se ha comido a quién hasta entonces (`caza`, con el umbral de luz uniforme;
+//                    con la luz por latitud, también `cazaFila`, con el de la fila del cazador)
 //   genealogia.bin   por muestra: Int32 × N, el número que tenía en la muestra anterior el
 //                    antepasado de cada organismo (−1: sembrado, repuesto o clonado después)
 //   niveles.bin      por muestra: Uint16 × 6N, los seis niveles × escalaNiveles (en indice.json)
@@ -21,7 +22,7 @@ import { openSync, writeSync, closeSync, writeFileSync, mkdirSync } from 'node:f
 import { join } from 'node:path';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
-import { nivelesDe, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
+import { nivelesDe, nivelViable, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
 import { umbralesPorFila } from './viable.mjs';
 import { leerArgumentos } from './argumentos.mjs';
 import { esPrograma } from './programa.mjs';
@@ -50,15 +51,22 @@ mundo.rastro = new Int32Array(mundo.capacidad).fill(-1);
 // Quién se come a quién, acumulado desde el principio. Atacante: 0, sin el código de la
 // fotosíntesis; 1, con él pero sin cubrir gastos; 2, cubre gastos con la luz. Por cada
 // uno, presas y energía ganada, y presas según la parte entera de su nivel de defensa.
-const umbralFila = umbralesPorFila(p, p.capacidadInicialMax); // con luz por latitud, cada fila el suyo
-const caza = { presas: [0, 0, 0], energia: [0, 0, 0], defensa: [0, 1, 2].map(() => Array(15).fill(0)) };
+const viable = nivelViable(p, p.capacidadInicialMax);
+const umbralFila = umbralesPorFila(p, p.capacidadInicialMax);
+const sinNada = () => ({ presas: [0, 0, 0], energia: [0, 0, 0], defensa: [0, 1, 2].map(() => Array(15).fill(0)) });
+const caza = sinNada();
+const cazaFila = p.modoLuz === 'elevacion' ? sinNada() : null; // para analizar-genealogia --umbral-luz fila
 mundo.alMorir = (j, t, a, b, comido, i, gana) => {
   if (comido !== true) return;
   const f = mundo.fotosintesis[i] / CIFRA_POR_NIVEL;
-  const k = f === 0 ? 0 : f <= umbralFila[mundo.fila[i]] ? 1 : 2;
-  caza.presas[k]++;
-  caza.energia[k] += gana;
-  caza.defensa[k][Math.floor(mundo.defensa[j] / CIFRA_POR_NIVEL + 1e-9)]++;
+  const apuntar = (c, necesita) => {
+    const k = f === 0 ? 0 : f <= necesita ? 1 : 2;
+    c.presas[k]++;
+    c.energia[k] += gana;
+    c.defensa[k][Math.floor(mundo.defensa[j] / CIFRA_POR_NIVEL + 1e-9)]++;
+  };
+  apuntar(caza, viable);
+  if (cazaFila) apuntar(cazaFila, umbralFila[mundo.fila[i]]);
 };
 
 const archivos = Object.fromEntries(['genealogia', 'niveles', 'celdas', 'cromosomas', 'fundadores'].map((n) => [n, openSync(join(salida, `${n}.bin`), 'w')]));
@@ -80,7 +88,7 @@ function guardar(dia) {
   escribir('cromosomas', mundo.cromosoma.slice(0, N * p.longitudCromosoma));
   escribir('fundadores', mundo.fundador.slice(0, N));
   for (let i = 0; i < N; i++) mundo.rastro[i] = i;
-  muestras.push({ dia, N, arranque: mundo.arranque.activo, ...mundo.cont, caza: structuredClone(caza) });
+  muestras.push({ dia, N, arranque: mundo.arranque.activo, ...mundo.cont, caza: structuredClone(caza), ...(cazaFila && { cazaFila: structuredClone(cazaFila) }) });
 }
 
 const dias = Math.round(anios * p.diasPorAnio);

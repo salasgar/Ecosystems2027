@@ -100,12 +100,42 @@ test('genealogia-cromosoma: escribe una ficha por muestra y archivos del tamaño
   assert.equal(readFileSync(join(dir, 'cromosomas.bin')).length, 150 * total);
 });
 
-test('con luz por latitud, «vive de la luz» se decide con la luz de su fila', async () => {
-  // Fotosíntesis 10 y ataque: en el ecuador cubre gastos; en la fila polar, no.
+// Fotosíntesis 10 y ataque: en el ecuador cubre gastos; en la fila polar, no.
+const polarYEcuador = () => {
   const muestra = [org(10, 5, 0, -1, 0), org(10, 5, 0, -1, 8)];
-  const d = await analiza(escribir('latitud', [muestra, muestra.map((o, i) => ({ ...o, padre: i }))], { modoLuz: 'elevacion' }));
+  return [muestra, muestra.map((o, i) => ({ ...o, padre: i }))];
+};
+
+test('con luz por latitud, por defecto «vive de la luz» se decide con el umbral del ecuador, como en el artículo', async () => {
+  const d = await analiza(escribir('latitud-ecuador', polarYEcuador(), { modoLuz: 'elevacion' }));
   // cazadores, expuestas, protegidas, ni luz ni ataque, sin decidir
+  assert.deepEqual(d.serie[1].c, [0, 0, 0, 0, 2]);
+  assert.equal(d.umbralLuz, undefined);
+});
+
+test('con --umbral-luz fila, «vive de la luz» se decide con la luz de su fila', async () => {
+  const d = await analiza(escribir('latitud-fila', polarYEcuador(), { modoLuz: 'elevacion' }), ['--umbral-luz', 'fila']);
   assert.deepEqual(d.serie[1].c, [1, 0, 0, 0, 1]);
+  assert.equal(d.umbralLuz, 'fila');
+});
+
+test('--umbral-luz fila: la energía de presas sale de `cazaFila`; si la genealogía no la trae, avisa y no la calcula', async () => {
+  const dir = escribir('presas-fila', polarYEcuador(), { modoLuz: 'elevacion' });
+  const indice = join(dir, 'indice.json');
+  const J = JSON.parse(readFileSync(indice, 'utf8'));
+  const caza = (e) => ({ presas: [0, e, 0], energia: [0, e, 0], defensa: [0, 1, 2].map(() => Array(15).fill(0)) });
+  J.muestras.forEach((m, t) => Object.assign(m, { caza: caza(100 * t), ingreso: 50 * t, desperdicio: 0 }));
+  writeFileSync(indice, JSON.stringify(J));
+  let salida;
+  const json = join(dir, 'salida.json');
+  const orden = ['--entrada', dir, '--desde', '0.5', '--arbol', '0', '--json', json, '--umbral-luz', 'fila'];
+  salida = await salidaDe(() => analizar(orden));
+  assert.match(salida, /no se calcula.*volver a simularla/);
+  assert.equal(JSON.parse(readFileSync(json, 'utf8')).energia, undefined);
+  J.muestras.forEach((m, t) => Object.assign(m, { cazaFila: caza(7 * t) }));
+  writeFileSync(indice, JSON.stringify(J));
+  await salidaDe(() => analizar(orden));
+  assert.deepEqual(JSON.parse(readFileSync(json, 'utf8')).energia.presasPorAtacante, [0, 7, 0]);
 });
 
 test('umbralesPorFila: uniforme, el de siempre; por latitud, lo que da la auditoría del mundo de las 03:32', () => {

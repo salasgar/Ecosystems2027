@@ -3,10 +3,14 @@
 // Las medidas están definidas en articulos/callejones-evolutivos/PROTOCOLO.md.
 //
 //   node herramientas/analizar-genealogia.mjs --entrada carpeta [--desde 10] [--hasta 999]
-//        [--arbol 90] [--json salida.json]
+//        [--arbol 90] [--json salida.json] [--umbral-luz ecuador|fila]
 //
 //   --desde, --hasta   años entre los que se calculan las medidas
 //   --arbol            organismos vivos al final con los que se dibuja el árbol genealógico
+//   --umbral-luz       qué fotosíntesis cubre gastos cuando la luz va por latitud. «ecuador»
+//                      (por defecto, el del artículo): la misma para todo el tablero. «fila»:
+//                      la de la luz que llega a cada fila; entonces es cazadora también toda
+//                      planta con algo de ataque que esté donde su luz no le basta.
 //
 // Por la salida estándar, el informe; en el JSON, lo mismo y los datos de las gráficas.
 
@@ -28,7 +32,8 @@ const NOMBRES = ['cazadores', 'plantas expuestas', 'plantas protegidas', 'ni luz
 
 // El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
 export async function programa(argumentos) {
-const { opciones: o } = leerArgumentos(argumentos, { entrada: null, desde: 10, hasta: 999, arbol: 90, json: null });
+const { opciones: o } = leerArgumentos(argumentos, { entrada: null, desde: 10, hasta: 999, arbol: 90, json: null, 'umbral-luz': 'ecuador' });
+if (!['ecuador', 'fila'].includes(o['umbral-luz'])) throw new Error('--umbral-luz tiene que ser ecuador o fila.');
 const J = JSON.parse(readFileSync(join(o.entrada, 'indice.json'), 'utf8'));
 const p = J.parametros;
 const L = p.longitudCromosoma;
@@ -48,13 +53,15 @@ const fundador = J.fundadores ? new Int32Array(leer('fundadores').slice(0, 4 * i
 const tabla = tablaDeCodigo(p.semillaCodigo);
 const viable = nivelViable(p, p.capacidadInicialMax); // con la luz uniforme
 const porLatitud = p.modoLuz === 'elevacion';
-const umbralFila = umbralesPorFila(p, p.capacidadInicialMax);
+const porFila = o['umbral-luz'] === 'fila' && porLatitud; // con los demás modos de luz, todas las filas son iguales
+const umbralFila = porFila ? umbralesPorFila(p, p.capacidadInicialMax) : new Float64Array(p.filas).fill(viable);
 const filaDe = (g) => Math.floor(celda[g] / p.columnas);
 const viableDe = (g) => umbralFila[filaDe(g)]; // lo que necesita donde está
 const F = (g) => niv[6 * g] / escala, A = (g) => niv[6 * g + 1] / escala, D = (g) => niv[6 * g + 2] / escala;
 const pct = (v, c = 3) => (Number.isFinite(v) ? `${f(100 * v, c)} %` : '—');
 const lineas = [];
 const datos = { entrada: o.entrada.split('/').pop(), semilla: J.semilla, viable, L };
+if (porFila) datos.umbralLuz = 'fila';
 
 // --- Clase de cada organismo en cada muestra, y el nivel de defensa que protege.
 const clase = new Uint8Array(ini[T]);
@@ -80,7 +87,8 @@ const dentro = [];
 for (let t = 1; t < T; t++) if (anio[t] > o.desde && anio[t] <= o.hasta && N[t] > 0) dentro.push(t);
 
 lineas.push(`${datos.entrada} · semilla ${J.semilla} · ${f(anio[T - 1], 4)} años · ${N[T - 1]} organismos al final · nivel de fotosíntesis que cubre gastos: más de ${f(viable, 3)}`
-  + (porLatitud ? ` con luz uniforme; con la luz por latitud, cada fila el suyo, de ${f(Math.min(...umbralFila), 3)} a ${f(Math.max(...umbralFila), 3)}` : ''));
+  + (porFila ? ` con luz uniforme; con la luz por latitud, cada fila el suyo, de ${f(Math.min(...umbralFila), 3)} a ${f(Math.max(...umbralFila), 3)}` : ''));
+if (porFila) lineas.push('Con --umbral-luz fila: son cazadoras también las plantas con algo de ataque que están donde su luz no les basta. No es la definición del artículo.');
 lineas.push(`Medidas entre los años ${o.desde} y ${f(Math.min(o.hasta, anio[T - 1]), 4)} (${dentro.length} muestras).`);
 lineas.push('');
 
@@ -101,7 +109,13 @@ datos.serie = J.muestras.map((m, t) => ({
 
 // --- 2. De qué viven los cazadores. La luz: toda la que podría recibir cada uno según su
 // nivel, su latitud y el día (cota superior, porque quien está lleno la desperdicia).
-if (J.muestras[0].caza && dentro.length) {
+// Quién cazaba de cada clase lo apunta la simulación; con umbral por fila hace falta `cazaFila`.
+const cazaDe = (m) => (porFila ? m.cazaFila : m.caza);
+if (porFila && J.muestras[0].caza && !J.muestras[0].cazaFila) {
+  const aviso = 'esta genealogía no guardó quién cazaba con el umbral de cada fila (es anterior a --umbral-luz): hay que volver a simularla';
+  console.error(`Aviso: ${aviso}.`);
+  lineas.push(`2. Energía de los cazadores que viene de presas: no se calcula, porque ${aviso}.`);
+} else if (J.muestras[0].caza && dentro.length) {
   const m = p.filas;
   const semiancho = new Float64Array(m), sen = new Float64Array(m), cos = new Float64Array(m);
   let luzCaz = 0, luzTodos = 0;
@@ -122,11 +136,12 @@ if (J.muestras[0].caza && dentro.length) {
     }
   }
   const a = J.muestras[dentro[0] - 1], b = J.muestras[dentro[dentro.length - 1]];
-  const presas = b.caza.energia[0] + b.caza.energia[1] - a.caza.energia[0] - a.caza.energia[1];
-  const nP = [0, 1, 2].map((k) => b.caza.presas[k] - a.caza.presas[k]);
+  const ca = cazaDe(a), cb = cazaDe(b);
+  const presas = cb.energia[0] + cb.energia[1] - ca.energia[0] - ca.energia[1];
+  const nP = [0, 1, 2].map((k) => cb.presas[k] - ca.presas[k]);
   const real = b.ingreso - a.ingreso + b.desperdicio - a.desperdicio;
   datos.energia = { partePresas: presas / (presas + luzCaz), presasPorAtacante: nP, control: luzTodos / real };
-  const def = [0, 1].reduce((v, k) => v.map((x, i) => x + b.caza.defensa[k][i] - a.caza.defensa[k][i]), Array(15).fill(0));
+  const def = [0, 1].reduce((v, k) => v.map((x, i) => x + cb.defensa[k][i] - ca.defensa[k][i]), Array(15).fill(0));
   datos.energia.defensaDePresas = def;
   lineas.push(`2. Energía de los cazadores que viene de presas: al menos el ${pct(datos.energia.partePresas)}. (Comprobación: la luz calculada así para todos es ${f(datos.energia.control, 3)} veces la del motor.)`);
   lineas.push(`   Presas cazadas por organismos sin fotosíntesis ${nP[0]}, con ella pero insuficiente ${nP[1]}, y que viven de la luz ${nP[2]}.`);
@@ -217,7 +232,7 @@ const memoria = new Map();
 const copia = new Uint8Array(L);
 function vuelta(g) {
   const s = letras(g);
-  const clave = porLatitud ? `${filaDe(g)}:${s}` : s;
+  const clave = porFila ? `${filaDe(g)}:${s}` : s;
   let r = memoria.get(clave);
   if (r !== undefined) return r;
   for (let j = 0; j < L; j++) copia[j] = crom[g * L + j];
@@ -354,7 +369,7 @@ datos.atrapadas = dentro.map((t) => {
 // cada organismo que lo tiene (en la muestra en que son más) hasta el primer antepasado que no.
 const parteEn = (t, q) => { let n = 0; for (let g = ini[t]; g < ini[t + 1]; g++) if (posF[g] === q) n++; return n / N[t]; };
 const sitioComun = (t, v, filtro = () => true) => { const m = new Map(); for (let g = ini[t]; g < ini[t + 1]; g++) if (v[g] >= 0 && filtro(g)) m.set(v[g], (m.get(v[g]) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0] ?? -1; };
-const maxDefensa = (a, b) => (a < 0 || b < 0 ? null : Math.max(0, ...techo(a, b).frontera.filter((x) => x[1] > viable).map((x) => x[0])));
+const maxDefensa = (a, b, necesita) => (a < 0 || b < 0 ? null : Math.max(0, ...techo(a, b).frontera.filter((x) => x[1] > necesita).map((x) => x[0])));
 const t0 = N.findIndex((n) => n >= 2000);
 const original = sitioComun(t0, posF);
 datos.mudanzas = [];
@@ -398,7 +413,10 @@ lineas.push(`5e. Sitio original del gen de la fotosíntesis (año ${f(anio[t0], 
         }
       }
       const dD = sitioComun(tm, posD, (g) => posF[g] === q);
-      const x = { sitio: q, anio: anio[t], maximo: mejor, enElAnio: anio[tm], total, apariciones, vias, sinGen: sinGenAnios / Math.max(1, vias.cazador + vias.sinGen), D: dD, defensaAntes: maxDefensa(original, dD), defensaAhora: maxDefensa(q, dD) };
+      // Con umbral por fila, el de en medio de las filas donde viven los que llevan el gen en el sitio nuevo.
+      const filas = []; for (let g = ini[tm]; g < ini[tm + 1]; g++) if (posF[g] === q) filas.push(viableDe(g));
+      const necesita = porFila ? filas.sort((a, b) => a - b)[Math.floor((filas.length - 1) / 2)] : viable;
+      const x = { sitio: q, anio: anio[t], maximo: mejor, enElAnio: anio[tm], total, apariciones, vias, sinGen: sinGenAnios / Math.max(1, vias.cazador + vias.sinGen), D: dD, defensaAntes: maxDefensa(original, dD, necesita), defensaAhora: maxDefensa(q, dD, necesita) };
       datos.mudanzas.push(x);
       const parte = (k) => pct(vias[k] / total);
       lineas.push(`   sitio nuevo ${q}: 5 % de la población en el año ${f(x.anio, 3)}, máximo ${pct(mejor)} en el ${f(x.enElAnio, 3)}. De ellos, vienen de un cazador ${parte('cazador')}, de otro organismo sin el gen ${parte('sinGen')}, de una planta ${parte('planta')}, sembrados ${parte('sembrado')} (${apariciones} apariciones; ${f(x.sinGen, 2)} años sin el gen de media).`);
