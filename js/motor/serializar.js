@@ -9,6 +9,7 @@ import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 import { derivarRutas } from './rutas.js';
+import { estadoDeSuelo, restaurarSuelo } from './suelo.js';
 
 const TIPOS = {
   Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
@@ -46,6 +47,7 @@ export function estadoDeMundo(mundo) {
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
   }
+  if (mundo.suelo !== null) e.suelo = estadoDeSuelo(mundo); // experimento 30
   return e;
 }
 
@@ -85,6 +87,7 @@ export function mundoDeEstado(e) {
     mundo.nFundadores = e.nFundadores;
     for (let i = 0; i < mundo.N; i++) derivarRutas(mundo, i);
   }
+  if (mundo.suelo !== null && e.suelo) restaurarSuelo(mundo, e.suelo); // experimento 30
   return mundo;
 }
 

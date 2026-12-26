@@ -7,6 +7,7 @@ import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
+import { prepararSuelo, sinSembrar, ponerSuelo, derivarSuelo, datosSuelo, fallosDeSuelo } from './suelo.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -142,6 +143,7 @@ export function contabilidadVacia() {
     // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
     gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
     quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
+    gastoPedir: 0,         // experimento 30: la parte del gasto fijo que se paga por pedir suelo
   };
 }
 
@@ -219,6 +221,8 @@ export function crearMundo(parametros, semilla = 1) {
     intermedias: 0,
     bitsRutas: 0,
     mascaraRutas: 0,
+    // Suelo que hacen los muertos (experimento 30; ver suelo.js). Sin él, null.
+    suelo: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -227,6 +231,7 @@ export function crearMundo(parametros, semilla = 1) {
     // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
     mundo.arranque.nacimientosAlReponer = 0;
   }
+  if (p.suelo === 'si') prepararSuelo(mundo);
   if (p.rutas === 'si') {
     prepararRutas(mundo);
     mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
@@ -264,6 +269,7 @@ export function derivar(mundo, i) {
     derivarRutas(mundo, i);
     mundo.gastoFijo[i] += mundo.costeRutas[i];
   }
+  if (mundo.suelo !== null) mundo.gastoFijo[i] += derivarSuelo(mundo, i); // lo que cuesta pedir suelo
 }
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
@@ -379,6 +385,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
   // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
   if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
+  if (mundo.suelo !== null) ponerSuelo(mundo, i, genes);
   derivar(mundo, i);
   return i;
 }
@@ -433,6 +440,7 @@ export function sembrar(mundo) {
   for (let f = 0; f < mundo.m; f++) {
     for (let c = 0; c < mundo.n; c++) {
       if (uniforme(s) >= p.densidadInicial) continue;
+      if (mundo.suelo !== null && sinSembrar(mundo, c)) continue;
       const genes = genesAlAzar(mundo);
       colocar(mundo, f, c, genes, genes.umbral);
     }
@@ -571,6 +579,7 @@ function clonarVivos(mundo, cuantos, vivos) {
       ...parentescoDeClon(mundo, o),
     };
     if (mundo.rutasDe !== null) genes.rutas = rutasDeClon(mundo, o);
+    if (mundo.suelo !== null) Object.assign(genes, datosSuelo(mundo, o));
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;
     mundo.cont.energiaRepuestos += mundo.energia[i];
@@ -852,7 +861,7 @@ export function comprobarInvariantes(mundo) {
       const I = mundo.intermedias;
       if ((mundo.rutasDe[i] & ~mascaraDe(mundo.bitsRutas)) !== 0) fallos.push(`organismo ${i}: tiene rutas que no existen (${mundo.rutasDe[i]})`);
       if (mundo.costeRutas[i] !== mundo.p.costeRuta * cuantasRutas(mundo.rutasDe[i])) fallos.push(`organismo ${i}: el coste de sus rutas (${mundo.costeRutas[i]}) no es el de las que tiene`);
-      if (mundo.nivel[i] === PLANTA && mundo.gastoFijo[i] !== mundo.p.mantenimiento + mundo.p.costeCapacidad * mundo.cap[i] + mundo.costeRutas[i]) fallos.push(`organismo ${i}: su gasto fijo (${mundo.gastoFijo[i]}) no incluye el de sus rutas`);
+      if (mundo.suelo === null && mundo.nivel[i] === PLANTA && mundo.gastoFijo[i] !== mundo.p.mantenimiento + mundo.p.costeCapacidad * mundo.cap[i] + mundo.costeRutas[i]) fallos.push(`organismo ${i}: su gasto fijo (${mundo.gastoFijo[i]}) no incluye el de sus rutas`);
       for (let s = 0; s < I; s++) {
         const v = mundo.sustancias[i * I + s];
         if (!(v >= 0) || v > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: reserva de la sustancia ${s + 2} fuera de 0..capacidad (${v})`);
@@ -867,6 +876,7 @@ export function comprobarInvariantes(mundo) {
     }
     if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
+  if (mundo.suelo !== null) fallos.push(...fallosDeSuelo(mundo));
   return fallos;
 }
 
@@ -996,6 +1006,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.
     ...(mundo.sinResistencia1 !== null ? { resistencia1: Math.round((1 - mundo.sinResistencia1[i]) * 14), resistencia2: Math.round((1 - mundo.sinResistencia2[i]) * 14) } : {}),
     ...(mundo.absorcion1 !== null ? { absorcion1: Math.round(mundo.absorcion1[i] * 14), absorcion2: Math.round(mundo.absorcion2[i] * 14) } : {}),
+    ...(mundo.suelo !== null ? { ...datosSuelo(mundo, i), sueloDeCasilla: mundo.suelo.cantidad[celda], cuerpoSuelo: mundo.suelo.cuerpo[i] } : {}),
     ...(mundo.rutasDe !== null ? {
       rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
       sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),

@@ -17,6 +17,7 @@ export const GRUPOS = [
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
+  { clave: 'suelo', nombre: 'Suelo que hacen los muertos (experimento 30)' },
   { clave: 'siembra', nombre: 'Población inicial' },
   { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
@@ -218,6 +219,27 @@ export const DEFINICIONES = [
     opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
 
+  // --- Suelo que hacen los muertos (experimento 30). Con «No», nada de este grupo interviene.
+  { clave: 'suelo', grupo: 'suelo', nombre: 'Suelo que hacen los muertos', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: cada casilla tiene suelo, y aprovechar la luz depende de él']],
+    ayuda: 'Cada organismo hereda cuánto suelo pide a su casilla en cada ciclo. Lo que coge le deja aprovechar más luz; lo que pide le cuesta, lo encuentre o no. Al morir deja en la casilla parte de lo que cogió.' },
+  { clave: 'rocaPorCiclo', grupo: 'suelo', nombre: 'Lo que suelta la roca por casilla y ciclo', defecto: 0.1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Lo coge quien ocupa la casilla. Lo que no se coge en el mismo ciclo se lo lleva la lluvia.' },
+  { clave: 'restosSuelo', grupo: 'suelo', nombre: 'Parte de lo cogido que queda en el suelo al morir', defecto: 0.9, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Con 0, los muertos no dejan nada y solo se vive de lo que suelta la roca.' },
+  { clave: 'rendimientoSuelo', grupo: 'suelo', nombre: 'Luz de más que permite cada unidad de suelo', defecto: 1, min: 0, max: 1000, cambio: 'nada',
+    ayuda: 'Hasta aprovechar toda la que llega. Con 0, pedir cuesta lo mismo y no sirve de nada (control).' },
+  { clave: 'luzSinSuelo', grupo: 'suelo', nombre: 'Parte de la luz que se aprovecha sin suelo', defecto: 0.4, min: 0, max: 1, cambio: 'nada' },
+  { clave: 'costePedir', grupo: 'suelo', nombre: 'Gasto por ciclo por cada unidad que se pide', defecto: 0.5, min: 0, max: 1000, cambio: 'derivados' },
+  { clave: 'sigmaPedir', grupo: 'suelo', nombre: 'Mutación de lo que se pide (σ)', defecto: 0.05, min: 0, max: 100, cambio: 'nada',
+    ayuda: 'Un gen testigo muta igual, no cuesta y no hace nada.' },
+  { clave: 'pedirInicialMin', grupo: 'suelo', nombre: 'Lo que se pide al empezar: mínimo', defecto: 0, min: 0, max: 1e6, cambio: 'reiniciar' },
+  { clave: 'pedirInicialMax', grupo: 'suelo', nombre: 'Lo que se pide al empezar: máximo', defecto: 1.8, min: 0, max: 1e6, cambio: 'reiniciar' },
+  { clave: 'tierraNueva', grupo: 'suelo', nombre: 'Tierra nueva (parte de las columnas)', defecto: 0, min: 0, max: 0.95, cambio: 'reiniciar',
+    ayuda: 'Son las últimas columnas del tablero. Ahí no se siembra a nadie.' },
+  { clave: 'sueloInicial', grupo: 'suelo', nombre: 'Suelo por casilla al empezar', defecto: 0, min: 0, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'sueloTierraNueva', grupo: 'suelo', nombre: 'Suelo por casilla al empezar en la tierra nueva', defecto: 0, min: 0, max: 1e9, cambio: 'reiniciar' },
+
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Fracción del tablero.' },
@@ -347,6 +369,7 @@ export function validar(entrada = {}) {
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
   }
+  if (p.pedirInicialMin > p.pedirInicialMax) [p.pedirInicialMin, p.pedirInicialMax] = [p.pedirInicialMax, p.pedirInicialMin];
   if (p.ataqueInicialMin + p.defensaInicialMin > 100) p.defensaInicialMin = 100 - p.ataqueInicialMin;
   // Cromosoma (experimento 8): las cifras del reparto se leen del cromosoma. Valen tal
   // cual, con la característica sin efecto, y no hay nada de lo que el cromosoma no codifica.

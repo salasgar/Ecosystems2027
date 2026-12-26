@@ -9,6 +9,9 @@
 //      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
 //      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
 //      (va dentro de su gasto fijo).
+//      Con suelo (experimento 30), la luz que aprovecha depende de lo que coja de su
+//      casilla (suelo.js, cogerSuelo); lo que cuesta pedir va en el gasto fijo, y los
+//      muertos dejan sus restos al acabar el ciclo.
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -39,6 +42,7 @@ import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { cogerSuelo, dejarRestos, nacerConSuelo, moverSuelo, gastoPorPedir } from './suelo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -118,6 +122,7 @@ export function avanzar(mundo, nCiclos) {
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
+  const conSuelo = mundo.suelo !== null; // suelo que hacen los muertos (experimento 30)
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -295,6 +300,7 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      if (conSuelo) gan = cogerSuelo(mundo, i, f * n + cl, gan);
       // Nutrientes de la casilla: se suman a la luz, según lo que el organismo absorba.
       let nut = 0;
       if (campoNutriente1 !== null) {
@@ -762,6 +768,7 @@ export function avanzar(mundo, nCiclos) {
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 if (conRutas) nacerConRutas(mundo, i, j, est);
+                if (conSuelo) nacerConSuelo(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -795,6 +802,7 @@ export function avanzar(mundo, nCiclos) {
                 }
                 if (cLetra > 0) gastoFijo[j] += cLetra * letras[j];
                 if (conRutas) gastoFijo[j] += mundo.costeRutas[j]; // lo que cuestan sus rutas
+                if (conSuelo) gastoFijo[j] += mundo.suelo.coste[j]; // lo que cuesta pedir
                 kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
@@ -834,6 +842,8 @@ export function avanzar(mundo, nCiclos) {
       else if (i < 0) i = N0 - 1;
     }
 
+    if (conSuelo) dejarRestos(mundo, nMuertos);
+
     // --- Compactación: cada hueco se rellena con el último organismo vivo.
     for (let h = 0; h < nMuertos; h++) {
       const hueco = muertos[h];
@@ -863,6 +873,7 @@ export function avanzar(mundo, nCiclos) {
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
+        if (conSuelo) moverSuelo(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }
@@ -913,6 +924,12 @@ export function avanzar(mundo, nCiclos) {
     cont.gastoRutas += sumas[3];
     cont.gastoCapacidad -= sumas[3];
     sumas.fill(0);
+  }
+  if (conSuelo) {
+    // Lo que cuesta pedir ha ido en el gasto fijo y de ahí a `gastoCapacidad`: a su partida.
+    const gasto = gastoPorPedir(mundo);
+    cont.gastoPedir += gasto;
+    cont.gastoCapacidad -= gasto;
   }
   return mundo;
 }
