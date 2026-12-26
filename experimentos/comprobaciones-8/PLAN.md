@@ -2,6 +2,8 @@
 
 Plan escrito el 2026-12-26, **antes de simular**, por Claude (Opus 5.6), sin revisar por Juan Luis. Sale de la
 auditoría de los hallazgos 8.1 a 8.25 (`notas/jornada-2026-12-26/auditoria-hallazgos-8.md`, en el árbol principal).
+**Corregido ese mismo día, también antes de simular**, tras una revisión independiente (`notas/jornada-2026-12-26/revisiones/diseno-compC.md`) y la auditoría de las
+herramientas (`auditoria-herramientas.md`): ver [Qué cambió tras la revisión](#qué-cambió-tras-la-revisión). La versión anterior es el commit `9e809e6`.
 No hay ninguna regla nueva ni se toca el motor: son las mismas simulaciones del
 [experimento 8](../08-cromosoma-circular/EXPERIMENTO.md) con otra tabla de código y otras semillas.
 
@@ -37,8 +39,11 @@ La auditoría del motor (`auditoria-motor.md`, punto 2) avisa de que, aun con la
 llevan trozos a falta de una letra. Con la tabla 1 la resistencia 1 aparece así casi el doble que la 2 en un cromosoma de 150 letras; con la tabla 2, igual. Por eso la
 especialización se mide restando zonas, que quita ese fondo.
 
-Lo que las tablas 1 y 2 **no** separan: también cambian qué letras lleva la secuencia de nivel, y con ellas lo que cuesta subirlo. Y «sitio» aquí son
-dos cosas juntas: que quepan las capacidades y que queden letras libres donde pueda aparecer un código.
+**Las dos tablas no son equivalentes.** También cambian las letras de la secuencia de nivel. La de la tabla 1 es tan probable como la de la nota, así que cambia casi solo lo raro
+del código: **es la prueba limpia**. La de la tabla 2 es unas diez veces más probable, y mezcla las dos cosas. Si no coinciden, se dan las dos respuestas y pesa la de la tabla 1.
+
+**Qué quiere decir «sitio» aquí.** Encontrar el código no basta para vivir en una zona con un tóxico: hace falta que 2 · fotosíntesis + resistencia pase de 28,14. Con la
+fotosíntesis en 10 u 11, la resistencia tiene que ser de 6 a 8, y un código suelto da unos 2. «Falta sitio» se leerá, pues, como «no cabe una resistencia suficiente junto a lo demás».
 
 ## Reglas comunes
 
@@ -47,7 +52,10 @@ dos cosas juntas: que quepan las capacidades y que queden letras libres donde pu
   programa de hoy repite la serie guardada, muestra a muestra (13 filas comparadas, 14 años).
 - Las medidas y los criterios están programados en `analiza.mjs`, comiteado con este plan. Sobre las series ya publicadas
   (`--referencia`) da lo mismo que la auditoría: los dos especialistas a la vez en 1, 3, 3, 4 y 5 semillas de 6 con 51, 75, 102, 150 y 300 letras.
-- **Se exige lo mismo a las dos tablas.** Si una da que sí y la otra no, es «no concluyente» y se dan las dos cifras.
+- **Se exige lo mismo a las dos tablas.** Si las dos deciden y dicen cosas distintas, el veredicto es «depende de la tabla». Si con alguna no se puede decidir, «no concluyente».
+- Las dos condiciones de una comparación son **muestras independientes** aunque compartan números de semilla.
+- Las **muertes por depredación** y la energía de presas se calculan dividiendo totales, no promediando los porcentajes de cada muestra, que las deja cortas. No se pueden
+  comparar con las publicadas, que son promedios. El **número efectivo de nichos** no cuenta a los que no podrían vivir en ninguna zona. Los **niveles por zona** pesan por organismos.
 - **No hay veredicto con menos de 8 semillas completas** en todas las condiciones de esa comprobación. Si el tope corta antes, el informe usa solo las
   semillas que lo tienen todo, nunca las simulaciones sueltas que hayan acabado antes.
 - Una simulación que se extinga o que no acabe el arranque cuenta como «no pasa» en los recuentos y se excluye de las medias, y se dirá.
@@ -69,27 +77,31 @@ zona sin tóxicos». 8.23, «El cuarto con los dos tóxicos solo se puebla con e
 
 - *Zona poblada*: ocupación media de más del 50 % en la ventana.
 - *Conviven los dos especialistas*: en la misma muestra de la misma semilla, los que pueden vivir en la zona del tóxico 1 y no en la del 2 (nicho `NO+NE`)
-  son el 10 % o más, y los contrarios (`NO+SO`), también. Una simulación cuenta si eso pasa en más de la mitad de las muestras. Los datos guardan
-  solo los tres nichos más frecuentes; las muestras en las que podría faltar uno del 10 % se cuentan aparte, como dudosas.
+  son el 10 % o más, y los contrarios (`NO+SO`), también. Una simulación cuenta si eso pasa en más de la mitad de las muestras. Las dos fracciones
+  se guardan exactas (`--detalle si`, opción nueva de `cromosoma-capacidades.mjs`, que apagada no cambia nada); las series publicadas solo guardan los tres nichos más frecuentes.
 - *Especialización*: media de dos restas, la resistencia 1 en el noreste menos en el suroeste y la resistencia 2 en el suroeste menos en el noreste. Es la
   medida que rescató el auditor; allí era posterior a los datos y aquí queda fijada. Su control de azar es la misma resta con la capacidad sin efecto.
+  Cada nivel es la media de los organismos de la zona en toda la ventana. Con la tabla de la nota da 4,6 [3,5 a 5,7] con 150 letras y 3,0 [1,3 a 4,7] con 75.
 
 | Nº | Pregunta | Se confirma | Hay que cambiar la frase | No concluyente |
 |---|---|---|---|---|
-| 1A (8.21) | Con 34 letras y códigos corrientes, ¿se puebla alguna zona con un tóxico? | 1 de 8 o menos en las dos tablas → «falta sitio, no códigos» | 6 de 8 o más en las dos → «con 34 letras no se salía porque costaba encontrar el código» | Lo demás, y también si no se cumple la premisa: que con 150 letras se pueble en 6 o más y que con 34 el código llegue al 5 % de la población en 6 o más |
-| 1B (8.21) | Nichos efectivos, 150 letras menos 34 | El intervalo entero por encima de 0,5 en las dos → sigue como está, sin «por la causa que sea» | Entero por debajo de 0 → «la falta de sitio sí la favorece»; entero entre −0,5 y 0,5 → «no cambia» | Lo demás |
-| 1C (8.19) | ¿Conviven los dos especialistas? Aparte con 75 y con 150 letras | 12 o más de las 16, y 5 o más en cada tabla → «es lo normal» | 4 o menos de 16 y 3 o menos en cada una (contando las dudosas) → «con otras tablas no pasa casi nunca» | Lo demás → «pasa en tantas de tantas», por tabla |
-| 1D (8.20) | Especialización con los tóxicos por zonas menos con los tóxicos por igual | En las dos tablas: intervalo de la diferencia entero por encima de 1 nivel, el control entre −1 y 1, y por encima de la capacidad sin efecto → «la especialización por zonas se debe al tablero desigual» | Entero por debajo de 1 en las dos → «apenas especializa» | Lo demás, o si en más de dos simulaciones falta gente en una de las dos zonas |
-| 1E (8.23) | ¿Se puebla el cuarto con los dos tóxicos con 150 letras o menos? | Ninguna de 48 | 2 o más de 24 en alguna tabla → «solo con 300 letras» vale solo para la tabla de la nota | Una suelta |
+| 1A (8.21) | Con 34 letras y códigos corrientes, ¿se puebla alguna zona con un tóxico? | 1 de 8 o menos → «falta sitio», si se cumple la premisa: con 150 letras se pueblan en 6 o más, y con 34 el código llega al 5 % de la población en 6 o más | 6 de 8 o más → «con códigos corrientes, 34 letras sí bastan» | Lo demás |
+| 1B (8.21) | Nichos efectivos, 150 letras menos 34 | El intervalo entero por encima de 0,5 → sigue como está | Entero por debajo de 0 → «la falta de sitio sí la favorece»; entero entre −0,5 y 0,5 → «no cambia» | Lo demás |
+| 1C (8.19) | ¿En cuántas simulaciones conviven los dos especialistas? Aparte con 75 y con 150 letras. **Es una estimación**: k de 8 por tabla y k de 16, con su intervalo | «Es lo normal», solo si el límite inferior de las 16 pasa del 50 % (13 o más) | «Es minoritario», solo si el superior no llega al 50 % (3 o menos). Si una tabla da 7 u 8 y la otra 0 o 1, «depende de la tabla» | De 4 a 12: se escribe la frecuencia con su intervalo, sin calificarla |
+| 1D (8.20) | Especialización con los tóxicos por zonas (años 50 a 100) menos con los tóxicos por igual (30 a 60) | Intervalo de la diferencia entero por encima de 1 nivel, el control entre −1 y 1, y por encima de la capacidad sin efecto → «la especialización por zonas sale con el tablero desigual» | Entero por debajo de 1 → «apenas especializa» | Lo demás, o si en más de dos simulaciones no hay nadie en una de las dos zonas |
+| 1E (8.23) | ¿Se puebla el cuarto con los dos tóxicos con 75 o 150 letras? (Con 34 es casi imposible por aritmética: no se cuenta) | Ninguna de 32, y se dirá el límite: hasta el 21 % con cada longitud | 2 o más, juntando las dos tablas → «solo con 300 letras» vale solo para la tabla de la nota | Una sola |
 
-Además, sin criterio y solo para describir: si en el control conviven varias clases de resistencia (para «aunque no una sola», 8.20), 150 letras menos 75, y
+**Lo que 1D no prueba.** Con los tóxicos por igual, las cuatro zonas son idénticas y la diferencia esperada es 0 por simetría, en cualquier año: el control solo dice cuánto ruido hay. Es la
+misma pega que la auditoría puso al texto de 8.20. Lo que aporta 1D es el tamaño de la especialización con otras tablas. La comparación en los mismos años (30 a 60) se da como secundaria.
+
+Además, sin criterio y solo para describir: el nivel de resistencia de quienes la llevan con 34 letras (para 1A: que el código llegue al 5 % es exigir poco, ya pasaba en 5 de 6 semillas con la tabla de la nota), si en el control conviven varias clases de resistencia (para «aunque no una sola», 8.20), 150 letras menos 75, y
 cuántas zonas pobladas se vacían.
 
-**Fuerza de la prueba 1C**, para que no engañe un «no concluyente»: si la convivencia saliera por azar la mitad de las veces, 1C diría «lo normal» el
-4 % de las veces; si saliera tres de cada cuatro, el 63 %; y si saliera dos de cada tres, como con la tabla de la nota, solo el 35 %.
+**Fuerza de 1C:** por eso es una estimación. Saldría «es lo normal» el 1 % de las veces si la frecuencia real fuera 1/2, el 17 % si fuera 2/3 (lo visto con la tabla de la nota y
+150 letras), el 41 % si 3/4 y el 93 % si 9/10.
 
-**Predicciones de Claude** (vistos solo los pilotos de coste, abajo): 1A, se confirma que falta sitio (dos de cada tres). 1B, se confirma. 1C, no concluyente con 75
-letras y a medias con 150. 1D, se confirma (nueve de cada diez). 1E, hay que cambiarla (la mitad): con los códigos a mano, 150 letras dan de sobra para las tres
+**Predicciones de Claude** (vistos solo los pilotos de coste, abajo): 1A, se confirma que falta sitio (dos de cada tres). 1B, se confirma. 1C, alrededor de la mitad con 75
+letras y de dos tercios a tres cuartos con 150. 1D, se confirma (nueve de cada diez). 1E, hay que cambiarla (la mitad): con los códigos a mano, 150 letras dan de sobra para las tres
 capacidades que hacen falta en ese cuarto.
 
 ## Segunda comprobación: las capacidades sin tóxicos con las tablas 1 y 2 (8.10 a 8.13)
@@ -102,12 +114,16 @@ a 3,5». 8.12, «Esa competencia no da formas de vida distintas […]. Los cazad
 
 | Nº | Pregunta | Se confirma | Hay que cambiar la frase | No concluyente |
 |---|---|---|---|---|
-| 2A (8.10) | Suma de los niveles con 34 letras. Con la tabla de la nota es 15,1, y con 150 letras, 32,2; el punto medio es 23,7 | Intervalo entero por debajo de 23,7 en las dos → «compiten por el sitio» | Entero por encima en las dos → «la mayor parte era la dificultad de encontrar los códigos» | Lo demás |
-| 2B (8.11) | A qué se renuncia con 34 letras. Tres respuestas aparte | Fotosíntesis de 9 o más en 7 de 8 en las dos; defensa por debajo de la mitad de la que hay con 150 letras (intervalo de la resta entero sobre 0) | Reproducción, por tabla: 7 de 8 o más por encima de 5, «la conservan»; 7 o más por debajo de 2, «la pierden»; al menos 2 por encima de 5 y 2 por debajo de 2, «depende de la semilla» | Lo demás |
+| 2A (8.10) | Suma de los niveles con 34 letras y resta 150 menos 34, por tabla, con intervalo y capacidad a capacidad. **Sin veredicto** | — | — | Se dirá cuánto sube la suma con 34 letras respecto a 15,1 |
+| 2B (8.11) | A qué se renuncia con 34 letras: defensa y reproducción, aparte | Defensa: por debajo de la mitad de la que hay con 150 letras (intervalo de la resta entero sobre 0) | Defensa: resta entera bajo 0, «conserva más de la mitad». Reproducción: 7 de 8 o más por encima de 5, «la conservan»; 7 o más por debajo de 2, «la pierden»; al menos 2 por encima de 5 y 2 por debajo de 2, «depende de la semilla» | Lo demás |
 | 2C (8.12) | ¿Hay simulaciones con un 10 % de cazadores durante más de la mitad del tiempo? | Ninguna de las 32 de 34 y 150 letras, ni de las 16 de 51 si da tiempo a tenerlas todas | 2 o más de 8 en alguna condición | Lo demás |
 | 2D (8.13) | Número efectivo de tipos, 150 letras menos 34 | Intervalo entero sobre 0 en las dos, siempre con «la medida cuenta códigos» | Entero bajo 0, «es al revés»; entero entre −0,3 y 0,3, «no hay diferencia» | Lo demás |
 
-**Predicciones:** 2A, se confirma, con sumas de 17 a 21. 2B, fotosíntesis conservada, defensa perdida y reproducción conservada en más semillas que con la tabla de
+**Por qué 2A no tiene veredicto.** Con 34 letras solo caben dos genes enteros, así que la suma casi no puede pasar de la de esos dos, por muy a mano que estén los códigos: no hay
+resultado que pudiera hacer cambiar la frase. Y con la tabla 2, dentro de esos genes se leen además trozos de movilidad y de defensa, que inflan la suma sin que se haya encontrado nada.
+**Por qué 2B no juzga la fotosíntesis.** Sin un nivel de 7,07 no se vive de la luz: que «se conserve» no puede salir de otra manera. Se dan su media y su mínimo.
+
+**Predicciones:** 2A, sumas de 17 a 21 con 34 letras (no es una prueba). 2B, defensa perdida y reproducción conservada en más semillas que con la tabla de
 la nota. 2C y 2D, se confirman.
 
 ## Tercera comprobación: la depredación que vacía zonas (8.24). Preparada, pero NO encolada
@@ -148,6 +164,9 @@ organismos, 7 s por año); el control, 7 años en 100 s (2 046 organismos, 14 a 
 letras, 16 años en 106 s (de 550 a 1 550 organismos, de 5 a 14 s por año). Lo que dejaron ver, y por tanto ya se sabía al escribir las predicciones: con 34 letras
 nadie había salido de la zona sin tóxicos en 35 años; con 150, una zona con tóxico se pobló hacia el año 10; con 75, al menos una hacia el 12 y otra hacia el 15.
 
+**Margen:** la primera comprobación, que es la que decide, cabe con un 28 % o más. Todo junto no lo tiene: si se alarga, lo que se queda sin las ocho semillas, y sin veredicto, es la
+segunda. Haría falta entonces una `compC-3` con la misma orden. No se encola ahora: contando los topes de lo que tiene delante, no acabaría antes del lunes 28 a las 11:00.
+
 Son 112 simulaciones: 64 de la primera comprobación (de 130 a 155 minutos con 6 hilos), 32 de la segunda (unos 45) y 16 de 51 letras (unos 25). Entre 200 y 225 minutos,
 para unos 215 útiles: lo que puede quedarse sin hacer son las de 51 letras. Son estimaciones, hechas con el Mac cargado.
 
@@ -159,3 +178,18 @@ para unos 215 útiles: lo que puede quedarse sin hacer son las de 51 letras. Son
 | El control, de 60 años | Claude, 2026-12-26 | 100 años, 25 minutos más. Con los tóxicos por igual, la diferencia entre zonas no tiene por qué crecer con el tiempo |
 | La tercera comprobación, fuera | Claude, según las prioridades del encargo | Encolarla otro día |
 | Exigir lo mismo a las dos tablas | Claude, 2026-12-26 | Juntarlas: más fuerza, pero taparía que dependiera de la tabla |
+
+## Qué cambió tras la revisión
+
+Ninguna simulación había empezado y no se ha visto ningún resultado. Las simulaciones son las mismas; cambian lo que se guarda y los criterios.
+
+| Qué | Antes | Ahora | De dónde sale |
+|---|---|---|---|
+| 1C | Umbral: se confirmaba con 12 de 16 y 5 por tabla (con esa condición, el 33 % de las veces si la frecuencia es 2/3; el plan decía 35 % porque no la contaba) | Estimación con intervalo; «lo normal» desde 13 de 16 | Revisión |
+| 1C, datos | Los tres nichos más frecuentes, con muestras dudosas | Las dos fracciones exactas, en columnas nuevas | Revisión |
+| 1D | Años 30 a 60 en las dos series | Zonas en los años 50 a 100, control en 30 a 60 | Revisión: en los años 30 a 60 la especialización aún está creciendo, y habría confirmado poco más de la mitad de las veces |
+| 1E | 48 simulaciones, con las de 34 letras; dos sueltas, una en cada tabla, eran «no concluyente» | 32, sin las de 34; dos cuentan aunque sean de tablas distintas | Revisión |
+| 2A | Umbral en 23,7 | Sin veredicto | Revisión |
+| 2B, fotosíntesis | 9 o más en 7 de 8 | No se juzga | Revisión (el corte estaba pegado a lo ya visto) y Claude (no podía salir que no) |
+| Tablas que discrepan | «No concluyente» | «Depende de la tabla», y pesa la 1 | Revisión |
+| Nichos, niveles por zona y depredación | Como en los informes del experimento 8 | Sin «ninguna», con peso por organismos y con totales | Auditoría de las herramientas, puntos 2, 6 y 7 |

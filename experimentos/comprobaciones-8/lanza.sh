@@ -43,7 +43,7 @@ una() {
   [ -s "$f.txt" ] && return 0
   if [ $(( $(date +%s) - INICIO + tarda * 60 )) -gt $(( MINUTOS * 60 )) ]; then echo "$nombre-s$semilla: no cabe, queda para la siguiente tanda"; return 0; fi
   local t0; t0=$(date +%s)
-  if node herramientas/cromosoma-capacidades.mjs --parametros "$P" --hilos 1 --semillas "$semilla" --anios "$anios" --cadaCsv "$cada" \
+  if node herramientas/cromosoma-capacidades.mjs --parametros "$P" --hilos 1 --semillas "$semilla" --anios "$anios" --cadaCsv "$cada" --detalle si \
       --salida "$f.csv.parcial" columnas=64 filas=32 poblacionArranque=125 ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si \
       mortalidad=3.5e-5 "$@" > "$f.txt.parcial" 2> "$f.seguimiento"; then
     mv "$f.csv.parcial" "$f.csv" && mv "$f.txt.parcial" "$f.txt" && rm -f "$f.seguimiento"
