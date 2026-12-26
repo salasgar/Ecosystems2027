@@ -30,6 +30,12 @@ test('clones del arranque: con cromosoma, heredan la distancia de nacimiento y s
     ['distCria', 'testigoDistCria']);
 });
 
+test('clones del arranque: con rutas y sin cromosoma, heredan la distancia de nacimiento y su testigo', () => {
+  comprobarClones({ rutas: 'si', distanciaHeredable: 'si' },
+    [{ distCria: 7, testigoDistCria: 9 }],
+    ['distCria', 'testigoDistCria']);
+});
+
 test('clones del arranque: con rutas y capacidades, heredan el reparto y la preferencia de ataque', () => {
   comprobarClones({
     rutas: 'si', capacidades: 'absolutas', tiposAtaque: 'dos', eleccionAtaque: 'hereditaria', caracteristicaNeutra: 'si',
@@ -38,10 +44,25 @@ test('clones del arranque: con rutas y capacidades, heredan el reparto y la pref
 });
 
 test('clones del arranque: con rutas y cadena trófica, heredan el nivel y sus genes', () => {
-  // Velocidad 0: los repuestos al azar de esta combinación son plantas, que no se mueven.
-  comprobarClones({ rutas: 'si', cadenaTrofica: 'si', velocidadInicialMin: 0, velocidadInicialMax: 0 }, [
+  comprobarClones({ rutas: 'si', cadenaTrofica: 'si' }, [
     { nivel: PLANTA, distSemilla: 6 },
     { nivel: HERBIVORO, especie: POR_TRAMOS, tramo: 30 },
     { nivel: CARNIVORO, especie: CON_GIRO, giro: 0.4, fuerza: 2.5 },
   ], ['nivel', 'especie', 'fuerza', 'distSemilla', 'tramo', 'giro']);
+});
+
+test('reposición del arranque con cadena trófica: los repuestos al azar son plantas inmóviles que lanzan semillas', () => {
+  for (const extra of [{}, { rutas: 'si' }]) {
+    const m = mundoMudo({
+      poblacionArranque: 40, cadenaTrofica: 'si', clonesArranque: 'no',
+      velocidadInicialMin: 0.1, velocidadInicialMax: 0.2, distanciaInicialMin: 2, distanciaInicialMax: 5, ...extra,
+    }, 3);
+    assert.equal(reponerArranque(m), 40);
+    for (let i = 0; i < m.N; i++) {
+      assert.equal(m.nivel[i], PLANTA);
+      assert.equal(m.vel[i], 0);
+      assert.ok(m.distSemilla[i] >= 2 && m.distSemilla[i] <= 5, `distancia de semilla ${m.distSemilla[i]}`);
+    }
+    verificarEstado(m);
+  }
 });
