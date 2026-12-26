@@ -1088,7 +1088,8 @@ error típico y, entre corchetes, la diferencia con «sin» por semilla dividida
 - **Por qué, probablemente:** la mitad de estos cazadores muere al azar. Con seis casillas vecinas
   ocupadas, esa muerte llega de media a los 0,7 días (48 días con la mortalidad de la otra
   configuración). No se ha comprobado cambiando solo la mortalidad.
-- **Cazar es cosa de las plantas con ataque:** con 140-160 cazadores hay miles de cazas al día.
+- **Es probable que la mayoría de las cazas las hagan plantas con ataque:** serían más de 20 al día por
+  cazador si fueran todas suyas. No se ha registrado quién caza.
 - **Límites:** los mismos que con luz 4. Los datos de cada linaje no se guardan en el repositorio (unos
   40 MB); se regeneran con la orden de arriba, y el resumen está en `resultados/duracion-cazadores-l8.txt`.
 
