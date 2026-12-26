@@ -7,7 +7,9 @@ Sale de la nota de 2011 «Crecimiendo cuadrático, cúbico, etc.»
 
 **Estado (2026-12-26): diseñado, con la tanda en cola.** Las predicciones y los criterios de esta ficha se
 comitearon antes de escribir la regla (0bacb70) y del primer piloto (d57b04e). Después de los pilotos solo se han
-añadido dos series, `almacen-10` y `caza-0.064`; no se ha cambiado ningún criterio.
+añadido dos series, `almacen-10` y `caza-0.064`. Una revisión independiente pidió después corregir el criterio (c)
+y varias frases; se hizo con la tanda aún en cola, **antes de tener datos**
+([qué cambió](#correcciones-tras-la-revisión-antes-de-los-datos)).
 
 **La pregunta.** Lo que un cuerpo capta crece con su superficie (el cuadrado del tamaño) y lo que gasta, con
 su volumen (el cubo). Si el tamaño se hereda y muta, ¿se queda la población en un tamaño intermedio? ¿Es el
@@ -61,12 +63,18 @@ está en 2L/3M = 1,33, y por encima de L/M = 2 no se puede vivir.
 Tres consecuencias que se pueden comprobar:
 
 1. **La competencia por el sitio no mueve el óptimo**: solo cambia lo fuerte que es la selección, que va como
-   T·(mortalidad). Con más o menos muertes tiene que salir el mismo tamaño.
-2. **Si todo crece igual (a = b = c = 3) no hay óptimo**: T(s) = 20/(0,5·s³) + 20 baja siempre. El tamaño sube
-   sin techo, cada vez más despacio.
+   T·(mortalidad). Con más o menos muertes tiene que salir el mismo tamaño. Con estas reglas casi no puede ser de
+   otra forma, porque sin caza el tamaño solo actúa a través de T(s) y de la reserva con que nace la cría: que
+   salga comprueba el motor y la cuenta, no descubre nada sobre la competencia.
+2. **Si todo crece igual (a = b = c = 3) no hay óptimo**: T(s) = 20/(0,5·s³) + 20 baja siempre. Pero baja cada
+   vez menos: vale 60 en s = 1, 25 en 2, 20,3 en 5 y 20,01 en 14. Desde 5 o así casi no hay selección, y lo que el
+   tamaño siga subiendo se debe sobre todo a la mutación, que solo encuentra pared por abajo.
 3. **Igualar solo captación y gasto no basta para quitar el óptimo** si la cría cuesta su volumen: con
    a = b = 2 y c = 3 queda uno en s³ = 2·Cf/V, 1,59, que no depende del mantenimiento. Y **sin coste fijo
-   (Cf = 0) no hay freno por abajo**: T(s) = V·s/(L − M·s), y gana siempre el más pequeño.
+   (Cf = 0) no hay freno por abajo**: T(s) = V·s/(L − M·s), y gana siempre el más pequeño, hasta donde
+   deja el reloj: no se puede tener más de una cría por ciclo, y por debajo de s ≈ 0,1 ya se junta en menos de uno.
+   Así que el óptimo necesita las dos cosas: que lo que se gana crezca menos que lo que se gasta y que haya un coste
+   fijo por cría.
 
 ### Predicciones de cada serie
 
@@ -88,7 +96,7 @@ su media se aparta un poco si T(s) no es simétrica. Sale de una ecuación sin e
 | `muerte-0.006` | mortalidad por 3 | **1** | 1,33 | 2 | 0,98 |
 | `despensa` | la cría recibe 9 de reserva y se pierde 1, en vez de al revés | **1** (1,11) | 1,33 | 2 | 0,98 |
 | `todo-al-cuadrado` | b = 2 (a = b = 2, c = 3) | **1,59** | — | — | 1,61 |
-| `sin-coste-fijo` | coste fijo 0 | **no hay: baja** | 1,33 | 2 | baja |
+| `sin-coste-fijo` | coste fijo 0 | **no hay: baja** hasta donde deja el ciclo | 1,33 | 2 | baja |
 | `almacen-10` | mortalidad entre 4 y almacén para 10 crías (añadida tras los pilotos) | **1** | 1,33 | 2 | — |
 | `caza-0` | reparto fijo 10-80-10, sin ataques | **1** | 1,33 | 2 | 0,98 |
 | `caza-0.004` | lo mismo, con ataques: gana el mayor | más de 1 | — | — | 1,12 |
@@ -131,7 +139,9 @@ a mitad de un bloque, a todas sus series les faltan las mismas semillas.
 Nueve simulaciones cortas (semilla 901, de 0,5 a 2 años), para medir el tiempo y ver que ninguna serie extrema se
 extingue. Están en `pilotos.csv` y no cuentan como resultado. Ninguna se extinguió. **Ya se parecen mucho a lo
 predicho**: 0,41 y 0,42 en `gasto-1.5` (0,435), 1,46 en `gasto-0.125` (1,43), 1,32 en `caza-0.016` (1,33 con la
-ecuación sin espacio), y `todo-al-cubo` pasó de 0,5 a 17. Por eso la tanda, más que decir si la cuenta vale, mide
+ecuación sin espacio), y `todo-al-cubo` pasó de 0,5 a 14
+(12,6 de media en la segunda mitad), con el testigo en 0,6. Son solo tres valores distintos de s\*, con una semilla
+cada uno. Por eso la tanda, más que decir si la cuenta vale, mide
 cuánto se aparta; y las dos series añadidas buscan condiciones en las que podría fallar.
 
 ## Criterios, fijados antes de simular
@@ -153,19 +163,33 @@ intervalo de G queda entero al otro lado de los límites del punto 2. En otro ca
 
 **(b) ¿Desaparece el óptimo si todo crece igual?** «Sí» si en `todo-al-cubo` el intervalo de G queda por encima
 de 2 en los dos arranques. «No» si en alguno queda entero por debajo de 2 y además está quieto (punto 3). Si no,
-«no concluyente». Que **el óptimo se deba a que la superficie y el volumen crecen distinto** solo se afirma si
-(a) y (b) son «sí».
+«no concluyente». Un «sí» quiere decir que no hay óptimo donde lo había, no que el tamaño suba para siempre. Que
+**el óptimo se deba a que lo que se gana crece menos que lo que se gasta, junto con un coste fijo por cría**, solo se
+afirma si (a) y (b) son «sí».
 
-**(c) ¿Acierta la cuenta?** En `base` y las seis de la gradación, con los dos arranques juntos: «acierta» si el
-intervalo de G/s\* cabe entero en 0,90-1,10; «falla» si queda entero fuera; si no, «no concluyente». En conjunto,
-**la cuenta vale** si aciertan al menos 6 de las 7 y no falla ninguna, y además el intervalo de la pendiente de
-ln G frente a ln s\* (una recta con un punto por serie) cabe en 0,9-1,1. **No vale** si fallan 3 o más. En los demás casos, vale en parte y se dice
-dónde. Aparte: la cuenta rival, el máximo sobrante, queda **descartada** si en `base` y en `gasto-0.125` el
-intervalo de G queda entero más de un 10 % por debajo de lo que ella dice (1,33 y 5,33).
+**(c) ¿Acierta la cuenta?** *(Corregido tras la revisión, antes de los datos.)* Una serie «acierta» si el
+intervalo de G/s\* cabe entero en 0,90-1,10 **en cada uno de los dos arranques**. «Falla» si en alguno queda entero
+fuera, o si el de la diferencia de ln G entre arranques queda entero fuera de ±0,10. Si no, «no concluyente».
+
+- **Veredicto principal: ¿gana quien antes junta la energía de una cría, y no quien tiene más sobrante?** Lo deciden
+  solo `base` y `gasto-0.125`, las dos series en que las dos cuentas dicen cosas claramente distintas (1 frente a
+  1,33, y 1,43 frente a 5,33). «Sí» si las dos aciertan y en las dos queda descartada la cuenta rival; «no» si alguna
+  falla; si no, «no concluyente». La rival queda descartada en una serie si el intervalo de G queda entero más de un
+  10 % por debajo de lo que ella dice; no lo queda si está entero por encima de ese límite; si lo cruza, «no
+  concluyente».
+- **En conjunto, las siete series** (`base` y las seis de la gradación): la cuenta **vale** si el veredicto principal
+  es «sí», aciertan al menos 6, no falla ninguna y el intervalo de la pendiente de ln G frente a ln s\* (una recta con
+  un punto por serie) cabe en 0,9-1,1. **No vale** si fallan 3 o más. **Vale en parte** si alguna acierta y alguna
+  falla. En los demás casos, «no concluyente».
+
+**Qué dice y qué no dice un acierto.** En las otras cinco series las dos cuentas casi coinciden: son iguales en las
+tres `unico-*`, y difieren un 2 % en `gasto-1.5` y un 6 % en `gasto-1`. Que acierten dice que el tamaño sigue a los
+precios y a los exponentes, no cuál de las dos cuentas es la buena. `despensa` (1 frente a 1,11) es la otra serie
+que separa dos cuentas: la simple y la que tiene en cuenta la primera cría.
 
 **Apoyo** (mismo criterio que (c), sin entrar en su veredicto): `muerte-*`, `almacen-10` y `todo-al-cuadrado`. `despensa`: el
-desplazamiento se confirma si el intervalo de G queda por encima de 1,05. `sin-coste-fijo`: «baja sin freno» si G
-queda por debajo de 0,3 en los dos arranques.
+desplazamiento se confirma si el intervalo de G queda por encima de 1,05. `sin-coste-fijo`: «baja hasta donde deja
+el ciclo» si G queda por debajo de 0,3 en los dos arranques.
 
 **(d) Depredación, exploratoria.** «Sube» si el intervalo de la diferencia de ln G con `caza-0` queda por encima
 de 0,05; «no se mueve» si cabe en ±0,05. Se atribuye a que gana el mayor, y no a la caza en sí, solo si
@@ -176,6 +200,23 @@ abajo por la mutación, y `unico-b2.5` como la que más riesgo tiene de quedarse
 descartada; las series `muerte-*`, igual que la base; (d) sube, un 10-15 % con pocos ataques y un 30-40 % con
 muchos, y la ciega no sube. **Qué me sorprendería:** que cambiar la mortalidad moviera el óptimo. Querría decir
 que competir con los vecinos, que son parientes, favorece un tamaño distinto del que cría más deprisa.
+
+### Correcciones tras la revisión, antes de los datos
+
+Un revisor independiente rehízo la cuenta por su lado y llegó al mismo criterio y a las mismas raíces. Con un modelo
+suyo, también sin espacio, espera estas razones G/s\*: base 0,99; `gasto-0.125` 1,02; `gasto-1` 0,98; `gasto-1.5`
+0,97; `unico-b2.5` 0,96; `unico-b3` y `unico-b4` 0,97; `muerte-*` 0,98-0,99; `almacen-10` 0,98; `todo-al-cuadrado`
+1,03, y `despensa` 1,09. Lo que se cambió, el 26-12 por la noche, con la tanda en cola y ninguna simulación hecha:
+
+- **(c) exige el acierto en cada arranque.** Antes se juntaban los dos, y podía salir «vale» aunque no llegaran al
+  mismo tamaño: con datos inventados, separados un 10 % a cada lado, salía en 197 de 200.
+- **«Vale en parte» y «rival no descartada» ya no pueden salir solo porque el intervalo sea ancho.**
+- **El veredicto principal pasa a las dos series que distinguen entre cuentas.**
+- **Se rebajan tres frases** que prometían de más: la de la mortalidad, «sube sin techo» y «baja sin freno»; y se
+  añade el coste fijo a la causa del óptimo.
+
+Las series, las semillas, lo que se guarda y los criterios (a), (b) y (d) no han cambiado. El punto 4 de (a) es fácil
+de cumplir, porque al testigo no lo frena nada: descarta la deriva, pero no es una prueba exigente.
 
 ## Cómo se decidió
 
@@ -189,6 +230,7 @@ que competir con los vecinos, que son parientes, favorece un tamaño distinto de
 | Control con los tres exponentes iguales, no solo a = b | ídem |
 | Mundo sin noche, sin estaciones y sin movimiento | ídem |
 | Caza con reparto fijo: solo evoluciona el tamaño | ídem |
+| Correcciones del análisis pedidas por la revisión independiente, aceptadas todas, antes de los datos | ídem |
 | Series `almacen-10` y `caza-0.064`, añadidas tras los pilotos y antes de la tanda | ídem |
 
 ## Cómo repetirlo

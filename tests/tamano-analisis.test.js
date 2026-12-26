@@ -31,7 +31,7 @@ test('análisis del tamaño: cuantiles e intervalos', () => {
 test('análisis del tamaño: si todo sale como la cuenta, los veredictos son «sí»', () => {
   const r = veredictos(inventa(segunLaCuenta));
   assert.equal(r.a.veredicto, 'SÍ'); assert.equal(r.b.veredicto, 'SÍ'); assert.equal(r.superficieVolumen, 'SÍ');
-  assert.equal(r.c.veredicto, 'VALE'); assert.equal(r.c.gradacion.length, 7); assert.equal(r.c.rivalDescartada, 'SÍ');
+  assert.equal(r.c.veredicto, 'VALE'); assert.equal(r.c.gradacion.length, 7); assert.equal(r.c.rivalDescartada, 'SÍ'); assert.equal(r.c.principal, 'SÍ');
   assert.ok(r.d.every((c) => c.veredicto === 'no se mueve'));
 });
 
@@ -44,14 +44,33 @@ test('análisis del tamaño: con el gen a la deriva no sale ningún «sí»', ()
 
 test('análisis del tamaño: si manda el máximo sobrante, la cuenta falla donde las dos difieren', () => {
   const r = veredictos(inventa((s) => { const q = optimo(s).sobrante; return Number.isFinite(q) ? Math.log(q) : 1; }));
-  assert.equal(r.c.rivalDescartada, 'NO'); assert.notEqual(r.c.veredicto, 'VALE');
+  assert.equal(r.c.rivalDescartada, 'NO'); assert.equal(r.c.principal, 'NO'); assert.notEqual(r.c.veredicto, 'VALE');
   assert.equal(r.c.gradacion.find((g) => g.nombre === 'gasto-0.125').veredicto, 'FALLA');
 });
 
 test('análisis del tamaño: con pocas semillas o sin acabar de moverse no se concluye', () => {
   const pocas = veredictos(inventa(segunLaCuenta, { semillas: 7 }));
   for (const v of [pocas.a, pocas.b, pocas.c, pocas.despensa, pocas.sinFijo, ...pocas.d]) assert.equal(v.veredicto, 'no concluyente');
-  assert.equal(pocas.superficieVolumen, 'no concluyente'); assert.equal(pocas.c.rivalDescartada, 'no concluyente');
+  assert.equal(pocas.superficieVolumen, 'no concluyente'); assert.equal(pocas.c.rivalDescartada, 'no concluyente'); assert.equal(pocas.c.principal, 'no concluyente');
   assert.equal(veredictos(inventa(segunLaCuenta, { cambio: 0.2 })).a.veredicto, 'no concluyente');
   assert.equal(veredictos([]).a.veredicto, 'no concluyente');
+});
+
+// Los dos casos siguientes son de la revisión independiente del diseño (diseno-31.md).
+test('análisis del tamaño: si los dos arranques no se juntan, la cuenta no «vale»', () => {
+  for (let k = 0; k < 50; k++) {
+    const r = veredictos(inventa((s, ar) => segunLaCuenta(s) + Math.log(ar === 'p' ? 0.9 : 1.1)));
+    assert.equal(r.a.veredicto, 'NO'); assert.equal(r.c.veredicto, 'NO VALE'); assert.equal(r.c.principal, 'NO');
+  }
+});
+
+test('análisis del tamaño: con intervalos anchos, los veredictos de la cuenta no salen por falta de precisión', () => {
+  for (const ruido of [0.3, 0.8]) for (let k = 0; k < 50; k++) {
+    const r = veredictos(inventa(segunLaCuenta, { ruido }));
+    // «Vale en parte» pide al menos un acierto y un fallo; el rival, un intervalo entero a un lado de su límite.
+    if (r.c.veredicto === 'vale en parte') assert.ok(r.c.aciertan > 0 && r.c.fallan > 0);
+    assert.notEqual(r.c.veredicto, 'VALE');
+    if (r.c.aciertan === 0 && r.c.fallan < 3) assert.equal(r.c.veredicto, 'no concluyente');
+    assert.notEqual(r.c.rivales[1], 'NO'); // 1,43 frente a 5,33: por ancho que sea, no llega
+  }
 });

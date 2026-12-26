@@ -104,8 +104,13 @@ export function veredictos(sims) {
   // (c) y apoyo
   const contra = (nombre) => {
     const i = intervalo(de(nombre).map((s) => s.ln - L(optimo[nombre].s)));
-    const v = !completa(nombre) ? NC : dentro(i, L(0.9), L(1.1)) ? 'acierta' : fuera(i, L(0.9), L(1.1)) ? 'FALLA' : NC;
-    return { nombre, s: optimo[nombre].s, razon: i, dif: diferencia(de(nombre, 'p').map((s) => s.ln), de(nombre, 'g').map((s) => s.ln)), veredicto: v };
+    // Cada arranque por separado: la cuenta dice que los dos llegan al mismo tamaño.
+    const porArranque = ['p', 'g'].map((ar) => intervalo(de(nombre, ar).map((s) => s.ln - L(optimo[nombre].s))));
+    const d = diferencia(de(nombre, 'p').map((s) => s.ln), de(nombre, 'g').map((s) => s.ln));
+    const v = !completa(nombre) ? NC
+      : porArranque.every((x) => dentro(x, L(0.9), L(1.1))) ? 'acierta'
+        : porArranque.some((x) => fuera(x, L(0.9), L(1.1))) || fuera(d, -0.1, 0.1) ? 'FALLA' : NC;
+    return { nombre, s: optimo[nombre].s, razon: i, porArranque, dif: d, veredicto: v };
   };
   const gradacion = SERIES.filter((s) => s.papel === 'decide' && Number.isFinite(optimo[s.nombre].s)).map((s) => contra(s.nombre));
   const puntosRecta = gradacion.filter((g) => completa(g.nombre)).map((g) => [L(g.s), g.razon.m + L(g.s)]);
@@ -121,12 +126,20 @@ export function veredictos(sims) {
   }
   const aciertan = gradacion.filter((g) => g.veredicto === 'acierta').length;
   const fallan = gradacion.filter((g) => g.veredicto === 'FALLA').length;
-  const incompletas = gradacion.filter((g) => !completa(g.nombre)).length;
-  const rival = (nombre) => { const i = ln(nombre); return completa(nombre) && i.b < L(0.9 * optimo[nombre].sobrante); };
+  // La cuenta rival (máximo sobrante), solo en las dos series en que dice otra cosa. Un intervalo ancho no decide.
+  const DISTINGUEN = ['base', 'gasto-0.125'];
+  const rivales = DISTINGUEN.map((nombre) => {
+    const [i, tope] = [ln(nombre), L(0.9 * optimo[nombre].sobrante)];
+    return !completa(nombre) ? NC : i.b < tope ? SI : i.a > tope ? NO : NC;
+  });
+  const rivalDescartada = rivales.every((v) => v === SI) ? SI : rivales.includes(NO) ? NO : NC;
+  const enLasDos = gradacion.filter((g) => DISTINGUEN.includes(g.nombre)).map((g) => g.veredicto);
+  const principal = enLasDos.includes('FALLA') ? NO : enLasDos.every((v) => v === 'acierta') && rivalDescartada === SI ? SI : NC;
   r.c = {
-    gradacion, pendiente, aciertan, fallan,
-    veredicto: fallan >= 3 ? 'NO VALE' : aciertan >= 6 && fallan === 0 && dentro(pendiente, 0.9, 1.1) ? 'VALE' : incompletas > 0 ? NC : 'vale en parte',
-    rivalDescartada: rival('base') && rival('gasto-0.125') ? SI : completa('base') && completa('gasto-0.125') ? NO : NC,
+    gradacion, pendiente, aciertan, fallan, principal, rivales, rivalDescartada,
+    veredicto: fallan >= 3 ? 'NO VALE'
+      : principal === SI && aciertan >= 6 && fallan === 0 && dentro(pendiente, 0.9, 1.1) ? 'VALE'
+        : aciertan > 0 && fallan > 0 ? 'vale en parte' : NC,
   };
   r.apoyo = ['muerte-0.0005', 'muerte-0.006', 'almacen-10', 'todo-al-cuadrado'].map(contra);
   const desp = ln('despensa');
@@ -166,13 +179,14 @@ function informe(sims) {
   s.push('', '(a) ¿Hay un tamaño intermedio estable en la base?');
   s.push(`  1. mismo desde los dos lados: diferencia ${ab(r.a.dif)} → ${r.a.puntos.mismo}`, `  2. intermedio: ${ex(r.a.bp)} y ${ex(r.a.bg)} → ${r.a.puntos.intermedio}`,
     `  3. quieto: ${r.a.quietas.map(ab).join(' y ')} → ${r.a.puntos.quieto}`, `  4. no es deriva: varianza del testigo / del tamaño ${n(r.a.cociente.m, 1)}, límite inferior ${n(r.a.cociente.a, 1)} → ${r.a.puntos.noDeriva}`, `  VEREDICTO: ${r.a.veredicto}`);
-  s.push('(b) ¿Desaparece el óptimo si todo crece igual?', `  ${ex(r.b.cp)} y ${ex(r.b.cg)}; cambio ${r.b.quietas.map(ab).join(' y ')}`, `  VEREDICTO: ${r.b.veredicto}`, `  El óptimo se debe a que superficie y volumen crecen distinto: ${r.superficieVolumen}`);
-  s.push('(c) ¿Acierta la cuenta? (tamaño medido / predicho; acierta si el intervalo cabe en 0,90-1,10)');
-  for (const g of r.c.gradacion) s.push(`  ${g.nombre}: predicho ${n(g.s)}, razón ${ex(g.razon)}, peq. − gr. ${ab(g.dif)} → ${g.veredicto}`);
-  s.push(`  pendiente ${ab(r.c.pendiente)}; aciertan ${r.c.aciertan}, fallan ${r.c.fallan}`, `  VEREDICTO: ${r.c.veredicto}. Cuenta rival (máximo sobrante) descartada: ${r.c.rivalDescartada}`);
+  s.push('(b) ¿Desaparece el óptimo si todo crece igual?', `  ${ex(r.b.cp)} y ${ex(r.b.cg)}; cambio ${r.b.quietas.map(ab).join(' y ')}`, `  VEREDICTO: ${r.b.veredicto}`, `  testigo (ln, media): ${['p', 'g'].map((ar) => ab(intervalo(sims.filter((y) => y.serie === 'todo-al-cubo' && y.arranque === ar && !y.extinta).map((y) => y.testigo)))).join(' y ')}`,
+    `  El óptimo se debe a que lo que se gana crece menos que lo que se gasta, junto con un coste fijo por cría: ${r.superficieVolumen}`);
+  s.push('(c) ¿Acierta la cuenta? (tamaño medido / predicho; acierta si el intervalo de cada arranque cabe en 0,90-1,10)');
+  for (const g of r.c.gradacion) s.push(`  ${g.nombre}: predicho ${n(g.s)}, razón ${ex(g.razon)}, peq. ${ex(g.porArranque[0])}, gr. ${ex(g.porArranque[1])}, peq. − gr. ${ab(g.dif)} → ${g.veredicto}`);
+  s.push(`  pendiente ${ab(r.c.pendiente)}; aciertan ${r.c.aciertan}, fallan ${r.c.fallan}`, `  PRINCIPAL (base y gasto-0.125, las dos que distinguen entre cuentas): gana quien antes junta la energía de una cría: ${r.c.principal}; máximo sobrante descartado: ${r.c.rivalDescartada} (${r.c.rivales.join(' y ')})`, `  EN CONJUNTO (las siete): ${r.c.veredicto}`);
   s.push('Apoyo');
   for (const g of r.apoyo) s.push(`  ${g.nombre}: predicho ${n(g.s)}, razón ${ex(g.razon)} → ${g.veredicto}`);
-  s.push(`  despensa: ${ex(r.despensa.i)}; se desplaza hacia arriba: ${r.despensa.veredicto}`, `  sin-coste-fijo: ${r.sinFijo.i.map(ex).join(' y ')}; baja sin freno: ${r.sinFijo.veredicto}`);
+  s.push(`  despensa: ${ex(r.despensa.i)}; se desplaza hacia arriba: ${r.despensa.veredicto}`, `  sin-coste-fijo: ${r.sinFijo.i.map(ex).join(' y ')}; baja hasta donde deja el ciclo: ${r.sinFijo.veredicto}`);
   s.push('(d) Depredación (exploratoria): diferencia de ln');
   for (const c of r.d) s.push(`  ${c.a} − ${c.b}: ${ab(c.d)} → ${c.veredicto}`);
   return `${s.join('\n')}\n`;
@@ -187,7 +201,7 @@ if (import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   writeFileSync(`${destino}/informe.txt`, texto);
   const cab = ['serie', 'arranque', 'semilla', 'extinta', 'tamano', 'ln', 'ln3', 'ln4', 'testigoLn', 'desvLn', 'ocupacion', 'lnRecien', 'lnMuertosAzar', 'lnMuertosHambre', 'lnComidos', 'muertesAzar', 'muertesHambre', 'comidos', 'lnInterior', 'lnPolos', 'segundos', 'commit'];
   writeFileSync(`${destino}/resumen.csv`, [cab.join(';'), ...sims.map((s) => [s.serie, s.arranque, s.semilla, s.extinta ? 1 : 0,
-    ...[Math.exp(s.ln), s.ln, s.ln3, s.ln4, s.testigo, s.desv, s.ocupacion, s.recien.ln, s.muertos.azar.ln, s.muertos.hambre.ln, s.muertos.comidos.ln, s.muertos.azar.n, s.muertos.hambre.n, s.muertos.comidos.n, s.interior.ln, s.polos.ln, s.segundos].map(numeroCsv), s.commit].join(';'))].join('\n') + '\n');
+    ...[s.ln === null ? null : Math.exp(s.ln), s.ln, s.ln3, s.ln4, s.testigo, s.desv, s.ocupacion, s.recien.ln, s.muertos.azar.ln, s.muertos.hambre.ln, s.muertos.comidos.ln, s.muertos.azar.n, s.muertos.hambre.n, s.muertos.comidos.n, s.interior.ln, s.polos.ln, s.segundos].map(numeroCsv), s.commit].join(';'))].join('\n') + '\n');
   // Trayectorias: una de cada cuatro muestras (40 días), media de las semillas.
   const filas = ['serie;arranque;dia;semillas;ln;lnMin;lnMax;testigoLn;poblacion'];
   for (const x of SERIES) for (const ar of ['p', 'g']) {
