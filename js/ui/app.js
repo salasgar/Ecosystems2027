@@ -12,9 +12,8 @@ import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
-import {
-  codificarEnlace, leerEnlace, buscarExperimento, configuracionDeEnlace, pideAlgo, avisoDeIgnorados, avisoDeExperimento,
-} from './enlaces.js';
+import { codificarEnlace, leerEnlace } from './enlaces.js';
+import { crearDireccion } from './direccion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import { detalleRutas } from './rutas.js';
 
@@ -66,7 +65,8 @@ let experimento = leer('experimento', null);
 let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
 let avisoImportacion = '';  // el último archivo importado, o el enlace abierto, traía cosas que esta versión no conoce
 let avisoExportacion = '';  // lo último exportado no coincide con el panel, o se cambió sobre la marcha
-let enlaceAbierto = null;   // con un enlace en la dirección, el del panel al abrirlo: si deja de coincidir, se quita
+let fragmentoCopiado = null; // lo que había en el panel al copiar el enlace que está a la vista
+let mundoPedido = false;    // ya se le ha pedido al Worker algún mundo
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
@@ -82,6 +82,7 @@ function crearMundo() {
   ultimasSeries = null;
   avisoExportacion = '';
   $('enlace-copiado').hidden = true;
+  mundoPedido = true;
   celdaElegida = null;
   $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
   trabajador.postMessage({ tipo: 'crear', parametros, semilla });
@@ -707,17 +708,11 @@ const conToxicos = (p) => Boolean(p) && p.cromosoma === 'si' && p.toxicos > 0;
 /** ¿Puede cambiar la longitud del cromosoma (experimento 19)? */
 const conLongitud = (p) => Boolean(p) && p.cromosoma === 'si' && p.mutacionLongitud > 0;
 
-/** Pone los parámetros y la semilla de una ficha y reinicia. Dice si lo ha conseguido. */
+/** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {
-  try {
-    const ficha = await leerFicha(carpeta);
-    ponerConfiguracion(ficha, ficha);
-    return true;
-  } catch {
-    actualizarExperimento(); // el selector vuelve a lo que había
-    mostrarError('No se ha podido cargar ese experimento.');
-    return false;
-  }
+  if (await direccion.cargar(carpeta)) return;
+  actualizarExperimento(); // el selector vuelve a lo que había
+  mostrarError('No se ha podido cargar ese experimento.');
 }
 
 /**
@@ -769,7 +764,8 @@ function actualizarExperimento() {
   const sub = $('subtitulo');
   sub.textContent = '';
   $('s-experimento').value = experimento ? experimento.carpeta : '';
-  revisarEnlaces();
+  direccion.revisar();
+  if (fragmentoCopiado !== enlaceDelPanel()) $('enlace-copiado').hidden = true;
   if (!experimento) {
     sub.textContent = 'Parámetros libres';
     document.title = 'Ecosystems 2027';
@@ -814,6 +810,7 @@ function actualizarExperimento() {
     aDescripcion.addEventListener('click', (suceso) => {
       suceso.preventDefault();
       $('descripcion').scrollIntoView();
+      $('descripcion').focus({ preventScroll: true }); // para seguir desde ahí con el teclado
     });
     sub.append(' · ', aDescripcion);
   }
@@ -833,63 +830,41 @@ function actualizarExperimento() {
 const APP_PUBLICADA = 'https://salasgar.github.io/Ecosystems2027/';
 
 /** Fragmento que abre lo que hay ahora en el panel. */
-const enlaceDelPanel = () => codificarEnlace({
-  carpeta: experimento?.carpeta, base: experimento?.parametros, parametros, semilla: semillaDelPanel(),
+const enlaceDelPanel = (completo = false) => codificarEnlace({
+  carpeta: experimento?.carpeta, base: experimento?.parametros, parametros, semilla: semillaDelPanel(), completo,
 });
 
-/**
- * Abre la configuración que pide la dirección (ver enlaces.js) y dice si lo ha hecho. Si no pide
- * ninguna, o es de un experimento que no está, no cambia nada.
- */
-async function abrirEnlace() {
-  const enlace = leerEnlace(location.hash);
-  if (!enlace) return false;
-  enlaceAbierto = null;
-  const noAbierto = (aviso) => {
-    avisoImportacion = aviso;
+const direccion = crearDireccion({
+  ventana: window,
+  carpetas: Object.keys(NOMBRES_EXPERIMENTOS),
+  leerFicha,
+  fragmentoDelPanel: enlaceDelPanel,
+  poner(ficha, configuracion) {
+    if (configuracion.ritmo) $('s-ritmo').value = configuracion.ritmo; // no se recuerda: es del enlace
+    ponerConfiguracion(ficha, configuracion);
+    if (configuracion.auto) trabajador.postMessage({ tipo: 'reproducir' });
+  },
+  avisar(texto) {
+    avisoImportacion = texto;
     actualizarPanel();
-    enlaceAbierto = enlaceDelPanel();
-    return false;
-  };
-  const carpeta = enlace.experimento === null ? null : buscarExperimento(enlace.experimento, Object.keys(NOMBRES_EXPERIMENTOS));
-  if (enlace.experimento !== null && !carpeta) return noAbierto(avisoDeExperimento(enlace.experimento));
-  if (!pideAlgo(enlace)) return noAbierto(avisoDeIgnorados(enlace));
-  let ficha = null;
-  try {
-    if (carpeta) ficha = await leerFicha(carpeta);
-  } catch {
-    return noAbierto('No se ha podido cargar el experimento del enlace. Recarga la página para volver a intentarlo.');
-  }
-  if (enlace.ritmo !== null) $('s-ritmo').value = enlace.ritmo; // no se recuerda: es del enlace
-  ponerConfiguracion(ficha, configuracionDeEnlace(enlace, ficha));
-  enlaceAbierto = enlaceDelPanel();
-  if (enlace.auto) trabajador.postMessage({ tipo: 'reproducir' });
-  return true;
-}
-
-/**
- * Al cambiar algo en el panel, ni la dirección ni el enlace copiado dicen ya lo que hay: se
- * quitan. Así, al recargar la página se sigue con lo último y no se vuelve al enlace.
- */
-function revisarEnlaces() {
-  const actual = enlaceDelPanel();
-  if (enlaceAbierto !== null && enlaceAbierto !== actual) {
-    enlaceAbierto = null;
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-  if (!$('enlace-copiado').hidden && !$('t-enlace').value.endsWith(`#${actual}`)) $('enlace-copiado').hidden = true;
-}
+  },
+  // Al arrancar con un enlace no se crea ningún mundo hasta saber cuál.
+  alAcabar() {
+    if (!mundoPedido) crearMundo();
+  },
+});
 
 /** Copia el enlace a lo que hay en el panel, y lo deja a la vista por si no se puede copiar. */
-async function copiarEnlace() {
-  const direccion = `${location.origin}${location.pathname}#${enlaceDelPanel()}`;
+async function copiarEnlace(completo) {
+  const url = `${location.origin}${location.pathname}#${enlaceDelPanel(completo)}`;
   const casilla = $('t-enlace');
-  casilla.value = direccion;
+  casilla.value = url;
+  fragmentoCopiado = enlaceDelPanel();
   $('enlace-copiado').hidden = false;
   let texto;
   try {
-    await navigator.clipboard.writeText(direccion);
-    texto = 'Enlace copiado.';
+    await navigator.clipboard.writeText(url);
+    texto = completo ? 'Enlace completo copiado.' : 'Enlace copiado.';
   } catch {
     casilla.select();
     texto = 'El navegador no ha dejado copiarlo: cópialo de aquí.';
@@ -1005,7 +980,10 @@ $('s-color').addEventListener('change', () => {
   actualizarLeyenda();
 });
 $('b-reiniciar').addEventListener('click', crearMundo);
-$('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
+$('b-defecto').addEventListener('click', () => {
+  ponerParametros(porDefecto());
+  direccion.cancelar();
+});
 
 // Cargar un experimento: pone los parámetros y la semilla de su ficha
 // (experimentos/<carpeta>/parametros.json) y reinicia. Con «Ninguno» se deja de
@@ -1019,6 +997,7 @@ $('s-experimento').addEventListener('change', () => {
   experimento = null;
   guardar('experimento', null);
   actualizarExperimento();
+  direccion.cancelar();
 });
 $('b-restaurar').addEventListener('click', () => {
   if (experimento) cargarExperimento(experimento.carpeta);
@@ -1064,10 +1043,9 @@ $('b-exportar-parametros').addEventListener('click', () => {
   else exportarParametros(null);
 });
 $('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
-$('b-copiar-enlace').addEventListener('click', copiarEnlace);
+$('b-copiar-enlace').addEventListener('click', () => copiarEnlace(false));
+$('b-copiar-enlace-completo').addEventListener('click', () => copiarEnlace(true));
 $('t-enlace').addEventListener('focus', () => $('t-enlace').select());
-// Otro enlace pegado en la misma pestaña cambia la dirección sin recargar la página.
-window.addEventListener('hashchange', abrirEnlace);
 
 /** Aviso para un archivo con parámetros que esta versión no conoce (validar los descarta). */
 function avisoDeDesconocidos(claves) {
@@ -1089,6 +1067,7 @@ $('f-parametros').addEventListener('change', async () => {
     if (datos.semilla !== undefined) $('i-semilla').value = datos.semilla;
     const nuevos = datos.parametros ?? datos;
     ponerParametros(nuevos, [avisoDeDesconocidos(desconocidas(nuevos)), avisoDeCambios(datos)].filter(Boolean).join(' '));
+    direccion.cancelar();
     mostrarError('');
   } catch {
     mostrarError('Ese archivo no contiene parámetros válidos.');
@@ -1143,6 +1122,7 @@ $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').c
 $('c-sin-noche').checked = leer('sinNoche', false) === true;
 $('leyenda-noche').hidden = $('c-sin-noche').checked;
 for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
-// Si la dirección trae una configuración, manda sobre lo recordado.
-if (!(await abrirEnlace())) crearMundo();
+// Si la dirección trae una configuración, manda sobre lo recordado (y crea el mundo al abrirla).
+if (leerEnlace(location.hash)) direccion.abrir();
+else crearMundo();
 requestAnimationFrame(fotogramas);

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import {
-  RESERVADAS, RITMOS, idDeExperimento, buscarExperimento, codificarEnlace, leerEnlace, pideAlgo,
+  RESERVADAS, RITMOS, idDeExperimento, buscarExperimento, huellaDeFicha, codificarEnlace, leerEnlace, pideAlgo,
   configuracionDeEnlace, avisoDeIgnorados, avisoDeExperimento,
 } from '../js/ui/enlaces.js';
 import { DEFINICIONES, porDefecto, validar } from '../js/motor/parametros.js';
@@ -67,7 +67,7 @@ for (const carpeta of carpetas) {
     const ficha = leerFicha(carpeta);
     // Tal cual: el enlace es solo el experimento y la semilla.
     const corto = codificarEnlace({ carpeta, base: ficha.parametros, parametros: ficha.parametros, semilla: ficha.semilla });
-    assert.equal(corto, `exp=${idDeExperimento(carpeta)}&semilla=${ficha.semilla}`);
+    assert.equal(corto, `exp=${idDeExperimento(carpeta)}&ficha=${huellaDeFicha(ficha.parametros)}&semilla=${ficha.semilla}`);
     const abierto = abrir(`#${corto}`);
     assert.deepEqual([abierto.carpeta, abierto.parametros, abierto.semilla, abierto.aviso], [carpeta, ficha.parametros, ficha.semilla, '']);
 
@@ -85,6 +85,11 @@ for (const carpeta of carpetas) {
       assert.deepEqual(vuelta.parametros, parametros, texto);
       assert.equal(vuelta.semilla, 4294967295);
       assert.equal(vuelta.aviso, '', texto);
+      // El completo da lo mismo, con la ficha o sin ella.
+      const completo = leerEnlace(codificarEnlace({ carpeta, base: ficha.parametros, parametros, semilla: 3, completo: true }));
+      for (const otraFicha of [ficha, { semilla: 9, parametros: porDefecto() }, null]) {
+        assert.deepEqual(configuracionDeEnlace(completo, otraFicha), { parametros, semilla: 3, aviso: '' });
+      }
     }
   });
 }
@@ -94,7 +99,7 @@ test('enlaces: solo se escribe lo que cambia, en un orden fijo', () => {
   const parametros = { ...base, mutacionLetra: 0.0000035, columnas: 64, clonesArranque: 'no' };
   assert.equal(
     codificarEnlace({ carpeta: '08-cromosoma-circular', base, parametros, semilla: 7 }),
-    'exp=08&semilla=7&columnas=64&mutacionLetra=0.0000035&clonesArranque=no',
+    `exp=08&ficha=${huellaDeFicha(base)}&semilla=7&columnas=64&mutacionLetra=0.0000035&clonesArranque=no`,
   );
 });
 
@@ -104,6 +109,60 @@ test('enlaces: lo que el enlace no dice sale de la ficha', () => {
   assert.deepEqual(parametros, { ...ficha.parametros, columnas: 64 });
   assert.equal(semilla, ficha.semilla);
   assert.equal(aviso, '');
+});
+
+test('enlaces: la huella de una ficha solo depende de lo que no está en su valor por defecto', () => {
+  const { parametros } = leerFicha('08-cromosoma-circular');
+  const huella = huellaDeFicha(parametros);
+  assert.match(huella, /^[0-9a-f]{8}$/);
+  // Una ficha anterior, sin los parámetros que luego se añadieron con su valor por defecto.
+  const antigua = Object.fromEntries(DEFINICIONES.filter((d) => parametros[d.clave] !== d.defecto).map((d) => [d.clave, parametros[d.clave]]));
+  assert.equal(huellaDeFicha(validar(antigua)), huella);
+  assert.equal(huellaDeFicha(Object.fromEntries(Object.entries(parametros).reverse())), huella);
+  assert.notEqual(huellaDeFicha({ ...parametros, mutacionLetra: 0.004 }), huella);
+  assert.equal(new Set(carpetas.map((c) => huellaDeFicha(leerFicha(c).parametros))).size, carpetas.length);
+});
+
+test('enlaces: si la ficha ha cambiado desde que se hizo el enlace, se avisa', () => {
+  const ficha = leerFicha('08-cromosoma-circular');
+  const deAhora = { ...ficha, parametros: { ...ficha.parametros, mutacionLetra: 0.004 } };
+  const datos = { carpeta: '08-cromosoma-circular', base: ficha.parametros, parametros: { ...ficha.parametros, columnas: 64 }, semilla: 7 };
+  const corto = leerEnlace(codificarEnlace(datos));
+  assert.equal(configuracionDeEnlace(corto, ficha).aviso, '');
+  assert.match(configuracionDeEnlace(corto, deAhora).aviso, /^La ficha de este experimento ha cambiado/);
+  assert.equal(configuracionDeEnlace(corto, deAhora).parametros.columnas, 64);
+  // Escrito a mano, sin huella, no se puede saber.
+  assert.equal(configuracionDeEnlace(leerEnlace('#exp=08&columnas=64'), deAhora).aviso, '');
+  // El completo no depende de la ficha.
+  const completo = configuracionDeEnlace(leerEnlace(codificarEnlace({ ...datos, completo: true })), deAhora);
+  assert.deepEqual([completo.parametros, completo.aviso], [datos.parametros, '']);
+});
+
+test('enlaces: uno larguísimo o con un número larguísimo no deja la página pensando', () => {
+  const empieza = performance.now();
+  for (const n of [19000, 1e6]) {
+    for (const cola of ['', 'x', '.', 'e', '.x']) {
+      const enlace = leerEnlace(`#ganancia=${'1'.repeat(n)}${cola}`);
+      assert.equal(pideAlgo(enlace), false);
+      assert.equal(enlace.ignorados.length, 1);
+    }
+  }
+  assert.ok(performance.now() - empieza < 500);
+  assert.match(avisoDeIgnorados(leerEnlace(`#a=${'1'.repeat(1e6)}`)), /el enlace entero/);
+  // El completo, el más largo de los nuestros, cabe de sobra.
+  const largo = codificarEnlace({ carpeta: carpetas[0], parametros: porDefecto(), semilla: 1, completo: true }).length;
+  assert.ok(largo < 10000, String(largo));
+});
+
+test('enlaces: codificado entero por otro programa, se entiende igual', () => {
+  assert.deepEqual(leerEnlace('#exp%3D06%26semilla%3d7%26columnas%3D64'), leerEnlace('#exp=06&semilla=7&columnas=64'));
+  assert.equal(leerEnlace('#descripci%C3%B3n'), null);
+});
+
+test('enlaces: auto, ritmo o ficha solos no bastan, y se dice', () => {
+  const aviso = avisoDeIgnorados(leerEnlace('#auto=1&ritmo=100&ficha=0123abcd'));
+  for (const clave of ['auto', 'ritmo', 'ficha']) assert.match(aviso, new RegExp(`«${clave}» \\(no basta`));
+  assert.equal(avisoDeIgnorados(leerEnlace('#semilla=2&auto=1')), '');
 });
 
 test('enlaces: vacío o un ancla de la página no es un enlace', () => {
@@ -132,7 +191,7 @@ test('enlaces: los valores que no valen se ignoran, no se recortan', () => {
     'columnas=', 'columnas=abc', 'columnas=64.5', 'columnas=7', 'columnas=1025', 'columnas=-64', 'columnas=0x40', 'columnas=64px',
     'columnas=1e999', 'columnas=NaN', 'columnas=Infinity', 'columnas', 'columnas=64;alert(1)', 'ganancia=2,5', 'ganancia=.', 'ganancia=1e',
     'modoLuz=apagada', 'modoLuz=', 'modoLuz=Uniforme', 'modoLuz=0',
-    'semilla=-1', 'semilla=1.5', 'semilla=', 'semilla=1e3', 'semilla=4294967296', 'auto=si', 'ritmo=7', 'ritmo=constructor',
+    'semilla=-1', 'semilla=1.5', 'semilla=', 'semilla=1e3', 'semilla=4294967296', 'auto=si', 'ficha=', 'ficha=123', 'ficha=<b>12345', 'ritmo=7', 'ritmo=constructor',
     '__proto__=1', 'constructor=1', 'toString=x',
   ];
   const ficha = leerFicha('06-ataque-fotosintesis-defensa');

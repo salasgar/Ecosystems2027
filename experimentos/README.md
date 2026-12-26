@@ -50,8 +50,9 @@ salen de varias semillas, con las herramientas de abajo.
 **Con un enlace.** La dirección de la app puede llevar el experimento, la semilla y los
 parámetros que cambian: <https://salasgar.github.io/Ecosystems2027/#exp=08&semilla=7&mutacionLetra=0.01>.
 El formato está en el [README](../README.md#enlaces-a-una-configuración). El número del
-experimento es lo que lo identifica en los enlaces: si se cambia, o si se cambian los
-parámetros de su ficha, los enlaces ya repartidos abren otra cosa.
+experimento es lo que lo identifica en los enlaces: si se cambia, los que ya se hayan repartido
+dejan de valer. Si se cambian los parámetros de su ficha, los enlaces cortos abren otra cosa (la
+app lo avisa); los completos, lo mismo que antes.
 
 **Sin interfaz.** Cada ficha da sus órdenes. Todas tienen esta forma:
 
