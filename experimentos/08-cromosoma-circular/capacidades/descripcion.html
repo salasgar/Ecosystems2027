@@ -16,22 +16,22 @@
     <li><strong>Movilidad:</strong> a más nivel, más velocidad; moverse cuesta energía.</li>
     <li><strong>Reproducción:</strong> sin el código, quien tiene reserva de sobra intenta criar una vez cada cinco días; con las 17 letras, en todos los ciclos.</li>
     <li><strong>Lo que se cambia:</strong> la longitud del cromosoma. En 34 letras caben dos capacidades enteras; en 51, tres; en 68, cuatro; en 102, todas; en 150 y 300 sobra sitio.</li>
-    <li><strong>Lo que sale: la competencia por el sitio existe, pero no da formas de vida distintas.</strong> Con poco sitio todos renuncian a lo mismo (primero a la defensa, después a la reproducción) y se quedan con la fotosíntesis. Con cualquier longitud, todos viven de la luz.</li>
+    <li><strong>Lo que sale: la competencia por el sitio existe, pero no da formas de vida distintas que duren.</strong> Con poco sitio todos se quedan con la fotosíntesis y casi pierden la defensa; la reproducción, unos la conservan y otros no. Con cualquier longitud, casi todos viven de la luz.</li>
   </ul>
 </div>
 
 <h4>Qué se ha encontrado</h4>
 <p>Tablero de 64 × 32, seis semillas y 40 años por longitud, con diez veces más mortalidad que la base para que haya unas diez generaciones al año. Las cifras son de los años 20 a 40.</p>
 <ol>
-  <li><strong>Las capacidades compiten por el sitio.</strong> Sumando los niveles de las cinco, un cromosoma de 34 letras llega a 15 y uno de 300, a 37.</li>
-  <li><strong>Con poco sitio, todos renuncian a lo mismo.</strong> La fotosíntesis se queda entre 10 y 11 con todas las longitudes. La defensa baja de 12 (300 letras) a 1 (34 letras), y la reproducción, de 10 a 3,5.</li>
+  <li><strong>Las capacidades compiten por el sitio.</strong> Sumando los niveles de las cinco, un cromosoma de 34 letras llega a 15 y uno de 300, a 37. <em>En revisión: en un cromosoma largo también es más fácil encontrar un código, y no está separado.</em></li>
+  <li><strong>Con poco sitio, todos conservan la fotosíntesis y casi pierden la defensa.</strong> La fotosíntesis se queda entre 10,2 y 11,4 con todas las longitudes. La defensa baja de 12 (300 letras) a 1 (34 letras). La reproducción baja de media de 10 a 3,5, pero con 34 letras depende de la semilla: de 0 a 9,9.</li>
 </ol>
 <figure>
   <img src="../imagenes/capacidades-niveles.svg" alt="Líneas del nivel medio de cada capacidad según las letras del cromosoma, de 34 a 300: la fotosíntesis se queda entre 10 y 11; la defensa sube de 1 a 12; la reproducción, de 3,5 a 10; el ataque, de 0,2 a 3,9; la movilidad y la capacidad sin efecto se quedan cerca de 0" width="640" height="360">
   <figcaption>Nivel medio de cada capacidad (de 0 a 14) según la longitud del cromosoma.</figcaption>
 </figure>
 <ol start="3">
-  <li><strong>No salen formas de vida distintas.</strong> Los tipos que conviven son la misma planta con el código del ataque o sin él. Los cazadores que no viven de la luz no pasan del 0,6 % con ninguna longitud.</li>
+  <li><strong>No salen formas de vida distintas.</strong> Los tipos que conviven son la misma planta con el código del ataque o sin él. Los cazadores que no viven de la luz no pasan de media del 0,6 % con ninguna longitud; hay oleadas en que superan el 20 %, pero son cortas.</li>
   <li><strong>Hay más tipos con el cromosoma largo que con el corto</strong>, al revés de lo que se esperaba: con sitio de sobra se acumulan códigos que apenas hacen nada.</li>
 </ol>
 <figure>
@@ -39,7 +39,7 @@
   <figcaption>Número efectivo de tipos: 1 si todos los organismos tienen las mismas capacidades, 2 si hay dos tipos a partes iguales.</figcaption>
 </figure>
 <ol start="5">
-  <li><strong>Paz o todos contra todos.</strong> Lo normal es un tablero lleno donde casi nadie muere comido. Pero en tres simulaciones de 36, todas con cromosomas de 34 a 68 letras, la población pasa más de diez años seguidos comiéndose entre sí: el tablero se queda a menos de la mitad y el 87 % de las muertes o más son por depredación. No son cazadores y presas, sino un solo tipo que hace la fotosíntesis y se come a sus vecinos.</li>
+  <li><strong>Paz o todos contra todos.</strong> Lo normal es un tablero lleno donde casi nadie muere comido. Pero en tres simulaciones de 36, la población pasa más de diez años seguidos comiéndose entre sí: el tablero se queda a menos de la mitad y más del 90 % de las muertes son por depredación. Las tres tienen cromosomas de 34 a 68 letras, pero son pocas para saber si depende de la longitud. No son cazadores y presas, sino un solo tipo que hace la fotosíntesis y se come a sus vecinos.</li>
 </ol>
 <figure>
   <img src="../imagenes/capacidades-historia-51.svg" alt="Tres gráficas de una simulación de 40 años con 51 letras: del año 13 al 38 los organismos bajan de 2000 a unos 600, casi el 100 % de las muertes son por depredación y la fotosíntesis sube a 13,5 con el ataque en 4 y la defensa en 3,5; al final la defensa sube a 9 y el tablero se vuelve a llenar" width="640" height="520">
@@ -60,8 +60,8 @@
   </figure>
 </div>
 <ol start="6">
-  <li><strong>Todos los tipos salen del ataque y la defensa.</strong> Si se apagan, queda un solo tipo, con fotosíntesis y reproducción. Y la reproducción sube de 5 a 11 en el cromosoma de 51 letras: el ataque y la defensa le quitaban el sitio.</li>
-  <li><strong>Cuando se comen entre sí hay menos tipos, no más.</strong> Si el resultado de cada ataque se sortea, «todos contra todos» pasa a ser lo normal (11 simulaciones de 12), casi todos llevan ataque y defensa, y la fotosíntesis sube a 13. Es también el único caso en que se selecciona la movilidad.</li>
+  <li><strong>Con 51 y 150 letras, todos los tipos salen del ataque y la defensa.</strong> Si se apagan, queda un solo tipo, con fotosíntesis y reproducción. Y la reproducción sube de 5 a 11 en el cromosoma de 51 letras: el ataque y la defensa le quitaban el sitio.</li>
+  <li><strong>Con el combate al azar hay menos tipos, no más.</strong> Si el resultado de cada ataque se sortea, «todos contra todos» pasa a ser lo normal (11 simulaciones de 12), casi todos llevan ataque y defensa, y la fotosíntesis sube a 13. Es también el único caso en que se ve seleccionada la movilidad (con 150 letras).</li>
   <li><strong>Puede extinguirse.</strong> En una simulación de 52, un linaje que ataca y no llega a vivir de la luz se come a todos los demás y muere de hambre.</li>
 </ol>
 
