@@ -175,9 +175,10 @@ El turno de un organismo, en este orden:
    `peso = E + pesoCapacidad · C + pesoBase` (la `E` ya actualizada). Si los testigos pagan,
    `costeMovimiento · (v³ + v'³) · peso²`, con `pesoCapacidad · (C + C')` en el peso.
 4. **Inanición.** Si `E < 0`, muere.
-5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de
-   casillas ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5). Un
-   organismo sin vecinos no muere por azar.
+5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de casillas
+   ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5: allí se muere y se es
+   atacado algo menos, así que los polos son un pequeño refugio). Un organismo sin vecinos no
+   muere por azar.
 6. **Salto.** Si `v > 0`, su posición candidata es:
    - errante: `(x + v·N(0,1), y + v·N(0,1))`;
    - con rumbo y heredero: `(x + v·cos θ, y + v·sen θ)`, sin azar. Avanza `v` casillas por
