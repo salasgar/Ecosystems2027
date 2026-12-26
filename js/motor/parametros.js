@@ -190,6 +190,8 @@ export const DEFINICIONES = [
     ayuda: 'Energía que pierde en cada ciclo un organismo que está en una casilla con un tóxico y no tiene el código de su resistencia. Con resistencia, pierde esa cantidad multiplicada por 1 − nivel/14: nada con las 17 letras.' },
   { clave: 'inicioToxicos', grupo: 'cromosoma', nombre: 'Tóxicos: año en que aparecen', defecto: 0, min: 0, max: 100000, cambio: 'reiniciar',
     ayuda: 'Los tóxicos no cuestan nada hasta que empieza este año, y desde entonces actúan siempre. Con 0 están desde el principio. Las capacidades de resistirlos existen en el cromosoma desde el principio, pero antes de ese año no sirven para nada.' },
+  { clave: 'aniosSubidaToxicos', grupo: 'cromosoma', nombre: 'Tóxicos: años que tardan en llegar a su coste', defecto: 0, min: 0, max: 100000, cambio: 'reiniciar',
+    ayuda: 'Con 0, los tóxicos aparecen de golpe con todo su coste. Con otro valor, su coste sube en línea recta, día a día, desde 0 en el año en que aparecen hasta el coste entero al cabo de esos años.' },
   { clave: 'nutrientes', grupo: 'cromosoma', nombre: 'Nutrientes', defecto: 0, min: 0, max: 2, entero: true, cambio: 'reiniciar',
     ayuda: 'El nutriente 1 está en la mitad oeste del tablero y el 2, en la mitad norte. Absorber cada uno es una capacidad más del cromosoma, con su secuencia de 17 letras y su nivel de 0 a 14.' },
   { clave: 'gananciaNutriente', grupo: 'cromosoma', nombre: 'Nutrientes: energía por ciclo con el nivel máximo', defecto: 1, min: 0, max: 100, cambio: 'reiniciar',

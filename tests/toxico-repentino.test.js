@@ -7,7 +7,7 @@ import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
 import { porDefecto } from '../js/motor/parametros.js';
-import { letrasDeTexto, tablaDeCodigo } from '../js/motor/cromosoma.js';
+import { letrasDeTexto, tablaDeCodigo, parteDeToxicos } from '../js/motor/cromosoma.js';
 import { podar, pesos, letrasCambiadas, juntar, repartir } from '../herramientas/medidas-fosiles.mjs';
 import { mundoMudo, genes, instantanea, contCercana, colocar, verificarEstado } from './ayudas.js';
 
@@ -56,6 +56,20 @@ test('inicioToxicos: con 0 es el tóxico de siempre, y sin tóxicos no hace nada
   const c = vivo({ toxicos: 0 }), d = vivo({ toxicos: 0, inicioToxicos: 1 });
   avanzar(c, 1500); avanzar(d, 1500);
   assert.deepEqual(estado(c), estado(d));
+});
+
+test('aniosSubidaToxicos: el coste sube en línea recta, día a día, y se queda en el entero', () => {
+  assert.equal(porDefecto().aniosSubidaToxicos, 0);
+  const p = { diasPorAnio: 10, inicioToxicos: 1, aniosSubidaToxicos: 2 };
+  assert.deepEqual([9, 10, 15, 20, 30, 99].map((d) => parteDeToxicos(p, d)), [0, 0, 0.25, 0.5, 1, 1]);
+  assert.equal(parteDeToxicos({ ...p, aniosSubidaToxicos: 0 }, 9), 0);
+  assert.equal(parteDeToxicos({ ...p, aniosSubidaToxicos: 0 }, 10), 1);
+  const m = mundoMudo({ columnas: 16, filas: 8, diasPorAnio: 10, ciclosPorDia: 24, cromosoma: 'si', modoLuz: 'uniforme', mutacionLetra: 0, poblacionArranque: 0, ...TOXICO, costeToxico: 2, inicioToxicos: 1, aniosSubidaToxicos: 1 });
+  const i = colocar(m, 3, 4, genes({ cromosoma: '3'.repeat(150) }), 1000);
+  avanzar(m, 240 + 3 * 24 + 5); // tres días enteros y cinco ciclos del cuarto, partido a mitad de día
+  avanzar(m, 7);
+  const debe = 24 * (0 + 0.1 + 0.2) + 12 * 0.3;
+  assert.ok(Math.abs(1000 - m.energia[i] - debe) < 1e-9, `${1000 - m.energia[i]} y no ${debe}`);
 });
 
 test('ramas: salir del tronco guardado da lo mismo que simularlo seguido con el tóxico puesto', () => {

@@ -3,16 +3,17 @@
 // genealogía completa de los que viven al final. Lo analiza herramientas/analizar-fosiles.mjs.
 //
 //   node herramientas/fosiles.mjs --parametros archivo.json --salida carpeta --nombre serie
-//        [--semillas 1,2,3] [--anios 60] [--costes 0,1.5,2] [--muestra 10] [--hilos 6] [clave=valor …]
+//        [--semillas 1,2,3] [--anios 60] [--ramas control:0:0,golpe:1.5:0] [--muestra 10] [--hilos 6]
+//        [clave=valor …]
 //
 // De cada semilla se simula una sola vez el tronco (hasta `inicioToxicos`, cuando el tóxico no
-// actúa todavía) y de él salen tantas ramas como valores de `costeToxico` haya en --costes: son la
-// misma simulación hasta ese día. Con coste 0 el tóxico no hace nada: es el control.
+// actúa todavía) y de él salen las ramas de --ramas, cada una NOMBRE:costeToxico:aniosSubidaToxicos:
+// son la misma simulación hasta ese día. Con coste 0 el tóxico no hace nada: es el control.
 //
 // No cambia la simulación: el rastro de linaje y el aviso de cada muerte no gastan azar. Que
 // un muerto se conserve o no se decide después: aquí se cuentan todos.
 //
-// Escribe un archivo por rama, SERIE-sSEMILLA-cCOSTE.json.gz:
+// Escribe un archivo por rama, SERIE-sSEMILLA-RAMA.json.gz:
 //   formas    lista de formas: los niveles enteros (0 a 14) de cada capacidad de `caps`
 //   serie     por muestra: día, organismos y contadores acumulados del motor
 //   vivos, muertos   por muestra, [forma, cuántos, forma, cuántos, …]; los muertos, desde la anterior
@@ -96,11 +97,12 @@ function terminar(mundo, cuaderno, datos) {
   return { ...datos, parametros: mundo.p, finArranque: mundo.arranque.diaFin, caps, formas, serie, vivos, muertos, linea };
 }
 
-const archivoDe = (o, semilla, coste) => join(o.salida, `${o.nombre}-s${semilla}-c${coste}.json.gz`);
+const archivoDe = (o, semilla, rama) => join(o.salida, `${o.nombre}-s${semilla}-${rama}.json.gz`);
+const ramasDe = (o) => o.ramas.split(',').map((r) => { const [rama, coste, subida] = r.split(':'); return { rama, coste: Number(coste), subida: Number(subida) }; });
 
 /** Simula una semilla: el tronco y una rama por cada coste. */
 function semillaEntera({ parametros, o, semilla }) {
-  const mundo = crearMundo({ ...parametros, costeToxico: 0 }, semilla);
+  const mundo = crearMundo({ ...parametros, costeToxico: 0, aniosSubidaToxicos: 0 }, semilla);
   sembrar(mundo);
   const p = mundo.p;
   const muestra = o.muestra;
@@ -116,24 +118,25 @@ function semillaEntera({ parametros, o, semilla }) {
   };
   seguir(mundo, tronco, Math.min(inicio, fin), muestra, avisar('tronco'));
   const estado = estadoDeMundo(mundo);
-  for (const coste of o.costes) {
-    const rama = mundoDeEstado({ ...structuredClone(estado), p: { ...p, costeToxico: coste } });
+  for (const { rama, coste, subida } of ramasDe(o)) {
+    if (existsSync(archivoDe(o, semilla, rama))) continue;
+    const mundoRama = mundoDeEstado({ ...structuredClone(estado), p: { ...p, costeToxico: coste, aniosSubidaToxicos: subida } });
     const cuaderno = copiar(tronco);
     ultimo = -1;
-    seguir(rama, cuaderno, fin, muestra, avisar(`c${coste}`));
-    const datos = terminar(rama, cuaderno, { serie_: o.nombre, semilla, coste, inicio, muestra });
-    writeFileSync(archivoDe(o, semilla, coste), gzipSync(JSON.stringify(datos)));
+    seguir(mundoRama, cuaderno, fin, muestra, avisar(rama));
+    const datos = terminar(mundoRama, cuaderno, { nombre: o.nombre, semilla, rama, coste, subida, inicio, muestra });
+    writeFileSync(archivoDe(o, semilla, rama), gzipSync(JSON.stringify(datos)));
   }
 }
 
 if (isMainThread) {
   const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
-    semillas: [1], anios: 60, costes: [0, 1.5], muestra: 10, hilos: 1, salida: null, nombre: 'prueba',
+    semillas: [1], anios: 60, ramas: 'control:0:0,golpe:1.5:0', muestra: 10, hilos: 1, salida: null, nombre: 'prueba',
   });
   if (!o.salida) { console.error('Falta --salida carpeta'); process.exit(1); }
   mkdirSync(o.salida, { recursive: true });
   // Reanudable: una semilla con todas sus ramas guardadas no se repite.
-  const cola = o.semillas.filter((s) => !o.costes.every((k) => existsSync(archivoDe(o, s, k))));
+  const cola = o.semillas.filter((s) => !ramasDe(o).every((r) => existsSync(archivoDe(o, s, r.rama))));
   const uno = () => {
     const semilla = cola.shift();
     if (semilla === undefined) return;

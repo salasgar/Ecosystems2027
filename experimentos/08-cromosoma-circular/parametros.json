@@ -70,6 +70,7 @@
     "toxicos": 0,
     "costeToxico": 1,
     "inicioToxicos": 0,
+    "aniosSubidaToxicos": 0,
     "nutrientes": 0,
     "gananciaNutriente": 1,
     "repartoSustancias": "zonas",
