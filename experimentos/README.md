@@ -47,6 +47,12 @@ de la ficha (parámetros y semilla) y reinicia. También vale «Importar paráme
 archivo y después «Reiniciar». La app enseña una sola simulación; las cifras de las fichas
 salen de varias semillas, con las herramientas de abajo.
 
+**Con un enlace.** La dirección de la app puede llevar el experimento, la semilla y los
+parámetros que cambian: <https://salasgar.github.io/Ecosystems2027/#exp=08&semilla=7&mutacionLetra=0.01>.
+El formato está en el [README](../README.md#enlaces-a-una-configuración). El número del
+experimento es lo que lo identifica en los enlaces: si se cambia, o si se cambian los
+parámetros de su ficha, los enlaces ya repartidos abren otra cosa.
+
 **Sin interfaz.** Cada ficha da sus órdenes. Todas tienen esta forma:
 
 ```
@@ -97,7 +103,7 @@ Hace falta Node 22 o posterior y nada más: no hay dependencias.
 4. Los hallazgos se apuntan en la ficha y en [HALLAZGOS.md](HALLAZGOS.md), cada uno con la
    cifra que lo sostiene y el archivo donde está.
 5. Una opción más en el selector «Experimento» de `index.html`, dentro del grupo de su
-   característica, y una etiqueta de git.
+   característica, y una etiqueta de git. Con eso ya funcionan los enlaces `#exp=NN`.
 6. Su `descripcion.html` para la app, con el resumen primero. Sin ella, la app simplemente no
    enseña la sección.
 

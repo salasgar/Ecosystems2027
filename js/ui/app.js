@@ -12,6 +12,9 @@ import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
+import {
+  codificarEnlace, leerEnlace, buscarExperimento, configuracionDeEnlace, pideAlgo, avisoDeIgnorados, avisoDeExperimento,
+} from './enlaces.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import { detalleRutas } from './rutas.js';
 
@@ -61,8 +64,9 @@ let csvPendiente = false;
 // { carpeta, semilla, parametros }, o null si los parámetros son libres.
 let experimento = leer('experimento', null);
 let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
-let avisoImportacion = '';  // el último archivo importado traía parámetros que esta versión no conoce
+let avisoImportacion = '';  // el último archivo importado, o el enlace abierto, traía cosas que esta versión no conoce
 let avisoExportacion = '';  // lo último exportado no coincide con el panel, o se cambió sobre la marcha
+let enlaceAbierto = null;   // con un enlace en la dirección, el del panel al abrirlo: si deja de coincidir, se quita
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
@@ -77,6 +81,7 @@ function crearMundo() {
   guardar('semilla', semilla);
   ultimasSeries = null;
   avisoExportacion = '';
+  $('enlace-copiado').hidden = true;
   celdaElegida = null;
   $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
   trabajador.postMessage({ tipo: 'crear', parametros, semilla });
@@ -702,47 +707,58 @@ const conToxicos = (p) => Boolean(p) && p.cromosoma === 'si' && p.toxicos > 0;
 /** ¿Puede cambiar la longitud del cromosoma (experimento 19)? */
 const conLongitud = (p) => Boolean(p) && p.cromosoma === 'si' && p.mutacionLongitud > 0;
 
-/** Pone los parámetros y la semilla de una ficha y reinicia. */
+/** Pone los parámetros y la semilla de una ficha y reinicia. Dice si lo ha conseguido. */
 async function cargarExperimento(carpeta) {
   try {
-    experimento = await leerFicha(carpeta);
-    // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
-    // longitud del cromosoma cambia, las letras.
-    const colorCapacidades = conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
-    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
-      $('s-color').value = colorCapacidades;
-      $('s-color').dispatchEvent(new Event('change'));
-    }
-    guardar('experimento', experimento);
-    $('i-semilla').value = experimento.semilla;
-    ponerParametros(experimento.parametros);
-    // Con la cadena trófica, el mapa enseña de entrada los niveles y las modalidades.
-    if (experimento.parametros.cadenaTrofica === 'si') {
-      modoColor = 'cadena';
-      $('s-color').value = modoColor;
-      guardar('color', modoColor);
-      actualizarLeyenda();
-    }
-    // Si el mapa se había quedado en un color de un mecanismo que este experimento
-    // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
-    const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
-    const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
-    if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
-      || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
-      || (modoColor === 'letras' && !conLongitud(experimento.parametros))
-      || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
-      || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
-      || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')
-      || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(experimento.parametros))) {
-      $('s-color').value = 'vel';
-      $('s-color').dispatchEvent(new Event('change'));
-    }
-    crearMundo();
-    mostrarError('');
+    const ficha = await leerFicha(carpeta);
+    ponerConfiguracion(ficha, ficha);
+    return true;
   } catch {
     actualizarExperimento(); // el selector vuelve a lo que había
     mostrarError('No se ha podido cargar ese experimento.');
+    return false;
   }
+}
+
+/**
+ * Pone unos parámetros y una semilla, elige un color del mapa que les vaya y reinicia.
+ * `ficha` es la del experimento con el que se comparan, o null si son libres.
+ */
+function ponerConfiguracion(ficha, { parametros: nuevos, semilla, aviso = '' }) {
+  experimento = ficha;
+  // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
+  // longitud del cromosoma cambia, las letras.
+  const colorCapacidades = conLongitud(nuevos) ? 'letras' : conToxicos(nuevos) ? 'resistencias' : 'rgb';
+  if (nuevos.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
+    $('s-color').value = colorCapacidades;
+    $('s-color').dispatchEvent(new Event('change'));
+  }
+  guardar('experimento', experimento);
+  $('i-semilla').value = semilla;
+  ponerParametros(nuevos, aviso);
+  // Con la cadena trófica, el mapa enseña de entrada los niveles y las modalidades.
+  if (nuevos.cadenaTrofica === 'si') {
+    modoColor = 'cadena';
+    $('s-color').value = modoColor;
+    guardar('color', modoColor);
+    actualizarLeyenda();
+  }
+  // Si el mapa se había quedado en un color de un mecanismo que este experimento
+  // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
+  const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
+  const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
+  if ((modoColor === 'cadena' && nuevos.cadenaTrofica !== 'si')
+    || (deCapacidades.includes(modoColor) && nuevos.capacidades === 'no')
+    || (modoColor === 'letras' && !conLongitud(nuevos))
+    || (modoColor === 'resistencias' && !conToxicos(nuevos))
+    || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(nuevos) > 1))
+    || (deCincoTestigos.includes(modoColor) && nuevos.testigos !== 'cinco')
+    || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(nuevos))) {
+    $('s-color').value = 'vel';
+    $('s-color').dispatchEvent(new Event('change'));
+  }
+  crearMundo();
+  mostrarError('');
 }
 
 /**
@@ -753,6 +769,7 @@ function actualizarExperimento() {
   const sub = $('subtitulo');
   sub.textContent = '';
   $('s-experimento').value = experimento ? experimento.carpeta : '';
+  revisarEnlaces();
   if (!experimento) {
     sub.textContent = 'Parámetros libres';
     document.title = 'Ecosystems 2027';
@@ -793,6 +810,11 @@ function actualizarExperimento() {
     const aDescripcion = document.createElement('a');
     aDescripcion.href = '#descripcion';
     aDescripcion.textContent = 'descripción';
+    // Sin tocar la dirección: puede llevar el enlace a esta configuración.
+    aDescripcion.addEventListener('click', (suceso) => {
+      suceso.preventDefault();
+      $('descripcion').scrollIntoView();
+    });
     sub.append(' · ', aDescripcion);
   }
   const enlace = document.createElement('a');
@@ -806,6 +828,85 @@ function actualizarExperimento() {
   $('b-restaurar').hidden = !estado;
 }
 
+// ---------------------------------------------------------------- Enlaces a una configuración
+
+const APP_PUBLICADA = 'https://salasgar.github.io/Ecosystems2027/';
+
+/** Fragmento que abre lo que hay ahora en el panel. */
+const enlaceDelPanel = () => codificarEnlace({
+  carpeta: experimento?.carpeta, base: experimento?.parametros, parametros, semilla: semillaDelPanel(),
+});
+
+/**
+ * Abre la configuración que pide la dirección (ver enlaces.js) y dice si lo ha hecho. Si no pide
+ * ninguna, o es de un experimento que no está, no cambia nada.
+ */
+async function abrirEnlace() {
+  const enlace = leerEnlace(location.hash);
+  if (!enlace) return false;
+  enlaceAbierto = null;
+  const noAbierto = (aviso) => {
+    avisoImportacion = aviso;
+    actualizarPanel();
+    enlaceAbierto = enlaceDelPanel();
+    return false;
+  };
+  const carpeta = enlace.experimento === null ? null : buscarExperimento(enlace.experimento, Object.keys(NOMBRES_EXPERIMENTOS));
+  if (enlace.experimento !== null && !carpeta) return noAbierto(avisoDeExperimento(enlace.experimento));
+  if (!pideAlgo(enlace)) return noAbierto(avisoDeIgnorados(enlace));
+  let ficha = null;
+  try {
+    if (carpeta) ficha = await leerFicha(carpeta);
+  } catch {
+    return noAbierto('No se ha podido cargar el experimento del enlace. Recarga la página para volver a intentarlo.');
+  }
+  if (enlace.ritmo !== null) $('s-ritmo').value = enlace.ritmo; // no se recuerda: es del enlace
+  ponerConfiguracion(ficha, configuracionDeEnlace(enlace, ficha));
+  enlaceAbierto = enlaceDelPanel();
+  if (enlace.auto) trabajador.postMessage({ tipo: 'reproducir' });
+  return true;
+}
+
+/**
+ * Al cambiar algo en el panel, ni la dirección ni el enlace copiado dicen ya lo que hay: se
+ * quitan. Así, al recargar la página se sigue con lo último y no se vuelve al enlace.
+ */
+function revisarEnlaces() {
+  const actual = enlaceDelPanel();
+  if (enlaceAbierto !== null && enlaceAbierto !== actual) {
+    enlaceAbierto = null;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  if (!$('enlace-copiado').hidden && !$('t-enlace').value.endsWith(`#${actual}`)) $('enlace-copiado').hidden = true;
+}
+
+/** Copia el enlace a lo que hay en el panel, y lo deja a la vista por si no se puede copiar. */
+async function copiarEnlace() {
+  const direccion = `${location.origin}${location.pathname}#${enlaceDelPanel()}`;
+  const casilla = $('t-enlace');
+  casilla.value = direccion;
+  $('enlace-copiado').hidden = false;
+  let texto;
+  try {
+    await navigator.clipboard.writeText(direccion);
+    texto = 'Enlace copiado.';
+  } catch {
+    casilla.select();
+    texto = 'El navegador no ha dejado copiarlo: cópialo de aquí.';
+  }
+  if (!enMundo || DEFINICIONES.some((d) => enMundo[d.clave] !== parametros[d.clave]) || semillaEnMundo !== semillaDelPanel()) {
+    texto += ' Lleva lo que dice el panel, que no es lo que está en marcha: reinicia para verlo.';
+  } else if (tocadoEnMarcha) {
+    texto += ' Ha habido cambios con la simulación en marcha: el enlace pone los valores de ahora desde el principio, así que puede no salir igual.';
+  }
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    texto += ` Es de esta copia local: para publicarlo, cambia el principio por ${APP_PUBLICADA}`;
+  }
+  $('mensaje-enlace').textContent = texto;
+}
+
+// ---------------------------------------------------------------- Cambios en el panel
+
 function alCambiarParametro(clave, valor) {
   avisoExportacion = '';
   parametros = validar({ ...parametros, [clave]: valor });
@@ -818,7 +919,7 @@ function alCambiarParametro(clave, valor) {
   actualizarPanel();
 }
 
-/** Cambia de golpe todos los parámetros del panel. El aviso solo lo trae la importación. */
+/** Cambia de golpe todos los parámetros del panel. El aviso solo lo traen la importación y los enlaces. */
 function ponerParametros(nuevos, aviso = '') {
   avisoImportacion = aviso;
   avisoExportacion = '';
@@ -963,6 +1064,10 @@ $('b-exportar-parametros').addEventListener('click', () => {
   else exportarParametros(null);
 });
 $('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
+$('b-copiar-enlace').addEventListener('click', copiarEnlace);
+$('t-enlace').addEventListener('focus', () => $('t-enlace').select());
+// Otro enlace pegado en la misma pestaña cambia la dirección sin recargar la página.
+window.addEventListener('hashchange', abrirEnlace);
 
 /** Aviso para un archivo con parámetros que esta versión no conoce (validar los descarta). */
 function avisoDeDesconocidos(claves) {
@@ -1038,5 +1143,6 @@ $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').c
 $('c-sin-noche').checked = leer('sinNoche', false) === true;
 $('leyenda-noche').hidden = $('c-sin-noche').checked;
 for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
-crearMundo();
+// Si la dirección trae una configuración, manda sobre lo recordado.
+if (!(await abrirEnlace())) crearMundo();
 requestAnimationFrame(fotogramas);
