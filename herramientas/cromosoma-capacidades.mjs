@@ -386,10 +386,16 @@ function simular({ parametros, semilla, anios, muestra, conArmas }) {
 // Cuentas sobre las muestras (exportadas para sus tests)
 // ---------------------------------------------------------------------------
 
+/** «, de n semillas» cuando a alguna le falta la cifra (porque se extinguió, por ejemplo). */
+const deCuantas = (v) => {
+  const n = v.filter(Number.isFinite).length;
+  return n > 0 && n < v.length ? ` (n = ${n} de ${v.length})` : '';
+};
+
 /** «media ± error típico» de los valores de las semillas. */
 export function margen(v, comoPct = false) {
   const k = comoPct ? 100 : 1;
-  return `${f(k * media(v), 3)} ± ${f(k * errorTipico(v), 2)}${comoPct ? ' %' : ''}`;
+  return `${f(k * media(v), 3)} ± ${f(k * errorTipico(v), 2)}${comoPct ? ' %' : ''}${deCuantas(v)}`;
 }
 
 /** Tasas entre muestras consecutivas (lo que el motor da acumulado): se añaden a cada muestra. */
@@ -709,7 +715,7 @@ export async function programa(argumentos) {
   lineas.push('Nivel de cada capacidad menos el de la que no hace nada (media de las semillas ± error típico):');
   lineas.push('  ' + funcionales.map((c) => {
     const v = semillas.map((s) => resumenes.get(s)[`nivel.${c}`] - resumenes.get(s)['nivel.neutra']);
-    return `${NOMBRES[c]} ${f(media(v), 3)} ± ${f(errorTipico(v), 2)}`;
+    return `${NOMBRES[c]} ${margen(v)}`;
   }).join(' · '));
   lineas.push('');
 

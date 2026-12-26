@@ -134,7 +134,7 @@ test('medir: quien ni cubre gastos ni ataca se cuenta aparte, y las cuatro clase
   cerca(m.plantas + m.mixtos + m.cazadores + m.nada, 1);
 });
 
-test('margen: si a alguna semilla le falta la cifra (extinguida), se dice de cuántas es la media', { todo: 'auditoría 3: la semilla extinguida desaparece sin aviso' }, () => {
+test('margen: si a alguna semilla le falta la cifra (extinguida), se dice de cuántas es la media', () => {
   assert.equal(margen([1, 2, 3, NaN]), '2 ± 0.58 (n = 3 de 4)');
   assert.equal(margen([NaN, NaN]), '— ± —', 'una medida que no existe no lleva aviso');
 });
