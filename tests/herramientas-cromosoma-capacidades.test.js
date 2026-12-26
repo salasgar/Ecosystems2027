@@ -138,3 +138,13 @@ test('margen: si a alguna semilla le falta la cifra (extinguida), se dice de cu�
   assert.equal(margen([1, 2, 3, NaN]), '2 ± 0.58 (n = 3 de 4)');
   assert.equal(margen([NaN, NaN]), '— ± —', 'una medida que no existe no lleva aviso');
 });
+
+test('medir: quien no vive de nada en ninguna zona no cuenta como un nicho', { todo: 'auditoría 6: «ninguna» cuenta como un nicho más' }, () => {
+  // Las tres plantas sin resistencia viven en las zonas sin tóxico; los tres vacíos, en ninguna.
+  const m = medirMundo(mundoCon([PLANTA, PLANTA, PLANTA, VACIO, VACIO, VACIO], { toxicos: 1, costeToxico: 5 }));
+  assert.equal(m.nichos.length, 2);
+  assert.ok(m.nichos.some(([n]) => n === 'ninguna'));
+  cerca(m.nichosEfectivos, 1);
+  assert.equal(m.nichosConviven, 0);
+  cerca(m.sinNicho, 0.5);
+});
