@@ -287,12 +287,26 @@ export function primerMaximo(r) {
   return null;
 }
 
+/** La serie menos su recta de mínimos cuadrados. */
+export function sinTendencia(serie) {
+  const n = serie.length;
+  const mx = (n - 1) / 2, my = media(serie);
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (i - mx) * (serie[i] - my); sxx += (i - mx) ** 2; }
+  const pendiente = sxx > 0 ? sxy / sxx : 0;
+  const resto = serie.map((v, i) => v - my - pendiente * (i - mx));
+  // Una recta exacta deja solo restos de redondeo: serie constante, sin ciclo.
+  const escala = Math.max(1, Math.abs(my)) * 1e-9;
+  return resto.every((v) => Math.abs(v) < escala) ? resto.fill(0) : resto;
+}
+
 /** Amplitud relativa y ciclo de una serie con una muestra cada `paso` días. */
 export function analizarSerie(serie, paso) {
   const mu = media(serie);
   const absoluta = desviacion(serie);
   const amplitud = mu > 0 ? absoluta / mu : NaN;
-  const r = autocorrelacion(serie, Math.floor(serie.length / 2));
+  // La autocorrelación, sobre la serie sin su tendencia: una deriva lenta tapa los ciclos.
+  const r = autocorrelacion(sinTendencia(serie), Math.floor(serie.length / 2));
   const max = primerMaximo(r);
   const claro = max !== null && max.valor >= AUTOCORRELACION_CLARA;
   return { amplitud, absoluta, periodo: max ? max.retardo * paso : NaN, valor: max ? max.valor : NaN, claro };

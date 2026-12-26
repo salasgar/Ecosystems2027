@@ -81,7 +81,7 @@ test('errorTipicoDe: desviación con n − 1 dividida por la raíz de n', () => 
   cerca(errorTipicoDe([4, 6]), 1);
 });
 
-test('analizarSerie: encuentra un ciclo de 1 000 días aunque la serie tenga una deriva', { todo: 'auditoría 5: con deriva no ve ningún ciclo' }, () => {
+test('analizarSerie: encuentra un ciclo de 1 000 días aunque la serie tenga una deriva', () => {
   // 10 000 días con una muestra cada 5: onda de amplitud 2 y periodo 1 000, y una subida de 10 unidades.
   const serie = Array.from({ length: 2000 }, (_, i) => 10 + 2 * Math.sin((2 * Math.PI * i) / 200) + (10 * i) / 2000);
   const a = analizarSerie(serie, 5);
