@@ -95,3 +95,11 @@ test('genealogia-cromosoma: escribe una ficha por muestra y archivos del tamaño
   assert.equal(readFileSync(join(dir, 'celdas.bin')).length, 4 * total);
   assert.equal(readFileSync(join(dir, 'cromosomas.bin')).length, 150 * total);
 });
+
+test('con luz por latitud, «vive de la luz» se decide con la luz de su fila', { todo: 'auditoría 4: se usa el umbral de luz uniforme para todo el tablero' }, async () => {
+  // Fotosíntesis 10 y ataque: en el ecuador cubre gastos; en la fila polar, no.
+  const muestra = [org(10, 5, 0, -1, 0), org(10, 5, 0, -1, 8)];
+  const d = await analiza(escribir('latitud', [muestra, muestra.map((o, i) => ({ ...o, padre: i }))], { modoLuz: 'elevacion' }));
+  // cazadores, expuestas, protegidas, ni luz ni ataque, sin decidir
+  assert.deepEqual(d.serie[1].c, [1, 0, 0, 0, 1]);
+});
