@@ -101,7 +101,7 @@ test('visibles-graficas: pestañas de cada experimento', () => {
   assert.equal(de('32-nutrientes-y-toxicos'), 'poblacion latitud energia'); // con el tóxico al sur, las filas ya no son iguales
   assert.equal(de('01-coste-de-moverse'), 'poblacion genes latitud migracion energia estrategias');
   assert.equal(de('03-herencia-del-rumbo'), 'poblacion genes latitud migracion energia estrategias especies');
-  assert.equal(de('08-cromosoma-circular'), 'poblacion energia capacidades');
+  assert.equal(de('08-cromosoma-circular'), 'poblacion genes energia capacidades'); // en Genes, el reparto de la fotosíntesis
   assert.equal(de('06-ataque-fotosintesis-defensa'), 'poblacion genes migracion energia estrategias capacidades');
 });
 

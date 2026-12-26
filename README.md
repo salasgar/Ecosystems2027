@@ -56,8 +56,10 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
   simulación.
 - **Gráficas.**
   - Población: organismos, nacimientos y muertes.
-  - Genes: cómo se reparte la población en cada gen a lo largo del tiempo.
-  - Latitud: ocupación, velocidad y capacidad por latitud y fecha.
+  - Genes: cómo se reparte la población en cada gen y en cada capacidad (fotosíntesis, ataque,
+    defensa…) a lo largo del tiempo.
+  - Latitud: ocupación, velocidad, capacidad de almacenamiento y media de cada capacidad
+    (fotosíntesis, ataque, defensa…) por latitud y fecha.
   - Migración: la población frente al sol, y cuánto se desplazan los linajes.
   - Energía: en qué se gasta.
   - Estrategias: velocidad frente a capacidad en el momento actual.
@@ -163,6 +165,7 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
   mundo.js         estado: tablero y organismos en arrays tipados
   ciclo.js         el ciclo de reloj
   estadisticas.js  qué se mide          serie.js   series de memoria acotada
+  cifras.js        qué capacidades hay en un mundo y su cifra de 0 a 100, para las estadísticas
   serializar.js    guardar y cargar
   capacidades.js   ataque, fotosíntesis y defensa; gen de parentesco (experimento 6)
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página

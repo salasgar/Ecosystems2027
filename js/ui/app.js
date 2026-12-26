@@ -3,6 +3,7 @@
 
 import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } from '../motor/parametros.js';
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
+import { CIFRAS, medianaDeCifra } from '../motor/cifras.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
@@ -423,6 +424,36 @@ function lineasDe(id, { series, ...resto }) {
   dibujarLineas($(id), { ...resto, series: series.filter((serie) => !serie.canal || enUso.ve(serie.canal)) });
 }
 
+/** Reparto de la población en cada capacidad (de 0 a 100) a lo largo del tiempo. */
+function dibujarRepartos(s, etiquetaX) {
+  const escala = s.escalaCifras;
+  const n = escala.intervalos;
+  for (const { clave, nombre } of CIFRAS) {
+    const lienzo = $(`g-gen-${clave}`);
+    const serie = s.repartos[clave];
+    if (lienzo.hidden || !serie) continue;
+    // Como en los genes: el valor mayor arriba, y los intervalos sin nadie, vacíos.
+    const datos = new Float32Array(serie.longitud * n);
+    const mediana = new Float32Array(serie.longitud);
+    for (let j = 0; j < serie.longitud; j++) {
+      for (let k = 0; k < n; k++) {
+        const v = serie.datos[j * n + k];
+        datos[j * n + (n - 1 - k)] = v > 0 ? v : NaN;
+      }
+      mediana[j] = medianaDeCifra(serie.datos, j * n, escala);
+    }
+    dibujarMapaCalor(lienzo, {
+      datos, columnas: serie.longitud, filas: n,
+      x0: s.diaPrimera / s.diasPorAnio,
+      x1: (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio,
+      y0: escala.min + n * escala.ancho, y1: escala.min,
+      etiquetaX, etiquetaY: 'De 0 a 100', etiquetaValor: 'Fracción de la población',
+      titulo: nombre, valorLog: true,
+      lineas: [{ nombre: 'Mediana', y: mediana, color: '#ff5a5f' }],
+    });
+  }
+}
+
 function dibujarPestana() {
   const s = ultimasSeries;
   if (!s) return;
@@ -472,6 +503,7 @@ function dibujarPestana() {
         lineas: [{ nombre: 'Mediana', y: remuestrear(e(`${gen.clave}Mediana`), esc.paso, serie.longitud, serie.paso), color: '#ff5a5f' }],
       });
     }
+    dibujarRepartos(s, X);
   }
 
   if (pestana === 'latitud' && s.latitud && s.reciente) {
@@ -507,6 +539,13 @@ function dibujarPestana() {
       ...comun, datos: grupo.cap.datos, etiquetaValor: 'Capacidad',
       titulo: 'Capacidad de almacenamiento por latitud (media geométrica)', paleta: 'secuencialFria', valorLog: true,
     });
+    for (const { clave, nombre } of CIFRAS) {
+      if ($(`g-lat-${clave}`).hidden || !grupo[clave]) continue;
+      dibujarMapaCalor($(`g-lat-${clave}`), {
+        ...comun, datos: grupo[clave].datos, etiquetaValor: 'Media (de 0 a 100)',
+        titulo: `${nombre} por latitud (media)`, minValor: 0,
+      });
+    }
   }
 
   if (pestana === 'migracion' && esc) {

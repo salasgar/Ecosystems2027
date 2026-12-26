@@ -163,4 +163,12 @@ export class SerieReciente {
     s.longitud = e.datos.length / e.canales;
     return s;
   }
+
+  /** Serie sin ningún dato pero con la misma longitud que el estado `e`. */
+  static sinDatosComo(e) {
+    const s = new SerieReciente(e.canales, e.capacidad);
+    s.datos.fill(NaN);
+    s.longitud = e.datos.length / e.canales;
+    return s;
+  }
 }

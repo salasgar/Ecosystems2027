@@ -13,6 +13,7 @@
 // Sin DOM: se prueba en Node.
 
 import { conDistanciaHeredable } from '../motor/mundo.js';
+import { CIFRAS } from '../motor/cifras.js';
 import {
   conCromosoma, conRutas, conMedio, conReparto, conDosTipos, conAtaque, conParentesco,
   testigosPagan, varia, velocidadEsGen, seMueven, conHerederos, conRumbo,
@@ -97,6 +98,11 @@ const REGLAS = {
   'g-cap-parentesco': conParentesco,
   'g-cap-perdonados': conParentesco,
 };
+// El reparto de cada capacidad y su media por latitud, si la hay en ese mundo.
+for (const { clave, hay } of CIFRAS) {
+  REGLAS[`g-gen-${clave}`] = hay;
+  REGLAS[`g-lat-${clave}`] = (p) => conLatitudes(p) && hay(p);
+}
 
 /** Claves que tienen regla. */
 export const CON_REGLA = Object.keys(REGLAS);
