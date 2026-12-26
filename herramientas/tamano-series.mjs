@@ -10,6 +10,9 @@
 //          'apoyo'     se compara con su predicción, pero no decide
 //          'explora'   sin predicción que decida (depredación)
 
+import { realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
 /** Lo que vale cada cosa en la base; `parametros.json` lleva estos mismos valores. */
 export const BASE = {
   ganancia: 2, modoLuz: 'uniforme', mantenimiento: 0.5, costeCriaFijo: 20, costeCriaProporcional: 9, mortalidad: 0.002,
@@ -36,11 +39,13 @@ export const SERIES = [
   { nombre: 'despensa', bloque: 3, papel: 'apoyo', p: 0.3, g: 1.8, semillas: 8, cambios: { reservaCriaTamano: 9, costeCriaProporcional: 1 / 9 } },
   { nombre: 'todo-al-cuadrado', bloque: 3, papel: 'apoyo', p: 0.3, g: 4, semillas: 8, cambios: { expMantenimiento: 2 } },
   { nombre: 'sin-coste-fijo', bloque: 3, papel: 'apoyo', p: 0.3, g: 1.8, semillas: 8, cambios: { costeCriaFijo: 0 } },
+  { nombre: 'almacen-10', bloque: 3, papel: 'apoyo', p: 0.3, g: 1.8, semillas: 8, cambios: { mortalidad: 0.0005, almacenTamano: 10 } },
   // Bloque 4: depredación (d). Todos atacan igual (reparto fijo, sin mutación): 80 de fotosíntesis,
   // y la luz sube de 2 a 2,5 para que capten lo mismo que en la base.
   { nombre: 'caza-0', bloque: 4, papel: 'explora', p: 0.3, g: 1.8, semillas: 8, cambios: { ...caza, ...reparto(10, 10), frecuenciaAtaque: 0 } },
   { nombre: 'caza-0.004', bloque: 4, papel: 'explora', p: 0.3, g: 1.8, semillas: 8, cambios: { ...caza, ...reparto(10, 10), frecuenciaAtaque: 0.004 } },
   { nombre: 'caza-0.016', bloque: 4, papel: 'explora', p: 0.3, g: 1.8, semillas: 8, cambios: { ...caza, ...reparto(10, 10), frecuenciaAtaque: 0.016 } },
+  { nombre: 'caza-0.064', bloque: 4, papel: 'explora', p: 0.3, g: 1.8, semillas: 8, cambios: { ...caza, ...reparto(10, 10), frecuenciaAtaque: 0.064 } },
   { nombre: 'caza-ciega-0.016', bloque: 4, papel: 'explora', p: 0.3, g: 1.8, semillas: 8, cambios: { ...caza, ...reparto(11, 9), expFuerza: 0, frecuenciaAtaque: 0.016 } },
 ];
 
@@ -48,4 +53,19 @@ export const SERIES = [
 export function tamanoInicial(serie, arranque) {
   const s = serie[arranque];
   return { tamanoInicialMin: 0.95 * s, tamanoInicialMax: 1.05 * s };
+}
+
+/** Simulaciones de un bloque («serie arranque semilla»), por rondas de semillas: si se corta, todas sus series quedan parejas. */
+export function lista(bloque) {
+  const series = SERIES.filter((s) => s.bloque === bloque);
+  const salida = [];
+  for (let k = 1; k <= Math.max(0, ...series.map((s) => s.semillas)); k++) {
+    for (const s of series) if (k <= s.semillas) for (const ar of ['p', 'g']) salida.push(`${s.nombre} ${ar} ${k}`);
+  }
+  return salida;
+}
+
+// node herramientas/tamano-series.mjs --lista BLOQUE   (lo usa lanza.sh)
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href && process.argv[2] === '--lista') {
+  console.log(lista(Number(process.argv[3])).join('\n'));
 }

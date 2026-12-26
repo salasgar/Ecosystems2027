@@ -5,8 +5,9 @@ Sale de la nota de 2011 «Crecimiendo cuadrático, cúbico, etc.»
 ([IDEAS.md](../IDEAS.md#tamaño-superficie-y-volumen)) y del hallazgo 6.10, la carrera de tamaño del
 [experimento 6](../06-ataque-fotosintesis-defensa/EXPERIMENTO.md).
 
-**Estado (2026-12-26): diseñado, sin simular.** Las predicciones y los criterios de esta ficha se han
-comiteado antes de escribir la regla y antes del primer piloto.
+**Estado (2026-12-26): diseñado, con la tanda en cola.** Las predicciones y los criterios de esta ficha se
+comitearon antes de escribir la regla (0bacb70) y del primer piloto (d57b04e). Después de los pilotos solo se han
+añadido dos series, `almacen-10` y `caza-0.064`; no se ha cambiado ningún criterio.
 
 **La pregunta.** Lo que un cuerpo capta crece con su superficie (el cuadrado del tamaño) y lo que gasta, con
 su volumen (el cubo). Si el tamaño se hereda y muta, ¿se queda la población en un tamaño intermedio? ¿Es el
@@ -88,14 +89,21 @@ su media se aparta un poco si T(s) no es simétrica. Sale de una ecuación sin e
 | `despensa` | la cría recibe 9 de reserva y se pierde 1, en vez de al revés | **1** (1,11) | 1,33 | 2 | 0,98 |
 | `todo-al-cuadrado` | b = 2 (a = b = 2, c = 3) | **1,59** | — | — | 1,61 |
 | `sin-coste-fijo` | coste fijo 0 | **no hay: baja** | 1,33 | 2 | baja |
+| `almacen-10` | mortalidad entre 4 y almacén para 10 crías (añadida tras los pilotos) | **1** | 1,33 | 2 | — |
 | `caza-0` | reparto fijo 10-80-10, sin ataques | **1** | 1,33 | 2 | 0,98 |
 | `caza-0.004` | lo mismo, con ataques: gana el mayor | más de 1 | — | — | 1,12 |
 | `caza-0.016` | lo mismo, 4 veces más ataques | más de 1 | — | — | 1,33 |
+| `caza-0.064` | lo mismo, 16 veces más ataques (añadida tras los pilotos) | más de 1 | — | — | 1,49 |
 | `caza-ciega-0.016` | los mismos ataques, pero siempre gana quien ataca (`expFuerza` = 0) | **1** | — | — | 0,95 |
 
 En `despensa` la cuenta simple tiene un fallo conocido: la cría nace con una parte de lo que necesita para su
 primera cría, y esa ventaja es mayor en los grandes. Contándola sale 1,11. En las demás la diferencia es de
 menos del 2 %.
+
+En `almacen-10`, casi todos tendrán energía de sobra y la cría dependerá de encontrar hueco: es donde menos
+debería pesar el tamaño. La cuenta dice que el óptimo no se mueve, porque sigue contando llegar antes a la primera
+cría, aunque la selección sea más floja. Para la caza no hay óptimo de lápiz y papel; la última columna sale de la
+ecuación sin espacio.
 
 ## Diseño
 
@@ -112,6 +120,19 @@ sobre la segunda mitad (años 3 a 6). Los intervalos son del 95 % entre semillas
 logaritmo. Cada semilla y arranque es una muestra independiente: no se emparejan. Se guarda también, por
 separado, el tamaño de los recién nacidos y el de los muertos por cada causa, para saber **por qué vía** se
 aparta el tamaño de la cuenta si lo hace, y el tamaño sin las dos filas de cada polo, que son un refugio.
+
+**Tiempo.** Por los pilotos, unos 200 minutos de un hilo para las 320 simulaciones, o sea unos 35 con 6 hilos y
+la máquina libre; se cuenta con el doble. La tanda tiene un tope de 100 minutos y no empieza simulaciones nuevas
+pasados 80, ni después de las 13:30 del lunes 28. Es reanudable y rehace el informe tras cada bloque. Si se corta
+a mitad de un bloque, a todas sus series les faltan las mismas semillas.
+
+## Pilotos
+
+Nueve simulaciones cortas (semilla 901, de 0,5 a 2 años), para medir el tiempo y ver que ninguna serie extrema se
+extingue. Están en `pilotos.csv` y no cuentan como resultado. Ninguna se extinguió. **Ya se parecen mucho a lo
+predicho**: 0,41 y 0,42 en `gasto-1.5` (0,435), 1,46 en `gasto-0.125` (1,43), 1,32 en `caza-0.016` (1,33 con la
+ecuación sin espacio), y `todo-al-cubo` pasó de 0,5 a 17. Por eso la tanda, más que decir si la cuenta vale, mide
+cuánto se aparta; y las dos series añadidas buscan condiciones en las que podría fallar.
 
 ## Criterios, fijados antes de simular
 
@@ -142,7 +163,7 @@ ln G frente a ln s\* (una recta con un punto por serie) cabe en 0,9-1,1. **No va
 dónde. Aparte: la cuenta rival, el máximo sobrante, queda **descartada** si en `base` y en `gasto-0.125` el
 intervalo de G queda entero más de un 10 % por debajo de lo que ella dice (1,33 y 5,33).
 
-**Apoyo** (mismo criterio que (c), sin entrar en su veredicto): `muerte-*` y `todo-al-cuadrado`. `despensa`: el
+**Apoyo** (mismo criterio que (c), sin entrar en su veredicto): `muerte-*`, `almacen-10` y `todo-al-cuadrado`. `despensa`: el
 desplazamiento se confirma si el intervalo de G queda por encima de 1,05. `sin-coste-fijo`: «baja sin freno» si G
 queda por debajo de 0,3 en los dos arranques.
 
@@ -168,3 +189,12 @@ que competir con los vecinos, que son parientes, favorece un tamaño distinto de
 | Control con los tres exponentes iguales, no solo a = b | ídem |
 | Mundo sin noche, sin estaciones y sin movimiento | ídem |
 | Caza con reparto fijo: solo evoluciona el tamaño | ídem |
+| Series `almacen-10` y `caza-0.064`, añadidas tras los pilotos y antes de la tanda | ídem |
+
+## Cómo repetirlo
+
+```
+node herramientas/tamano-prediccion.mjs                                  # la cuenta, sin simular
+bash experimentos/31-tamano-superficie-volumen/lanza.sh 6                # la tanda (6 hilos)
+node herramientas/tamano-analisis.mjs /tmp/eco-cola/exp31-crudos experimentos/31-tamano-superficie-volumen/resultados
+```

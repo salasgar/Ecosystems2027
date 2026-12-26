@@ -128,7 +128,7 @@ export function veredictos(sims) {
     veredicto: fallan >= 3 ? 'NO VALE' : aciertan >= 6 && fallan === 0 && dentro(pendiente, 0.9, 1.1) ? 'VALE' : incompletas > 0 ? NC : 'vale en parte',
     rivalDescartada: rival('base') && rival('gasto-0.125') ? SI : completa('base') && completa('gasto-0.125') ? NO : NC,
   };
-  r.apoyo = ['muerte-0.0005', 'muerte-0.006', 'todo-al-cuadrado'].map(contra);
+  r.apoyo = ['muerte-0.0005', 'muerte-0.006', 'almacen-10', 'todo-al-cuadrado'].map(contra);
   const desp = ln('despensa');
   r.despensa = { i: desp, veredicto: !completa('despensa') ? NC : desp.a > L(1.05) ? SI : desp.b < L(1.05) ? NO : NC };
   const sf = [ln('sin-coste-fijo', 'p'), ln('sin-coste-fijo', 'g')];
@@ -139,7 +139,7 @@ export function veredictos(sims) {
     const d = diferencia(de(a).map((s) => s.ln), de(b).map((s) => s.ln));
     return { a, b, d, veredicto: !completa(a) || !completa(b) ? NC : d.a > 0.05 ? 'sube' : d.b < -0.05 ? 'baja' : dentro(d, -0.05, 0.05) ? 'no se mueve' : NC };
   };
-  r.d = [caza('caza-0.004', 'caza-0'), caza('caza-0.016', 'caza-0'), caza('caza-ciega-0.016', 'caza-0'), caza('caza-0.016', 'caza-ciega-0.016')];
+  r.d = [caza('caza-0.004', 'caza-0'), caza('caza-0.016', 'caza-0'), caza('caza-0.064', 'caza-0'), caza('caza-ciega-0.016', 'caza-0'), caza('caza-0.016', 'caza-ciega-0.016')];
   return r;
 }
 
