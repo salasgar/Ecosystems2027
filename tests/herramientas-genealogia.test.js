@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { programa as analizar } from '../herramientas/analizar-genealogia.mjs';
 import { programa as genealogia } from '../herramientas/genealogia-cromosoma.mjs';
 import { umbralesPorFila } from '../herramientas/viable.mjs';
+import { tablaDeCodigo, nivelDe } from '../js/motor/cromosoma.js';
 import { crearMundo } from '../js/motor/mundo.js';
 import { salidaDe, carpetaTemporal, cerca } from './herramientas-ayudas.js';
 
@@ -117,4 +118,28 @@ test('umbralesPorFila: uniforme, el de siempre; por latitud, lo que da la audito
   cerca(en(0), 1.14 / 1.13, 0.01);
   cerca(en(45), 1.59 / 1.13, 0.01);
   cerca(en(60), 2.20 / 1.13, 0.025); // la auditoría miró la fila de su tablero más cercana a 60°
+});
+
+const MUNDO_GENEALOGIA = ['--anios', '0.25', '--muestra', '10', 'columnas=32', 'filas=16', 'diasPorAnio=40', 'cromosoma=si',
+  'longitudCromosoma=150', 'ataqueCromosoma=si', 'movilidadCromosoma=si', 'reproduccionCromosoma=si', 'poblacionArranque=400', 'ganancia=4'];
+
+test('genealogia-cromosoma guarda los niveles con precisión de sobra para compararlos con el umbral', { todo: 'auditoría 11: redondea a décimas' }, async () => {
+  const dir = join(carpeta, 'niveles');
+  await salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA]));
+  const J = JSON.parse(readFileSync(join(dir, 'indice.json'), 'utf8'));
+  const crom = readFileSync(join(dir, 'cromosomas.bin'));
+  const b = readFileSync(join(dir, 'niveles.bin'));
+  const escala = J.escalaNiveles ?? 10;
+  const niveles = escala === 10 ? b : new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  const tabla = tablaDeCodigo(J.parametros.semillaCodigo);
+  let peor = 0, con = 0;
+  for (let g = 0; g < niveles.length / 6; g++) {
+    ['fotosintesis', 'ataque', 'defensa'].forEach((c, k) => {
+      const real = nivelDe(crom, g * 150, 150, tabla[c]);
+      if (real > 0) con++;
+      peor = Math.max(peor, Math.abs(niveles[6 * g + k] / escala - real));
+    });
+  }
+  assert.ok(con > 20, `organismos con algún nivel: ${con}`);
+  assert.ok(peor <= 0.005 + 1e-9, `error máximo ${peor}`);
 });
