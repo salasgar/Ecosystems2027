@@ -1,0 +1,150 @@
+# Réplica de la «puerta trasera», con todo decidido antes de simular
+
+**Característica:** 12, callejones evolutivos ([FILOSOFIA.md](../../../FILOSOFIA.md)). Es una comprobación del artículo
+[«Callejones con puerta trasera»](../../../articulos/callejones-evolutivos/index.html), hecho con el
+[experimento 8](../EXPERIMENTO.md); no es un experimento nuevo y no añade ninguna regla al motor.
+
+**Estado (2026-12-26):** plan escrito y comiteado antes de simular ninguna de sus semillas. Sin resultados.
+
+## Qué se pone a prueba
+
+En algunos mundos del artículo, el orden de los genes en el cromosoma impide a las plantas defenderse más allá de un
+tope (los dos genes se pisan). El artículo dice que, en tres mundos, «los que escaparon de ese límite descendían de
+cazadores que habían perdido la fotosíntesis y volvieron a adquirirla en otro sitio del cromosoma». Eso se vio **después**
+de mirar los datos (lo dice él mismo). Aquí se convierte en tres preguntas:
+
+1. **¿Existe en mundos nuevos, y con qué frecuencia?**
+2. **¿Es el camino habitual,** o los linajes topados escapan igual sin dejar de ser plantas?
+3. **¿Hace falta?** Si se cierra esa puerta, ¿dejan de escapar o encuentran otra salida?
+
+## Un punto ciego del artículo, visto al preparar esto
+
+El artículo solo sigue los cambios de sitio del gen de la **fotosíntesis** (apartado 5e de `analizar-genealogia.mjs`). Pero
+el tope depende de los dos genes, y también se escapa moviendo el de la **defensa**, cosa que una planta puede hacer sin
+dejar de vivir de la luz. Al pasar la medida nueva por los 18 mundos ya simulados
+([`articulo-medida-nueva.txt`](resultados/articulo-medida-nueva.txt); son datos de exploración, no confirman nada):
+
+- Los tres casos del artículo salen igual (02:57 semillas 1 y 4, 02:23 semilla 1): escapan **por la caza**.
+- **Hay un cuarto mundo topado que escapó, y no está en el artículo: 02:57, semilla 8.** En el año 4,5 el 95 % eran plantas
+  topadas; en el 8,4, el 93,5 % eran escapadas, **todas sin dejar de ser plantas**, moviendo el gen de la defensa.
+
+La cuenta de partida no es 3 de 3, sino 3 de 4. Por eso la medida de abajo mira los dos genes.
+
+## Definiciones
+
+Las aplica [`puerta-trasera-medida.mjs`](../../../herramientas/puerta-trasera-medida.mjs) a **todos** los organismos cada 10 días;
+nadie elige linajes.
+
+| Palabra | Qué es |
+|---|---|
+| Planta | La luz le cubre los gastos (la del artículo) |
+| Techo | Defensa máxima posible para quien siga siendo planta con los dos genes en esos sitios (cálculo exacto, el del artículo) |
+| Topada | Planta con los dos genes y techo menor que 7 (la mitad de 14) |
+| Abrir | Un linaje que venía de topada pasa a ser planta con techo de 7 o más, y al menos 1 mayor que el de su antepasada |
+| **Escapada** | Planta de un linaje que ha abierto y con una defensa **de verdad** al menos 1 mayor que el techo de su antepasada topada: algo que aquella no podía tener |
+| Camino | Qué hizo el linaje entre su última muestra de topada y la primera de abierta |
+| … por la caza | Estuvo 3 muestras seguidas o más (20 días) **sin el gen de la fotosíntesis**. La reserva llena dura 16,5 días: tuvo que comer |
+| … débil | Dejó de ser planta menos tiempo, o conservando un gen que no le daba para vivir |
+| … directo, o sin defensa | Fue planta en todas las muestras (en el segundo, perdiendo por el camino el gen de la defensa) |
+| **Escape logrado** | En algún momento, el 5 % de la población o más son escapadas (el listón del artículo para un sitio nuevo) |
+
+El tope de 7 y el margen de 1 se han elegido viendo los mundos del artículo. Los de la réplica son otros.
+
+## Diseño
+
+- **Mundo:** el archivo de las 02:57 del artículo (`parametros-20261226-0257.json`), el que dio más linajes de cazadores. En
+  [`parametros.json`](parametros.json) está completo, con los parámetros posteriores en su valor por defecto. Con la semilla 1, el motor de hoy
+  da la misma población que el artículo, muestra a muestra, en los tres primeros años (lo comprobado).
+- **Semillas:** de la 1001 a la 1080, por orden. Ninguna se ha usado en el artículo ni en la ficha del 8. No se empiezan
+  semillas nuevas pasados 75 minutos; las empezadas se acaban. El corte es por reloj, no por lo que vaya saliendo.
+- **Raíz.** Cada semilla se simula tal cual hasta la primera muestra con 20 000 organismos o más en la que **la mitad de la
+  población son plantas topadas**, con un máximo de 12 años. Si no llega, no sirve para la pregunta y se para (se cuenta).
+  Si al llegar ya hay un 1 % de escapadas, se descarta (se cuenta).
+- **Tres brazos.** Desde ese estado, idéntico en los tres, el mundo sigue 10 años (o hasta 2 años después del escape logrado):
+
+| Brazo | Qué cambia | Para qué |
+|---|---|---|
+| `caza` | Nada: es el mundo del artículo | Preguntas 1 y 2 |
+| `tapiada` | Cada 10 días se mata a quien acaba de abrir **viniendo de la caza** (o por el camino débil) | Pregunta 3 |
+| `sinataque` | `frecuenciaAtaque` = 0: los genes de ataque y defensa siguen ahí, pero nadie ataca | El control pedido |
+
+**Por qué hacen falta los dos controles.** Apagar el ataque quita dos cosas a la vez: la puerta (no se puede vivir de la caza)
+y el **motivo** para salir (sin ataques, defenderse no sirve). Si sin ataque nadie escapa, no se sabe por cuál de las dos. El
+brazo tapiado las separa: los cazadores siguen, la presión también, y solo falta el paso de cazadora a planta con más techo.
+Tapiar no es una regla del motor: lo hace la herramienta, a los pocos organismos que dan ese paso, y se anota cuántos son. Que
+en ese brazo nadie escape por la caza es obligado; lo que se mide es **si escapan por otro lado**.
+
+El brazo sin ataque sirve además de testigo: ahí la defensa es una capacidad sin efecto, y lo que se abra se abre por azar
+(se mira en las «abiertas», que no exigen defenderse más).
+
+**Otro control, el de los linajes sin tope.** En todas las raíces se cuentan también los cambios de sitio de los genes en plantas
+**sin** tope, por los mismos caminos. Si la caza recoloca genes igual en ellas, no es una salida de los topes sino una manera
+general de mover genes, que a veces saca de uno.
+
+## Criterios
+
+La unidad es el **mundo** (una semilla con los tres brazos acabados), no el organismo. Las pruebas son de signos, exactas, de una cola, al 5 %.
+
+- **C1, existe.** En más de 1 de cada 10 mundos topados del brazo `caza`, las escapadas **por la caza** llegan al 5 % de la población.
+- **C2, es el camino habitual.** De los mundos con escape logrado, los que lo logran con mayoría de escapadas por la caza son
+  significativamente más de la mitad (por ejemplo, 5 de 5, 7 de 8, 9 de 11 o 12 de 15).
+- **C3, hace falta.** Hay significativamente más mundos que escapan con `caza` y no con `tapiada` que al revés.
+- **C4, sin ataque.** Lo mismo con `sinataque`. Se da, pero **no decide**, por lo dicho arriba.
+
+| Veredicto | Cuándo |
+|---|---|
+| **No concluyente** | Menos de 12 mundos con los tres brazos |
+| **No se confirma: anécdota** | No se cumple C1 |
+| **Se confirma, y es el camino habitual** | C1, C3 y C2 |
+| **Se confirma, pero no como camino único ni claramente mayoritario** | C1 y C3, sin C2 |
+| **No se confirma: camino real, pero no hace falta** | C1 sin C3, y la diferencia de mundos que escapan entre `caza` y `tapiada` es de 10 puntos o menos |
+| **No concluyente** | C1 sin C3, con una diferencia mayor |
+
+Se leen de arriba abajo. Con unos 25 mundos topados, C3 puede cumplirse con solo 5 cambios de signo si todos van en el mismo sentido;
+C2, en cambio, es exigente: si la caza fuera el camino en 3 de cada 4 escapes, como en el artículo, con 16 escapes saldría unas 6 veces
+de cada 10. Que C2 no se cumpla no demuestra que el camino directo sea igual de frecuente. **Me haría concluir que era una anécdota** que solo salga en 1 de cada 10 mundos topados o menos; y que era un
+adorno, que al tapiarla escapen los mismos.
+
+Se dará también, sin que decida: cuánto tardan en escapar, cuántas aperturas nacen y prosperan por cada camino y por año de
+vida de planta topada o de cazadora, y qué pasa en los mundos que no escapan.
+
+## Predicciones (Claude, antes de simular)
+
+1. Llegan a la mitad topada alrededor de la mitad de las semillas (en el artículo, 4 de 8).
+2. En `caza` escapan entre el 50 y el 75 % de los mundos topados, y por la caza, entre el 25 y el 50 %. **C1 se cumple.**
+3. **C2 no se cumple:** habrá una parte apreciable de escapes directos, casi todos moviendo el gen de la defensa.
+4. En `tapiada` escapan bastantes menos. C3 se cumple, con dudas.
+5. En `sinataque` casi nadie logra el escape (menos del 10 %), pero hay aperturas por azar.
+6. Por la caza nacen muchas más aperturas por año de vida que por el camino directo.
+
+## Límites conocidos de antemano
+
+- Un solo juego de parámetros y una sola tabla de código, con cromosomas de 30 letras, donde los genes chocan casi por fuerza.
+- El horizonte es de 10 años. Un escape más lento no se ve.
+- `caza` y `tapiada` dejan de ser iguales en cuanto muere el primer organismo tapiado, y desde ahí también las separa el azar. Eso
+  añade ruido en los dos sentidos por igual; por eso se comparan los cambios en un sentido con los del otro.
+- En `tapiada` queda una rendija: una cazadora puede volver a ser planta **todavía topada** en otro sitio y abrir después sin
+  dejar de serlo. Contaría como escape directo, es decir, en contra de la puerta trasera.
+- La muestra es cada 10 días. Una etapa de caza de menos de 20 días cuenta como camino débil, no como caza.
+
+## Cómo repetirlo
+
+```
+bash experimentos/08-cromosoma-circular/replica-puerta-trasera/lanza.sh 6
+```
+
+Escribe un archivo por mundo y brazo en `resultados/mundos/` y el informe con los criterios en `resultados/informe.txt`. La
+medida sobre mundos ya guardados con `genealogia-cromosoma.mjs` se hace con `herramientas/puerta-trasera-genealogia.mjs carpeta …`.
+
+## Decisiones tomadas
+
+Todas de Claude (Opus 5.6), 2026-12-26, sin revisar por Juan Luis.
+
+| Decisión | Alternativa |
+|---|---|
+| Bifurcar cada mundo cuando la mitad de la población está topada, en vez de comparar mundos enteros | Mundos enteros con y sin ataque: la mayoría no tiene tope, y se gastaría casi todo el cálculo en mundos que no contestan |
+| Añadir el brazo `tapiada` | Solo apagar el ataque, que mezcla dos causas |
+| Contar como escape mover cualquiera de los dos genes | Solo el de la fotosíntesis, como el artículo |
+| Exigir la defensa de verdad y no solo la posibilidad de tenerla | Contar las «abiertas» (se dan también) |
+| Apagar el ataque con `frecuenciaAtaque` = 0 | `ataqueCromosoma` = no, que quita también el gen de la defensa y con él el tope |
+| Un solo juego de parámetros y más semillas | Repartir entre los archivos de las 02:57 y las 02:23 |
