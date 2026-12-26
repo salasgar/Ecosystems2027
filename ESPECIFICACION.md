@@ -288,6 +288,10 @@ decisiones y quién las tomó, está en la
   cuesta energía por tenerla.
   - `ataqueCromosoma = si`: las cifras `ataque` (`0214 0020011131230`) y `defensa`
     (`4210 1100103200123`) valen `100 · nivel / 14`, y se pelea como en el experimento 6.
+    Con `tiposAtaqueCromosoma` de 2 a 4 (por defecto 1) hay otras dos capacidades por tipo, un ataque
+    y su defensa, que solo sirve contra el ataque de su tipo. `usoAtaques` dice cuál usa quien tiene
+    varios: `azar` (uno de los suyos, con la misma probabilidad; gasta un número al azar) o `mejor`
+    (el de mayor diferencia con la defensa de la presa).
   - `movilidadCromosoma = si`: la velocidad vale `velocidadCromosoma · nivel / 14`
     (`1204 1303220100011`); la de la cría sale de su propio cromosoma. Moverse cuesta lo de
     siempre.

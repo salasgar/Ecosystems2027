@@ -144,6 +144,9 @@ test('parámetros: los cinco de las sustancias existen y vienen apagados', () =>
   assert.equal(MAX_SUSTANCIAS, 2);
 });
 
+// Las diez primeras de la tabla; detrás van las de los tipos de ataque 2 a 4 (cromosoma-tipos-ataque.test.js).
+const LAS_DIEZ = CAPACIDADES_CROMOSOMA.slice(0, 10);
+
 test('activas: las capacidades de las sustancias, solo las encendidas y detrás de las demás', () => {
   const base = { ataqueCromosoma: 'no', movilidadCromosoma: 'no', reproduccionCromosoma: 'no' };
   const dos = ['fotosintesis', 'neutra'];
@@ -153,7 +156,7 @@ test('activas: las capacidades de las sustancias, solo las encendidas y detrás 
       assert.deepEqual(activas({ ...base, toxicos: t, nutrientes: n }), esperado, `${t} tóxicos, ${n} nutrientes`);
     }
   }
-  assert.deepEqual(activas({ ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si', ...TODO }), CAPACIDADES_CROMOSOMA);
+  assert.deepEqual(activas({ ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si', ...TODO }), LAS_DIEZ);
 });
 
 test('tabla: con 0, las cuatro secuencias de las sustancias', () => {
@@ -181,7 +184,7 @@ test('tabla: con 0, 1 y 2 las diez tienen las mismas letras en otro orden', () =
   for (let semilla = 0; semilla <= 2; semilla++) {
     const t = tablaDeCodigo(semilla);
     const f = textoDeLetras(t.fotosintesis);
-    for (const nombre of CAPACIDADES_CROMOSOMA) {
+    for (const nombre of LAS_DIEZ) {
       const s = textoDeLetras(t[nombre]);
       assert.equal(s.length, 17);
       assert.equal(orden(s.slice(0, 4)), orden(f.slice(0, 4)), `código de ${nombre}, semilla ${semilla}`);
@@ -193,12 +196,12 @@ test('tabla: con 0, 1 y 2 las diez tienen las mismas letras en otro orden', () =
 test('tabla: diez códigos distintos y ninguno dentro de otra secuencia al derecho (semillas 0 a 30)', () => {
   for (let semilla = 0; semilla <= 30; semilla++) {
     const t = tablaDeCodigo(semilla);
-    const s = CAPACIDADES_CROMOSOMA.map((n) => textoDeLetras(t[n]));
+    const s = LAS_DIEZ.map((n) => textoDeLetras(t[n]));
     assert.equal(s.length, 10);
     assert.equal(new Set(s.map((x) => x.slice(0, 4))).size, 10, `códigos repetidos, semilla ${semilla}`);
     for (let a = 0; a < 10; a++) {
       for (let b = 0; b < 10; b++) {
-        if (a !== b) assert.ok(!s[b].includes(s[a].slice(0, 4)), `semilla ${semilla}: el de ${CAPACIDADES_CROMOSOMA[a]} dentro de ${CAPACIDADES_CROMOSOMA[b]}`);
+        if (a !== b) assert.ok(!s[b].includes(s[a].slice(0, 4)), `semilla ${semilla}: el de ${LAS_DIEZ[a]} dentro de ${LAS_DIEZ[b]}`);
       }
     }
   }

@@ -476,7 +476,9 @@ tipos distintos, plantas que ni se mueven ni atacan y cazadores con ataque y vel
   puede ser fijo, proporcional a las reservas, mixto o una función de las reservas. Hay
   individuos agresivos (atacan a todos) y vengativos (solo a quien les ha atacado).
 - **n armas y n escudos.** Cada arma tiene su escudo. Se puede pagar por mantener un arma
-  permanente o por poder reforzarla en el momento.
+  permanente o por poder reforzarla en el momento. La primera frase ya se puede probar: hasta cuatro
+  tipos de ataque con su defensa en el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#opción-varios-tipos-de-ataque),
+  donde lo que cuestan es el sitio en el cromosoma. Los dos pagos en energía están sin hacer.
 - **Pacto de no agresión.** Dos especies obligadas a convivir desarrollan cada una el escudo del
   arma de la otra. Como el apetito por una especie también cuesta energía, acaban perdiéndolo y
   bajan la guardia entre ellas.

@@ -25,6 +25,10 @@
 //   brote      muestra en la que al menos la cuarta parte de las muertes desde la
 //              muestra anterior han sido por depredación.
 //
+// Con varios tipos de ataque (`tiposAtaqueCromosoma` mayor que 1), las letras de los demás
+// tipos son A₂ D₂, A₃ D₃ y A₄ D₄, y hay un apartado más: cuántos ataques y defensas lleva
+// cada organismo, y qué parte de las peleas y de los comidos es de cada tipo.
+//
 // Con sustancias repartidas por el tablero (tercera parte: `toxicos` o `nutrientes`
 // mayores que 0) mide además, por zonas:
 //   zona       cada uno de los cuatro cuartos del tablero (noroeste, noreste,
@@ -56,7 +60,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { crearAzar, entero32 } from '../js/motor/azar.js';
 import {
   activas, nivelesDe, nivelViable, tablaDeCodigo, textoDeLetras, probabilidadDelCodigo, distanciaGenetica, distanciaAlAzar,
-  sustanciasEn, balanceEn, LARGO_CODIGO, NIVEL_MAXIMO,
+  sustanciasEn, balanceEn, tiposDeAtaque, ATAQUES, DEFENSAS, LARGO_CODIGO, NIVEL_MAXIMO,
 } from '../js/motor/cromosoma.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
 
@@ -76,10 +80,12 @@ const NOMBRES = {
   fotosintesis: 'fotosíntesis', neutra: 'sin efecto', ataque: 'ataque', defensa: 'defensa',
   movilidad: 'movilidad', reproduccion: 'reproducción',
   toxico1: 'resistencia 1', toxico2: 'resistencia 2', nutriente1: 'absorción 1', nutriente2: 'absorción 2',
+  ataque2: 'ataque 2', defensa2: 'defensa 2', ataque3: 'ataque 3', defensa3: 'defensa 3', ataque4: 'ataque 4', defensa4: 'defensa 4',
 };
 const LETRA = {
   fotosintesis: 'F', ataque: 'A', defensa: 'D', movilidad: 'M', reproduccion: 'R',
   toxico1: '1', toxico2: '2', nutriente1: 'a', nutriente2: 'b',
+  ataque2: 'A₂', defensa2: 'D₂', ataque3: 'A₃', defensa3: 'D₃', ataque4: 'A₄', defensa4: 'D₄',
 };
 // Las capacidades de las sustancias, con el nombre corto de cada sustancia.
 const SUSTANCIAS = { toxico1: 'T1', toxico2: 'T2', nutriente1: 'N1', nutriente2: 'N2' };
@@ -133,6 +139,11 @@ function medir(mundo, azar, caps) {
   let mixtos = 0;
   let sumaNiveles = 0;
   let sumaUmbral = 0;
+  // Varios tipos de ataque: cuántos ataques y cuántas defensas lleva cada organismo.
+  const tiposAtaque = tiposDeAtaque(mundo.p);
+  let ataquesQueLleva = 0;
+  let defensasQueLleva = 0;
+  let todasLasDefensas = 0;
   for (let i = 0; i < N; i++) {
     sumaUmbral += mundo.umbralParentesco[i];
     const niveles = nivelesDe(mundo, i);
@@ -151,7 +162,16 @@ function medir(mundo, azar, caps) {
     fundadores.add(mundo.fundador[i]);
     // Papel: según si la luz le cubre el gasto de seguir vivo y si tiene ataque.
     const cubre = niveles.fotosintesis > nivelViable(mundo.p, mundo.cap[i]);
-    const ataca = (niveles.ataque ?? 0) > 0;
+    let ataques = 0;
+    let defensas = 0;
+    for (let k = 0; k < tiposAtaque; k++) {
+      if (niveles[ATAQUES[k]] > 0) ataques++;
+      if (niveles[DEFENSAS[k]] > 0) defensas++;
+    }
+    ataquesQueLleva += ataques;
+    defensasQueLleva += defensas;
+    if (tiposAtaque > 0 && defensas === tiposAtaque) todasLasDefensas++;
+    const ataca = ataques > 0;
     if (cubre && ataca) mixtos++;
     else if (cubre) plantas++;
     else if (ataca) cazadores++;
@@ -278,6 +298,9 @@ function medir(mundo, azar, caps) {
     ingreso: c.ingreso, ingresoPresas: c.ingresoPresas, movimiento: c.movimiento,
     repuestos: c.repuestos, clonados: c.clonados,
     umbralParentesco: mundo.p.parentesco === 'si' ? porN(sumaUmbral) : NaN, encuentros: c.encuentros, perdonados: c.perdonados,
+    ataquesQueLleva: porN(ataquesQueLleva), defensasQueLleva: porN(defensasQueLleva), todasLasDefensas: porN(todasLasDefensas),
+    peleas: c.encuentros - c.perdonados,
+    ...Object.fromEntries([2, 3, 4].flatMap((k) => [[`peleas${k}`, c[`peleasTipo${k}`]], [`muertes${k}`, c[`muertesTipo${k}`]]])),
     arranque: mundo.arranque.activo,
     ...(porZona !== null ? {
       zonas: porZona.map((z) => ({ n: z.n, nivel: Object.fromEntries(caps.map((k) => [k, z.n > 0 ? z.suma[k] / z.n : NaN])) })),
@@ -353,6 +376,8 @@ if (!isMainThread) {
   const funcionales = caps.filter((c) => c !== 'neutra');
   const deSustancias = caps.filter((c) => c in SUSTANCIAS);
   const haySustancias = deSustancias.length > 0;
+  const tiposAtaque = tiposDeAtaque(p);
+  const numerosDeTipo = Array.from({ length: tiposAtaque }, (_, k) => k + 1);
   // Las cuatro zonas: qué sustancias tiene cada una y cuántas casillas.
   const zonas = ZONAS.map((nombre, z) => {
     const hay = sustanciasEn(p, z >= 2 ? p.filas - 1 : 0, z % 2 === 1 ? p.columnas - 1 : 0, p.columnas, p.filas);
@@ -402,6 +427,11 @@ if (!isMainThread) {
       const ingresos = d('ingreso') + d('ingresoPresas');
       m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
       m.fraccionPerdonados = d('encuentros') > 0 ? d('perdonados') / d('encuentros') : NaN;
+      // Parte de las peleas y de los comidos que corresponde a cada tipo de ataque (la del primero es el resto).
+      for (const [nombre, total] of [['peleas', d('peleas')], ['muertes', d('depredacion')]]) {
+        const otros = [2, 3, 4].map((k) => d(`${nombre}${k}`));
+        [total - otros[0] - otros[1] - otros[2], ...otros].forEach((v, k) => { m[`${nombre}DeTipo${k + 1}`] = total > 0 ? v / total : NaN; });
+      }
       m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
       if (haySustancias) {
         m.fraccionNutrientes = ingresos > 0 ? d('ingresoNutrientes') / ingresos : NaN;
@@ -426,6 +456,12 @@ if (!isMainThread) {
     ['sumaNiveles', (m) => m.sumaNiveles],
     ['umbralParentesco', (m) => m.umbralParentesco],
     ['fraccionPerdonados', (m) => m.fraccionPerdonados],
+    ...(tiposAtaque > 1 ? [
+      ['ataquesQueLleva', (m) => m.ataquesQueLleva],
+      ['defensasQueLleva', (m) => m.defensasQueLleva],
+      ['todasLasDefensas', (m) => m.todasLasDefensas],
+      ...numerosDeTipo.flatMap((k) => ['peleas', 'muertes'].map((q) => [`${q}DeTipo${k}`, (m) => m[`${q}DeTipo${k}`]])),
+    ] : []),
     ['distancia', (m) => m.distancia],
     ['fundadores', (m) => m.fundadores],
     ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
@@ -531,6 +567,15 @@ if (!isMainThread) {
   if (p.parentesco === 'si') {
     lineas.push(`Gen de parentesco: umbral medio ${conMargen('umbralParentesco')} (al sembrar, de ${p.umbralParentescoInicialMin} a ${p.umbralParentescoInicialMax};`
       + ` mutación ${p.sigmaUmbralParentesco}) · encuentros en que no se ataca por parentesco ${conMargen('fraccionPerdonados', true)}`);
+    lineas.push('');
+  }
+
+  // Con varios tipos de ataque, cuántos lleva cada organismo y cuánto se usa cada uno.
+  if (tiposAtaque > 1) {
+    lineas.push(`Tipos de ataque: ${tiposAtaque}, cada uno con su defensa · quien tiene varios ataca ${p.usoAtaques === 'mejor' ? 'con el que más ventaja le da contra esa presa' : 'con uno de los suyos al azar'}`);
+    lineas.push(`  ataques por organismo ${conMargen('ataquesQueLleva')} · defensas por organismo ${conMargen('defensasQueLleva')} · tienen todas las defensas ${conMargen('todasLasDefensas', true)}`);
+    lineas.push('  de las peleas (encuentros en que se ataca), las de cada tipo: ' + numerosDeTipo.map((k) => `${k}: ${conMargen(`peleasDeTipo${k}`, true)}`).join(' · '));
+    lineas.push('  de los comidos, los de cada tipo: ' + numerosDeTipo.map((k) => `${k}: ${conMargen(`muertesDeTipo${k}`, true)}`).join(' · '));
     lineas.push('');
   }
 

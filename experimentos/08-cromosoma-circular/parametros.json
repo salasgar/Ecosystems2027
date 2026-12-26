@@ -58,6 +58,8 @@
     "clonesArranque": "si",
     "semillaCodigo": 0,
     "ataqueCromosoma": "no",
+    "tiposAtaqueCromosoma": 1,
+    "usoAtaques": "azar",
     "movilidadCromosoma": "no",
     "velocidadCromosoma": 0.5,
     "reproduccionCromosoma": "no",

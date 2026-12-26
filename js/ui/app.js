@@ -10,7 +10,7 @@ import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
-import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias } from './capacidades.js';
+import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 
 const CLAVE = 'ecosystems2027.';
@@ -597,6 +597,7 @@ function actualizarPanel() {
   const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
   for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
   for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
+  for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
   const lista = $('avisos');
   const textos = avisos(parametros);
   if (avisoImportacion) textos.unshift(avisoImportacion);
@@ -715,6 +716,7 @@ async function cargarExperimento(carpeta) {
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
+      || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
       || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')
       || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(experimento.parametros))) {
       $('s-color').value = 'vel';
