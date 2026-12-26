@@ -389,6 +389,12 @@ export function leyendaSustancias(enMundo) {
 
 // ---------------------------------------------------------------- Inspector y arranque
 
+// Las capacidades que dan valor a un gen (cromosoma.js, GENES_LEIDOS); la longevidad, la última.
+const NOMBRE_GEN = {
+  almacen: 'de almacenamiento', umbral: 'del umbral de reproducción', reserva: 'de energía para la cría',
+  distancia: 'de distancia de nacimiento', longevidad: 'de longevidad',
+};
+
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
 export function detalleCapacidades(datos, enMundo) {
   if (!datos || !enMundo || enMundo.capacidades === 'no') return '';
@@ -413,6 +419,16 @@ export function detalleCapacidades(datos, enMundo) {
     if (datos.absorcion1 !== undefined) {
       texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
       if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
+    }
+    // Genes que se leen del cromosoma: su valor ya sale en la ficha; aquí, el nivel que lo da.
+    if (datos.niveles !== undefined) {
+      for (const [clave, nombre] of Object.entries(NOMBRE_GEN)) {
+        if (datos.niveles[clave] !== undefined) texto += ` · nivel ${nombre} ${decimal(datos.niveles[clave], 2)}`;
+      }
+      if (datos.niveles.longevidad !== undefined) {
+        const riesgo = 1 + ((enMundo.riesgoNivelMaximo - 1) * datos.niveles.longevidad) / 14;
+        texto += ` (riesgo de morir al azar: ${decimal(100 * riesgo, 0)} % del normal)`;
+      }
     }
     return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma de ${datos.cromosoma.length} letras: ${datos.cromosoma}`;
   }

@@ -15,7 +15,8 @@
 //      en 2, 3 y 7 cada testigo paga lo que pagaría su gen con ese valor, sin
 //      hacer nada a cambio; va a la partida `testigos`.
 //   4. muere si la reserva queda por debajo de 0
-//   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa)
+//   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa); con la
+//      longevidad leída del cromosoma, por el riesgo que le deje su nivel
 //   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
 //   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
 //       ver capacidades.js
@@ -151,6 +152,8 @@ export function avanzar(mundo, nCiclos) {
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
   const conCromosoma = mundo.cromosoma !== null;
   // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
+  const conGenesLeidos = mundo.genesLeidos.length > 0; // capacidad, umbral, reserva, distancia o riesgo
+  const riesgo = mundo.riesgo; // con longevidad leída del cromosoma; si no, null
   const movilidadCromosoma = mundo.cromMovilidad;
   const umbralCria = mundo.umbralCria;
   // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
@@ -392,7 +395,8 @@ export function avanzar(mundo, nCiclos) {
           if (rej[b2 + este] >= 0) k++;
         }
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
-        if (entero32(est) < k * 536870912) { // k/8 de 2^32
+        // k/8 de 2^32; con longevidad, por el riesgo que le deje la suya.
+        if (entero32(est) < (riesgo === null ? k * 536870912 : k * 536870912 * riesgo[i])) {
           vivo = false;
           cAzar++;
         } else {
@@ -674,10 +678,10 @@ export function avanzar(mundo, nCiclos) {
                 dosNormales(est);
                 let hv = vel[i] + sigmaV * Z[0];
                 if (hv < 0 || semilla) hv = 0; // las plantas no se mueven
-                const hC = C * Math.exp(sigmaLog * Z[1]);
+                let hC = C * Math.exp(sigmaLog * Z[1]);
                 dosNormales(est);
-                const hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
-                const hReserva = dada * Math.exp(sigmaLog * Z[1]);
+                let hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
+                let hReserva = dada * Math.exp(sigmaLog * Z[1]);
                 dosNormales(est);
                 let hTestigo = testigoVel[i] + sigmaV * Z[0];
                 if (hTestigo < 0) hTestigo = 0;
@@ -729,7 +733,7 @@ export function avanzar(mundo, nCiclos) {
                   hTDistCria = testigoDistCria[i] * Math.exp(sigmaLog * Z[1]);
                   if (hTDistCria < 1) hTDistCria = 1 / hTDistCria;
                 }
-                const hE = dada > hC ? hC : dada;
+                let hE = dada > hC ? hC : dada;
                 // Con distancia (semilla o gen), nace en el punto al que se ha lanzado.
                 const lanzada = semilla || distHeredable;
                 const hx = lanzada ? sx : hc + entero32(est) / DOS32 - 0.5;
@@ -753,6 +757,13 @@ export function avanzar(mundo, nCiclos) {
                 if (conCromosoma) {
                   nacerConCromosoma(mundo, i, j, est);
                   if (movilidadCromosoma) hv = vel[j]; // la velocidad sale del cromosoma de la cría
+                  if (conGenesLeidos) {
+                    // Los genes que se lean del cromosoma, también; los demás son los de arriba.
+                    if (p.almacenCromosoma === 'si') { hC = cap[j]; hE = dada > hC ? hC : dada; }
+                    if (p.umbralCromosoma === 'si') hUmbral = umbral[j];
+                    if (p.reservaCromosoma === 'si') hReserva = reserva[j];
+                    if (p.distanciaCromosoma === 'si') hDistCria = distCria[j];
+                  }
                 } else if (hayCap) {
                   nacerConCapacidades(mundo, i, j, est);
                 } else {

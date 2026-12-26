@@ -34,6 +34,7 @@ const NOMBRES = {
   movilidad: 'movilidad', reproduccion: 'reproducción',
   toxico1: 'resistencia 1', toxico2: 'resistencia 2', nutriente1: 'absorción 1', nutriente2: 'absorción 2',
   ataque2: 'ataque 2', defensa2: 'defensa 2', ataque3: 'ataque 3', defensa3: 'defensa 3', ataque4: 'ataque 4', defensa4: 'defensa 4',
+  almacen: 'almacén', umbral: 'umbral', reserva: 'dote', distancia: 'distancia', longevidad: 'longevidad',
 };
 
 const media = (v) => {

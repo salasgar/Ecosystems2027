@@ -85,11 +85,13 @@ const NOMBRES = {
   movilidad: 'movilidad', reproduccion: 'reproducción',
   toxico1: 'resistencia 1', toxico2: 'resistencia 2', nutriente1: 'absorción 1', nutriente2: 'absorción 2',
   ataque2: 'ataque 2', defensa2: 'defensa 2', ataque3: 'ataque 3', defensa3: 'defensa 3', ataque4: 'ataque 4', defensa4: 'defensa 4',
+  almacen: 'almacén', umbral: 'umbral', reserva: 'dote', distancia: 'distancia', longevidad: 'longevidad',
 };
 const LETRA = {
   fotosintesis: 'F', ataque: 'A', defensa: 'D', movilidad: 'M', reproduccion: 'R',
   toxico1: '1', toxico2: '2', nutriente1: 'a', nutriente2: 'b',
   ataque2: 'A₂', defensa2: 'D₂', ataque3: 'A₃', defensa3: 'D₃', ataque4: 'A₄', defensa4: 'D₄',
+  almacen: 'C', umbral: 'U', reserva: 'E', distancia: 'L', longevidad: 'V',
 };
 // Las capacidades de las sustancias, con el nombre corto de cada sustancia.
 const SUSTANCIAS = { toxico1: 'T1', toxico2: 'T2', nutriente1: 'N1', nutriente2: 'N2' };
