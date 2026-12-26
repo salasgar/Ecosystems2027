@@ -1660,6 +1660,149 @@ tablero es desigual.
 **Tests:** `tests/cromosoma-sustancias.test.js`. Comprobado el 2026-12-26: `npm test` en verde, y los
 experimentos anteriores, iguales a los de `main`.
 
+### Los nutrientes repartidos de forma desigual
+
+**Estado (2026-12-26): diseño, criterios y predicciones escritos antes de la tanda. Sin simular todavía,** salvo cinco
+pilotos de menos de 8 años. Diseño de Claude (Opus 5.6), sin revisar por Juan Luis. No hay reglas nuevas ni se toca el motor.
+
+**Pregunta.** ¿Dan formas de vida distintas los nutrientes repartidos de forma desigual por el tablero, como las dieron los
+tóxicos? Y dos más: ¿hace falta que la luz sea escasa?, ¿lo favorece que falte sitio en el cromosoma (la hipótesis de Juan Luis)?
+
+**En qué se diferencia de los tóxicos.** Un tóxico cierra una zona a quien no lo resiste; un nutriente solo la hace mejor
+para quien lo absorbe. Con luz bastante se vive igual en todas partes, así que lo único que puede seleccionar la
+absorción es que quien gana más energía cría antes. Con el tablero lleno eso cuenta poco. La cuenta (es una cuenta, no una medida):
+una cría nace con 70 de energía y necesita más de 180 para criar; rodeada de vecinos vive unos 3 570 ciclos de media.
+
+| Luz | Fotosíntesis | Gana por ciclo, sin nutriente | Ciclos hasta poder criar | Con absorción de nivel 5 | Parte de la vida que se ahorra |
+|---|---|---|---|---|---|
+| 2,4 | 13 | 0,10 | 1 055 | 240 | 23 % |
+| 4 | 11 | 0,56 | 195 | 120 | 2 % |
+
+En contra tiene la mutación: con 0,005 por letra, cada nacimiento estropea el código de una absorción (4 letras) el 1,5 % de
+las veces. De ahí la primera predicción: con luz 2,4 la absorción se mantiene de sobra y con luz 4 está en el límite.
+
+#### Diseño
+
+Base de la tercera parte (64 × 32, ataque, movilidad y reproducción en el cromosoma, mortalidad 3,5 · 10⁻⁵, mutación 0,005, tabla
+de código 0), sin tóxicos, con `nutrientes=2` y `gananciaNutriente=1` (un nutriente entero da algo menos de lo que cuesta vivir: 1 frente a
+1,01). Ocho semillas (301 a 308) en cada serie.
+
+| Orden | Serie | Qué cambia | Para qué |
+|---|---|---|---|
+| 1 | `zonas-l2.4-L75` | luz 2,4, 75 letras | La principal |
+| 1 | `uniforme-l2.4-L75` | además, `repartoSustancias=uniforme` | Control: la misma cantidad de nutrientes, por igual |
+| 2 | `zonas-l2.4-L300` | 300 letras | El sitio: en 75 no caben enteras las seis capacidades que se usan (102 letras); en 300, de sobra |
+| 3 | `zonas-l4-L75` | luz 4 | La escasez |
+| 4 | `zonas-l2.4-L51` | 51 letras | Apoyo: aún menos sitio. No decide nada |
+| 5 | `toxicos-l4-L75` | luz 4 y además `toxicos=2` | Apoyo: las dos cosas a la vez. No decide nada |
+
+- **Todas evolucionan el mismo tiempo: 50 años desde que acaba el arranque.** Con poca luz la vida tarda en encenderse entre medio año
+  y varios, y contar desde el año 0 mezclaría esa suerte con lo que se mide. Se espera al arranque 60 años como mucho.
+- **Ventana:** de los 25 a los 50 años después del arranque. Una muestra cada 100 días.
+- Las series son **muestras independientes** aunque compartan números de semilla.
+
+#### Medidas
+
+Están en `herramientas/medidas-nutrientes.mjs`, con tests de respuesta conocida (`tests/medidas-nutrientes.test.js`).
+
+- **Aprovechar un nutriente:** que su absorción le diera al menos 0,1 de energía por ciclo donde el nutriente está entero, la
+  décima parte de lo que cuesta vivir. Con ganancia 1 es un nivel de 1,4 o más: el código suelto (nivel 1) no cuenta.
+- **Forma** de un organismo: no aprovecha ninguno, solo el 1, solo el 2 o los dos. Sale de sus genes, no de dónde está, y
+  por eso el control uniforme también puede tener varias. Es lo que no pasaba con los «nichos» de los tóxicos (hallazgo 8.20): allí el control solo podía dar uno.
+- **Conviven los dos especialistas:** en la misma muestra, «solo 1» y «solo 2» son el 10 % de la población o más cada uno. Una
+  simulación cuenta si pasa en más de la mitad de las muestras de la ventana.
+- **Separación** (de −1 a 1): cuánto más frecuente es cada especialista donde solo está su nutriente que donde solo está el otro.
+  Es la media de dos restas: «solo 1» en el suroeste menos en el noreste, y «solo 2» en el noreste menos en el suroeste. Vale 1 si cada
+  zona es solo de los suyos y 0 si la zona da igual. Cada organismo pesa lo mismo en toda la ventana. Las dos zonas
+  tocan un polo cada una, así que el refugio de los polos no la inclina hacia ningún lado.
+- **Dependen de su nutriente** (la medida que se parece a la de los tóxicos): además de convivir, al menos un 10 % solo podría vivir en el oeste
+  (nicho `NO+SO`) y otro 10 % solo en el norte (`NO+NE`), contando luz y nutrientes y sin cazar. Se calcula siempre con los nutrientes por zonas,
+  también en el control. Es una estimación, sin veredicto: la referencia son 3 de 6 semillas con tóxicos y 75 letras.
+- **Capacidad sin efecto:** su nivel en cada zona se resta del de la absorción, y se da qué parte de la población la «aprovecharía». Lo que no la supere no está seleccionado.
+- Para describir: número efectivo de formas, generalistas en el noroeste (donde están los dos nutrientes), fotosíntesis y ocupación por zona, año en que cada código llega
+  al 5 % de la población, energía que viene de los nutrientes y muertes por depredación (cocientes de totales).
+
+#### Criterios
+
+Los aplica `nutrientes/analiza.mjs`. Ningún veredicto sale con menos de 8 simulaciones terminadas en cada serie que usa. Una simulación que no se enciende o se
+extingue cuenta como «no conviven» y no entra en la separación; con más de 2 así en una serie, no concluyente. Intervalos del 95 % entre simulaciones.
+
+**N1. ¿Dan formas de vida distintas?** (series del orden 1)
+
+| Veredicto | Qué tiene que pasar |
+|---|---|
+| **Sí** | Conviven en 5 simulaciones de 8 o más con zonas, y en más que en el control con p < 0,05 (Fisher, dos colas: 5 frente a 0, 6 a 1, 7 a 2 u 8 a 3); **y** el intervalo de la separación, entero por encima de 0,25 |
+| **El reparto las ordena, pero no las crea** | La separación, como en el «sí», pero también conviven en 5 o más del control |
+| **No** | Los dos códigos han llegado al 5 % de la población en 6 simulaciones o más **y** el intervalo de la separación, entero por debajo de 0,25 |
+| **No concluyente** | Lo demás. En particular, si no se han encontrado los dos códigos: no haberlos encontrado no dice que no sirvan |
+
+Si de verdad convivieran en 8 de cada 10 simulaciones, y en 1 de cada 20 con el reparto por igual, el recuento saldría bien el 88 % de las veces; si fuera en 6 de cada 10, el 49 %.
+
+**N2. ¿Hace más la escasez?** Separación con luz 2,4 menos con luz 4 (Welch). **Sí** si el intervalo queda entero por encima de 0; **al revés**, entero por debajo; **no
+cambia**, entero entre −0,25 y 0,25; lo demás, no concluyente. **N3. ¿Lo favorece que falte sitio?** Lo mismo con 75 letras menos 300. «Sí» apoya la hipótesis de Juan Luis.
+En las dos, si en ninguna de las dos series el intervalo de la separación queda por encima de 0, no concluyente: no habría nada que comparar.
+
+**Lo que no podrán decir.** Son dos valores de luz y dos longitudes: dan el sentido del cambio, no un umbral. En N3, alargar el cromosoma también hace más fácil
+encontrar un código; eso juega a favor del largo, así que un «sí» sería más sólido que un «al revés». El control uniforme tiene separación 0 por simetría: lo que
+pone a prueba es la convivencia. Y que sean dos zonas con premio distinto está puesto en el tablero: lo que no está puesto es que salga un especialista para cada una y no
+un generalista para todas, ni que el premio baste para que se note.
+
+#### Pilotos
+
+Cinco simulaciones de 100 s de reloj, con semillas que no se usan en las series. Están en `nutrientes/pilotos/`. **Vistos antes de escribir las predicciones.**
+
+| Piloto | Acaba el arranque (año) | Llega al año | Qué se ve al final |
+|---|---|---|---|
+| luz 2,4, 75 letras, s401 | 2,0 | 5,6 | «Solo 1» es el 85 %, en las cuatro zonas; nadie aprovecha el 2 |
+| luz 2,4, 75 letras, s402 | 3,2 | 7,5 | «Solo 2» es el 27 % en el noroeste y el 41 % en el noreste, 0 % en el suroeste y 1 % en el sureste |
+| luz 2,4, 300 letras, s401 | 0,5 | 3,6 | Hay de las cuatro formas. «Solo 2» (4 %), casi todos en el noreste; «solo 1» (36 %), en las cuatro zonas |
+| luz 4, 75 letras, s401 | 0,3 | 4,4 | «Solo 1», el 29 %, sin relación con la zona |
+| luz 2,4, 75 letras, por igual, s401 | 1,0 | 5,3 | «Solo 1», el 6 %; el 2 lo aprovechan 3 organismos |
+
+La vida se enciende con luz 2,4 y el tablero se llena (de 1 700 a 1 900 organismos). En la s401 el nutriente 1 se extiende también adonde no está. Con tan pocos años no dicen nada de la respuesta.
+
+**Coste.** Con el tablero lleno, un año son unos 5 o 6 s de procesador (algo más con 300 letras), que con el Mac saturado de esa noche (carga de 330 a 400) fueron de 20 a 40 s
+de reloj. Una simulación de 50 años serían entre 5 minutos, con el núcleo libre, y de 17 a 33, así de saturado. Las 32 que deciden, con 6 hilos: unos 90 minutos con la
+máquina a medias, y de 100 a 180 si sigue saturada; entonces harían falta dos tandas. No se ha medido con seis simulaciones a la vez.
+
+#### Predicciones (de Claude, vistos los pilotos)
+
+- **N1:** sí, 60 %; no concluyente, 25 %; no, 10 %; las ordena pero no las crea, 5 %. Con zonas, separación de 0,4 a 0,7. En el control, generalistas o un solo especialista en todo el tablero.
+- **N1, dependen de su nutriente:** en menos simulaciones que la convivencia, 2 o 3 de 8, porque nada obliga a perder la fotosíntesis.
+- **N2:** sí, 65 %. Con luz 4, separación por debajo de 0,3.
+- **N3:** no concluyente, 50 %; al revés (más con 300), 30 %; sí, 15 %. Como con los tóxicos (8.22), espero que cada zona pierda por mutación lo que no le sirve, quepa o no quepa.
+
+#### Órdenes
+
+Desde la raíz, en `bash`. Es una sola lista, de más a menos necesaria, y reanudable: la segunda vez es la misma orden y sigue donde se quedó.
+
+```
+bash experimentos/08-cromosoma-circular/nutrientes/lanza.sh 6 138          # 6 hilos; no empieza nada que no fuera a acabar en 138 minutos
+LISTA=1 bash experimentos/08-cromosoma-circular/nutrientes/lanza.sh        # lo que queda, sin simular
+node experimentos/08-cromosoma-circular/nutrientes/analiza.mjs             # el informe con los veredictos (se rehace solo tras cada simulación)
+```
+
+Cada simulación es:
+
+```
+node herramientas/formas-nutrientes.mjs --parametros experimentos/08-cromosoma-circular/parametros.json --semilla S --despues 50 --salida …/SERIE-sS
+  columnas=64 filas=32 poblacionArranque=125 ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si mortalidad=3.5e-5
+  mutacionLetra=0.005 nutrientes=2 gananciaNutriente=1 ganancia=G longitudCromosoma=L [repartoSustancias=uniforme] [toxicos=2 costeToxico=1]
+```
+
+Guarda las muestras (`.csv`), el nivel de cada capacidad de cada organismo al final (`-censo.csv`) y los datos de la simulación (`.json`).
+
+#### Decisiones
+
+| Decisión | Quién | Alternativa |
+|---|---|---|
+| Luz 2,4 como caso principal, y luz 4 para comparar | Claude, 2026-12-26 | Luz 3, a medio camino |
+| `gananciaNutriente` = 1 | Claude, 2026-12-26 | 2: se podría vivir solo del nutriente, sin luz, pero la ventaja estaría más puesta en las reglas |
+| 50 años desde el arranque, y no 100 desde el principio | Claude, 2026-12-26 | 100: el doble de máquina. Si algo sigue cambiando a los 50, se dirá |
+| 300 letras como caso largo | Claude, 2026-12-26 | 150, donde encontrar un código es menos distinto que con 75 |
+| Aprovechar = 0,1 por ciclo; separación mínima, 0,25 | Claude, 2026-12-26 | Son cortes elegidos a ojo; el censo permite mirar otros, y se diría que es posterior |
+| Sin control uniforme para luz 4 ni para 300 letras | Claude, por presupuesto | Dos series más |
+
 ## Lo que queda para después
 
 Lo que la nota trae de más, en el orden en que parecía razonable añadirlo (propuesta de Claude,
