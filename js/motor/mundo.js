@@ -6,6 +6,7 @@ import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, cromosomaDe, nivelDe, CIFRA_POR_NIVEL, LETRAS } from './cromosoma.js';
+import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -91,7 +92,7 @@ export function contabilidadVacia() {
     pasos: 0,            // pasos de organismo (organismos × ciclos)
     ingreso: 0,          // energía realmente almacenada
     desperdicio: 0,      // luz que no cupo por el tope de capacidad
-    gastoFijo: 0,        // mantenimiento + capacidad + tamaño de la reserva
+    gastoFijo: 0,        // mantenimiento + capacidad + tamaño de la reserva + rutas metabólicas
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
     gastoReserva: 0,     // la parte del gasto fijo debida al tamaño de la reserva (costeReserva)
     movimiento: 0,       // coste de los saltos
@@ -125,6 +126,9 @@ export function contabilidadVacia() {
     muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
     // Experimento 8 (cromosoma circular):
     clonados: 0,           // clones de organismos vivos añadidos por la reposición del arranque
+    // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
+    gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
+    quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
   };
 }
 
@@ -170,6 +174,16 @@ export function crearMundo(parametros, semilla = 1) {
     largoCromosoma: 0,
     nFundadores: 0,
     tablaCodigo: null,
+    // Rutas metabólicas (experimento 17; ver rutas.js). Sin ellas, null.
+    tablaRutas: null,
+    rutasDe: null,
+    costeRutas: null,
+    sustancias: null,
+    sumasRutas: null,
+    metabolismo: null,
+    intermedias: 0,
+    bitsRutas: 0,
+    mascaraRutas: 0,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -177,6 +191,10 @@ export function crearMundo(parametros, semilla = 1) {
     prepararCromosomas(mundo);
     // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
     mundo.arranque.nacimientosAlReponer = 0;
+  }
+  if (p.rutas === 'si') {
+    prepararRutas(mundo);
+    mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
   }
   return mundo;
 }
@@ -205,6 +223,11 @@ export function derivar(mundo, i) {
   const conRumbo = mundo.especie[i] !== ERRANTE;
   mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
   mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
+  // Rutas metabólicas: lo que cuestan las que tiene va dentro de su gasto fijo.
+  if (mundo.rutasDe !== null) {
+    derivarRutas(mundo, i);
+    mundo.gastoFijo[i] += mundo.costeRutas[i];
+  }
 }
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
@@ -256,6 +279,8 @@ export function rejillaDe(mundo, nivel) {
  * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas). Con
  * cromosoma, `cromosoma` (texto o array con sus letras; sin él, se sortea) y
  * `fundador` (el del organismo del que es clon; sin él, es un fundador nuevo).
+ * Con rutas metabólicas, `rutas` (la máscara de las que tiene; sin ella, se
+ * sortea) y `fundador`, igual que con cromosoma.
  * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
  * de su capa está ocupada.
  */
@@ -312,6 +337,8 @@ export function colocar(mundo, fila, col, genes, energia) {
   // Con cromosoma, las cifras del reparto se leen de él: el de `genes.cromosoma` o,
   // sin él, uno al azar (es lo último que se sortea).
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
+  // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
+  if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
   derivar(mundo, i);
   return i;
 }
@@ -442,7 +469,7 @@ function sortearTestigos(mundo, genes, animal) {
  * hasta que haya `poblacionArranque`. Devuelve cuántos ha añadido. Si el tablero
  * está tan lleno que no encuentra sitio, deja de intentarlo.
  *
- * Con cromosoma y `clonesArranque` = «si», después añade otros tantos clones de
+ * Con cromosoma o con rutas, y `clonesArranque` = «si», después añade otros tantos clones de
  * los que ya estaban vivos (ver `clonarVivos`), que también cuenta. Al sembrar
  * (`conClones` = false) no se clona, aunque la densidad inicial haya puesto a alguien.
  */
@@ -462,7 +489,7 @@ function completarPoblacion(mundo, conClones = true) {
     puestos++;
   }
   mundo.cont.repuestos += puestos;
-  if (conClones && mundo.cromosoma !== null && p.clonesArranque === 'si' && vivos > 0) puestos += clonarVivos(mundo, faltan, vivos);
+  if (conClones && (mundo.cromosoma !== null || mundo.rutasDe !== null) && p.clonesArranque === 'si' && vivos > 0) puestos += clonarVivos(mundo, faltan, vivos);
   return puestos;
 }
 
@@ -471,7 +498,7 @@ function completarPoblacion(mundo, conClones = true) {
  * los organismos al azar, se añaden `cuantos` clones de organismos vivos. Cada
  * clon copia a uno elegido al azar entre los `vivos` primeros (los que había
  * antes de reponer; puede repetirse): mismos genes, su cromosoma con las
- * mutaciones de un nacimiento y el mismo fundador. Entra en una casilla libre al
+ * mutaciones de un nacimiento (o sus rutas, en el experimento 17) y el mismo fundador. Entra en una casilla libre al
  * azar con la energía de un sembrado (su umbral), que se apunta en
  * `energiaRepuestos`. Devuelve cuántos ha añadido, y los cuenta en `clonados`.
  */
@@ -489,9 +516,10 @@ function clonarVivos(mundo, cuantos, vivos) {
       testigoCap: mundo.testigoCap[o], testigoUmbral: mundo.testigoUmbral[o], testigoReserva: mundo.testigoReserva[o],
       testigoFidelidad: mundo.testigoFidelidad[o],
       especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
-      cromosoma: letrasDeClon(mundo, o),
+      cromosoma: mundo.cromosoma !== null ? letrasDeClon(mundo, o) : undefined,
       fundador: mundo.fundador[o],
     };
+    if (mundo.rutasDe !== null) genes.rutas = rutasDeClon(mundo, o);
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;
     mundo.cont.energiaRepuestos += mundo.energia[i];
@@ -509,7 +537,7 @@ function clonarVivos(mundo, cuantos, vivos) {
  * población se mantiene sola: el arranque acaba y ya no se crea ninguno más.
  * Devuelve cuántos ha añadido.
  *
- * Con cromosoma hace falta además que haya nacido alguien desde la última
+ * Con cromosoma o con rutas hace falta además que haya nacido alguien desde la última
  * reposición. Sin esa condición el arranque podría acabar en falso: un organismo
  * con algo de fotosíntesis, pero no la suficiente, tarda semanas en morir de
  * hambre, y una población de ellos aguanta 30 días sin reponer sin que ninguno
@@ -519,7 +547,7 @@ function clonarVivos(mundo, cuantos, vivos) {
 export function reponerArranque(mundo) {
   const a = mundo.arranque;
   if (!a.activo) return 0;
-  const conCromosoma = mundo.cromosoma !== null;
+  const conCromosoma = mundo.cromosoma !== null || mundo.rutasDe !== null; // los dos arranques son iguales
   if (mundo.N >= mundo.p.poblacionArranque) {
     a.diasSinReponer++;
     if (a.diasSinReponer >= mundo.p.diasEstablesArranque
@@ -771,6 +799,17 @@ export function comprobarInvariantes(mundo) {
       const pr = mundo.preferenciaAtaque1[i];
       if (pr < 0 || pr > 1) fallos.push(`organismo ${i}: preferencia por el ataque 1 fuera de [0, 1] (${pr})`);
     }
+    if (mundo.rutasDe !== null) {
+      const I = mundo.intermedias;
+      if ((mundo.rutasDe[i] & ~mascaraDe(mundo.bitsRutas)) !== 0) fallos.push(`organismo ${i}: tiene rutas que no existen (${mundo.rutasDe[i]})`);
+      if (mundo.costeRutas[i] !== mundo.p.costeRuta * cuantasRutas(mundo.rutasDe[i])) fallos.push(`organismo ${i}: el coste de sus rutas (${mundo.costeRutas[i]}) no es el de las que tiene`);
+      if (mundo.nivel[i] === PLANTA && mundo.gastoFijo[i] !== mundo.p.mantenimiento + mundo.p.costeCapacidad * mundo.cap[i] + mundo.costeRutas[i]) fallos.push(`organismo ${i}: su gasto fijo (${mundo.gastoFijo[i]}) no incluye el de sus rutas`);
+      for (let s = 0; s < I; s++) {
+        const v = mundo.sustancias[i * I + s];
+        if (!(v >= 0) || v > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: reserva de la sustancia ${s + 2} fuera de 0..capacidad (${v})`);
+      }
+      if (mundo.fundador[i] < 0 || mundo.fundador[i] >= mundo.nFundadores) fallos.push(`organismo ${i}: fundador ${mundo.fundador[i]} fuera de 0..${mundo.nFundadores - 1}`);
+    }
     if (mundo.fuerza[i] < 0) fallos.push(`organismo ${i}: fuerza negativa`);
     if (mundo.testigoVel[i] < 0 || mundo.testigoCap[i] < 0 || mundo.testigoUmbral[i] < 0 || mundo.testigoReserva[i] < 0) fallos.push(`organismo ${i}: gen testigo negativo`);
     if (mundo.testigoFidelidad[i] < 0 || mundo.testigoFidelidad[i] > 1) fallos.push(`organismo ${i}: testigo de la fidelidad fuera de [0, 1]`);
@@ -896,5 +935,9 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
+    ...(mundo.rutasDe !== null ? {
+      rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
+      sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),
+    } : {}),
   };
 }

@@ -4,6 +4,11 @@
 //
 // Orden dentro del turno de cada organismo:
 //   1. ingreso de luz (con tope en su capacidad); los animales no reciben luz
+//      Con rutas metabólicas (experimento 17), la luz no va directa a la reserva:
+//      al principio de cada ciclo, antes de los turnos, las rutas de cada
+//      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
+//      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
+//      (va dentro de su gasto fijo).
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -31,6 +36,7 @@
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma } from './cromosoma.js';
+import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -98,6 +104,13 @@ export function avanzar(mundo, nCiclos) {
   const luzUniforme = p.modoLuz === 'uniforme';
   let gMitad = g / 2;
   let gElev = (g * Math.PI) / 2;
+  // Rutas metabólicas (experimento 17). Con ellas la luz la reparte `metabolizarTodos`
+  // al principio de cada ciclo: en el turno no se recibe nada (g = 0). Sin ellas no
+  // se ejecuta ninguna de las ramas `conRutas`, que están todas fuera del turno
+  // (una por ciclo, el nacimiento y la compactación).
+  const conRutas = mundo.rutasDe !== null;
+  let gRutas = g;
+  if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -178,14 +191,15 @@ export function avanzar(mundo, nCiclos) {
         g = gananciaEnDia(p, dia);
         gMitad = g / 2;
         gElev = (g * Math.PI) / 2;
+        if (conRutas) { gRutas = g; g = 0; gMitad = 0; gElev = 0; }
       }
       if (mundo.arranque.activo) {
         // Fase de arranque: se completa la población con organismos al azar.
         // El mundo tiene que estar al día: los repuestos nacen en este ciclo.
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
         mundo.t = t;
-        if (conCromosoma) {
-          // Con cromosoma, el arranque mira si ha nacido alguien: la cuenta, al día.
+        if (conCromosoma || conRutas) {
+          // Con cromosoma o con rutas, el arranque mira si ha nacido alguien: la cuenta, al día.
           cont.nacimientos += cNacimientos;
           cNacimientos = 0;
         }
@@ -225,10 +239,13 @@ export function avanzar(mundo, nCiclos) {
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
+    // Metabolismo de todos, antes de los turnos (no gasta azar).
+    if (conRutas) metabolizarTodos(mundo, N0, gRutas);
 
     for (let q = 0; q < N0; q++) {
       if (celda[i] === -1) {
         // Comido o cazado antes de que le llegara el turno.
+        if (conRutas) mundo.sumasRutas[3] -= mundo.costeRutas[i]; // no llega a pagar por sus rutas
         i += sentido;
         if (i === N0) i = 0;
         else if (i < 0) i = N0 - 1;
@@ -650,6 +667,7 @@ export function avanzar(mundo, nCiclos) {
                   ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
+                if (conRutas) nacerConRutas(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -681,6 +699,7 @@ export function avanzar(mundo, nCiclos) {
                   gastoFijo[j] = mantC + bCap * hC;
                   pesoFijo[j] = aPeso * hC + baseC + pesoMus * hFuerza;
                 }
+                if (conRutas) gastoFijo[j] += mundo.costeRutas[j]; // lo que cuestan sus rutas
                 kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
@@ -745,6 +764,7 @@ export function avanzar(mundo, nCiclos) {
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
+        if (conRutas) moverRutas(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }
@@ -782,5 +802,16 @@ export function avanzar(mundo, nCiclos) {
   cont.ataques += cAtaques;
   cont.cazas += cCazas;
   cont.semillas += cSemillas;
+  if (conRutas) {
+    // Lo que ha sumado el metabolismo. El coste de las rutas ha ido dentro del gasto
+    // fijo de cada uno, y de ahí a `gastoCapacidad`: se pasa a su partida.
+    const sumas = mundo.sumasRutas;
+    cont.ingreso += sumas[0];
+    cont.desperdicio += sumas[1];
+    cont.quemaRutas += sumas[2];
+    cont.gastoRutas += sumas[3];
+    cont.gastoCapacidad -= sumas[3];
+    sumas.fill(0);
+  }
   return mundo;
 }
