@@ -20,7 +20,9 @@ const MITAD = 0.5;         // de lo que le sobra al primero, lo que se tiene que
 const SIN_CARRERA = 0.15;  // y lo que no puede pasar para decir que no la hay
 const AUN_SUBE = 0.05;     // lo que puede haber subido ese gasto desde la ventana anterior para darlo por parado
 const PARIENTES = 0.2;     // diferencia de parentesco que tiene que haber entre criar cerca y lejos
-const UNIDADES = 0.10;     // margen para decir que el coste de la altura solo cambia las unidades
+const MUTACION = 0.10;     // margen para decir que el gasto en altura no depende del tamaño de las mutaciones
+const SEMILLAS_FIJAS = 6;  // semillas de cada captura fija, sin las que no se busca la mejor
+const SIN_VENTAJA = 0.2;   // lo que la altura puede pasar de su testigo sin que se diga que hay carrera
 
 const media = (v) => v.reduce((a, b) => a + b, 0) / v.length;
 const varianza = (v) => { const m = media(v); return v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1); };
@@ -68,6 +70,11 @@ function resumir(j) {
   const antes = M.filter((x) => x.dia > desde - j.ventana * A && x.dia <= desde && x.N > 0);
   r.gastoAlturaAntes = antes.length ? (p.costeAltura * media(antes.map((x) => x.altura))) / sobra : NaN;
   r.capturaAntes = antes.length ? media(antes.map((x) => x.captura)) : NaN;
+  r.cambioCaptura = r.captura - r.capturaAntes;
+  r.seleccionCaptura = r.captura - r.testigoCaptura; // con su testigo, en el mismo mundo
+  r.seleccionAltura = r.altura - r.testigoAltura;
+  // Lo más que la suerte le puede sacar al primero típico de una zona, en unidades de altura.
+  r.suerteEfectiva = de((x) => p.suerteAltura * (1 - x.sorteoPrimeroDeciles?.[5]));
   r.poblacion = total((x) => x.N);
   r.energia = total((x) => x.energia);
   r.aprovechada = total((x) => x.luzAprovechada / x.luzLlega);
@@ -85,12 +92,13 @@ function resumir(j) {
     ['Captura', 'Altura', 'TestigoCaptura', 'TestigoAltura'].forEach((g, e) => { r[`dentro${g}`] = m.dentro[e] * s; r[`entre${g}`] = m.entre[e] * s; });
     // Nacimientos y muertes por organismo y año del primero y del último de la zona, a igual número de
     // vecinos y con el mismo peso (cada zona con k organismos pone uno en cada puesto en cada ciclo).
-    const f = { primero: [0, 0, 0, 0], segundo: [0, 0, 0, 0], ultimo: [0, 0, 0, 0] };
+    const f = { primero: [0, 0, 0, 0], segundo: [0, 0, 0, 0], ultimo: [0, 0, 0, 0], primeroDe2: [0, 0, 0, 0], segundoDe2: [0, 0, 0, 0] };
     const suma = (o, q) => { for (let z = 0; z < 4; z++) o[z] += [q[2], q[3], q[4], q[6]][z]; };
     let zonas = 0;
     let gente = 0;
     for (const q of m.puestos) {
       if (q[1] === 1) { zonas += q[2]; gente += q[2] * q[0]; }
+      if (q[0] === 2) suma(q[1] === 1 ? f.primeroDe2 : f.segundoDe2, q);
       if (q[0] < 3) continue; // con tres o más, primero, segundo y último son distintos
       if (q[1] === 1) suma(f.primero, q);
       if (q[1] === 2) suma(f.segundo, q);
@@ -164,6 +172,7 @@ for (const [s, v] of series) {
 // --- Criterios de la ficha.
 const SIN_DATOS = 'SIN CONTESTAR por falta de datos';
 const DUDA = 'NO CONCLUYENTE';
+const AL_REVES = 'AL REVÉS';
 const mayor = (i, minimo) => (i.a > 0 && i.m >= minimo ? 'SÍ' : i.b < minimo ? 'NO' : DUDA); // ¿llega al mínimo, y con el intervalo por encima de 0?
 const encima = (i, corte) => (i.a > corte ? 'SÍ' : i.b < corte ? 'NO' : DUDA);                   // ¿queda el intervalo entero por encima del corte?
 const dentro = (i, margen) => (i.a > -margen && i.b < margen ? 'SÍ' : i.a > margen || i.b < -margen ? 'NO' : DUDA);
@@ -185,9 +194,9 @@ di('0. ¿Se quedan quietos los genes que no hacen nada?');
 }
 di('1. ¿Se acaba capturando más de lo que conviene a todos? (sorteo, frente a la mejor captura fija)');
 {
-  const fijas = [...series.keys()].filter((s) => /^fija/.test(s) && de(s, 'aprovechada').length >= 2);
+  const fijas = [...series.keys()].filter((s) => /^fija/.test(s) && de(s, 'aprovechada').length > 0);
   for (const s of fijas) di(`  captura fija ${s.slice(4).replace('.', ',')}: luz aprovechada ${ver(intervalo(de(s, 'aprovechada')))} · población ${ver(intervalo(de(s, 'poblacion')))} · energía ${ver(intervalo(de(s, 'energia')))}`);
-  const completas = fijas.length === [...previstas.keys()].filter((s) => /^fija/.test(s)).length && fijas.length > 0;
+  const completas = fijas.length > 0 && [...new Set([...fijas, ...previstas.keys()])].filter((s) => /^fija/.test(s)).every((s) => de(s, 'aprovechada').length >= SEMILLAS_FIJAS);
   const mejor = fijas.map((s) => [media(de(s, 'aprovechada')), s]).sort((a, b) => b[0] - a[0])[0]?.[1];
   if (!mejor) linea('luz perdida', SIN_DATOS);
   else {
@@ -195,25 +204,42 @@ di('1. ¿Se acaba capturando más de lo que conviene a todos? (sorteo, frente a 
     const l = C('aprovechada', [1, mejor], [-1, 'sorteo']);
     const a = linea(`la captura evolucionada pasa de la mejor fija (${mejor.slice(4).replace('.', ',')})`, completas ? si('captura', ['sorteo'], () => encima(c, 0)) : SIN_DATOS, c);
     const b = linea(`y se pierde más de un ${TRAGEDIA * 100} % de la luz que se podría aprovechar`, completas ? si('aprovechada', ['sorteo'], () => encima(l, TRAGEDIA)) : SIN_DATOS, l);
-    di(`  => ${y(a, b)}`);
+    // Un gen que no hace nada se queda hacia 0,5, ya muy por encima de la mejor fija: hace falta que la selección lo haya subido.
+    const g = intervalo(de('sorteo', 'seleccionCaptura'));
+    const h = linea('y la captura pasa de la de su testigo, en el mismo mundo', si('seleccionCaptura', ['sorteo'], () => encima(g, 0)), g);
+    di(`  => ${y(a, b, h)}`);
+    if (series.has('fija0.5')) linea('luz aprovechada con todos en 0,5, donde la dejaría el azar, menos la de sorteo (informativo)', '', C('aprovechada', [1, 'fija0.5'], [-1, 'sorteo']));
   }
 }
-di('2. ¿Se captura de más PARA quitarles la luz a otros? Captura cuando el exceso hace sombra menos captura cuando vuelve a la zona');
+di('2. ¿Se captura más o menos cuando el exceso se pierde que cuando vuelve a la zona? (sola no dice por qué)');
+/** Las series en las que la captura puede estar cambiando todavía. */
+const seMueven = (nombres) => nombres.filter((s) => dentro(intervalo(de(s, 'cambioCaptura')), EFECTO) !== 'SÍ');
 const sombra = {};
 for (const [r, a, b] of [['cerca', 'sorteo', 'sorteo-vuelve'], ['lejos', 'sorteo-r16', 'sorteo-vuelve-r16']]) {
   const i = C('captura', [1, a], [-1, b]);
-  sombra[r] = si('captura', [a, b], () => (i.a > 0 && i.m >= EFECTO ? 'ACAPARAN' : i.b < 0 && i.m <= -EFECTO ? 'DEJAN PASAR' : dentro(i, EFECTO) === 'SÍ' ? 'LA SOMBRA NO CUENTA' : DUDA));
+  const mueven = seMueven([a, b]);
+  sombra[r] = si('captura', [a, b], () => (mueven.length ? DUDA : i.a > 0 && i.m >= EFECTO ? 'CAPTURAN MÁS' : i.b < 0 && i.m <= -EFECTO ? 'CAPTURAN MENOS' : dentro(i, EFECTO) === 'SÍ' ? 'LO MISMO' : DUDA));
   linea(`crías ${r === 'cerca' ? 'al lado (radio 1)' : 'lejos (radio 16)'}`, sombra[r], i);
+  if (sombra[r] === DUDA && mueven.length) di(`  la captura puede estar cambiando todavía en: ${mueven.join(', ')}`);
 }
-di('3. ¿Depende de que los vecinos sean parientes?');
+di('3. ¿Depende de que los vecinos sean parientes? Solo esta permite hablar de acaparar o de dejar pasar');
 {
   const pr = C('parentesco', [1, 'sorteo'], [-1, 'sorteo-r16']);
   const d = C('captura', [1, 'sorteo-r16'], [-1, 'sorteo'], [-1, 'sorteo-vuelve-r16'], [1, 'sorteo-vuelve']);
   const a = linea(`premisa: el parentesco en la zona es ${PARIENTES} mayor con las crías al lado`, si('parentesco', ['sorteo', 'sorteo-r16'], () => encima(pr, PARIENTES)), pr);
-  const b = linea(`el efecto de la sombra es ${EFECTO} mayor con las crías lejos que al lado`, si('captura', ['sorteo', 'sorteo-r16', 'sorteo-vuelve', 'sorteo-vuelve-r16'], () => mayor(d, EFECTO)), d);
+  const cuatro = ['sorteo', 'sorteo-r16', 'sorteo-vuelve', 'sorteo-vuelve-r16'];
+  const mueven = seMueven(cuatro);
+  const b = linea(`el efecto de que el exceso se pierda es ${EFECTO} mayor con las crías lejos que al lado`, si('captura', cuatro, () => (mueven.length ? DUDA : d.b < 0 && d.m <= -EFECTO ? AL_REVES : mayor(d, EFECTO))), d);
+  if (b === DUDA && mueven.length) di(`  la captura puede estar cambiando todavía en: ${mueven.join(', ')}`);
   linea('captura con crías lejos menos captura con crías al lado (informativo)', '', C('captura', [1, 'sorteo-r16'], [-1, 'sorteo']));
   di(`  => ${a === 'SÍ' ? b : `NO PROCEDE: la premisa ha dado ${a}`}`);
-  di(`  => ¿dejan luz a los parientes? (la 3 da SÍ y, con las crías al lado, DEJAN PASAR): ${a !== 'SÍ' ? 'NO PROCEDE' : b === 'SÍ' && sombra.cerca === 'DEJAN PASAR' ? 'SÍ' : [b, sombra.cerca].some((r) => r === DUDA || r === SIN_DATOS) ? DUDA : 'NO'}`);
+  const fin = a !== 'SÍ' ? 'NO PROCEDE'
+    : b === AL_REVES ? (sombra.cerca === 'CAPTURAN MÁS' ? 'ACAPARAN MÁS ENTRE PARIENTES' : 'NO DEJAN PASAR: entre parientes se contienen menos')
+      : b === 'SÍ' && sombra.cerca === 'CAPTURAN MENOS' ? 'DEJAN PASAR LUZ A LOS PARIENTES'
+        : b === 'SÍ' && sombra.lejos === 'CAPTURAN MÁS' ? 'SE CONTIENEN MÁS ENTRE PARIENTES; entre desconocidos capturan más con sombra, quizá por puro interés propio'
+          : b === 'SÍ' ? 'SE CONTIENEN MÁS ENTRE PARIENTES (no se puede decir más)'
+            : b === 'NO' ? 'NI LO UNO NI LO OTRO' : b;
+  di(`  => ¿acaparan o dejan pasar?: ${fin}`);
 }
 di('4. ¿Hay carrera por ser el primero aunque cueste? (altura frente a sorteo: mismo coste, y en sorteo la altura no sirve)');
 const carrera = (s) => {
@@ -231,16 +257,20 @@ let hayCarrera;
   const b = linea('y más que en sorteo', si('gastoAltura', ['altura', 'sorteo'], () => encima(d, 0.25)), d);
   hayCarrera = r === 'HAY CARRERA' ? b : r === DUDA || r === SIN_DATOS ? r : 'NO';
   di(`  => ${hayCarrera}`);
+  const v = series.get('altura') ?? [];
+  di(`  (informativo) mundos de altura extinguidos, que no entran en el gasto: ${v.filter((r) => !r.vivo).length} de ${v.length}`);
+  linea('altura menos la de su testigo, en el mismo mundo (informativo)', '', intervalo(de('altura', 'seleccionAltura')));
 }
-di('4b. ¿La para un coste mayor, o solo cambia las unidades? Gasto en altura con coste 0,1 y 5, menos el de 0,5');
-for (const s of ['coste0.1', 'coste5']) { const i = C('gastoAltura', [1, s], [-1, 'altura']); linea(s, si('gastoAltura', [s, 'altura'], () => (dentro(i, UNIDADES) === 'SÍ' ? 'SOLO CAMBIA LAS UNIDADES' : dentro(i, UNIDADES) === 'NO' ? 'CAMBIA EL GASTO' : DUDA)), i); }
+di('4b. ¿Depende del tamaño de las mutaciones? Gasto en altura con coste 0,1 y 5 (equivalen a coste 0,5 con mutaciones 5 veces menores y 10 veces mayores), menos el de 0,5');
+for (const s of ['coste0.1', 'coste5']) { const i = C('gastoAltura', [1, s], [-1, 'altura']); linea(s, si('gastoAltura', [s, 'altura'], () => ({ 'SÍ': 'EL GASTO NO DEPENDE', NO: 'EL GASTO DEPENDE' }[dentro(i, MUTACION)] ?? DUDA)), i); di(`  una ventana antes: ${ver(intervalo(de(s, 'gastoAlturaAntes')))}`); }
 di('4c. ¿Cuánta suerte hace falta para pararla?');
 if (hayCarrera !== 'SÍ') di(`  NO PROCEDE: la 4 ha dado ${hayCarrera}`);
 else {
-  const casos = [16, 64, 128, 256, 1024].map((w) => { const [r, i] = carrera(`suerte${w}`); linea(`suerte ${w} (una ventana antes, ${ver(intervalo(de(`suerte${w}`, 'gastoAlturaAntes')))})`, r, i); return { w, r }; });
+  const casos = [16, 64, 128, 256, 1024].map((w) => { const [r, i] = carrera(`suerte${w}`); linea(`suerte ${w} (una ventana antes, ${ver(intervalo(de(`suerte${w}`, 'gastoAlturaAntes')))})`, r, i); linea('  suerte efectiva, en unidades de altura (informativo)', '', intervalo(de(`suerte${w}`, 'suerteEfectiva'))); linea('  gasto menos el de sorteo (informativo)', '', C('gastoAltura', [1, `suerte${w}`], [-1, 'sorteo'])); return { w, r }; });
   const con = casos.filter((c) => c.r === 'HAY CARRERA').at(-1);
   const sin = casos.find((c) => c.r === 'NO LA HAY' || c.r === 'SE QUEDA A MEDIAS');
-  di(`  => mayor suerte con carrera: ${con?.w ?? 'ninguna'}; menor suerte en la que no llega a la mitad: ${sin?.w ?? 'ninguna, así que no se ha encontrado dónde para'}`);
+  const efectiva = (c) => (c ? `${c.w} (efectiva, ${cifras(intervalo(de(`suerte${c.w}`, 'suerteEfectiva')).m)})` : null);
+  di(`  => mayor suerte con carrera: ${efectiva(con) ?? 'ninguna'}; menor suerte en la que no llega a la mitad: ${efectiva(sin) ?? 'ninguna, así que no se ha encontrado dónde para'}`);
 }
 di('5. ¿Sale cara a todos la carrera? (luz aprovechada con altura gratis menos con altura que cuesta; el orden es el mismo)');
 {
@@ -251,10 +281,10 @@ di('5. ¿Sale cara a todos la carrera? (luz aprovechada con altura gratis menos 
   linea('población (informativo)', '', n);
   di(`  => ${hayCarrera === 'SÍ' ? r : `NO PROCEDE: la 4 ha dado ${hayCarrera}`}`);
 }
-di('6. Sin nadie con quien competir en la zona (una casilla por zona)');
-{ const [r, i] = carrera('lado1'); linea('carrera por la altura', r, i); }
+di('6. Sin nadie con quien competir en la zona (una casilla por zona): altura menos la de su testigo, en el mismo mundo');
+{ const i = intervalo(de('lado1', 'seleccionAltura')); linea(`¿pasa de ${SIN_VENTAJA}?`, si('seleccionAltura', ['lado1'], () => (i.b < SIN_VENTAJA ? 'NO HAY CARRERA' : i.a > SIN_VENTAJA ? 'HAY CARRERA' : DUDA)), i); linea('gasto en altura (informativo; aquí llega menos luz y no se puede comparar con las demás)', '', intervalo(de('lado1', 'gastoAltura'))); }
 di('7. ¿Cría más el primero que el último, a igual número de vecinos, en el mismo mundo, zona y momento?');
-for (const s of ['altura', 'sorteo', 'edad']) { const i = intervalo(de(s, 'ventajaPrimero')); linea(s, si('ventajaPrimero', [s], () => encima(i, 0)), i); di(`  (informativo) crías menos muertes, el primero menos el último: ${ver(intervalo(de(s, 'ventajaNeta')))}`); }
+for (const s of ['altura', 'sorteo', 'edad']) { const i = intervalo(de(s, 'ventajaPrimero')); linea(s, si('ventajaPrimero', [s], () => encima(i, 0)), i); di(`  (informativo) crías menos muertes, el primero menos el último: ${ver(intervalo(de(s, 'ventajaNeta')))}`); di(`  (informativo) en zonas de 2, crías por año del primero ${ver(intervalo(de(s, 'cria_primeroDe2')))} y del segundo ${ver(intervalo(de(s, 'cria_segundoDe2')))}`); }
 di('8. ¿Acaparar gana dentro de la zona y pierde entre zonas? (selección de la captura, menos la de su testigo)');
 for (const s of ['sorteo', 'sorteo-r16', 'altura']) {
   const resta = (c) => contraste([1, (series.get(s) ?? []).filter((r) => r.vale && Number.isFinite(r[`${c}Captura`])).map((r) => r[`${c}Captura`] - r[`${c}TestigoCaptura`])]);

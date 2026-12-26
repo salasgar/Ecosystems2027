@@ -10,6 +10,7 @@
 // Medidas (las definiciones, en la ficha):
 //   cada 36 días   población, energía, luz que llega, se captura y se aprovecha, nacimientos y muertes; media,
 //                  desviación y reparto de los dos genes y sus testigos; parentesco dentro de la zona; parte que vive en los polos.
+//                  Y los deciles del número sacado al nacer, de todos y del primero de cada zona: dicen cuánto pesa de verdad la suerte.
 //   en los últimos `ventana` años, ciclo a ciclo: nacimientos, muertes y luz según el puesto en el orden y cuántos
 //                  hay en la zona, y la selección de cada gen dentro de la zona y entre zonas (luz.js, activarMedidaLuz).
 //
@@ -59,6 +60,22 @@ function parecidoEnZona(m, gen) {
   return parejas > 0 && varianza > 0 ? suma / parejas / varianza : NaN;
 }
 
+/** Números del sorteo del que iría primero en cada zona habitada, con el orden que use el mundo. */
+function sorteoDeLosPrimeros(m) {
+  const { N, celda, sorteoLuz, altura, nacimiento, p } = m;
+  const clave = (i) => (p.ordenLuz === 'altura' ? altura[i] + p.suerteAltura * sorteoLuz[i] : p.ordenLuz === 'edad' ? -nacimiento[i] : sorteoLuz[i]);
+  const primero = new Int32Array(m.luz.zonas).fill(-1);
+  for (let i = 0; i < N; i++) {
+    const z = m.luz.zonaDe[celda[i]];
+    const q = primero[z];
+    if (q < 0 || clave(i) > clave(q) || (clave(i) === clave(q) && sorteoLuz[i] > sorteoLuz[q])) primero[z] = i;
+  }
+  return Float64Array.from([...primero].filter((i) => i >= 0), (i) => sorteoLuz[i]);
+}
+
+/** El mínimo, los nueve deciles y el máximo de una lista ya ordenada. */
+const deciles = (v, cifras) => Array.from({ length: 11 }, (_, q) => red(v[Math.round((q / 10) * (v.length - 1))], cifras));
+
 function simular({ parametros, semilla, anios, ventana, serie }) {
   const inicio = Date.now();
   const m = crearMundo(parametros, semilla);
@@ -87,14 +104,16 @@ function simular({ parametros, semilla, anios, ventana, serie }) {
       for (const a of v) { s += a; s2 += a * a; }
       x[g] = red(s / N);
       x[`${g}Desviacion`] = red(Math.sqrt(Math.max(0, s2 / N - (s / N) ** 2)));
-      // El mínimo, los nueve deciles y el máximo; y, para la captura, cuántos hay en cada décima.
-      x[`${g}Deciles`] = Array.from({ length: 11 }, (_, q) => red(v[Math.round((q / 10) * (N - 1))], 4));
+      // Y, para la captura, cuántos hay en cada décima.
+      x[`${g}Deciles`] = deciles(v, 4);
       if (!g.endsWith('ltura')) {
         const h = new Array(10).fill(0);
         for (const a of v) h[Math.min(9, Math.floor(a * 10))]++;
         x[`${g}Reparto`] = h;
       }
     }
+    x.sorteoDeciles = deciles(Float64Array.from(m.sorteoLuz.subarray(0, N)).sort(), 6);
+    x.sorteoPrimeroDeciles = deciles(sorteoDeLosPrimeros(m).sort(), 6);
     x.parentesco = red((parecidoEnZona(m, 'testigoCaptura') + parecidoEnZona(m, 'testigoAltura')) / 2);
   };
   const dias = Math.floor((anios * A) / DIAS_MUESTRA) * DIAS_MUESTRA;
