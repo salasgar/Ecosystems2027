@@ -40,7 +40,9 @@ for (const n of N) ini.push(ini[ini.length - 1] + n);
 const leer = (nombre) => { const b = readFileSync(join(o.entrada, `${nombre}.bin`)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const padre = new Int32Array(leer('genealogia').slice(0, 4 * ini[T]));
 const celda = new Int32Array(leer('celdas').slice(0, 4 * ini[T]));
-const niv = new Uint8Array(leer('niveles'));
+// Las genealogías antiguas guardan los niveles × 10 en un byte; las nuevas, × escalaNiveles en dos.
+const escala = J.escalaNiveles ?? 10;
+const niv = J.escalaNiveles ? new Uint16Array(leer('niveles')) : new Uint8Array(leer('niveles'));
 const crom = new Uint8Array(leer('cromosomas'));
 const tabla = tablaDeCodigo(p.semillaCodigo);
 const viable = nivelViable(p, p.capacidadInicialMax); // con la luz uniforme
@@ -48,7 +50,7 @@ const porLatitud = p.modoLuz === 'elevacion';
 const umbralFila = umbralesPorFila(p, p.capacidadInicialMax);
 const filaDe = (g) => Math.floor(celda[g] / p.columnas);
 const viableDe = (g) => umbralFila[filaDe(g)]; // lo que necesita donde está
-const F = (g) => niv[6 * g] / 10, A = (g) => niv[6 * g + 1] / 10, D = (g) => niv[6 * g + 2] / 10;
+const F = (g) => niv[6 * g] / escala, A = (g) => niv[6 * g + 1] / escala, D = (g) => niv[6 * g + 2] / escala;
 const pct = (v, c = 3) => (Number.isFinite(v) ? `${f(100 * v, c)} %` : '—');
 const lineas = [];
 const datos = { entrada: o.entrada.split('/').pop(), semilla: J.semilla, viable, L };
@@ -279,7 +281,7 @@ for (const k of [CAZADOR, EXPUESTA, PROTEGIDA, SIN_DECIDIR]) {
   }
   const m = new Map(); for (const g of v) { const s = letras(g); m.set(s, (m.get(s) ?? 0) + 1); }
   const comun = [...m].sort((a, b) => b[1] - a[1])[0];
-  const media = [0, 1, 2, 3, 4, 5].map((c) => v.reduce((s, g) => s + niv[6 * g + c] / 10, 0) / v.length);
+  const media = [0, 1, 2, 3, 4, 5].map((c) => v.reduce((s, g) => s + niv[6 * g + c] / escala, 0) / v.length);
   datos.disposicion[k] = { n: v.length, sitios, comun, media };
   lineas.push(`   ${NOMBRES[k]} (${v.length}): ${Object.entries(sitios).map(([l, x]) => `${l} ${x.map(([q, r]) => `${q < 0 ? 'no tiene' : q} ${pct(r, 2)}`).join(', ')}`).join(' · ')}`);
   lineas.push(`      ${comun[0]} × ${comun[1]} · niveles medios: fotosíntesis ${f(media[0])}, ataque ${f(media[1])}, defensa ${f(media[2])}, movilidad ${f(media[3])}, reproducción ${f(media[4])}`);
@@ -428,7 +430,7 @@ datos.formas = [pico, fin].map((t) => {
   for (let g = ini[t]; g < ini[t + 1]; g++) if (clase[g] === CAZADOR) grupos.cazador.push(g); else if (F(g) > viableDe(g)) grupos[posF[g] === original ? 'original' : 'nuevo'].push(g);
   return { a: anio[t], ...Object.fromEntries(Object.entries(grupos).map(([k, v]) => {
     const m = new Map(); for (const g of v) { const s = letras(g); m.set(s, (m.get(s) ?? 0) + 1); }
-    return [k, { n: v.length, comun: [...m].sort((a, b) => b[1] - a[1])[0] ?? null, media: [0, 1, 2, 3, 4, 5].map((c) => v.reduce((s, g) => s + niv[6 * g + c] / 10, 0) / Math.max(1, v.length)) }];
+    return [k, { n: v.length, comun: [...m].sort((a, b) => b[1] - a[1])[0] ?? null, media: [0, 1, 2, 3, 4, 5].map((c) => v.reduce((s, g) => s + niv[6 * g + c] / escala, 0) / Math.max(1, v.length)) }];
   })) };
 });
 console.log(lineas.join('\n'));

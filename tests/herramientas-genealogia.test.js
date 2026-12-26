@@ -123,7 +123,7 @@ test('umbralesPorFila: uniforme, el de siempre; por latitud, lo que da la audito
 const MUNDO_GENEALOGIA = ['--anios', '0.25', '--muestra', '10', 'columnas=32', 'filas=16', 'diasPorAnio=40', 'cromosoma=si',
   'longitudCromosoma=150', 'ataqueCromosoma=si', 'movilidadCromosoma=si', 'reproduccionCromosoma=si', 'poblacionArranque=400', 'ganancia=4'];
 
-test('genealogia-cromosoma guarda los niveles con precisión de sobra para compararlos con el umbral', { todo: 'auditoría 11: redondea a décimas' }, async () => {
+test('genealogia-cromosoma guarda los niveles con precisión de sobra para compararlos con el umbral', async () => {
   const dir = join(carpeta, 'niveles');
   await salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA]));
   const J = JSON.parse(readFileSync(join(dir, 'indice.json'), 'utf8'));

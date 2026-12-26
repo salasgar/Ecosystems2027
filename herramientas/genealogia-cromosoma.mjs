@@ -11,7 +11,7 @@
 //                    quién se ha comido a quién hasta entonces
 //   genealogia.bin   por muestra: Int32 × N, el número que tenía en la muestra anterior el
 //                    antepasado de cada organismo (−1: sembrado, repuesto o clonado después)
-//   niveles.bin      por muestra: Uint8 × 6N, los seis niveles × 10 de cada organismo
+//   niveles.bin      por muestra: Uint16 × 6N, los seis niveles × escalaNiveles (en indice.json)
 //                    (fotosíntesis, ataque, defensa, movilidad, reproducción, sin efecto)
 //   celdas.bin       por muestra: Int32 × N, la casilla de cada organismo
 //   cromosomas.bin   por muestra: Uint8 × N·L, las letras
@@ -25,6 +25,7 @@ import { umbralesPorFila } from './viable.mjs';
 import { leerArgumentos } from './argumentos.mjs';
 import { esPrograma } from './programa.mjs';
 
+export const ESCALA_NIVELES = 100; // centésimas: con décimas se confundían niveles a un lado y otro del umbral
 export const CAPS = ['fotosintesis', 'ataque', 'defensa', 'movilidad', 'reproduccion', 'neutra'];
 
 // El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
@@ -65,10 +66,10 @@ const escribir = (nombre, v) => {
 const muestras = [];
 function guardar(dia) {
   const N = mundo.N;
-  const niveles = new Uint8Array(6 * N);
+  const niveles = new Uint16Array(6 * N);
   for (let i = 0; i < N; i++) {
     const v = nivelesDe(mundo, i);
-    for (let k = 0; k < 6; k++) niveles[6 * i + k] = Math.round(10 * (v[CAPS[k]] ?? 0));
+    for (let k = 0; k < 6; k++) niveles[6 * i + k] = Math.round(ESCALA_NIVELES * (v[CAPS[k]] ?? 0));
   }
   escribir('genealogia', mundo.rastro.slice(0, N));
   escribir('niveles', niveles);
@@ -86,7 +87,7 @@ for (let dia = 0; dia < dias && (mundo.N > 0 || mundo.arranque.activo);) {
   avanzar(mundo, paso * p.ciclosPorDia);
   dia += paso;
   guardar(dia);
-  writeFileSync(join(salida, 'indice.json'), JSON.stringify({ semilla, anios, muestra, caps: CAPS, parametros: p, muestras }));
+  writeFileSync(join(salida, 'indice.json'), JSON.stringify({ semilla, anios, muestra, caps: CAPS, escalaNiveles: ESCALA_NIVELES, parametros: p, muestras }));
   process.stderr.write(`año ${(dia / p.diasPorAnio).toFixed(2)} · ${mundo.N} organismos · ${Math.round((Date.now() - t0) / 1000)} s\n`);
 }
 for (const f of Object.values(archivos)) closeSync(f);
