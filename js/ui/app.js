@@ -5,7 +5,7 @@ import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } f
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
-import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros } from './controles.js';
+import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
 import { clavesVisibles, colorConSentido, conLoVivido } from './visibles.js';
 import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
@@ -16,7 +16,7 @@ import { COLORES_RGB, coloresEnMundo, ponerColor } from '../trabajador/capacidad
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
-import { detalleRutas } from './rutas.js';
+import { detalleRutas, esColorDeRutas, leyendaDeRutas } from './rutas.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -131,6 +131,7 @@ trabajador.onmessage = ({ data }) => {
       ultimoFotograma = data;
       enMarcha = data.enMarcha;
       pintarMapa();
+      if (modoColor === 'rutas' && data.modo === 'rutas') leyendaDeRutas($('leyenda-categorias'), data.combinaciones);
       actualizarMarcador(data);
       break;
     case 'series':
@@ -280,7 +281,7 @@ function pintarMapa() {
 /** Si el color elegido no enseña nada en el mundo que se acaba de crear, pone otro que sí. */
 function revisarColor() {
   if (colorConSentido(modoColor, vivido)) return;
-  modoColor = colorConSentido('vel', vivido) ? 'vel' : 'llenado';
+  modoColor = ['vel', 'rutas'].find((modo) => colorConSentido(modo, vivido)) ?? 'llenado';
   $('s-color').value = modoColor;
   guardar('color', modoColor);
   mapaSucio = true;
@@ -290,12 +291,17 @@ function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
   if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
-  const categorica = Boolean(escala.categorias);
+  const categorica = Boolean(escala.categorias) || modoColor === 'rutas';
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
   if (categorica) {
     const caja = $('leyenda-categorias');
+    delete caja.dataset.rutas;
     caja.textContent = '';
+    if (modoColor === 'rutas') {
+      if (ultimoFotograma?.modo === 'rutas') leyendaDeRutas(caja, ultimoFotograma.combinaciones);
+      return;
+    }
     for (const { nombre, color } of escala.categorias) {
       const elemento = document.createElement('span');
       const muestra = document.createElement('i');
@@ -306,7 +312,7 @@ function actualizarLeyenda() {
     return;
   }
   $('leyenda-min').textContent = cifras(escala.min);
-  $('leyenda-max').textContent = cifras(escala.max);
+  $('leyenda-max').textContent = cifras(escala.max) + (modoColor === 'numeroRutas' ? ' o más' : '');
   mapa.dibujarLeyenda($('leyenda-barra'), escala);
 }
 
@@ -743,6 +749,15 @@ async function cargarExperimento(carpeta) {
       $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
     }
+    // Con rutas metabólicas los organismos solo se distinguen en qué rutas tienen: el mapa enseña
+    // eso de entrada, y su grupo de parámetros aparece desplegado.
+    if (experimento.parametros.rutas === 'si') {
+      if (!esColorDeRutas($('s-color').value)) {
+        $('s-color').value = 'rutas';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'rutas');
+    }
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
@@ -759,6 +774,7 @@ async function cargarExperimento(carpeta) {
     const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
+      || (esColorDeRutas(modoColor) && experimento.parametros.rutas !== 'si')
       || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
@@ -1057,6 +1073,7 @@ $('s-ritmo').value = leer('ritmo', '0');
 $('s-color').value = modoColor in ESCALAS ? modoColor : 'vel';
 modoColor = $('s-color').value;
 construirFormulario($('formulario'), parametros, alCambiarParametro);
+if (parametros.rutas === 'si') abrirGrupo($('formulario'), 'rutas');
 
 // La ficha recordada puede haber cambiado en el repositorio: se vuelve a leer.
 if (experimento && !(experimento.carpeta in NOMBRES_EXPERIMENTOS && experimento.parametros)) experimento = null;

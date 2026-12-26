@@ -231,6 +231,8 @@ const REGLAS_COLORES = {
   cadena: conCadena,
   rgb: (p) => p.capacidades !== 'no',
   resistencias: (p) => conCromosoma(p) && p.toxicos > 0,
+  rutas: conRutas,
+  numeroRutas: conRutas,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
   tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,

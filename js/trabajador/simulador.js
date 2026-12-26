@@ -18,6 +18,7 @@
 // extinciones de especie anotadas y, si se ha parado sola, el motivo.
 
 import { campoConRgb, histogramaTriangulo } from './capacidades.js';
+import { MODOS_RUTAS, campoDeRutas, combinacionesCorrientes } from './rutas.js';
 import { crearMundo, sembrar, cambiarParametros, campo, organismoEn, recalcularLuz } from '../motor/mundo.js';
 import { DEFINICIONES, avisos } from '../motor/parametros.js';
 import { Registro, avanzarConRegistro, muestrearSiToca } from '../motor/estadisticas.js';
@@ -204,7 +205,8 @@ const ACCIONES = {
     if (!mundo) return;
     const casillas = mundo.n * mundo.m;
     const salida = bufer && bufer.length === casillas ? bufer : new Float32Array(casillas);
-    campoConRgb(mundo, modo, salida, colores);
+    if (MODOS_RUTAS.includes(modo)) campoDeRutas(mundo, modo, salida);
+    else campoConRgb(mundo, modo, salida, colores);
     // La luz del día en curso puede no estar calculada si aún no se ha avanzado
     // (mundo recién creado o cambio de parámetros). Recalcularla no altera nada.
     const dia = Math.floor(mundo.t / mundo.p.ciclosPorDia);
@@ -212,6 +214,7 @@ const ACCIONES = {
     const semiancho = Float32Array.from(mundo.semiancho);
     postMessage({
       tipo: 'fotograma', modo, bufer: salida, semiancho,
+      combinaciones: modo === 'rutas' ? combinacionesCorrientes(mundo) : null,
       diaLuz: mundo.diaLuz, declinacion: mundo.declinacion, ...resumen(),
     }, [salida.buffer, semiancho.buffer]);
   },
