@@ -1030,8 +1030,8 @@ tipo**, y entonces todo da lo mismo que antes, número a número.
   «Capacidades» dibuja la media de cada tipo, y al pulsar en un organismo salen todos sus niveles.
 - **Para medir:** `herramientas/cromosoma-capacidades.mjs` añade cuántos ataques y cuántas defensas
   lleva cada organismo, y qué parte de las peleas y de los comidos es de cada tipo.
-- **Sin corridas todavía.** Solo se ha comprobado que funciona (dos semillas, 3 años, 150 letras, tres
-  tipos): no hay resultados sobre si con más tipos hay más biodiversidad.
+- **Sin resultados todavía.** La comparación de 1, 2, 3 y 4 tipos está preparada (ver
+  [«Corridas de los tipos de ataque»](#corridas-de-los-tipos-de-ataque)).
 - Tests: `tests/cromosoma-tipos-ataque.test.js` (18).
 
 | Decisión | Quién | Por qué |
@@ -1040,6 +1040,85 @@ tipo**, y entonces todo da lo mismo que antes, número a número.
 | Hasta cuatro tipos | Claude, revisable | Con las letras de la nota hay 24 códigos posibles, y con cuatro tipos ya se usan 16 |
 | Solo se ataca con los ataques que se tienen | Claude, revisable | En el experimento 6 el tipo se sortea aunque no se tenga ese ataque; aquí, el que se especializara en uno perdería casi todos los intentos |
 | Al azar entre los que tiene, por defecto | Claude, revisable | Es lo más parecido al experimento 6. La otra regla queda como opción |
+
+#### Corridas de los tipos de ataque
+
+**Estado (2026-12-26): preparadas, sin lanzar.** Pedidas por Juan Luis; el diseño es de Claude,
+revisable.
+
+**Preguntas**
+
+1. Con más tipos de ataque, cada uno con su defensa, ¿hay más biodiversidad?
+2. ¿Hay más depredación? Para estar a salvo hacen falta más defensas.
+3. ¿Depende de que quepan en el cromosoma?
+4. ¿Cambia con los años el ataque que más mata, porque la población se defiende del que manda?
+
+**Diseño.** La base es la de la segunda parte (tablero de 64 × 32, luz 4, mortalidad 3,5 · 10⁻⁵,
+combate determinista, sin parentesco), con lo que Juan Luis decidió para la tercera: 100 años y
+mutación de 0,005 por letra, para dar tiempo a que aparezcan los códigos. Semillas 1 a 6. El resumen
+de cada semilla es la media de los años 50 a 100.
+
+| Nº | Qué | Series |
+|---|---|---|
+| 18 | 1, 2, 3 y 4 tipos, con 150 y con 300 letras | 8 |
+| 19 | Control: 4 tipos con `frecuenciaAtaque=0`, con 150 y con 300 letras | 2 |
+| 20 | 4 tipos con `usoAtaques=mejor`, con 150 y con 300 letras | 2 |
+
+- **Las dos longitudes** separan el efecto de los tipos del de la falta de sitio. Contando la que no
+  hace nada, con 1, 2, 3 y 4 tipos hay 6, 8, 10 y 12 capacidades, que enteras ocupan 102, 136, 170 y
+  204 letras: en 150 caben las de 1 y 2 tipos y no las de 3 y 4; en 300 caben todas.
+- **El control** hace falta porque con más tipos hay más códigos, y el número de tipos de organismo
+  sube solo con eso (hallazgo 8.13). En el control los códigos están, mutan y se heredan, pero nadie
+  ataca. Como allí los tipos no hacen nada, la misma serie sirve para 1, 2, 3 y 4: se cuentan solo los
+  primeros. Límite: sin ataques tampoco hay muertes por depredación, así que el tablero está más lleno.
+
+```
+bash herramientas/series-tipos-ataque.sh 6        # 6 hilos; en resultados/tipos/
+node herramientas/comparar-tipos-ataque.mjs       # la comparación; vale con el lote a medias
+```
+
+El lote se puede cortar y volver a lanzar: se salta las series terminadas.
+
+**Medidas, fijadas antes de lanzarlas.** Las de la segunda parte, y además:
+
+- **Arma:** un ataque que supera la defensa de su tipo de al menos el 10 % de la población. Tener el
+  código no basta: tiene que servir de algo en ese momento.
+- **Armamento** de un organismo: qué armas lleva, o ninguna. No se fijan grupos de antemano, salen de
+  esa cuenta.
+- **Número efectivo de armamentos** (`1 / Σ fracción²`, con «ninguno» como uno más) y **conviven armas**
+  (parte de las muestras con dos armamentos distintos, los dos con algún arma, de al menos el 10 % de
+  la población cada uno).
+- **Parejas comibles:** parte de las parejas al azar en que el primero podría comerse al segundo.
+- **Relevos:** en cada año con al menos el 10 % de muertes por depredación, manda el ataque con más de
+  la mitad de los comidos; se cuentan las veces que cambia el que manda.
+
+**Criterios, fijados antes de lanzarlas.** Una diferencia, o la pendiente por cada tipo más, *se ve* si
+pasa del doble de su error típico; entre una y dos veces, *apunta a*.
+
+- **Pregunta 1. Hay biodiversidad de armas** con un número de tipos si conviven dos armamentos en más de
+  la mitad de las muestras, en 4 semillas de 6 o más, **y** el número efectivo de armamentos se ve mayor
+  que en el control contando los mismos tipos. Con un tipo no puede salir: solo hay un arma. Se dirá que
+  **más tipos dan más biodiversidad** si además la distancia genética, que no depende de cuántos códigos
+  haya, sube con el número de tipos. El número efectivo de tipos de la segunda parte se da, pero no decide.
+- **Pregunta 2.** Sube la parte de muertes por depredación. Las parejas comibles la acompañan.
+- **Pregunta 3.** El resultado de la pregunta 1 es distinto con 150 y con 300 letras.
+- **Pregunta 4** es exploratoria: se dan los relevos, sin veredicto.
+- Son 16 medidas en dos longitudes: alguna puede pasar del doble por azar. Las que deciden son la
+  convivencia de armas, el número efectivo de armamentos, la distancia genética y las muertes por
+  depredación; las demás ayudan a entenderlas.
+
+**Qué se espera** (predicciones de Claude, escritas antes de lanzarlas, viendo ya los tres primeros
+años de dos pilotos con 4 tipos):
+
+- Más depredación con más tipos, y más con 150 letras que con 300, porque no caben todas las defensas.
+- Con 300 letras y 100 años, casi todos con todas las defensas: la paz armada de siempre, y sin
+  convivencia de armas.
+- Con 150 letras y 3 o 4 tipos, defensas más flojas y menos reproducción. Es el caso con más
+  posibilidades de que convivan armas distintas.
+- `mejor` da más depredación que `azar`.
+
+**Los pilotos** (semillas 101 y 102, que no se cuentan) solo sirven para comprobar que las medidas
+funcionan.
 
 ## Tercera parte: un biotopo que no es igual en todas partes
 

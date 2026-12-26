@@ -12,6 +12,9 @@
 //   --muestra  cada cuántos días simulados se toma una muestra
 //   --cadaCsv  en el CSV se escribe una de cada tantas muestras (1: todas). No cambia el
 //              informe, que se calcula siempre con todas
+//   --armas    1: mide además qué ataques sirven de arma y cuántos armamentos distintos
+//              conviven (ver armas.mjs). Vale también con un solo tipo de ataque
+//   --resumenes archivo.json   guarda el resumen de cada semilla, para comparar series
 //
 // Ejemplo: node herramientas/cromosoma-capacidades.mjs --parametros experimentos/08-cromosoma-circular/parametros.json \
 //            ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si mortalidad=3.5e-5 longitudCromosoma=51
@@ -63,6 +66,7 @@ import {
   sustanciasEn, balanceEn, tiposDeAtaque, ATAQUES, DEFENSAS, LARGO_CODIGO, NIVEL_MAXIMO,
 } from '../js/motor/cromosoma.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { armamentos, diversidadDeArmas, puedeComer, relevosDeArma, PRESAS_ARMA, ARMAMENTO_CONVIVE, ANIO_DE_CAZA } from './armas.mjs';
 
 // ---------------------------------------------------------------------------
 // Constantes que se pueden cambiar
@@ -318,7 +322,31 @@ function medir(mundo, azar, caps) {
   };
 }
 
-function simular({ parametros, semilla, anios, muestra }) {
+/**
+ * Medidas de las armas (ver armas.mjs), con un generador propio para las parejas. La
+ * diversidad se da contando 1, 2… tipos: en el control sin ataques, donde los tipos
+ * no hacen nada, una sola serie con todos sirve para comparar con cada número de tipos.
+ */
+function medirArmas(mundo, azar) {
+  const N = mundo.N;
+  const ataques = mundo.ataques ?? [mundo.ataque];
+  const defensas = mundo.defensas ?? [mundo.defensa];
+  const lista = armamentos(ataques, defensas, N);
+  const porTipos = ataques.map((_, k) => diversidadDeArmas(lista, k + 1));
+  let comibles = NaN;
+  if (N >= 2) {
+    comibles = 0;
+    for (let k = 0; k < PAREJAS_DISTANCIA; k++) {
+      const i = Math.floor((entero32(azar) / DOS32) * N);
+      let j = Math.floor((entero32(azar) / DOS32) * (N - 1));
+      if (j >= i) j++;
+      if (puedeComer(ataques, defensas, i, j)) comibles += 1 / PAREJAS_DISTANCIA;
+    }
+  }
+  return { porTipos, comibles };
+}
+
+function simular({ parametros, semilla, anios, muestra, conArmas }) {
   const mundo = crearMundo(parametros, semilla);
   sembrar(mundo);
   const caps = activas(mundo.p);
@@ -326,15 +354,17 @@ function simular({ parametros, semilla, anios, muestra }) {
   const A = mundo.p.diasPorAnio;
   const totalDias = Math.round(anios * A);
   const azar = crearAzar((semilla ^ 0x5eed0018) >>> 0);
+  const azarArmas = crearAzar((semilla ^ 0x5eed0a24) >>> 0);
+  const medidas = () => ({ ...medir(mundo, azar, caps), ...(conArmas ? { armas: medirArmas(mundo, azarArmas) } : {}) });
   let extincion = null;
-  let ultima = { tipo: 'muestra', semilla, dia: 0, ...medir(mundo, azar, caps) };
+  let ultima = { tipo: 'muestra', semilla, dia: 0, ...medidas() };
   parentPort.postMessage(ultima);
   for (let dia = 0; dia < totalDias; dia++) {
     avanzar(mundo, D);
     if (mundo.N === 0 && !mundo.arranque.activo) extincion = dia;
     const ultimo = dia + 1 === totalDias || extincion !== null;
     if ((dia + 1) % muestra === 0 || ultimo) {
-      ultima = { tipo: 'muestra', semilla, dia: dia + 1, ...medir(mundo, azar, caps) };
+      ultima = { tipo: 'muestra', semilla, dia: dia + 1, ...medidas() };
       parentPort.postMessage(ultima);
     }
     if ((dia + 1) % A === 0 || ultimo) {
@@ -364,6 +394,8 @@ if (!isMainThread) {
     hilos: Math.max(1, Math.min(availableParallelism() - 2, 6)),
     salida: null,
     cadaCsv: 1,
+    armas: 0,
+    resumenes: null,
   });
   const { anios, muestra, hilos, salida } = opciones;
   const semillas = [...opciones.semillas].sort((a, b) => a - b); // el informe va siempre ordenado por semilla
@@ -377,6 +409,7 @@ if (!isMainThread) {
   const deSustancias = caps.filter((c) => c in SUSTANCIAS);
   const haySustancias = deSustancias.length > 0;
   const tiposAtaque = tiposDeAtaque(p);
+  const conArmas = opciones.armas > 0 && tiposAtaque > 0;
   const numerosDeTipo = Array.from({ length: tiposAtaque }, (_, k) => k + 1);
   // Las cuatro zonas: qué sustancias tiene cada una y cuántas casillas.
   const zonas = ZONAS.map((nombre, z) => {
@@ -399,7 +432,7 @@ if (!isMainThread) {
       while (enMarcha < hilos && cola.length > 0) {
         const semilla = cola.shift();
         enMarcha++;
-        const w = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros: p, semilla, anios, muestra } });
+        const w = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros: p, semilla, anios, muestra, conArmas } });
         w.on('message', (msg) => {
           if (msg.tipo === 'muestra') muestras.get(msg.semilla).push(msg);
           else if (msg.tipo === 'anio') {
@@ -462,6 +495,11 @@ if (!isMainThread) {
       ['todasLasDefensas', (m) => m.todasLasDefensas],
       ...numerosDeTipo.flatMap((k) => ['peleas', 'muertes'].map((q) => [`${q}DeTipo${k}`, (m) => m[`${q}DeTipo${k}`]])),
     ] : []),
+    ...(conArmas ? [
+      ['comibles', (m) => m.armas.comibles],
+      ...numerosDeTipo.flatMap((k) => [['efectivos', 'armamentos'], ['conviven', 'armasConviven'], ['armados', 'armados']]
+        .map(([de, nombre]) => [`${nombre}Con${k}`, (m) => m.armas.porTipos[k - 1][de]])),
+    ] : []),
     ['distancia', (m) => m.distancia],
     ['fundadores', (m) => m.fundadores],
     ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
@@ -493,6 +531,25 @@ if (!isMainThread) {
     return Object.fromEntries(MEDIDAS.map(([nombre, de]) => [nombre, media(dentro.map(de))]));
   };
   const resumenes = new Map(semillas.map((s) => [s, resumenDe(muestras.get(s), desde, anios)]));
+  if (conArmas) {
+    // Relevos del ataque que más mata, año a año, desde el año `desde`.
+    for (const s of semillas) {
+      const porAnio = new Map();
+      const lista = muestras.get(s);
+      for (let k = 1; k < lista.length; k++) {
+        const [m, a] = [lista[k], lista[k - 1]];
+        if (m.dia <= desde * A) continue;
+        const anio = Math.ceil(m.dia / A);
+        if (!porAnio.has(anio)) porAnio.set(anio, { muertes: 0, comidos: numerosDeTipo.map(() => 0) });
+        const suma = porAnio.get(anio);
+        const d = (campo) => m[campo] - a[campo];
+        suma.muertes += d('depredacion') + d('inanicion') + d('azar');
+        const otros = numerosDeTipo.slice(1).map((n) => d(`muertes${n}`));
+        [d('depredacion') - otros.reduce((x, y) => x + y, 0), ...otros].forEach((v, n) => { suma.comidos[n] += v; });
+      }
+      Object.assign(resumenes.get(s), relevosDeArma([...porAnio.values()]));
+    }
+  }
 
   // --- Informe.
   const lineas = [];
@@ -576,6 +633,25 @@ if (!isMainThread) {
     lineas.push(`  ataques por organismo ${conMargen('ataquesQueLleva')} · defensas por organismo ${conMargen('defensasQueLleva')} · tienen todas las defensas ${conMargen('todasLasDefensas', true)}`);
     lineas.push('  de las peleas (encuentros en que se ataca), las de cada tipo: ' + numerosDeTipo.map((k) => `${k}: ${conMargen(`peleasDeTipo${k}`, true)}`).join(' · '));
     lineas.push('  de los comidos, los de cada tipo: ' + numerosDeTipo.map((k) => `${k}: ${conMargen(`muertesDeTipo${k}`, true)}`).join(' · '));
+    lineas.push('');
+  }
+
+  if (conArmas) {
+    lineas.push(`Armas: un ataque es un arma si supera la defensa de su tipo de al menos el ${100 * PRESAS_ARMA} % de la población. Armamento: qué armas lleva un organismo (o ninguna).`);
+    lineas.push(`«armamentos»: número efectivo, 1 / Σ fracción². «conviven armas»: parte de las muestras con dos armamentos distintos, los dos con algún arma, de al menos el ${100 * ARMAMENTO_CONVIVE} % cada uno.`);
+    lineas.push(`«parejas comibles»: parte de las parejas al azar en que el primero podría comerse al segundo. «relevos»: veces que cambia el tipo de ataque que más mata, entre los años con al menos el ${100 * ANIO_DE_CAZA} % de muertes por depredación.`);
+    const K = tiposAtaque;
+    lineas.push('semilla | armamentos | conviven armas | con algún arma | parejas comibles | años de caza | relevos');
+    for (const s of semillas) {
+      const r = resumenes.get(s);
+      lineas.push([s, f(r[`armamentosCon${K}`], 3), pct(r[`armasConvivenCon${K}`]), pct(r[`armadosCon${K}`]), pct(r.comibles), r.aniosDeCaza, r.relevos].join(' | '));
+    }
+    lineas.push(`  media: armamentos ${conMargen(`armamentosCon${K}`)} · conviven armas ${conMargen(`armasConvivenCon${K}`, true)} · con algún arma ${conMargen(`armadosCon${K}`, true)}`
+      + ` · parejas comibles ${conMargen('comibles', true)} · años de caza ${conMargen('aniosDeCaza')} · relevos ${conMargen('relevos')}`);
+    if (K > 1) {
+      lineas.push('  contando solo los primeros tipos (sirve para el control): ' + numerosDeTipo.map((k) =>
+        `${k}: armamentos ${conMargen(`armamentosCon${k}`)}, conviven ${conMargen(`armasConvivenCon${k}`, true)}`).join(' · '));
+    }
     lineas.push('');
   }
 
@@ -663,9 +739,16 @@ if (!isMainThread) {
   }
   console.log(lineas.join('\n'));
 
+  if (opciones.resumenes) {
+    // NaN no existe en JSON: se guarda como null.
+    const porSemilla = semillas.map((s) => ({ semilla: s, extincion: finales.get(s).extincion, finArranque: finales.get(s).diaFinArranque, ...resumenes.get(s) }));
+    writeFileSync(opciones.resumenes, `${JSON.stringify({ parametros: p, anios, desde, muestra, porSemilla }, null, 1)}\n`);
+  }
+
   if (salida) {
     const cab = ['semilla', 'dia', 'anio', 'organismos', 'arranque', 'tipos', 'tipos_efectivos', 'conviven', 'plantas', 'mixtos', 'cazadores',
       'muertes_depredacion', 'energia_presas', 'nacimientos_por_dia', 'suma_niveles', 'distancia_genetica', 'fundadores',
+      ...(conArmas ? ['armamentos', 'conviven_armas', 'con_arma', 'parejas_comibles', ...numerosDeTipo.map((k) => `comidos_tipo_${k}`)] : []),
       ...caps.map((c) => `nivel_${c}`), ...caps.map((c) => `con_${c}`), 'tipo_1', 'fraccion_tipo_1', 'tipo_2', 'fraccion_tipo_2',
       ...(haySustancias ? ['clases_efectivas', 'clases_conviven', 'ajustados', 'les_falta', 'les_sobra', 'generalistas',
         'distancia_dentro', 'distancia_entre', 'energia_nutrientes', 'toxico_por_ciclo', 'clase_1', 'fraccion_clase_1', 'clase_2', 'fraccion_clase_2',
@@ -679,6 +762,8 @@ if (!isMainThread) {
           s, m.dia, num(m.dia / A), m.N, m.arranque ? 1 : 0, num(m.tiposPresentes), num(m.tiposEfectivos), num(m.conviven),
           num(m.plantas), num(m.mixtos), num(m.cazadores), num(m.fraccionDepredacion), num(m.fraccionPresas), num(m.nacimientosPorDia),
           num(m.sumaNiveles), num(m.distancia), m.fundadores,
+          ...(conArmas ? [...['efectivos', 'conviven', 'armados'].map((c) => num(m.armas.porTipos[tiposAtaque - 1][c])), num(m.armas.comibles),
+            ...numerosDeTipo.map((t) => num(m[`muertesDeTipo${t}`]))] : []),
           ...caps.map((c) => num(m.nivel[c])), ...caps.map((c) => num(m.con[c])),
           m.tipos[0]?.[0] ?? '', num(m.tipos[0]?.[1] ?? NaN), m.tipos[1]?.[0] ?? '', num(m.tipos[1]?.[1] ?? NaN),
           ...(haySustancias ? [
