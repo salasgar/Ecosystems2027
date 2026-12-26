@@ -1056,7 +1056,9 @@ medidas (1) y (2) no sirven aquí, y se cambian por otras **antes de lanzar las 
 
 (1') duración media de todos los linajes; (2') parte de los linajes que llegan a 3 cazadores a la vez;
 (3) media de cazadores vivos. Mismo criterio y otras seis comparaciones. Se dirá también cuántos llegan
-a 10 cazadores y cuántos duran 30 días.
+a 10 cazadores y cuántos duran 30 días. Las semillas que no lleguen a 100 cazadores se sustituyen por las
+siguientes (10, 11…) hasta tener ocho válidas, como con luz 4 (añadido con las corridas en marcha, al ver
+que la 3 se extinguió antes de tener cazadores, y sin haber visto ningún resultado).
 
 ```
 node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-parametros.json \
