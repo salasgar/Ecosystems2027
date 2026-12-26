@@ -370,6 +370,29 @@ y quién las tomó, está en la
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
 
+## Recursos que se agotan (experimento 29)
+
+Con `recursos` = 0 (por defecto) nada de esto interviene y no se gasta azar. Con K de 1 a 4 recursos:
+
+- **Existencias.** Cada casilla tiene existencias de los K recursos, en unidades de energía. Se reponen a
+  ritmo fijo, `reposicionRecurso` por ciclo, hasta `topeRecurso`, y empiezan llenas. Todas las casillas son
+  iguales. Con `agotamientoRecursos = no` comer no las baja: están siempre en el tope.
+- **Aptitudes.** Cada organismo reparte una unidad entre los K recursos (`a₁ + … + a_K = 1`). Al nacer una
+  cría se pasa `sigmaRecursos · N(0,1)` de un recurso a otro, elegidos al azar; lo que se salga rebota.
+  Lleva además un reparto testigo que muta igual y no hace nada.
+- **Comer.** Una vez por ciclo, antes de los turnos y en el orden de ese ciclo, cada organismo prueba una
+  casilla al azar del cuadrado de radio `radioRecurso` alrededor de la suya (ella incluida) y se come la
+  parte `voracidadRecurso · a_k^exponenteRecursos` de lo que haya de cada recurso, sin pasar de su
+  capacidad (si no le cabe todo, de cada uno en proporción). Con exponente 1, repartirse no cuesta nada;
+  con más de 1, un generalista come menos que un especialista si hay lo mismo de todo.
+- **Polos.** El cuadrado se dobla hacia dentro (la fila −1 es la 0), de modo que todas las casillas reciben
+  las mismas visitas.
+- **Control.** Con `efectoRecursos = no`, las aptitudes se heredan y mutan igual, pero todos comen la parte
+  `voracidadRecurso / K` de cada recurso.
+
+Lo comido se suma a la luz y cuenta como `ingreso`. No funciona con la cadena trófica. Cada organismo gasta un
+número al azar por ciclo al comer, y ocho por nacimiento (con dos recursos o más).
+
 ## Detalles de implementación que afectan a los resultados
 
 - **Sin coste no hay salto.** El salto solo se da si su coste es mayor que 0. Con

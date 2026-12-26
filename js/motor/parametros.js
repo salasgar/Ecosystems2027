@@ -14,6 +14,7 @@ export const GRUPOS = [
   { clave: 'movimiento', nombre: 'Desplazamiento' },
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
+  { clave: 'recursos', nombre: 'Recursos que se agotan (experimento 29)' },
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
@@ -97,6 +98,26 @@ export const DEFINICIONES = [
   // --- Mortalidad
   { clave: 'mortalidad', grupo: 'mortalidad', nombre: 'Muerte al azar por vecino (μ)', defecto: 3.5e-6, min: 0, max: 0.1, cambio: 'mortalidad',
     ayuda: 'Probabilidad de morir en cada ciclo = μ · número de casillas ocupadas de las 8 de alrededor. Aislado, no muere por azar.' },
+
+  // --- Recursos que se agotan (experimento 29). Con 0 recursos, nada de este grupo interviene.
+  { clave: 'recursos', grupo: 'recursos', nombre: 'Número de recursos', defecto: 0, min: 0, max: 4, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 0, no hay. Todas las casillas tienen existencias de todos los recursos, por igual. Cada organismo reparte una unidad entre ellos (sus aptitudes, que se heredan) y come una vez por ciclo en una casilla al azar de su vecindario. Se suma a la luz: para que solo se viva de los recursos, la energía por ciclo de luz tiene que ser 0. No funciona con la cadena trófica.' },
+  { clave: 'agotamientoRecursos', grupo: 'recursos', nombre: 'Los recursos se agotan', defecto: 'si', cambio: 'reiniciar',
+    opciones: [['si', 'Sí: comer baja las existencias'], ['no', 'No: están siempre en el tope']] },
+  { clave: 'reposicionRecurso', grupo: 'recursos', nombre: 'Reposición de cada recurso por casilla y ciclo', defecto: 0.2, min: 0, max: 1e6, cambio: 'reiniciar',
+    ayuda: 'En unidades de energía. Entre todos los recursos, es lo que puede mantener el tablero: con menos que el gasto por seguir vivo, no puede haber un organismo en cada casilla.' },
+  { clave: 'topeRecurso', grupo: 'recursos', nombre: 'Existencias máximas de cada recurso por casilla', defecto: 20, min: 0, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'voracidadRecurso', grupo: 'recursos', nombre: 'Parte de las existencias que se come con toda la aptitud', defecto: 0.25, min: 0, max: 1, cambio: 'reiniciar' },
+  { clave: 'exponenteRecursos', grupo: 'recursos', nombre: 'Coste de ser generalista (exponente)', defecto: 1.5, min: 0.1, max: 10, cambio: 'reiniciar',
+    ayuda: 'De cada recurso se come la aptitud elevada a este exponente. Con 1, repartirse entre varios recursos no cuesta nada; con 2, quien se reparte por igual entre dos come la mitad que un especialista si hay lo mismo de los dos.' },
+  { clave: 'radioRecurso', grupo: 'recursos', nombre: 'Radio en el que se come (casillas)', defecto: 1, min: 0, max: 50, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 0, cada uno come solo de su casilla y nadie compite por los recursos.' },
+  { clave: 'sigmaRecursos', grupo: 'recursos', nombre: 'Mutación de las aptitudes (σ)', defecto: 0.05, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de un recurso a otro, elegidos al azar; lo que se salga rebota. La suma sigue siendo 1. Un reparto testigo muta igual y no hace nada.' },
+  { clave: 'efectoRecursos', grupo: 'recursos', nombre: 'Las aptitudes sirven para algo', defecto: 'si', cambio: 'reiniciar',
+    opciones: [['si', 'Sí'], ['no', 'No: control, todos comen por igual de todo']] },
+  { clave: 'aptitudInicial', grupo: 'recursos', nombre: 'Aptitudes al empezar', defecto: 'generalista', cambio: 'reiniciar',
+    opciones: [['generalista', 'Todos iguales: repartidas por igual'], ['especialista', 'Todos iguales: solo el primer recurso'], ['azar', 'Cada uno las suyas, al azar']] },
 
   // --- Ataque, fotosíntesis y defensa (experimento 6). Con «No», nada de este grupo interviene.
   { clave: 'capacidades', grupo: 'capacidades', nombre: 'Reparto en ataque, fotosíntesis y defensa', defecto: 'no', cambio: 'reiniciar',
@@ -369,6 +390,7 @@ export function validar(entrada = {}) {
   if (p.fraccionHerederosAnimales + p.fraccionTramosAnimales + p.fraccionGiroAnimales > 1) {
     p.fraccionGiroAnimales = 1 - p.fraccionHerederosAnimales - p.fraccionTramosAnimales;
   }
+  if (p.cadenaTrofica === 'si') p.recursos = 0; // experimento 29: una sola capa de organismos
   p.diaInicial = p.diaInicial % p.diasPorAnio;
   return p;
 }

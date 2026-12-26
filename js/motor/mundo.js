@@ -7,6 +7,7 @@ import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
+import { prepararRecursos, ponerRecursos, datosRecursos, fallosDeRecursos } from './recursos.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -219,6 +220,8 @@ export function crearMundo(parametros, semilla = 1) {
     intermedias: 0,
     bitsRutas: 0,
     mascaraRutas: 0,
+    // Recursos que se agotan (experimento 29; ver recursos.js). Sin ellos, null.
+    recursos: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -227,6 +230,7 @@ export function crearMundo(parametros, semilla = 1) {
     // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
     mundo.arranque.nacimientosAlReponer = 0;
   }
+  if (p.recursos > 0) prepararRecursos(mundo);
   if (p.rutas === 'si') {
     prepararRutas(mundo);
     mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
@@ -379,6 +383,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
   // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
   if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
+  if (mundo.recursos !== null) ponerRecursos(mundo, i, genes);
   derivar(mundo, i);
   return i;
 }
@@ -571,6 +576,7 @@ function clonarVivos(mundo, cuantos, vivos) {
       ...parentescoDeClon(mundo, o),
     };
     if (mundo.rutasDe !== null) genes.rutas = rutasDeClon(mundo, o);
+    if (mundo.recursos !== null) Object.assign(genes, datosRecursos(mundo, o));
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;
     mundo.cont.energiaRepuestos += mundo.energia[i];
@@ -794,7 +800,7 @@ export function energiaTotal(mundo) {
  * (vacía si todo está bien). Para tests y depuración; no se usa en el bucle.
  */
 export function comprobarInvariantes(mundo) {
-  const fallos = [];
+  const fallos = mundo.recursos !== null ? fallosDeRecursos(mundo) : [];
   const { n, m, N } = mundo;
   let ocupadas = 0;
   for (const [nombre, rejilla, animal] of [['plantas', mundo.rejilla, false], ['animales', mundo.rejillaAnimal, true]]) {
@@ -996,6 +1002,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.
     ...(mundo.sinResistencia1 !== null ? { resistencia1: Math.round((1 - mundo.sinResistencia1[i]) * 14), resistencia2: Math.round((1 - mundo.sinResistencia2[i]) * 14) } : {}),
     ...(mundo.absorcion1 !== null ? { absorcion1: Math.round(mundo.absorcion1[i] * 14), absorcion2: Math.round(mundo.absorcion2[i] * 14) } : {}),
+    ...(mundo.recursos !== null ? datosRecursos(mundo, i) : {}),
     ...(mundo.rutasDe !== null ? {
       rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
       sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),

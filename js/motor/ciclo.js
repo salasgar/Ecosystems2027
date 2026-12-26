@@ -9,6 +9,8 @@
 //      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
 //      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
 //      (va dentro de su gasto fijo).
+//      Con recursos que se agotan (experimento 29), también antes de los turnos comen
+//      todos, cada uno en una casilla de su vecindario (recursos.js, comerTodos).
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -39,6 +41,7 @@ import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { comerTodos, nacerConRecursos, moverRecursos } from './recursos.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -117,6 +120,7 @@ export function avanzar(mundo, nCiclos) {
   // (una por ciclo, el nacimiento y la compactación).
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
+  const conRecursos = mundo.recursos !== null; // recursos que se agotan (experimento 29)
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
@@ -258,6 +262,7 @@ export function avanzar(mundo, nCiclos) {
     est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
+    if (conRecursos) { mundo.t = t; comerTodos(mundo, N0, i, sentido, est); }
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
     // Metabolismo de todos, antes de los turnos (no gasta azar).
@@ -762,6 +767,7 @@ export function avanzar(mundo, nCiclos) {
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 if (conRutas) nacerConRutas(mundo, i, j, est);
+                if (conRecursos) nacerConRecursos(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -863,6 +869,7 @@ export function avanzar(mundo, nCiclos) {
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
+        if (conRecursos) moverRecursos(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }
