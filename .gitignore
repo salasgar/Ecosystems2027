@@ -4,3 +4,4 @@ node_modules/
 # Avance y salidas a medias de los lotes de simulaciones
 experimentos/**/resultados/**/*.log
 *.parcial
+experimentos/**/resultados/**/*.pid
