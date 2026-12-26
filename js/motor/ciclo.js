@@ -9,6 +9,9 @@
 //      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
 //      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
 //      (va dentro de su gasto fijo).
+//      Con trueque (experimento 26), también antes de los turnos se recogen los dos
+//      minerales y se hacen los tratos (trueque.js, comerciarTodos); en 7 hacen falta
+//      los dos para criar.
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -39,6 +42,7 @@ import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { comerciarTodos, puedeCriar, nacerConTrueque, moverTrueque } from './trueque.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -117,6 +121,7 @@ export function avanzar(mundo, nCiclos) {
   // (una por ciclo, el nacimiento y la compactación).
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
+  const conTrueque = mundo.trueque !== null; // dos minerales y trueque (experimento 26)
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
@@ -258,6 +263,7 @@ export function avanzar(mundo, nCiclos) {
     est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
+    if (conTrueque) comerciarTodos(mundo, N0, i, sentido, est);
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
     // Metabolismo de todos, antes de los turnos (no gasta azar).
@@ -577,7 +583,7 @@ export function avanzar(mundo, nCiclos) {
 
         // 7. Reproducción. Con la capacidad de reproducirse leída del cromosoma, quien
         // pasa del umbral solo lo intenta con la probabilidad que le dé su nivel.
-        let cria = E > umbral[i];
+        let cria = E > umbral[i] && (!conTrueque || puedeCriar(mundo, i));
         if (cria && umbralCria !== null) {
           tt = (((ra + rb) | 0) + rd) | 0;
           rd = (rd + 1) | 0;
@@ -761,6 +767,7 @@ export function avanzar(mundo, nCiclos) {
                   ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
+                if (conTrueque) nacerConTrueque(mundo, i, j, hc, est);
                 if (conRutas) nacerConRutas(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
@@ -861,6 +868,7 @@ export function avanzar(mundo, nCiclos) {
         parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
+        if (conTrueque) moverTrueque(mundo, hueco, u);
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
