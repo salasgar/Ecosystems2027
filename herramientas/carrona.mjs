@@ -18,7 +18,8 @@
 //   de qué ha vivido cada organismo de un día o más (`dieta`): su vía principal es la que le
 //   ha dado más de la mitad de lo que ha ingresado en su vida;
 //   por tramos de la cifra carroñera (`porTramo`): cuántos hay, sus cifras y sus ingresos;
-//   comidos y quienes se los comen (`victimas`, `cazadores`): [con G < 25, con G de 25 o más];
+//   quién se come a quién (`capturas`), con b = G < 25 y a = G de 25 o más:
+//   [b se come a b, a se come a b, b se come a a, a se come a a];
 //   por franjas de latitud (8, de polo a polo): cuántos hay, sus cifras y sus ingresos, y
 //   cuántos de ellos tienen G de 25 o más.
 // Al principio de cada año se le pone a cada organismo una marca con el tramo de su cifra
@@ -33,7 +34,7 @@ import { join } from 'node:path';
 
 import { crearMundo, sembrar, cambiarParametros } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
-import { carronaTotal } from '../js/motor/carrona.js';
+import { carronaTotal, G_ALTA as CORTE } from '../js/motor/carrona.js'; // CORTE: «los demás» son los de cifra carroñera menor
 import { DEFINICIONES } from '../js/motor/parametros.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { leerArgumentos } from './argumentos.mjs';
@@ -41,7 +42,6 @@ import { leerArgumentos } from './argumentos.mjs';
 const DIAS_MUESTRA = 36;
 const TRAMOS = 20;   // de 5 unidades
 const FRANJAS = 8;   // de latitud
-const CORTE = 25;    // para «los demás»: los de cifra carroñera menor que esta
 const CIFRAS = ['carronero', 'neutra', 'ataque', 'fotosintesis', 'defensa'];
 const GENES = [...CIFRAS, 'vel', 'testigoVel', 'umbral', 'reserva', 'cap', 'energia'];
 const CUENTAS = ['pasos', 'nacimientos', 'muertesDepredacion', 'muertesAzar', 'muertesInanicion', 'encuentros',
@@ -58,14 +58,11 @@ function seguir(m, anios) {
   const muestras = [];
   const linajes = [];
   let antes = { ...m.cont };
-  // Comidos (y quienes se los comen), por separado los de cifra carroñera menor que CORTE y los demás.
-  let victimas = [0, 0];
-  let cazadores = [0, 0];
+  let capturas = [0, 0, 0, 0];
   if (con) {
     m.alMorir = (i, t, hambre, x, comido, quien) => {
       if (!comido) return;
-      victimas[m.carronero[i] < CORTE ? 0 : 1]++;
-      cazadores[m.carronero[quien] < CORTE ? 0 : 1]++;
+      capturas[(m.carronero[i] < CORTE ? 0 : 2) + (m.carronero[quien] < CORTE ? 0 : 1)]++;
     };
   }
   const medir = (dia) => {
@@ -73,7 +70,7 @@ function seguir(m, anios) {
     const x = { dia, N };
     for (const k of CUENTAS) x[k] = red(m.cont[k] - antes[k], 8);
     antes = { ...m.cont };
-    if (con) { x.victimas = victimas; x.cazadores = cazadores; victimas = [0, 0]; cazadores = [0, 0]; }
+    if (con) { x.capturas = capturas; capturas = [0, 0, 0, 0]; }
     muestras.push(x);
     if (N === 0) return;
     for (const g of GENES) {
@@ -92,11 +89,13 @@ function seguir(m, anios) {
     if (!con) return;
     x.carronaEnTablero = red(carronaTotal(m));
     // Vía principal: 0 luz, 1 caza, 2 carroña, 3 ninguna pasa de la mitad. De cada grupo:
-    // [cuántos, y sumas de G, sin efecto, A, F, D y edad en días].
-    const dieta = Array.from({ length: 4 }, () => new Array(7).fill(0));
+    // [cuántos, y sumas de G, sin efecto, A, F, D y edad en días; y cuántos han sacado más de la
+    // mitad de todo lo ingresado de carroña que seguro que no era de presas suyas].
+    const dieta = Array.from({ length: 4 }, () => new Array(8).fill(0));
     const franjas = Array.from({ length: FRANJAS }, () => new Array(7).fill(0));
-    // De cada tramo de G: [cuántos, sumas de lo ingresado por luz, caza y carroña, y de A, F, D, sin efecto y energía].
-    const porTramo = Array.from({ length: TRAMOS }, () => new Array(9).fill(0));
+    // De cada tramo de G: [cuántos, sumas de lo ingresado por luz, caza y carroña, y de A, F, D, sin efecto y energía;
+    // y lo comido de carroña de presas propias, dudosas, de comidos por cualquiera y de comidos por alguien de G alta].
+    const porTramo = Array.from({ length: TRAMOS }, () => new Array(13).fill(0));
     const via = new Int8Array(N).fill(-1);
     for (let i = 0; i < N; i++) {
       const l = m.luzDe[i];
@@ -108,6 +107,7 @@ function seguir(m, anios) {
       const z = porTramo[tramo(m.carronero[i])];
       z[0]++; z[1] += l; z[2] += c; z[3] += s; z[4] += m.ataque[i]; z[5] += m.fotosintesis[i]; z[6] += m.defensa[i];
       z[7] += m.neutra[i]; z[8] += m.energia[i];
+      z[9] += m.propiaDe[i]; z[10] += m.dudosaDe[i]; z[11] += m.restosDe[i]; z[12] += m.altosDe[i];
       if (m.t - m.nacimiento[i] < D) continue;
       const todo = l + c + s;
       const k = l > todo / 2 ? 0 : c > todo / 2 ? 1 : s > todo / 2 ? 2 : 3;
@@ -115,6 +115,7 @@ function seguir(m, anios) {
       const d = dieta[k];
       d[0]++; d[1] += m.carronero[i]; d[2] += m.neutra[i]; d[3] += m.ataque[i]; d[4] += m.fotosintesis[i];
       d[5] += m.defensa[i]; d[6] += (m.t - m.nacimiento[i]) / D;
+      if (s - m.propiaDe[i] - m.dudosaDe[i] > todo / 2) d[7]++;
     }
     x.dieta = dieta.map((d) => d.map((v) => red(v, 6)));
     x.porTramo = porTramo.map((d) => (d[0] ? d.map((v) => red(v, 6)) : 0));

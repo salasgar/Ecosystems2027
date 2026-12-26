@@ -17,6 +17,7 @@ const EXCESO = 1;           // unidades que la cifra carroñera tiene que sacar 
 const LADO = 0.03;          // parte de la población que tiene que haber a cada lado del hueco
 const HUECO = 0.5;          // en el hueco hay, como mucho, esta parte de los que hay en el menor de los dos picos
 const DURA = 0.8;           // parte de las muestras de la ventana en las que tiene que haber dos grupos
+const IGUALADA = 0.2;       // en «sin ataques, la misma carroña», cuánto puede diferir la que queda, en tanto por uno
 const CORTE = 5;            // «los demás»: tramos 0 a 4 (cifra carroñera menor que 25)
 const CAMBIO_DEFENSA = 1;   // unidades
 const CAMBIO_COMIDOS = 0.1; // en tanto por uno
@@ -67,14 +68,14 @@ const ver = (i) => `${cifras(i.m)} [${cifras(i.a)}; ${cifras(i.b)}]`;
  * más alto a su izquierda y el más alto a su derecha, y con una parte LADO o más de la
  * población a cada lado. Devuelve el hueco más marcado, o -1.
  */
-export function hueco(h) {
+export function hueco(h, HUECO_ = HUECO, LADO_ = LADO) {
   const N = sum(h);
   let mejor = -1;
-  let nota = HUECO;
+  let nota = HUECO_;
   for (let v = 1; v < h.length - 1; v++) {
     const izq = h.slice(0, v);
     const der = h.slice(v + 1);
-    if (sum(izq) < LADO * N || sum(der) < LADO * N) continue;
+    if (sum(izq) < LADO_ * N || sum(der) < LADO_ * N) continue;
     const r = h[v] / Math.min(Math.max(...izq), Math.max(...der));
     if (r <= nota && (r < nota || mejor < 0)) { nota = r; mejor = v; }
   }
@@ -103,6 +104,7 @@ function resumirTramo(M, A, desde, hasta) {
   if (conDieta.length) {
     const t = (k) => media(conDieta.map((x) => x.dieta[k][0] / sum(x.dieta.map((d) => d[0]))));
     r.vivenLuz = t(0); r.vivenCaza = t(1); r.vivenCarrona = t(2); r.vivenMezcla = t(3);
+    r.vivenAjena = media(conDieta.map((x) => x.dieta[2][7] / sum(x.dieta.map((d) => d[0])))); // de carroña ajena segura
     r.vecinosIguales = sum(conDieta.map((x) => x.vecinos[2])) / sum(conDieta.map((x) => x.vecinos[1]));
   }
   // Dos grupos en la cifra carroñera (y, de control, en la que no hace nada).
@@ -111,16 +113,28 @@ function resumirTramo(M, A, desde, hasta) {
   r.dosNeutra = media(V.map((x) => (hueco(x.h.neutra) >= 0 ? 1 : 0)));
   r.corte = mediana(cortes.filter((c) => c >= 0)); // el tramo del hueco; NaN si nunca lo hay
   r.conviven = r.dos >= DURA;
+  // Lo mismo con otros umbrales, para saber cuánto depende la respuesta de ellos.
+  const con = (hu, la) => media(V.map((x) => (x.h.carronero && hueco(x.h.carronero, hu, la) >= 0 ? 1 : 0))) >= DURA;
+  r.conHueco03 = con(0.3, LADO);
+  r.conHueco07 = con(0.7, LADO);
+  r.conLado05 = con(HUECO, 0.05);
+  r.conLado01 = con(HUECO, 0.01);
   // Los de un lado y otro del corte de la semilla: cuántos son, sus cifras y de qué han vivido.
   const Vt = V.filter((x) => x.porTramo);
   const lado = (nombre, desde2, hasta2) => {
-    const s = new Array(9).fill(0);
+    const s = new Array(13).fill(0);
     let todos = 0;
     for (const x of Vt) x.porTramo.forEach((d, k) => { if (!d) return; todos += d[0]; if (k >= desde2 && k < hasta2) d.forEach((v, z) => { s[z] += v; }); });
     const ing = s[1] + s[2] + s[3];
     r[`${nombre}Parte`] = s[0] / todos;
     r[`${nombre}Carrona`] = s[3] / ing;
     r[`${nombre}Caza`] = s[2] / ing;
+    r[`${nombre}Propia`] = s[9] / ing;               // carroña de presas suyas, seguro
+    r[`${nombre}Dudosa`] = s[10] / ing;              // de presas que ya no se sabe quién mató
+    r[`${nombre}Ajena`] = (s[3] - s[9] - s[10]) / ing; // lo que seguro que no era de presas suyas
+    r[`${nombre}NoPropia`] = (s[3] - s[9]) / ing;      // lo que puede que no lo fuera
+    r[`${nombre}DeComidos`] = s[11] / ing;           // de comidos por cualquiera
+    r[`${nombre}SinAltos`] = (s[3] - s[12]) / ing;   // de muertos que no mató nadie de G alta
     r[`${nombre}Ataque`] = s[4] / s[0];
     r[`${nombre}Foto`] = s[5] / s[0];
     r[`${nombre}Defensa`] = s[6] / s[0];
@@ -129,8 +143,12 @@ function resumirTramo(M, A, desde, hasta) {
     if (Number.isFinite(r.corte)) { lado('bajo', 0, r.corte); lado('alto', r.corte + 1, 20); }
     lado('demas', 0, CORTE);
     r.demasN = media(Vt.map((x) => sum(x.porTramo.slice(0, CORTE).map((d) => (d ? d[0] : 0)))));
-    const con = Vt.filter((x) => x.victimas);
-    r.comidosDemas = sum(con.map((x) => x.victimas[0])) / sum(con.map((x) => (sum(x.porTramo.slice(0, CORTE).map((d) => (d ? d[0] : 0))) / x.N) * x.pasos)) * A * 100;
+    // Capturas: [los demás se comen a los demás, los de G alta a los demás, los demás a los de G alta, estos entre sí].
+    const cap = [0, 1, 2, 3].map((k) => sum(Vt.map((x) => x.capturas[k])));
+    r.capturasAltos = (cap[1] + cap[3]) / sum(cap);
+    const porAnioDemas = A * 100 / sum(Vt.map((x) => (sum(x.porTramo.slice(0, CORTE).map((d) => (d ? d[0] : 0))) / x.N) * x.pasos));
+    r.comidosDemas = (cap[0] + cap[1]) * porAnioDemas;
+    r.comidosPorDemas = cap[0] * porAnioDemas; // de ellos, los que se comen entre sí
     // Parte de los de G ≥ 25 que hay en las dos franjas de los polos (un cuarto del tablero), y lo mismo para todos.
     const F = (f) => { const s = [0, 0]; for (const x of Vt) x.franjas.forEach((d, k) => { s[k === 0 || k === 7 ? 0 : 1] += f(d); }); return s[0] / (s[0] + s[1]); };
     r.polosAltos = F((d) => d[6]);
@@ -154,6 +172,8 @@ function resumir(j) {
   const u = j.muestras.at(-1);
   const r = { serie: j.serie, semilla: j.semilla, vale: u.N > 0 && u.dia / A > j.anios - 0.2, arranque: j.finArranque };
   Object.assign(r, resumirTramo(j.muestras, A, j.anios - VENTANA, j.anios));
+  // ¿Los tuvo antes, aunque no los tenga al final? Dos grupos en el 80 % de las muestras de algún año anterior a la ventana.
+  r.antesDos = Array.from({ length: Math.max(0, Math.floor(j.anios - VENTANA)) }, (_, y) => resumirTramo(j.muestras, A, y, y + 1).dos).some((d) => d >= DURA);
   r.excesoAntes = resumirTramo(j.muestras, A, j.anios - 2 * VENTANA + 1, j.anios - VENTANA).exceso;
   Object.assign(r, resumirLinajes(j.linajes, r.corte, j.anios - VENTANA));
   if (j.sin) {
@@ -163,10 +183,12 @@ function resumir(j) {
     r.ramaAtaque = sin.demasAtaque - con.demasAtaque;
     r.ramaFoto = sin.demasFoto - con.demasFoto;
     r.ramaComidos = sin.comidosDemas / con.comidosDemas - 1;
+    r.ramaComidosPorDemas = sin.comidosPorDemas / con.comidosPorDemas - 1;
     r.ramaPoblacion = sin.demasN / con.demasN - 1;
     r.ramaTodos = sin.N / con.N - 1;
     r.ramaDos = sin.dos;
     r.ramaAltos = 1 - sin.demasParte;
+    r.ramaAltosCon = 1 - con.demasParte;
   }
   return r;
 }
@@ -229,12 +251,16 @@ for (const [s, v] of series) {
   di(`población ${f('N')} · comidos por organismo y año ${f('comidos')} · nacimientos ${f('nacimientos')}`);
   di(`energía por organismo y ciclo: luz ${f('luz')} · caza ${f('caza')} · carroña ${f('carrona')} (${f('parteCarrona')} de lo que entra) · carroña que queda ${f('generada')}, y se come la parte ${f('comida')}`);
   if (!Number.isFinite(ok[0].vivenLuz)) continue;
-  di(`organismos de un día o más que han vivido sobre todo de la luz ${f('vivenLuz')} · de la caza ${f('vivenCaza')} · de la carroña ${f('vivenCarrona')} · de ninguna de las tres ${f('vivenMezcla')}`);
+  di(`organismos de un día o más que han vivido sobre todo de la luz ${f('vivenLuz')} · de la caza ${f('vivenCaza')} · de la carroña ${f('vivenCarrona')} (de carroña que seguro que no era de presas suyas, ${f('vivenAjena')}) · de ninguna de las tres ${f('vivenMezcla')}`);
   di(`dos grupos en la cifra carroñera: en ${ok.filter((r) => r.conviven).length} de ${ok.length} semillas (parte de las muestras con hueco ${f('dos')}); en la cifra sin efecto, en ${ok.filter((r) => r.dosNeutra >= DURA).length} (${f('dosNeutra')})`);
+  const cuantas = (c) => ok.filter((r) => r[c]).length;
+  di(`  con otros umbrales: hueco 0,3, ${cuantas('conHueco03')}; hueco 0,7, ${cuantas('conHueco07')}; un 1 % a cada lado, ${cuantas('conLado01')}; un 5 %, ${cuantas('conLado05')}. Los tuvieron algún año antes y no al final: ${ok.filter((r) => r.antesDos && !r.conviven).length}`);
   if (ok.some((r) => r.conviven)) {
     const g = (c) => ver(intervalo(ok.filter((r) => r.conviven).map((r) => r[c]).filter(Number.isFinite)));
     di(`  en esas semillas, el hueco está en ${g('corte')} (tramos de 5 unidades, desde 0)`);
     for (const l of ['bajo', 'alto']) di(`  grupo ${l}: parte de la población ${g(`${l}Parte`)} · de su energía, carroña ${g(`${l}Carrona`)} y caza ${g(`${l}Caza`)} · A ${g(`${l}Ataque`)} · F ${g(`${l}Foto`)} · D ${g(`${l}Defensa`)} · descienden de su mismo grupo un año antes ${g(l === 'bajo' ? 'fielBajo' : 'fielAlto')}`);
+    di(`  de la energía del grupo alto: carroña de presas suyas ${g('altoPropia')}, dudosa ${g('altoDudosa')}, ajena seguro ${g('altoAjena')}; de comidos por cualquiera ${g('altoDeComidos')}; de muertos que no mató nadie de cifra ≥ 25 ${g('altoSinAltos')}`);
+    di(`  parte de todas las capturas que hacen los de cifra carroñera ≥ 25: ${g('capturasAltos')}`);
     di(`  de los de cifra carroñera ≥ 25, en las franjas de los polos (un cuarto del tablero) está la parte ${g('polosAltos')}; de todos, ${g('polosTodos')}`);
     di(`  vecinos (con un día o más) de los que viven de la carroña que también viven de ella: ${g('vecinosIguales')}`);
   }
@@ -260,7 +286,7 @@ if (completa('nada')) {
 di(`  => ${valido}`);
 const siVale = (r) => (valido === 'SÍ' ? r : `SIN CONTESTAR: las varas de medir no valen (${valido})`);
 
-const NOMBRES = { minima: 'la regla mínima: solo la reserva, s = 1, 1 % por ciclo', s1: 's = 1', 's1.5': 's = 1,5', s2: 's = 2', s3: 's = 3', 's3-d0.002': 's = 3, 0,2 % por ciclo', 's3-d0.003': 's = 3, 0,3 % por ciclo', 's3-d0.01': 's = 3, 1 % por ciclo', 's3-cuerpo0': 's = 3, sin cuerpo', 's3-mitad': 's = 3, queda la mitad', 's3-sin-ataque': 's = 3, nadie ataca', 's3-tarde': 's = 3, la carroña llega al año 2', 's2-tarde': 's = 2, la carroña llega al año 2', 's3-estaciones': 's = 3, con noche y estaciones' };
+const NOMBRES = { minima: 'la regla mínima: solo la reserva, s = 1, 1 % por ciclo', s1: 's = 1', s2: 's = 2', 's2.5': 's = 2,5', s3: 's = 3', 's3-d0.002': 's = 3, 0,2 % por ciclo', 's3-d0.003': 's = 3, 0,3 % por ciclo', 's3-d0.01': 's = 3, 1 % por ciclo', 's3-cuerpo0': 's = 3, sin cuerpo', 's3-mitad': 's = 3, queda la mitad', 's3-sin-ataque': 's = 3, nadie ataca', 's3-sin-ataque-igual': 's = 3, nadie ataca y queda la misma carroña', 's3-tarde': 's = 3, la carroña llega al año 2', 's2-tarde': 's = 2, la carroña llega al año 2', 's3-estaciones': 's = 3, con noche y estaciones' };
 const respuesta = new Map(); // serie → { come, dos, oficio }
 for (const [s, nombre] of Object.entries(NOMBRES)) {
   if (!series.has(s)) continue;
@@ -282,19 +308,26 @@ for (const [s, nombre] of Object.entries(NOMBRES)) {
   o.dos = neutras > 1 ? 'SIN CONTESTAR: también salen dos grupos en la cifra que no hace nada'
     : m.r === 'SÍ' && o.come !== 'SÍ' ? `NO CONCLUYENTE (hay dos grupos, pero la 1 da ${o.come})` : siVale(m.r);
   if (o.dos === 'SÍ') {
-    o.iOficio = intervalo(ok.filter((r) => r.conviven).map((r) => r.altoCarrona));
-    o.oficio = o.iOficio.a > 0.5 ? 'SÍ' : o.iOficio.b < 0.5 ? 'NO' : 'NO CONCLUYENTE';
+    const g = (c) => intervalo(ok.filter((r) => r.conviven).map((r) => r[c]));
+    o.iOficio = g('altoAjena');
+    o.iNoPropia = g('altoNoPropia');
+    o.iGrupo = g('altoSinAltos');
+    const mitad = (bajo, alto) => (bajo.a > 0.5 ? 'SÍ' : alto.b < 0.5 ? 'NO' : 'NO CONCLUYENTE');
+    o.oficio = mitad(o.iOficio, o.iNoPropia);
+    o.grupo = mitad(o.iGrupo, o.iGrupo);
   } else o.oficio = 'NO PROCEDE: no hay dos grupos';
   o.iViven = intervalo(de(s, 'vivenCarrona'));
 }
 di(`1. ¿Se aprovecha la carroña? La cifra de comerla supera a la que no hace nada en ${EXCESO} o más, y más que en «nada»`);
 di(`2. ¿Conviven dos grupos? Hueco en el reparto de la cifra carroñera en el ${100 * DURA} % de las muestras; SÍ si pasa en más de la mitad de los mundos (intervalo exacto del 95 %)`);
-di('3. ¿Es un oficio? El grupo alto saca más de la mitad de su energía de la carroña');
+di('3. ¿Es un oficio? El grupo alto saca más de la mitad de su energía de carroña que no es de presas suyas (SÍ, contando solo la que seguro que no; NO, si no llega ni contando la dudosa)');
+di('3b. ¿Se sostiene sin lo que mata su propio grupo? Más de la mitad de su energía, de muertos que no mató nadie de cifra ≥ 25');
 for (const [s, o] of respuesta) {
   di(`- ${s} (${NOMBRES[s]})`);
   di(`    1: ${o.come}${o.iCome ? ` · exceso ${ver(o.iCome)}; más que en «nada», ${ver(o.dCome)}` : ''}`);
   di(`    2: ${o.dos}${o.p ? ` · ${o.k} de ${o.n} semillas [${cifras(o.p.a)}; ${cifras(o.p.b)}]` : ''}`);
-  di(`    3: ${o.oficio}${o.iOficio ? ` · ${ver(o.iOficio)}` : ''}${o.iViven ? ` · viven sobre todo de la carroña ${ver(o.iViven)} de los organismos de un día o más` : ''}`);
+  di(`    3: ${o.oficio}${o.iOficio ? ` · ajena segura ${ver(o.iOficio)}; con la dudosa ${ver(o.iNoPropia)}` : ''}${o.iViven ? ` · viven sobre todo de la carroña ${ver(o.iViven)} de los organismos de un día o más` : ''}`);
+  if (o.grupo) di(`    3b: ${o.grupo} · ${ver(o.iGrupo)}`);
 }
 const umbral = (titulo, casos) => {
   di(titulo);
@@ -304,13 +337,22 @@ const umbral = (titulo, casos) => {
   const no = r.filter((c) => c.r === 'NO');
   di(`  => ${si.length && no.length ? `hay dos grupos con ${si.map((c) => c.q).join(' y ')}, y no con ${no.map((c) => c.q).join(' y ')}` : `no se ha encontrado el umbral (${si.length ? 'ninguna da NO' : 'ninguna da SÍ'})`}`);
 };
-umbral('4a. ¿Cuánto tiene que compensar especializarse? (pregunta 2 según s, con 0,1 % por ciclo)', [['s1', 's = 1'], ['s1.5', 's = 1,5'], ['s2', 's = 2'], ['s3', 's = 3']]);
+umbral('4a. ¿Cuánto tiene que compensar especializarse? (pregunta 2 según s, con 0,1 % por ciclo)', [['s1', 's = 1'], ['s2', 's = 2'], ['s2.5', 's = 2,5'], ['s3', 's = 3']]);
 umbral('4b. ¿Cuánto tiene que durar la carroña? (pregunta 2 según la descomposición, con s = 3)', [['s3', '0,1 % por ciclo'], ['s3-d0.002', '0,2 %'], ['s3-d0.003', '0,3 %'], ['s3-d0.01', '1 %']]);
-di('5. ¿Hace falta que haya quien ataque para que convivan dos grupos? (s3 frente a s3-sin-ataque)');
+di('5. ¿Hace falta que haya quien ataque para que convivan dos grupos? (s3 frente a s3-sin-ataque-igual, en la que queda la misma carroña)');
 {
   const a = respuesta.get('s3')?.dos ?? SIN;
-  const b = respuesta.get('s3-sin-ataque')?.dos ?? SIN;
-  di(`  => ${a !== 'SÍ' ? `NO PROCEDE: con ataques, la 2 da ${a}` : b === 'NO' ? 'SÍ' : b === 'SÍ' ? 'NO' : b}`);
+  const b = respuesta.get('s3-sin-ataque-igual')?.dos ?? SIN;
+  const [ca, cb] = ['s3', 's3-sin-ataque-igual'].map((s) => media(de(s, 'generada')));
+  const igualada = Math.abs(cb / ca - 1) <= IGUALADA;
+  if (Number.isFinite(cb / ca)) di(`- carroña que queda por organismo y ciclo, sin ataques entre con ataques: ${cifras(cb / ca)} (vale entre ${1 - IGUALADA} y ${1 + IGUALADA})`);
+  di(`  => ${a !== 'SÍ' ? `NO PROCEDE: con ataques, la 2 da ${a}` : b !== 'NO' && b !== 'SÍ' ? b : !igualada ? 'NO CONCLUYENTE: no ha quedado la misma carroña' : b === 'NO' ? 'SÍ' : 'NO'}`);
+  // Que haya dos grupos no quiere decir que uno viva de la carroña: lo mismo, con la 3.
+  const oa = respuesta.get('s3')?.oficio ?? SIN;
+  const ob = b === 'NO' ? 'NO' : respuesta.get('s3-sin-ataque-igual')?.oficio ?? SIN;
+  di(`5b. ¿Y para que uno de ellos viva sobre todo de la carroña? (la 3)`);
+  di(`  => ${oa !== 'SÍ' ? `NO PROCEDE: con ataques, la 3 da ${oa}` : ob !== 'NO' && ob !== 'SÍ' ? ob : !igualada ? 'NO CONCLUYENTE: no ha quedado la misma carroña' : ob === 'NO' ? 'SÍ' : 'NO'}`);
+  di(`  sin igualar la carroña (s3-sin-ataque), la 2 da ${respuesta.get('s3-sin-ataque')?.dos ?? SIN}`);
 }
 di('6. ¿Cambia la vida de los demás (cifra carroñera < 25) si a mitad de simulación deja de haber carroña? Rama sin − rama con, desde el mismo estado; intervalos del 97,5 %, porque son dos medidas');
 if (!completa('s3') || !de('s3', 'ramaDefensa').length) di(`  => ${SIN}`);
@@ -322,12 +364,20 @@ else {
   const rc = linea(`se los comen un ${100 * CAMBIO_COMIDOS} % más o menos que antes`, juzga(c, CAMBIO_COMIDOS), c);
   const premisa = respuesta.get('s3').dos;
   di(`  => ${premisa !== 'SÍ' ? `NO PROCEDE como pregunta sobre «los demás»: la 2 da ${premisa}` : rd === 'SÍ' || rc === 'SÍ' ? 'SÍ' : rd === 'NO' && rc === 'NO' ? 'NO' : 'NO CONCLUYENTE'}`);
+  di(`  sin veredicto: los que se comen entre sí los demás, en tanto por uno, ${ver(intervalo(de('s3', 'ramaComidosPorDemas')))} (si solo faltan las capturas de los de G alta, esto no cambia)`);
   di(`  sin veredicto: su ataque ${ver(intervalo(de('s3', 'ramaAtaque')))} · su fotosíntesis ${ver(intervalo(de('s3', 'ramaFoto')))} · cuántos son (en tanto por uno) ${ver(intervalo(de('s3', 'ramaPoblacion')))} · población total ${ver(intervalo(de('s3', 'ramaTodos')))} · en la rama sin carroña, parte con cifra ≥ 25 ${ver(intervalo(de('s3', 'ramaAltos')))}`);
 }
 di('7. ¿Aparece el grupo si no estaba al llegar la carroña? Es la 2 en s3-tarde y s2-tarde');
 for (const s of ['s3-tarde', 's2-tarde']) di(`- ${s}: ${respuesta.get(s)?.dos ?? SIN}`);
+di(`8. ¿Es la carroña lo que mantiene al grupo? En la rama sin ella, los de cifra ≥ 25 bajan del ${100 * LADO} %`);
+if (!completa('s3') || !de('s3', 'ramaAltos').length) di(`  => ${SIN}`);
+else {
+  const i = intervalo(de('s3', 'ramaAltos'));
+  const premisa = respuesta.get('s3').dos;
+  di(`  => ${premisa !== 'SÍ' ? `NO PROCEDE: la 2 da ${premisa}` : i.b < LADO ? 'SÍ' : i.a > LADO ? 'NO' : 'NO CONCLUYENTE'} · sin carroña ${ver(i)}; con ella ${ver(intervalo(de('s3', 'ramaAltosCon')))}`);
+}
 if (porEstacion.size) {
-  di('8. Exploratorio, sin veredicto: con noche y estaciones, por franja de latitud (de norte a sur) y cuarto del año (el primero empieza en el equinoccio de marzo)');
+  di('9. Exploratorio, sin veredicto: con noche y estaciones, por franja de latitud (de norte a sur) y cuarto del año (el primero empieza en el equinoccio de marzo)');
   for (const [s, v] of porEstacion) {
     di(`- ${s} (${v.length} semillas): organismos por casilla / parte con cifra ≥ 25 / parte de lo ingresado que es carroña`);
     for (let c = 0; c < 4; c++) {
