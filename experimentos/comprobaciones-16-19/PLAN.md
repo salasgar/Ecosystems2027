@@ -160,7 +160,8 @@ Tres tandas de 120 minutos como mucho, `compB-1` a `compB-3`, con la misma orden
 si cabe; el informe se rehace tras cada bloque; y nada pasa del **lunes 28 a las 10:45**. Orden: C1, C2, C3, C4, C5 y la semilla 1 del artículo.
 
 Estimación con 6 hilos: C1, 24 min; C2, de 50 a 90 (dos rondas de seis mundos); C3, lo mismo; C4, 90; C5, 50; la semilla 1, de 25 a 45. En total, de
-290 a 390 minutos de 348: **C5 o la semilla 1 pueden quedarse fuera**, y si la cola va con todos los topes agotados, solo dará tiempo a dos tandas.
+290 a 390 minutos de 348: **C5 o la semilla 1 pueden quedarse fuera**. Al encolar (20:44 del día 26) había
+17 tandas delante: si todas agotaran su tope, el turno llegaría el lunes a las 12:50 y no se simularía nada. Lo que no quepa se dice, no se da por hecho.
 
 ## Lo que ya se había visto al escribir este plan
 
