@@ -10,6 +10,8 @@
 //   --anios    años simulados
 //   --resumen  año desde el que se calcula el resumen (−1: la segunda mitad)
 //   --muestra  cada cuántos días simulados se toma una muestra
+//   --cadaCsv  en el CSV se escribe una de cada tantas muestras (1: todas). No cambia el
+//              informe, que se calcula siempre con todas
 //
 // Ejemplo: node herramientas/cromosoma-capacidades.mjs --parametros experimentos/08-cromosoma-circular/parametros.json \
 //            ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si mortalidad=3.5e-5 longitudCromosoma=51
@@ -130,7 +132,9 @@ function medir(mundo, azar, caps) {
   let plantas = 0;
   let mixtos = 0;
   let sumaNiveles = 0;
+  let sumaUmbral = 0;
   for (let i = 0; i < N; i++) {
+    sumaUmbral += mundo.umbralParentesco[i];
     const niveles = nivelesDe(mundo, i);
     let tipo = '';
     for (const c of caps) {
@@ -273,6 +277,7 @@ function medir(mundo, azar, caps) {
     nacimientos: c.nacimientos, depredacion: c.muertesDepredacion, inanicion: c.muertesInanicion, azar: c.muertesAzar,
     ingreso: c.ingreso, ingresoPresas: c.ingresoPresas, movimiento: c.movimiento,
     repuestos: c.repuestos, clonados: c.clonados,
+    umbralParentesco: mundo.p.parentesco === 'si' ? porN(sumaUmbral) : NaN, encuentros: c.encuentros, perdonados: c.perdonados,
     arranque: mundo.arranque.activo,
     ...(porZona !== null ? {
       zonas: porZona.map((z) => ({ n: z.n, nivel: Object.fromEntries(caps.map((k) => [k, z.n > 0 ? z.suma[k] / z.n : NaN])) })),
@@ -335,6 +340,7 @@ if (!isMainThread) {
     muestra: 20,
     hilos: Math.max(1, Math.min(availableParallelism() - 2, 6)),
     salida: null,
+    cadaCsv: 1,
   });
   const { anios, muestra, hilos, salida } = opciones;
   const semillas = [...opciones.semillas].sort((a, b) => a - b); // el informe va siempre ordenado por semilla
@@ -395,6 +401,7 @@ if (!isMainThread) {
       m.brote = Number.isFinite(m.fraccionDepredacion) ? (m.fraccionDepredacion >= BROTE ? 1 : 0) : NaN;
       const ingresos = d('ingreso') + d('ingresoPresas');
       m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
+      m.fraccionPerdonados = d('encuentros') > 0 ? d('perdonados') / d('encuentros') : NaN;
       m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
       if (haySustancias) {
         m.fraccionNutrientes = ingresos > 0 ? d('ingresoNutrientes') / ingresos : NaN;
@@ -417,6 +424,8 @@ if (!isMainThread) {
     ['brote', (m) => m.brote],
     ['fraccionPresas', (m) => m.fraccionPresas],
     ['sumaNiveles', (m) => m.sumaNiveles],
+    ['umbralParentesco', (m) => m.umbralParentesco],
+    ['fraccionPerdonados', (m) => m.fraccionPerdonados],
     ['distancia', (m) => m.distancia],
     ['fundadores', (m) => m.fundadores],
     ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
@@ -518,6 +527,13 @@ if (!isMainThread) {
     + ` · distancia genética ${conMargen('distancia', true)} · fundadores ${conMargen('fundadores')}`);
   lineas.push('');
 
+  // Con el gen de parentesco, a qué umbral se ha llegado y cuántos encuentros se perdonan.
+  if (p.parentesco === 'si') {
+    lineas.push(`Gen de parentesco: umbral medio ${conMargen('umbralParentesco')} (al sembrar, de ${p.umbralParentescoInicialMin} a ${p.umbralParentescoInicialMax};`
+      + ` mutación ${p.sigmaUmbralParentesco}) · encuentros en que no se ataca por parentesco ${conMargen('fraccionPerdonados', true)}`);
+    lineas.push('');
+  }
+
   // Diferencia de cada capacidad con la que no hace nada, emparejada por semilla.
   lineas.push('Nivel de cada capacidad menos el de la que no hace nada (media de las semillas ± error típico):');
   lineas.push('  ' + funcionales.map((c) => {
@@ -612,7 +628,8 @@ if (!isMainThread) {
         ...zonas.flatMap((zona) => [`organismos_${zona.nombre}`, ...caps.map((c) => `nivel_${c}_${zona.nombre}`)])] : [])];
     const filas = [cab.join(';')];
     for (const s of semillas) {
-      for (const m of muestras.get(s)) {
+      for (const [k, m] of muestras.get(s).entries()) {
+        if (k % opciones.cadaCsv !== 0) continue;
         filas.push([
           s, m.dia, num(m.dia / A), m.N, m.arranque ? 1 : 0, num(m.tiposPresentes), num(m.tiposEfectivos), num(m.conviven),
           num(m.plantas), num(m.mixtos), num(m.cazadores), num(m.fraccionDepredacion), num(m.fraccionPresas), num(m.nacimientosPorDia),

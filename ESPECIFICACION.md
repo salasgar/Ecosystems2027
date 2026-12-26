@@ -294,7 +294,12 @@ decisiones y quién las tomó, está en la
     criar con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14`
     (`1240 3101001213020`); gasta un número al azar por organismo y ciclo en que pasa del umbral.
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
-  apagan `parentesco`, los dos tipos de ataque y la cadena trófica.
+  apagan los dos tipos de ataque y la cadena trófica. `parentesco` se apaga salvo con
+  `ataqueCromosoma = si`.
+- **Gen de parentesco con cromosoma** (`parentesco = si` y `ataqueCromosoma = si`): la regla del
+  experimento 6. La cadena y el umbral se sortean al sembrar y se heredan con su mutación aparte
+  del cromosoma, sin ocupar letras. El clon del arranque lleva la cadena de su original con un bit
+  cambiado y su mismo umbral.
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
   probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
   `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
