@@ -11,6 +11,7 @@ import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
+import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 
 const CLAVE = 'ecosystems2027.';
@@ -60,6 +61,7 @@ let csvPendiente = false;
 let experimento = leer('experimento', null);
 let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
 let avisoImportacion = '';  // el último archivo importado traía parámetros que esta versión no conoce
+let avisoExportacion = '';  // lo último exportado no coincide con el panel, o se cambió sobre la marcha
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
@@ -73,6 +75,7 @@ function crearMundo() {
   const semilla = Math.max(0, Math.round(Number($('i-semilla').value) || 0));
   guardar('semilla', semilla);
   ultimasSeries = null;
+  avisoExportacion = '';
   celdaElegida = null;
   $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
   trabajador.postMessage({ tipo: 'crear', parametros, semilla });
@@ -127,6 +130,9 @@ trabajador.onmessage = ({ data }) => {
       break;
     case 'organismo':
       mostrarFicha(data);
+      break;
+    case 'parametrosEnMarcha':
+      exportarParametros({ semilla: data.semilla, parametros: data.parametros, historial: data.historial });
       break;
     case 'guardado':
       descargar(new Blob([data.buffer], { type: 'application/octet-stream' }), `simulacion-${sello()}.eco`);
@@ -603,6 +609,7 @@ function actualizarPanel() {
   const lista = $('avisos');
   const textos = avisos(parametros);
   if (avisoImportacion) textos.unshift(avisoImportacion);
+  if (avisoExportacion) textos.unshift(avisoExportacion);
   lista.textContent = '';
   for (const texto of textos) {
     const li = document.createElement('li');
@@ -799,6 +806,7 @@ function actualizarExperimento() {
 }
 
 function alCambiarParametro(clave, valor) {
+  avisoExportacion = '';
   parametros = validar({ ...parametros, [clave]: valor });
   rellenarFormulario($('formulario'), parametros);
   guardar('parametros', parametros);
@@ -812,6 +820,7 @@ function alCambiarParametro(clave, valor) {
 /** Cambia de golpe todos los parámetros del panel. El aviso solo lo trae la importación. */
 function ponerParametros(nuevos, aviso = '') {
   avisoImportacion = aviso;
+  avisoExportacion = '';
   parametros = validar(nuevos);
   rellenarFormulario($('formulario'), parametros);
   guardar('parametros', parametros);
@@ -849,6 +858,16 @@ function descargar(blob, nombre) {
   enlace.click();
   enlace.remove();
   setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+}
+
+/** Archivo de parámetros de lo que está en marcha (`mundo`), o del panel si aún no hay nada. */
+function exportarParametros(mundo) {
+  const { datos, aviso } = exportacion({
+    panel: { semilla: semillaDelPanel(), parametros }, mundo, definiciones: DEFINICIONES,
+  });
+  descargar(new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }), `parametros-${sello()}.json`);
+  avisoExportacion = aviso;
+  actualizarPanel();
 }
 
 /** CSV para hoja de cálculo en español: separador «;» y coma decimal. */
@@ -939,8 +958,8 @@ $('pestanas').addEventListener('click', (suceso) => {
 });
 
 $('b-exportar-parametros').addEventListener('click', () => {
-  const contenido = JSON.stringify({ semilla: Number($('i-semilla').value), parametros }, null, 2);
-  descargar(new Blob([contenido], { type: 'application/json' }), `parametros-${sello()}.json`);
+  if (enMundo) trabajador.postMessage({ tipo: 'exportarParametros' });
+  else exportarParametros(null);
 });
 $('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
 
@@ -963,7 +982,7 @@ $('f-parametros').addEventListener('change', async () => {
     const datos = JSON.parse(await archivo.text());
     if (datos.semilla !== undefined) $('i-semilla').value = datos.semilla;
     const nuevos = datos.parametros ?? datos;
-    ponerParametros(nuevos, avisoDeDesconocidos(desconocidas(nuevos)));
+    ponerParametros(nuevos, [avisoDeDesconocidos(desconocidas(nuevos)), avisoDeCambios(datos)].filter(Boolean).join(' '));
     mostrarError('');
   } catch {
     mostrarError('Ese archivo no contiene parámetros válidos.');
