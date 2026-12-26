@@ -5,7 +5,7 @@ import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
-import { prepararCromosomas, ponerCromosoma, letrasDeClon, cromosomaDe, fallosDeCromosoma, LETRAS } from './cromosoma.js';
+import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS } from './cromosoma.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -428,6 +428,10 @@ export function genesAlAzar(mundo) {
       genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
     }
     if (p.tiposAtaque === 'dos' && p.eleccionAtaque === 'hereditaria') genes.preferenciaAtaque1 = uniforme(s);
+  } else if (p.cromosoma === 'si' && p.parentesco === 'si') {
+    // El gen de parentesco no se lee del cromosoma: se sortea como sin él.
+    genes.parentesco = Math.floor(uniforme(s) * 4294967296);
+    genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
   }
   sortearTestigos(mundo, genes, false);
   return genes;
@@ -491,7 +495,8 @@ function completarPoblacion(mundo, conClones = true) {
  * los organismos al azar, se añaden `cuantos` clones de organismos vivos. Cada
  * clon copia a uno elegido al azar entre los `vivos` primeros (los que había
  * antes de reponer; puede repetirse): mismos genes, su cromosoma con las
- * mutaciones de un nacimiento y el mismo fundador. Entra en una casilla libre al
+ * mutaciones de un nacimiento y el mismo fundador (y, con el gen de parentesco, su
+ * cadena con un bit cambiado y su mismo umbral). Entra en una casilla libre al
  * azar con la energía de un sembrado (su umbral), que se apunta en
  * `energiaRepuestos`. Devuelve cuántos ha añadido, y los cuenta en `clonados`.
  */
@@ -511,6 +516,7 @@ function clonarVivos(mundo, cuantos, vivos) {
       especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
       cromosoma: letrasDeClon(mundo, o),
       fundador: mundo.fundador[o],
+      ...parentescoDeClon(mundo, o),
     };
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;

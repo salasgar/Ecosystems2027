@@ -90,7 +90,9 @@ function medir(mundo, azar, caps) {
   let plantas = 0;
   let mixtos = 0;
   let sumaNiveles = 0;
+  let sumaUmbral = 0;
   for (let i = 0; i < N; i++) {
+    sumaUmbral += mundo.umbralParentesco[i];
     const niveles = nivelesDe(mundo, i);
     let tipo = '';
     for (const c of caps) {
@@ -151,6 +153,7 @@ function medir(mundo, azar, caps) {
     nacimientos: c.nacimientos, depredacion: c.muertesDepredacion, inanicion: c.muertesInanicion, azar: c.muertesAzar,
     ingreso: c.ingreso, ingresoPresas: c.ingresoPresas, movimiento: c.movimiento,
     repuestos: c.repuestos, clonados: c.clonados,
+    umbralParentesco: mundo.p.parentesco === 'si' ? porN(sumaUmbral) : NaN, encuentros: c.encuentros, perdonados: c.perdonados,
     arranque: mundo.arranque.activo,
   };
 }
@@ -250,6 +253,7 @@ if (!isMainThread) {
       m.brote = Number.isFinite(m.fraccionDepredacion) ? (m.fraccionDepredacion >= BROTE ? 1 : 0) : NaN;
       const ingresos = d('ingreso') + d('ingresoPresas');
       m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
+      m.fraccionPerdonados = d('encuentros') > 0 ? d('perdonados') / d('encuentros') : NaN;
       m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
     }
   }
@@ -267,6 +271,8 @@ if (!isMainThread) {
     ['brote', (m) => m.brote],
     ['fraccionPresas', (m) => m.fraccionPresas],
     ['sumaNiveles', (m) => m.sumaNiveles],
+    ['umbralParentesco', (m) => m.umbralParentesco],
+    ['fraccionPerdonados', (m) => m.fraccionPerdonados],
     ['distancia', (m) => m.distancia],
     ['fundadores', (m) => m.fundadores],
     ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
@@ -339,6 +345,13 @@ if (!isMainThread) {
   lineas.push(`  suma de niveles (sin la que no hace nada) ${conMargen('sumaNiveles')} de ${NIVEL_MAXIMO * funcionales.length}`
     + ` · distancia genética ${conMargen('distancia', true)} · fundadores ${conMargen('fundadores')}`);
   lineas.push('');
+
+  // Con el gen de parentesco, a qué umbral se ha llegado y cuántos encuentros se perdonan.
+  if (p.parentesco === 'si') {
+    lineas.push(`Gen de parentesco: umbral medio ${conMargen('umbralParentesco')} (al sembrar, de ${p.umbralParentescoInicialMin} a ${p.umbralParentescoInicialMax};`
+      + ` mutación ${p.sigmaUmbralParentesco}) · encuentros en que no se ataca por parentesco ${conMargen('fraccionPerdonados', true)}`);
+    lineas.push('');
+  }
 
   // Diferencia de cada capacidad con la que no hace nada, emparejada por semilla.
   lineas.push('Nivel de cada capacidad menos el de la que no hace nada (media de las semillas ± error típico):');

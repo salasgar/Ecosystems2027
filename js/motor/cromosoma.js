@@ -34,10 +34,16 @@
 // Todas tienen las mismas letras que la fotosíntesis en otro orden. Ninguna
 // cuesta energía por tenerla: lo que cuesta es el sitio que ocupa en el cromosoma.
 //
+// Con el ataque encendido se puede encender también el gen de parentesco del
+// experimento 6 (`parentesco`): nadie ataca a quien tenga un grado de parentesco
+// menor que su umbral. La cadena y el umbral se heredan aparte: no se leen del
+// cromosoma ni ocupan sitio en él. Apagado, no se gasta ni un número al azar.
+//
 // Aquí está lo que ocurre pocas veces (sembrar, nacer, clonar, medir). En el
 // bucle de ciclo.js solo hay dos enganches: el nacimiento y la compactación.
 
 import { crearAzar, entero32, geometrica } from './azar.js';
+import { rebotar, BITS_PARENTESCO, UMBRAL_PARENTESCO_MAX } from './capacidades.js';
 
 /** Letras del código genético: 0, 1, 2, 3 y 4. */
 export const LETRAS = 5;
@@ -495,10 +501,34 @@ export function nacerConCromosoma(mundo, i, j, est) {
       mundo.umbralCria[j] = mundo.umbralCria[i];
     }
   }
-  // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades.
-  mundo.parentesco[j] = mundo.parentesco[i];
-  mundo.umbralParentesco[j] = mundo.umbralParentesco[i];
+  // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades;
+  // el gen de parentesco, si está encendido, muta como en el experimento 6.
+  if (mundo.p.parentesco === 'si') {
+    mundo.parentesco[j] = cambiarUnBit(mundo.parentesco[i], est);
+    const u1 = (entero32(est) + 1) / (DOS32 + 1);
+    const u2 = entero32(est) / DOS32;
+    const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    mundo.umbralParentesco[j] = rebotar(mundo.umbralParentesco[i] + mundo.p.sigmaUmbralParentesco * z, UMBRAL_PARENTESCO_MAX);
+  } else {
+    mundo.parentesco[j] = mundo.parentesco[i];
+    mundo.umbralParentesco[j] = mundo.umbralParentesco[i];
+  }
   mundo.preferenciaAtaque1[j] = mundo.preferenciaAtaque1[i];
+}
+
+/** La cadena de parentesco con un bit cambiado, elegido al azar (un número de `est`). */
+function cambiarUnBit(cadena, est) {
+  return (cadena ^ (1 << Math.floor((entero32(est) / DOS32) * BITS_PARENTESCO))) >>> 0;
+}
+
+/**
+ * Gen de parentesco del clon del organismo `i`: la cadena con un bit cambiado,
+ * como una cría, y su mismo umbral (el clon copia los genes sin mutarlos). Con el
+ * parentesco apagado, un objeto vacío, sin gastar azar.
+ */
+export function parentescoDeClon(mundo, i) {
+  if (mundo.p.parentesco !== 'si') return {};
+  return { parentesco: cambiarUnBit(mundo.parentesco[i], mundo.azar), umbralParentesco: mundo.umbralParentesco[i] };
 }
 
 /**

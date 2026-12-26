@@ -89,7 +89,8 @@ copia de más nivel. Ejemplo de la nota: `1024 1043100101103` frente a `1024 102
 - El ataque y la defensa valen 0 en todos: nadie ataca a nadie.
 - Las cifras **no suman 100**: cada una depende solo de su trozo de cromosoma.
 - Al encender el cromosoma, `capacidades` pasa a `absolutas`, `caracteristicaNeutra` a `si`, y
-  `parentesco`, `tiposAtaque`, `eleccionAtaque` y `cadenaTrofica` a sus valores apagados. Así la
+  `tiposAtaque`, `eleccionAtaque` y `cadenaTrofica` a sus valores apagados (y `parentesco`, salvo
+  con el ataque de la segunda parte encendido). Así la
   app enseña la fotosíntesis y la cifra sin efecto con lo que ya tenía para el experimento 6.
 - **Reproducirse no es una capacidad**: cualquiera cría si junta energía, como siempre.
 
@@ -521,8 +522,9 @@ primera parte, número a número.
 - **Ataque y defensa.** Como en el experimento 6 con el combate determinista: en cada ciclo, quien
   tiene ataque prueba con probabilidad `frecuenciaAtaque` (0,05) una de las 8 casillas vecinas. Si
   hay alguien y su nivel de ataque es mayor que el nivel de defensa del otro, se lo come y gana la
-  mitad de su reserva (`aprovechamientoPresa`). Con niveles iguales no pasa nada. No hay gen de
-  parentesco: se ataca también a los parientes.
+  mitad de su reserva (`aprovechamientoPresa`). Con niveles iguales no pasa nada. En las
+  corridas de esta ficha no hay gen de parentesco: se ataca también a los parientes. Desde el
+  2026-12-26 se puede encender (ver [«Opción: umbral de parentesco»](#opción-umbral-de-parentesco)).
 - **Movilidad.** Quien tiene velocidad salta a ciegas, como los errantes del experimento 1, y
   paga lo mismo que ellos: `costeMovimiento · velocidad³ · peso²` en cada ciclo. Con el nivel 1
   (velocidad 0,036) el coste es de 0,0006 por ciclo; con el nivel 14 (0,5), de 1,6, más de lo que
@@ -893,6 +895,33 @@ haría que cada sitio premiara un reparto distinto. Es el siguiente paso natural
   renuncia podría ser otra.
 - Tests: `tests/cromosoma-capacidades.test.js` (24).
 
+### Opción: umbral de parentesco
+
+Pedida por Juan Luis el 2026-12-26, para que los cazadores no se coman a su propia familia.
+**Apagada por defecto**; apagada, no se gasta azar y todo da lo mismo que antes, número a número.
+
+- **Se enciende** con `parentesco = si`, y solo cuenta con `ataqueCromosoma = si`. Es la regla del
+  [experimento 6](../06-ataque-fotosintesis-defensa/EXPERIMENTO.md): cada organismo lleva una
+  cadena de 32 bits, a cada cría le cambia uno, y nadie ataca a otro cuya cadena difiera de la
+  suya en menos bits que su umbral (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre
+  extraños). Con umbral 0 se ataca a todos; con más de 32, a nadie.
+- **La cadena y el umbral no se leen del cromosoma** ni ocupan sitio en él: se heredan aparte. El
+  umbral muta con `sigmaUmbralParentesco`. Para tener un umbral igual para todos y fijo, esa σ a 0
+  y el mínimo y el máximo al empezar iguales.
+- **Los clones del arranque** llevan la cadena de su original con un bit cambiado, como una cría, y
+  su mismo umbral, sin mutar, como los demás genes del clon.
+- **En la app:** grupo «Ataque, fotosíntesis y defensa», «Gen de parentesco». Hay que reiniciar. La
+  pestaña «Capacidades» enseña entonces el umbral medio y los encuentros en que se perdona, y el
+  mapa se puede colorear por el umbral. `herramientas/cromosoma-capacidades.mjs` añade una línea
+  con las dos cosas.
+- **Al arrancar casi siempre queda un solo fundador**, así que el umbral de toda la población sale
+  del de ese organismo: con el rango de 0 a 33, puede tocar uno tan alto que casi nadie ataque a
+  nadie durante mucho tiempo.
+- **Sin corridas sistemáticas todavía.** Solo hay una prueba previa con dos semillas, sobre los
+  parámetros de Juan Luis del 2026-12-26 (75 letras, luz 4 u 8), que no se guardó: apuntaba a más
+  depredación con el umbral, y a que la selección lo baja cuando se hereda. En otra prueba suelta,
+  con luz 20 y un tablero de 64 × 32, subió de unos 4 a unos 8. No es un hallazgo.
+- Tests: `tests/cromosoma-parentesco.test.js` (8).
 
 
 ## Lo que queda para después

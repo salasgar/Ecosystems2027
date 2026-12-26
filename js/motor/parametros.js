@@ -113,7 +113,7 @@ export const DEFINICIONES = [
     ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de una de las capacidades a otra, elegidas al azar. La suma sigue siendo 100.' },
   { clave: 'parentesco', grupo: 'capacidades', nombre: 'Gen de parentesco', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: se ataca a cualquiera'], ['si', 'Sí: no se ataca a los parientes cercanos']],
-    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen.' },
+    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen. Con el cromosoma circular (experimento 8) también vale, si están encendidos su ataque y su defensa: la cadena y el umbral se heredan aparte y no ocupan sitio en el cromosoma.' },
   { clave: 'sigmaUmbralParentesco', grupo: 'capacidades', nombre: 'Mutación del umbral de parentesco (σ)', defecto: 0.5, min: 0, max: 33, cambio: 'nada',
     ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 33 rebota hacia dentro.' },
   { clave: 'combate', grupo: 'capacidades', nombre: 'Resultado de un ataque', defecto: 'determinista', cambio: 'nada',
@@ -160,7 +160,7 @@ export const DEFINICIONES = [
   // Más capacidades leídas del cromosoma. Con «No» en las tres, todo va como con la fotosíntesis sola.
   { clave: 'ataqueCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: ataque y defensa', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: nadie ataca a nadie'], ['si', 'Sí: se leen del cromosoma']],
-    ayuda: 'El ataque y la defensa son dos capacidades más, cada una con su secuencia de 17 letras y su nivel de 0 a 14. Se pelea como en el experimento 6: quien tiene ataque prueba de vez en cuando una casilla vecina y, si hay alguien y su ataque supera la defensa del otro, se lo come. Tenerlas no cuesta energía: cuesta el sitio que ocupan en el cromosoma.' },
+    ayuda: 'El ataque y la defensa son dos capacidades más, cada una con su secuencia de 17 letras y su nivel de 0 a 14. Se pelea como en el experimento 6: quien tiene ataque prueba de vez en cuando una casilla vecina y, si hay alguien y su ataque supera la defensa del otro, se lo come. Tenerlas no cuesta energía: cuesta el sitio que ocupan en el cromosoma. Para que no se coman a su propia familia, enciende además el «Gen de parentesco» (grupo «Ataque, fotosíntesis y defensa»).' },
   { clave: 'movilidadCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: movilidad', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: la velocidad es el gen de siempre'], ['si', 'Sí: la velocidad se lee del cromosoma']],
     ayuda: 'La velocidad de cada organismo es la de abajo multiplicada por nivel/14. Sin el código, no se mueve. Moverse cuesta lo de siempre (grupo «Desplazamiento»).' },
@@ -307,7 +307,8 @@ export function validar(entrada = {}) {
   if (p.cromosoma === 'si') {
     p.capacidades = 'absolutas';
     p.caracteristicaNeutra = 'si';
-    p.parentesco = 'no';
+    // El parentesco solo decide a quién se ataca: sin ataque en el cromosoma no pinta nada.
+    if (p.ataqueCromosoma !== 'si') p.parentesco = 'no';
     p.tiposAtaque = 'uno';
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
