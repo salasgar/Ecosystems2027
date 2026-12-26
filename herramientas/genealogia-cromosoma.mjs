@@ -37,6 +37,8 @@ mkdirSync(salida, { recursive: true });
 
 const mundo = crearMundo(parametros, semilla);
 if (mundo.cromosoma === null) { console.error('Hace falta cromosoma = si.'); process.exit(1); }
+if (mundo.cambiaLongitud) throw new Error('genealogia-cromosoma supone que la longitud del cromosoma es fija: mutacionLongitud tiene que ser 0.');
+if (mundo.ataques !== null) console.error('Aviso: solo se guarda y se analiza el primer tipo de ataque.');
 sembrar(mundo);
 const p = mundo.p;
 // Rastro de una sola anotación por organismo: su número en la última muestra. Con
