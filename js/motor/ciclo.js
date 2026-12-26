@@ -22,7 +22,8 @@
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
-//      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad
+//      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad.
+//      Con reproducción sexual (experimento 23), antes de nacer se elige pareja (sexo.js)
 //
 // Con la cadena trófica y días de arranque, al empezar cada día del arranque se
 // reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
@@ -37,6 +38,8 @@
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
+import { elegirPareja } from './sexo.js';
+import { ambienteAlDia } from './ambiente.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
@@ -153,6 +156,7 @@ export function avanzar(mundo, nCiclos) {
   // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
   const movilidadCromosoma = mundo.cromMovilidad;
   const umbralCria = mundo.umbralCria;
+  const conSexo = mundo.conSexo; // reproducción sexual (experimento 23)
   // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
   const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
   const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
@@ -208,6 +212,7 @@ export function avanzar(mundo, nCiclos) {
     const dia = Math.floor(t / D);
     if (dia !== mundo.diaVisto) {
       alEmpezarDia(mundo, dia);
+      if (mundo.cambiosAmbiente !== null) ambienteAlDia(mundo, dia);
       if (luzCambia) {
         g = gananciaEnDia(p, dia);
         gMitad = g / 2;
@@ -667,6 +672,14 @@ export function avanzar(mundo, nCiclos) {
               if (rej[de] < 0) destino = de;
             }
           }
+          // Reproducción sexual (experimento 23): con quién se cruza, si se cruza, y lo que cuesta.
+          let costeSexo = 0;
+          if (conSexo && destino >= 0) {
+            est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+            costeSexo = elegirPareja(mundo, i, ff, cc, E - (dada + coste + costeT), est);
+            ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            if (costeSexo < 0) destino = -1; // no le llega para pagarlo: en este ciclo no cría
+          }
           if (destino >= 0) {
               {
                 const j = N++;
@@ -817,8 +830,8 @@ export function avanzar(mundo, nCiclos) {
                 if (vida !== null) vida.fill(0, 4 * j, 4 * j + 4);
 
                 if (!semilla) {
-                  E -= dada + coste + costeT;
-                  cReproduccion += coste;
+                  E -= dada + coste + costeT + costeSexo;
+                  cReproduccion += coste + costeSexo;
                   cTestigos += costeT;
                 }
                 cRecorte += dada - hE;

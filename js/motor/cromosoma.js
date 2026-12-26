@@ -50,6 +50,10 @@
 // menor que su umbral. La cadena y el umbral se heredan aparte: no se leen del
 // cromosoma ni ocupan sitio en él. Apagado, no se gasta ni un número al azar.
 //
+// La cría puede llevar parte del cromosoma de otro organismo (experimento 23, reproducción
+// sexual; ver sexo.js), y las secuencias de la tabla pueden cambiar con los años (ver
+// ambiente.js). Las dos cosas están apagadas por defecto.
+//
 // La longitud puede cambiar al heredarse (experimento 19). Con `mutacionLongitud`
 // mayor que 0, en cada nacimiento cada letra tiene esa probabilidad de sufrir un
 // cambio de longitud: la mitad de las veces se borra y la otra mitad se inserta
@@ -62,6 +66,8 @@
 
 import { crearAzar, entero32, geometrica } from './azar.js';
 import { rebotar, BITS_PARENTESCO, UMBRAL_PARENTESCO_MAX } from './capacidades.js';
+import { prepararSexo, leerSexo, copiarSexo, probSexoLeida, cruzar } from './sexo.js';
+import { prepararAmbiente } from './ambiente.js';
 
 /** Letras del código genético: 0, 1, 2, 3 y 4. */
 export const LETRAS = 5;
@@ -167,6 +173,7 @@ export function activas(p) {
   for (let k = 1; k <= p.toxicos; k++) lista.push(`toxico${k}`);
   for (let k = 1; k <= p.nutrientes; k++) lista.push(`nutriente${k}`);
   for (let k = 1; k < tiposDeAtaque(p); k++) lista.push(ATAQUES[k], DEFENSAS[k]);
+  if (p.sexo === 'gen') lista.push('sexo'); // experimento 23 (sexo.js)
   return lista;
 }
 
@@ -444,6 +451,8 @@ export function prepararCromosomas(mundo) {
   mundo.fundador = new Int32Array(mundo.capacidad);       // número del organismo al azar del que desciende
   mundo.nFundadores = 0;                                  // organismos al azar creados hasta ahora
   mundo.tablaCodigo = tablaDeCodigo(mundo.p.semillaCodigo);
+  prepararSexo(mundo);     // reproducción sexual (experimento 23); apagada, no hace nada
+  prepararAmbiente(mundo); // ambiente que cambia (experimento 23); apagado, no hace nada
   // Las capacidades que se encienden por separado (ver la cabecera).
   const p = mundo.p;
   mundo.cromAtaque = p.ataqueCromosoma === 'si';
@@ -601,6 +610,7 @@ export function leerCromosoma(mundo, i) {
     mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
   }
   leerSustancias(mundo, i);
+  leerSexo(mundo, i);
 }
 
 /**
@@ -619,6 +629,7 @@ export function rederivarCromosomas(mundo) {
     }
     leerSustancias(mundo, i);
     leerAtaques(mundo, i, 2);
+    leerSexo(mundo, i);
   }
 }
 
@@ -660,6 +671,7 @@ export function fallosDeCromosoma(mundo, i) {
     comparar('absorción del nutriente 1', mundo.absorcion1[i], nivel('nutriente1') / NIVEL_MAXIMO);
     comparar('absorción del nutriente 2', mundo.absorcion2[i], mundo.p.nutrientes >= 2 ? nivel('nutriente2') / NIVEL_MAXIMO : 0);
   }
+  if (mundo.probSexo !== null) comparar('probabilidad de cruzarse', mundo.probSexo[i], probSexoLeida(mundo, i));
   return fallos;
 }
 
@@ -768,7 +780,8 @@ export function nacerConCromosoma(mundo, i, j, est) {
   } else {
     const n = mundo.letras[i];
     crom.copyWithin(j * L, i * L, i * L + n);
-    cambios = mutarCromosoma(crom, j * L, n, mundo.p.mutacionLetra, est);
+    cambios = mundo.conSexo ? cruzar(mundo, i, j, est) : 0; // con pareja, antes de mutar se recombina con ella
+    cambios += mutarCromosoma(crom, j * L, n, mundo.p.mutacionLetra, est);
     mundo.letras[j] = n;
     if (mundo.cambiaLongitud) {
       const [largo, deLongitud] = mutarLongitud(crom, j * L, n, L, mundo.p.mutacionLongitud, est);
@@ -794,6 +807,7 @@ export function nacerConCromosoma(mundo, i, j, est) {
       mundo.umbralCria[j] = mundo.umbralCria[i];
     }
     copiarSustancias(mundo, j, i);
+    copiarSexo(mundo, j, i);
   }
   // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades;
   // el gen de parentesco, si está encendido, muta como en el experimento 6.
@@ -856,6 +870,7 @@ export function moverCromosoma(mundo, h, u) {
     mundo.umbralCria[h] = mundo.umbralCria[u];
   }
   copiarSustancias(mundo, h, u);
+  copiarSexo(mundo, h, u);
   copiarAtaques(mundo, h, u, 2); // los dos primeros tipos los copia ciclo.js con los demás campos
 }
 
@@ -898,6 +913,7 @@ export function nivelesDe(mundo, i) {
       niveles[DEFENSAS[k]] = mundo.defensas[k][i] / CIFRA_POR_NIVEL;
     }
   }
+  if (mundo.probSexo !== null) niveles.sexo = mundo.probSexo[i] * NIVEL_MAXIMO;
   return niveles;
 }
 

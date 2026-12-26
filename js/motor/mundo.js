@@ -200,6 +200,13 @@ export function crearMundo(parametros, semilla = 1) {
     cromMovilidad: false,
     cria: null,
     umbralCria: null,
+    // Reproducción sexual y ambiente que cambia (experimento 23; ver sexo.js y ambiente.js).
+    conSexo: false,
+    pareja: -1,
+    probSexo: null,
+    alCruzar: null,        // para las herramientas: se llama en cada cruce con (progenitor, pareja, cría)
+    cambiosAmbiente: null, // cuántos cambios de ambiente ha habido; null si no cambia
+    tablaInicial: null,
     // Sustancias repartidas por el tablero (tóxicos y nutrientes; ver cromosoma.js).
     campoToxico1: null,
     campoToxico2: null,

@@ -1,0 +1,251 @@
+// Reproducción sexual en el cromosoma (experimento 23): ejecuta una serie (una combinación de
+// parámetros y de siembra, con varias semillas) y guarda un JSON por semilla. No saca
+// conclusiones: de eso se encarga analizar-sexo.mjs.
+//
+//   node herramientas/sexo-cromosoma.mjs --parametros archivo.json --serie NOMBRE --salida CARPETA
+//        [--semillas 1,2,3] [--anios 20] [--muestra 20] [--hilos 6]
+//        [--siembra azar|seguir|competencia|contacto|contacto-girado] [--estados CARPETA] [--origen SERIE]
+//        [--guardar 1] [--giro 37] [clave=valor ...]
+//
+//   --siembra  azar              desde cero, con organismos al azar (la fase de arranque de siempre)
+//              seguir            la población final de otra serie (`--origen`), misma semilla, reloj a cero
+//              competencia       lo mismo, y en las letras que no usa nadie se escribe a la mitad de los
+//                                organismos, al azar, el gen del sexo entero, y a la otra mitad, el que no hace nada
+//              contacto          lo mismo, pero los de la mitad oeste llevan el que no hace nada y los de la
+//                                este, el del sexo (con `sexo` = siempre o no, ninguno hace nada: son marcas)
+//              contacto-girado   además, el cromosoma de los de la mitad este se gira `--giro` letras: tienen los
+//                                mismos genes y los mismos niveles, pero en otros sitios
+//   --estados  dónde se guardan y se buscan las poblaciones finales
+//   --guardar  1: guarda la población final en `--estados`, para otras series
+//
+// Una semilla cuyo JSON ya existe no se repite: se puede cortar y volver a lanzar.
+
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { crearMundo, sembrar } from '../js/motor/mundo.js';
+import { avanzar } from '../js/motor/ciclo.js';
+import { crearAzar, entero32 } from '../js/motor/azar.js';
+import { NIVEL_MAXIMO, CIFRA_POR_NIVEL, leerCromosoma, nivelDe, posicionDe, nivelViable, distanciaGenetica } from '../js/motor/cromosoma.js';
+import { secuenciaDelSexo } from '../js/motor/sexo.js';
+import { estadoDeMundo, mundoDeEstado, empaquetar, desempaquetar } from '../js/motor/serializar.js';
+import { leerArgumentos } from './argumentos.mjs';
+
+const DOS32 = 4294967296;
+const LARGO = 17;
+/** Tramos de la distancia genética entre los dos progenitores de un cruce. */
+export const TRAMOS = [0, 0.05, 0.1, 0.2, 0.3, 0.5, 1];
+
+/** Primera letra de la ventana de 17 que menos organismos usan para la fotosíntesis o la reproducción. */
+export function ventanaLibre(mundo) {
+  const L = mundo.p.longitudCromosoma;
+  const uso = new Int32Array(L);
+  for (let i = 0; i < mundo.N; i++) {
+    for (const nombre of ['fotosintesis', 'reproduccion']) {
+      const pos = posicionDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[nombre]);
+      if (pos >= 0) for (let k = 0; k < LARGO; k++) uso[(pos + k) % L]++;
+    }
+  }
+  let mejor = 0;
+  let menor = Infinity;
+  for (let w = 0; w < L; w++) {
+    let u = 0;
+    for (let k = 0; k < LARGO; k++) u += uso[(w + k) % L];
+    if (u < menor) { menor = u; mejor = w; }
+  }
+  return { ventana: mejor, usada: mundo.N ? menor / LARGO / mundo.N : 0 };
+}
+
+function escribir(mundo, i, desde, secuencia) {
+  const L = mundo.p.longitudCromosoma;
+  for (let k = 0; k < LARGO; k++) mundo.cromosoma[i * L + ((desde + k) % L)] = secuencia[k];
+}
+
+function girar(mundo, i, giro) {
+  const L = mundo.p.longitudCromosoma;
+  const v = mundo.cromosoma.slice(i * L, (i + 1) * L);
+  for (let k = 0; k < L; k++) mundo.cromosoma[i * L + ((k + giro) % L)] = v[k];
+}
+
+/** El mundo de partida de una semilla. */
+function preparar({ parametros, semilla, siembra, estados, origen, giro }) {
+  if (siembra === 'azar') {
+    const mundo = crearMundo(parametros, semilla);
+    sembrar(mundo);
+    return { mundo, siembra: null };
+  }
+  const bytes = readFileSync(join(estados, `${origen}-${semilla}.eco`));
+  const e = desempaquetar(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+  // Los mismos organismos con los parámetros nuevos, el reloj a cero y otro azar.
+  e.p = parametros;
+  for (const c of ['candidato', 'nacimiento', 'finTramo']) for (let i = 0; i < e.N; i++) e.campos[c][i] -= e.t;
+  e.t = 0;
+  e.diaVisto = -1;
+  e.azar = crearAzar(1000 + semilla);
+  e.arranque.activo = false;
+  const mundo = mundoDeEstado(e);
+  const sorteo = crearAzar(5000 + semilla);
+  let info = null;
+  if (siembra !== 'seguir') {
+    const { ventana, usada } = ventanaLibre(mundo);
+    const S = secuenciaDelSexo(mundo.tablaCodigo.sexo ? sinSexo(mundo.tablaCodigo) : mundo.tablaCodigo, mundo.p.semillaCodigo);
+    const nada = mundo.tablaCodigo.neutra;
+    info = { ventana, usada, giro: siembra === 'contacto-girado' ? giro : 0 };
+    for (let i = 0; i < mundo.N; i++) {
+      const este = mundo.col[i] >= mundo.n / 2;
+      const conS = siembra === 'competencia' ? entero32(sorteo) < DOS32 / 2 : este;
+      escribir(mundo, i, ventana, conS ? S : nada);
+      if (siembra === 'contacto-girado' && este) girar(mundo, i, giro);
+      if (siembra !== 'competencia') mundo.fundador[i] = este ? 1 : 0;
+    }
+  } else for (let i = 0; i < mundo.N; i++) mundo.fundador[i] = i;
+  for (let i = 0; i < mundo.N; i++) leerCromosoma(mundo, i);
+  return { mundo, siembra: info };
+}
+const sinSexo = ({ sexo, ...tabla }) => tabla;
+
+function simular(tarea) {
+  const { semilla, anios, muestra, siembra } = tarea;
+  const { mundo, siembra: info } = preparar(tarea);
+  const { p } = mundo;
+  const L = p.longitudCromosoma;
+  const seqS = mundo.tablaCodigo.sexo ?? secuenciaDelSexo(mundo.tablaCodigo, p.semillaCodigo);
+  const azar = crearAzar(9000 + semilla); // de la herramienta: medir no toca el del mundo
+  const viable = nivelViable(p, p.capacidadInicialMax);
+  const contacto = siembra.startsWith('contacto');
+
+  // --- Cruces: qué sale antes de mutar, según la distancia entre los progenitores y según si
+  // los dos tienen la fotosíntesis y la reproducción en los mismos sitios.
+  const casilla = () => ({ n: 0, inviables: 0, peores: 0, mejores: 0, cambio: 0 });
+  const nuevaTabla = () => ({ mismos: TRAMOS.slice(1).map(casilla), distintos: TRAMOS.slice(1).map(casilla), noViables: casilla() });
+  const cruces = { arranque: nuevaTabla(), despues: nuevaTabla() };
+  const donde = (i, nombre) => posicionDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[nombre]);
+  mundo.alCruzar = (i, k, j) => {
+    const de = (x, nombre) => nivelDe(mundo.cromosoma, x * L, L, mundo.tablaCodigo[nombre]);
+    const Fi = mundo.fotosintesis[i] / CIFRA_POR_NIVEL, Fk = mundo.fotosintesis[k] / CIFRA_POR_NIVEL, Fj = de(j, 'fotosintesis');
+    const Ri = mundo.cria[i] / CIFRA_POR_NIVEL, Rk = mundo.cria[k] / CIFRA_POR_NIVEL, Rj = de(j, 'reproduccion');
+    const t = cruces[mundo.arranque.activo ? 'arranque' : 'despues'];
+    let c;
+    if (Fi >= viable && Fk >= viable) {
+      const d = distanciaGenetica(mundo, i, k);
+      let q = 0;
+      while (q < TRAMOS.length - 2 && d >= TRAMOS[q + 1]) q++;
+      const mismos = donde(i, 'fotosintesis') === donde(k, 'fotosintesis') && donde(i, 'reproduccion') === donde(k, 'reproduccion');
+      c = t[mismos ? 'mismos' : 'distintos'][q];
+    } else c = t.noViables; // alguno de los dos ya era inviable
+    c.n++;
+    if (Fj < viable) c.inviables++;
+    const sj = Fj + Rj;
+    const si = Fi + Ri;
+    const sk = Fk + Rk;
+    if (sj < Math.min(si, sk) - 1e-9) c.peores++;
+    if (sj > Math.max(si, sk) + 1e-9) c.mejores++;
+    c.cambio += sj - (si + sk) / 2;
+  };
+
+  // La ventana en la que se escribieron el gen del sexo (S) y el que no hace nada (N).
+  const cN = mundo.tablaCodigo.neutra;
+  const enVentana = info ? (i, desde, secuencia, largo) => {
+    let iguales = 0;
+    for (let k = 0; k < largo; k++) if (mundo.cromosoma[i * L + ((desde + k) % L)] === secuencia[k]) iguales++;
+    return iguales;
+  } : null;
+  // De qué lado viene la ventana, aunque haya mutado: 1 (este, S), 0 (oeste, N) o −1 (no se sabe:
+  // menos de 10 letras de 17 de cualquiera de las dos, o empate).
+  const marca = (i) => {
+    const sitios = info.giro ? [info.ventana, info.ventana + info.giro] : [info.ventana];
+    const s = Math.max(...sitios.map((w) => enVentana(i, w, seqS, LARGO)));
+    const n = Math.max(...sitios.map((w) => enVentana(i, w, cN, LARGO)));
+    return Math.max(s, n) < 10 || s === n ? -1 : s > n ? 1 : 0;
+  };
+
+  const medir = () => {
+    const N = mundo.N;
+    const s = { F: 0, R: 0, nada: 0, sexo: 0, conS: 0, conN: 0, viables: 0, este: 0, cambiados: 0, marcados: 0, vS: 0, vN: 0 };
+    const codigos = { F: 0, R: 0 };
+    for (let i = 0; i < N; i++) {
+      const F = mundo.fotosintesis[i] / CIFRA_POR_NIVEL;
+      const R = mundo.cria[i] / CIFRA_POR_NIVEL;
+      const nn = mundo.neutra[i] / CIFRA_POR_NIVEL;
+      const S = nivelDe(mundo.cromosoma, i * L, L, seqS);
+      s.F += F; s.R += R; s.nada += nn; s.sexo += S;
+      if (F > 0) codigos.F++;
+      if (R > 0) codigos.R++;
+      if (F >= viable) s.viables++;
+      if (S > 0) s.conS++;
+      if (nn > 0) s.conN++;
+      if (siembra === 'competencia') {
+        if (enVentana(i, info.ventana, seqS, 4) === 4) s.vS++;
+        if (enVentana(i, info.ventana, cN, 4) === 4) s.vN++;
+      }
+      if (contacto) {
+        if (mundo.fundador[i] === 1) s.este++;
+        const de = marca(i);
+        if (de >= 0) { s.marcados++; if (de !== mundo.fundador[i]) s.cambiados++; }
+      }
+    }
+    for (const c of Object.keys(s)) s[c] = N ? s[c] / N : null;
+    let d = 0;
+    if (N > 1) for (let k = 0; k < 300; k++) d += distanciaGenetica(mundo, Math.floor((entero32(azar) / DOS32) * N), Math.floor((entero32(azar) / DOS32) * N));
+    return {
+      dia: Math.round(mundo.t / p.ciclosPorDia), N, ...s, codF: N ? codigos.F / N : null, codR: N ? codigos.R / N : null, distancia: N > 1 ? d / 300 : null,
+      nacimientos: mundo.cont.nacimientos, sexuales: mundo.cont.nacimientosSexuales ?? 0,
+      hambre: mundo.cont.muertesInanicion, azar: mundo.cont.muertesAzar, arranque: mundo.arranque.activo ? 1 : 0,
+    };
+  };
+
+  const muestras = [medir()];
+  const total = Math.round(anios * p.diasPorAnio);
+  let extincion = null;
+  for (let dia = 1; dia <= total; dia++) {
+    avanzar(mundo, p.ciclosPorDia);
+    if (mundo.N === 0 && !mundo.arranque.activo) extincion = dia;
+    if (dia % muestra === 0 || dia === total || extincion !== null) muestras.push(medir());
+    if (extincion !== null) break;
+  }
+  if (tarea.guardar && mundo.N > 0) {
+    mkdirSync(tarea.estados, { recursive: true });
+    writeFileSync(join(tarea.estados, `${tarea.serie}-${semilla}.eco`), new Uint8Array(empaquetar(estadoDeMundo(mundo))));
+  }
+  return {
+    serie: tarea.serie, semilla, anios, muestra, siembra, origen: tarea.origen, giro: siembra === 'contacto-girado' ? tarea.giro : 0,
+    parametros: p, viable, info, finArranque: mundo.arranque.activo ? null : mundo.arranque.diaFin, extincion, cruces, muestras,
+  };
+}
+
+if (!isMainThread) {
+  parentPort.on('message', (tarea) => {
+    const r = simular(tarea);
+    const ruta = join(tarea.salida, `${tarea.serie}-${tarea.semilla}.json`);
+    writeFileSync(`${ruta}.parcial`, JSON.stringify(r, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(6)) : v)));
+    renameSync(`${ruta}.parcial`, ruta);
+    const u = r.muestras[r.muestras.length - 1];
+    parentPort.postMessage(`${r.serie} semilla ${r.semilla}: N ${u.N} F ${u.F?.toFixed(1)} R ${u.R?.toFixed(1)} conS ${u.conS?.toFixed(2)} conN ${u.conN?.toFixed(2)} sexuales ${u.sexuales}/${u.nacimientos} arranque ${r.finArranque}${r.extincion ? ` EXTINTA el día ${r.extincion}` : ''}`);
+  });
+} else if (process.argv[1] && fileURLToPath(import.meta.url).endsWith('sexo-cromosoma.mjs')) {
+  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
+    serie: '', salida: '', semillas: [1, 2, 3, 4, 5, 6], anios: 20, muestra: 20, hilos: 6,
+    siembra: 'azar', estados: '/tmp/eco-cola/exp23-estados', origen: '', guardar: 0, giro: 37,
+  });
+  if (!o.serie || !o.salida) { console.error('Faltan --serie y --salida.'); process.exit(1); }
+  const p = crearMundo(parametros, 1).p;
+  if (p.cromosoma !== 'si' || p.reproduccionCromosoma !== 'si' || p.mutacionLongitud > 0) {
+    console.error('Hacen falta cromosoma = si, reproduccionCromosoma = si y longitud fija.'); process.exit(1);
+  }
+  mkdirSync(o.salida, { recursive: true });
+  const cola = o.semillas.filter((s) => !existsSync(join(o.salida, `${o.serie}-${s}.json`)));
+  const inicio = Date.now();
+  await Promise.all(Array.from({ length: Math.min(o.hilos, cola.length) }, () => new Promise((resolver, rechazar) => {
+    const w = new Worker(fileURLToPath(import.meta.url));
+    const siguiente = () => {
+      if (!cola.length) { w.terminate().then(resolver); return; }
+      w.postMessage({ ...o, parametros: p, semilla: cola.shift(), guardar: Boolean(o.guardar) });
+    };
+    w.on('message', (texto) => { console.log(texto); siguiente(); });
+    w.on('error', rechazar);
+    siguiente();
+  })));
+  console.log(`# ${o.serie}: ${((Date.now() - inicio) / 1000).toFixed(0)} s`);
+}
