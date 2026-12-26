@@ -988,8 +988,34 @@ dividida por su error típico:
   de un organismo con ataque con un vecino (muchos de los demás tampoco acaban en caza, por la defensa). El heredable, que empieza
   entre 2 y 8, queda de media en 6,2 ± 0,3 con luz 8 y en 4,9 ± 0,5 con luz 4.
 - **Límites:** seis semillas, 20 años y un tablero 17 veces menor que el de Juan Luis (264 × 132). En el
-  suyo caben más grupos a la vez y las etapas de depredación podrían ser más frecuentes o durar más. No
-  se ha medido cuánto duran las poblaciones pequeñas de cazadores, que era la pregunta de partida.
+  suyo caben más grupos a la vez y las etapas de depredación podrían ser más frecuentes o durar más. Cuánto
+  duran las poblaciones pequeñas de cazadores, que era la pregunta de partida, se mide aparte (abajo).
+
+#### Cuánto duran las poblaciones de cazadores
+
+Pregunta: con el umbral, ¿duran más las pequeñas poblaciones de cazadores que surgen y se extinguen?
+
+Con la primera configuración de Juan Luis (luz 4, mortalidad 3,5 · 10⁻⁵), en su tablero de 264 × 132.
+Se simula con el gen de parentesco puesto pero sin efecto (umbral 0) hasta el primer día con 100
+cazadores vivos. De ese mismo estado salen tres copias que solo difieren en el umbral: **sin** (0),
+**fijo** (5 para todos) y **heredable** (uno al azar entre 2 y 8 para cada organismo, con σ 0,5).
+
+Un linaje empieza con un cazador (con ataque y con una fotosíntesis que no le cubre gastos) cuyo
+progenitor no lo era, y lo forman él y sus descendientes mientras sigan siendo cazadores. Se cuentan los
+que nacen en los 100 días siguientes a la separación, y a cada uno se le sigue 60 días: todos tienen el
+mismo tiempo para durar. Nueve semillas (1 a 9).
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-parametros.json \
+  --semilla 1 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-1.json
+```
+
+**Fijado antes de mirar los resultados.** Por semilla: (1) parte de los linajes que duran 30 días o más;
+(2) duración media de los que llegan a 10 cazadores a la vez; (3) media de cazadores vivos. Se compara
+cada copia con la de «sin» de su misma semilla. Mismo criterio que arriba: «aumenta» si la diferencia
+media pasa del doble de su error típico, «apunta» entre una y dos veces, «no se ve diferencia» por
+debajo. Son seis comparaciones. De qué mueren (hambre, comidos, azar) y cuántos linajes llegan a 10
+cazadores se dan para entender el resultado, no para decidirlo.
 
 
 ## Tercera parte: un biotopo que no es igual en todas partes
