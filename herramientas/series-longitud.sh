@@ -1,14 +1,14 @@
 #!/bin/bash
 # Series del experimento 19 (longitud del cromosoma). Doce series de 40 años, semillas 1 a 6.
 #
-#   bash herramientas/series-longitud.sh [hilos]          (5 por defecto)
+#   bash herramientas/series-longitud.sh [hilos]          (6 por defecto: una semilla en cada uno)
 #
 # Va de una en una y salta las terminadas: se puede cortar y volver a lanzar. Cada serie tiene un
 # tope de 40 minutos. Prueba en miniatura: ANIOS=1 SALIDA=/ruta/de/prueba bash …
 set -u
 cd "$(dirname "$0")/.." || exit 1
 export PATH="/opt/homebrew/bin:$PATH"
-HILOS="${1:-5}"
+HILOS="${1:-6}"
 E=experimentos/19-longitud-del-cromosoma
 R="${SALIDA:-$E/resultados}"
 ANIOS="${ANIOS:-40}"
