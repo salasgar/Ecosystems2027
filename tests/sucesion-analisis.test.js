@@ -22,7 +22,7 @@ function inventada(espera, { testigo = null, muestras = 60, paso = 2 } = {}) {
         const mucho = k >= paso * b + espera ? Math.min(n, 80) : 0;
         const alto = testigo !== null && k >= 2 * b + testigo ? 80 : 0;
         const cajas = [0, n - mucho, 0, 0, 0, 0, mucho, 0]; // piden 0,1 o 0,6
-        return { n, suelo: 0, q: n ? 0.2 : null, w: 0.8, clases: [n - Math.min(n, mucho), 0, Math.min(n, mucho)], testigo: [n - Math.min(n, alto), Math.min(n, alto)], cajas, cajasTestigo: cajas };
+        return { n, suelo: 0, q: n ? (0.1 * (n - mucho) + 0.6 * mucho) / n : null, w: 0.8, clases: [n - Math.min(n, mucho), 0, Math.min(n, mucho)], testigo: [n - Math.min(n, alto), Math.min(n, alto)], cajas, cajasTestigo: cajas };
       }),
     })),
   };

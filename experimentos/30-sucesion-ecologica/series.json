@@ -5,7 +5,7 @@
     {"serie":"suelo-hecho","que":"la tierra nueva empieza con el mismo suelo que la vieja","semillas":[1,2,3,4,5,6,7,8,9,10,11,12],"ciclos":60000,"cambios":{"sueloTierraNueva":1000}},
     {"serie":"con-1.1","que":"piden 0,1 o 1,1, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":90000,"siembra":[0.1,1.1],"cambios":{"sigmaPedir":0}},
     {"serie":"solos-1.1","que":"todos piden 1,1, sin mutación; la mitad de sembrados","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[1.1],"cambios":{"sigmaPedir":0,"densidadInicial":0.25}},
-    {"serie":"mudos-1.1","que":"como con-1.1, y los que piden 0,1 no dejan suelo","semillas":[1,2,3,4,5,6,7,8],"ciclos":110000,"siembra":[0.1,1.1],"cambios":{"sigmaPedir":0,"restosDesde":0.2}},
+    {"serie":"mudos-1.1","que":"como con-1.1, y los que piden 0,1 no dejan suelo","semillas":[1,2,3,4,5,6,7,8],"ciclos":90000,"siembra":[0.1,1.1],"cambios":{"sigmaPedir":0,"restosDesde":0.2}},
     {"serie":"con-0.7","que":"piden 0,1 o 0,7, sin mutación","semillas":[1,2,3,4,5,6,7,8],"ciclos":90000,"siembra":[0.1,0.7],"cambios":{"sigmaPedir":0}},
     {"serie":"solos-0.7","que":"todos piden 0,7, sin mutación; la mitad de sembrados","semillas":[1,2,3,4,5,6,7,8],"ciclos":90000,"siembra":[0.7],"cambios":{"sigmaPedir":0,"densidadInicial":0.25}},
     {"serie":"restos-0.8","que":"en la tierra nueva, queda el 80 % de lo cogido","semillas":[1,2,3,4,5,6,7,8],"ciclos":120000,"cambios":{"restosTierraNueva":0.8}},

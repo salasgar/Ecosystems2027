@@ -77,7 +77,7 @@ comparan como muestras independientes, aunque usen los mismos números de semill
 | `suelo-hecho` | la tierra nueva empieza con 1000 de suelo, como la vieja | 12 | 60 000 |
 | `con-X`, X = 0,5; 0,7; 0,9; 1,1; 1,3 | sin mutación; la mitad de los sembrados pide 0,1 y la otra mitad X | 8 cada una | 90 000 |
 | `solos-X`, los mismos X | lo mismo sin los de 0,1: se siembra la mitad, para que haya los mismos X | 8 cada una | 90 000 a 120 000 |
-| `mudos-X`, X = 0,7 y 1,1 | como `con-X`, pero los que piden 0,1 no dejan suelo al morir: solo ocupan el sitio | 8 cada una | 90 000 y 110 000 |
+| `mudos-X`, X = 0,7 y 1,1 | como `con-X`, pero los que piden 0,1 no dejan suelo al morir: solo ocupan el sitio | 8 cada una | 90 000 |
 | `restos-0.5`, `-0.7`, `-0.8`, `-0.95` | la parte que dejan los muertos en la tierra nueva | 8 cada una | 80 000 a 150 000 |
 | `no-sirve` | pedir cuesta igual, pero no deja aprovechar más luz | 8 | 80 000 |
 | `lava` | el tablero entero se puebla 60 000 ciclos; entonces la lava borra a los organismos y el suelo de la tierra nueva | 8 | 80 000 desde la lava |
@@ -168,6 +168,8 @@ umbral que predice r/(1 − f) = 0,4 pasa a f = 0,75. Ese primer piloto no está
 - **La predicción 5 parece falsa.** Los que piden mucho entran solos en la roca, y no siempre van más despacio. Los que mueren en ella van haciendo suelo, y los
   que piden poco ocupan el sitio. Con X = 0,8 los primeros retrasan la entrada (18 000 ciclos en llenar media franja 1, frente a 4000) y luego la velocidad es 1,37 veces mayor: a la franja 6
   llegan a la vez. Con X = 1,1 la velocidad es 1,87 veces mayor. Espero que abran la puerta con 1,1 y 1,3, que estorben con 0,5, y que con 0,7 y 0,9 se junten las dos cosas.
+- **`mudos-1.1`** (piloto posterior a su predicción y al commit 3afceda): en 60 000 ciclos los que piden 1,1 no pasan de la franja 1. Con primeros que dejan suelo habían llegado a la 6 en 51 000.
+  Parece que ocupar el sitio sin dejar suelo los cierra del todo. Como espero que casi ninguna llegue a la franja 5, la razón de B5 será una cota inferior.
 - **Con f = 0,5** lo pedido se quedó en 0,23, algo por encima de los 0,2 que da la cuenta.
 - **Con el suelo ya hecho** los que más piden son los primeros en llegar, y después lo pedido baja: el orden contrario.
 - **E.** En el piloto 101 el testigo forma dos grupos durante 17 muestras seguidas, por los linajes. Si en lo pedido aparecen grupos, no bastará con verlos.
