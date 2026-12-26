@@ -14,7 +14,7 @@ import { crearAzar } from '../js/motor/azar.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { validar, porDefecto } from '../js/motor/parametros.js';
 import { fondoSustancias } from '../js/ui/capacidades.js';
-import { medirZonas, mediana } from '../herramientas/rutas-zonas.mjs';
+import { medirZonas, mediana, viablesPorZona } from '../herramientas/rutas-zonas.mjs';
 import { paresAdaptados, veredicto } from '../herramientas/rutas-zonas-informe.mjs';
 import { mundoMudo, genes, verificarEstado, colocar, energiaTotal } from './ayudas.js';
 
@@ -283,6 +283,12 @@ test('medirZonas: cada cual en su zona, con lo que le sobraría en las cuatro', 
   assert.deepEqual(z.map((q) => [q.comen, q.destruyen]), [[0, 0], [0, 0], [1, 0], [0, 1]]);
   cerca(z[2].neta - z[2].netaSinC, 1);
   cerca(z[3].neta - z[3].netaSinC, 0);
+  // Los cuatro pueden vivir donde están; uno del oeste con el tóxico, no.
+  assert.deepEqual(viablesPorZona(m), [1, 1, 1, 1]);
+  colocar(m, 12, 6, genes({ rutas: mascara(0, 1), cap: 500 }), 100);
+  assert.deepEqual(viablesPorZona(m), [1, 1, 1, 1]);
+  colocar(m, 3, 6, genes({ rutas: mascara(0, 1), cap: 500 }), 100);
+  assert.deepEqual(viablesPorZona(m), [2, 1, 1, 1]);
 });
 
 test('informe: dos zonas ocupadas en que ganan los de casa; veredictos con 7 de 8 y 1 de 8', () => {

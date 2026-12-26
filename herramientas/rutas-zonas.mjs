@@ -52,6 +52,27 @@ export const mediana = (v) => {
 
 export const zonaDe = (mundo, i) => (mundo.fila[i] >= mundo.m / 2 ? 2 : 0) + (mundo.col[i] >= mundo.n / 2 ? 1 : 0);
 
+/**
+ * Cuántos organismos de cada zona pueden vivir en ella: les sobra energía en su casilla. Los
+ * de la siembra, que son al azar, casi nunca pueden; sin este filtro llenarían las zonas ellos.
+ * `vistos` guarda lo ya calculado de una llamada a otra: es un Map por mundo.
+ */
+export function viablesPorZona(mundo, vistos = new Map()) {
+  const p = mundo.p;
+  const n = [0, 0, 0, 0];
+  for (let i = 0; i < mundo.N; i++) {
+    const g = mundo.rutasDe[i];
+    const z = zonaDe(mundo, i);
+    let v = vistos.get(g);
+    if (v === undefined) {
+      v = CASILLAS.map(([f, c]) => margenEnMedio(p, mundo.tablaRutas, g, p.capacidadInicialMin, medioEn(p, f, c, 2, 2)) > 0);
+      vistos.set(g, v);
+    }
+    if (v[z]) n[z]++;
+  }
+  return n;
+}
+
 /** Las medidas del estado final de un mundo. */
 export function medirZonas(mundo) {
   const p = mundo.p;
@@ -104,7 +125,8 @@ function simular({ parametros, tabla, mundo: nombre, semilla, anios }) {
   const mundo = crearMundo(validar({ ...parametros, semillaRutas: tabla, ...MUNDOS[nombre] }), semilla);
   sembrar(mundo);
   const dias = Math.round(anios * mundo.p.diasPorAnio);
-  const ocupada = [null, null, null, null]; // primer día en que cada zona tiene 20 o más
+  const ocupada = [null, null, null, null]; // primer día en que en cada zona hay 20 o más que pueden vivir en ella
+  const vistos = new Map();
   const porAnio = [];
   let motivo = 'fin';
   let dia = 0;
@@ -112,10 +134,8 @@ function simular({ parametros, tabla, mundo: nombre, semilla, anios }) {
   while (dia < dias) {
     avanzar(mundo, mundo.p.ciclosPorDia);
     dia++;
-    const n = contar();
-    // Los de la siembra no cuentan: hace falta que ya haya nacido alguien.
-    if (mundo.cont.nacimientos > 0) n.forEach((v, z) => { if (ocupada[z] === null && v >= OCUPADA) ocupada[z] = dia; });
-    if (dia % mundo.p.diasPorAnio === 0) porAnio.push(n);
+    if (ocupada.includes(null)) viablesPorZona(mundo, vistos).forEach((v, z) => { if (ocupada[z] === null && v >= OCUPADA) ocupada[z] = dia; });
+    if (dia % mundo.p.diasPorAnio === 0) porAnio.push(contar());
     if (mundo.N === 0 && !mundo.arranque.activo) { motivo = 'extinción'; break; }
   }
   if (mundo.arranque.activo) motivo = 'sin encender';

@@ -111,7 +111,7 @@ La elección la hace `previo/elige-tablas.py`.
 | `nutrientes` | A y B, sin C | qué pone cada ingrediente |
 | `toxico` | solo C, en el sur | qué pone cada ingrediente |
 
-Son 10 tablas × 4 mundos × 8 semillas = 320 simulaciones de 5 años, en un tablero de 64 × 32. A partir de lo que tardó el 17, entre 5 y 10 horas de procesador: una o dos horas con 6 hilos y la máquina libre.
+Son 10 tablas × 4 mundos × 8 semillas = 320 simulaciones de 5 años, en un tablero de 64 × 32. Con el tablero medio vacío, un año tarda alrededor de medio segundo: menos de una hora de procesador en total.
 
 ## Medidas y criterios
 
@@ -176,6 +176,7 @@ Al escribir la herramienta que mide, con el mecanismo ya programado y sin haber 
 - **Medida 1, mediana en vez de media.** A un mutante recién nacido que no pueda gastar el tóxico le faltan unas 10 unidades por ciclo, cuando a los demás les sobran unas décimas: unos pocos moverían la media de toda la zona.
 - **Medida 1, qué es «un 20 % más».** A los de casa tiene que sobrarles energía, y los de la otra zona tienen que perder al menos el 20 % de ese margen.
 - **Medida 1, en `uniforme`.** Allí todas las casillas son iguales y nadie podría ganar a nadie: el control saldría bien por construcción. Por eso sus organismos se evalúan como si viviesen en las zonas de `completo`.
+- **Medida 3, día en que se ocupa una zona.** Es el primero en que hay en ella 20 organismos que pueden vivir allí, es decir, a los que les sobra energía. Contando a todos, los 125 al azar de la siembra la ocupaban desde el primer día.
 - **Medida 4.** La parte de la energía que viene de C es lo que dejarían de ganar sus rutas si C no entrase. «Lo destruye sin sacar nada» es tener una ruta que gasta C y no salir ganando con que entre.
 
 **Lo que se ha visto antes de fijar esto.** Para comprobar que el programa funcionaba se han mirado las cinco tablas de especialistas en el mundo `completo`, uno o dos años y con las semillas 101 y 102, que
