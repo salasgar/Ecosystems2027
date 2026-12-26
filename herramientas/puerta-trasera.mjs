@@ -53,6 +53,8 @@ function fila(dia, c, mundo, antes, matados) {
   for (const k of ['muertesDepredacion', 'muertesAzar', 'muertesInanicion', 'ingresoPresas', 'ingreso']) antes[k] = q[k];
   return f;
 }
+/** Cambios de sitio de los genes desde el día `d`, en linajes con tope y sin él, por camino. */
+const mudanzasDesde = (seg, d) => { const de = (topada) => porCamino(seg.mudanzas.filter((x) => x.t > d && x.topada === topada), 'max'); return { topadas: de(true), libres: de(false) }; };
 const eventos = (seg) => ({
   aperturas: { abiertas: porCamino(seg.aperturas.filter((x) => !x.previa), 'max'), reales: porCamino(seg.aperturas.filter((x) => !x.previa), 'maxReal') },
   aperturasMayores: seg.aperturas.filter((x) => !x.previa && x.max >= 0.005).sort((a, b) => b.maxReal - a.maxReal).slice(0, 40),
@@ -75,8 +77,7 @@ function raiz({ parametros, semilla, anioMax, estados }) {
     if (++n % CADA === 0 || ya) serie.push(fila(dia, c, mundo, antes, 0));
     if (ya) { bifurca = dia; break; }
   }
-  const mud = (topada) => porCamino(seg.mudanzas.filter((x) => x.topada === topada), 'max');
-  const r = { semilla, bifurca, anioBifurca: bifurca === null ? null : bifurca / p.diasPorAnio, maxTopadas: r4(maxTopadas), realesAntes: bifurca === null ? null : r4(suma(serie.at(-1).reales)), mudanzas: { topadas: mud(true), libres: mud(false) }, ...eventos(seg), serie };
+  const r = { semilla, bifurca, anioBifurca: bifurca === null ? null : bifurca / p.diasPorAnio, maxTopadas: r4(maxTopadas), abiertasAntes: bifurca === null ? null : r4(serie.at(-1).abiertas.reduce((a, b) => a + b, 0)), mudanzas: mudanzasDesde(seg, 0), ...eventos(seg), serie };
   if (bifurca !== null) {
     seg.bifurcar();
     writeFileSync(join(estados, `s${semilla}.eco`), Buffer.from(empaquetar({ mundo: estadoDeMundo(mundo), seg: seg.guardar(), dia: bifurca })));
@@ -121,7 +122,7 @@ function brazo({ semilla, nombre, horizonte, estados }) {
   }
   const anios = (d) => (d === undefined || d === null ? null : +((d - e.dia) / p.diasPorAnio).toFixed(2));
   return { semilla, brazo: nombre, anioBifurca: e.dia / p.diasPorAnio, escapa: q.logro.total !== undefined, aniosHastaEscape: anios(q.logro.total), logroPorCamino: Object.fromEntries(CAMINOS.map((k) => [k, anios(q.logro[k])])),
-    mejor: { total: q.mejor.total, reales: q.mejor.reales, anios: anios(q.mejor.dia) }, abiertas: q.abiertas, matados: q.matados, N: mundo.N, hayPrimera: guardada, ...eventos(seg), serie: q.serie };
+    mejor: { total: q.mejor.total, reales: q.mejor.reales, anios: anios(q.mejor.dia) }, abiertas: q.abiertas, matados: q.matados, N: mundo.N, hayPrimera: guardada, mudanzas: mudanzasDesde(seg, e.dia), ...eventos(seg), serie: q.serie };
 }
 
 if (!isMainThread) {

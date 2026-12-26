@@ -59,7 +59,8 @@ El tope de 7 y el margen de 1 se han elegido viendo los mundos del artículo. Lo
   semillas nuevas pasados 80 minutos; las empezadas se acaban. El corte es por reloj, no por lo que vaya saliendo.
 - **Raíz.** Cada semilla se simula tal cual hasta la primera muestra con 20 000 organismos o más en la que **la mitad de la
   población son plantas topadas**, con un máximo de 12 años. Si no llega, no sirve para la pregunta y se para (se cuenta).
-  Si al llegar ya hay un 1 % de escapadas, se descarta (se cuenta).
+  Si al llegar ya ha abierto el 1 % de la población, se descarta (se cuenta). Lo que abriera antes de ese día no cuenta como
+  escape en ningún brazo, y se dice cuánto llega a ser.
 - **Tres brazos.** Desde ese estado, idéntico en los tres, el mundo sigue 10 años (o hasta 2 años después del escape logrado):
 
 | Brazo | Qué cambia | Para qué |
@@ -81,7 +82,7 @@ en ese brazo nadie escape por la caza es obligado; lo que se mide es **si escapa
 El brazo sin ataque sirve además de testigo: ahí la defensa es una capacidad sin efecto, y lo que se abra se abre por azar
 (se mira en las «abiertas», que no exigen defenderse más).
 
-**Otro control, el de los linajes sin tope.** En todas las raíces se cuentan también los cambios de sitio de los genes en plantas
+**Otro control, el de los linajes sin tope.** En todas las raíces y en el brazo `caza` se cuentan también los cambios de sitio de los genes en plantas
 **sin** tope, por los mismos caminos. Si la caza recoloca genes igual en ellas, no es una salida de los topes sino una manera
 general de mover genes, que a veces saca de uno.
 
