@@ -125,6 +125,7 @@ const resultado = { semilla, cambios, anios, periodos: [] };
 }
 
 let ac = acumuladorVacio();
+let ultimo = 0; // último año simulado
 const t0 = performance.now();
 for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
   for (let c = 1; c <= 4; c++) {
@@ -134,6 +135,7 @@ for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
     avanzar(mundo, objetivo - mundo.t);
     muestrear(ac, c % 4);
   }
+  ultimo = anio;
   if (anio % PERIODO === 0 || anio === anios) {
     resultado.periodos.push({ nombre: `años ${anio - ac.muestras / 4 + 1}-${anio}`, ...resumir(ac) });
     ac = acumuladorVacio();
@@ -141,6 +143,8 @@ for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
   }
   console.error(`semilla ${semilla} año ${anio} N=${mundo.N} ${((performance.now() - t0) / 1000).toFixed(0)} s`);
 }
+// Si la población se ha extinguido a mitad de un periodo, lo medido de él también se guarda.
+if (ac.muestras > 0) resultado.periodos.push({ nombre: `años ${ultimo - ac.muestras / 4 + 1}-${ultimo}`, ...resumir(ac) });
 resultado.extinguida = mundo.N === 0;
 resultado.cont = { ...mundo.cont };
 writeFileSync(salida, JSON.stringify(resultado));

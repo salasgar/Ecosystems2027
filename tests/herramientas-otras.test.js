@@ -110,7 +110,7 @@ test('latitud: periodos de diez años y bandas desde el ecuador', async () => {
   assert.deepEqual(r.periodos[0].bandas.map((b) => [b.latMin, b.latMax]), [[0, 22.5], [22.5, 45], [45, 67.5], [67.5, 90]]);
 });
 
-test('latitud: si la población se extingue a mitad de década, lo medido hasta entonces se guarda', { todo: 'auditoría 11: se pierde el último periodo' }, async () => {
+test('latitud: si la población se extingue a mitad de década, lo medido hasta entonces se guarda', async () => {
   const json = join(carpeta, 'extinta.json');
   // Sin luz: se mueren de hambre en menos de trece años (reserva ≤ 500, gasto 1 por ciclo, 40 ciclos al año).
   await salidaDe(() => latitud(['columnas=16', 'filas=16', 'diasPorAnio=4', 'ciclosPorDia=10', 'ganancia=0',
