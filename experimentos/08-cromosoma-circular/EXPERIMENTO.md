@@ -917,11 +917,41 @@ Pedida por Juan Luis el 2026-12-26, para que los cazadores no se coman a su prop
 - **Al arrancar casi siempre queda un solo fundador**, así que el umbral de toda la población sale
   del de ese organismo: con el rango de 0 a 33, puede tocar uno tan alto que casi nadie ataque a
   nadie durante mucho tiempo.
-- **Sin corridas sistemáticas todavía.** Solo hay una prueba previa con dos semillas, sobre los
-  parámetros de Juan Luis del 2026-12-26 (75 letras, luz 4 u 8), que no se guardó: apuntaba a más
-  depredación con el umbral, y a que la selección lo baja cuando se hereda. En otra prueba suelta,
-  con luz 20 y un tablero de 64 × 32, subió de unos 4 a unos 8. No es un hallazgo.
 - Tests: `tests/cromosoma-parentesco.test.js` (8).
+
+#### Corridas del umbral de parentesco
+
+Pregunta: con el umbral, ¿hay más depredación y más biodiversidad que sin él?
+
+Dos configuraciones de Juan Luis del 2026-12-26, en un tablero de 64 × 32 (la suya es de
+264 × 132): cromosoma de 75 letras, mutación de 0,005 por letra y arranque de 125, con
+
+- **luz 4 y mortalidad 3,5 · 10⁻⁵** (la primera), o
+- **luz 8 y mortalidad 0,00235** (la segunda).
+
+En cada una, tres casos: **sin** umbral; umbral **fijo** de 5 para todos; y umbral **heredable**, de
+2 a 8 al empezar y con σ 0,5. Seis semillas, 20 años.
+
+```
+P=experimentos/08-cromosoma-circular/capacidades/parametros.json
+R=experimentos/08-cromosoma-circular/resultados
+COMUN="--parametros $P --hilos 3 --semillas 1,2,3,4,5,6 --anios 20"
+L4="longitudCromosoma=75 mutacionLetra=0.005 ganancia=4 mortalidad=3.5e-5"
+L8="longitudCromosoma=75 mutacionLetra=0.005 ganancia=8 mortalidad=0.00235"
+FIJO="parentesco=si umbralParentescoInicialMin=5 umbralParentescoInicialMax=5 sigmaUmbralParentesco=0"
+HERED="parentesco=si umbralParentescoInicialMin=2 umbralParentescoInicialMax=8"
+node herramientas/cromosoma-capacidades.mjs $COMUN --salida $R/parentesco-l8-sin.csv $L8 > $R/parentesco-l8-sin.txt
+```
+
+y lo mismo con `$L8 $FIJO`, `$L8 $HERED`, `$L4`, `$L4 $FIJO` y `$L4 $HERED` (en `bash`, no en `zsh`).
+
+**Fijado antes de mirar los resultados.** Se comparan las medias de los años 10 a 20 de cada semilla.
+Depredación: parte de las muertes que son por depredación, parte de la energía que viene de presas y
+parte de cazadores. Biodiversidad: número efectivo de tipos y distancia genética media. Se dirá que el
+umbral aumenta algo si la diferencia de medias con el caso sin umbral pasa del doble de su error
+típico; entre una y dos veces, que apunta a ello; por debajo, que no se ve diferencia. Son 20
+comparaciones: alguna puede pasar del doble por azar, así que cuenta más lo que salga igual en las dos
+configuraciones o en los dos tipos de umbral.
 
 
 ## Lo que queda para después
