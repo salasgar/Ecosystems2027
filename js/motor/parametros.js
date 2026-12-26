@@ -150,6 +150,8 @@ export const DEFINICIONES = [
   { clave: 'defensaUnida', grupo: 'uniones', nombre: 'Los unidos se defienden', defecto: 'no', cambio: 'nada',
     opciones: [['no', 'No'], ['si', 'Sí: hay que ganar a la presa y a cada uno de los unidos a ella']],
     ayuda: 'Quien ataca a un organismo tiene que ganarle a él y también, uno por uno, a los que estén unidos directamente a él (menos a sí mismo, si es uno de ellos). Cuenta la mayor de las defensas, no la suma.' },
+  { clave: 'probDefensaUnida', grupo: 'uniones', nombre: 'Probabilidad de que cada unido defienda', defecto: 1, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Solo si los unidos se defienden. En cada ataque se sortea, para cada unido a la presa, si la defiende. Con 1 defienden siempre; cuanto menor, menos vale estar unido.' },
   { clave: 'anclaUnida', grupo: 'uniones', nombre: 'Los unidos no se mueven', defecto: 'no', cambio: 'nada',
     opciones: [['no', 'No: se mueven, y al cambiar de casilla se sueltan'], ['si', 'Sí: ni saltan ni pagan el salto']],
     ayuda: 'Con «sí», quien está unido a alguien se queda en su casilla hasta que el otro muere.' },

@@ -51,6 +51,7 @@
     "umbralParentescoInicialMax": 33,
     "uniones": "si",
     "defensaUnida": "si",
+    "probDefensaUnida": 1,
     "anclaUnida": "si",
     "sigmaApego": 0.05,
     "apegoInicialMin": 0,

@@ -73,7 +73,9 @@ function resumir(j) {
   // Unidos frente a sueltos al nacer, dentro de cada décima del apego de la madre.
   const H = j.horizontes;
   const suma = Array.from({ length: 10 }, () => [0, 1].map(() => new Array(1 + 3 * H.length).fill(0)));
-  for (const c of j.cohortes) c.celdas.forEach((d, q) => d.forEach((v, w) => v.forEach((x, z) => { suma[q][w][z] += x; })));
+  // Solo cuentan las cohortes de la ventana; las del primer año, cuando los unidos son raros, van aparte.
+  const V0 = j.cohortes.filter((c) => c.dia / A > fin - VENTANA);
+  for (const c of V0) c.celdas.forEach((d, q) => d.forEach((v, w) => v.forEach((x, z) => { suma[q][w][z] += x; })));
   let peso = 0;
   const vivos = H.map(() => [0, 0]);
   const desc = H.map(() => [0, 0]);
@@ -94,10 +96,23 @@ function resumir(j) {
     r[`descS${h}`] = desc[z][0] / peso;
   });
   r.ventaja = r.descU30 - r.descS30;
-  const P = j.persistencia;
+  { // Ventaja a los 30 días en las cohortes del primer año.
+    const h = 2 + 3 * H.indexOf(30);
+    let p = 0;
+    let d = 0;
+    for (let q = 0; q < 10; q++) {
+      const t = [0, 1].map((w) => j.cohortes.filter((c) => c.dia <= A).reduce((a, c) => [a[0] + c.celdas[q][w][0], a[1] + c.celdas[q][w][h]], [0, 0]));
+      if (!t[0][0] || !t[1][0]) continue;
+      const w = (t[0][0] * t[1][0]) / (t[0][0] + t[1][0]);
+      p += w;
+      d += w * (t[1][1] / t[1][0] - t[0][1] / t[0][0]);
+    }
+    r.ventajaAnio1 = d / p;
+  }
+  const P = j.persistencia.filter((x) => x.dia / A > fin - VENTANA);
   const total = P.reduce((a, x) => a + x.colonias, 0);
   r.coloniasSeguidas = total;
-  H.forEach((h, z) => { r[`siguen${h}`] = P.reduce((a, x) => a + x.siguen[z][0], 0) / total; });
+  H.forEach((h, z) => { r[`siguen${h}`] = P.reduce((a, x) => a + x.siguen[z][0], 0) / total; r[`siguenLinaje${h}`] = P.reduce((a, x) => a + x.siguen[z][2], 0) / total; });
   // Vale para los criterios si llega viva al final y el gen ha tenido generaciones para moverse.
   r.vale = vivo && r.generaciones >= GENERACIONES;
   return r;
@@ -138,11 +153,11 @@ for (const [s, v] of series) {
   di(`apego ${f('apego')} · testigo ${f('testigo')} · exceso ${f('exceso')} (diez años antes ${f('excesoAntes')}) · generaciones ${f('generaciones')}`);
   di(`en colonias de 2 o más ${f('enColonia')} · de 5 o más ${f('enColonia5')} · tamaño de la colonia en que se vive ${f('tamano')} · la mayor vista ${Math.max(...ok.map((r) => r.mayor))}`);
   di(`comidos por organismo y año ${f('comidos')} · nacimientos ${f('nacimientos')} · ocupación ${f('ocupacion')}`);
-  di(`ataque ${f('ataque')} · fotosíntesis ${f('fotosintesis')} · defensa ${f('defensa')} (de los unidos ${f('defensaUnidos')}, de los sueltos ${f('defensaSueltos')}) · velocidad ${f('vel')} (testigo ${f('testigoVel')})`);
+  di(`ataque ${f('ataque')} · fotosíntesis ${f('fotosintesis')} · defensa ${f('defensa')} · velocidad ${f('vel')} (testigo ${f('testigoVel')})`);
   di(`nacidos seguidos: ${ok.reduce((a, r) => a + r.nacidosUnidos, 0)} unidos y ${ok.reduce((a, r) => a + r.nacidosSueltos, 0)} sueltos`);
   for (const h of [3, 10, 30, 90]) di(`  a los ${h} días: viven ${f(`vivosU${h}`)} de los unidos y ${f(`vivosS${h}`)} de los sueltos; descendientes ${f(`descU${h}`)} y ${f(`descS${h}`)}`);
-  di(`  ventaja de nacer unido (descendientes a los 30 días, unidos − sueltos): ${f('ventaja')}`);
-  di(`colonias de 5 o más seguidas: ${ok.reduce((a, r) => a + r.coloniasSeguidas, 0)}; siguen con 5 o más a los 3, 10, 30 y 90 días: ${[3, 10, 30, 90].map((h) => f(`siguen${h}`)).join(' · ')}`);
+  di(`  ventaja de nacer unido (descendientes a los 30 días, unidos − sueltos): ${f('ventaja')}; en el primer año, ${f('ventajaAnio1')}`);
+  di(`colonias de 5 o más seguidas: ${ok.reduce((a, r) => a + r.coloniasSeguidas, 0)}; a los 3, 10, 30 y 90 días queda vivo alguno de los que estaban, en una colonia de 5 o más: ${[3, 10, 30, 90].map((h) => f(`siguen${h}`)).join(' · ')} (contando descendientes, también los que nacieron sueltos: ${[3, 10, 30, 90].map((h) => f(`siguenLinaje${h}`)).join(' · ')})`);
 }
 
 // --- Criterios de la ficha.
@@ -168,20 +183,22 @@ di();
 di('## Criterios (fijados antes de la tanda)');
 di('0. ¿Vale el testigo como vara de medir?');
 const valido = linea(`exceso de cerca-neutro entre −${MARGEN} y ${MARGEN}`, una('cerca-neutro', 'exceso', (i) => dentro(i, MARGEN)), I('cerca-neutro'));
-for (const [d, coste, sin] of [['lejos-defensa', 'lejos-ancla', 'lejos-sin-ataque'], ['cerca-defensa', 'cerca-neutro', 'cerca-sin-ataque']]) {
+for (const [d, coste, sin] of [['lejos-defensa', 'lejos-ancla', 'lejos-sin-ataque'], ['cerca-defensa', 'cerca-ancla', 'cerca-sin-ataque']]) {
   const lejos = d.startsWith('lejos');
   di(`${lejos ? '1' : '1b'}. ¿Evoluciona el quedarse pegado? (${d}${lejos ? ', la que decide' : ', sin coste'})`);
   const a = linea(`el exceso llega a ${MINIMO}`, una(d, 'exceso', (i) => llega(i, MINIMO)), I(d));
   const b = linea(`y es ${MINIMO} mayor que en ${coste}`, dos(d, coste, 'exceso', (i) => llega(i, MINIMO)), Df(d, coste));
   // Un gen sin efecto que empieza en 0 tiende a 0,5 y no pasa de ahí: esto no depende de cuántas generaciones lleve el testigo.
   const z = linea('y el apego medio pasa de 0,5, el techo de un gen sin efecto', una(d, 'apego', (i) => (i.a > 0.5 ? 'SÍ' : i.b < 0.5 ? 'NO' : 'NO CONCLUYENTE')), I(d, 'apego'));
-  di(`  => ${siVale(y(a, b, z))}`);
+  const evoluciona = siVale(y(a, b, z));
+  di(`  => ${evoluciona}`);
   di(`${lejos ? '2' : '2b'}. ¿Hace falta que haya quien ataque?`);
   const c = linea(`en ${sin} el exceso no llega a ${MINIMO}`, una(sin, 'exceso', (i) => (i.b < MINIMO ? 'SÍ' : i.a > 0 && i.m >= MINIMO ? 'NO' : 'NO CONCLUYENTE')), I(sin));
   const e = linea(`y ${d} lo supera en ${MINIMO}`, dos(d, sin, 'exceso', (i) => llega(i, MINIMO)), Df(d, sin));
-  di(`  => ${siVale(y(c, e))}`);
+  // Sin evolución no hay nada de lo que decir si hacía falta quien ataque.
+  di(`  => ${evoluciona === 'SÍ' ? siVale(y(c, e)) : `NO PROCEDE: la pregunta ${lejos ? '1' : '1b'} no ha dado SÍ`}`);
 }
-di('3. ¿Cuesta algo estar unido, si no da defensa?');
+di('3. ¿Cuesta algo nacer unido (nacer al lado y no poder moverse), si no da defensa?');
 for (const s of ['cerca-ancla', 'lejos-ancla', 'r8-ancla']) {
   linea(s, una(s, 'exceso', (i) => (i.b < 0 && i.m <= -COSTE ? 'SÍ' : i.a > -COSTE ? 'NO' : 'NO CONCLUYENTE')), I(s));
 }
@@ -190,7 +207,19 @@ linea(`cerca-neutro, donde no puede haber ventaja: entre −${VENTAJA} y ${VENTA
 for (const s of ['lejos-defensa', 'cerca-defensa', 'lejos-ancla', 'lejos-sin-ataque']) linea(`${s}: la ventaja llega a ${VENTAJA}`, una(s, 'ventaja', (i) => llega(i, VENTAJA)), I(s, 'ventaja'));
 di('5. ¿Se llega a lo mismo empezando todos unidos?');
 linea(`apego de lejos-desde1 menos el de lejos-defensa, entre −${MARGEN} y ${MARGEN}`, dos('lejos-desde1', 'lejos-defensa', 'apego', (i) => dentro(i, MARGEN)), Df('lejos-desde1', 'lejos-defensa', 'apego'));
-di('6. Exploratorio, sin veredicto: el exceso con otros valores');
+di('6. ¿Hasta dónde aguanta? Cada unido defiende solo con probabilidad q; las tres condiciones de la 1, frente a lejos-ancla');
+{
+  const casos = [['lejos-def0.03', '0,03'], ['lejos-def0.1', '0,1'], ['lejos-def0.3', '0,3'], ['lejos-defensa', '1']].map(([s, q]) => {
+    const r = siVale(y(una(s, 'exceso', (i) => llega(i, MINIMO)), dos(s, 'lejos-ancla', 'exceso', (i) => llega(i, MINIMO)),
+      una(s, 'apego', (i) => (i.a > 0.5 ? 'SÍ' : i.b < 0.5 ? 'NO' : 'NO CONCLUYENTE'))));
+    di(`- q = ${q}: ${r} · apego ${ver(I(s, 'apego'))} · exceso ${ver(I(s))} · más que lejos-ancla en ${ver(Df(s, 'lejos-ancla'))}`);
+    return { q, r };
+  });
+  const no = casos.filter((c) => c.r === 'NO').at(-1);
+  const si = casos.find((c) => c.r === 'SÍ');
+  di(`  => ${si ? `la menor q con SÍ es ${si.q}` : 'ninguna q da SÍ'}; ${no ? `la mayor con NO es ${no.q}` : 'ninguna da NO, así que no se ha encontrado el umbral'}`);
+}
+di('7. Exploratorio, sin veredicto: el exceso con otros valores');
 for (const s of ['lejos-ataque-bajo', 'lejos-ataque-alto', 'lejos-sin-ancla', 'r8-defensa']) if (series.has(s)) di(`- ${s}: ${ver(I(s))}, con ${deSerie(s, 'exceso').length} semillas`);
 
 const informe = lineas.join('\n') + '\n';

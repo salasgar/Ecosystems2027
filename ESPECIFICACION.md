@@ -381,6 +381,7 @@ distancia de nacimiento heredable: en esos casos se apagan. El código está en 
 - Una unión se deshace al morir uno de los dos o al cambiar uno de casilla. Una colonia es un grupo conectado por uniones.
 - `defensaUnida = si`: el atacante que ha ganado a la presa tiene que superar además la mayor de las defensas de los que están unidos directamente a ella, sin contarse
   él. Con combate al azar cada uno saca su número, y con capacidades proporcionales se multiplica por su reserva. No hay reconocimiento de colonia.
+  Con `probDefensaUnida` menor que 1, en cada ataque se sortea antes, para cada unido, si defiende.
 - `anclaUnida = si`: quien está unido a alguien ni salta ni paga el salto.
 - `apegoInicialMin` y `apegoInicialMax`: rango del gen y del testigo en la siembra (por defecto, 0 y 0).
 

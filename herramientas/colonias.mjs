@@ -2,20 +2,24 @@
 // las medidas de cada semilla en un JSON. El informe lo hace herramientas/colonias-analisis.mjs.
 //
 //   node herramientas/colonias.mjs --parametros archivo.json --serie NOMBRE --salida CARPETA
-//        [--semillas 1,2,3] [--anios 40] [--desde 20] [--hilos 6] [clave=valor ...]
-//        --desde 20: las cohortes de recién nacidos se siguen a partir de ese año
+//        [--semillas 1,2,3] [--anios 40] [--desde 0] [--hilos 6] [clave=valor ...]
+//        --desde 0: las cohortes de recién nacidos se siguen a partir de ese año
 //
 // La semilla que ya tenga su JSON no se repite: se puede cortar y volver a lanzar. Junto al
 // JSON queda el mundo final (SERIE-SEMILLA.eco, se abre en la app).
 //
 // Medidas (las definiciones, en la ficha):
 //   cada 36 días  población, genes (con sus testigos), muertes por causa, tamaños de las colonias.
-//   cada 108 días, desde el año `desde`: una cohorte. Se marcan todos los nacidos en 2 días y se
+//   cada 108 días, desde el año `desde`: una cohorte. Se marcan los nacidos en 2 días (menos
+//                 las hijas de otra ya marcada y quien muere en el ciclo en que nace) y se
 //                 mira, 3, 10, 30 y 90 días después, cuáles viven y cuántos descendientes vivos tienen
 //                 (ellos incluidos), por separado los que nacieron unidos y los sueltos y por
 //                 décimas del apego de su madre. Dentro de una décima, quién nace unido lo decide
 //                 un sorteo: es un experimento al azar dentro del mismo mundo y momento.
-//                 Y con las colonias de 5 o más de ese día: cuántas siguen teniendo 5 o más, o 2 o más.
+//                 Y las colonias de 5 o más de ese día: cuántas siguen. Una sigue si alguno de los que
+//                 estaban en ella vive y está en una colonia de 5 o más (`siguen`, primera cifra) o de 2
+//                 o más (segunda). La tercera cuenta también a los descendientes de los que estaban:
+//                 no es la misma colonia, porque incluye las que fundan las hijas que nacen sueltas.
 //
 // Medir no gasta azar del mundo ni cambia nada. Misma semilla y parámetros, mismo resultado.
 
@@ -100,6 +104,7 @@ function simular({ parametros, semilla, anios, desde, serie }) {
     rastro.fill(-1, 0, 2 * m.N);
     // Colonias de 5 o más: cada miembro, con el número de la suya.
     const grandes = [];
+    const marcado = m.t; // quien nace a partir de este ciclo no estaba en ninguna
     {
       const { colonia, tamanos } = colonias(m);
       const numero = new Map();
@@ -140,21 +145,24 @@ function simular({ parametros, semilla, anios, desde, serie }) {
         c[2 + 3 * hh] += desc[k];
         c[3 + 3 * hh] += desc[k] ** 2;
       });
-      // Las colonias no se juntan nunca: todos los de una colonia de hoy llevan la misma marca.
       const { colonia, tamanos } = colonias(m);
-      const mejor = new Int32Array(grandes.length);
+      const mejor = new Int32Array(grandes.length);   // con alguno de los que estaban
+      const linaje = new Int32Array(grandes.length);  // con alguno de ellos o de sus descendientes
       for (let i = 0; i < m.N; i++) {
         const k = rastro[2 * i + 1];
-        if (k >= 0) mejor[k] = Math.max(mejor[k], tamanos[colonia[i]]);
+        if (k < 0) continue;
+        const t = tamanos[colonia[i]];
+        linaje[k] = Math.max(linaje[k], t);
+        if (m.nacimiento[i] < marcado) mejor[k] = Math.max(mejor[k], t);
       }
-      siguen.push([mejor.filter((x) => x >= 5).length, mejor.filter((x) => x >= 2).length]);
+      siguen.push([mejor.filter((x) => x >= 5).length, mejor.filter((x) => x >= 2).length, linaje.filter((x) => x >= 5).length]);
     });
     cohortes.push({ dia, celdas });
     persistencia.push({ dia, colonias: grandes.length, siguen });
   };
 
   let proxima = DIAS_MUESTRA; // día de la próxima muestra
-  let siguiente = Math.ceil((desde * A) / DIAS_MUESTRA) * DIAS_MUESTRA; // y de la próxima cohorte
+  let siguiente = Math.max(1, Math.ceil((desde * A) / DIAS_MUESTRA)) * DIAS_MUESTRA; // y de la próxima cohorte
   while (proxima <= anios * A) {
     const dia = proxima;
     avanzar(m, dia * D - m.t);
@@ -174,7 +182,7 @@ function simular({ parametros, semilla, anios, desde, serie }) {
 
 if (isMainThread) {
   const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
-    semillas: [1, 2, 3, 4, 5, 6, 7, 8], anios: 40, desde: 20, hilos: 6, serie: 'prueba', salida: '/tmp/eco-cola/exp25-crudos',
+    semillas: [1, 2, 3, 4, 5, 6, 7, 8], anios: 40, desde: 0, hilos: 6, serie: 'prueba', salida: '/tmp/eco-cola/exp25-crudos',
   });
   mkdirSync(o.salida, { recursive: true });
   const pendientes = o.semillas.filter((s) => !existsSync(join(o.salida, `${o.serie}-${s}.json`)));

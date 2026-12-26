@@ -150,7 +150,9 @@ export function avanzar(mundo, nCiclos) {
   const frenoReserva = capProporcional ? p.costeReserva / (p.reservaReferencia * p.reservaReferencia) : 0;
   const dosTipos = hayCap && p.tiposAtaque === 'dos';
   const variosAtaques = mundo.ataques !== null; // varios tipos de ataque leídos del cromosoma
-  const azarEnAtaque = dosTipos || variosAtaques || p.combate === 'azar'; // el ataque gasta números al azar
+  // El ataque gasta números al azar.
+  const azarEnAtaque = dosTipos || variosAtaques || p.combate === 'azar'
+    || (mundo.uniones !== null && p.defensaUnida === 'si' && p.probDefensaUnida < 1);
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
   const conCromosoma = mundo.cromosoma !== null;
   // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).

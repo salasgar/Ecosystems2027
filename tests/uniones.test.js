@@ -182,11 +182,39 @@ test('defensa compartida, combate al azar: la probabilidad es la calculada', () 
   }
 });
 
+test('defensa compartida: con probDefensaUnida cada unido defiende solo a veces, y con 1 no se gasta azar', () => {
+  const m = pelea({ combate: 'determinista', probDefensaUnida: 0.3 }, 50, 20, [60, 60]);
+  let sinDefensa = 0;
+  for (let v = 0; v < 20000; v++) if (defensaDeUnidos(m, 0, 1, m.defensa, m.azar) === 0) sinDefensa++;
+  assert.ok(Math.abs(sinDefensa / 20000 - 0.49) < 0.015, `${sinDefensa / 20000}`);
+  for (const [q, d] of [[1, 60], [0, 0]]) {
+    const o = pelea({ combate: 'determinista', probDefensaUnida: q }, 50, 20, [60]);
+    const antes = Array.from(o.azar);
+    assert.equal(defensaDeUnidos(o, 0, 1, o.defensa, o.azar), d);
+    if (q === 1) assert.deepEqual(Array.from(o.azar), antes);
+  }
+});
+
+test('defensa compartida: con combate determinista y probDefensaUnida < 1 el azar gastado cuenta en el mundo', () => {
+  // Una presa que solo cae si no la defiende su unido, atacada en cada ciclo desde un mundo sin otro azar en el ataque.
+  let vivas = 0;
+  const veces = 3000;
+  for (let s = 1; s <= veces; s++) {
+    const m = pelea({ combate: 'determinista', probDefensaUnida: 0.5, frecuenciaAtaque: 1 }, 50, 20, [60], s);
+    const antes = m.cont.encuentros;
+    while (m.cont.encuentros === antes) avanzar(m, 1);
+    vivas += m.cont.defendidos;
+    if (s === 1) assert.deepEqual(comprobarInvariantes(m), []);
+  }
+  assert.ok(Math.abs(vivas / veces - 0.5) < 0.04, `${vivas / veces}`);
+});
+
 for (const [nombre, opciones] of [
   ['la base del experimento', {}],
   ['sin ancla y con crías lejos', { anclaUnida: 'no', radioCria: 3 }],
   ['cifras proporcionales', { capacidades: 'proporcionales', costeReserva: 0.04 }],
   ['dos tipos de ataque', { tiposAtaque: 'dos' }],
+  ['defensa a veces, combate determinista', { probDefensaUnida: 0.3, combate: 'determinista' }],
   ['con rumbo y herederos', { fraccionConRumbo: 0.4, fraccionHerederos: 0.4 }],
 ]) {
   test(`uniones: coherencia y balance de energía, ${nombre}`, () => {

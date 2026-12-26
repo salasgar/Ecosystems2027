@@ -11,7 +11,8 @@
 // número al azar y el motor hace lo mismo que antes, número a número. Con «si», la
 // unión por sí sola no da ni quita nada. Lo que hace va en dos opciones aparte:
 //   - `defensaUnida` = «si»: para comerse a un organismo hay que ganarle a él y a cada
-//     uno de los que están unidos a él (ver `defensaDeUnidos`).
+//     uno de los que están unidos a él (ver `defensaDeUnidos`). Con `probDefensaUnida`
+//     menor que 1, cada unido defiende solo con esa probabilidad en cada ataque.
 //   - `anclaUnida` = «si»: quien está unido a alguien no salta, y no paga el salto.
 //
 // Las uniones se guardan por casilla: `mascara[celda]` tiene encendido el bit k si su
@@ -108,7 +109,8 @@ export function moverUniones(mundo, hueco, u) {
  * con la misma regla que la presa: con combate al azar saca su propio número entre 0 y
  * su defensa (un número de `est`), y con cifras proporcionales a la reserva se
  * multiplica por ella. Se devuelve la mayor, no la suma: por muchos que sean, nunca pasa
- * de la defensa del mejor. `defensa` es el array de la defensa que toca (hay varias si
+ * de la defensa del mejor. Con `probDefensaUnida` < 1 se sortea antes si cada uno
+ * defiende (un número de `est` por unido); con 1 no se gasta. `defensa` es el array de la defensa que toca (hay varias si
  * hay varios tipos de ataque).
  */
 export function defensaDeUnidos(mundo, i, j, defensa, est) {
@@ -119,10 +121,12 @@ export function defensaDeUnidos(mundo, i, j, defensa, est) {
   if (b === 0) return mayor;
   const azar = p.combate === 'azar';
   const proporcional = p.capacidades === 'proporcionales';
+  const q = p.probDefensaUnida;
   for (let k = 0; k < 8; k++) {
     if (!(b & (1 << k))) continue;
     const u = mundo.rejilla[vecinaDe(mundo, celda, k)];
     if (u === i) continue;
+    if (q < 1 && !(entero32(est) < q * DOS32)) continue;
     let d = defensa[u];
     if (azar) d *= entero32(est) / DOS32;
     if (proporcional) d *= mundo.energia[u];
