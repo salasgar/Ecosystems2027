@@ -343,23 +343,36 @@ organismo ganaría energía sin cazar.
 
 **Varios tipos de ataque, cada uno con su defensa** (hallazgos sin revisar por Juan Luis). De 1 a
 4 tipos, con cromosomas de 150 y de 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas
-(con cuatro tipos quedan 5 y 4); medias de los años 50 a 100. Una sola tabla de código. *Arma*: un
-ataque que supera la defensa de al menos el 10 % de la población.
+(con cuatro tipos, las medias son de las 5 y 4 que no se extinguen); medias de los años 50 a 100.
+Una sola tabla de código. *Arma*: un ataque que supera la defensa de al menos el 10 % de la
+población. Los criterios, fijados en git antes de simular, cubren 8.26 y 8.27; 8.28, 8.29 y 8.30
+son lecturas hechas después de ver los datos.
 
-- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con
-  un tipo al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Todos siguen viviendo de la
-  luz. *En revisión: esas cifras son medias de los cocientes de cada muestra y están rebajadas,
-  como lo estaban las de la segunda parte. Con lo que hay guardado, una muestra de cada 20, solo
-  se puede estimar el cociente de los totales: del 6-7 % con un tipo a cerca del 46 % con cuatro y
-  150 letras, y del 36 % con 300. Para tener la cifra buena hay que repetir las series guardando
-  los totales; no está previsto.*
-- **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con armas distintas
-  en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio pedía más de la mitad.
-- **8.28. Se llevan todas las defensas, pero flojas.** Con cuatro tipos, del 71 % al 84 % tienen el código de
-  las cuatro, pero su nivel medio baja de 11 a 5 y 6 sobre 14.
-- **8.29. No es solo por falta de sitio.** Con 300 letras cabe todo y las defensas también se aflojan.
-- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18: 1 de las
-  10 simulaciones con cuatro tipos que superan el arranque. Un solo caso no da una frecuencia.
+- **8.26. Cada tipo de ataque añade depredación.** Con cuatro tipos, los comidos por día se
+  multiplican por 15 con 150 letras y por 7 con 300, y las demás muertes no cambian. La parte de
+  las muertes que son por depredación pasa del 6-7 % a cerca del 46 % y del 36 % (todo ello,
+  estimado con una muestra de cada 20). Casi todos, el 99 %, siguen viviendo de la luz. *En
+  revisión: esos porcentajes son una estimación. Los publicados al principio, del 5-6 % al
+  31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de cada muestra y estaban rebajados. Falta
+  la cifra con todas las muestras: repetir las series de 1 y 4 tipos con `--cadaCsv 1`, pendiente
+  de encolar en `comprobaciones-8`.*
+- **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con
+  armas distintas en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio
+  pedía más de la mitad, y ninguna simulación pasa del 32 %. Con 300 letras, además, no se ven más
+  armamentos que en el control sin ataques. Lo que sí conviven son los códigos: de 9 a 10 tipos
+  efectivos, frente a 2 o 3 en el control, casi todos la misma planta con distintos ataques y
+  defensas.
+- **8.28. Se reparten la defensa.** Con cuatro tipos, el 71 % (150 letras) y el 84 % (300) tienen
+  el código de las cuatro. En total llevan el doble de defensa que con un tipo (de 11 a 21 y a
+  24), pero cada una se queda en la mitad: de 11 a 5 y a 6 sobre 14.
+- **8.29. La falta de sitio no lo explica todo.** Con 300 letras caben enteras todas las
+  capacidades, y aun así cada defensa baja de 10,5 a 6,1 y la reproducción de 12,8 a 10,1. No se
+  sabe por qué: puede ser la mutación, que cuesta más de compensar con más genes, o que cada
+  defensa sirve contra menos ataques.
+- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18: con
+  cuatro tipos y 150 letras, un tablero que llevaba diez años lleno se vacía en cuatro. Es un caso
+  entre 22 simulaciones con cuatro tipos (con las dos reglas de uso), sin contar dos que no
+  llegaron a arrancar. Un solo caso no da una frecuencia.
 
 ## Experimento 17: rutas metabólicas al azar
 
