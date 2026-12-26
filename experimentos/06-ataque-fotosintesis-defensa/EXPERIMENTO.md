@@ -263,7 +263,8 @@ Contabilidad añadida en `mundo.cont`: `peleasTipo2` (ataques resueltos con el t
 ## Cómo repetirlo
 
 **En la app:** selector «Experimento» → «6 · Ataque, fotosíntesis y defensa». El mapa pasa al
-modo de color RGB (rojo = ataque, verde = fotosíntesis, azul = defensa) y la pestaña
+modo de color RGB (rojo = ataque, verde = fotosíntesis, azul = defensa, salvo que se elijan
+otras capacidades junto al triángulo de la leyenda) y la pestaña
 «Capacidades» enseña las medias, las muertes por causa y el triángulo de la población.
 
 **Sin interfaz**, con `herramientas/capacidades.mjs`. El `parametros.json` de esta carpeta es la

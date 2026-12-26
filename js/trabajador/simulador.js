@@ -200,11 +200,11 @@ const ACCIONES = {
     postMessage({ tipo: 'parametros', parametros: { ...mundo.p }, avisos: avisos(mundo.p), ...resultado });
   },
 
-  fotograma({ modo, bufer }) {
+  fotograma({ modo, bufer, colores }) {
     if (!mundo) return;
     const casillas = mundo.n * mundo.m;
     const salida = bufer && bufer.length === casillas ? bufer : new Float32Array(casillas);
-    campoConRgb(mundo, modo, salida);
+    campoConRgb(mundo, modo, salida, colores);
     // La luz del día en curso puede no estar calculada si aún no se ha avanzado
     // (mundo recién creado o cambio de parámetros). Recalcularla no altera nada.
     const dia = Math.floor(mundo.t / mundo.p.ciclosPorDia);
