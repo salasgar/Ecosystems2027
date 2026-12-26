@@ -391,6 +391,23 @@ y quién las tomó, está en la
 - **Sondeo único.** En la reproducción se prueba una sola casilla por ciclo. En una zona
   medio llena, la tasa de nacimientos es proporcional a la fracción de casillas libres.
 
+## Reproducción sexual y ambiente que cambia (experimento 23)
+
+Dos opciones del cromosoma circular, apagadas por defecto. El porqué está en la
+[ficha del experimento 23](experimentos/23-sexo-en-el-cromosoma/EXPERIMENTO.md). En resumen:
+
+- **`sexo`.** Al criar, con la energía y la casilla ya aseguradas, un organismo puede cruzarse con otro: siempre
+  (`siempre`) o con probabilidad nivel/14 de una capacidad más del cromosoma (`gen`). La pareja es un organismo
+  vivo al azar del cuadrado de radio `radioPareja`; sin nadie, o con un cromosoma de otra longitud, la cría es
+  asexual y no paga. Con `gen` y `parejaSexo = dispuesta`, la pareja acepta con la probabilidad que le dé su nivel.
+- **Recombinación.** Se sortean dos cortes distintos: la cría lleva de la pareja el arco que va del primero al
+  segundo (de 1 a L − 1 letras, todas igual de probables) y del progenitor el resto. Después muta.
+- **`costeSexo`.** Lo paga el progenitor por cada cría sexual y va a la partida `reproduccion`. Si no le llega, no
+  cría en ese ciclo. Con el sexo encendido hay dos contadores más: `nacimientosSexuales` y `gastoSexo`.
+- **`aniosAmbiente` y `letrasAmbiente`.** Cada tantos años cambian esas letras de la secuencia de nivel de cada
+  capacidad útil encendida (ni la capacidad sin efecto, ni la del sexo, ni la movilidad), y se releen todos los
+  cromosomas. El sorteo depende de la semilla y del número del cambio, y no gasta azar de la simulación.
+
 ## Contabilidad de energía
 
 `mundo.cont` acumula cada partida. Siempre se cumple:

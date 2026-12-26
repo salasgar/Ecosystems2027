@@ -998,6 +998,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     gastoFijo: mundo.gastoFijo[i],
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
+    ...(mundo.probSexo !== null ? { sexo: 100 * mundo.probSexo[i] } : {}), // como `cria`, de 0 a 100
     // Con varios tipos de ataque leídos del cromosoma: las cifras de cada tipo, por orden.
     ...(mundo.ataques !== null ? { ataques: mundo.ataques.map((a) => a[i]), defensas: mundo.defensas.map((d) => d[i]) } : {}),
     // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.

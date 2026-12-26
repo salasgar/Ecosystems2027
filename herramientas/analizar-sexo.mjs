@@ -1,0 +1,182 @@
+// Análisis del experimento 23 con las medidas y los criterios fijados en su ficha. Lee los JSON
+// que deja sexo-cromosoma.mjs (uno por serie y semilla) y escribe el informe y los datos que
+// usan las gráficas. No simula nada.
+//
+//   node herramientas/analizar-sexo.mjs [--crudos /tmp/eco-cola/exp23-crudos] [--salida CARPETA/resultados]
+//
+// Escribe en la salida: resumen.txt (también por pantalla), resumen.json y series.csv.gz.
+
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { leerArgumentos, numeroCsv } from './argumentos.mjs';
+
+const TRAMOS = ['0-5 %', '5-10 %', '10-20 %', '20-30 %', '30-50 %', '>50 %'];
+const { opciones: o } = leerArgumentos(process.argv.slice(2), {
+  crudos: '/tmp/eco-cola/exp23-crudos', salida: fileURLToPath(new URL('../experimentos/23-sexo-en-el-cromosoma/resultados', import.meta.url)),
+});
+
+const series = new Map(); // serie → Map(semilla → datos)
+for (const f of readdirSync(o.crudos).filter((x) => x.endsWith('.json'))) {
+  const d = JSON.parse(readFileSync(join(o.crudos, f), 'utf8'));
+  if (!series.has(d.serie)) series.set(d.serie, new Map());
+  series.get(d.serie).set(d.semilla, d);
+}
+
+const buenos = (v) => v.filter(Number.isFinite);
+const media = (v) => { const w = buenos(v); return w.length ? w.reduce((a, b) => a + b, 0) / w.length : NaN; };
+const error = (v) => { const w = buenos(v); const m = media(w); return w.length > 1 ? Math.sqrt(w.reduce((a, b) => a + (b - m) ** 2, 0) / (w.length - 1) / w.length) : NaN; };
+const mediana = (v) => { const w = buenos(v).sort((a, b) => a - b); return w.length ? (w[(w.length - 1) >> 1] + w[w.length >> 1]) / 2 : NaN; };
+const f = (v, n = 3) => (Number.isFinite(v) ? (Math.abs(v) < 1e-3 ? 0 : Number(v.toPrecision(n))).toString().replace('.', ',') : '—');
+const mas = (v, n) => `${f(media(v), n)} ± ${f(error(v), 2)}`;
+const semillas = [...new Set([...series.values()].flatMap((s) => [...s.keys()]))].sort((a, b) => a - b);
+/** Un valor por semilla (NaN si falta), en el orden de `semillas`. */
+const de = (serie, g) => semillas.map((s) => { const d = series.get(serie)?.get(s); const v = d ? g(d) : NaN; return v ?? NaN; });
+const enDia = (d, dia) => d.muestras.reduce((a, b) => (Math.abs(b.dia - dia) < Math.abs(a.dia - dia) ? b : a));
+const entre = (d, a, b, g) => media(d.muestras.filter((m) => m.dia > a * 356 && m.dia <= b * 356 && m.N > 0).map(g));
+
+/** Diferencia por parejas y si cumple el criterio: más de 2 errores típicos y el mismo signo en 3 de cada 4. */
+function comparar(a, b) {
+  const d = a.map((x, k) => x - b[k]);
+  const w = buenos(d);
+  const m = media(w), e = error(w);
+  const pos = w.filter((x) => x > 0).length, neg = w.filter((x) => x < 0).length;
+  const hacen = Math.ceil(0.75 * w.length);
+  const signo = w.length > 2 && m > 2 * e && pos >= hacen ? 1 : w.length > 2 && m < -2 * e && neg >= hacen ? -1 : 0;
+  return { media: m, error: e, positivas: pos, negativas: neg, n: w.length, signo };
+}
+const dif = (c, n = 3) => `${c.media > 0 ? '+' : ''}${f(c.media, n)} ± ${f(c.error, 2)} (${c.positivas} de ${c.n} positivas, ${c.negativas} negativas)`;
+
+const lineas = [];
+const di = (t = '') => lineas.push(t);
+const json = { semillas, competencia: {}, curvas: {}, niveles: {}, cruces: {}, contacto: {} };
+
+di('# Experimento 23: reproducción sexual en el cromosoma');
+di(`# Series: ${[...series].map(([k, v]) => `${k} (${v.size})`).sort().join(', ')}`);
+const extintas = [...series].flatMap(([k, v]) => [...v.values()].filter((d) => d.extincion).map((d) => `${k}-${d.semilla} (día ${d.extincion})`));
+di(`# Extinciones: ${extintas.length ? extintas.join(', ') : 'ninguna'}`);
+
+// --- 1 y 2. Competencia.
+di('\n## 1 y 2. Competencia: parte del sexo (código del sexo / código del sexo o del que no hace nada, en la ventana)');
+di('serie | al año | a los 2 | a los 4 | a los 8 | a los 4, menos la nula | veredicto | nivel del gen a los 4 | crías sexuales, años 3-4 | F+R a los 8');
+const parte = (d, anio) => { const m = enDia(d, anio * 356); return m.vS + m.vN > 0 ? m.vS / (m.vS + m.vN) : NaN; };
+const PALABRA = { 1: 'se selecciona', 0: 'no se distingue', '-1': 'se pierde' };
+for (const amb of ['estable', 'cambia', 'rapido']) {
+  for (const cual of ['nulo', 'cualquiera-0', 'dispuesta-0', 'dispuesta-10', 'dispuesta-25', 'dispuesta-50']) {
+    const s = `comp-${amb}-${cual}`;
+    if (!series.has(s)) continue;
+    const c = comparar(de(s, (d) => parte(d, 4)), de(`comp-${amb}-nulo`, (d) => parte(d, 4)));
+    const sexuales = de(s, (d) => { const a = enDia(d, 712), b = enDia(d, 1424); return (b.sexuales - a.sexuales) / (b.nacimientos - a.nacimientos); });
+    json.competencia[s] = { parte4: de(s, (d) => parte(d, 4)), ...c };
+    di([s, ...[1, 2, 4, 8].map((a) => mas(de(s, (d) => parte(d, a)))), cual === 'nulo' ? '—' : dif(c), cual === 'nulo' ? '—' : PALABRA[c.signo],
+      mas(de(s, (d) => enDia(d, 1424).sexo)), mas(sexuales, 2), mas(de(s, (d) => { const m = enDia(d, 8 * 356); return m.F + m.R; }))].join(' | '));
+  }
+}
+di('\nAmbiente que cambia menos estable, con el mismo coste (parte del sexo a los 4 años, cada una menos su nula):');
+for (const amb of ['cambia', 'rapido']) for (const cual of ['cualquiera-0', 'dispuesta-0', 'dispuesta-10', 'dispuesta-25', 'dispuesta-50']) {
+  if (!series.has(`comp-${amb}-${cual}`)) continue;
+  const neta = (a) => { const x = de(`comp-${a}-${cual}`, (d) => parte(d, 4)), y = de(`comp-${a}-nulo`, (d) => parte(d, 4)); return x.map((v, k) => v - y[k]); };
+  const c = comparar(neta(amb), neta('estable'));
+  di(`${amb} ${cual}: ${dif(c)}${Math.abs(c.media) > 2 * c.error ? ' · depende' : ''}`);
+}
+
+// --- Desde cero.
+di('\n## El gen del sexo desde cero (años 10 a 20): nivel del sexo menos nivel de la capacidad sin efecto');
+for (const s of ['cero-cualquiera', 'cero-dispuesta']) if (series.has(s)) {
+  const S = de(s, (d) => entre(d, 10, 20, (m) => m.sexo)), n = de(s, (d) => entre(d, 10, 20, (m) => m.nada));
+  di(`${s}: sexo ${mas(S)} · sin efecto ${mas(n)} · diferencia ${dif(comparar(S, n))} · lo tienen ${mas(de(s, (d) => entre(d, 10, 20, (m) => m.conS)))} frente a ${mas(de(s, (d) => entre(d, 10, 20, (m) => m.conN)))}`);
+}
+
+// --- 3. Adaptación.
+di('\n## 3. ¿Acelera la adaptación?');
+const suma = (m) => m.F + m.R;
+const llega = (nivel) => (d) => { const m = d.muestras.find((x) => !x.arranque && x.N > 0 && suma(x) >= nivel); return m ? m.dia / 356 : 40; };
+const enPareja = (nombre, a, b, g, n) => { const x = de(a, g), y = de(b, g); if (!buenos(x).length || !buenos(y).length) return; const c = comparar(x, y); di(`${nombre}: con sexo ${mas(x, n)} (mediana ${f(mediana(x))}) · sin sexo ${mas(y, n)} (mediana ${f(mediana(y))}) · diferencia ${dif(c)}${c.signo ? ' · CUMPLE EL CRITERIO' : ''}`); };
+if (series.has('origen-siempre')) {
+  di('Desde cero, ambiente estable:');
+  enPareja('día en que acaba el arranque', 'origen-siempre', 'origen-no', (d) => d.finArranque);
+  for (const nivel of [10, 15, 20]) enPareja(`año en que F+R llega a ${nivel} (40 si no llega)`, 'origen-siempre', 'origen-no', llega(nivel));
+  enPareja('F+R, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, suma));
+  enPareja('fotosíntesis, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, (m) => m.F));
+  enPareja('reproducción, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, (m) => m.R));
+  enPareja('distancia genética, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, (m) => m.distancia));
+}
+/** Días que tarda F+R en volver al valor que tenía justo antes de cada cambio de ambiente (el periodo, si no vuelve). */
+const recuperar = (d) => {
+  const P = d.parametros.aniosAmbiente * 356;
+  const v = [];
+  for (let c = P; c + P <= d.anios * 356 + 1; c += P) {
+    const antes = d.muestras.filter((m) => m.dia <= c).at(-1);
+    const despues = d.muestras.find((m) => m.dia > c + 20 && m.dia <= c + P && suma(m) >= suma(antes));
+    v.push(despues ? despues.dia - c : P);
+  }
+  return media(v);
+};
+for (const [amb, desde, hasta] of [['estable', 0, 10], ['cambia', 5, 20], ['rapido', 2, 10]]) if (series.has(`sigue-${amb}-siempre`)) {
+  const [a, b] = [`sigue-${amb}-siempre`, `sigue-${amb}-no`];
+  di(`Desde la población adaptada, ambiente ${amb}, años ${desde} a ${hasta}:`);
+  enPareja('F+R', a, b, (d) => entre(d, desde, hasta, suma));
+  enPareja('fotosíntesis', a, b, (d) => entre(d, desde, hasta, (m) => m.F));
+  enPareja('reproducción', a, b, (d) => entre(d, desde, hasta, (m) => m.R));
+  enPareja('organismos', a, b, (d) => entre(d, desde, hasta, (m) => m.N), 4);
+  enPareja('distancia genética', a, b, (d) => entre(d, desde, hasta, (m) => m.distancia));
+  if (amb !== 'estable') enPareja('días en recuperarse de un cambio', a, b, recuperar);
+}
+
+// --- 4. Cruces y contacto.
+di('\n## 4. Cruces entre progenitores viables, antes de mutar (después del arranque; todas las semillas juntas)');
+di('serie | genes | distancia entre los progenitores | cruces | inviables | peores que los dos | mejores que los dos');
+const pct = (a, n) => (n ? `${f((100 * a) / n, 3)} %` : '—');
+for (const s of ['origen-siempre', 'sigue-cambia-siempre', 'contacto-mismos', 'contacto-girado']) if (series.has(s)) {
+  json.cruces[s] = {};
+  for (const g of ['mismos', 'distintos']) {
+    const filas = TRAMOS.map((_, q) => {
+      const t = { n: 0, inviables: 0, peores: 0, mejores: 0 };
+      for (const d of series.get(s).values()) for (const k of Object.keys(t)) t[k] += d.cruces.despues[g][q][k];
+      return t;
+    });
+    json.cruces[s][g] = filas;
+    const todo = filas.reduce((a, b) => ({ n: a.n + b.n, inviables: a.inviables + b.inviables, peores: a.peores + b.peores, mejores: a.mejores + b.mejores }));
+    [...filas, todo].forEach((t, q) => { if (t.n) di([s, g === 'mismos' ? 'en los mismos sitios' : 'en otros sitios', TRAMOS[q] ?? 'todas', t.n, pct(t.inviables, t.n), pct(t.peores, t.n), pct(t.mejores, t.n)].join(' | ')); });
+  }
+}
+if (series.has('contacto-girado')) {
+  di('\nContacto de dos mitades: flujo (la ventana viene de un lado y la línea de progenitores, del otro)');
+  di('serie | flujo al año | a los 2 | a los 4 | a los 8 | línea del este a los 8, de mínimo a máximo | organismos a los 8');
+  const flujo = (d, a) => { const m = enDia(d, a * 356); return m.marcados > 0 ? m.cambiados / m.marcados : NaN; };
+  for (const s of ['contacto-mismos', 'contacto-girado', 'contacto-girado-sin-sexo']) if (series.has(s)) {
+    const este = buenos(de(s, (d) => enDia(d, 8 * 356).este));
+    di([s, ...[1, 2, 4, 8].map((a) => mas(de(s, (d) => flujo(d, a)))), `${f(Math.min(...este), 2)} a ${f(Math.max(...este), 2)}`, mas(de(s, (d) => enDia(d, 8 * 356).N), 4)].join(' | '));
+    json.contacto[s] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((a) => de(s, (d) => flujo(d, a)));
+  }
+  const a = de('contacto-girado', (d) => flujo(d, 8)), b = de('contacto-mismos', (d) => flujo(d, 8));
+  di(`Cociente de las medias a los 8 años: ${f(media(a) / media(b))} (hay barrera si es menor que 0,5) · diferencia ${dif(comparar(a, b))}`);
+}
+
+// --- Datos para las gráficas: la media de las semillas, muestra a muestra.
+const CAMPOS = { parte: (m) => (m.vS + m.vN > 0 ? m.vS / (m.vS + m.vN) : NaN), suma, F: (m) => m.F, R: (m) => m.R, sexo: (m) => m.sexo };
+for (const [s, porSemilla] of series) {
+  const largo = Math.max(...[...porSemilla.values()].map((d) => d.muestras.length));
+  const c = { anio: [] };
+  for (const k of Object.keys(CAMPOS)) c[k] = [];
+  const cada = Math.max(1, Math.round(largo / 160));
+  for (let q = 0; q < largo; q += cada) {
+    const ms = [...porSemilla.values()].map((d) => d.muestras[q]).filter((m) => m && m.N > 0);
+    if (!ms.length) continue;
+    c.anio.push(Number((ms[0].dia / 356).toFixed(3)));
+    for (const [k, g] of Object.entries(CAMPOS)) { const v = media(ms.map(g)); c[k].push(Number.isFinite(v) ? Number(v.toPrecision(4)) : null); }
+  }
+  json.curvas[s] = c;
+}
+
+mkdirSync(o.salida, { recursive: true });
+writeFileSync(join(o.salida, 'resumen.txt'), `${lineas.join('\n')}\n`);
+writeFileSync(join(o.salida, 'resumen.json'), `${JSON.stringify(json, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v))}\n`);
+const COLS = ['N', 'F', 'R', 'nada', 'sexo', 'conS', 'conN', 'vS', 'vN', 'distancia', 'nacimientos', 'sexuales', 'hambre', 'azar', 'este', 'cambiados', 'marcados', 'arranque'];
+const csv = [['serie', 'semilla', 'dia', ...COLS].join(';')];
+for (const s of [...series.keys()].sort()) for (const [semilla, d] of [...series.get(s)].sort((a, b) => a[0] - b[0])) {
+  d.muestras.forEach((m, q) => { if (q % 5 === 0 || q === d.muestras.length - 1) csv.push([s, semilla, m.dia, ...COLS.map((c) => numeroCsv(m[c] ?? NaN))].join(';')); });
+}
+writeFileSync(join(o.salida, 'series.csv.gz'), gzipSync(`${csv.join('\n')}\n`, { level: 9 }));
+console.log(lineas.join('\n'));

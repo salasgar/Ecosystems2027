@@ -405,6 +405,7 @@ export function detalleCapacidades(datos, enMundo) {
       texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
     }
     if (enMundo.reproduccionCromosoma === 'si' && datos.cria !== undefined) texto += ` · nivel de reproducción ${nivel(datos.cria)}`;
+    if (datos.sexo !== undefined) texto += ` · nivel de sexo ${nivel(datos.sexo)}`; // experimento 23
     // Sustancias repartidas por el tablero (tercera parte): resistencias y absorciones.
     if (datos.resistencia1 !== undefined) {
       texto += ` · resistencia al tóxico 1: ${datos.resistencia1}`;
