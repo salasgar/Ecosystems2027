@@ -351,6 +351,48 @@ al principio no sirve de nada. Una solución propuesta es que aporte desde el pr
 [doi](https://doi.org/10.1073/pnas.0707158104)), que es lo que hace `suma`. Era lo esperable; lo que añade el experimento es el control. (La cita viene de la bibliografía
 que preparó otro agente ese mismo día; no se ha leído el artículo entero.)
 
+## Ampliación: 100 años a 12 letras y con la tabla 2
+
+*Escrito el 2026-12-26 después de ver los resultados de arriba y antes de encolar estas corridas.* Son las dos preguntas que quedaron
+abiertas. Las dos salen de mirar los datos, así que se contestan con semillas nuevas o, si se repiten las de antes, se dice.
+
+| Bloque | Qué | Semillas |
+|---|---|---|
+| `amp-tabla-2-a` y `-b` | tabla 2, 10 letras, solo el pegado, regla `mejor`, 100 años | 21 a 44, todas nuevas |
+| `amp-d12-a` y `-b` | tabla de la nota, 12 letras, pegado y libre, `mejor` y `suma`, 100 años | 1 a 6, repetidas desde cero, y 7 a 12, nuevas |
+
+Las semillas 1 a 6 se repiten desde el año 0 porque no se guardó el estado; los 40 primeros años tienen que salir idénticos, y se
+comprueba. «Salir» es lo mismo que arriba, pero con la reproducción mínima fija en 11,6: el libre ha tenido 13,6 en todas las corridas, y así no hace falta
+simularlo con la tabla 2.
+
+**¿Se sale más con la tabla 2 que con la de la nota?** Con la de la nota hubo 0 salidas en 1 400 años de linaje. Se comparan las tasas con una prueba exacta
+(si fueran iguales, las salidas se repartirían según los años de linaje de cada una), de dos lados. Las cuatro semillas de antes no cuentan.
+
+- **Distinta:** p < 0,05. Con 24 linajes hacen falta unas 8 salidas.
+- **Sin diferencia apreciable:** el intervalo del 95 % de la tasa queda entero por debajo del 0,5 % por año, menos del doble de la cota de la nota (0,26 %, de dos
+  lados). Son unas 4 salidas o menos.
+- **No concluyente:** lo demás, de 5 a 7 salidas más o menos.
+- De apoyo, porque salir lleva tiempo y la mitad de los linajes de la nota solo tuvieron 40 años: la misma comparación solo con los de 100 años (0 de 10).
+
+**¿Acaban saliendo los de 12 letras con `suma`?** Con 12 semillas, y con la regla `mejor` como control.
+
+- **Sí, la suma abre la salida también a 12 letras:** salen más que con `mejor` (Fisher de un lado, p < 0,05) y el intervalo del 95 % de la parte que sale queda por
+  encima de la mitad. Hacen falta 10 de 12.
+- **Ayuda, pero no se sabe si sale la mayoría:** se cumple lo primero y no lo segundo (de 4 a 9, si con `mejor` no sale ninguno).
+- **No sale la mayoría en 100 años:** no se cumple lo primero y el intervalo queda por debajo de la mitad (2 o menos).
+- **No concluyente:** lo demás.
+- De apoyo: cuántas de las cinco que subían a los 40 años han salido, y si el hueco con `mejor` deja de crecer (cambio de la tercera cuarta parte a la última
+  de menos de 0,3 niveles, con dos errores típicos a cada lado).
+
+**Predicciones de Claude:** con la tabla 2 salen entre 10 y 18 de 24 y la tasa es distinta; con `suma` a 12 letras salen al menos 10 de 12, y las cinco que
+subían, todas; con `mejor` a 12 letras no sale ninguna y el hueco acaba en unos 2,5 niveles, casi parado.
+
+**Lo que no cabe.** Alargar la tabla 1, cuyo hueco también seguía creciendo, pide unos 20 minutos más y se deja.
+
+Se lanza con `bash experimentos/18-callejones/ampliacion.sh 6`: unos 115 minutos con 6 hilos (a razón de 9,5 por cada ronda de seis simulaciones de 100
+años, según el bloque `largo`). Para antes de un bloque que no quepa en 140 minutos y rehace el informe (`resultados/ampliacion.txt`) después de cada uno. Si falta
+algún bloque, el veredicto sale marcado como provisional.
+
 ## Hallazgos
 
 - **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de 7,5 y la libre
