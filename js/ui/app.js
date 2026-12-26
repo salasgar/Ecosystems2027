@@ -5,7 +5,8 @@ import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } f
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
-import { construirFormulario, rellenarFormulario, marcarPendientes, abrirGrupo } from './controles.js';
+import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
+import { clavesVisibles, colorConSentido, conLoVivido } from './visibles.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
@@ -44,6 +45,7 @@ function guardar(clave, valor) {
 
 let parametros = validar(leer('parametros', porDefecto())); // lo que muestra el panel
 let enMundo = null;        // parámetros del mundo en marcha
+let vivido = null;         // los mismos, con la mayor mutación que ha tenido (ver conLoVivido)
 let enMarcha = false;
 let extinguida = false;
 let modoColor = leer('color', 'vel');
@@ -90,6 +92,7 @@ trabajador.onmessage = ({ data }) => {
   switch (data.tipo) {
     case 'creado':
       enMundo = data.parametros;
+      vivido = conLoVivido(enMundo);
       semillaEnMundo = data.semilla;
       tocadoEnMarcha = false;
       if (data.restaurada) {
@@ -101,6 +104,7 @@ trabajador.onmessage = ({ data }) => {
       mapa.configurar(data.columnas, data.filas);
       mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
       leyendaSustancias(enMundo);
+      revisarColor();
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);
@@ -111,6 +115,7 @@ trabajador.onmessage = ({ data }) => {
       break;
     case 'parametros':
       enMundo = data.parametros;
+      vivido = conLoVivido(enMundo, vivido);
       actualizarPanel();
       mapaSucio = true;
       break;
@@ -265,6 +270,15 @@ function pintarMapa() {
   // Sin día ni noche: con luz uniforme no hay noche, y además puede quitarlo quien se marea con el paso de la franja.
   const semiancho = enMundo.modoLuz === 'uniforme' || $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
   mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
+}
+
+/** Si el color elegido no enseña nada en el mundo que se acaba de crear, pone otro que sí. */
+function revisarColor() {
+  if (colorConSentido(modoColor, vivido)) return;
+  modoColor = ['vel', 'rutas'].find((modo) => colorConSentido(modo, vivido)) ?? 'llenado';
+  $('s-color').value = modoColor;
+  guardar('color', modoColor);
+  mapaSucio = true;
 }
 
 function actualizarLeyenda() {
@@ -607,15 +621,12 @@ setInterval(() => {
 // ---------------------------------------------------------------- Panel
 
 function actualizarPanel() {
-  // Los colores de los testigos que solo existen con uno por gen, solo entonces.
-  const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
-  for (const op of $('s-color').querySelectorAll('[data-testigos="cinco"]')) op.hidden = !cinco;
-  const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
-  for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-rutas="si"]')) op.hidden = enMundo?.rutas !== 'si';
-  for (const op of $('s-color').querySelectorAll('[data-longitud="si"]')) op.hidden = !conLongitud(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
+  // Solo lo que hace algo con lo que hay puesto: los parámetros y los colores del mapa.
+  mostrarParametros($('formulario'), clavesVisibles(parametros, vivido));
+  for (const op of $('s-color').options) {
+    op.hidden = !colorConSentido(op.value, vivido ?? parametros);
+    op.disabled = op.hidden; // Safari no esconde las opciones: al menos, que no se puedan elegir
+  }
   const lista = $('avisos');
   const textos = avisos(parametros);
   if (avisoImportacion) textos.unshift(avisoImportacion);
@@ -1043,15 +1054,7 @@ $('s-ritmo').value = leer('ritmo', '0');
 $('s-color').value = modoColor in ESCALAS ? modoColor : 'vel';
 modoColor = $('s-color').value;
 construirFormulario($('formulario'), parametros, alCambiarParametro);
-if (parametros.rutas === 'si') {
-  abrirGrupo($('formulario'), 'rutas');
-  // Si nadie se mueve, el mapa por velocidad sale de un solo color: se enseñan las rutas.
-  if (modoColor === 'vel' && parametros.velocidadInicialMax === 0 && parametros.sigmaVelocidad === 0) {
-    modoColor = 'rutas';
-    $('s-color').value = modoColor;
-    guardar('color', modoColor);
-  }
-}
+if (parametros.rutas === 'si') abrirGrupo($('formulario'), 'rutas');
 
 // La ficha recordada puede haber cambiado en el repositorio: se vuelve a leer.
 if (experimento && !(experimento.carpeta in NOMBRES_EXPERIMENTOS && experimento.parametros)) experimento = null;

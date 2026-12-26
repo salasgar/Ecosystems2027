@@ -494,6 +494,8 @@ summary:focus-visible {
 
 .campo.ancho { grid-template-columns: minmax(0, 1fr); }
 
+.campo[hidden] { display: none; }
+
 .campo .pendiente {
   grid-column: 1 / -1;
   font-size: 0.75rem;

@@ -20,7 +20,7 @@ const rgb = (c) => [(c >> 16) & 255, (c >> 8) & 255, c & 255];
 test('el Worker, las escalas y el selector ofrecen los mismos modos', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.deepEqual(Object.keys(ESCALAS_RUTAS), MODOS_RUTAS);
-  for (const modo of MODOS_RUTAS) assert.ok(html.includes(`<option value="${modo}" data-rutas="si">`), modo);
+  for (const modo of MODOS_RUTAS) assert.ok(html.includes(`<option value="${modo}">`), modo);
 });
 
 test('el color es un entero que cabe en un Float32 y no se confunde con las casillas vacías', () => {
