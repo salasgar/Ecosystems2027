@@ -151,7 +151,7 @@ test('genealogia-cromosoma no acepta una longitud que cambia: guardaría los cro
   await assert.rejects(salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA, 'mutacionLongitud=0.001', 'longitudMaxima=200'])), /longitud/);
 });
 
-test('linajes: dos cazadores sin antepasado y de fundadores distintos son dos linajes', { todo: 'auditoría 11: los que no tienen antepasado se juntan en un linaje' }, async () => {
+test('linajes: dos cazadores sin antepasado y de fundadores distintos son dos linajes', async () => {
   const cazador = (fundador) => ({ ...org(0, 3, 0), fundador });
   const d = await analiza(escribir('sembrados', [[org(14, 0, 0)], [cazador(1), cazador(2)]]));
   assert.equal(d.linajes.total, 2);

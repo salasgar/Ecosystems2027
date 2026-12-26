@@ -15,6 +15,7 @@
 //                    (fotosíntesis, ataque, defensa, movilidad, reproducción, sin efecto)
 //   celdas.bin       por muestra: Int32 × N, la casilla de cada organismo
 //   cromosomas.bin   por muestra: Uint8 × N·L, las letras
+//   fundadores.bin   por muestra: Int32 × N, el organismo sorteado del que desciende cada uno
 
 import { openSync, writeSync, closeSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -60,7 +61,7 @@ mundo.alMorir = (j, t, a, b, comido, i, gana) => {
   caza.defensa[k][Math.floor(mundo.defensa[j] / CIFRA_POR_NIVEL + 1e-9)]++;
 };
 
-const archivos = Object.fromEntries(['genealogia', 'niveles', 'celdas', 'cromosomas'].map((n) => [n, openSync(join(salida, `${n}.bin`), 'w')]));
+const archivos = Object.fromEntries(['genealogia', 'niveles', 'celdas', 'cromosomas', 'fundadores'].map((n) => [n, openSync(join(salida, `${n}.bin`), 'w')]));
 const escribir = (nombre, v) => {
   const b = Buffer.from(v.buffer, v.byteOffset, v.byteLength);
   for (let k = 0; k < b.length;) k += writeSync(archivos[nombre], b, k);
@@ -77,6 +78,7 @@ function guardar(dia) {
   escribir('niveles', niveles);
   escribir('celdas', mundo.celda.slice(0, N));
   escribir('cromosomas', mundo.cromosoma.slice(0, N * p.longitudCromosoma));
+  escribir('fundadores', mundo.fundador.slice(0, N));
   for (let i = 0; i < N; i++) mundo.rastro[i] = i;
   muestras.push({ dia, N, arranque: mundo.arranque.activo, ...mundo.cont, caza: structuredClone(caza) });
 }
@@ -89,7 +91,7 @@ for (let dia = 0; dia < dias && (mundo.N > 0 || mundo.arranque.activo);) {
   avanzar(mundo, paso * p.ciclosPorDia);
   dia += paso;
   guardar(dia);
-  writeFileSync(join(salida, 'indice.json'), JSON.stringify({ semilla, anios, muestra, caps: CAPS, escalaNiveles: ESCALA_NIVELES, parametros: p, muestras }));
+  writeFileSync(join(salida, 'indice.json'), JSON.stringify({ semilla, anios, muestra, caps: CAPS, escalaNiveles: ESCALA_NIVELES, fundadores: true, parametros: p, muestras }));
   process.stderr.write(`año ${(dia / p.diasPorAnio).toFixed(2)} · ${mundo.N} organismos · ${Math.round((Date.now() - t0) / 1000)} s\n`);
 }
 for (const f of Object.values(archivos)) closeSync(f);

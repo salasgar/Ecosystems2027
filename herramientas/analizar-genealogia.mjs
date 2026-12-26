@@ -44,6 +44,7 @@ const celda = new Int32Array(leer('celdas').slice(0, 4 * ini[T]));
 const escala = J.escalaNiveles ?? 10;
 const niv = J.escalaNiveles ? new Uint16Array(leer('niveles')) : new Uint8Array(leer('niveles'));
 const crom = new Uint8Array(leer('cromosomas'));
+const fundador = J.fundadores ? new Int32Array(leer('fundadores').slice(0, 4 * ini[T])) : null; // las antiguas no lo tienen
 const tabla = tablaDeCodigo(p.semillaCodigo);
 const viable = nivelViable(p, p.capacidadInicialMax); // con la luz uniforme
 const porLatitud = p.modoLuz === 'elevacion';
@@ -177,7 +178,9 @@ for (let t = 1; t < T; t++) {
     const a = q >= 0 ? ini[t - 1] + q : -1;
     if (a >= 0 && clase[a] === CAZADOR && origen[a] >= 0) { origen[g] = origen[a]; lleva[g] = lleva[a] + 1; } else {
       // Los que se hacen cazadores en el mismo tramo desde el mismo antepasado cuentan como un linaje.
-      const clave = `${t}:${q}`;
+      // Sin antepasado en la muestra anterior (q < 0: sembrado, repuesto, clonado o cría suya de
+      // este tramo) se juntan los del mismo fundador; en las genealogías antiguas, todos.
+      const clave = q < 0 && fundador ? `${t}:f${fundador[g]}` : `${t}:${q}`;
       let k = linajes.length - 1;
       while (k >= 0 && linajes[k].t0 === t && linajes[k].clave !== clave) k--;
       if (k < 0 || linajes[k].t0 !== t) { k = linajes.length; linajes.push({ clave, t0: t, t1: t, maximo: 0, tamanos: new Map() }); }
