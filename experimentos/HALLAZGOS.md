@@ -285,27 +285,45 @@ de cada muestra, que las rebajaba.
   muere de hambre. (En el experimento 6 no hubo ninguna en 130 ejecuciones, pero con un solo caso
   la diferencia no dice nada: p = 0,29.)
 
-**Tercera parte** (hallazgos sin revisar por Juan Luis). Dos tóxicos repartidos por mitades cruzadas del
-tablero (el 1 al este y el 2 al sur), y dos capacidades más en el cromosoma: resistir a cada uno. Sin
-resistencia, estar en una casilla con un tóxico cuesta 1 de energía por ciclo, lo mismo que seguir
-vivo. Cromosomas de 34 a 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los
-años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin cazar.
+**Tercera parte** (hallazgos sin revisar por Juan Luis). Dos tóxicos repartidos por mitades
+cruzadas del tablero (el 1 al este y el 2 al sur), y dos capacidades más en el cromosoma: resistir
+a cada uno. Sin resistencia, estar en una casilla con un tóxico cuesta 1 de energía por ciclo, lo
+mismo que seguir vivo. Cromosomas de 34 a 300 letras, mutación de 0,005 por letra, 100 años, 6
+semillas; medias de los años 50 a 100. Una sola tabla de código. *Nicho*: las zonas en las que un
+organismo ganaría energía sin cazar.
 
-- **8.19. Un tablero desigual da formas de vida distintas.** Con 75 letras o más, en 5 o 6 semillas
-  de 6 conviven dos nichos o más: especialistas del tóxico 1 y especialistas del tóxico 2, cada uno en
-  su zona y casi sin la otra resistencia.
-- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
-  tóxicos repartidos por igual hay un solo nicho en las 12 simulaciones.
+- **8.19. Un tablero desigual da formas de vida distintas.** Con 75 letras o más, en 5 o 6
+  semillas de 6 conviven organismos que pueden vivir en zonas distintas (dos nichos o más). Los
+  especialistas de los dos tóxicos a la vez, durante más de la mitad del tiempo, están en 3
+  semillas de 6 con 75 y 102 letras, en 4 con 150 y en 5 con 300 (en 1 con 51). *En revisión:
+  leído de forma estricta, el criterio fijado de antemano se cumple con 150 y 300 letras, y no con
+  75 ni 102; falta repetirlo con otras tablas de código.*
+- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los
+  mismos tóxicos repartidos por igual hay un solo nicho en las 12 simulaciones. *En revisión: esa
+  medida no podía dar otra cosa, porque con los tóxicos por igual las cuatro zonas son iguales y
+  solo caben dos nichos, «todas» o «ninguna». La idea se apoya en otras cifras, miradas después de
+  ver los datos: con 75 letras, la resistencia cambia de unas zonas a otras 2,3 ± 0,9 y 2,5 ± 0,7
+  puntos si el tablero es desigual y 0,00 ± 0,04 y −0,05 ± 0,13 si es igual, y hay más clases de
+  organismos (2,30 frente a 1,36), aunque en el tablero igual tampoco hay una sola.*
 - **8.21. La falta de sitio en el cromosoma no la favorece: es al revés.** El número efectivo de
-  nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300. Con 34 letras nadie sale de la zona
-  sin tóxicos.
-- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras, solo el 23 ± 8 % resiste a los dos
-  tóxicos: en cada zona se selecciona lo que allí sirve y lo demás se pierde por mutación.
-- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo:** en 2 semillas de
-  6 con 300 letras. Con 150 o menos no pasa del 4 %.
-- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
-  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
+  nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300. Con 34 letras nadie sale de la
+  zona sin tóxicos en 100 años. *En revisión: con 75, 102 y 150 letras no se distingue. Y no se
+  sabe si es por el sitio, porque en un cromosoma corto cuesta más encontrar un código nuevo o
+  porque 100 años son pocos.*
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras, entre los años 50 y 100, solo el
+  23 ± 8 % lleva las dos resistencias, y esa parte ha ido creciendo (3, 9, 20 y 25 % en los cuatro
+  cuartos de siglo). Lo más probable es que en cada zona se pierda por mutación la que no sirve;
+  no está medido.
+- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo:** en 2 semillas
+  de 6 con 300 letras. Con 150 o menos no pasa del 5 % de media. *En revisión: dos de seis es poco
+  (intervalo del 95 %, del 4 % al 78 %), y son 100 años.*
+- **8.24. La depredación puede deshacer la diversidad.** Con ataque, en 8 de las 24 simulaciones
+  en que se puebla alguna zona con un tóxico se vacía después al menos una (13 de 47 zonas), casi
+  siempre tras una época de mucha depredación, y a veces se repuebla; sin ataque, en ninguna de 12
+  (p = 0,03). Pero el control solo tiene 75 y 150 letras, y con esas longitudes son 3 de 11 frente
+  a 0 de 12 (p = 0,09): hacen falta más semillas. Análisis pensado después de ver los datos.
 - **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
+  Mirado después de ver los datos.
 
 **Varios tipos de ataque, cada uno con su defensa** (hallazgos sin revisar por Juan Luis). De 1 a 4 tipos, con
 cromosomas de 150 y de 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los años 50

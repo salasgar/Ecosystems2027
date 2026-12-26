@@ -1615,10 +1615,22 @@ en las que, además, dos de esos nichos no son uno parte del otro en más de la 
 | 102 | 2,23 ± 0,34 | 5 de 6 | 3 | 1,50 ± 0,12 | 8,6 ± 3,5 % | 100 % / 43 % / 77 % / 1,7 % |
 | 150 | 2,68 ± 0,22 | 5 de 6 | 4 | 1,66 ± 0,09 | 3,4 ± 1,2 % | 96 % / 76 % / 89 % / 2,8 % |
 | 300 | 3,42 ± 0,28 | 6 de 6 | 5 | 2,06 ± 0,15 | 23 ± 8 % | 100 % / 100 % / 97 % / 33 % |
-| 75, tóxicos por igual | 1,04 ± 0,00 | 0 de 6 | 0 | 3,56 ± 0,36 | 21 ± 9 % | 90 % en las cuatro |
-| 150, tóxicos por igual | 1,03 ± 0,00 | 0 de 6 | 0 | 3,94 ± 0,00 | 29 ± 9 % | 100 % en las cuatro |
+| 75, tóxicos por igual (*) | 1,04 ± 0,00 | 0 de 6 | 0 | 3,56 ± 0,36 | 21 ± 9 % | 90 % en las cuatro |
+| 150, tóxicos por igual (*) | 1,03 ± 0,00 | 0 de 6 | 0 | 3,94 ± 0,00 | 29 ± 9 % | 100 % en las cuatro |
 | 75, sin ataque | 2,34 ± 0,34 | 5 de 6 | 3 | 1,57 ± 0,13 | 1,3 ± 0,7 % | 100 % / 59 % / 80 % / 2,3 % |
 | 150, sin ataque | 2,84 ± 0,15 | 6 de 6 | 5 | 1,72 ± 0,05 | 2,6 ± 1,1 % | 100 % / 95 % / 92 % / 3,5 % |
+
+(*) Con los tóxicos por igual las cuatro zonas son idénticas, así que un nicho solo puede ser «las
+cuatro» o «ninguna»: estas dos filas salen casi 1 por definición (auditoría del 26-12-2026). Lo
+que sí compara los dos tableros, mirado después de ver los datos
+(`herramientas/recalcula-auditoria.mjs` y los informes):
+
+| Años 50 a 100 | Por zonas, 75 | Por igual, 75 | Por zonas, 150 | Por igual, 150 |
+|---|---|---|---|---|
+| Resistencia 1, noreste menos suroeste | 2,3 ± 0,9 | 0,00 ± 0,04 | 3,3 ± 0,9 | −0,03 ± 0,09 |
+| Resistencia 2, suroeste menos noreste | 2,5 ± 0,7 | −0,05 ± 0,13 | 4,9 ± 0,6 | −0,21 ± 0,18 |
+| N.º efectivo de clases | 2,30 ± 0,20 | 1,36 ± 0,11 | 2,62 ± 0,12 | 1,58 ± 0,13 |
+| Distancia genética entre zonas / dentro | 1,37 ± 0,09 | 1,12 ± 0,01 | 1,34 ± 0,04 | 1,14 ± 0,01 |
 
 **Quién vive en cada zona.** Donde una zona con un tóxico está poblada, sus habitantes llevan de
 media un nivel de 2 a 6 en la resistencia de su zona y casi nada en la otra (de 0,0 a 0,2 en la
@@ -1641,16 +1653,19 @@ fotosíntesis casi entera y poco más que el código.
 | 150, sin ataque | 12 | 15, 33, 33, 34, 38, 67 | 0 |
 
 **El código aparece en todos los casos, pero con el cromosoma corto no prospera.** Con 34 letras,
-las seis semillas llegan a tener alguna de las dos resistencias en el 5 % de la población
-(por primera vez entre los años 1 y 51) y ninguna puebla una zona con tóxico. En el noroeste, donde aparece, la
-resistencia no sirve de nada; para cruzar hace falta a la vez una fotosíntesis alta, que allí
-tampoco es necesaria.
+las seis semillas llegan a tener alguna de las dos resistencias en el 5 % de la población (por
+primera vez entre los años 1 y 51, según los informes; con los CSV, que guardan una muestra de
+cada 20, no se puede comprobar: ahí la semilla 3 no llega nunca) y ninguna puebla una zona con
+tóxico. En el noroeste, donde aparece, la resistencia no sirve de nada; para cruzar hace falta a
+la vez una fotosíntesis alta, que allí tampoco es necesaria.
 
-**Las zonas se vacían cuando vuelve la depredación.** En la semilla 3 con 75 letras, los especialistas de las dos
-zonas conviven desde el año 27 hasta que, pasado el 75, la depredación sube del 2 % de las muertes a más del
-50 %; el ataque y la defensa suben y las dos zonas bajan del 10 % hacia el año 90 (la del tóxico 1 se
-repuebla después a medias). En las 12
-simulaciones sin ataque no se vacía ninguna de las 22 zonas pobladas.
+**Las zonas se vacían cuando vuelve la depredación.** En la semilla 3 con 75 letras, los
+especialistas de las dos zonas conviven desde el año 27 hasta que, pasado el 75, la depredación
+sube del 2 % de las muertes a más del 50 %; el ataque y la defensa suben y las dos zonas bajan del
+10 % hacia el año 90 (la del tóxico 1 se repuebla después a medias). En las 12 simulaciones sin
+ataque no se vacía ninguna de las 22 zonas pobladas. Como las dos zonas de una simulación no son
+independientes, lo que hay que comparar son simulaciones: 8 de 24 con ataque y 0 de 12 sin él
+(p = 0,03); con las mismas longitudes, 75 y 150, 3 de 11 y 0 de 12 (p = 0,09).
 
 ![Número efectivo de nichos según la longitud](imagenes/sustancias-nichos.svg)
 
@@ -1660,37 +1675,54 @@ simulaciones sin ataque no se vacía ninguna de las 22 zonas pobladas.
 
 ### Hallazgos de la tercera parte
 
-- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas y
-  75 letras o más, en 5 o 6 semillas de 6 conviven dos nichos o más: especialistas del tóxico 1 y
-  especialistas del tóxico 2, cada uno en su zona, con la resistencia de esa zona y casi sin la otra. Se
-  cumple el criterio de biodiversidad fijado de antemano. Es la primera vez en el experimento 8.
-- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
-  tóxicos repartidos por igual hay un solo nicho (número efectivo 1,03 y 1,04) en las 12
-  simulaciones: con la fotosíntesis en 14 y un poco de cualquiera de las dos resistencias se vive en
-  todas partes, y ahí acaban todos.
-- **8.21. La falta de sitio no la favorece: es al revés.** El número efectivo de nichos sube de 1,02
-  con 34 letras a 3,42 con 300. Con 34 nadie sale de la zona sin tóxicos; con 51, en 2 semillas de 6.
-- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras caben 17 capacidades enteras y solo
-  hay 7 útiles, y aun así los que resisten a los dos tóxicos son el 23 ± 8 %. La especialización no
-  sale de que el sitio obligue a elegir, sino de que en cada zona solo se selecciona lo que allí
-  sirve y lo demás se pierde por mutación.
-- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo.** Con 300 letras,
-  en 2 semillas de 6 (89 % y 96 % de ocupación), y allí conviven generalistas con especialistas de las
-  otras zonas. Con 150 o menos no pasa del 4 %.
-- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
-  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna. Sin ataque salen los mismos
-  nichos (2,34 frente a 2,29 con 75 letras; 2,84 frente a 2,68 con 150).
-- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99; en los
-  pilotos de 20 años apenas se veía. Con cromosomas cortos la serie sigue cambiando a los 100 años.
+- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas
+  y 75 letras o más, en 5 o 6 semillas de 6 conviven organismos que pueden vivir en zonas
+  distintas (dos nichos o más). Los especialistas de los dos tóxicos a la vez, durante más de la
+  mitad del tiempo, están en 3 semillas de 6 con 75 y 102 letras, en 4 con 150 y en 5 con 300 (en
+  1 con 51). *En revisión: leído de forma estricta, el criterio fijado de antemano se cumple con
+  150 y 300 letras, y no con 75 ni 102; falta repetirlo con otras tablas de código.*
+- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los
+  mismos tóxicos repartidos por igual hay un solo nicho (número efectivo 1,03 y 1,04) en las 12
+  simulaciones: con la fotosíntesis en 14 y un poco de cualquiera de las dos resistencias se vive
+  en todas partes. *En revisión: esa medida no podía dar otra cosa, porque con los tóxicos por
+  igual las cuatro zonas son iguales y solo caben dos nichos, «todas» o «ninguna». La idea se
+  apoya en otras cifras, miradas después de ver los datos: con 75 letras, la resistencia cambia de
+  unas zonas a otras 2,3 ± 0,9 y 2,5 ± 0,7 puntos si el tablero es desigual y 0,00 ± 0,04 y
+  −0,05 ± 0,13 si es igual, y hay más clases de organismos (2,30 frente a 1,36), aunque en el
+  tablero igual tampoco hay una sola.*
+- **8.21. La falta de sitio no la favorece: es al revés.** El número efectivo de nichos sube de
+  1,02 con 34 letras a 3,42 con 300. Con 34 nadie sale de la zona sin tóxicos en 100 años; con 51,
+  en 2 semillas de 6. *En revisión: con 75, 102 y 150 letras no se distingue. Y no se sabe si es
+  por el sitio, porque en un cromosoma corto cuesta más encontrar un código nuevo o porque 100
+  años son pocos.*
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras caben 17 capacidades enteras y
+  solo hay 7 útiles, y aun así los que llevan las dos resistencias son, entre los años 50 y 100,
+  el 23 ± 8 % (43, 51, 15, 3, 9 y 15 % según la semilla), y esa parte va creciendo: 3, 9, 20 y
+  25 % en los cuatro cuartos de siglo. La especialización no sale de que el sitio obligue a
+  elegir. Lo más probable es que en cada zona solo se seleccione lo que allí sirve y lo demás se
+  pierda por mutación; no está medido.
+- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo.** Con 300
+  letras, en 2 semillas de 6 (89 % y 96 % de ocupación), y allí conviven generalistas con
+  especialistas de las otras zonas. Con 150 o menos no pasa del 5 % de media (4 % con ataque). *En
+  revisión: dos de seis es poco (intervalo del 95 %, del 4 % al 78 %), y son 100 años.*
+- **8.24. La depredación puede deshacer la diversidad.** En 8 de las 24 simulaciones con ataque en
+  que se puebla alguna zona con un tóxico, se vacía después al menos una; sin ataque, en ninguna
+  de 12. Con las mismas longitudes (75 y 150 letras) son 3 de 11 y 0 de 12: hacen falta más
+  semillas. A veces se repuebla. Análisis pensado después de ver los datos. Sin ataque salen los
+  mismos nichos (2,34 frente a 2,29 con 75 letras; 2,84 frente a 2,68 con 150).
+- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99
+  (mirado después de ver los datos); en los pilotos de 20 años apenas se veía. Con cromosomas
+  cortos la serie sigue cambiando a los 100 años.
 
-**Las predicciones.** Con 34 letras solo se puebla el noroeste: sí, en las seis. Con 51 y 75 se puebla
-al menos una zona con tóxico en la mayoría: con 75 sí, con 51 no. El cuarto con los dos tóxicos,
-vacío: sí. Con 150 y 300 las zonas se pueblan antes: sí. Con 150 y 300 ganan los generalistas y hay
-menos nichos que con 75: **no**, hay más. En el control uniforme, un solo nicho: sí.
+**Las predicciones.** Con 34 letras solo se puebla el noroeste: sí, en las seis. Con 51 y 75 se
+puebla al menos una zona con tóxico en la mayoría: con 75 sí, con 51 no. El cuarto con los dos
+tóxicos, vacío: sí. Con 150 y 300 las zonas se pueblan antes: sí. Con 150 y 300 ganan los
+generalistas y hay menos nichos que con 75: **no**, hay más. En el control uniforme, un solo
+nicho: sí, pero no podía ser de otra manera.
 
-**La respuesta a las preguntas.** 1: sí, salen formas de vida distintas, cada una en su sitio. 2: no
-dependen de que falte sitio; con poco sitio no llegan a salir. 3: todo lo que sale se debe a que el
-tablero es desigual.
+**La respuesta a las preguntas.** 1: sí, salen formas de vida distintas, cada una en su sitio. 2:
+no dependen de que falte sitio; con poco sitio no llegan a salir. 3: la especialización por zonas
+se debe a que el tablero es desigual.
 
 ### Notas y límites de la tercera parte
 
