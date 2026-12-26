@@ -155,6 +155,8 @@ export function avanzar(mundo, nCiclos) {
   const umbralCria = mundo.umbralCria;
   // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
   const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
+  // Ciclo en que aparecen los tóxicos (experimento 21); 0 = desde el principio.
+  const desdeToxicos = p.inicioToxicos * p.diasPorAnio * D;
   const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
   let cToxicos = 0, cNutrientes = 0;
   // Lo que cuesta cada letra del cromosoma (experimento 19); 0 = nada, y no se toca ninguna cuenta.
@@ -335,7 +337,7 @@ export function avanzar(mundo, nCiclos) {
         cGastoReserva += gr;
       }
       // Tóxicos de la casilla: cuestan según lo que al organismo le falte de resistencia.
-      if (campoToxico1 !== null) {
+      if (campoToxico1 !== null && t >= desdeToxicos) {
         const cc = f * n + cl;
         const tx = campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i];
         if (tx > 0) {
