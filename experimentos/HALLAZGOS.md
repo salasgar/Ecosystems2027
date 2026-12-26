@@ -194,32 +194,42 @@ hasta que la población se mantiene sola. Sin ciclos de luz, tablero de 64 × 32
 que se diga otra cosa. Las cifras son medianas.
 
 - **8.1. La vida se enciende sola.** Con luz 4, en las 6 semillas (y en las 4 del tablero de
-  128 × 64): aparece una población que cría y se mantiene sin reponer, y dura al menos 40 años.
-  Un cromosoma al azar cubre gastos 1 vez de cada 99 600; hicieron falta 6 551 organismos, 15
-  veces menos.
-- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta 110 veces menos
-  organismos que sorteando; con luz 2,4, 760 veces menos. Con luz 2,1, que exige las 17 letras
-  exactas del gen (1 cromosoma de cada 1 030 millones), se enciende en 3 de 6 semillas en 20 años,
-  tras crear unos 100 000 organismos.
+  128 × 64): aparece una población que cría y se mantiene sin reponer. Las cuatro que se siguieron
+  40 años, en el tablero pequeño, duraron todo ese tiempo. Un cromosoma al azar cubre gastos 1 vez
+  de cada 99 600; hicieron falta 6 551 organismos de mediana (10 462 en el tablero grande), entre
+  10 y 13 veces menos que sorteando si se compara media con media o mediana con mediana.
+- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta unas 90 veces
+  menos organismos que sorteando; con luz 2,4, unas 700 (medias entre medias). Con luz 2,1, que
+  exige las 17 letras exactas del gen (1 cromosoma de cada 1 030 millones), se enciende en 3 de 6
+  semillas en 20 años, tras crear unos 100 000 organismos; contando también las que no, sale un
+  encendido por cada 330 000 organismos creados, unas 3 100 veces menos que sorteando.
 - **8.3. Hace falta herencia.** Sin ella, con luz 6 o menos no se enciende en ninguna semilla en
   20 años. Con luz 20 y 10 queda una población, porque salen muchos cromosomas válidos por azar,
   pero no mejora: nivel medio 1,9 y 3,0, frente a 3,3 y 4,1 con herencia.
-- **8.4. La clonación no es imprescindible, pero ahorra diez veces.** Sin clones también se
-  enciende con luz 4, con 65 590 organismos en vez de 6 551. Con clones, el linaje que acaba
-  criando pasa antes 275 días sin criar, mejorando por mutación mientras la clonación lo mantiene.
-- **8.5. Con poca luz, toda la población desciende de un solo organismo al azar:** un único
-  fundador en todas las semillas con luz 4 o menos.
+- **8.4. La clonación no es imprescindible, y ahorra unas diez veces cuando el cromosoma bueno es
+  raro.** Sin clones también se enciende con luz 4, con 65 590 organismos en vez de 6 551
+  (intervalo del 95 % del cociente, de 3,5 a 29). Con luz 6 o más no se nota diferencia. Con
+  clones, el linaje que acaba criando pasa antes 275 días sin criar, mejorando por mutación
+  mientras la clonación lo mantiene.
+- **8.5. Cuando el cromosoma viable es muy raro, toda la población desciende de un solo organismo
+  al azar:** un único fundador en todas las semillas con luz 4 o menos, con clones y la secuencia
+  de la nota. Sin clones, o con secuencias más fáciles, a veces quedan dos o más.
 - **8.6. Lo que no sirve no se selecciona.** Una capacidad sin efecto, igual de probable que la
-  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39), y su
-  nivel no sube.
+  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39). Con otras
+  secuencias, más corrientes, la lleva más del 80 % de la población en 23 de 36 semillas, pero su
+  nivel se queda entre 1 y 4,4 mientras el de la fotosíntesis pasa de 7 (un año después de
+  encenderse).
 - **8.7. Con el tablero lleno la mejora se para, salvo que haya recambio.** Con la mortalidad de
-  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más sube de 8,2 a 11,5 y
-  aparece la secuencia entera en 3 de 4 semillas.
+  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más, y por tanto unas
+  nueve veces más nacimientos, sube de 8,2 a 11,5. Organismos con la secuencia entera aparecen en
+  los dos casos (en 2 y en 3 de 4 semillas); lo que cambia es que se extiendan.
 - **8.8. El gen se conserva y el resto del cromosoma deriva.** A los 40 años con más mortalidad,
   dos organismos difieren en el 44 % de sus letras y las cinco primeras letras de nivel del gen
   las tiene el 99 % o más.
-- **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con seis secuencias
-  sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
+- **8.9. Se enciende con todas las secuencias y mutaciones probadas, pero el esfuerzo cambia
+  mucho.** Con siete secuencias, de 125 a 19 384 organismos creados (medianas); con mutaciones de
+  0,0005 a 0,03 por letra, de 17 202 a 3 193: con más mutación, antes. Con las secuencias más
+  fáciles, el ahorro frente al azar no se distingue.
 
 **Segunda parte.** Del mismo cromosoma se
 leen además el ataque, la defensa, la movilidad y la reproducción, cada una con su secuencia de

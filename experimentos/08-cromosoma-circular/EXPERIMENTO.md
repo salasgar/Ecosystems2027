@@ -294,9 +294,11 @@ La referencia sorteada de la cabecera de los informes coincide donde hay casos b
 
 «Organismos creados» cuenta los sorteados y los clones, más o menos mitad y mitad. Con luz 20 y 10
 alguno de los 125 primeros ya cubre gastos y no hay nada que explicar. Desde luz 4 hacia abajo, la
-vida se enciende con muchos menos organismos de los que harían falta sorteando: 15 veces menos con
-luz 4, 110 con luz 3, 760 con luz 2,4 y, en las tres semillas que se encienden con luz 2,1, unas
-10 000 veces menos.
+vida se enciende con muchos menos organismos de los que harían falta sorteando: dividiendo la
+columna de «al azar» (que es una media) entre la mediana, 15 veces menos con luz 4, 110 con luz 3
+y 760 con luz 2,4. Comparando media con media son 13, 88 y 690; y mediana con mediana, 10,5 con
+luz 4. Con luz 2,1 hay que contar también las tres semillas que no se encienden: sale un encendido
+por cada 330 000 organismos creados, unas 3 100 veces menos que sorteando.
 
 Cómo ocurre, con luz 4 o menos:
 
@@ -306,10 +308,10 @@ Cómo ocurre, con luz 4 o menos:
   2,4, 567; con 2,1, 604.
 - **El primero que cría tiene el nivel justo.** Con luz 4, entre 7,25 y 8,88 (hace falta más de
   7,07); con luz 3, entre 9,5 y 13; con 2,4, entre 12 y 13; con 2,1, 14.
-- **Toda la población desciende de un solo organismo al azar.** Un año después queda un único
-  fundador con descendientes en todas las semillas con luz 4, 3, 2,4 y 2,1. Con luz 20 quedan de 2
-  a 6 y con luz 10 y 6, de 1 a 3. La distancia genética media es del 1 % al 5 % donde hay un solo
-  fundador (entre dos cromosomas al azar, 70 %).
+- **Toda la población desciende de un solo organismo al azar**, con clones y con esta secuencia.
+  Un año después queda un único fundador con descendientes en todas las semillas con luz 4, 3, 2,4
+  y 2,1. Con luz 20 quedan de 2 a 6 y con luz 10 y 6, de 1 a 3. La distancia genética media es del
+  1 % al 5 % donde hay un solo fundador (entre dos cromosomas al azar, 70 %).
 - **Las tres semillas que no se encienden con luz 2,1** acaban con unos 130 organismos de nivel
   13: tienen 16 de las 17 letras y les falta la última, un 3, que sale el 9 % de las veces. No ha
   nacido ninguno. Ver «la trampa de los casi viables» en «Notas y límites».
@@ -325,7 +327,9 @@ Cómo ocurre, con luz 4 o menos:
 
 Sin clones también se enciende, pero con luz 4 es esperar a que salga el cromosoma bueno: la
 mediana de 65 590 es la que corresponde a sortear con 1 acierto de cada 99 600 (mediana esperada,
-69 000). Los clones lo dejan en la décima parte. Con luz 6 o más no se nota diferencia.
+69 000). Los clones lo dejan en la décima parte (intervalo del 95 % del cociente, de 3,5 a 29).
+Con luz 6 o más no se nota diferencia. Sin clones quedan dos fundadores o más en 2 de las 6
+semillas con luz 4.
 
 ### Sin herencia (`sin-herencia-gG.txt`)
 
@@ -340,9 +344,10 @@ La cría y el clon reciben un cromosoma al azar en vez del de su progenitor.
 
 Con mucha luz hay población aunque no haya herencia: salen tantos cromosomas válidos por azar que
 los pocos que cubren gastos crían lo bastante para reponerse. Pero no mejora: el nivel medio se
-queda en el de un cromosoma válido al azar (1,9 con luz 20 y 3,0 con luz 10, frente a 3,3 y 4,1
-con herencia), y los organismos son tan distintos entre sí como dos cromosomas al azar. Con luz 6
-o menos no se enciende nunca.
+queda en 1,9 con luz 20 y 3,0 con luz 10, frente a 3,3 y 4,1 con herencia. Es incluso menos que el
+de un cromosoma válido al azar (2,3 y 3,5 de media), porque muchos recién nacidos no son viables;
+y los organismos son tan distintos entre sí como dos cromosomas al azar. Con luz 6 o menos no se
+enciende nunca.
 
 ### La capacidad sin efecto
 
@@ -370,8 +375,11 @@ cuyo código lleva un 4 (la letra del 1 %).
 | 5 | `3202 0000101202000` | 19 % | 6 de 6 | 26 (5 a 1 116) | 1 242 |
 | 6 | `2322 0431111230110` | 10 % | 6 de 6 | 1 009 (267 a 3 416) | 19 384 |
 
-Se enciende con todas. La de la nota no es de las fáciles: solo la 6, que también lleva un 4,
-tarda más.
+Se enciende con todas, pero el esfuerzo cambia mucho, de 125 a 19 384 organismos. La de la nota no
+es de las fáciles: solo la 6, que también lleva un 4, tarda más. Con las tablas 2 a 5 el ahorro
+frente al azar no se distingue de 1: ahí no se ve que la selección ayude a encender. Con ellas
+quedan a veces dos fundadores o más (en las 6 semillas con la 3, en 2 con la 5 y en 1 con la 2 y
+con la 4).
 
 ### La tasa de mutación (`mutacion-M-g4.txt`, luz 4)
 
@@ -402,13 +410,14 @@ Luz 4, tablero de 64 × 32, semillas 1 a 4, sin parar al acabar el arranque.
 | Nivel medio el año 4 | 9,1 | 8,2 |
 | Nivel medio el año 20 | 9,1 | 11,0 |
 | Nivel medio el año 40 | 9,1 (7,5 a 10,6) | 11,5 (10,6 a 12,1) |
-| Mayor nivel el año 40 | 10,5 a 14 | 13 a 14; la secuencia entera en 3 de 4 |
+| Mayor nivel el año 40 | 10,5 a 14 | 13 a 14; la secuencia entera en 3 de 4 (en la base, en algún momento, en 2 de 4) |
 | Distancia genética el año 40 | 10 % a 13 % | 42 % a 47 % |
 | Capacidad sin efecto | menos del 2 % la tiene | menos del 4 % |
 
 La población dura los 40 años sin siembra en las ocho ejecuciones. Con la mortalidad de la base,
 el nivel medio no se mueve desde que el tablero se llena. Con diez veces más, sigue subiendo
-durante los 40 años, cada vez más despacio.
+durante los 40 años, cada vez más despacio. Más mortalidad es también más nacimientos: de 657 000
+a 797 000 en 40 años, frente a unos 80 000 en la base.
 
 Con más mortalidad, las primeras letras del gen quedan fijadas (las cinco primeras de las 13 de
 nivel, en el 99 % o más de los organismos en las cuatro semillas) y las últimas no (la última,
@@ -419,33 +428,39 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
 ## Hallazgos
 
 - **8.1. La vida se enciende sola.** Con la base (luz 4), en las 6 semillas del tablero pequeño y
-  en las 4 del grande: aparece una población que cría y se mantiene sin reponer, y dura al menos
-  40 años. Un cromosoma al azar cubre gastos 1 vez de cada 99 600; hicieron falta 6 551 organismos
-  (mediana), 15 veces menos.
-- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta 110 veces menos
-  organismos que sorteando; con luz 2,4, 760 veces menos. Con luz 2,1, que exige las 17 letras
+  en las 4 del grande: aparece una población que cría y se mantiene sin reponer. Las cuatro que se
+  siguieron 40 años, en el tablero pequeño, duraron todo ese tiempo. Un cromosoma al azar cubre
+  gastos 1 vez de cada 99 600; hicieron falta 6 551 organismos (mediana), entre 10 y 13 veces
+  menos que sorteando.
+- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta unas 90 veces
+  menos organismos que sorteando; con luz 2,4, unas 700. Con luz 2,1, que exige las 17 letras
   exactas (1 cromosoma de cada 1 030 millones), se enciende en 3 de 6 semillas en 20 años, tras
-  crear unos 100 000 organismos.
+  crear unos 100 000 organismos; contando las que no, un encendido por cada 330 000.
 - **8.3. Hace falta herencia.** Sin ella, con luz 6 o menos no se enciende en ninguna semilla en
   20 años. Con luz 20 y 10 sí queda una población, porque salen muchos cromosomas válidos por
-  azar, pero no mejora: su nivel medio es el de un cromosoma válido al azar.
-- **8.4. La clonación de la nota no es imprescindible, pero ahorra diez veces.** Sin clones
-  también se enciende con luz 4, con 65 590 organismos en vez de 6 551: los que corresponden a
-  esperar el cromosoma bueno. Con clones, el linaje que acaba criando pasa antes una mediana de 275
-  días sin criar, mejorando por mutación mientras la clonación lo mantiene.
-- **8.5. Toda la población desciende de un solo organismo al azar** cuando la luz es poca (4 o
-  menos): un único fundador en todas las semillas.
+  azar, pero no mejora: su nivel medio queda por debajo del de un cromosoma válido al azar.
+- **8.4. La clonación de la nota no es imprescindible, y ahorra unas diez veces cuando el
+  cromosoma bueno es raro (luz 4).** Sin clones también se enciende con luz 4, con 65 590
+  organismos en vez de 6 551: los que corresponden a esperar el cromosoma bueno. Con clones, el
+  linaje que acaba criando pasa antes una mediana de 275 días sin criar, mejorando por mutación
+  mientras la clonación lo mantiene.
+- **8.5. Toda la población desciende de un solo organismo al azar** cuando el cromosoma viable es
+  muy raro: un único fundador en todas las semillas con luz 4 o menos, con clones y la secuencia
+  de la nota.
 - **8.6. Lo que no sirve no se selecciona.** La capacidad sin efecto, igual de probable que la
-  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39), y su
-  nivel no sube.
+  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39). Con otras
+  tablas la lleva más del 80 % de la población en 23 de 36 semillas, y su nivel se queda entre 1 y
+  4,4 (un año después de encenderse).
 - **8.7. Con el tablero lleno la mejora se para, salvo que haya recambio.** Con la mortalidad de
-  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más mortalidad sube de
-  8,2 (año 4) a 11,5 (año 40) y aparece la secuencia entera en 3 de 4 semillas.
+  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más mortalidad, y unas
+  nueve veces más nacimientos, sube de 8,2 (año 4) a 11,5 (año 40). La secuencia entera aparece en
+  los dos casos.
 - **8.8. El gen se conserva y el resto del cromosoma deriva.** A los 40 años con más mortalidad,
   dos organismos difieren en el 44 % de sus letras, y las cinco primeras letras de nivel del gen
   las tiene el 99 % o más.
-- **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con las seis tablas
-  sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
+- **8.9. Se enciende con todas las secuencias y mutaciones probadas, pero el esfuerzo cambia
+  mucho:** de 125 a 19 384 organismos creados según la secuencia, y de 17 202 a 3 193 al subir la
+  mutación de 0,0005 a 0,03 por letra.
 
 ## Notas y límites
 
@@ -461,7 +476,7 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
   energía.
 - **«Organismos creados» compara cosas algo distintas.** Los clones no son sorteos nuevos, y el
   cálculo de «al azar haría falta» es la media de sorteos necesarios, no la mediana (la mediana es
-  0,69 veces la media). Las diferencias que se comentan son de 15 veces en adelante.
+  0,69 veces la media). Por eso en los hallazgos se compara media con media.
 - **Seis semillas por caso** (cuatro en el tablero grande y en las de 40 años). Las medianas de
   días tienen mucho margen: con luz 4 van de 101 a 1 803.
 - **Los 20 años son un límite de la ejecución**, no del modelo: las tres semillas de luz 2,1 que no
