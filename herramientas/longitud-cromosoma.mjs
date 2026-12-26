@@ -48,6 +48,9 @@ export const errorTipico = (v) => {
   return Math.sqrt(w.reduce((a, b) => a + (b - m) * (b - m), 0) / (w.length - 1) / w.length);
 };
 
+/** «media ± error típico» de los valores de las semillas, con `n` cifras en la media. */
+export const mediaConError = (v, n = 4) => `${f(media(v), n)} ± ${f(errorTipico(v), 2)}`;
+
 /** Medidas del estado actual. No gasta azar ni cambia nada del mundo. */
 export function medir(mundo, caps) {
   const N = mundo.N;
@@ -186,7 +189,7 @@ export async function programa(argumentos) {
     lineas.push([r.semilla, f(r.letras, 4), f(r.utiles), f(r.deMas), f(r.desviacion), r.cuartos.map((x) => f(x, 4)).join(' / '), f(r.deriva),
       f(r.ocupacion), f(r.depredacion), f(r.nacimientosPorAnio), r.finArranque ?? 'no acaba', r.extincion ?? '—'].join(' | '));
   }
-  const conError = (g, n = 4) => `${f(media(resumenes.map(g)), n)} ± ${f(errorTipico(resumenes.map(g)), 2)}`;
+  const conError = (g, n = 4) => mediaConError(resumenes.map(g), n);
   lineas.push('');
   lineas.push(`Letras: ${conError((r) => r.letras)}   Útiles: ${conError((r) => r.utiles)}   De más: ${conError((r) => r.deMas)}   Deriva: ${conError((r) => r.deriva, 3)}`);
   lineas.push('');

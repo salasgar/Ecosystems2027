@@ -384,6 +384,12 @@ function simular({ parametros, semilla, anios, muestra, conArmas }) {
 // Cuentas sobre las muestras (exportadas para sus tests)
 // ---------------------------------------------------------------------------
 
+/** «media ± error típico» de los valores de las semillas. */
+export function margen(v, comoPct = false) {
+  const k = comoPct ? 100 : 1;
+  return `${f(k * media(v), 3)} ± ${f(k * errorTipico(v), 2)}${comoPct ? ' %' : ''}`;
+}
+
 /** Tasas entre muestras consecutivas (lo que el motor da acumulado): se añaden a cada muestra. */
 export function calcularTasas(lista, haySustancias) {
   for (let k = 0; k < lista.length; k++) {
@@ -618,9 +624,7 @@ export async function programa(argumentos) {
 
   lineas.push('Media de las semillas ± error típico (las mismas columnas):');
   const conMargen = (nombre, comoPct = false) => {
-    const v = semillas.map((s) => resumenes.get(s)[nombre]);
-    const k = comoPct ? 100 : 1;
-    return `${f(k * media(v), 3)} ± ${f(k * errorTipico(v), 2)}${comoPct ? ' %' : ''}`;
+    return margen(semillas.map((s) => resumenes.get(s)[nombre]), comoPct);
   };
   const encendidas = semillas.filter((s) => finales.get(s).diaFinArranque >= 0).length;
   const extinguidas = semillas.filter((s) => finales.get(s).extincion !== null).length;
