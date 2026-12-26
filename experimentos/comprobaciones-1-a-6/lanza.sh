@@ -45,31 +45,35 @@ E3="--parametros experimentos/03-herencia-del-rumbo/parametros.json"
 E4="--parametros experimentos/04-depredadores/parametros.json"
 E6="--parametros experimentos/06-ataque-fotosintesis-defensa/parametros.json"
 CHICO="columnas=64 filas=32"
-RECAMBIO="0.0000105"   # muerte al azar que iguala, sin estaciones, el recambio que hay con ellas (ver PLAN.md)
+RECAMBIO="0.0000147"   # muerte al azar que iguala, sin estaciones, las muertes por organismo y año que hay con ellas (PLAN.md)
 
-# 1. Hallazgo 12: ¿ganan los que tienen rumbo sin tierra que se vacíe?
+# Orden: de más a menos necesario. Lo que decide (bloques 1 a 7) cabe con un 25 % de margen salvo el 7; el 8 y el 9 son extras.
+
+# 1. Hallazgo 12: ¿ganan los que tienen rumbo sin una franja entera que se vacíe?
 for s in $(semillas 11 22); do
   echo "2-con-estaciones $s 9 especies $E2 --anios $(a 60 2) $CHICO"
   echo "2-sin-estaciones $s 12 especies $E2 --anios $(a 60 2) $CHICO inclinacion=0"
   echo "2-sin-estaciones-recambio $s 12 especies $E2 --anios $(a 60 2) $CHICO inclinacion=0 mortalidad=$RECAMBIO"
 done | bloque 1
 
-# 2. Hallazgo 14: ¿el precio de colonizar es de la especie o del sitio?
+# 2. Hallazgo 14: ¿viven menos los que tienen rumbo también cuando están solos? Años 21 a 30, como el hallazgo.
+VIDA="$E2 --anios $(a 30 2) --medida $(a 10 1) $CHICO"
 for s in $(semillas 11 22); do
-  echo "2-vida-juntos $s 4 desplazamiento $E2 --anios $(a 20 2) --medida $(a 10 1) $CHICO"
-  echo "2-vida-solo-errantes $s 4 desplazamiento $E2 --anios $(a 20 2) --medida $(a 10 1) $CHICO fraccionConRumbo=0"
-  echo "2-vida-solo-con-rumbo $s 4 desplazamiento $E2 --anios $(a 20 2) --medida $(a 10 1) $CHICO fraccionConRumbo=1"
-  echo "2-vida-juntos-sin-estaciones $s 5 desplazamiento $E2 --anios $(a 20 2) --medida $(a 10 1) $CHICO inclinacion=0"
+  echo "2-vida-juntos $s 6 desplazamiento $VIDA"
+  echo "2-vida-solo-errantes $s 6 desplazamiento $VIDA fraccionConRumbo=0"
+  echo "2-vida-solo-con-rumbo $s 6 desplazamiento $VIDA fraccionConRumbo=1"
 done | bloque 2
 
+# El arranque repone hasta minimoArranque animales por especie: 10 en el tablero de 128 × 64 del experimento.
+# Aquí va en proporción a las casillas: 40 en 256 × 128 y 3 (2,5) en 64 × 32.
 PAREJA="--censo-dias 10 --pareja-anio 0 --pareja-densidad 0.01 densidadCarnivoros=0"
 # 3. Hallazgo 4.2: el hundimiento con día y noche, en un tablero cuatro veces mayor.
 for s in $(semillas 281 292); do
-  if [ -n "$ENSAYO" ]; then T="columnas=48 filas=24"; else T="columnas=256 filas=128"; fi
+  if [ -n "$ENSAYO" ]; then T="columnas=48 filas=24 minimoArranque=2"; else T="columnas=256 filas=128 minimoArranque=40"; fi
   echo "4-dia-noche-256x128 $s 25 cadena $E4 --anios $(a 10 1) $PAREJA modoLuz=binaria ganancia=3.6 $T"
 done | bloque 3
 # 4. Hallazgo 4.2: y con luz uniforme, en uno cuatro veces menor.
-for s in $(semillas 301 324); do echo "4-uniforme-64x32 $s 7 cadena $E4 --anios $(a 50 1) $PAREJA $CHICO"; done | bloque 4
+for s in $(semillas 301 324); do echo "4-uniforme-64x32 $s 5 cadena $E4 --anios $(a 25 1) $PAREJA $CHICO minimoArranque=3"; done | bloque 4
 
 COMUN6="$E6 --anios $(a 40 2) --muestra 10 --media $(a 10 1) $CHICO poblacionArranque=125 parentesco=si"
 parentesco() { # semillas desde, hasta
@@ -81,21 +85,18 @@ parentesco() { # semillas desde, hasta
 # 5. Hallazgo 6.11: ¿está seleccionado el umbral de parentesco?
 parentesco 11 22 | bloque 5
 
-# 6a. Hallazgo 19: dónde se detiene la fidelidad, empezando desde arriba.
+# 6. Hallazgo 20: la bajada inicial de la fidelidad, en el tablero por defecto y con semillas nuevas.
 SOLO="fraccionConRumbo=0 fraccionHerederos=1"
-for s in $(semillas 11 22); do echo "3-fidelidad-desde-arriba $s 22 especies $E3 --anios $(a 150 2) $CHICO $SOLO fidelidadInicialMin=0.9 fidelidadInicialMax=1"; done | bloque 6a
-
-# 7. Hallazgo 20: la bajada inicial de la fidelidad, en el tablero por defecto y con semillas nuevas.
 for s in $(semillas 11 22); do
   if [ -n "$ENSAYO" ]; then T="$CHICO"; else T=""; fi
-  echo "3-bajada-inicial $s 8 especies $E3 --anios $(a 15 1) $SOLO $T"
-done | bloque 7
+  echo "3-bajada-inicial $s 6 especies $E3 --anios $(a 10 1) $SOLO $T"
+done | bloque 6
 
-# 6b. La otra mitad del hallazgo 19 (va detrás del 7 porque cuesta el triple que él).
-for s in $(semillas 11 22); do echo "3-fidelidad-desde-abajo $s 22 especies $E3 --anios $(a 150 2) $CHICO $SOLO fidelidadInicialMin=0 fidelidadInicialMax=0.1"; done | bloque 6b
+# 7. Hallazgo 19: dónde se detiene la fidelidad, empezando desde arriba.
+for s in $(semillas 11 22); do echo "3-fidelidad-desde-arriba $s 22 especies $E3 --anios $(a 150 2) $CHICO $SOLO fidelidadInicialMin=0.9 fidelidadInicialMax=1"; done | bloque 7
 
-# 8. Ampliación del bloque 5: seis semillas más en cada serie.
+# 8. Extra: seis semillas más en cada serie del bloque 5. Solo cuentan si acaban todas.
 [ -n "$ENSAYO" ] || parentesco 23 28 | bloque 8
-# 9. Apoyo del bloque 4: el arranque repone hasta 10 animales por especie, sea cual sea el tablero; aquí, 3.
-for s in $(semillas 301 324); do echo "4-uniforme-64x32-arranque3 $s 7 cadena $E4 --anios $(a 50 1) $PAREJA $CHICO minimoArranque=3"; done | bloque 9
+# 9. Extra que no decide (hallazgo 14): las dos especies juntas, sin estaciones.
+for s in $(semillas 11 22); do echo "2-vida-juntos-sin-estaciones $s 7 desplazamiento $VIDA inclinacion=0"; done | bloque 9
 echo "$(date '+%H:%M:%S') fin; simulaciones hechas: $(ls "$SALIDA"/*/s*.txt | wc -l)"

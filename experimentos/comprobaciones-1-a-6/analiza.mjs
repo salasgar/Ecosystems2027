@@ -84,7 +84,7 @@ const conDatos = (serie, semillas) => { const h = hechas(serie, semillas); if (h
 di('# Comprobaciones de los hallazgos 1 a 6 (criterios de PLAN.md)');
 di('Entre corchetes, el intervalo al 95 % entre semillas.');
 
-seguro('Hallazgo 12: ¿ganan los que tienen rumbo sin tierra que se vacíe?', () => {
+seguro('Hallazgo 12: ¿ganan los que tienen rumbo sin una franja entera que se vacíe?', () => {
   const series = ['2-con-estaciones', '2-sin-estaciones', '2-sin-estaciones-recambio'];
   const ok = completas(series, S);
   const d = {};
@@ -104,19 +104,19 @@ seguro('Hallazgo 12: ¿ganan los que tienen rumbo sin tierra que se vacíe?', ()
   const mitad = c.cambio.m / 2;
   di(`  diferencia con − sin estaciones: ${ic(dos(c.crudo, q.crudo))}; con − sin, a igual recambio: ${ic(dos(c.crudo, r.crudo))}; la mitad de la pérdida con estaciones: ${f(mitad)}`);
   const premisa = c.cambio.b < 0 && Math.max(...c.minimos) < 10 && Math.min(...q.minimos, ...r.minimos) > 90;
-  // «poca»: se descarta que pierdan la mitad o más de lo que pierden con estaciones; «mucha»: pierden, y al menos esa mitad.
-  const clase = (x) => (contraste([[x.crudo, 1], [c.crudo, -0.5]]).a > 0 ? (x.cambio.b < 0 ? 'poca' : 'ninguna visible') : x.cambio.b < 0 && x.cambio.m <= mitad ? 'mucha' : 'no se sabe');
+  // «poca» y «mucha»: el intervalo de «cambio − la mitad del cambio con estaciones» queda entero a un lado o al otro de 0.
+  const clase = (x) => { const k = contraste([[x.crudo, 1], [c.crudo, -0.5]]); return k.a > 0 ? (x.cambio.b < 0 ? 'poca' : 'ninguna visible') : k.b < 0 && x.cambio.b < 0 ? 'mucha' : x.cambio.b < 0 ? 'alguna, sin saber si más o menos de la mitad' : 'no se sabe'; };
   di(`  premisa (con estaciones pierden y los polos se vacían; sin ellas no se vacía nada): ${premisa ? 'sí' : 'NO'}; pérdida sin estaciones: ${clase(q)}; a igual recambio: ${clase(r)}`);
   const [a, b] = [clase(q), clase(r)], floja = (x) => x === 'poca' || x === 'ninguna visible';
   veredicto(ok, !premisa ? 'no concluyente (no se cumple la premisa)'
-    : floja(a) && floja(b) ? `SE CONFIRMA${a === 'poca' || b === 'poca' ? ' en su mayor parte (sin tierra que se vacíe pierden algo, menos de la mitad)' : ''}`
-      : b === 'mucha' ? 'HAY QUE CAMBIAR LA FRASE: ganan también sin tierra que se vacíe'
+    : floja(a) && floja(b) ? `SE CONFIRMA${a === 'poca' || b === 'poca' ? ' en su mayor parte (sin ella pierden algo, menos de la mitad)' : ''}`
+      : b === 'mucha' ? 'HAY QUE CAMBIAR LA FRASE: ganan también llenando huecos sueltos; no hace falta que se vacíe una franja entera'
         : a === 'mucha' ? 'HAY QUE CAMBIAR LA FRASE: ganan también sin estaciones' : 'no concluyente');
 });
 
-seguro('Hallazgo 14: ¿el precio de colonizar es de la especie o del sitio?', () => {
+seguro('Hallazgo 14: ¿viven menos los que tienen rumbo también cuando están solos?', () => {
   const series = ['2-vida-juntos', '2-vida-solo-errantes', '2-vida-solo-con-rumbo', '2-vida-juntos-sin-estaciones'];
-  const ok = completas(series, S);
+  const ok = completas(series.slice(0, 3), S), sinEst = hechas(series[3], S).length >= 3;
   const lee = (serie, s, titulo) => {
     const t = texto(serie, s), i = t.indexOf(`\n${titulo}:`); if (i < 0) return null;
     const u = t.slice(i);
@@ -127,16 +127,17 @@ seguro('Hallazgo 14: ¿el precio de colonizar es de la especie o del sitio?', ()
   for (const m of ['vida', 'hambre']) {
     const [nombre, u] = m === 'vida' ? ['vida media', 'días'] : ['mueren de hambre', '%'];
     const juntos = (serie) => { const e = cols(serie, E), c = cols(serie, C); const k = e.map((x, i) => (x && c[i] ? c[i][m] - x[m] : null)).filter((x) => x !== null); return { k, d: una(k), e: media(e.filter(Boolean).map((x) => x[m])), c: media(c.filter(Boolean).map((x) => x[m])) }; };
-    const j = juntos(series[0]), n = juntos(series[3]);
+    const j = juntos(series[0]), n = sinEst ? juntos(series[3]) : null;
     const e = cols(series[1], 'TODOS').map((x) => x[m]), c = cols(series[2], 'TODOS').map((x) => x[m]);
-    dif[m] = { j: j.d, solos: dos(c, e), n: n.d, resto: contraste([[c, 1], [e, -1], [j.k, -0.5]]) };
-    di(`  ${nombre} (${u}), con rumbo − errantes: juntos ${ic(j.d)} (${f(j.c)} y ${f(j.e)}); cada una sola ${ic(dif[m].solos)} (${f(media(c))} y ${f(media(e))}); juntos sin estaciones ${ic(n.d)} (${f(n.c)} y ${f(n.e)})`);
+    dif[m] = { j: j.d, solos: dos(c, e), resto: contraste([[c, 1], [e, -1], [j.k, -0.5]]) };
+    di(`  ${nombre} (${u}), con rumbo − errantes: juntos ${ic(j.d)} (${f(j.c)} y ${f(j.e)}); cada una sola ${ic(dif[m].solos)} (${f(media(c))} y ${f(media(e))})${n ? `; juntos sin estaciones (no decide) ${ic(n.d)} (${f(n.c)} y ${f(n.e)})` : ''}`);
   }
   const v = dif.vida, premisa = v.j.b < 0;
+  di(`  vida, solas − la mitad de juntas: ${ic(v.resto)}`);
   di(`  premisa (juntos, los de rumbo viven menos): ${premisa ? 'sí' : 'NO'}`);
   veredicto(ok, !premisa ? 'no concluyente: en este tablero no se reproduce la diferencia de partida'
-    : v.resto.a > 0 ? 'HAY QUE CAMBIAR LA FRASE: solas, las dos viven casi igual; la diferencia es de dónde vive cada una'
-      : v.solos.b < 0 && v.solos.m <= v.j.m / 2 ? 'SE CONFIRMA que es de la especie: solas, los de rumbo también viven menos' : 'no concluyente');
+    : v.resto.a > 0 ? 'HAY QUE CAMBIAR LA FRASE: solas, la diferencia es menos de la mitad; aparece sobre todo cuando compiten'
+      : v.solos.b < 0 && v.resto.b < 0 ? 'SE CONFIRMA que es de la especie: solos, los de rumbo también viven menos' : 'no concluyente');
 });
 
 /** Día en que una rama se queda sin herbívoros, desde el final del arranque (día 30); null si no pasa. */
@@ -155,18 +156,19 @@ function parejas(serie, semillas) {
   if (tarde.length) { const q = cuenta(tarde); di(`    sin las parejas con extinciones el primer año: con ${pc(q.con)}, sin ${pc(q.sin)}`); r.tarde = q; }
   return r;
 }
-seguro('Hallazgo 4.2 (a): el hundimiento con día y noche y luz 3,6, en 256 × 128', () => {
+seguro('Hallazgo 4.2 (a): el hundimiento con día y noche y luz 3,6, en 256 × 128 (arranque en proporción)', () => {
   const ok = completas(['4-dia-noche-256x128'], rango(281, 292));
   const r = parejas('4-dia-noche-256x128', rango(281, 292));
   const neto = proporcion(r.soloCon, r.con.n);
   veredicto(ok, neto.a > 0.5 ? 'SE CONFIRMA en un tablero cuatro veces mayor' : r.con.b < 0.5 ? 'HAY QUE CAMBIAR LA FRASE: en el tablero grande no se hunden (en 10 años)' : 'no concluyente');
 });
-seguro('Hallazgo 4.2 (b): con luz uniforme de 2,4, en 64 × 32', () => {
+seguro('Hallazgo 4.2 (b): con luz uniforme de 2,4, en 64 × 32 (arranque en proporción)', () => {
   const T = rango(301, 324);
   const ok = completas(['4-uniforme-64x32'], T);
   const r = parejas('4-uniforme-64x32', T), neto = proporcion(r.soloCon, r.con.n);
-  veredicto(ok, neto.a > 0.5 ? 'HAY QUE AÑADIR A LA FRASE que en 64 × 32 se hunden también con luz uniforme' : r.con.b < 0.5 ? 'la frase vale también en 64 × 32: con luz uniforme no se hunden casi nunca' : 'no concluyente: en 64 × 32 se hunden unas veces sí y otras no (dar la proporción)');
-  if (hechas('4-uniforme-64x32-arranque3', T).length >= 3) { di('  Apoyo, con el mínimo del arranque en proporción al tablero (3 por especie):'); completas(['4-uniforme-64x32-arranque3'], T); parejas('4-uniforme-64x32-arranque3', T); }
+  const tarde = r.tarde && proporcion(r.tarde.soloCon, r.tarde.con.n);
+  veredicto(ok, neto.a > 0.5 ? (tarde && tarde.a > 0.5 ? 'HAY QUE AÑADIR A LA FRASE que en 64 × 32 se hunden también con luz uniforme' : 'HAY QUE AÑADIR que en 64 × 32 con luz uniforme se hunden, pero en el arranque; de lo que pasa después no se puede decir')
+    : r.con.b < 0.5 ? 'la frase vale también en 64 × 32 (25 años): con luz uniforme se hunden en menos de la mitad' : 'no concluyente: en 64 × 32 se hunden unas veces sí y otras no (dar la proporción)');
 });
 
 seguro('Hallazgo 6.11: ¿está seleccionado el umbral de parentesco?', () => {
@@ -179,38 +181,34 @@ seguro('Hallazgo 6.11: ¿está seleccionado el umbral de parentesco?', () => {
     const nadie = texto(serie, s).match(/^\s*\[20;33\]\s+\d+\s+(\S+) %/m);
     return { umbral: media(v.map((x) => x.umbral_parentesco_medio)), comestibles: 100 * media(v.map((x) => x.parejas_comestibles)), nadie: nadie ? Number(nadie[1]) : NaN };
   });
-  let paz = true;
+  const paz = {};
   for (const g of [10, 4]) {
     const [c, s] = series(g).map(lee), k = (l, q) => l.map((x) => x[q]);
     pares.push([k(c, 'umbral'), k(s, 'umbral')]);
     di(`  luz ${g}: umbral medio con ataque ${ic(una(k(c, 'umbral')))}, sin ataque ${ic(una(k(s, 'umbral')))}; diferencia ${ic(dos(k(c, 'umbral'), k(s, 'umbral')))}`);
     di(`    no atacan a nadie (umbral de 20 o más): ${ic(una(k(c, 'nadie')))} % y ${ic(una(k(s, 'nadie')))} %`);
     const muchas = c.filter((x) => x.comestibles > 0.009).length;
-    di(`    parejas comestibles con ataque: mediana ${f(mediana(k(c, 'comestibles')))} %, de ${f(Math.min(...k(c, 'comestibles')))} a ${f(Math.max(...k(c, 'comestibles')))} %; por encima del 0,009 % (el máximo sin el gen) en ${muchas} de ${c.length}`);
-    if (proporcion(muchas, c.length).a <= 0.5) paz = false;
+    di(`    parejas comestibles con ataque: mediana ${f(mediana(k(c, 'comestibles')))} %, de ${f(Math.min(...k(c, 'comestibles')))} a ${f(Math.max(...k(c, 'comestibles')))} %; por encima del 0,009 % (el máximo sin el gen, del experimento original) en ${muchas} de ${c.length}`);
+    paz[g] = proporcion(muchas, c.length).a > 0.5;
   }
   const t = contraste(pares.flatMap(([c, x]) => [[c, 0.5], [x, -0.5]]));
   di(`  las dos luces juntas, con − sin ataque: ${ic(t)}`);
-  veredicto(ok, `umbral: ${t.b < 0 ? 'SE CONFIRMA que los ataques lo bajan' : t.a > 0 ? 'HAY QUE CAMBIAR LA FRASE: los ataques lo suben' : t.a > -3 && t.b < 3 ? 'HAY QUE CAMBIAR LA FRASE: no hay selección apreciable (menos de 3 unidades de 33)' : 'no concluyente'}`);
-  veredicto(ok, `paz por no querer: ${paz ? 'SE CONFIRMA con las dos luces (parejas en que uno podría comerse al otro)' : 'no queda confirmada con las dos luces'}`);
+  veredicto(ok, `umbral: ${t.b < 0 ? 'SE CONFIRMA que los ataques lo bajan' : t.a > 0 ? 'HAY QUE CAMBIAR LA FRASE: los ataques lo suben' : t.a > -3 ? 'HAY QUE CAMBIAR LA FRASE: no se distingue de cuando nadie ataca, y se descarta una bajada de 3 (la que estimó la auditoría)' : 'no concluyente (dar la diferencia con su intervalo; no decir «no hay selección»)'}`);
+  veredicto(ok, `paz por no querer: ${[4, 10].map((g) => `con luz ${g}, ${paz[g] ? 'SE CONFIRMA' : 'no queda confirmada'}`).join('; ')}`);
 });
 
-seguro('Hallazgo 19: dónde se detiene la fidelidad (64 × 32)', () => {
-  const A = '3-fidelidad-desde-arriba', B = '3-fidelidad-desde-abajo', r = {};
-  const ok = {};
-  for (const serie of [A, B]) {
-    ok[serie] = completas([serie], S); if (hechas(serie, S).length < 3) continue;
-    const t = conDatos(serie, S).map((s) => especies(serie, s));
-    const tramo = (a, b, g) => t.map((x) => media(x.filter((y) => y.anio > a && y.anio <= b).map(g)));
-    const fin = tramo(130, 150, (y) => y.fidelidad), antes = tramo(80, 100, (y) => y.fidelidad);
-    r[serie] = { fin, m: una(fin), ritmo: una(fin.map((x, i) => (x - antes[i]) * 2)), alto: una(tramo(130, 150, (y) => y.deciles[9])) };
-    di(`  ${serie}: años 131-150, ${ic(r[serie].m)}; cambio por siglo desde los años 81-100, ${ic(r[serie].ritmo)}`);
-    di(`    reparto por décimas, de menor a mayor (%): ${rango(0, 9).map((k) => f(100 * media(tramo(130, 150, (y) => y.deciles[k])))).join(' · ')}; en la más alta, ${ic(una(tramo(130, 150, (y) => 100 * y.deciles[9])))}`);
-  }
-  const a = r[A], b = r[B];
-  if (a) veredicto(ok[A], `desde arriba: ${a.m.b < 0.85 ? 'HAY QUE CAMBIAR LA FRASE: la media no se queda cerca de 1, baja hasta un valor intermedio' : a.m.a > 0.9 ? 'HAY QUE CAMBIAR LA FRASE: empezando arriba se queda arriba' : 'no concluyente'}${a.m.b < 0.85 && a.alto.a > 0.1 ? '; pero lo más frecuente sigue siendo la fidelidad más alta' : ''}${a.ritmo.a > 0 || a.ritmo.b < 0 ? '; y a los 150 años aún cambiaba: no decir «se detiene»' : ''}`);
-  if (a && b) { const d = dos(a.fin, b.fin); di(`  desde arriba − desde abajo: ${ic(d)}`);
-    veredicto(ok[A] && ok[B], d.a > -0.1 && d.b < 0.1 ? 'las dos se juntan: hay un solo punto de llegada' : d.a > 0.1 ? 'a los 150 años no se han juntado: el punto de llegada queda entre las dos' : 'no concluyente sobre si se juntan'); }
+seguro('Hallazgo 19: dónde se detiene la fidelidad, desde arriba (64 × 32)', () => {
+  const serie = '3-fidelidad-desde-arriba', ok = completas([serie], S);
+  const t = conDatos(serie, S).map((s) => especies(serie, s));
+  const tramo = (a, b, g) => t.map((x) => media(x.filter((y) => y.anio > a && y.anio <= b).map(g)));
+  const fin = tramo(130, 150, (y) => y.fidelidad), antes = tramo(80, 100, (y) => y.fidelidad);
+  const m = una(fin), ritmo = una(fin.map((x, i) => (x - antes[i]) * 2)), alta = una(tramo(130, 150, (y) => 100 * y.deciles[9]));
+  di(`  años 131-150: ${ic(m)}; cambio por siglo desde los años 81-100: ${ic(ritmo)}`);
+  di(`  reparto por décimas, de menor a mayor (%): ${rango(0, 9).map((k) => f(100 * media(tramo(130, 150, (y) => y.deciles[k])))).join(' · ')}; en la más alta, ${ic(alta)}`);
+  // Solo con la mutación, desde 0,95, la media rondaría 0,54 en el año 140 (0,64 si fuera la mitad de rápida): ver PLAN.md.
+  veredicto(ok, `nivel: ${m.b < 0.85 ? 'baja hasta un valor intermedio' : m.a > 0.9 ? 'empezando arriba se queda arriba' : 'no concluyente'}`);
+  veredicto(ok, `¿se detiene?: ${ritmo.a > -0.1 && ritmo.b < 0.1 ? 'sí (cambia menos de 0,1 por siglo)' : ritmo.a > 0 || ritmo.b < 0 ? 'no: a los 150 años aún cambia' : 'no concluyente; no decir «se detiene»'}`);
+  veredicto(ok, `frente a la mutación sola: ${m.a > 0.64 ? 'queda por encima: la selección la sostiene' : m.b < 0.54 ? 'no queda por encima' : 'no concluyente'}${alta.a > 16 ? '; la décima más alta tiene más del 16 %: lo favorecido sigue siendo heredar casi siempre' : ''}`);
 });
 
 seguro('Hallazgo 20: ¿baja la fidelidad los primeros 10 años? (128 × 64)', () => {

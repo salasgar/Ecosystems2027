@@ -1,7 +1,8 @@
 # Comprobaciones de los hallazgos de los experimentos 1, 2, 3, 4 y 6: plan
 
 Escrito por Claude el 2026-12-26, **antes de lanzar ninguna simulación de estas**, sin revisar por
-Juan Luis. Sale de la auditoría de esos hallazgos (`notas/jornada-2026-12-26/auditoria-hallazgos-1-a-6.md`,
+Juan Luis. Corregido esa misma noche tras una revisión independiente, también **antes de simular** (qué cambió, al
+final). Sale de la auditoría de esos hallazgos (`notas/jornada-2026-12-26/auditoria-hallazgos-1-a-6.md`,
 en el árbol principal), que encontró frases que dicen más de lo que los datos sostienen y propuso nueve
 simulaciones. Aquí se hacen las cinco primeras. No es un experimento nuevo: no hay reglas nuevas ni se
 toca el motor, y el resultado será una propuesta de redacción para `HALLAZGOS.md`, no un cambio.
@@ -25,7 +26,8 @@ toca el motor, y el resultado será una propuesta de redacción para `HALLAZGOS.
   donde una quede a medias no hay veredicto.
 - Cinco comprobaciones sin corregir por ser varias: cada una responde a una frase distinta.
 - **No se cambia ningún criterio después de ver los datos.** Lo que se mire de más irá marcado como posterior.
-- Hay pilotos previos, solo de coste (semillas 901 y 902, de 1 a 10 años). No cuentan.
+- Hay pilotos previos, de coste y de recambio (semillas 901 a 903, de 1 a 10 años). No cuentan. Los que se citan están en
+  `pilotos/`.
 
 ## 1. Hallazgo 12: ¿ganan los que tienen rumbo por colonizar la tierra que se vacía?
 
@@ -33,15 +35,16 @@ toca el motor, y el resultado será una propuesta de redacción para `HALLAZGOS.
 casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador».
 
 **Qué falta:** la misma competencia sin tierra que se vacíe. Con `inclinacion = 0` no hay estaciones y el
-tablero está lleno todo el año. Pero eso cambia dos cosas a la vez: en el piloto, sin estaciones muere al
-año la tercera parte de organismos (1 969 frente a 6 921 en el tercer año), así que todo iría más despacio
-y «no pierden» podría ser «aún no ha dado tiempo». Por eso hay una tercera serie, sin estaciones y con la
-muerte al azar multiplicada por tres (`mortalidad = 0,0000105`), que iguala el recambio (6 348 muertes)
-con huecos sueltos en vez de tierra vacía.
+tablero está lleno todo el año. Pero eso cambia dos cosas a la vez: en los pilotos, sin estaciones hay 1,0 muertes
+por organismo y año y con ellas 4,3, así que todo iría más despacio y «no pierden» podría ser «aún no ha dado
+tiempo». Por eso hay una tercera serie, sin estaciones y con la muerte al azar multiplicada por 4,2
+(`mortalidad = 0,0000147`), que da 4,2 y 4,3 muertes por organismo y año en dos pilotos. No iguala de qué se
+muere (con estaciones, casi todos de hambre; aquí, casi todos al azar), y **sus huecos también se colonizan**: son
+huecos sueltos en vez de una franja entera. Lo que distingue es eso, y no «colonizar» de «no colonizar».
 
 **Series**, parámetros del experimento 2, 64 × 32, 60 años, semillas 11 a 22 en las tres:
 `2-con-estaciones`, `2-sin-estaciones` (`inclinacion=0`) y `2-sin-estaciones-recambio`
-(`inclinacion=0 mortalidad=0.0000105`).
+(`inclinacion=0 mortalidad=0.0000147`).
 
 **Medida:** cambio, entre los años 5 y 60, del logaritmo de la razón errantes / con rumbo (sumando 0,5 a cada
 uno). Desde el año 5 porque la siembra ocupa el 30 % del tablero y el primer reparto es también colonizar
@@ -55,36 +58,39 @@ de ocupación; sin estaciones, ninguna baja del 90 %. Si no se cumple, no conclu
 - **Se confirma** si en las dos series sin estaciones se descarta que pierdan la mitad o más de lo que pierden
   con ellas (intervalo de «cambio sin estaciones − la mitad del cambio con estaciones» por encima de 0). Si aun
   así pierden algo (intervalo del cambio por debajo de 0), se dice «en su mayor parte».
-- **Hay que cambiar la frase** si en alguna de las dos pierden (intervalo por debajo de 0) y al menos la
-  mitad que con estaciones. Si es en la de recambio igualado: «Los que tienen rumbo ganan también donde nada
-  se vacía; que dominen los polos es consecuencia, no causa».
-- **No concluyente** en los demás casos.
+- **Hay que cambiar la frase** si en alguna de las dos pierden y se descarta que sea menos de la mitad que con
+  estaciones (los dos intervalos por debajo de 0). Si es en la de recambio igualado: «Los que tienen rumbo ganan también
+  llenando huecos sueltos: no hace falta que se vacíe una franja entera».
+- **No concluyente** en los demás casos, también si pierden algo y no se sabe si más o menos de la mitad.
 
 **Predicción:** se confirma. Espero cambios cercanos a 0 sin estaciones (entre −0,5 y 0,5) y, con el
 recambio igualado, una pérdida pequeña o ninguna. Mi duda mayor es esa serie: en huecos sueltos puede que
 avanzar en línea recta también ayude.
 
-## 2. Hallazgo 14: ¿el precio de colonizar es de la especie o del sitio?
+## 2. Hallazgo 14: ¿viven menos los que tienen rumbo también cuando están solos?
 
 **Texto actual:** «Colonizar tiene un precio. Los que tienen rumbo viven menos (88 días frente a 115) y
 mueren más de inanición (76 % frente a 69 %)».
 
 **Qué falta:** en el experimento 1 los errantes, solos, viven 92 días. Si cada especie sola vive lo mismo, la
-diferencia no la pone la especie sino dónde vive cada una cuando compiten.
+diferencia no es un precio que pague la especie por moverse como se mueve: aparece al competir.
 
-**Series**, parámetros del experimento 2, 64 × 32, 20 años, midiendo las muertes de los años 11 a 20
-(`desplazamiento.mjs`), semillas 11 a 22: `2-vida-juntos`, `2-vida-solo-errantes` (`fraccionConRumbo=0`),
-`2-vida-solo-con-rumbo` (`fraccionConRumbo=1`) y `2-vida-juntos-sin-estaciones` (`inclinacion=0`).
+**Series**, parámetros del experimento 2, 64 × 32, 30 años, midiendo las muertes de los años 21 a 30, los mismos del hallazgo
+(`desplazamiento.mjs`), semillas 11 a 22: `2-vida-juntos`, `2-vida-solo-errantes` (`fraccionConRumbo=0`) y
+`2-vida-solo-con-rumbo` (`fraccionConRumbo=1`). Como extra que no decide, `2-vida-juntos-sin-estaciones`.
 
 **Medida:** vida media por semilla, con rumbo − errantes. La inanición se da también, sin decidir.
 **Premisa:** juntos, los de rumbo viven menos (intervalo por debajo de 0).
 
-**Criterio:** *se confirma* que es de la especie si solas también viven menos y al menos la mitad que juntas;
-*hay que cambiar la frase* («…pero solas las dos viven casi lo mismo: la diferencia es de dónde vive cada
-una») si se descarta que solas haya la mitad de la diferencia; *no concluyente* si no, o si falla la premisa.
+**Criterio:** *se confirma* que es de la especie si solas también viven menos y se descarta que sea menos de la mitad
+que juntas; *hay que cambiar la frase* a «…pero cada especie sola vive casi lo mismo: la diferencia aparece cuando
+compiten» si se descarta que solas haya la mitad de la diferencia; *no concluyente* si no, o si falla la premisa. Que la
+diferencia sea **de dónde vive cada una** es la explicación probable, no algo que esto mida: se escribirá como tal.
 
-**Predicción:** hay que cambiar la frase. Riesgo: que en 64 × 32 no se reproduzca la diferencia de partida.
-No se compara dentro de la misma latitud, que era lo que pedía la auditoría: la herramienta no guarda dónde muere cada uno.
+**Predicción:** hay que cambiar la frase. Riesgos: que en 64 × 32 no se reproduzca la diferencia de partida (en un piloto,
+en el año 3, los de rumbo vivían 80 días y los errantes 76), y que las semillas varíen mucho. Esa dispersión no se
+conoce; según la revisión, con una desviación de 8 días el criterio acierta el 95 % de las veces, y con 18, el 35 %.
+Además, los errantes van a menos y eso alarga algo su edad media al morir (3 o 4 días de los 27, estima la revisión).
 
 ## 3. Hallazgo 4.2: ¿depende el hundimiento del tamaño del tablero?
 
@@ -92,8 +98,13 @@ No se compara dentro de la misma latitud, que era lo que pedía la auditoría: l
 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos». Y, en las preguntas abiertas, que con luz
 uniforme no se hunden. Todo es de 128 × 64.
 
-**(a) `4-dia-noche-256x128`:** parámetros del experimento 4, `modoLuz=binaria ganancia=3.6`, 256 × 128, parejas
-desde el instante 0 con carnívoros al 1 %, censo cada 10 días, **10 años** (en 128 × 64 la última extinción
+**El arranque, en proporción.** El experimento repone durante 30 días hasta 10 animales de cada especie, sea cual sea
+el tablero. En los datos guardados de 64 × 32 con luz uniforme se hunden 5 parejas de 6, pero los días 40, 40, 40, 50 y 60: con
+diez por especie se meten ocho veces más repuestos por casilla que en 128 × 64, y eso basta para explicarlo. Aquí
+`minimoArranque` va con las casillas: 40 en 256 × 128 y 3 en 64 × 32 (la proporción exacta es 2,5).
+
+**(a) `4-dia-noche-256x128`:** parámetros del experimento 4, `modoLuz=binaria ganancia=3.6 minimoArranque=40`, 256 × 128,
+parejas desde el instante 0 con carnívoros al 1 %, censo cada 10 días, **10 años** (en 128 × 64 la última extinción
 fue el día 2 520, año 7), semillas 281 a 292.
 
 - *Se confirma* si el intervalo de las parejas en que se extinguen solo con carnívoros queda por encima del 50 %
@@ -102,25 +113,21 @@ fue el día 2 520, año 7), semillas 281 a 292.
   extinciones con carnívoros queda por debajo del 50 % (2 de 12 o menos).
 - *No concluyente* entre medias.
 
-**(b) `4-uniforme-64x32`:** luz uniforme de 2,4 (la base del experimento 4), 64 × 32, 50 años, semillas 301 a 324.
+**(b) `4-uniforme-64x32`:** luz uniforme de 2,4 (la base del experimento 4), 64 × 32, `minimoArranque=3`, 25 años, semillas
+301 a 324.
 
 - *Hay que añadir* que en 64 × 32 se hunden también con luz uniforme, si el intervalo de «solo con carnívoros»
-  queda por encima del 50 % (18 de 24).
-- *La frase vale también en 64 × 32* si el de las extinciones con carnívoros queda por debajo del 50 % (6 de 24).
+  queda por encima del 50 % (18 de 24) **y también** sin las parejas con extinciones antes del día 356. Si solo pasa
+  contándolas: «se hunden, pero en el arranque».
+- *La frase vale también en 64 × 32* (en 25 años) si el de las extinciones con carnívoros queda por debajo del 50 % (6 de 24).
 - *No concluyente* entre medias; se da la proporción.
-
-En las dos se da también la cuenta sin las parejas con extinciones antes del día 356, que era el control del
-experimento. Y hay un estorbo que la auditoría no menciona: el arranque repone hasta 10 animales de cada
-especie **sea cual sea el tablero**, así que en 64 × 32 hay cuatro veces más carnívoros por casilla que en
-128 × 64. La serie de apoyo `4-uniforme-64x32-arranque3` (`minimoArranque=3`, mismas semillas) lo pone en
-proporción; no decide.
 
 Límite que no se puede quitar: las filas de los polos tienen 5 vecinas en vez de 8, y ahí se muere menos al azar y
 se caza menos. Al cambiar el tamaño cambia la parte del tablero que son esas filas (6 % con 32 filas, 3 % con 64 y
 1,6 % con 128). Iría en contra de lo que se espera en (b), porque daría más refugio al tablero pequeño.
 
-**Predicción:** (a) se confirma, con 11 o 12 de 12, quizá más tarde que en el tablero de siempre; (b) hay que
-añadirlo, con unas 18 a 22 de 24, y menos con el arranque en proporción.
+**Predicción:** (a) se confirma, con 11 o 12 de 12, quizá más tarde que en el tablero de siempre. (b) No lo sé: con el arranque en
+proporción espero bastantes menos hundimientos que antes, entre 6 y 16 de 24, y por tanto «no concluyente».
 
 ## 4. Hallazgo 6.11: ¿está seleccionado el umbral de parentesco?
 
@@ -140,46 +147,55 @@ ampliación entera**; si no, 12. Eso lo decide el reloj, no el resultado.
 luz por separado se da, sin decidir.
 
 **Criterio del umbral:** *se confirma* que los ataques lo bajan si el intervalo queda por debajo de 0; *hay que
-cambiar la frase* a «no se distingue de un gen sin efecto» si queda entero entre −3 y 3 (el rango es de 0 a
-33, y la auditoría estima 3), o a «lo suben» si queda por encima de 0; si no, *no concluyente*.
+cambiar la frase* a «no se distingue de cuando nadie ataca» si incluye el 0 y queda entero por encima de
+−3, o a «lo suben» si queda por encima de 0; si no, *no concluyente*. El −3 no es un margen de «da igual»: es la bajada que
+estimó la auditoría, y lo que se diría es que esa bajada queda descartada. Si sale no concluyente se propondrá la diferencia
+con su intervalo, sin escribir «no hay selección».
 **Criterio de la paz:** la medida buena no son los encuentros perdonados, sino las parejas vecinas en que uno
-podría comerse al otro. *Se confirma* si, con las dos luces, superan el 0,009 % (el máximo sin el gen) en 10
-de 12 semillas (14 de 18).
+podría comerse al otro. *Se confirma*, para cada luz, si superan el 0,009 % (el máximo sin el gen) en 10
+de 12 semillas (14 de 18). Ese máximo es de las seis semillas del experimento original, no de esta tanda, y es el de luz 4; con
+luz 10 fue menor, así que ahí es exigente.
 
 **Predicción:** el umbral sale algo más bajo con ataques (−2 o −3), pero con 12 semillas por serie el intervalo
-tendrá unos ±2,7, así que lo más probable es que roce el «no concluyente». La paz se confirma con luz 4 y
+tendrá unos ±2,7. Según la revisión, si el efecto fuera de −3 saldría entre el 48 y el 67 % de las veces con 12 semillas y
+entre el 68 y el 84 % con 18; si no hubiera efecto, lo más probable con 12 es «no concluyente». La paz se confirma con luz 4 y
 está en el límite con luz 10.
 
 ## 5. Hallazgo 19: ¿dónde se detiene la fidelidad?
 
 **Texto actual:** «No se sabe dónde se detiene. A los 200 años sigue subiendo una décima por siglo».
 
-**Series**, parámetros del experimento 3 con solo herederos (`fraccionConRumbo=0 fraccionHerederos=1`), 64 × 32, 150
-años, semillas 11 a 22: `3-fidelidad-desde-arriba` (fidelidad inicial de 0,9 a 1) y `3-fidelidad-desde-abajo` (de
-0 a 0,1). Con la siembra uniforme ya hay datos: en este tablero se para en torno a 0,70 desde el año 100. La
-mutación sola llevaría la media a 0,5 desde cualquier sitio, en unos 60 años por cada reducción a la tercera
-parte (cuenta aproximada, con 3 o 4 generaciones al año).
+**Serie** `3-fidelidad-desde-arriba`: parámetros del experimento 3 con solo herederos (`fraccionConRumbo=0
+fraccionHerederos=1`), 64 × 32, 150 años, semillas 11 a 22, fidelidad inicial de 0,9 a 1. Con la siembra uniforme ya hay datos en este
+tablero: entre los años 81-100 y 131-150 aún subía (+0,12 por siglo, de 0,03 a 0,20, según la revisión), en torno a 0,7.
 
-**Medida:** fidelidad media de los años 131 a 150, y su reparto por décimas.
+**La mutación sola** llevaría la media a 0,5 desde cualquier sitio, así que bajar desde 0,95 no dice nada de la
+selección. Con pasos de 0,03 y unas 4 generaciones al año, la distancia a 0,5 se reduce a la tercera parte cada 60 años: en el año 140
+quedaría en 0,54, y en 0,64 si fuera la mitad de rápido. Es una cuenta, no una simulación.
 
-**Criterio, desde arriba:** *hay que cambiar la frase* a «en 64 × 32 la media se detiene en un valor intermedio» si
-el intervalo queda por debajo de 0,85; a «se queda arriba» si queda por encima de 0,9; si no, *no concluyente*.
-Si además en la décima más alta hay más del 10 % de los organismos (intervalo entero), se añade que lo más
-frecuente es la fidelidad más alta: la media sería intermedia porque la mutación la aparta de 1, no porque
-haya un óptimo intermedio. Y si el cambio entre los años 81-100 y 131-150 se distingue de 0, no se dice «se detiene», sino
-«a los 150 años va por… y aún cambia». **Las dos juntas:** *un solo punto de llegada* si la diferencia cabe entre −0,1 y
-0,1; *a los 150 años no se han juntado* si supera 0,1; si no, *no concluyente*. En el tablero por defecto,
-nada de esto se comprueba.
+**Medidas:** fidelidad media de los años 131 a 150, su cambio por siglo desde los años 81 a 100, y su reparto por décimas.
 
-**Predicción:** desde arriba baja a 0,70-0,78, con la décima más alta como la más llena. Desde abajo sube a
-0,5-0,7. Es probable que no quede claro si se juntan.
+**Criterio**, tres respuestas separadas:
+
+- *Nivel:* «baja hasta un valor intermedio» si el intervalo queda por debajo de 0,85; «se queda arriba» si queda por encima
+  de 0,9; si no, no concluyente.
+- *¿Se detiene?* Sí, si el intervalo del cambio cabe entero entre −0,1 y 0,1 por siglo; no, si queda entero a un lado de 0;
+  si no, no concluyente, y no se escribe «se detiene».
+- *Frente a la mutación sola:* «la selección la sostiene» si el nivel queda por encima de 0,64; «no queda por encima» si
+  queda por debajo de 0,54. Si además la décima más alta tiene más del 16 % de los organismos (lo que dejaría la mutación
+  sola en el caso lento), se añade que lo favorecido sigue siendo heredar casi siempre.
+
+La frase nueva solo valdrá para 64 × 32; en el tablero por defecto no se comprueba nada de esto. **No se hace** la serie desde
+abajo que proponía la auditoría: costaba 35 minutos y no cabía. Queda sin respuesta si hay un solo punto de llegada.
+
+**Predicción:** baja a 0,70-0,78, por encima de la mutación sola, con la décima más alta como la más llena. No sé si se verá que se detiene.
 
 ## 6. Hallazgo 20: ¿baja la fidelidad al principio?
 
 **Texto actual:** «Al principio baja. En los primeros 10 años la fidelidad cae a 0,44 en las seis semillas, y luego
 se recupera». Se vio sin buscarlo.
 
-**Serie** `3-bajada-inicial`: la orden 3 de la ficha 03 (solo herederos, 128 × 64), 15 años, semillas 11 a 22.
+**Serie** `3-bajada-inicial`: la orden 3 de la ficha 03 (solo herederos, 128 × 64), 10 años, semillas 11 a 22.
 
 **Medida:** cambio de la fidelidad media entre los años 0 y 10. **Criterio:** *se confirma* si el intervalo queda por
 debajo de 0 (y se dice si la caída puede ser menor de 0,03); *hay que cambiar la frase* si llega a 0 y descarta una
@@ -189,16 +205,37 @@ caída de 0,03 o más; si no, *no concluyente*. Que «luego se recupera» no se 
 
 ## Orden, coste y lo que queda fuera
 
-Orden de más a menos necesario: 1, 2, 3 (a y b), 4, 5 desde arriba, 6, 5 desde abajo, la ampliación del 4 y la serie
-de apoyo del 3. El 6 va antes que la segunda mitad del 5 porque cuesta la tercera parte.
-
 Coste medido en pilotos, con la máquina muy cargada (segundos de procesador por año simulado): 64 × 32, 7 con
-estaciones y 9 sin ellas o en el experimento 6; 256 × 128 con día y noche, unos 50 por rama; experimento 4 en 64 × 32,
-2,7 por rama. Con 6 hilos, en minutos: bloque 1, 50; 2, 20; 3a, 35; 3b, 18; 4, 48; 5 desde arriba, 35; 6, 11; 5
-desde abajo, 35. Suman 252 con esas cifras, que son pesimistas, y hay 228 útiles entre las dos tandas. **Es
-fácil que «desde abajo» quede a medias y que la ampliación del 4 y la serie de apoyo no lleguen a correr.**
+estaciones y 9 sin ellas o en el experimento 6; 128 × 64, 22; 256 × 128 con día y noche, unos 50 por rama; experimento 4
+en 64 × 32, 2,7 por rama. Con 6 hilos:
 
-De las nueve simulaciones de la auditoría quedan fuera las cuatro últimas, por presupuesto: el ataque con mucha
-luz (6.3), la población con luz 2,4 (6.5), más semillas de la victoria de los herederos (16) y el experimento 1 con
-más semillas (4, 5 y 6). Y, de la primera, los 150 años: bastan 60, porque con estaciones a los 60 ya queda
-un 7,5 % de errantes. Tampoco se repite en 128 × 64, que costaría unos 50 minutos: el resultado valdrá para 64 × 32.
+| Bloque | Qué | Minutos | Acumulado |
+|---|---|---|---|
+| 1 | Hallazgo 12 | 50 | 50 |
+| 2 | Hallazgo 14 | 21 | 71 |
+| 3 | 4.2 (a) | 33 | 104 |
+| 4 | 4.2 (b) | 9 | 113 |
+| 5 | 6.11 | 48 | 161 |
+| 6 | Hallazgo 20 | 7 | 168 |
+| 7 | Hallazgo 19 | 35 | 203 |
+| 8 | Extra: ampliación del 6.11 | 24 | 227 |
+| 9 | Extra: vida juntos sin estaciones | 9 | 236 |
+
+Hay 228 minutos útiles entre las dos tandas. Los seis primeros bloques caben con un 25 % de margen (210). El 7 cabe si el coste no
+sube más de un 12 %; **con un 25 % más se queda sin veredicto**. Los extras solo correrán si la máquina va más deprisa
+que en los pilotos.
+
+Quedan fuera por presupuesto, de las nueve simulaciones de la auditoría, las cuatro últimas (6.3, 6.5, 16 y el experimento 1 con más
+semillas), la mitad de la cuarta (la fidelidad desde abajo), los 150 años de la primera (a los 60 ya queda un 7,5 % de errantes con
+estaciones) y repetir el 12 y el 14 en 128 × 64: su resultado valdrá para 64 × 32.
+
+## Qué cambió tras la revisión independiente (26-12, antes de simular)
+
+| Hallazgo | Antes | Ahora |
+|---|---|---|
+| 4.2 | Arranque de 10 por especie en todos los tableros; la serie en proporción, de apoyo y la última | En proporción en las dos series que deciden; en 64 × 32 decide también la cuenta sin el primer año; 25 años en vez de 50. Sin serie de apoyo: el caso de 10 ya está en los datos guardados |
+| 14 | Años 11 a 20; «es de dónde vive cada una» | Años 21 a 30; «aparece cuando compiten» |
+| 12 | Muerte al azar por 3, que igualaba las muertes totales; «donde nada se vacía» | Por 4,2, que iguala las muertes por organismo; «llenando huecos sueltos». La mitad se exige con intervalo en los dos sentidos |
+| 19 | «Se detiene» si el cambio no se distinguía de 0; sin referencia; serie desde abajo | Intervalo dentro de ±0,1 por siglo; comparación con la mutación sola; sin serie desde abajo |
+| 6.11 | «No hay selección apreciable» si cabía en ±3 | «Se descarta una bajada de 3» |
+| 20 | 15 años | 10, que es lo que usa el análisis |
