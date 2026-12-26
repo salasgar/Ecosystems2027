@@ -2,7 +2,7 @@
 
 **Característica:** 5, orden a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)), con un pie en la 1, la biodiversidad.
 
-**Estado (2026-12-26): programado y sin simular.** Juan Luis ha aprobado el diseño. El mecanismo está en la app, apagado por defecto. La tanda de 320 simulaciones no se ha lanzado.
+**Estado (2026-12-26): programado y publicado en la web; falta la tanda.** Juan Luis ha aprobado el diseño. El mecanismo está en la app, apagado por defecto. La tanda de 320 simulaciones (`lanza.sh`) está en la cola común desde el 27 de diciembre y dejará sus resultados en `resultados/`.
 
 La idea es de Juan Luis, del 2026-12-26, después de probar el [experimento 17](../17-rutas-metabolicas/EXPERIMENTO.md):
 
@@ -185,8 +185,7 @@ no están en la tanda, y la tabla 23, además, 20 años en la app. No cuentan co
 ## Cómo repetirlo
 
 ```
-node herramientas/rutas-zonas.mjs --parametros experimentos/32-nutrientes-y-toxicos/parametros.json --salida corridas.jsonl --hilos 6   # la tanda; se puede cortar y seguir
-node herramientas/rutas-zonas-informe.mjs corridas.jsonl                        # aplica los criterios
+bash experimentos/32-nutrientes-y-toxicos/lanza.sh                             # la tanda y el informe con los criterios; se puede cortar y seguir
 
 python3 experimentos/32-nutrientes-y-toxicos/previo/elige-tablas.py             # las tablas, a partir de previo/detalle-*.txt
 node herramientas/rutas-medio.mjs --costes 0.2 --detalle si --tablas 1-100      # y 101-200, 201-300: previo/detalle-*.txt
