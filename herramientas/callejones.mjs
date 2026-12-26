@@ -23,7 +23,7 @@
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
-import { writeFileSync } from 'node:fs';
+import { realpathSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { crearMundo, sembrar, colocar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
@@ -251,4 +251,5 @@ async function principal() {
 }
 
 if (!isMainThread && workerData?.historia) simular(workerData);
-else if (isMainThread && process.argv[1] === fileURLToPath(import.meta.url)) await principal();
+else if (isMainThread && process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) // realpath: se puede lanzar con un enlace
+  await principal();

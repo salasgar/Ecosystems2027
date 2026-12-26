@@ -83,6 +83,33 @@ Cada historia se simula con las dos reglas y las mismas semillas: cuatro condici
 - **Si el hueco sigue cambiando al acabar** (la última cuarta parte se aparta de la tercera más de dos
   errores típicos), se alarga a 100 años con 4 semillas antes de concluir.
 
+### Lo que faltaba por fijar, añadido el 2026-12-26 antes de la tanda
+
+El diseño del 25 dejaba sin criterio las preguntas 3 y 4 y la corrida 4. Se fija aquí sin tocar lo de
+arriba y sin haber visto más que las pruebas previas y una de 4 años con la semilla 101.
+
+- **Pregunta 3, la distancia.** El hueco con `mejor` depende de la distancia si, con las semillas 1 a 6, el
+  de 10 letras menos el de 14 es mayor que dos veces su error típico (por parejas de semilla). Aviso: el hueco no
+  puede pasar de 14 menos el nivel de partida (6,5 con 10 letras, 4,75 con 12 y 2 con 14), así que se da
+  también como parte de ese máximo.
+- **Pregunta 4, al azar.** Los callejones salen solos si, con `mejor`, los dos genes se pisan en al menos 4
+  de las 16 semillas y en ellas la **suma de los dos niveles** en la última cuarta parte es menor que en las
+  que no se pisan, con una diferencia mayor que dos veces el error típico combinado. Se usa la suma porque ahí
+  cualquiera de los dos genes puede ser el que pierda. Con menos de 4 semillas en un grupo no se concluye nada.
+- **Corrida 4, las tablas.** El callejón no es cosa de la tabla de la nota si el criterio del hueco (más de
+  dos errores típicos) se cumple en al menos dos de las tres.
+- **La puerta trasera.** El artículo [Callejones con puerta trasera](../../articulos/callejones-evolutivos/index.html)
+  vio en el experimento 8 plantas que salían del callejón poniendo el gen en otro sitio, casi siempre después
+  de una etapa de cazadores. Aquí no hay ataque: esa puerta no existe y solo queda la mutación. Un linaje
+  pegado **ha salido** si, en más de la mitad de las muestras de la última cuarta parte, la separación más común
+  entre la mejor fotosíntesis y la mejor reproducción es de 17 letras o más en los dos sentidos. Se cuenta en
+  cuántas semillas pasa con cada regla y en qué año empieza.
+
+**Predicciones de Claude, con cifras (2026-12-26, antes de la tanda):** (1) con `mejor` y 10 letras, un hueco de 2 a 4
+niveles que no se cierra, y como mucho 3 de 10 linajes que salen; (2) con `suma`, el hueco baja a menos de la
+mitad, pero no de 0,5; (3) hueco de 10 > de 12 > de 14; (4) al azar, los genes se pisan en entre 4 y 8 semillas
+de 16, y la diferencia va en el sentido esperado pero no llega a dos errores típicos.
+
 **Lo que se espera (hipótesis).** Con `mejor`, un hueco que no se cierra. Con `suma`, segundas copias
 en los pegados y un hueco mucho menor. A más distancia entre los genes, menos hueco.
 
@@ -104,6 +131,14 @@ COMUN="--parametros $C/parametros.json --anios 40 --hilos 6"
 | 2 | La distancia entre los genes | la 1 con 6 semillas y `--distancia D`, con D = 12 y 14 | `dD.txt` y `.csv` |
 | 3 | Sembrando al azar | `node herramientas/callejones.mjs $COMUN --historias azar --semillas 1,…,16 --salida $C/resultados/azar.csv longitudCromosoma=68` | `azar.txt` y `.csv` |
 | 4 | Otras tablas de código | la 1 con 4 semillas y `semillaCodigo=T`, con T = 1, 2 y 5 | `tabla-T.txt` y `.csv` |
+| 5 | Alargar, solo si lo pide el criterio | la 1 con 4 semillas y `--anios 100` | `largo.txt` y `.csv` |
+
+Todas seguidas: `bash experimentos/18-callejones/lanza.sh 6`, que se salta las que ya estén hechas. La 5, con
+`bash experimentos/18-callejones/lanza.sh 6 largo`.
+
+**Presupuesto (2026-12-26):** 150 minutos de reloj con 6 hilos. Una prueba de 4 años da unos 5 segundos de
+procesador por año con 150 letras y 3,4 con 68: unas 9 horas de procesador, o de 90 a 140 minutos. No se recorta nada
+de antemano. El orden es 1, 2, 3 y 4, con un tope de 130 minutos: si no da tiempo, lo que se queda fuera son las tablas.
 
 En la 3, el cromosoma es de 68 letras para que los genes caigan cerca a menudo: a menos de 17 letras,
 una de cada dos veces si se repartieran al azar. Se mira a qué distancia están la primera vez que más
