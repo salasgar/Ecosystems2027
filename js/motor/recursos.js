@@ -17,6 +17,9 @@
 //     casillas reciben las mismas visitas: comer en el borde no es ni mejor ni peor.
 //   - Con `agotamientoRecursos` = «no», comer no baja las existencias: están siempre en el tope,
 //     y lo que recibe cada uno no depende de los demás.
+//   - Con `agotamientoRecursos` = «comun» (control), lo que come cada uno se descuenta a partes iguales
+//     de los K recursos de la casilla. La comida escasea igual, pero vivir de un recurso no lo gasta
+//     más que a los otros: de los K hay siempre lo mismo, y ser raro no tiene premio.
 //   - Con `efectoRecursos` = «no» (control), las aptitudes se heredan y mutan igual, pero todos
 //     comen lo mismo: la parte `voracidadRecurso` / K de cada recurso.
 //
@@ -134,6 +137,7 @@ export function comerTodos(mundo, N, inicio, sentido, est) {
   const tope = p.topeRecurso;
   const repone = p.reposicionRecurso;
   const seAgota = p.agotamientoRecursos !== 'no';
+  const comun = p.agotamientoRecursos === 'comun';
   const casillas = lado * lado;
   const R = p.radioRecurso;
   const R2 = 2 * m; // para doblar las filas en los polos
@@ -178,9 +182,10 @@ export function comerTodos(mundo, N, inicio, sentido, est) {
         for (let k = 0; k < K; k++) {
           const come = cabe * parte[suyo + k] * existencias[base + k];
           comido[k] += come;
-          if (seAgota) existencias[base + k] -= come;
+          if (seAgota && !comun) existencias[base + k] -= come;
         }
         const gana = total > hueco ? hueco : total;
+        if (comun) for (let k = 0; k < K; k++) existencias[base + k] = Math.max(0, existencias[base + k] - gana / K);
         energia[i] = total > hueco ? cap[i] : E + gana;
         ingreso += gana;
       }

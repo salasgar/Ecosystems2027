@@ -66,6 +66,25 @@ test('recursos: sin agotamiento, lo que se come no depende de lo comido antes ni
   assert.deepEqual(existenciasMedias(m), [20, 20, 20]);
 });
 
+test('recursos: con agotamiento común falta la misma comida, pero de todos los recursos por igual', () => {
+  const mundos = ['si', 'comun'].map((agotamientoRecursos) => {
+    const m = mundoMudo({ ...CON, agotamientoRecursos });
+    colocar(m, 4, 4, genes({ aptitud: [1, 0, 0] }), 100);
+    avanzar(m, 1);
+    return m;
+  });
+  const b = (4 * mundos[0].n + 4) * 3;
+  const hay = mundos.map((m) => Array.from(m.recursos.existencias.subarray(b, b + 3)));
+  cerca(mundos[0].energia[0], 105); cerca(mundos[1].energia[0], 105); // comen lo mismo
+  assert.deepEqual(hay[0], [15, 20, 20]);
+  hay[1].forEach((x) => cerca(x, 20 - 5 / 3));
+  const v = vivo({ agotamientoRecursos: 'comun', radioRecurso: 3 });
+  avanzar(v, 8000);
+  const e = existenciasMedias(v);
+  cerca(e[0], e[1]); cerca(e[0], e[2]);
+  assert.ok(e[0] < 19 && v.cont.nacimientos > 50);
+});
+
 test('recursos: nadie come más de lo que le cabe, y lo que no cabe se queda en la casilla', () => {
   const m = mundoMudo(CON);
   colocar(m, 4, 4, genes({ cap: 102, aptitud: [0.5, 0.5, 0] }), 101);
@@ -144,7 +163,7 @@ test('recursos: formas de empezar', () => {
 });
 
 test('recursos: la energía cuadra y el estado es coherente en un mundo que nace y muere', () => {
-  for (const extra of [{}, { agotamientoRecursos: 'no' }, { efectoRecursos: 'no', radioRecurso: 3 }, { recursos: 1 }, { recursos: 4, aptitudInicial: 'azar' }]) {
+  for (const extra of [{}, { agotamientoRecursos: 'no' }, { agotamientoRecursos: 'comun', radioRecurso: 3 }, { efectoRecursos: 'no', radioRecurso: 3 }, { recursos: 1 }, { recursos: 4, aptitudInicial: 'azar' }]) {
     const m = vivo(extra);
     const E0 = energiaTotal(m);
     avanzar(m, 8000);
@@ -250,6 +269,28 @@ test('recursos, análisis: cada veredicto sale cuando toca, y sin ocho semillas 
   assert.match(haceFalta(estable, [estable, uno], uno), /se contradicen/);
   assert.equal(haceFalta(estable, [undefined], uno), 'sin datos');
   assert.equal(haceFalta(estable, [mitad], uno), 'no concluyente');
+  assert.equal(haceFalta(estable, [mitad], uno, [uno], mitad), 'no concluyente', 'la corta no cuenta si con todo puesto no sale en ese plazo');
+  assert.match(haceFalta(estable, [mitad], uno, [uno], estable), /^hace falta/);
+  const extinta = { ...medir(inventada()), extinta: 0.5, con2: 0, con2Bajo: 0, con2Testigo: 0, recuperacion: NaN };
+  const muere = juzgar([...ocho(() => ({ desde: 99 })).slice(0, 6), extinta, extinta]);
+  assert.equal(muere.veredicto, 'se extingue');
+  assert.equal(haceFalta(estable, [muere], uno), 'no concluyente');
   assert.match(haceFalta(uno, [uno], uno), /^no se puede decir/);
   assert.match(haceFalta(estable, [uno], estable), /control neutro/);
+});
+
+test('recursos, análisis: un grupo mejor que los demás, sea raro o no, no cuenta como vuelta', () => {
+  // Tres grupos de un tercio; el primero gana un 4 % por generación en todas las ramas, 13 generaciones por cuarto de año.
+  const ramas = [0, 1, 2].map((g) => {
+    const f0 = [0, 1, 2].map((q) => (q === g ? 1 / 12 : 11 / 24));
+    const partes = Array.from({ length: 9 }, (_, c) => {
+      const w = f0.map((f, q) => f * (q === 0 ? Math.exp(0.04 * 13 * c) : 1));
+      const s = w.reduce((a, b) => a + b, 0);
+      return w.map((x) => x / s);
+    });
+    return { tipo: 'enrarecido', grupo: g, original: 1 / 3, partes };
+  });
+  const x = medir({ ...inventada(), ramas });
+  assert.ok(x.recuperacionMedia > 0.5 && x.recuperacion < 0, `${x.recuperacionMedia} ${x.recuperacion}`);
+  assert.equal(juzgar(Array.from({ length: 8 }, () => x)).veredicto, 'oficios sin equilibrio');
 });

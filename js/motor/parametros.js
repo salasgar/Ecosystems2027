@@ -103,7 +103,7 @@ export const DEFINICIONES = [
   { clave: 'recursos', grupo: 'recursos', nombre: 'Número de recursos', defecto: 0, min: 0, max: 4, entero: true, cambio: 'reiniciar',
     ayuda: 'Con 0, no hay. Todas las casillas tienen existencias de todos los recursos, por igual. Cada organismo reparte una unidad entre ellos (sus aptitudes, que se heredan) y come una vez por ciclo en una casilla al azar de su vecindario. Se suma a la luz: para que solo se viva de los recursos, la energía por ciclo de luz tiene que ser 0. No funciona con la cadena trófica.' },
   { clave: 'agotamientoRecursos', grupo: 'recursos', nombre: 'Los recursos se agotan', defecto: 'si', cambio: 'reiniciar',
-    opciones: [['si', 'Sí: comer baja las existencias'], ['no', 'No: están siempre en el tope']] },
+    opciones: [['si', 'Sí: comer baja las existencias'], ['comun', 'Control: lo comido se descuenta por igual de todos'], ['no', 'No: están siempre en el tope']] },
   { clave: 'reposicionRecurso', grupo: 'recursos', nombre: 'Reposición de cada recurso por casilla y ciclo', defecto: 0.2, min: 0, max: 1e6, cambio: 'reiniciar',
     ayuda: 'En unidades de energía. Entre todos los recursos, es lo que puede mantener el tablero: con menos que el gasto por seguir vivo, no puede haber un organismo en cada casilla.' },
   { clave: 'topeRecurso', grupo: 'recursos', nombre: 'Existencias máximas de cada recurso por casilla', defecto: 20, min: 0, max: 1e9, cambio: 'reiniciar' },

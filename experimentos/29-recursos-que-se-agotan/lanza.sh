@@ -12,7 +12,7 @@ export PATH="/opt/homebrew/bin:$PATH"
 HILOS="${1:-6}"
 E=experimentos/29-recursos-que-se-agotan
 CRUDOS="${CRUDOS:-/tmp/eco-cola/exp29-crudos}"
-TOPE="${TOPE:-95}"
+TOPE="${TOPE:-105}"
 if [ -n "${HASTA:-}" ]; then
   quedan=$(( ($(date -j -f %Y%m%d%H%M "$HASTA" +%s) - $(date +%s)) / 60 - 15 ))
   [ "$quedan" -lt "$TOPE" ] && TOPE=$quedan

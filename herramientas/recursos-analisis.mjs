@@ -18,6 +18,7 @@ export const CRITERIOS = {
   semillas: 8,       // con menos semillas acabadas no hay veredicto
   si: 7 / 8,         // presencia «sí»: esta parte de las semillas o más
   no: 1 / 8,         // presencia «no»: esta parte o menos
+  extintas: 2,       // con estas semillas extinguidas o más, la serie «se extingue»
   vuelta: 0.5,       // «vuelve»: el intervalo del 95 % de la recuperación queda entero por encima
 };
 
@@ -50,7 +51,7 @@ export function medir(sim) {
     grupos: mediana(fin.map((x) => cuantos(x.grupos, CRITERIOS.corte))), gruposBajo: mediana(fin.map((x) => cuantos(x.grupos, CRITERIOS.corteBajo))),
     con2: con2('grupos', CRITERIOS.corte), con2Bajo: con2('grupos', CRITERIOS.corteBajo),
     con2Testigo: con2('gruposTestigo', CRITERIOS.corte), con2TestigoBajo: con2('gruposTestigo', CRITERIOS.corteBajo),
-    desde: NaN, duracion: NaN, dieta: NaN, recuperacion: NaN, ventajaRaro: NaN, vaiven: NaN, pendiente: NaN, cambian: NaN, gruposSinMutacion: NaN,
+    desde: NaN, duracion: NaN, dieta: NaN, recuperacion: NaN, recuperacionMedia: NaN, ventajaRaro: NaN, vaiven: NaN, pendiente: NaN, cambian: NaN, gruposSinMutacion: NaN,
   };
   if (sim.extinta !== null && sim.extinta !== undefined) { r.con2 = r.con2Bajo = r.con2Testigo = r.con2TestigoBajo = 0; return r; }
   // Desde qué año hay siempre dos grupos o más, y cuánto llevan los grupos del final (años).
@@ -73,10 +74,13 @@ export function medir(sim) {
   if (raras.length) {
     const gen = u.nacimientos / u.N / 2; // generaciones por cuarto de año (las muestras son de medio)
     const logit = (f) => Math.log(Math.max(f, 1e-3) / Math.max(1 - f, 1e-3));
-    r.recuperacion = media(raras.map((x) => {
+    // Vale la del grupo que menos se recupera: si uno es mejor sin más, vuelve él y los otros no, y la media no lo notaría.
+    const cada = raras.map((x) => {
       const f = x.partes.map((v) => v[x.grupo]);
       return (media(f.slice(-4)) - f[0]) / (x.original - f[0]);
-    }));
+    });
+    r.recuperacion = Math.min(...cada);
+    r.recuperacionMedia = media(cada);
     r.ventajaRaro = media(raras.map((x) => (logit(x.partes[1][x.grupo]) - logit(x.partes[0][x.grupo])) / gen));
     const intacta = ramas.find((x) => x.tipo === 'intacta');
     if (intacta) r.vaiven = media(intacta.partes[0].map((f0, q) => Math.abs(media(intacta.partes.slice(-4).map((v) => v[q])) - f0)));
@@ -127,16 +131,22 @@ export function juzgar(sims, previstas = sims.length) {
     else if (recuperacion.alto < C.vuelta) vuelta = 'no';
     else vuelta = 'no concluyente';
   }
+  const extintas = sims.filter((x) => x.extinta).length;
   let veredicto = 'no concluyente';
   if (presencia === 'sin datos') veredicto = 'sin datos';
+  else if (extintas >= C.extintas) veredicto = 'se extingue';
   else if (presencia === 'no') veredicto = 'un oficio';
   else if (presencia === 'sí' && vuelta === 'sí') veredicto = 'oficios estables';
-  else if (presencia === 'sí' && vuelta === 'no') veredicto = 'oficios sin equilibrio';
+  else if (vuelta === 'no') veredicto = 'oficios sin equilibrio'; // haya grupos siempre o solo a veces: si no vuelven, no son estables
   return { n, previstas, pasa, pasaBajo, pasaTestigo, presencia, recuperacion, vuelta, veredicto };
 }
 
-/** ¿Hace falta el ingrediente que se quita en las series `sin`? Basta con que una lo conteste, si ninguna la contradice. */
-export function haceFalta(completo, sin, neutro) {
+/**
+ * ¿Hace falta el ingrediente que se quita en las series `sin`? Basta con que una lo conteste, si ninguna la contradice.
+ * Las series cortas solo cuentan si `completoCorto`, la misma con todo puesto, da oficios estables.
+ */
+export function haceFalta(completo, sin, neutro, cortas = [], completoCorto = null) {
+  if (completoCorto?.veredicto === 'oficios estables') sin = [...sin, ...cortas];
   const listas = sin.filter((x) => x && x.veredicto !== 'sin datos');
   if (!completo || !neutro || !listas.length || completo.veredicto === 'sin datos' || neutro.veredicto === 'sin datos') return 'sin datos';
   if (neutro.veredicto !== 'un oficio') return 'no concluyente: el control neutro no da un solo grupo';
@@ -149,7 +159,7 @@ export function haceFalta(completo, sin, neutro) {
   return 'no concluyente';
 }
 
-const INGREDIENTES = [['agotamiento', ['sin-agotar', 'sin-agotar-2']], ['escasez', ['abundante']], ['coste de ser generalista', ['sin-coste']], ['comer lejos (radio 3 en vez de 1)', ['radio1']]];
+const INGREDIENTES = [['que cada recurso se agote por su lado', ['comun'], ['comun-2']], ['escasez de comida', ['abundante'], []], ['coste de ser generalista', ['sin-coste'], []], ['comer lejos (radio 3 en vez de 1)', ['radio1'], []]];
 const esc = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '–');
 
 export function informar(crudos, carpeta, rutaPlan = null) {
@@ -167,10 +177,10 @@ export function informar(crudos, carpeta, rutaPlan = null) {
   const L = ['# Experimento 29: informe automático', '', 'Lo escribe `herramientas/recursos-analisis.mjs`. Los criterios están en [EXPERIMENTO.md](../EXPERIMENTO.md).', ''];
   const faltan = [...J].filter(([, j]) => j.n < j.previstas).map(([s, j]) => `${s} (${j.n} de ${j.previstas})`);
   L.push(faltan.length ? `**Series sin acabar:** ${faltan.join(', ')}.` : 'Todas las series están acabadas.', '');
-  L.push('## ¿Qué ingredientes hacen falta?', '', '| Ingrediente | Serie sin él | Resultado |', '|---|---|---|');
-  for (const [que, series] of INGREDIENTES) L.push(`| ${que} | ${series.map((s) => `\`${s}\``).join(', ')} | ${haceFalta(J.get('completo'), series.map((s) => J.get(s)), J.get('neutro'))} |`);
+  L.push('## ¿Qué ingredientes hacen falta, con s = 1,5?', '', '| Ingrediente | Serie sin él | Resultado |', '|---|---|---|');
+  for (const [que, series, cortas] of INGREDIENTES) L.push(`| ${que} | ${[...series, ...cortas].map((s) => `\`${s}\``).join(', ')} | ${haceFalta(J.get('completo'), series.map((s) => J.get(s)), J.get('neutro'), cortas.map((s) => J.get(s)), J.get('completo-2'))} |`);
   L.push('', '## Veredicto de cada serie', '',
-    'Dos grupos: semillas en las que hay dos grupos o más del 10 % en el 90 % de las muestras de la segunda mitad; entre paréntesis, con el corte del 5 %. Testigo: lo mismo con el reparto que muta igual y no hace nada. Recuperación: 1 si el grupo enrarecido recupera su parte, 0 si se queda donde se dejó (media e intervalo del 95 % entre semillas).', '',
+    'Dos grupos: semillas en las que hay dos grupos o más del 10 % en el 90 % de las muestras de la segunda mitad; entre paréntesis, con el corte del 5 %. Testigo: lo mismo con el reparto que muta igual y no hace nada. Recuperación: 1 si el grupo enrarecido recupera su parte, 0 si se queda donde se dejó; de cada mundo vale la del grupo que menos se recupera (media e intervalo del 95 % entre semillas).', '',
     '| Serie | Semillas | Dos grupos | Testigo | Recuperación | ¿Vuelve? | Veredicto |', '|---|---|---|---|---|---|---|');
   for (const [s, j] of J) {
     const q = j.recuperacion;
@@ -186,7 +196,7 @@ export function informar(crudos, carpeta, rutaPlan = null) {
     L.push(`| \`${s}\` | ${COL.map(([c, d]) => (c === 'grupos' ? `${m('grupos', d)} (${m('gruposBajo', d)})` : m(c, d))).join(' | ')} |`);
   }
   const extintas = [...porSerie].flatMap(([s, x]) => x.sims.filter((q) => q.extinta).map((q) => `${s} semilla ${q.semilla} (año ${esc(q.extinta, 1)})`));
-  L.push('', extintas.length ? `**Poblaciones extinguidas:** ${extintas.join(', ')}. Cuentan como simulaciones sin dos grupos.` : 'No se ha extinguido ninguna población.', '');
+  L.push('', extintas.length ? `**Poblaciones extinguidas:** ${extintas.join(', ')}. Cuentan como simulaciones sin dos grupos; con dos o más, la serie no sirve ni para los ingredientes ni para el umbral.` : 'No se ha extinguido ninguna población.', '');
 
   mkdirSync(carpeta, { recursive: true });
   writeFileSync(join(carpeta, 'informe.md'), L.join('\n'));

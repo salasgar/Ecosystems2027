@@ -376,7 +376,8 @@ Con `recursos` = 0 (por defecto) nada de esto interviene y no se gasta azar. Con
 
 - **Existencias.** Cada casilla tiene existencias de los K recursos, en unidades de energía. Se reponen a
   ritmo fijo, `reposicionRecurso` por ciclo, hasta `topeRecurso`, y empiezan llenas. Todas las casillas son
-  iguales. Con `agotamientoRecursos = no` comer no las baja: están siempre en el tope.
+  iguales. Con `agotamientoRecursos = no` comer no las baja: están siempre en el tope. Con `comun` (control), lo que
+  come cada uno se descuenta a partes iguales de los K recursos de la casilla, coma de lo que coma.
 - **Aptitudes.** Cada organismo reparte una unidad entre los K recursos (`a₁ + … + a_K = 1`). Al nacer una
   cría se pasa `sigmaRecursos · N(0,1)` de un recurso a otro, elegidos al azar; lo que se salga rebota.
   Lleva además un reparto testigo que muta igual y no hace nada.
