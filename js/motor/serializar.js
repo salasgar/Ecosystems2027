@@ -26,6 +26,7 @@ export function estadoDeMundo(mundo) {
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     arranque: { ...mundo.arranque },
+    historial: structuredClone(mundo.historial),
     campos: {},
   };
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
@@ -50,6 +51,8 @@ export function mundoDeEstado(e) {
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
   if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
+  // Un archivo anterior no trae los cambios de parámetros: no se sabe si los hubo.
+  mundo.historial = e.historial ? structuredClone(e.historial) : { completo: false, cambios: [] };
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
   // se quedan a 0 (errantes; plantas).
   // El testigo de la velocidad se llamaba `testigo`.

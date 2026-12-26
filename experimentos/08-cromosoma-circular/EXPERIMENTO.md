@@ -1043,9 +1043,55 @@ entre corchetes, la diferencia con «sin» por semilla dividida por su error tí
   comérselos. En tres semillas miradas después, las plantas con ataque eran a los 100 días el 80 % con
   umbral fijo frente al 54 % sin él (semilla 3) y el 74 % frente al 53 % (semilla 8), pero en la 6 fue al
   revés (73 % frente a 82 %).
-- **Límites:** una sola configuración (luz 4), y solo la época en que empieza a haber cazadores (100 días
+- **Límites:** una sola configuración (la de luz 8, abajo), y solo la época en que empieza a haber cazadores (100 días
   desde que hay 100 vivos), no los años posteriores. A los que siguen vivos a los 60 días se les cuentan
   60. El umbral se pone de golpe en un mundo que ha evolucionado sin él.
+
+#### Lo mismo con luz 8
+
+Con la segunda configuración (luz 8, mortalidad 0,00235), las mismas nueve semillas y hasta 3000 días
+para llegar a 100 cazadores. Dos semillas de prueba, que no cuentan: la 101 no llega en 3000 días, y en
+la 102 nacen unos 27 000 linajes en 100 días, pero ninguno llega a 10 cazadores ni dura 30 días. Las
+medidas (1) y (2) no sirven aquí, y se cambian por otras **antes de lanzar las nueve semillas**:
+
+(1') duración media de todos los linajes; (2') parte de los linajes que llegan a 3 cazadores a la vez;
+(3) media de cazadores vivos. Mismo criterio y otras seis comparaciones. Se dirá también cuántos llegan
+a 10 cazadores y cuántos duran 30 días. Las semillas que no lleguen a 100 cazadores se sustituyen por las
+siguientes (10, 11…) hasta tener ocho válidas, como con luz 4 (añadido con las corridas en marcha, al ver
+que la 3 se extinguió antes de tener cazadores, y sin haber visto ningún resultado).
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-parametros.json \
+  --semilla 1 --tope 3000 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-1.json
+```
+
+**Resultado (sin revisar por Juan Luis).** Tampoco duran más; y aquí casi no hay poblaciones de cazadores,
+con umbral ni sin él. Las semillas 3 y 6 no llegaron a 100 cazadores; con la 10 quedan ocho. Medias ±
+error típico y, entre corchetes, la diferencia con «sin» por semilla dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| (1') duración media de un linaje, en días | 0,497 ± 0,005 | 0,494 ± 0,007 [−0,8] | 0,495 ± 0,005 [−0,8] |
+| (2') linajes que llegan a 3 cazadores | 0,44 ± 0,12 % | 0,29 ± 0,03 % [−1,6] | 0,29 ± 0,04 % [−1,7] |
+| (3) cazadores vivos | 140 ± 6 | 163 ± 6 [+8,9] | 163 ± 7 [+6,4] |
+| linajes que nacen | 26 300 ± 1400 | 31 000 ± 1400 [+14,7] | 31 200 ± 1600 [+5,9] |
+| muertes de esos cazadores: al azar | 54 ± 1 % | 50 ± 1 % [−8,1] | 51 ± 1 % [−6,7] |
+| de hambre | 34 ± 1 % | 30 ± 1 % [−5,2] | 31 ± 1 % [−3,6] |
+| comidos | 12 ± 1 % | 21 ± 1 % [+7,5] | 17 ± 1 % [+6,2] |
+| cazas al día, de todos | 3300 ± 310 | 5950 ± 330 [+10,0] | 5110 ± 470 [+7,4] |
+
+- **No se ve diferencia en la duración.** Que lleguen a 3 cazadores apunta a bajar, no a subir.
+- **Hay un 16 % más de cazadores vivos**, en las ocho semillas y con los dos umbrales, porque nacen más
+  de progenitores que no lo son (un 18-19 % más de linajes), no porque sus linajes duren más.
+- **Casi ningún linaje crece.** De unos 700 000 linajes seguidos entre las tres copias, uno llegó a 10
+  cazadores y ninguno duró 30 días; el más largo de cada copia dura entre 7 y 9 días de media.
+- **Por qué, probablemente:** la mitad de estos cazadores muere al azar. Con seis casillas vecinas
+  ocupadas, esa muerte llega de media a los 0,7 días (48 días con la mortalidad de la otra
+  configuración). No se ha comprobado cambiando solo la mortalidad.
+- **Es probable que la mayoría de las cazas las hagan plantas con ataque:** serían más de 20 al día por
+  cazador si fueran todas suyas. No se ha registrado quién caza.
+- **Límites:** los mismos que con luz 4. Los datos de cada linaje no se guardan en el repositorio (unos
+  40 MB); se regeneran con la orden de arriba, y el resumen está en `resultados/duracion-cazadores-l8.txt`.
 
 
 ### Opción: varios tipos de ataque

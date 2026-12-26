@@ -177,6 +177,10 @@ export function crearMundo(parametros, semilla = 1) {
     alMorir: null,
     // Fase de arranque con reposición (ver reponerArranque). `diaFin`: día en que acabó, o -1.
     arranque: { activo: p.poblacionArranque > 0, diasSinReponer: 0, diaFin: -1 },
+    // Cambios de parámetros hechos en marcha (ver cambiarParametros), en orden:
+    // { ciclo, cambios: { clave: { de, a } } }. `completo` es falso si viene de un
+    // archivo guardado antes de que se anotaran.
+    historial: { completo: true, cambios: [] },
     // Cromosoma circular (experimento 8; ver cromosoma.js). Sin él, null.
     cromosoma: null,
     fundador: null,
@@ -829,20 +833,24 @@ export function comprobarInvariantes(mundo) {
 
 /**
  * Cambia parámetros con la simulación en marcha. Devuelve las claves aplicadas
- * y las que no se pueden aplicar sin crear un mundo nuevo.
+ * y las que no se pueden aplicar sin crear un mundo nuevo. Los aplicados se anotan
+ * en `mundo.historial` con el ciclo exacto: actúan a partir de ese ciclo, incluido.
  */
 export function cambiarParametros(mundo, cambios, definiciones) {
   const aplicados = [];
   const requierenReinicio = [];
   const candidata = validar({ ...mundo.p, ...cambios });
   const tipos = new Set();
+  const anotados = {};
   for (const d of definiciones) {
     if (!(d.clave in cambios) || candidata[d.clave] === mundo.p[d.clave]) continue;
     if (d.cambio === 'reiniciar') { requierenReinicio.push(d.clave); continue; }
+    anotados[d.clave] = { de: mundo.p[d.clave], a: candidata[d.clave] };
     mundo.p[d.clave] = candidata[d.clave];
     aplicados.push(d.clave);
     tipos.add(d.cambio);
   }
+  if (aplicados.length > 0) mundo.historial.cambios.push({ ciclo: mundo.t, cambios: anotados });
   if (tipos.has('derivados')) recalcularDerivados(mundo);
   if (tipos.has('mortalidad')) resortearCandidatos(mundo);
   if (tipos.has('luz')) mundo.diaLuz = -1;
