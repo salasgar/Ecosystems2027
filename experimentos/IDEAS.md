@@ -15,7 +15,7 @@ Estado a 2026-12-25. Las características son las numeradas en [FILOSOFIA.md](..
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
-**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven especialistas de cada zona, más cuanto más largo es el cromosoma (hallazgos 8.19 a 8.22). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: con el combate determinista, toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero tampoco salen formas de vida distintas que duren. El criterio de biodiversidad fijado se cumple con cinco de las seis longitudes, aunque los tipos que cuenta son la misma planta con el código del ataque o sin él (hallazgos 8.10 a 8.13, en revisión). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven organismos especializados en zonas distintas, más cuanto más largo es el cromosoma; los dos tipos de especialista a la vez y la mayor parte del tiempo, solo en parte de las semillas (hallazgos 8.19 a 8.22, en revisión). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
@@ -33,11 +33,11 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas. En el [experimento 17](17-rutas-metabolicas/EXPERIMENTO.md) lo que se sortea es la química: en las cuatro tablas probadas, donde vivir es muy improbable, la vida se enciende en 46 de 48 ejecuciones y casi todas acaban en la cadena de rutas de más margen (hallazgos 17.1 a 17.4).
 
 - Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
-**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
+**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. En la robustez, con día y noche y luz 3,6, salió lo contrario: los carnívoros acaban con los herbívoros en las 40 parejas, y sin ellos duran los 50 años (hallazgo 4.2, en revisión). Con carnívoros, los herbívoros oscilan más.
 
 - Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
@@ -53,7 +53,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
-**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21) y desaparece sin estaciones (hallazgo 22).
+**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21). Sin estaciones, la fidelidad al rumbo baja en vez de subir (hallazgo 22).
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
@@ -61,7 +61,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** Nada medido. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
+**12. Callejones evolutivos sin salida.** Ningún experimento propio. El artículo [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html) analiza 18 mundos guardados: a algunas plantas el orden de los genes en el cromosoma les impide defenderse, y en tres mundos las que salieron de ahí descendían de cazadores. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
 
 - Ideas: [Callejones evolutivos sin salida](#callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
@@ -103,7 +103,8 @@ variantes (ver [Barreras, zonas climáticas y reservas naturales](#barreras-zona
 que se extinga alguna especie». También pregunta qué modalidad de movimiento prevalece y hacia
 dónde evolucionan la fidelidad, la fuerza de los carnívoros y la distancia de la semilla.
 
-Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
+Estado: hecho, y en `main` desde el 2026-12-24 (la robustez, desde el 2026-12-25):
+[ficha](04-depredadores/EXPERIMENTO.md) y hallazgos 4.1 a 4.8.
 
 ### Ventaja de la velocidad
 
@@ -243,9 +244,9 @@ Notas de Claude, **en qué experimentos puede pasar:**
   apareciendo letra a letra, pero la selección no la ayuda: como solo cuenta la copia de más nivel, no
   da ninguna ventaja hasta superar a la primera. Las variantes [d, e y f](#variantes-del-cromosoma-circular)
   son tres maneras de abrir la salida.
-- **Experimento 17 (rutas metabólicas al azar), en diseño: puede ser.** Una de sus preguntas es ya si
-  ejecuciones distintas llegan al mismo subconjunto de rutas, y si es el mejor o el primero que
-  encontraron.
+- **Experimento 17 (rutas metabólicas al azar), hecho: puede ser.** 42 de 46 poblaciones acaban en
+  la cadena de más margen, pero dos llevan 20 años en la peor de su tabla (hallazgos 17.4 y 17.5).
+  No se ha estudiado como callejón.
 - **Experimentos 1 a 4 y 6: no se espera.** Los genes son unas pocas cifras que suben y bajan poco a
   poco, y se puede deshacer lo andado. Sirven de comparación.
 

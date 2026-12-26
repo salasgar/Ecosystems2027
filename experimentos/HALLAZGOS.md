@@ -6,7 +6,9 @@ ficha donde están los datos y la orden para repetirlo. Todo es con los parámet
 varias semillas: 3 en el experimento 1 y en los hallazgos 13 y 14; 6 en los demás de los
 experimentos 2 y 3. Los avisos «en revisión» y las correcciones del 26-12-2026 vienen de una
 auditoría de los datos; las cifras que se han vuelto a calcular salen de
-`herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)).
+`herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)). De la
+característica 12 (callejones evolutivos) no hay hallazgos numerados: está en el artículo
+[Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html).
 
 ## Experimento 1: el coste de moverse
 
