@@ -64,6 +64,17 @@ test('suelo: al morir deja su parte en la casilla y el resto se pierde; una casi
   assert.deepEqual(m.suelo.cantidad, antes);
 });
 
+test('suelo: quien pide menos que restosDesde no deja nada', () => {
+  const m = crearMundo({ ...P, mortalidad: 0, sueloInicial: 0, luzSinSuelo: 0, restosDesde: 0.2 }, 1);
+  colocar(m, 8, 2, { ...GENES, pide: 0.1 }, 1.5); // coge 0,1 por ciclo y muere en el segundo
+  colocar(m, 8, 20, { ...GENES, pide: 0.3 }, 1.5);
+  avanzar(m, 2);
+  assert.equal(m.N, 0);
+  assert.equal(m.suelo.cantidad[8 * 24 + 2], 0);
+  cerca(m.suelo.cantidad[8 * 24 + 20], 0.9 * 0.2);
+  assert.deepEqual(comprobarInvariantes(m), []);
+});
+
 test('suelo: no se siembra en la tierra nueva', () => {
   const m = crearMundo(P, 3);
   sembrar(m);

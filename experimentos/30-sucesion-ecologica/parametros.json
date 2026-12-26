@@ -83,6 +83,7 @@
     "pedirInicialMax": 1.65,
     "tierraNueva": 0.75,
     "restosTierraNueva": 0.9,
+    "restosDesde": 0,
     "sueloInicial": 1000,
     "sueloTierraNueva": 0,
     "densidadInicial": 0.5,

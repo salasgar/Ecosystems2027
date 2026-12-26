@@ -15,7 +15,8 @@
 //
 // Lo cogido se queda en el cuerpo. Al morir, por la causa que sea, una parte
 // (`restosSuelo`; en la tierra nueva, `restosTierraNueva`) pasa al suelo de la casilla y lo
-// demás se pierde. Las crías nacen sin nada. Cuenta que tiene que cuadrar (`fallosDeSuelo`):
+// demás se pierde. Quien pide menos que `restosDesde` no deja nada (0: todos dejan). Las
+// crías nacen sin nada. Cuenta que tiene que cuadrar (`fallosDeSuelo`):
 //   suelo + cuerpos = suelo del principio + cogido de la roca − perdido al morir
 //
 // En el código no hay tipos de organismo. Cada uno lleva además un gen testigo, que se
@@ -139,10 +140,10 @@ export function cogerSuelo(mundo, i, c, luz) {
 export function dejarRestos(mundo, cuantos) {
   const s = mundo.suelo;
   const { muertos, fila, col, n } = mundo;
-  const { restosSuelo, restosTierraNueva } = mundo.p;
+  const { restosSuelo, restosTierraNueva, restosDesde } = mundo.p;
   for (let h = 0; h < cuantos; h++) {
     const i = muertos[h];
-    const resto = (col[i] >= s.frontera ? restosTierraNueva : restosSuelo) * s.cuerpo[i];
+    const resto = s.pide[i] < restosDesde ? 0 : (col[i] >= s.frontera ? restosTierraNueva : restosSuelo) * s.cuerpo[i];
     s.cantidad[fila[i] * n + col[i]] += resto;
     s.sumas[RESTOS] += resto;
     s.sumas[PERDIDO] += s.cuerpo[i] - resto;

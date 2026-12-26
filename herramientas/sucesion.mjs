@@ -22,7 +22,7 @@
 // tierra vieja más cercana, sin las `MARGEN` filas de cada polo (allí hay menos vecinos y se muere
 // menos). La franja 0 es toda la tierra vieja; las columnas que sobran en el centro, si la última franja
 // no se llena, no se miran. De cada franja: casillas ocupadas, suelo, lo pedido
-// (media y desviación), el testigo, y cuántos son de cada clase. Además, cuando la mitad de las casillas de una
+// (media, desviación e histograma), lo mismo del testigo, y cuántos son de cada clase. Además, cuando la mitad de las casillas de una
 // franja se ocupa, se anota dónde vive cada organismo, y las crías heredan la nota: cuando los que piden
 // mucho llenan la mitad de la franja, se sabe cuántos descienden de los primeros que hubo en ella y
 // cuántos vienen de fuera. Medir no gasta azar ni cambia nada.
@@ -39,13 +39,13 @@ import { cuentaDelSuelo } from '../js/motor/suelo.js';
 import { estadoDeMundo, mundoDeEstado, guardarSimulacion } from '../js/motor/serializar.js';
 import { definicion, validar } from '../js/motor/parametros.js';
 import { leerArgumentos } from './argumentos.mjs';
-import { informar, corteDeRoca, clase } from './sucesion-analisis.mjs';
+import { informar, corteDeRoca, clase, CAJA } from './sucesion-analisis.mjs';
 
 export const CADA = 1000;
 export const ANCHO = 6;
 export const MARGEN = 5;
-const CAJAS = 30;      // histograma de lo pedido en toda la tierra nueva, de 0 a 3
-const CAJA = 0.1;
+const CAJAS = 30;      // histogramas de lo pedido y del testigo en cada franja, de 0 a 3
+const cajaDe = (v) => Math.min(CAJAS - 1, Math.floor(v / CAJA + 1e-9)); // 0,7/0,1 no llega a 7 por el redondeo
 
 const red = (v, n = 4) => (Number.isFinite(v) ? Number(v.toPrecision(n)) : null);
 
@@ -94,10 +94,8 @@ export function simular({ serie, parametros, semilla, ciclos, lava: cicloLava, s
   let antes = { nac: 0, hambre: 0, azar: 0 };
   const medir = (ciclo) => {
     const s = m.suelo;
-    const f = Array.from({ length: franjas }, () => ({ n: 0, suelo: 0, q: 0, q2: 0, w: 0, clases: [0, 0, 0], testigo: [0, 0] }));
+    const f = Array.from({ length: franjas }, () => ({ n: 0, suelo: 0, q: 0, q2: 0, w: 0, clases: [0, 0, 0], testigo: [0, 0], cajas: new Array(CAJAS).fill(0), cajasTestigo: new Array(CAJAS).fill(0) }));
     for (let fi = MARGEN; fi < m.m - MARGEN; fi++) for (let c = 0; c < n; c++) { const b = franjaDe(c); if (b < franjas) f[b].suelo += s.cantidad[fi * n + c]; }
-    const cajas = new Array(CAJAS).fill(0);
-    const cajasTestigo = new Array(CAJAS).fill(0);
     const linajes = new Set();
     let origen = 0, cuantos = 0;
     for (let i = 0; i < m.N; i++) {
@@ -108,15 +106,16 @@ export function simular({ serie, parametros, semilla, ciclos, lava: cicloLava, s
       const w = s.testigo[i];
       f[b].n++; f[b].q += q; f[b].q2 += q * q; f[b].w += w;
       f[b].clases[clase(q, corte)]++; f[b].testigo[w >= corteTestigo ? 1 : 0]++;
-      if (b > 0) { cajas[Math.min(CAJAS - 1, Math.floor(q / CAJA))]++; cajasTestigo[Math.min(CAJAS - 1, Math.floor(w / CAJA))]++; linajes.add(s.linaje[i]); origen += s.origen[i]; cuantos++; }
+      f[b].cajas[cajaDe(q)]++; f[b].cajasTestigo[cajaDe(w)]++;
+      if (b > 0) { linajes.add(s.linaje[i]); origen += s.origen[i]; cuantos++; }
     }
     const c = m.cont;
     muestras.push({
       ciclo, N: m.N, nacimientos: c.nacimientos - antes.nac, hambre: c.muertesInanicion - antes.hambre, alAzar: c.muertesAzar - antes.azar,
-      cajas, cajasTestigo, linajes: linajes.size, origen: cuantos > 0 ? red(origen / cuantos) : null,
+      linajes: linajes.size, origen: cuantos > 0 ? red(origen / cuantos) : null,
       franjas: f.map((x, b) => ({
         n: x.n, suelo: red(x.suelo / casillas[b]), q: x.n > 0 ? red(x.q / x.n) : null, dq: x.n > 0 ? red(Math.sqrt(Math.max(0, x.q2 / x.n - (x.q / x.n) ** 2))) : null,
-        w: x.n > 0 ? red(x.w / x.n) : null, clases: x.clases, testigo: x.testigo,
+        w: x.n > 0 ? red(x.w / x.n) : null, clases: x.clases, testigo: x.testigo, cajas: x.cajas, cajasTestigo: x.cajasTestigo,
       })),
     });
     for (let b = 1; b < franjas; b++) {

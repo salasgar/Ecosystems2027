@@ -13,6 +13,11 @@ const SEGUIDAS = 3;        // muestras seguidas que tiene que durar una mayoría
 const RETRASO_MINIMO = 3;  // muestras entre la llegada y el relevo para que haya relevo
 const FINAL = 10;          // muestras del final que se promedian
 const MINIMO = 8;          // semillas que hacen falta para un veredicto
+const FRANJA = 5;          // franja hasta la que se comparan los que piden X con y sin los que piden poco
+export const CAJA = 0.1;   // ancho de las cajas de los histogramas
+
+/** Suma, entre las franjas de la tierra nueva, del histograma `clave` de una muestra. */
+const histograma = (x, clave) => x.franjas[0][clave].map((_, k) => x.franjas.slice(1).reduce((a, f) => a + f[clave][k], 0));
 
 /**
  * Lo que tiene que pedir un organismo para no poder mantenerse en la roca pelada: quien pide
@@ -92,8 +97,12 @@ export function gruposDe(cajas) {
   return trozos.filter((x) => { let s = 0; for (let k = x.desde; k <= x.hasta; k++) s += cajas[k]; return s >= 0.1 * total; }).length;
 }
 
-/** Medidas de una simulación (el JSON que deja sucesion.mjs). */
-export function medir(d) {
+/**
+ * Medidas de una simulación (el JSON que deja sucesion.mjs). Con `corte` (múltiplo de CAJA), los
+ * que piden mucho se cuentan en los histogramas con ese corte en vez del de la roca.
+ */
+export function medir(d, corte = null) {
+  const mucho = corte === null ? (f) => f.clases[2] : (f) => { let s = 0; for (let k = Math.round(corte / CAJA); k < f.cajas.length; k++) s += f.cajas[k]; return s; };
   const M = d.muestras;
   const nF = d.casillas.length;
   const interiores = [];
@@ -104,8 +113,8 @@ export function medir(d) {
     const f = (k) => M[k].franjas[b];
     const kO = M.findIndex((x) => x.franjas[b].n >= mitad(b));
     if (kO < 0) { franjas.push({ b, kO, kE: -1, primeros: null, relevo: false, relevoTestigo: false }); continue; }
-    const kE = primeraVez(M.length, (k) => f(k).clases[2] >= mitad(b), kO);
-    const eranPocos = f(kO).clases[2] < f(kO).n / 2;
+    const kE = primeraVez(M.length, (k) => mucho(f(k)) >= mitad(b), kO);
+    const eranPocos = mucho(f(kO)) < f(kO).n / 2;
     // El testigo, partido por el medio de lo sembrado y en cualquiera de los dos sentidos.
     const alto = f(kO).testigo[1] >= f(kO).n / 2 ? 1 : 0;
     const kT = primeraVez(M.length, (k) => f(k).testigo[1 - alto] >= mitad(b), kO);
@@ -124,7 +133,7 @@ export function medir(d) {
     return v.reduce((a, b) => a + b, 0) / v.length;
   };
   const deQ = (f) => [f.n > 0 ? f.q * f.n : 0, f.n];
-  const seguidas = (clave) => { let van = 0, mejor = 0; for (const x of M) { van = gruposDe(x[clave]) >= 2 ? van + 1 : 0; mejor = Math.max(mejor, van); } return mejor; };
+  const seguidas = (clave) => { let van = 0, mejor = 0; for (const x of M) { van = gruposDe(histograma(x, clave)) >= 2 ? van + 1 : 0; mejor = Math.max(mejor, van); } return mejor; };
   const medios = M.map((x) => { let a = 0, c = 0; for (const b of interiores) { a += x.franjas[b].clases[1]; c += x.franjas[b].n; } return c >= 100 ? a / c : 0; });
   // De dónde descienden los que piden mucho cuando llenan la mitad de una franja interior.
   let deDentro = 0, deTodos = 0;
@@ -140,7 +149,7 @@ export function medir(d) {
     sinRelevo: llegan.filter((x) => x.kE < 0).length,
     primeros: llegan.length ? llegan.reduce((a, x) => a + x.primeros, 0) / llegan.length : NaN,
     pedidoFinal: alFinal(deQ), pedidoAntes: alFinal(deQ, FINAL, FINAL),
-    parteFinal: alFinal((f, b) => [f.clases[2], d.casillas[b]]),
+    parteFinal: alFinal((f, b) => [mucho(f), d.casillas[b]]),
     testigoFinal: alFinal((f) => [f.n > 0 ? f.w * f.n : 0, f.n]),
     sueloFinal: alFinal((f) => [f.suelo, 1]),
     ocupacionFinal: alFinal((f, b) => [f.n, d.casillas[b]]),
@@ -150,22 +159,25 @@ export function medir(d) {
   };
 }
 
-/**
- * Velocidad (columnas por cada 1000 ciclos) entre la franja 1 y la franja K, según `campo` (kO: se
- * ocupa; kE: los que piden mucho llenan la mitad). Si no llega a la 2, la cota de arriba.
- */
-export function velocidad(x, campo, K) {
+/** Velocidad media (columnas por cada 1000 ciclos) entre la franja 1 y la última a la que llega, según `campo` (kO o kE). */
+export function velocidad(x, campo) {
   const t = x.franjas.map((f) => f[campo]);
-  if (t[0] < 0) return NaN;
   let k = 0;
-  while (k + 1 < K && t[k + 1] >= 0) k++;
-  const pasos = (k === 0 ? x.kFin : t[k]) - t[0];
-  return (x.ancho * Math.max(1, k)) / (Math.max(1, pasos) * (x.cada / 1000));
+  while (k + 1 < t.length && t[k + 1] >= 0) k++;
+  return t[0] >= 0 && k > 0 ? (x.ancho * k) / (Math.max(1, t[k] - t[0]) * (x.cada / 1000)) : NaN;
 }
 
-/** Hasta qué franja llegan los que piden mucho en todas las simulaciones de las dos listas. */
-export function franjaComun(a, b) {
-  return Math.min(...[...a, ...b].map((x) => { let k = 0; while (k < x.franjas.length && x.franjas[k].kE >= 0) k++; return k; }));
+/**
+ * Cuándo tienen los que piden mucho la mitad de la franja K (`llegada`, en miles de ciclos) y a qué
+ * velocidad han ido desde la 1. Si no llegan antes del final (`falta`), la llegada es el final (en
+ * realidad es más tarde) y la velocidad, la que habrían llevado llegando justo entonces (es menor).
+ */
+export function avance(x, K) {
+  const t1 = x.franjas[0].kE;
+  const tK = x.franjas[K - 1].kE;
+  const falta = tK < 0;
+  const fin = falta ? x.kFin : tK;
+  return { falta, llegada: (Math.max(1, fin) * x.cada) / 1000, velocidad: t1 < 0 ? NaN : (x.ancho * (K - 1)) / (Math.max(1, fin - t1) * (x.cada / 1000)) };
 }
 
 // ---------------------------------------------------------------------------
@@ -176,12 +188,19 @@ const cuantos = (v, f) => v.filter(f).length;
 const casiTodas = (k, n) => k >= Math.ceil(0.8 * n);
 const casiNinguna = (k, n) => k <= Math.floor(0.25 * n);
 
+/** Si lo pedido casi no cambia entre las dos últimas tandas de muestras: menos del 5 %, o menos de 0,02. */
+export function estable(v) {
+  const antes = media(v.map((s) => s.pedidoAntes)).m;
+  const cambio = Math.abs(media(v.map((s) => s.pedidoFinal)).m - antes);
+  return cambio < 0.02 || cambio < 0.05 * antes;
+}
+
 export function veredictoOrden(v) {
   const x = v.filter((s) => s.conDatos);
   if (x.length < MINIMO) return `sin datos suficientes (${x.length} semillas)`;
   const k = cuantos(x, (s) => s.relevo);
   const kt = cuantos(x, (s) => s.relevoTestigo);
-  if (casiNinguna(k, x.length)) return 'NO';
+  if (casiNinguna(k, x.length)) return media(x.map((s) => s.parteFinal)).hi < 0.5 && estable(x) ? 'NO' : 'no en este plazo (sigue cambiando, o ya eran mayoría)';
   if (casiTodas(k, x.length) && casiNinguna(kt, x.length)) return 'SÍ';
   return 'no concluyente';
 }
@@ -203,14 +222,54 @@ export function veredictoHecho(base, hecho) {
   return b.hi < a.lo / 4 ? 'SÍ' : b.lo > 0.75 * a.hi ? 'NO' : 'no concluyente';
 }
 
-/** Quién va más deprisa: los que piden X detrás de los que piden poco, o solos. */
-export function veredictoPareja(con, sin) {
-  if (con.length < MINIMO || sin.length < MINIMO) return { texto: 'sin datos suficientes' };
-  const K = franjaComun(con, sin);
-  if (K < 3) return { texto: `no concluyente (solo llegan todas a la franja ${K})`, K };
-  const r = razon(con.map((s) => velocidad(s, 'kE', K)), sin.map((s) => velocidad(s, 'kE', K)));
-  const texto = r.lo > 1.25 ? 'los primeros abren la puerta' : r.hi < 0.8 ? 'los primeros estorban' : r.lo > 0.8 && r.hi < 1.25 ? 'da igual' : 'no concluyente';
-  return { texto, r, K };
+/**
+ * Los que piden X, con los que piden poco (`a`) o en la otra serie (`b`), hasta la franja K. `rv`: razón
+ * de velocidades a/b. `rt`: cuántas veces antes llegan en `a` (tiempo de b / tiempo de a). Quien no
+ * llega entra con una cota, así que solo vale lo que esa cota permite decir: si falta alguien en `b`, las
+ * razones de verdad son mayores; si falta en `a`, menores; si falta en las dos, nada.
+ */
+export function comparar(a, b, K = FRANJA) {
+  const x = a.map((s) => avance(s, K));
+  const y = b.map((s) => avance(s, K));
+  const faltanA = cuantos(x, (s) => s.falta);
+  const faltanB = cuantos(y, (s) => s.falta);
+  const rv = razon(x.map((s) => s.velocidad), y.map((s) => s.velocidad));
+  const rt = razon(y.map((s) => s.llegada), x.map((s) => s.llegada));
+  return { x, y, faltanA, faltanB, rv, rt, mas: faltanA === 0, menos: faltanB === 0 };
+}
+
+/** ¿Abren la puerta los que piden poco? Hacen falta la velocidad y la llegada. */
+export function veredictoPareja(con, solos, K = FRANJA) {
+  if (con.length < MINIMO || solos.length < MINIMO) return { texto: 'sin datos suficientes' };
+  const c = comparar(con, solos, K);
+  const { rv, rt } = c;
+  let texto = 'no concluyente';
+  // Con alguna sin franja 1 no hay velocidad y no se puede decir nada.
+  if (rv.n >= MINIMO && rv.n === Math.min(con.length, solos.length)) {
+    if (c.mas && rv.lo > 1.25 && rt.lo > 1) texto = 'abren la puerta';
+    else if (c.menos && rv.hi < 0.8 && rt.hi < 1) texto = 'estorban';
+    else if (c.mas && c.menos && rv.lo > 1.25 && rt.hi < 1) texto = 'estorban al principio y ayudan después';
+    else if (c.mas && c.menos && rv.lo > 0.8 && rv.hi < 1.25 && rt.lo > 0.8 && rt.hi < 1.25) texto = 'da igual';
+    else if (c.mas && rv.lo > 1.25) texto = 'avanzan más deprisa, pero no está claro que lleguen antes';
+  }
+  return { texto, ...c };
+}
+
+/** ¿Es el suelo de los primeros lo que ayuda? Los mismos primeros, dejando suelo (`con`) y sin dejarlo (`mudos`). */
+export function veredictoSuelo(con, mudos, K = FRANJA) {
+  if (con.length < MINIMO || mudos.length < MINIMO) return { texto: 'sin datos suficientes' };
+  const c = comparar(con, mudos, K);
+  const texto = c.mas && c.rt.lo > 1.25 ? 'SÍ' : c.mas && c.menos && c.rt.lo > 0.8 && c.rt.hi < 1.25 ? 'NO' : 'no concluyente';
+  return { texto, ...c };
+}
+
+/** Lo pedido al final frente a lo que predice la cuenta r/(1 − f), con un 20 % de margen. */
+export function veredictoCuenta(v, prediccion) {
+  if (v.length < MINIMO) return 'pocas semillas';
+  if (!estable(v)) return 'sin estabilizar';
+  const m = media(v.map((s) => s.pedidoFinal));
+  if (m.lo > 0.8 * prediccion && m.hi < 1.2 * prediccion) return 'sí';
+  return m.hi < 0.8 * prediccion || m.lo > 1.2 * prediccion ? 'no' : 'no concluyente';
 }
 
 export function veredictoGrupos(v) {
@@ -259,29 +318,40 @@ export function informar(crudos, salida, plan) {
   const base = de('base');
   L.push('', '## Veredictos', '');
   L.push(`- **A. Hay relevo, siempre en el mismo orden:** ${veredictoOrden(base)}.`);
-  if (base.length) L.push(`  La tierra nueva se ocupa a ${conIC(media(base.map((x) => velocidad(x, 'kO', x.franjas.length))))} columnas por cada 1000 ciclos y los que piden mucho avanzan a ${conIC(media(base.map((x) => velocidad(x, 'kE', x.franjas.length))))}.`);
+  if (base.length) L.push(`  La tierra nueva se ocupa a ${conIC(media(base.map((x) => velocidad(x, 'kO'))))} columnas por cada 1000 ciclos y los que piden mucho avanzan a ${conIC(media(base.map((x) => velocidad(x, 'kE'))))}.`);
+  const conDatos = [...por.values()].find((s) => s.serie === 'base');
+  if (base.length) L.push(`  Con otros cortes en vez de 0,4 (no decide): ${[0.3, 0.6, 0.8].map((c) => `${num(c, 1)}, ${veredictoOrden(conDatos.sims.map((d) => medir(d, c)))}`).join('; ')}.`);
   L.push(`- **B1. Hace falta lo que dejan los muertos:** ${veredictoMuertos(base, de('restos-0'))}.`);
   L.push(`- **B2. Con el suelo ya hecho no hay que esperar:** ${veredictoHecho(base, de('suelo-hecho'))}.`);
   L.push(`- **B3. Si pedir no sirve, no hay relevo** (se espera NO): ${veredictoOrden(de('no-sirve'))}.`);
-  L.push(`- **B4. Sin coste ni provecho, no hay relevo** (se espera NO): ${veredictoOrden(de('sin-efecto'))}.`);
   L.push(`- **D. También hay relevo tras una lava que borra parte de un tablero ya asentado:** ${veredictoOrden(de('lava'))}.`);
   L.push(`- **E. Dos grupos separados a la vez en la tierra nueva:** ${veredictoGrupos(base)} (${cuantos(base, (x) => x.dosGrupos >= 10)} semillas; en el testigo, ${cuantos(base, (x) => x.dosGruposTestigo >= 10)}; de ${base.length}). El grupo intermedio llega como mucho a ser esta parte de los ocupantes: ${conIC(media(base.map((x) => x.maximoMedio)))}.`);
-  L.push('', '### B5. ¿Abren la puerta los primeros?', '', 'Velocidad de los que piden X (sin mutación), con los que piden 0,1 sembrados al lado y sin ellos, hasta la franja K a la que llegan todas.', '', 'La última columna no decide nada: es en qué momento llegan a la franja K.', '', '| X | con | sin | con/sin | K | veredicto | miles de ciclos hasta la franja K: con, sin |', '|---|---|---|---|---|---|---|');
+  L.push('', '### B4. ¿Abren la puerta los primeros?', '', `Los que piden X (sin mutación), con los que piden 0,1 sembrados entre ellos y sin ellos, hasta la franja ${FRANJA}. «Veces antes»: tiempo hasta esa franja sin ellos, dividido por el tiempo con ellos.`, '',
+    '| X | velocidad con | velocidad solos | razón de velocidades | llegada con (miles de ciclos) | llegada solos | veces antes | no llegan: con, solos | veredicto | ¿al menos el doble de despacio solos? | veredicto con franja 3, 4 y 6 (no decide) |', '|---|---|---|---|---|---|---|---|---|---|---|');
+  const fila = (r) => `${conIC(media(r.x.map((s) => s.velocidad)))} | ${conIC(media(r.y.map((s) => s.velocidad)))} | ${conIC(r.rv)} | ${conIC(media(r.x.map((s) => s.llegada)), 1)} | ${conIC(media(r.y.map((s) => s.llegada)), 1)} | ${conIC(r.rt)} | ${r.faltanA}, ${r.faltanB}`;
   for (const X of ['0.5', '0.7', '0.9', '1.1', '1.3']) {
     const con = de(`con-${X}`);
-    const sin = de(`solos-${X}`);
-    const r = veredictoPareja(con, sin);
-    const v = (l) => (r.K >= 2 ? conIC(media(l.map((s) => velocidad(s, 'kE', r.K)))) : '—');
-    L.push(`| ${X.replace('.', ',')} | ${v(con)} | ${v(sin)} | ${r.r ? conIC(r.r) : '—'} | ${r.K ?? '—'} | ${r.texto} | ${r.K >= 1 ? [con, sin].map((l) => conIC(media(l.map((s) => (s.franjas[r.K - 1].kE * s.cada) / 1000)), 1)).join(', ') : '—'} |`);
+    const solos = de(`solos-${X}`);
+    const r = veredictoPareja(con, solos);
+    if (!r.rv) { L.push(`| ${X.replace('.', ',')} |${' — |'.repeat(7)} ${r.texto} | — | — |`); continue; }
+    const doble = r.mas && r.rv.lo > 2 ? 'sí' : r.menos && r.rv.hi < 2 ? 'no' : 'no concluyente';
+    L.push(`| ${X.replace('.', ',')} | ${fila(r)} | ${r.texto} | ${doble} | ${[3, 4, 6].map((K) => veredictoPareja(con, solos, K).texto).join('; ')} |`);
   }
-  L.push('', '### C. Gradación de lo que dejan los muertos', '', '| parte que queda | r/(1 − f), con el tope de luz | pedido al final | cambio en las últimas muestras | parte de casillas con los que piden mucho | ¿mayoría? |', '|---|---|---|---|---|---|');
+  L.push('', '### B5. ¿Es el suelo de los primeros lo que ayuda?', '', `Los mismos primeros, dejando suelo al morir y sin dejarlo (en las dos tierras). Hasta la franja ${FRANJA}. Decide la llegada.`, '',
+    '| X | velocidad con | velocidad con primeros que no dejan suelo | razón de velocidades | llegada con (miles de ciclos) | llegada con primeros que no dejan suelo | veces antes | no llegan | ¿es su suelo? |', '|---|---|---|---|---|---|---|---|---|');
+  for (const X of ['0.7', '1.1']) {
+    const r = veredictoSuelo(de(`con-${X}`), de(`mudos-${X}`));
+    L.push(r.rt ? `| ${X.replace('.', ',')} | ${fila(r)} | ${r.texto} |` : `| ${X.replace('.', ',')} |${' — |'.repeat(7)} ${r.texto} |`);
+  }
+  L.push('', '### C. Gradación de lo que dejan los muertos', '', '| parte que queda | r/(1 − f), con el tope de luz | pedido al final | cambio en las últimas muestras | ¿sigue la cuenta? (±20 %) | parte de casillas con los que piden mucho | ¿mayoría? |', '|---|---|---|---|---|---|---|');
   for (const [serie, f] of [['restos-0', 0], ['restos-0.5', 0.5], ['restos-0.7', 0.7], ['restos-0.8', 0.8], ['base', 0.9], ['restos-0.95', 0.95]]) {
     const v = de(serie);
     if (!v.length) continue;
     const p = por.get(serie).sims[0].parametros;
     const tope = ((1 - p.luzSinSuelo) * p.ganancia) / 2 / p.rendimientoSuelo;
     const parte = media(v.map((x) => x.parteFinal));
-    L.push(`| ${num(f)} | ${num(Math.min(tope, p.rocaPorCiclo / (1 - f)))} | ${conIC(media(v.map((x) => x.pedidoFinal)))} | ${num(100 * media(v.map((x) => x.pedidoFinal / x.pedidoAntes - 1)).m, 1)} % | ${conIC(parte)} | ${v.length < MINIMO ? 'pocas semillas' : parte.lo > 0.5 ? 'sí' : parte.hi < 0.5 ? 'no' : 'no concluyente'} |`);
+    const cuenta = Math.min(tope, p.rocaPorCiclo / (1 - f));
+    L.push(`| ${num(f)} | ${num(cuenta)} | ${conIC(media(v.map((x) => x.pedidoFinal)))} | ${num(100 * media(v.map((x) => x.pedidoFinal / x.pedidoAntes - 1)).m, 1)} % | ${veredictoCuenta(v, cuenta)} | ${conIC(parte)} | ${v.length < MINIMO ? 'pocas semillas' : parte.lo > 0.5 ? 'sí' : parte.hi < 0.5 ? 'no' : 'no concluyente'} |`);
   }
   writeFileSync(join(salida, 'informe.md'), `${L.join('\n')}\n`);
 

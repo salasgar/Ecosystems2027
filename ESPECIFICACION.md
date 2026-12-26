@@ -452,6 +452,6 @@ Con `suelo = no` (por defecto) nada de esto interviene ni gasta azar. El código
 - De la luz que llega, L, aprovecha `luzSinSuelo`·L + `rendimientoSuelo`·(lo cogido), como mucho L.
 - Paga `costePedir`·`pide` por ciclo, encuentre suelo o no. Va en `gastoFijo`, y aparte en `gastoPedir`.
 - Lo cogido se queda en el cuerpo. Al acabar el ciclo en que muere, por la causa que sea, `restosSuelo` de ello (`restosTierraNueva` en la tierra nueva) pasa al suelo de su
-  casilla y el resto se pierde. Las crías nacen sin nada.
+  casilla y el resto se pierde. Quien pide menos que `restosDesde` no deja nada. Las crías nacen sin nada.
 - La tierra nueva son las últimas `tierraNueva`·columnas: no se siembra en ella y su suelo empieza en `sueloTierraNueva`; el del resto, en `sueloInicial`.
 - Cuenta: suelo + cuerpos = suelo inicial + cogido de la roca − perdido al morir (`comprobarInvariantes`).

@@ -239,6 +239,8 @@ export const DEFINICIONES = [
     ayuda: 'Son las últimas columnas del tablero. Ahí no se siembra a nadie.' },
   { clave: 'restosTierraNueva', grupo: 'suelo', nombre: 'Parte de lo cogido que queda al morir, en la tierra nueva', defecto: 0.9, min: 0, max: 1, cambio: 'nada',
     ayuda: 'Lo mismo que la parte que queda en el resto del tablero, pero para los que mueren en la tierra nueva.' },
+  { clave: 'restosDesde', grupo: 'suelo', nombre: 'Quien pide menos que esto no deja nada al morir', defecto: 0, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Con 0, todos dejan. Es un control: quita el suelo que harían los que piden poco sin quitarlos a ellos.' },
   { clave: 'sueloInicial', grupo: 'suelo', nombre: 'Suelo por casilla al empezar', defecto: 0, min: 0, max: 1e9, cambio: 'reiniciar' },
   { clave: 'sueloTierraNueva', grupo: 'suelo', nombre: 'Suelo por casilla al empezar en la tierra nueva', defecto: 0, min: 0, max: 1e9, cambio: 'reiniciar' },
 
