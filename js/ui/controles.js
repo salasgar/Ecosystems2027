@@ -80,6 +80,18 @@ export function rellenarFormulario(formulario, valores) {
   }
 }
 
+/** Enseña solo los parámetros de `visibles` (un Set de claves) y los grupos en los que queda alguno. */
+export function mostrarParametros(formulario, visibles) {
+  for (const detalles of formulario.querySelectorAll('details')) {
+    let alguno = false;
+    for (const campo of detalles.querySelectorAll('.campo')) {
+      campo.hidden = !visibles.has(campo.dataset.clave);
+      if (!campo.hidden) alguno = true;
+    }
+    detalles.hidden = !alguno;
+  }
+}
+
 /**
  * Marca los parámetros que difieren de los del mundo en marcha y solo se
  * aplican al reiniciar. Devuelve cuántos hay.

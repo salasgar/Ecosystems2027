@@ -1,0 +1,139 @@
+// El panel solo enseña los parámetros que hacen algo con lo que hay puesto. Aquí se
+// comprueba lo importante: que cambiar uno escondido no cambia la simulación.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DEFINICIONES, validar } from '../js/motor/parametros.js';
+import { crearMundo, sembrar } from '../js/motor/mundo.js';
+import { avanzar } from '../js/motor/ciclo.js';
+import { interviene, clavesVisibles, colorConSentido, conLoVivido } from '../js/ui/visibles.js';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const EXPERIMENTOS = [...html.matchAll(/<option value="(\d\d-[^"]+)"/g)].map((m) => m[1]);
+const COLORES = [...html.match(/<select id="s-color">([\s\S]*?)<\/select>/)[1].matchAll(/value="(\w+)"/g)].map((m) => m[1]);
+const ficha = (carpeta) => validar(JSON.parse(readFileSync(new URL(`../experimentos/${carpeta}/parametros.json`, import.meta.url), 'utf8')).parametros);
+
+// Si nadie se mueve, la especie y el rumbo no hacen nada, pero sortearlos gasta números al
+// azar: la simulación es otra partida de lo mismo. Igual que el gen de parentesco si nadie
+// ataca a nadie. Estos no se pueden comparar número a número.
+const SOLO_GASTAN_AZAR = new Set(['parentesco', 'fraccionConRumbo', 'fraccionHerederos', 'sigmaFidelidad', 'fidelidadInicialMin', 'fidelidadInicialMax']);
+// Interruptores que se esconden porque su mecanismo no se combina con el que está encendido.
+const INCOMPATIBLES = new Set(['cromosoma', 'cadenaTrofica', 'capacidades', 'poblacionArranque']);
+
+/** Un valor distinto del que tiene, lejos de él. */
+function otroValor(d, valor) {
+  if (d.opciones) return d.opciones.find(([v]) => v !== valor)[0];
+  const candidatos = [d.min + 1, d.min + (d.max - d.min) / 3, d.max, d.min].map((v) => (d.entero ? Math.round(v) : v));
+  return candidatos.find((v) => v !== valor && v <= d.max);
+}
+
+/** Lo que les pasa a los organismos: dónde están, qué energía y qué genes tienen. */
+function huella(parametros, ciclos) {
+  const mundo = crearMundo(parametros, 7);
+  sembrar(mundo);
+  avanzar(mundo, ciclos);
+  const h = { N: mundo.N, azar: Array.from(mundo.azar), nacimientos: mundo.cont.nacimientos, comidos: mundo.cont.muertesDepredacion };
+  for (const campo of ['x', 'y', 'energia', 'vel', 'cap', 'umbral', 'reserva', 'especie', 'ataque', 'fotosintesis', 'defensa',
+    'ataque2', 'defensa2', 'neutra', 'fuerza']) h[campo] = Array.from(mundo[campo].subarray(0, mundo.N));
+  return h;
+}
+
+function comprobarEscondidos(p, ciclos, nombre) {
+  const base = huella(p, ciclos);
+  assert.ok(base.N > 0, `${nombre}: queda alguien vivo`);
+  for (const d of DEFINICIONES) {
+    if (interviene(d.clave, p) || SOLO_GASTAN_AZAR.has(d.clave) || INCOMPATIBLES.has(d.clave)) continue;
+    const cambiado = validar({ ...p, [d.clave]: otroValor(d, p[d.clave]) });
+    assert.deepEqual(huella(cambiado, ciclos), base, `${nombre}: ${d.clave} está escondido, pero cambia la simulación`);
+  }
+}
+
+const PEQUENO = { columnas: 24, filas: 16, ciclosPorDia: 40 };
+
+for (const carpeta of EXPERIMENTOS) {
+  test(`visibles: en ${carpeta}, lo escondido no hace nada`, () => {
+    const p = ficha(carpeta);
+    comprobarEscondidos(validar({ ...p, ...PEQUENO, poblacionArranque: Math.min(p.poblacionArranque, 80) }), 240, carpeta);
+  });
+}
+
+const COMBINACIONES = {
+  'dos ataques con gen': { capacidades: 'absolutas', tiposAtaque: 'dos', eleccionAtaque: 'hereditaria', poblacionArranque: 80 },
+  'dos ataques sin gen, con parentesco': { capacidades: 'proporcionales', tiposAtaque: 'dos', parentesco: 'si' },
+  'cadena con reparto y dos ataques': { cadenaTrofica: 'si', capacidades: 'absolutas', tiposAtaque: 'dos', eleccionAtaque: 'hereditaria', parentesco: 'si' },
+  'cadena con población de arranque': { cadenaTrofica: 'si', poblacionArranque: 100 },
+  'cadena con tramos y giro': { cadenaTrofica: 'si', fraccionTramosAnimales: 0.2, fraccionGiroAnimales: 0.2, diasArranque: 5 },
+  'testigos que pagan, con la velocidad en el cromosoma': { cromosoma: 'si', movilidadCromosoma: 'si', testigos: 'cinco', poblacionArranque: 80 },
+  'cromosoma sin herencia': { cromosoma: 'si', herenciaCromosoma: 'no', mutacionLongitud: 0.01, poblacionArranque: 80 },
+  'cromosoma con nutrientes y tres ataques': { cromosoma: 'si', ataqueCromosoma: 'si', tiposAtaqueCromosoma: 3, nutrientes: 2, poblacionArranque: 80 },
+  'rutas sin herencia': { rutas: 'si', herenciaRutas: 'no', poblacionArranque: 80 },
+  'rutas con cromosoma': { rutas: 'si', cromosoma: 'si', poblacionArranque: 80 },
+  'distancia heredable': { distanciaHeredable: 'si' },
+  'luz que cambia': { aniosCambioLuz: 1, gananciaFinal: 6 },
+};
+for (const [nombre, cambios] of Object.entries(COMBINACIONES)) {
+  test(`visibles: con ${nombre}, lo escondido no hace nada`, () => {
+    comprobarEscondidos(validar({ ...PEQUENO, ...cambios }), 240, nombre);
+  });
+}
+
+const delGrupo = (p, grupo) => DEFINICIONES.filter((d) => d.grupo === grupo && interviene(d.clave, p)).map((d) => d.clave);
+
+test('visibles: en el 8, sin ataque en el cromosoma, no queda nada de «Ataque, fotosíntesis y defensa»', () => {
+  const p = ficha('08-cromosoma-circular');
+  assert.deepEqual(delGrupo(p, 'capacidades'), []);
+  assert.deepEqual(delGrupo(p, 'movimiento'), []); // nadie se mueve
+  assert.deepEqual(delGrupo(p, 'cadena'), []);
+  assert.deepEqual(delGrupo(p, 'rutas'), ['rutas']);
+});
+
+test('visibles: en la segunda parte del 8 queda del grupo solo lo que decide los ataques', () => {
+  assert.deepEqual(delGrupo(ficha('08-cromosoma-circular/capacidades'), 'capacidades'),
+    ['frecuenciaAtaque', 'aprovechamientoPresa', 'parentesco', 'combate']);
+});
+
+test('visibles: de los mecanismos apagados solo se ve el interruptor', () => {
+  const p = ficha('01-coste-de-moverse');
+  for (const [grupo, interruptor] of [['capacidades', 'capacidades'], ['cromosoma', 'cromosoma'], ['rutas', 'rutas'], ['cadena', 'cadenaTrofica']]) {
+    assert.deepEqual(delGrupo(p, grupo), [interruptor]);
+  }
+});
+
+test('visibles: un mecanismo encendido se puede apagar siempre', () => {
+  for (const carpeta of EXPERIMENTOS) {
+    const p = ficha(carpeta);
+    if (p.cromosoma === 'si') assert.ok(interviene('cromosoma', p), carpeta);
+    else if (p.capacidades !== 'no') assert.ok(interviene('capacidades', p), carpeta);
+    if (p.cadenaTrofica === 'si') assert.ok(interviene('cadenaTrofica', p), carpeta);
+    if (p.rutas === 'si') assert.ok(interviene('rutas', p), carpeta);
+  }
+});
+
+test('visibles: lo que aún actúa sobre el mundo en marcha sigue a la vista hasta reiniciar', () => {
+  const enMundo = validar({ capacidades: 'absolutas' });
+  const panel = validar({});
+  assert.ok(!clavesVisibles(panel).has('frecuenciaAtaque'));
+  const claves = clavesVisibles(panel, enMundo);
+  assert.ok(claves.has('frecuenciaAtaque'));   // se aplica en marcha
+  assert.ok(!claves.has('ataqueInicialMax'));  // solo cuenta al reiniciar, y ya no contará
+});
+
+test('visibles: los colores del mapa son los de los mecanismos encendidos', () => {
+  const de = (carpeta) => COLORES.filter((c) => colorConSentido(c, ficha(carpeta)));
+  const comunes = ['llenado', 'edad'];
+  const genes = ['cap', 'umbral', 'reserva']; // en el 8 y el 17 son iguales en todos y no mutan
+  assert.deepEqual(de('08-cromosoma-circular').sort(), [...comunes, 'rgb', 'fotosintesis', 'neutra'].sort());
+  assert.deepEqual(de('17-rutas-metabolicas').sort(), [...comunes].sort());
+  assert.deepEqual(de('01-coste-de-moverse').sort(), [...comunes, ...genes, 'vel', 'testigoVel'].sort());
+  assert.ok(de('04-depredadores').includes('cadena') && !de('04-depredadores').includes('rgb'));
+});
+
+test('visibles: poner una mutación a 0 en marcha no esconde lo que ya ha cambiado', () => {
+  const quietos = ficha('08-cromosoma-circular');
+  const alCrear = conLoVivido(quietos);
+  assert.ok(!colorConSentido('cap', alCrear) && !clavesVisibles(quietos, alCrear).has('costeMovimiento'));
+  const mutando = conLoVivido({ ...quietos, sigmaLog: 0.1, sigmaVelocidad: 0.03 }, alCrear);
+  const otraVezA0 = conLoVivido(quietos, mutando);
+  assert.ok(colorConSentido('cap', otraVezA0) && colorConSentido('vel', otraVezA0));
+  assert.ok(clavesVisibles(quietos, otraVezA0).has('costeMovimiento'));
+});

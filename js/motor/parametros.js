@@ -159,9 +159,6 @@ export const DEFINICIONES = [
   { clave: 'herenciaCromosoma', grupo: 'cromosoma', nombre: 'Herencia del cromosoma', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: la cría lleva el del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva uno nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
-  { clave: 'clonesArranque', grupo: 'cromosoma', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
-    opciones: [['si', 'Sí: por cada organismo al azar, un clon de uno vivo'], ['no', 'No: solo organismos al azar']],
-    ayuda: 'Solo con cromosoma o con rutas metabólicas, y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
   { clave: 'semillaCodigo', grupo: 'cromosoma', nombre: 'Tabla del código (0 = la de la nota)', defecto: 0, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
     ayuda: 'Con 0, la fotosíntesis es la secuencia 1024 1023100201103 de la nota. Con otro número, las secuencias se sortean con él: sirve para comprobar que el resultado no depende de una secuencia concreta.' },
   // Más capacidades leídas del cromosoma. Con «No» en las tres, todo va como con la fotosíntesis sola.
@@ -242,6 +239,9 @@ export const DEFINICIONES = [
     ayuda: 'Con 0 no hay fase de arranque. Con otro valor, al empezar se completa la población hasta ese número con organismos al azar (como los de la siembra) y, al principio de cada día, se vuelve a completar si ha bajado de él. El arranque acaba cuando la población se mantiene sola.' },
   { clave: 'diasEstablesArranque', grupo: 'siembra', nombre: 'Arranque: días seguidos sin reponer para darlo por acabado', defecto: 30, min: 1, max: 100000, entero: true, cambio: 'nada',
     ayuda: 'El arranque termina cuando pasan estos días seguidos sin que haya hecho falta añadir a nadie. Después ya no se crean organismos nuevos.' },
+  { clave: 'clonesArranque', grupo: 'siembra', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí: por cada organismo al azar, un clon de uno vivo'], ['no', 'No: solo organismos al azar']],
+    ayuda: 'Solo con cromosoma o con rutas metabólicas, y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
   // --- Cadena trófica (experimento 4). Con «No», nada de esto se usa.
   { clave: 'cadenaTrofica', grupo: 'cadena', nombre: 'Plantas, herbívoros y carnívoros', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: todos son autótrofos'], ['si', 'Sí']],
