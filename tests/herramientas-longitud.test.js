@@ -84,3 +84,7 @@ test('comparar-longitud: semillas vivas, media ± error y veredicto del criterio
   assert.match(salida, /desde 20: 40 ± 1 · desde 40: 41 ± 1 · diferencia 1 /);
   assert.match(salida, /hay una longitud óptima/);
 });
+
+test('mediaConError: si a alguna semilla le falta la cifra, se dice de cuántas es la media', { todo: 'auditoría 3: la semilla extinguida desaparece sin aviso' }, () => {
+  assert.equal(mediaConError([4, 6, NaN]), '5 ± 1 (n = 2 de 3)');
+});
