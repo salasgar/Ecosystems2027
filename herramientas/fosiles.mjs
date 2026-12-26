@@ -21,7 +21,7 @@
 //             anterior, forma, peso (parte de los vivos finales que desciende de él) y letras
 //             que lo separan de su padre (todas, y las que caen en genes que cuentan)
 
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
@@ -125,7 +125,10 @@ function semillaEntera({ parametros, o, semilla }) {
     ultimo = -1;
     seguir(mundoRama, cuaderno, fin, muestra, avisar(rama));
     const datos = terminar(mundoRama, cuaderno, { nombre: o.nombre, semilla, rama, coste, subida, inicio, muestra });
-    writeFileSync(archivoDe(o, semilla, rama), gzipSync(JSON.stringify(datos)));
+    // Con otro nombre y renombrado: si se corta a medias, no parece acabado.
+    const archivo = archivoDe(o, semilla, rama);
+    writeFileSync(`${archivo}.parcial`, gzipSync(JSON.stringify(datos)));
+    renameSync(`${archivo}.parcial`, archivo);
   }
 }
 

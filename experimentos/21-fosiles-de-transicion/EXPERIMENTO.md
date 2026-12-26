@@ -3,7 +3,8 @@
 **Característica:** 8, el ritmo de la evolución ([FILOSOFIA.md](../../FILOSOFIA.md)): «en el registro fósil escasean las
 formas de transición entre unas especies y otras. ¿Podemos reproducirlo?».
 
-**Estado (2026-12-26): diseño, medidas y predicciones fijados antes de la tanda principal; sin resultados todavía.**
+**Estado (2026-12-26): diseño, medidas y predicciones fijados antes de la tanda principal, y corregidos tras una revisión
+independiente, también antes de tener datos de ella; sin resultados todavía.**
 
 **La hipótesis, de Juan Luis** (nota de 2006, ampliada el 2026-12-26; está en
 [IDEAS.md](../IDEAS.md#escasez-de-fósiles-de-formas-transicionales)). Cuando una presión selectiva nueva lleva a una
@@ -67,83 +68,108 @@ Tóxico desde el año 15; simulación hasta el año 40; muestra cada 10 días. D
 | `lenta` | 1,5 | 20 años | la misma presión final, con tiempo para adaptarse |
 | `limite` | 2,4 | 20 años | obliga a tener resistencia: la forma nueva de verdad |
 
-| Serie | Tablero | Semillas | Qué cambia |
+| Serie | Tablero | Semillas | Ramas |
 |---|---|---|---|
-| `mediano` | 64 × 32 (2 048 casillas) | 1 a 12 | es la principal |
-| `chico` | 32 × 16 (512) | 1 a 12 | un cuarto de la población |
-| `ataque` | 64 × 32 | 1 a 6 | con ataque y defensa, como en el experimento 8 |
-| `grande` | 128 × 64 (8 192) | 1 a 6 | cuatro veces la población |
+| `mediano` | 64 × 32 (2 048 casillas) | 1 a 12 | las cuatro. Es la principal |
+| `mediano` | 64 × 32 | 13 a 24 | `control` y `limite` |
+| `chico` | 32 × 16 (512) | 1 a 12 | las cuatro |
+| `chico` | 32 × 16 | 13 a 24 | `control` y `limite` |
+| `grande` | 128 × 64 (8 192) | 1 a 6 | `control` y `limite` |
+| `ataque` | 64 × 32 | 1 a 6 | las cuatro, con ataque y defensa como en el experimento 8 |
 
-Todo con `bash experimentos/21-fosiles-de-transicion/lanza.sh 6`. Presupuesto: 150 minutos con 6 hilos. Si no da para
-todo, se queda sin acabar la serie `grande`, que va la última, y se dirá.
+Todo con `bash experimentos/21-fosiles-de-transicion/lanza.sh 6`, en ese orden. Presupuesto: 150 minutos con 6 hilos. Si no
+da para todo, se queda sin acabar lo último, y se dirá.
 
 ## Medidas, fijadas antes de la tanda
 
+> **Historia de estos criterios.** La primera versión se comiteó el 2026-12-26 (`a2fced4`). Antes de que empezara la tanda, un
+> revisor independiente (otro agente de Claude) leyó el diseño y encontró fallos en las medidas; esta es la versión corregida,
+> comiteada también **sin ningún dato de la tanda**. Los pilotos sí se habían visto, y el revisor los usó. Lo que cambió, y por qué, está en
+> [«Qué cambió tras la revisión»](#qué-cambió-tras-la-revisión).
+
 El periodo de estudio va del año 10 al 39 (el último se quita: las mutaciones recién salidas aún no han pasado por la
-selección), en ventanas de 90 días.
+selección), en ventanas de 90 días. Solo cuentan las dos capacidades que tienen que ver con el tóxico, **fotosíntesis y
+resistencia**: la reproducción sigue mejorando por su cuenta, con tóxico y sin él.
 
-**La línea.** Se guarda la genealogía completa y se sigue hacia atrás a los que viven al final. Donde hay varios antepasados,
-cada uno pesa por la parte de los vivos del final que desciende de él. **Cambio** de una ventana: suma, en las cuatro capacidades
-útiles, de los niveles que cambian de una muestra a la siguiente a lo largo de esa línea. Aquí no aparece la palabra
-«especie», y así no se da por hecho lo que se quiere medir (que una transición es escasa porque se define como lo que hay entre dos grupos numerosos).
-
-**Medida 1: fósiles por unidad de cambio.** *Tramos rápidos*: las ventanas de más cambio, hasta juntar la mitad del cambio
-total. *Quietos*: las demás. La **escasez** es cuántas veces menos muertes por unidad de cambio hay en los rápidos. Como
+**Medida 1: fósiles por unidad de cambio.** *Cambio de una ventana*: lo que cambia la media de la población, |Δ fotosíntesis| + |Δ
+resistencia|, en niveles. *Tramos rápidos*: las ventanas de más cambio, hasta juntar la mitad del total. *Quietos*: las demás. Como
 
 > muertes por unidad de cambio = población × (muertes por organismo y año) × (años por unidad de cambio),
 
-el logaritmo de la escasez es, exactamente, la suma de tres partes: **población**, **mortalidad** y **duración**. Que haya
-escasez por la duración no dice nada a favor de la hipótesis: sale sola de llamar rápidos a los tramos rápidos, y se verá
-también en el control. **Lo propio de la hipótesis es la parte de la población.**
+la **escasez** (cuántas veces menos muertes por unidad de cambio hay en los tramos rápidos) es el producto de tres factores: **población**,
+**mortalidad** y **duración**. El de la duración es grande por definición, porque se han elegido los tramos rápidos, y sale también
+en el control: no dice nada a favor de la hipótesis. **Lo propio de la hipótesis es el factor de la población**: cuántas veces menos
+organismos hay en los tramos rápidos que en los quietos. Se juzga solo, sin compararlo con los otros dos:
 
-- *La presión hace que se cambie cuando hay poca gente*, si la parte de la población es mayor que en el control de la misma
-  semilla en al menos el 75 % de las semillas que sobreviven.
-- *Cuánto pesa*: causa **importante** si es al menos un tercio del logaritmo de la escasez; **secundaria**, entre el 10 % y un
-  tercio; **despreciable**, menos del 10 %.
-- Se repite con ventanas de casi un año, con letras de los genes en vez de niveles, y contando solo a los de la **misma
-  etapa** que el antepasado (a 1 nivel o menos en todas las capacidades). Si alguna cambia la conclusión, se dice. La última responde a
-  otra pregunta: si los fósiles de la etapa por la que pasa la línea son pocos aunque la especie entera sea numerosa.
+- **Tamaño** (media geométrica de las semillas que se salvan): *importante* si es 2 o más; *secundario*, entre 1,25 y 2; *despreciable*, menos de 1,25.
+- **Se debe a la presión** si supera al del control de la misma semilla en el 75 % de las semillas o más **y** la diferencia media de los logaritmos
+  pasa de dos errores típicos.
+- Con menos de 8 semillas salvadas en una rama, **no concluyente**, salga lo que salga.
+
+No aparece la palabra «especie», y así no se da por hecho lo que se quiere medir: que una transición es escasa porque se define como lo que hay entre dos grupos numerosos.
+
+*Comprobaciones, que no deciden:* ventanas de casi un año, y el cambio a lo largo de **la línea de antepasados** de los que viven al
+final (con la genealogía completa; cada antepasado pesa por la parte de los vivos finales que desciende de él), en niveles y en letras de los genes. La línea fecha
+el cambio cuando **nace** el mutante, y la población, cuando la especie cambia: que no coincidan es un resultado. En la variante de «misma etapa»
+(solo los organismos a un nivel o menos del antepasado) hay escasez también sin tóxico, porque un mutante recién nacido siempre es
+raro: solo vale su diferencia con el control.
 
 **Medida 2: la crisis.** Desde que la población baja del 75 % de la que había el año anterior al tóxico hasta que vuelve al
-90 %. Se suman las crisis de todas las semillas y se compara lo que cambia la línea en ellas con lo que cambia en el mismo
-tiempo al ritmo medio de su control. *Se cambia más deprisa con poca población* si es al menos el doble. También se comparan las
-muertes de la crisis con las del mismo tiempo antes del tóxico: *la crisis deja pocos fósiles* si son menos de la mitad.
+90 %. Cambio neto de la población en la crisis, comparado con el de los tramos de la misma duración (a) del resto de la misma rama desde que
+apareció el tóxico y (b) del control. Se da por año y **por generación** (nacimientos por organismo), porque al rehacerse la población nacen más, y eso solo
+ya acelera. *Con poca población se cambia más deprisa* si por generación es el doble o más que en (a) **y** que en (b) en el 75 % de las crisis o
+más, con 8 crisis como mínimo. *La crisis deja pocos fósiles* si sus muertes son menos de la mitad que las del mismo tiempo antes del tóxico (media geométrica). Se
+dan todas las crisis, una a una, y cuántas quedan fuera por no haber acabado o por extinguirse.
 
-**Medida 3: ¿sale una forma nueva?** (Las condiciones 1 y 2 de las notas de IDEAS.md.) Se agrupa como en las «formas de vida»
-de la rama `experimento-8-biodiversidad`: el perfil que más organismos tiene a 4 niveles o menos en todas las capacidades. Se
-toma el del año anterior al tóxico y el del último año.
+Aunque salga que sí, no prueba que la causa sea la poca población: la crisis llega justo cuando la presión es mayor.
 
-1. *Es otra forma* si se apartan más de 4 niveles en alguna capacidad útil, y *dura* si en cada uno de los cinco últimos
-   años la mitad de la población o más es de la forma final.
-2. *No es deriva* si el cambio de la línea en las capacidades que pide el tóxico es mayor que el de la capacidad sin efecto y mayor
-   que el del control. En el control la resistencia tampoco sirve para nada: es un segundo testigo.
+**Medida 3: ¿sale una forma nueva?** (Las condiciones 1 y 2 de las notas de IDEAS.md.) *Forma* de la población: la pareja (fotosíntesis,
+resistencia) que más organismos tiene a un nivel o menos.
 
-Además, qué parte de los muertos del periodo está a medio camino (entre el 25 % y el 75 % de la recta que une las dos formas).
+1. *Es otra forma* si la del año anterior al tóxico no cubriría gastos con el coste final de su rama y la del último año sí. *Dura* si las cubre en cada uno de los cinco últimos años.
+2. *No es deriva* si eso no pasa en el control, y si cambia más que el testigo.
 
-**Medida 4: ¿evoluciona más deprisa la población pequeña?** Entre los tres tableros se comparan: niveles por año que cambia la
-línea; cuánto sube la fotosíntesis media en `lenta` a los 5, 10 y 20 años, y cuántas semillas de `limite` se salvan y con qué
-resistencia. *Más deprisa la pequeña* (o *la grande*) si la velocidad de la línea en `lenta` va en ese orden en los tres
-tableros y el chico y el grande se diferencian en más de dos errores típicos de la diferencia. Las semillas extinguidas no
-tienen línea: se cuentan aparte, porque mirar solo a las que se salvan favorece a los tableros en que se extinguen más.
+Una forma es nueva **de verdad** si además tiene una capacidad que antes no tenía (resistencia de nivel 1 o más). Se da también qué parte de los muertos está a medio camino
+(entre el 25 % y el 75 % de la recta que une las dos formas).
+
+**Medida 4: tableros de distinto tamaño.** Se decide con `limite`, que es donde el tablero puede importar: en `lenta` el ritmo lo marca el
+tóxico, porque todo el que sobrevive acaba necesitando lo mismo. Se comparan `chico` y `mediano`, 24 semillas cada uno; `grande` dice si la
+tendencia sigue. *Se adapta mejor la grande* si se salvan más semillas en `mediano` que en `chico` con p < 0,05 en la prueba exacta de Fisher (dos colas) y `grande` no
+queda por debajo de `mediano`; *la pequeña*, al revés; si no, no hay diferencia demostrada. Entre las que llegan a que la mitad tenga la resistencia, se compara además el año en que pasa (cuenta si
+la diferencia supera dos errores típicos).
+
+Esto mide **el tamaño del tablero**, no lo que le pasa a una población hundida: en un tablero grande hay más mutaciones, pero también más distancia
+que recorrer, y los dos están llenos. De la población hundida solo habla la medida 2.
 
 **Medida 5: ¿el cambio es anterior a la presión?** Niveles de fotosíntesis que tiene el antepasado de los del final, el día en que
-aparece el tóxico, por encima de la media de la población. *En `golpe` la presión solo elige entre lo que ya había* si son 2 o
-más de media.
+aparece el tóxico, por encima de la media de la población. *En `golpe` la presión elige entre lo que ya había* si son 2 o
+más de media **y** superan a los del control en más de dos errores típicos.
 
-### Predicciones (de Claude, después de los pilotos y antes de la tanda)
+### Predicciones (de Claude, después de los pilotos y de la revisión, y antes de la tanda)
 
-1. En las cuatro ramas hay escasez, casi toda por la duración. La parte de la población es **despreciable en `control` y `lenta`** y **secundaria
-   en `limite`**. En `golpe`, despreciable también: la población se hunde, pero la línea ya había cambiado antes.
-2. En las crisis de `limite` se cambia a más del doble del ritmo del control; en las de `golpe`, no. Las crisis no dejan pocos
-   muertos: la caída misma es una mortandad.
-3. `limite` da una forma nueva y que dura en todas las semillas que se salven; `lenta` y `golpe`, solo en parte.
-4. Evoluciona más deprisa **la grande**: faltan mutaciones ventajosas, y las hay en proporción a los nacimientos. En
-   `limite` se salvan más semillas cuanto mayor es el tablero.
+1. El factor de la población será despreciable en `control` y en `lenta`; en `golpe`, importante, y en `limite`, secundario. En la línea de antepasados de
+   `golpe`, en cambio, despreciable: el cambio estaba hecho antes.
+2. En las crisis se cambia a más del doble del ritmo por generación. Pero no dejan pocos muertos: la caída misma es una mortandad.
+3. `limite` da una forma nueva de verdad, y que dura, en todas las semillas que se salven. `lenta` y `golpe`, solo más fotosíntesis.
+4. Se adapta mejor la población **grande**: lo que falta son mutaciones, y las hay en proporción a los nacimientos.
 5. En `golpe`, el antepasado tenía ya de 2 a 4 niveles más de fotosíntesis que la media.
 
-O sea, que **la hipótesis se cumpliría a medias**: solo donde la adaptación pide algo que casi nadie tiene, y aun ahí con la
-población como causa menor que la brevedad. Sería **falsa en este modelo** si en `limite` la parte de la población no supera a la
-del control en el 75 % de las semillas; y su segundo efecto, si no se cambia más deprisa ni en las crisis ni en el tablero pequeño.
+**Qué daría por falsa la hipótesis en este modelo.** El primer efecto, que en `limite` y en `golpe` el factor de la población sea despreciable o no se
+deba a la presión. El segundo, que ni en las crisis se cambie más deprisa por generación ni se adapte mejor el tablero pequeño.
+
+### Qué cambió tras la revisión
+
+| Antes | Ahora | Por qué |
+|---|---|---|
+| El cambio se medía en la línea de antepasados | En la media de la población; la línea, de comprobación | La línea pone el cambio en el momento en que nace el mutante, con el tablero aún lleno, y no cuando cambia la especie |
+| La población se comparaba con el total de la escasez | Se juzga sola, con cifras propias | El total incluye la duración, que es grande por definición: casi cualquier resultado habría dado «causa menor» |
+| Contaban las cuatro capacidades útiles | Solo fotosíntesis y resistencia | La reproducción cambia mucho sin tóxico: los controles de los pilotos daban «forma nueva» |
+| «Forma nueva»: más de 4 niveles de diferencia | Que antes no pudiera vivir con el tóxico y ahora sí | Pasar de 11 y 0 a 14 y 3 no contaba |
+| Bastaba el 75 % de las semillas | Además, dos errores típicos y 8 semillas como mínimo; 12 semillas más de `limite` | Con 3 o 4 semillas, el 75 % sale por azar entre el 12 % y el 31 % de las veces |
+| Los tableros se comparaban por la velocidad de la línea en `lenta` | Por las semillas que se salvan en `limite` | En `lenta` el ritmo lo pone el tóxico |
+| La crisis, por año y sumando semillas | Por generación, una a una, y contra el resto de la rama | Una sola crisis podía decidir, y nacer más ya acelera |
+
+Las medidas corregidas favorecen más a la hipótesis que las primeras.
 
 ## Cómo repetirlo
 
@@ -168,4 +194,5 @@ Pruebas: `tests/toxico-repentino.test.js`.
 | Añadir la subida gradual (`aniosSubidaToxicos`) | Claude, 2026-12-26, sin revisar | En los pilotos, de golpe no da tiempo a que evolucione nada |
 | Sin ataque en la base | Claude, 2026-12-26, sin revisar | Que la única presión nueva sea el tóxico. Hay una serie con ataque |
 | Costes 1,5 y 2,4, año 15, subida de 20 años, 40 años en total | Claude, 2026-12-26, sin revisar | Los pilotos y el presupuesto de cálculo |
-| Ventana de 90 días, mitad del cambio, radio de 4 niveles, umbrales de las medidas | Claude, 2026-12-26, sin revisar | Hay que fijarlos antes de mirar. El radio es el que ya se usaba |
+| Ventana de 90 días, mitad del cambio, umbrales de las medidas | Claude, 2026-12-26, sin revisar | Hay que fijarlos antes de mirar |
+| Corregir las medidas tras la revisión y añadir 12 semillas a `limite` | Claude, 2026-12-26, a propuesta de otro agente, sin revisar | Ver «Qué cambió tras la revisión» |
