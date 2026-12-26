@@ -21,6 +21,8 @@ import { conDistanciaHeredable } from '../motor/mundo.js';
 export const conCadena = (p) => p.cadenaTrofica === 'si';
 export const conCromosoma = (p) => p.cromosoma === 'si';
 export const conRutas = (p) => p.rutas === 'si';
+/** Con rutas metabólicas, hay sustancias en el medio además de luz (experimento 32). */
+export const conMedio = (p) => conRutas(p) && p.medio !== 'no';
 /** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
 export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
 export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
@@ -165,6 +167,11 @@ const REGLAS = {
   costeRuta: conRutas,
   mutacionRuta: (p) => conRutas(p) && p.herenciaRutas === 'si',
   herenciaRutas: conRutas,
+  probRutaInicial: conRutas,
+  medio: conRutas,
+  aporteNutriente: conMedio,
+  aporteToxico: conMedio,
+  toxicidad: conMedio,
 
   // Población inicial. Las especies solo se distinguen en cómo se mueven.
   fraccionConRumbo: (p) => conSiembraNormal(p) && seMueven(p),

@@ -553,6 +553,7 @@ function dibujarPestana() {
         { nombre: nombreGastoBase(enMundo), y: e('gastoBase') },
         { nombre: 'Mantener la capacidad', y: e('gastoCapacidad'), canal: 'gastoCapacidad' },
         { nombre: 'Letras del cromosoma', y: e('gastoCromosoma'), canal: 'gastoCromosoma' },
+        { nombre: 'Daño del tóxico', y: e('gastoToxico'), canal: 'gastoToxico' },
         { nombre: 'Moverse', y: e('movimiento'), canal: 'movimiento' },
         { nombre: 'Reproducirse', y: e('reproduccion') },
         { nombre: 'Genes testigo', y: e('gastoTestigos'), canal: 'gastoTestigos' },

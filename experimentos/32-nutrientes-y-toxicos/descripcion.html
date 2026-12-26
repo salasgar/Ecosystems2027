@@ -1,0 +1,26 @@
+<!-- Descripción del experimento 32 (rutas metabólicas con nutrientes y tóxicos), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Todavía no hay resultados: solo el modelo y qué mirar (ver EXPERIMENTO.md). -->
+<h3>32 · Rutas metabólicas con nutrientes y tóxicos</h3>
+<p class="pregunta">Como en el 17, la química se sortea y el genoma es qué rutas se tienen. Pero ahora el suelo da sustancias distintas según el sitio, y una de ellas envenena. ¿Aparece un metabolismo propio de cada zona, o gana uno que vale para todas?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Hay cuatro zonas.</strong> Al oeste, el suelo da la sustancia A; al este, la B. En la mitad sur da, además, la C.</li>
+    <li><strong>Se traga lo que hay.</strong> Las sustancias de la casilla entran solas en cada ciclo, además de la luz. Solo las aprovecha quien tenga una ruta que las lleve hasta la energía.</li>
+    <li><strong>La C es tóxica si se acumula.</strong> Quien tiene una ruta que la gaste casi no lo nota; quien no la tiene va acumulándola hasta que muere. Y con la ruta adecuada, alimenta.</li>
+    <li><strong>Todavía no hay resultados.</strong> El mecanismo está programado y las simulaciones, sin hacer. Lo que veas aquí es una sola historia, no una conclusión.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>Los colores de las casillas vacías marcan las cuatro zonas. Cada organismo tiene el color de su combinación de rutas, y debajo salen las más corrientes: mira si cambian al pasar del oeste al este y del norte al sur. Pincha en un organismo para ver sus rutas, qué entra en su casilla, cuánto le sobra allí por ciclo y qué lleva acumulado.</p>
+<p>En el panel, el grupo «Rutas metabólicas al azar» sale desplegado. Prueba a cambiar:</p>
+<ul>
+  <li><strong>«Sustancias en el medio»</strong>, a «Por igual»: hay lo mismo en total, pero ningún sitio es distinto de otro.</li>
+  <li><strong>«Tóxico C: lo que entra por ciclo»</strong>, a 0, para dejar solo los nutrientes. O al revés, los nutrientes a 0.</li>
+  <li><strong>«Tóxico C: daño por unidad acumulada»</strong>, para hacerlo inofensivo o mucho peor.</li>
+  <li><strong>«Tabla de rutas»</strong>, para tener otra química. Según el cálculo previo, en la 23, la 60, la 87, la 168 y la 203 lo que mejor va en el oeste no puede vivir en el este, ni al revés; en la 2, la 8, la 14, la 71 y la 81 hay un metabolismo que vale para las cuatro zonas perdiendo poco.</li>
+</ul>
+<p>Después de cambiar las sustancias del medio o la tabla, pulsa «Reiniciar».</p>
+<p>La ficha completa, con el cálculo previo y los criterios fijados antes de simular, está en <code>experimentos/32-nutrientes-y-toxicos/EXPERIMENTO.md</code>.</p>

@@ -14,16 +14,17 @@
 
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import {
-  conCromosoma, conRutas, conReparto, conDosTipos, conAtaque, conParentesco,
+  conCromosoma, conRutas, conMedio, conReparto, conDosTipos, conAtaque, conParentesco,
   testigosPagan, varia, velocidadEsGen, seMueven, conHerederos, conRumbo,
 } from './visibles.js';
 
 /** La luz depende de la latitud. */
 const conSol = (p) => p.modoLuz !== 'uniforme';
 const conEstaciones = (p) => conSol(p) && p.inclinacion > 0;
-/** Las filas del tablero no son todas iguales: por el sol, o porque el tóxico 2 y el nutriente 2 van por mitades norte y sur. */
+/** Las filas del tablero no son todas iguales: por el sol, o porque hay sustancias que van por mitades norte y sur. */
 const conLatitudes = (p) => conSol(p)
-  || (conCromosoma(p) && p.repartoSustancias === 'zonas' && (p.toxicos >= 2 || p.nutrientes >= 2));
+  || (conCromosoma(p) && p.repartoSustancias === 'zonas' && (p.toxicos >= 2 || p.nutrientes >= 2))
+  || (conMedio(p) && p.medio === 'zonas' && p.aporteToxico > 0);
 
 const cinco = (p) => p.testigos === 'cinco';
 const variaCapacidad = (p) => varia(p, 'capacidad');
@@ -65,6 +66,7 @@ const REGLAS = {
   // Energía
   gastoCapacidad: (p) => p.costeCapacidad > 0,
   gastoCromosoma: (p) => conCromosoma(p) && p.costeLetra > 0,
+  gastoToxico: (p) => conMedio(p) && p.toxicidad > 0,
   movimiento: (p) => seMueven(p) && p.costeMovimiento > 0,
   gastoTestigos: testigosPagan,
   // Solo falta sitio en la cría si su capacidad puede ser menor que la reserva que recibe.

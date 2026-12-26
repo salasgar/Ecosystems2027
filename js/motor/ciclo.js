@@ -923,6 +923,7 @@ export function avanzar(mundo, nCiclos) {
     cont.quemaRutas += sumas[2];
     cont.gastoRutas += sumas[3];
     cont.gastoCapacidad -= sumas[3];
+    cont.danoToxico += sumas[4];
     sumas.fill(0);
   }
   return mundo;

@@ -25,11 +25,20 @@
 // principio de cada ciclo (`metabolizarTodos`) y lo que cuestan las rutas va
 // dentro del gasto fijo de cada uno. Los demás enganches son el nacimiento y la
 // compactación.
+//
+// Con `medio` (experimento 32), además de luz entran en cada organismo las
+// sustancias que haya en su casilla: los nutrientes A y B y el tóxico C, que cuesta
+// energía según cuánto se lleve acumulado. Con `medio` en «no» (por defecto) nada de
+// eso interviene. No gasta azar.
 
-import { crearAzar, entero32, enteroMenorQue, geometrica } from './azar.js';
+import { crearAzar, entero32, enteroMenorQue, geometrica, uniforme } from './azar.js';
 
 export const LUZ = 0;
 export const ENERGIA = 1;
+/** Las sustancias que puede haber en el medio (experimento 32): dos nutrientes y un tóxico. */
+export const NUTRIENTE_OESTE = 2; // A
+export const NUTRIENTE_ESTE = 3;  // B
+export const TOXICO = 4;          // C
 
 const DOS32 = 4294967296;
 
@@ -74,9 +83,12 @@ export function textoRuta(tabla, r) {
  * sus rutas pueden transformar. De la reserva se supone que siempre hay.
  *
  * `trabajo` es un objeto { entra, sale, cuantas } de arrays de `nSustancias`
- * para no reservar memoria en cada llamada (opcional).
+ * para no reservar memoria en cada llamada (opcional). `aporte`, también opcional,
+ * es lo que entra del medio en cada ciclo de cada sustancia intermedia (un array de
+ * `nSustancias`; ver `aporteEn`). Después de la llamada, `trabajo.entra` es lo que
+ * entra por ciclo de cada intermedia, entre el medio y las rutas.
  */
-export function energiaNeta(tabla, mascara, luz, capacidadRuta, trabajo) {
+export function energiaNeta(tabla, mascara, luz, capacidadRuta, trabajo, aporte = null) {
   const S = tabla.nSustancias, R = tabla.nRutas;
   const { reactivo, producto, rendimiento } = tabla;
   const entra = trabajo?.entra ?? new Float64Array(S);
@@ -85,6 +97,7 @@ export function energiaNeta(tabla, mascara, luz, capacidadRuta, trabajo) {
   cuantas.fill(0);
   for (let r = 0; r < R; r++) if ((mascara >>> r) & 1) cuantas[reactivo[r]]++;
   entra.fill(0);
+  if (aporte !== null) for (let s = 2; s < S; s++) entra[s] = aporte[s];
   for (let vuelta = 0; vuelta < 5000; vuelta++) {
     // Lo que cada ruta recibe de su reactivo.
     for (let s = 0; s < S; s++) {
@@ -96,7 +109,7 @@ export function energiaNeta(tabla, mascara, luz, capacidadRuta, trabajo) {
     }
     let cambio = 0;
     for (let s = 2; s < S; s++) {
-      let suma = 0;
+      let suma = aporte !== null ? aporte[s] : 0;
       for (let r = 0; r < R; r++) {
         if (((mascara >>> r) & 1) && producto[r] === s) suma += rendimiento[r] * sale[reactivo[r]];
       }
@@ -136,9 +149,15 @@ export function cuantasRutas(mascara) {
   return n;
 }
 
-/** Un genoma al azar de `nBits` rutas: cada una, con probabilidad 1/2 (un número del generador). */
-export function mascaraAlAzar(est, nBits) {
-  return (entero32(est) & mascaraDe(nBits)) >>> 0;
+/**
+ * Un genoma al azar de `nBits` rutas, cada una con probabilidad `prob`. Con 1/2 gasta un
+ * número del generador; con otra, uno por ruta.
+ */
+export function mascaraAlAzar(est, nBits, prob = 0.5) {
+  if (prob === 0.5) return (entero32(est) & mascaraDe(nBits)) >>> 0;
+  let m = 0;
+  for (let r = 0; r < nBits; r++) if (uniforme(est) < prob) m |= 1 << r;
+  return m >>> 0;
 }
 
 /**
@@ -183,8 +202,8 @@ export function prepararRutas(mundo) {
   // Reserva de la sustancia s (s ≥ 2) del organismo i: en i·(S − 2) + s − 2.
   mundo.sustancias = new Float64Array(mundo.capacidad * Math.max(1, S - 2));
   // Sumas de la contabilidad del metabolismo, que ciclo.js vuelca al acabar: ingreso,
-  // desperdicio, quema y coste de las rutas.
-  mundo.sumasRutas = new Float64Array(4);
+  // desperdicio, quema, coste de las rutas y daño del tóxico.
+  mundo.sumasRutas = new Float64Array(5);
   // Lo que usa `metabolizar`, en un objeto pequeño: el mundo tiene tantos campos
   // que leerlos de él en cada turno de cada organismo sale caro.
   mundo.metabolismo = {
@@ -192,6 +211,7 @@ export function prepararRutas(mundo) {
     reactivo: mundo.tablaRutas.reactivo, producto: mundo.tablaRutas.producto, rendimiento: mundo.tablaRutas.rendimiento,
     S, intermedias: mundo.intermedias, sustancias: mundo.sustancias, sumas: mundo.sumasRutas,
   };
+  if (p.medio !== 'no') mundo.medio = repartoDelMedio(p, mundo.m, mundo.n);
   if (mundo.fundador === null) {
     mundo.fundador = new Int32Array(mundo.capacidad); // número del organismo al azar del que desciende
     mundo.nFundadores = 0;
@@ -212,7 +232,7 @@ export function derivarRutas(mundo, i) {
  */
 export function ponerRutas(mundo, i, mascara, fundador) {
   mundo.rutasDe[i] = mascara === undefined || mascara === null
-    ? mascaraAlAzar(mundo.azar, mundo.bitsRutas)
+    ? mascaraAlAzar(mundo.azar, mundo.bitsRutas, mundo.p.probRutaInicial)
     : (mascara & mascaraDe(mundo.bitsRutas)) >>> 0;
   const I = mundo.intermedias;
   mundo.sustancias.fill(0, i * I, (i + 1) * I);
@@ -231,7 +251,7 @@ export function ponerRutas(mundo, i, mascara, fundador) {
 export function nacerConRutas(mundo, i, j, est) {
   const p = mundo.p;
   mundo.rutasDe[j] = p.herenciaRutas === 'no'
-    ? mascaraAlAzar(est, mundo.bitsRutas)
+    ? mascaraAlAzar(est, mundo.bitsRutas, p.probRutaInicial)
     : mutarRutas(mundo.rutasDe[i], mundo.bitsRutas, p.mutacionRuta, est);
   const I = mundo.intermedias;
   mundo.sustancias.fill(0, j * I, (j + 1) * I);
@@ -246,7 +266,7 @@ export function nacerConRutas(mundo, i, j, est) {
 export function rutasDeClon(mundo, i) {
   const p = mundo.p;
   return p.herenciaRutas === 'no'
-    ? mascaraAlAzar(mundo.azar, mundo.bitsRutas)
+    ? mascaraAlAzar(mundo.azar, mundo.bitsRutas, p.probRutaInicial)
     : mutarRutas(mundo.rutasDe[i], mundo.bitsRutas, p.mutacionRuta, mundo.azar);
 }
 
@@ -257,6 +277,51 @@ export function moverRutas(mundo, h, u) {
   const I = mundo.intermedias;
   mundo.sustancias.copyWithin(h * I, u * I, (u + 1) * I);
   mundo.fundador[h] = mundo.fundador[u];
+}
+
+// ---------------------------------------------------------------------------
+// Las sustancias del medio (experimento 32)
+// ---------------------------------------------------------------------------
+
+/**
+ * Qué parte de cada sustancia del medio hay en la casilla de la fila `f` y la columna
+ * `c` de un tablero de `m` filas y `n` columnas: { A, B, C }, de 0 (nada) a 1 (toda).
+ * Con «zonas», A está en la mitad oeste, B en la este y C en la mitad sur; con
+ * «uniforme», la mitad de cada una en todas partes; con «no», nada.
+ */
+export function medioEn(p, f, c, n, m) {
+  if (p.rutas !== 'si' || p.medio === 'no') return { A: 0, B: 0, C: 0 };
+  if (p.medio === 'uniforme') return { A: 0.5, B: 0.5, C: 0.5 };
+  const este = c >= n / 2;
+  return { A: este ? 0 : 1, B: este ? 1 : 0, C: f >= m / 2 ? 1 : 0 };
+}
+
+/** Lo que entra por ciclo de cada sustancia en una casilla con esas partes (lo que da `medioEn`): un array por sustancia. */
+export function aporteEn(p, hay) {
+  const v = new Float64Array(p.sustancias);
+  if (p.medio === 'no') return v;
+  v[NUTRIENTE_OESTE] = p.aporteNutriente * hay.A;
+  v[NUTRIENTE_ESTE] = p.aporteNutriente * hay.B;
+  v[TOXICO] = p.aporteToxico * hay.C;
+  return v;
+}
+
+/** Las partes de `medioEn` de todas las casillas, en tres arrays. */
+function repartoDelMedio(p, m, n) {
+  const medio = { A: new Float64Array(n * m), B: new Float64Array(n * m), C: new Float64Array(n * m) };
+  for (let f = 0; f < m; f++) {
+    for (let c = 0; c < n; c++) {
+      const hay = medioEn(p, f, c, n, m);
+      for (const s of ['A', 'B', 'C']) medio[s][f * n + c] = hay[s];
+    }
+  }
+  return medio;
+}
+
+/** Mete en la reserva de una sustancia lo que entra del medio. Lo que pasa de la capacidad se pierde. */
+function tragar(sust, k, entra, C) {
+  const v = sust[k] + entra;
+  sust[k] = v > C ? C : v;
 }
 
 // ---------------------------------------------------------------------------
@@ -341,6 +406,11 @@ export function metabolizar(mt, i, luz, E, C, q) {
  * animales de la cadena trófica, ninguna) la transforman sus rutas. `N0` son los
  * organismos que hay al empezar el ciclo y `g`, la energía por ciclo de luz de
  * hoy. No gasta azar. `distCol` y `cosHora` tienen que estar ya calculados.
+ *
+ * Con sustancias en el medio, a cada uno le cuesta además `toxicidad` por cada unidad
+ * de C que llevaba al empezar el ciclo (como mucho, toda la reserva que le quede), y
+ * al final entran en sus reservas las de su casilla: sus rutas las usan en el
+ * ciclo siguiente.
  */
 export function metabolizarTodos(mundo, N0, g) {
   const p = mundo.p;
@@ -356,9 +426,14 @@ export function metabolizarTodos(mundo, N0, g) {
   const hayCap = p.capacidades !== 'no';
   const capProporcional = p.capacidades === 'proporcionales';
   const porReserva = 0.01 / p.reservaReferencia;
-  let costes = 0;
+  const { medio, celda, sustancias, intermedias } = mundo;
+  const hayMedio = medio !== null;
+  const nutriente = p.aporteNutriente, toxico = p.aporteToxico, toxicidad = p.toxicidad;
+  let costes = 0, dano = 0;
   for (let i = 0; i < N0; i++) {
     const E = energia[i];
+    const base = i * intermedias - 2; // la reserva de la sustancia s, en base + s
+    const llevaba = hayMedio ? sustancias[base + TOXICO] : 0;
     let gan = 0;
     if (cadena && nivel[i] !== 0) {
       // Los animales no reciben luz.
@@ -373,11 +448,21 @@ export function metabolizarTodos(mundo, N0, g) {
     }
     if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
     energia[i] = metabolizar(mt, i, gan, E, cap[i], q);
+    if (hayMedio) {
+      const d = Math.min(energia[i], toxicidad * llevaba);
+      energia[i] -= d;
+      dano += d;
+      const casilla = celda[i];
+      tragar(sustancias, base + NUTRIENTE_OESTE, nutriente * medio.A[casilla], cap[i]);
+      tragar(sustancias, base + NUTRIENTE_ESTE, nutriente * medio.B[casilla], cap[i]);
+      tragar(sustancias, base + TOXICO, toxico * medio.C[casilla], cap[i]);
+    }
     costes += costeRutas[i];
   }
   // Lo que van a pagar por sus rutas en su turno, dentro del gasto fijo. Si a alguno
   // se lo comen antes de que le llegue, ciclo.js lo descuenta.
   mt.sumas[3] += costes;
+  mt.sumas[4] += dano;
 }
 
 /**
@@ -390,4 +475,22 @@ export function metabolizarTodos(mundo, N0, g) {
 export function margenDe(p, tabla, mascara, capacidad, trabajo) {
   const neta = energiaNeta(tabla, (mascara & mascaraDe(tabla.nRutas)) >>> 0, p.ganancia / 2, p.capacidadRuta, trabajo);
   return neta - p.mantenimiento - p.costeCapacidad * capacidad - p.costeRuta * cuantasRutas(mascara);
+}
+
+/**
+ * Como `margenDe`, en una casilla con sustancias en el medio: `hay` es lo que da
+ * `medioEn`. Descuenta también el daño del tóxico que se lleva dentro en régimen
+ * estacionario: lo que entra en un ciclo, si sus rutas lo gastan todo; si no, se
+ * acumula hasta llenar la capacidad.
+ */
+export function margenEnMedio(p, tabla, mascara, capacidad, hay) {
+  if (p.medio === 'no') return margenDe(p, tabla, mascara, capacidad);
+  const S = tabla.nSustancias;
+  const trabajo = { entra: new Float64Array(S), sale: new Float64Array(S), cuantas: new Int32Array(S) };
+  const rutas = (mascara & mascaraDe(tabla.nRutas)) >>> 0;
+  const neta = energiaNeta(tabla, rutas, p.ganancia / 2, p.capacidadRuta, trabajo, aporteEn(p, hay));
+  const entra = trabajo.entra[TOXICO];
+  const seAcumula = entra > 1e-9 && entra > trabajo.cuantas[TOXICO] * p.capacidadRuta + 1e-9;
+  return neta - p.mantenimiento - p.costeCapacidad * capacidad - p.costeRuta * cuantasRutas(mascara)
+    - p.toxicidad * (seAcumula ? capacidad : entra);
 }

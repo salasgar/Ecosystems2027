@@ -4,6 +4,8 @@
 import { color } from './paletas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
 import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
+import { medioEn } from '../motor/rutas.js';
+import { conMedio } from './visibles.js';
 import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -369,16 +371,25 @@ const TINTE = {
   nutriente2: [-30, -22, 12],
 };
 
+/** Las sustancias de una casilla, con los nombres de TINTE: las del experimento 8 o las del medio de las rutas (32). */
+function hayEnCasilla(p, f, c, n, m) {
+  if (!conMedio(p)) return sustanciasEn(p, f, c, n, m);
+  const hay = medioEn(p, f, c, n, m);
+  const da = p.aporteNutriente > 0 ? 1 : 0;
+  return { toxico1: 0, toxico2: p.aporteToxico > 0 ? hay.C : 0, nutriente1: da * hay.A, nutriente2: da * hay.B };
+}
+
 /**
  * Color de las casillas vacías de un tablero con tóxicos o nutrientes (experimento 8, tercera
- * parte): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
+ * parte, y experimento 32): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
  */
 export function fondoSustancias(enMundo, n, m) {
-  if (!enMundo || enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0)) return null;
+  if (!enMundo) return null;
+  if (!conMedio(enMundo) && (enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0))) return null;
   const fondo = new Uint8ClampedArray(n * m * 3);
   for (let f = 0; f < m; f++) {
     for (let c = 0; c < n; c++) {
-      const hay = sustanciasEn(enMundo, f, c, n, m);
+      const hay = hayEnCasilla(enMundo, f, c, n, m);
       for (let k = 0; k < 3; k++) {
         let v = VACIO[k];
         for (const s in TINTE) v += hay[s] * TINTE[s][k];
@@ -390,6 +401,7 @@ export function fondoSustancias(enMundo, n, m) {
 }
 
 const NOMBRE_SUSTANCIA = { toxico1: 'tóxico 1', toxico2: 'tóxico 2', nutriente1: 'nutriente 1', nutriente2: 'nutriente 2' };
+const NOMBRE_EN_MEDIO = { toxico2: 'C (tóxico)', nutriente1: 'A', nutriente2: 'B' };
 
 /** Leyenda de esos colores: una entrada por cada mezcla de sustancias que hay en el tablero. */
 export function leyendaSustancias(enMundo) {
@@ -399,11 +411,12 @@ export function leyendaSustancias(enMundo) {
   caja.hidden = fondo === null;
   caja.replaceChildren();
   if (fondo === null) return;
+  const nombres = conMedio(enMundo) ? NOMBRE_EN_MEDIO : NOMBRE_SUSTANCIA;
   const vistas = new Set();
   for (let k = 0; k < 4; k++) {
-    const hay = sustanciasEn(enMundo, k >> 1, k & 1, 2, 2);
+    const hay = hayEnCasilla(enMundo, k >> 1, k & 1, 2, 2);
     const presentes = Object.keys(TINTE).filter((s) => hay[s] > 0);
-    const texto = presentes.length > 0 ? presentes.map((s) => NOMBRE_SUSTANCIA[s]).join(' y ') : 'sin sustancias';
+    const texto = presentes.length > 0 ? presentes.map((s) => nombres[s]).sort().join(' y ') : 'sin sustancias';
     if (vistas.has(texto)) continue;
     vistas.add(texto);
     const entrada = document.createElement('span');

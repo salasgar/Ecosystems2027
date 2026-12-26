@@ -129,6 +129,7 @@ test('visibles: los colores del mapa son los de los mecanismos encendidos', () =
   const genes = ['cap', 'umbral', 'reserva']; // en el 8 y el 17 son iguales en todos y no mutan
   assert.deepEqual(de('08-cromosoma-circular').sort(), [...comunes, 'rgb', 'fotosintesis', 'neutra'].sort());
   assert.deepEqual(de('17-rutas-metabolicas').sort(), [...comunes, 'rutas', 'numeroRutas'].sort());
+  assert.deepEqual(de('32-nutrientes-y-toxicos').sort(), [...comunes, 'rutas', 'numeroRutas'].sort());
   assert.deepEqual(de('01-coste-de-moverse').sort(), [...comunes, ...genes, 'vel', 'testigoVel'].sort());
   assert.ok(de('04-depredadores').includes('cadena') && !de('04-depredadores').includes('rgb'));
 });

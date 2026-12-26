@@ -241,6 +241,18 @@ export const DEFINICIONES = [
   { clave: 'herenciaRutas', grupo: 'rutas', nombre: 'Herencia de las rutas', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
+  { clave: 'probRutaInicial', grupo: 'rutas', nombre: 'Al sembrar, probabilidad de tener cada ruta', defecto: 0.5, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Vale para cada ruta y cada testigo de un organismo al azar. Con 0,5, todos los subconjuntos son igual de probables, pero un organismo lleva la mitad de las rutas de la tabla: si cada una cuesta mucho, casi ninguno pasa del primer día.' },
+  // Sustancias en el medio (experimento 32). Con «No», del medio solo se toma luz.
+  { clave: 'medio', grupo: 'rutas', nombre: 'Sustancias en el medio', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: solo llega luz'], ['zonas', 'Por zonas: A al oeste, B al este y, además, C en la mitad sur'], ['uniforme', 'Por igual (control): en todas las casillas, la mitad de cada una']],
+    ayuda: 'En cada ciclo entran en el organismo las sustancias que haya en su casilla, quiera o no: se traga lo que hay. Lo que no le cabe se pierde. A y B son nutrientes; C es tóxica si se acumula, pero alimenta a quien tenga rutas que la lleven hasta la energía. Con «por igual», en el tablero entero hay lo mismo que por zonas, pero ningún sitio es distinto de otro.' },
+  { clave: 'aporteNutriente', grupo: 'rutas', nombre: 'Nutrientes A y B: lo que entra por ciclo', defecto: 2, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades por ciclo de A en el oeste y de B en el este (o la mitad de cada una en todas partes).' },
+  { clave: 'aporteToxico', grupo: 'rutas', nombre: 'Tóxico C: lo que entra por ciclo', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades por ciclo de C en la mitad sur (o la mitad en todas partes).' },
+  { clave: 'toxicidad', grupo: 'rutas', nombre: 'Tóxico C: daño por unidad acumulada', defecto: 0.02, min: 0, max: 1000, cambio: 'nada',
+    ayuda: 'Energía que cuesta en cada ciclo cada unidad de C que se lleva dentro, venga del medio o de las propias rutas. Con 0,02 y una unidad de C por ciclo, quien no la gasta paga a los 50 ciclos tanto como por seguir vivo; quien tiene una ruta que la gasta casi no lo nota.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
@@ -388,6 +400,8 @@ export function validar(entrada = {}) {
   }
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
+  // Con sustancias en el medio (experimento 32) hacen falta la luz, la energía, A, B y C.
+  if (p.rutas === 'si' && p.medio !== 'no' && p.sustancias < 5) p.sustancias = 5;
   if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;

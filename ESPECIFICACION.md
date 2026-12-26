@@ -34,6 +34,8 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    rutas al azar, ¿se quedan con las que los hacen viables?
 19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
    cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
+32. **Rutas metabólicas con nutrientes y tóxicos.** Como el 17, pero el medio da sustancias distintas
+   según el sitio y una de ellas es tóxica si se acumula. ¿Aparece un metabolismo propio de cada zona?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -372,7 +374,7 @@ y quién las tomó, está en la
   de cada una, el reactivo, el producto (otra sustancia) y el rendimiento, uniforme entre 0 y 1.
   Hay además `rutasTestigo` rutas que cuestan lo mismo y no hacen nada.
 - **El genoma** es qué rutas y testigos tiene el organismo (una máscara de hasta 32 bits). Al
-  sembrar, cada una entra con probabilidad 1/2.
+  sembrar, cada una entra con probabilidad `probRutaInicial` (1/2 por defecto).
 - **Metabolismo.** Al principio de cada ciclo, antes de los turnos, cada ruta de cada organismo
   transforma hasta `capacidadRuta` unidades de su reactivo en `rendimiento` veces esa cantidad de
   su producto; si varias piden la misma sustancia y no hay para todas, se la reparten a partes
@@ -391,6 +393,20 @@ y quién las tomó, está en la
   `quemaRutas` (lo que gastan de la reserva las rutas que la tienen de reactivo, que se resta en
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
+
+### Sustancias en el medio (experimento 32)
+
+Con `medio = no` (por defecto) nada de esto interviene. No gasta azar en ningún caso. La
+[ficha del experimento 32](experimentos/32-nutrientes-y-toxicos/EXPERIMENTO.md) da las razones.
+
+- **Qué hay en cada casilla.** Con `medio = zonas`, A en la mitad oeste, B en la este y, además, C en
+  la mitad sur. Con `uniforme`, la mitad de cada una en todas las casillas: en total, lo mismo.
+- **Entran solas.** Al final del metabolismo de cada ciclo, cada organismo recibe en sus reservas
+  `aporteNutriente` unidades de A o de B y `aporteToxico` de C, según su casilla, tenga o no rutas que
+  las gasten. Las usa en el ciclo siguiente. Lo que pasa de su capacidad se pierde. El medio no se agota.
+- **El tóxico.** En cada ciclo se pierde `toxicidad` × la C que se llevaba al empezarlo, venga del medio
+  o de las propias rutas, y como mucho toda la energía que quede. Se anota en `danoToxico`, aparte del gasto fijo.
+- Hacen falta al menos 5 sustancias; si se piden menos, se ponen 5.
 
 ## Detalles de implementación que afectan a los resultados
 

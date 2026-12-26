@@ -144,6 +144,7 @@ export function contabilidadVacia() {
     // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
     gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
     quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
+    danoToxico: 0,         // energía perdida por el tóxico C acumulado (experimento 32; no va en el gasto fijo)
   };
 }
 
@@ -219,6 +220,7 @@ export function crearMundo(parametros, semilla = 1) {
     costeRutas: null,
     sustancias: null,
     sumasRutas: null,
+    medio: null, // con sustancias en el medio (experimento 32): qué parte de A, B y C hay en cada casilla
     metabolismo: null,
     intermedias: 0,
     bitsRutas: 0,

@@ -83,6 +83,8 @@ export const ESCALARES = [
   // Qué parte del cromosoma no codifica nada (ADN basura) y cuál codifica una, dos y tres
   // capacidades o más: fracciones que suman 1. Si la longitud no cambia, sin dato:
   'genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres',
+  // Rutas metabólicas con sustancias en el medio (experimento 32):
+  'gastoToxico',           // energía perdida por el tóxico acumulado, por organismo y ciclo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -342,6 +344,7 @@ export class Registro {
     esc[IDX.letrasMinima] = hayLetras ? pocas : NaN;
     esc[IDX.letrasMaxima] = hayLetras ? muchas : NaN;
     esc[IDX.gastoCromosoma] = porPaso('gastoCromosoma');
+    esc[IDX.gastoToxico] = porPaso('danoToxico');
     const genoma = mundo.cambiaLongitud ? genomaMedio(mundo) : null;
     ['genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres'].forEach((nombre, k) => { esc[IDX[nombre]] = genoma ? genoma[k] : NaN; });
     this.contAnterior = { ...c };

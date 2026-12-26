@@ -98,6 +98,7 @@ for (const [nombre, cambios] of Object.entries(COMBINACIONES)) {
 test('visibles-graficas: pestañas de cada experimento', () => {
   const de = (carpeta) => pestanas(ficha(carpeta)).join(' ');
   assert.equal(de('17-rutas-metabolicas'), 'poblacion energia');
+  assert.equal(de('32-nutrientes-y-toxicos'), 'poblacion latitud energia'); // con el tóxico al sur, las filas ya no son iguales
   assert.equal(de('01-coste-de-moverse'), 'poblacion genes latitud migracion energia estrategias');
   assert.equal(de('03-herencia-del-rumbo'), 'poblacion genes latitud migracion energia estrategias especies');
   assert.equal(de('08-cromosoma-circular'), 'poblacion energia capacidades');
