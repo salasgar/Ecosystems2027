@@ -242,15 +242,16 @@ años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
 ecosistema. Sin revisar por Juan Luis.
 
-- **19.1. No aparece una longitud óptima en 40 años.** Con cinco capacidades, desde 20, 40 y 80 letras se llega a
-  38, 65 y 72. Dos de las tres series seguían creciendo.
+- **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
+  llega a 57, 71 y 84. La diferencia está sobre todo en las letras de más: la longitud de partida deja huella.
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
   gastos de 0, 0,01 y 0,02.
 - **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
   se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
   más alto crece menos.
-- **19.4. Siempre sobran letras.** Ni con un solo gen y el gasto más alto se llega a 17: quedan unas 6 de más, y
-  bajando.
+- **19.4. Con un solo gen que sirva, el cromosoma puede acabar más corto que el gen.** A los 120 años la media es de
+  unas 18 letras y sigue bajando; una semilla está en 15. Se lee dando más de una vuelta. (A los 40 años parecía
+  que siempre sobraban letras.)
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
   casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
 

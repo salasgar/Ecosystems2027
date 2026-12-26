@@ -1,0 +1,9 @@
+26-12 09:50 simulaciones en marcha: 1
+26-12 09:51 simulaciones en marcha: 0
+26-12 09:51 simulaciones en marcha: 1
+26-12 10:06 simulaciones en marcha: 0
+26-12 10:07 Mac libre: empieza bash herramientas/series-longitud.sh 6
+10:23 base: Letras: 72.73 ± 3.6   Útiles: 50.69 ± 0.85   De más: 22.04 ± 3   Deriva: -2.87 ± 2.1
+10:37 desde-80: Letras: 83.09 ± 3.8   Útiles: 51.97 ± 0.31   De más: 31.11 ± 3.9   Deriva: 0.843 ± 3
+10:52 desde-20: Letras: 53.78 ± 4.3   Útiles: 44.15 ± 2   De más: 9.629 ± 2.5   Deriva: 6.62 ± 2.1
+11:04 solo-luz: Letras: 21.81 ± 1.2   Útiles: 16.18 ± 0.24   De más: 5.626 ± 1   Deriva: -4.68 ± 1.1

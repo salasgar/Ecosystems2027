@@ -97,7 +97,8 @@ const pasoDe = (maximo) => [5, 10, 20, 25, 50, 100, 200].find((p) => maximo / p 
   const w = 720, izq = 200, der = 60, alto = 28, h = 62 + filas.length * alto + 40;
   const tope = Math.max(...filas.map(([c]) => media(de(c, (r) => r.letras)) + (error(de(c, (r) => r.letras)) || 0))) * 1.08;
   const x = (v) => izq + (v / tope) * (w - izq - der);
-  let s = texto(10, 20, 'Letras del cromosoma en cada ecosistema (años 20 a 40)', 'start', 'titulo');
+  const anios = datos.get(filas[0][0]).anios;
+  let s = texto(10, 20, `Letras del cromosoma en cada ecosistema (años ${anios / 2} a ${anios})`, 'start', 'titulo');
   s += `<rect x="${izq}" y="32" width="11" height="11" class="util"/>${texto(izq + 16, 42, 'útiles')}<rect x="${izq + 70}" y="32" width="11" height="11" class="mas"/>${texto(izq + 86, 42, 'de más')}`;
   const p = pasoDe(tope), base = 56 + filas.length * alto;
   for (let v = 0; v <= tope; v += p) s += `<line x1="${r1(x(v))}" x2="${r1(x(v))}" y1="52" y2="${base}" class="rejilla"/>${texto(x(v), base + 16, v, 'middle', 'suave')}`;
