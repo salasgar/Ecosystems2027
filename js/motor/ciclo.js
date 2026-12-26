@@ -17,6 +17,8 @@
 //   4. muere si la reserva queda por debajo de 0
 //   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa)
 //   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
+//      Con `anclaUnida` (experimento 25), quien está unido a alguien ni salta ni paga
+//      el salto; quien cambia de casilla se suelta de los que tuviera unidos.
 //   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
 //       ver capacidades.js
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
@@ -38,6 +40,7 @@
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
+import { nacerConUniones, moverUniones, soltar } from './uniones.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
@@ -161,6 +164,11 @@ export function avanzar(mundo, nCiclos) {
   const cLetra = conCromosoma ? p.costeLetra : 0;
   const letras = mundo.letras;
   let cGastoCrom = 0;
+  // Uniones entre madre e hija (experimento 25). Apagadas, las dos valen `null`.
+  const uniones = mundo.uniones === null ? null : mundo.uniones.mascara;
+  const ancla = p.anclaUnida === 'si' ? uniones : null;
+  const { apego } = mundo;
+  const { df: vecDf1, dc: vecDc1 } = vecindad(1);
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -348,7 +356,7 @@ export function avanzar(mundo, nCiclos) {
       // 3. Coste del salto. Si los testigos pagan, el de la velocidad paga como si
       //    saltara y el de la capacidad pesa como ella: a `movimiento` va lo que
       //    costaría el salto sin testigos; el resto, a `testigos`.
-      const k3 = kv3[i];
+      const k3 = ancla !== null && ancla[celda[i]] !== 0 ? 0 : kv3[i];
       const k3t = kv3Testigo[i];
       const pt = pesoTestigo[i];
       if (k3t > 0 || pt > 0) {
@@ -404,6 +412,7 @@ export function avanzar(mundo, nCiclos) {
       if (!vivo) {
         cEnergiaMuertos += E;
         if (alMorir !== null) alMorir(i, t, E < 0);
+        if (uniones !== null) soltar(mundo, celda[i]);
         rej[celda[i]] = -1;
         celda[i] = -1;
         muertos[nMuertos++] = i;
@@ -477,6 +486,7 @@ export function avanzar(mundo, nCiclos) {
               cIntentados++;
               const destino = nf * n + nc;
               if (rej[destino] < 0) {
+                if (uniones !== null) soltar(mundo, celda[i]);
                 rej[celda[i]] = -1;
                 rej[destino] = i;
                 celda[i] = destino;
@@ -599,6 +609,8 @@ export function avanzar(mundo, nCiclos) {
           let hc = 0;
           let sx = 0;
           let sy = 0;
+          let naceUnida = false; // unida a su madre, en su vecina número `vecinaUnida`
+          let vecinaUnida = 0;
           if (semilla) {
             // Lanza una semilla a distancia d en una dirección al azar. Se paga
             // siempre: si cae en mal sitio, se pierde.
@@ -656,10 +668,30 @@ export function avanzar(mundo, nCiclos) {
             rb = (rc + (rc << 3)) | 0;
             rc = (rc << 21) | (rc >>> 11);
             rc = (rc + tt) | 0;
-            const idx = (tt >>> 1) % nVecinas; // 31 bits: módulo entero, sin pasar a coma flotante
-            hf = ff + vecDf[idx];
+            let idx = (tt >>> 1) % nVecinas; // 31 bits: módulo entero, sin pasar a coma flotante
+            let df = vecDf;
+            let dc = vecDc;
+            if (uniones !== null) {
+              // Se sortea antes de mirar la casilla: la que vaya a nacer unida la busca
+              // entre las 8 vecinas; la suelta, en el cuadrado de radio R.
+              const resto = tt >>> 1;
+              tt = (((ra + rb) | 0) + rd) | 0;
+              rd = (rd + 1) | 0;
+              ra = rb ^ (rb >>> 9);
+              rb = (rc + (rc << 3)) | 0;
+              rc = (rc << 21) | (rc >>> 11);
+              rc = (rc + tt) | 0;
+              if ((tt >>> 0) < apego[i] * DOS32) {
+                naceUnida = true;
+                idx = resto % 8;
+                vecinaUnida = idx;
+                df = vecDf1;
+                dc = vecDc1;
+              }
+            }
+            hf = ff + df[idx];
             if (hf >= 0 && hf < m) {
-              hc = cc + vecDc[idx];
+              hc = cc + dc[idx];
               if (hc < 0) hc += n;
               else if (hc >= n) hc -= n;
               if (hc < 0 || hc >= n) hc = ((hc % n) + n) % n; // radios mayores que el tablero
@@ -762,6 +794,7 @@ export function avanzar(mundo, nCiclos) {
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 if (conRutas) nacerConRutas(mundo, i, j, est);
+                if (uniones !== null) nacerConUniones(mundo, i, j, naceUnida, vecinaUnida, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -863,6 +896,7 @@ export function avanzar(mundo, nCiclos) {
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
+        if (uniones !== null) moverUniones(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }

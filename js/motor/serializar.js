@@ -46,6 +46,11 @@ export function estadoDeMundo(mundo) {
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
   }
+  if (mundo.uniones !== null) {
+    // Uniones entre madre e hija (experimento 25): las de cada casilla y los genes.
+    e.uniones = mundo.uniones.mascara.slice();
+    for (const c of ['apego', 'testigoApego', 'apegoMadre', 'nacioUnido']) e[c] = mundo[c].slice(0, mundo.N);
+  }
   return e;
 }
 
@@ -84,6 +89,10 @@ export function mundoDeEstado(e) {
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
     for (let i = 0; i < mundo.N; i++) derivarRutas(mundo, i);
+  }
+  if (mundo.uniones !== null && e.uniones) {
+    mundo.uniones.mascara.set(e.uniones);
+    for (const c of ['apego', 'testigoApego', 'apegoMadre', 'nacioUnido']) mundo[c].set(e[c]);
   }
   return mundo;
 }
