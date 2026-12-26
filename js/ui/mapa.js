@@ -28,10 +28,13 @@ export const ESCALAS = {
   testigoUmbral: { nombre: 'Testigo del umbral', min: 30, max: 3000, log: true, paleta: 'secuencial' },
   testigoReserva: { nombre: 'Testigo de la reserva al nacer', min: 10, max: 1000, log: true, paleta: 'secuencial' },
   fidelidad: { nombre: 'Fidelidad al rumbo (herederos)', min: 0, max: 1, log: false, paleta: 'secuencial' },
+  distCria: { nombre: 'Distancia de nacimiento', min: 1, max: 100, log: true, paleta: 'secuencial' },
+  testigoDistCria: { nombre: 'Testigo de la distancia de nacimiento', min: 1, max: 100, log: true, paleta: 'secuencial' },
   testigoFidelidad: { nombre: 'Testigo de la fidelidad (herederos)', min: 0, max: 1, log: false, paleta: 'secuencial' },
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
   // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
+  letras: { nombre: 'Letras del cromosoma', min: 15, max: 500, log: true, paleta: 'secuencial' },
   ...ESCALAS_CAPACIDADES,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
@@ -59,6 +62,9 @@ export class Mapa {
     this.m = 0;
     this.imagen = null;
     this.tablas = new Map();
+    // Color de cada casilla cuando está vacía y es de día (tres números por casilla), o null
+    // para el de siempre. Lo pone la app cuando el tablero no es igual en todas partes.
+    this.fondo = null;
   }
 
   /** Ajusta el lienzo a un tablero de n columnas por m filas. */
@@ -127,6 +133,7 @@ export class Mapa {
         let r, g, b;
         if (v !== v) {
           [r, g, b] = dia ? VACIO_DIA : VACIO_NOCHE;
+          if (dia && this.fondo !== null) { r = this.fondo[3 * k]; g = this.fondo[3 * k + 1]; b = this.fondo[3 * k + 2]; }
         } else {
           let nivel = categorias
             ? Math.round(v)

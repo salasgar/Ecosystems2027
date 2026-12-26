@@ -65,7 +65,11 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
     herederos.
 - **Archivos.** Se pueden exportar e importar los parámetros (JSON), exportar las series
   (CSV con `;` y coma decimal, para hoja de cálculo en español) y guardar o cargar la
-  simulación entera (`.eco`) para continuarla otro día.
+  simulación entera (`.eco`) para continuarla otro día. Se exportan la semilla y los
+  parámetros de la simulación en marcha; si el panel tiene otros, la app lo avisa.
+  El archivo lleva además, en `cambios`, cada cambio de parámetros hecho en marcha, con el
+  ciclo exacto desde el que actúa, y en `parametrosIniciales`, los del principio. Al importar
+  se ponen los últimos valores (`parametros`); los cambios no se repiten solos.
 
 ## Herramientas sin interfaz
 

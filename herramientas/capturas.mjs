@@ -20,6 +20,7 @@ import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { campoConRgb } from '../js/trabajador/capacidades.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { Mapa, ESCALAS } from '../js/ui/mapa.js';
+import { fondoSustancias } from '../js/ui/capacidades.js';
 import { leerArgumentos } from './argumentos.mjs';
 
 const argumentos = process.argv.slice(2);
@@ -105,6 +106,7 @@ const mundo = crearMundo(parametros, semilla);
 sembrar(mundo);
 const mapa = new Mapa(lienzo);
 mapa.configurar(mundo.n, mundo.m);
+mapa.fondo = fondoSustancias(mundo.p, mundo.n, mundo.m); // casillas vacías teñidas, si hay tóxicos o nutrientes
 const cicloDeFecha = (anios) => Math.round(anios * mundo.p.diasPorAnio * mundo.p.ciclosPorDia);
 const valores = new Float32Array(mundo.n * mundo.m);
 const sinNoche = new Float32Array(mundo.m).fill(Infinity);

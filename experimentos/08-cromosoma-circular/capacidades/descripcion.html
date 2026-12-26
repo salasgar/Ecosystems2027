@@ -1,0 +1,86 @@
+<!-- Descripción de la segunda parte del experimento 8 (varias capacidades en el cromosoma),
+     que enseña la app debajo de las gráficas. Las rutas son relativas a esta carpeta.
+     Gráficas: herramientas/graficas-cromosoma-capacidades.mjs. Los tres mapas:
+     node herramientas/capturas.mjs --parametros experimentos/08-cromosoma-circular/capacidades/parametros.json
+       --semilla 1 --fechas 10,25,39.5 --color rgb --escala 8
+       --salida experimentos/08-cromosoma-circular/imagenes/capacidades-mapa -->
+<h3>8 · Segunda parte: capacidades que compiten por el cromosoma</h3>
+<p class="pregunta">En la primera parte del experimento 8, cada organismo lleva un cromosoma de letras sorteadas del que se lee una sola capacidad, la fotosíntesis. Ahora se leen cinco: fotosíntesis, ataque, defensa, movilidad y reproducción. Ninguna cuesta energía; lo que cuesta es el sitio, porque las 17 letras de una no pueden ser a la vez las de otra. Si el cromosoma es corto y no caben todas, ¿sale cada uno especializado en algo distinto?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Un mundo sin días ni estaciones</strong>, con la misma luz en todas las casillas, que se siembra con cromosomas al azar hasta que la vida se enciende sola (es la primera parte).</li>
+    <li><strong>Cuatro capacidades más</strong>, cada una con su código de 4 letras y sus 13 letras de nivel, igual de probables por azar que la fotosíntesis. El nivel de cada una va de 0 a 14.</li>
+    <li><strong>Ataque y defensa:</strong> quien tiene más nivel de ataque que el vecino de defensa se lo come y se queda con la mitad de su reserva.</li>
+    <li><strong>Movilidad:</strong> a más nivel, más velocidad; moverse cuesta energía.</li>
+    <li><strong>Reproducción:</strong> sin el código, quien tiene reserva de sobra intenta criar una vez cada cinco días; con las 17 letras, en todos los ciclos.</li>
+    <li><strong>Lo que se cambia:</strong> la longitud del cromosoma. En 34 letras caben dos capacidades enteras; en 51, tres; en 68, cuatro; en 102, todas; en 150 y 300 sobra sitio.</li>
+    <li><strong>Lo que sale: la competencia por el sitio existe, pero no da formas de vida distintas.</strong> Con poco sitio todos renuncian a lo mismo (primero a la defensa, después a la reproducción) y se quedan con la fotosíntesis. Con cualquier longitud, todos viven de la luz.</li>
+  </ul>
+</div>
+
+<h4>Qué se ha encontrado</h4>
+<p>Tablero de 64 × 32, seis semillas y 40 años por longitud, con diez veces más mortalidad que la base para que haya unas diez generaciones al año. Las cifras son de los años 20 a 40.</p>
+<ol>
+  <li><strong>Las capacidades compiten por el sitio.</strong> Sumando los niveles de las cinco, un cromosoma de 34 letras llega a 15 y uno de 300, a 37.</li>
+  <li><strong>Con poco sitio, todos renuncian a lo mismo.</strong> La fotosíntesis se queda entre 10 y 11 con todas las longitudes. La defensa baja de 12 (300 letras) a 1 (34 letras), y la reproducción, de 10 a 3,5.</li>
+</ol>
+<figure>
+  <img src="../imagenes/capacidades-niveles.svg" alt="Líneas del nivel medio de cada capacidad según las letras del cromosoma, de 34 a 300: la fotosíntesis se queda entre 10 y 11; la defensa sube de 1 a 12; la reproducción, de 3,5 a 10; el ataque, de 0,2 a 3,9; la movilidad y la capacidad sin efecto se quedan cerca de 0" width="640" height="360">
+  <figcaption>Nivel medio de cada capacidad (de 0 a 14) según la longitud del cromosoma.</figcaption>
+</figure>
+<ol start="3">
+  <li><strong>No salen formas de vida distintas.</strong> Los tipos que conviven son la misma planta con el código del ataque o sin él. Los cazadores que no viven de la luz no pasan del 0,6 % con ninguna longitud.</li>
+  <li><strong>Hay más tipos con el cromosoma largo que con el corto</strong>, al revés de lo que se esperaba: con sitio de sobra se acumulan códigos que apenas hacen nada.</li>
+</ol>
+<figure>
+  <img src="../imagenes/capacidades-tipos.svg" alt="Puntos por semilla del número efectivo de tipos según las letras del cromosoma: la media sube de 1,37 con 34 letras a 2,38 con 300" width="640" height="358">
+  <figcaption>Número efectivo de tipos: 1 si todos los organismos tienen las mismas capacidades, 2 si hay dos tipos a partes iguales.</figcaption>
+</figure>
+<ol start="5">
+  <li><strong>Paz o todos contra todos.</strong> Lo normal es un tablero lleno donde casi nadie muere comido. Pero en tres simulaciones de 36, todas con cromosomas de 34 a 68 letras, la población pasa más de diez años seguidos comiéndose entre sí: el tablero se queda a menos de la mitad y el 87 % de las muertes o más son por depredación. No son cazadores y presas, sino un solo tipo que hace la fotosíntesis y se come a sus vecinos.</li>
+</ol>
+<figure>
+  <img src="../imagenes/capacidades-historia-51.svg" alt="Tres gráficas de una simulación de 40 años con 51 letras: del año 13 al 38 los organismos bajan de 2000 a unos 600, casi el 100 % de las muertes son por depredación y la fotosíntesis sube a 13,5 con el ataque en 4 y la defensa en 3,5; al final la defensa sube a 9 y el tablero se vuelve a llenar" width="640" height="520">
+  <figcaption>Una simulación con 51 letras: veinticinco años de todos contra todos, hasta que sube la defensa.</figcaption>
+</figure>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="../imagenes/capacidades-mapa-10.png" alt="Mapa el año 10: tablero casi lleno de verde oscuro, con algunas casillas vacías" width="512" height="256">
+    <figcaption>Año 10, en paz: 1753 organismos. Verde oscuro: fotosíntesis de nivel 8, sin ataque ni defensa apenas.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="../imagenes/capacidades-mapa-25.png" alt="Mapa el año 25: tablero vacío en sus tres cuartas partes, con organismos sueltos de color verde claro" width="512" height="256">
+    <figcaption>Año 25, todos contra todos: 523 organismos. Verde claro: fotosíntesis de nivel 13 o 14.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="../imagenes/capacidades-mapa-39_5.png" alt="Mapa el año 39 y medio: tablero lleno, de color turquesa con manchas verdes" width="512" height="256">
+    <figcaption>Año 39 y medio, en paz otra vez: 2045 organismos. Turquesa: al verde de la fotosíntesis se suma el azul de la defensa.</figcaption>
+  </figure>
+</div>
+<ol start="6">
+  <li><strong>Todos los tipos salen del ataque y la defensa.</strong> Si se apagan, queda un solo tipo, con fotosíntesis y reproducción. Y la reproducción sube de 5 a 11 en el cromosoma de 51 letras: el ataque y la defensa le quitaban el sitio.</li>
+  <li><strong>Cuando se comen entre sí hay menos tipos, no más.</strong> Si el resultado de cada ataque se sortea, «todos contra todos» pasa a ser lo normal (11 simulaciones de 12), casi todos llevan ataque y defensa, y la fotosíntesis sube a 13. Es también el único caso en que se selecciona la movilidad.</li>
+  <li><strong>Puede extinguirse.</strong> En una simulación de 52, un linaje que ataca y no llega a vivir de la luz se come a todos los demás y muere de hambre.</li>
+</ol>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>Tal como se carga (tablero de 64 × 32, cromosoma de 51 letras, semilla 1) es la simulación de la gráfica y de los tres mapas de arriba: en paz hasta el año 12, todos contra todos hasta el 38 y en paz otra vez. Con el ritmo al máximo son unos minutos.</li>
+  <li>En el grupo «Cromosoma circular» del panel, cambia «Letras del cromosoma»: con 300 suele acabar en paz, con mucha defensa; con 34 casi no caben más que la fotosíntesis y otra capacidad. Ahí están también las tres opciones que encienden las capacidades.</li>
+  <li>En el grupo «Ataque, fotosíntesis y defensa», «Resultado de un ataque: se sortea» hace que «todos contra todos» sea lo normal.</li>
+  <li>En ese mismo grupo, «Gen de parentesco: sí» hace que nadie ataque a sus parientes cercanos (hay que reiniciar). A partir de qué grado de parentesco se ataca es un gen de cada organismo; para que sea el mismo para todos, pon iguales el mínimo y el máximo al empezar y su mutación a 0.</li>
+  <li>En el grupo «Cromosoma circular», «Tipos de ataque, cada uno con su defensa» permite poner hasta cuatro (hay que reiniciar). Cada defensa solo sirve contra el ataque de su tipo, así que estar a salvo de todos ocupa más sitio en el cromosoma: conviene alargarlo, por ejemplo a 150 letras. En el mapa, el color «Ataque de más nivel (tipo)» enseña quién ataca con qué. Es una opción nueva y todavía no se ha estudiado qué pasa con ella.</li>
+  <li>En el mapa en color RGB, el rojo es el ataque, el verde la fotosíntesis y el azul la defensa. Con defensa, el tablero se ve lleno y turquesa; cuando se comen entre sí, medio vacío y verde claro.</li>
+  <li>Al pulsar en un organismo se ven los niveles de sus cinco capacidades.</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li><strong>Qué mantiene juntos a los que llevan el ataque y a los que no.</strong> No parece solo azar: el código del ataque lo lleva entre el 20 % y el 52 % de la población, y el de la capacidad que no hace nada, entre el 1 % y el 12 %. Quizá los que atacan viven en parte de los que pierden la defensa por mutación. No está medido.</li>
+  <li><strong>Si daría formas de vida distintas un mundo que no sea igual en todas partes</strong> (sustancias tóxicas o nutrientes repartidos de forma desigual): cada sitio premiaría una manera distinta de repartir el cromosoma. Aquí todas las casillas son iguales y todos reparten igual.</li>
+  <li><strong>Las otras maneras de leer el cromosoma</strong> que propone la idea original (al revés, saltando letras), con las que una misma letra serviría a dos capacidades.</li>
+</ul>
+
+<p class="pie-desc">Todas las reglas, los parámetros nuevos, las decisiones y las órdenes para repetirlo: <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma">ficha del experimento 8, segunda parte</a>.</p>

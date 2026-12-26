@@ -10,10 +10,11 @@
 //   fotograma   { modo, bufer }           pide el mapa; devuelve el mismo búfer
 //   series      { partes }                pide las estadísticas
 //   inspeccionar { celda }
+//   exportarParametros                    semilla, parámetros y cambios hechos en marcha
 //   guardar     /  cargar { buffer }
 //
 // Mensajes que envía: creado, estado, parametros, fotograma, series,
-// organismo, guardado, error. Todos los que llevan el resumen traen también las
+// organismo, parametrosEnMarcha, guardado, error. Todos los que llevan el resumen traen también las
 // extinciones de especie anotadas y, si se ha parado sola, el motivo.
 
 import { campoConRgb, histogramaTriangulo } from './capacidades.js';
@@ -235,6 +236,13 @@ const ACCIONES = {
   inspeccionar({ celda }) {
     if (!mundo) return;
     postMessage({ tipo: 'organismo', celda, datos: organismoEn(mundo, celda) });
+  },
+
+  // Lo pide la app al exportar en vez de usar su copia: los mensajes se atienden en
+  // orden, así que la respuesta incluye los cambios enviados justo antes.
+  exportarParametros() {
+    if (!mundo) return;
+    postMessage({ tipo: 'parametrosEnMarcha', semilla: mundo.semilla, parametros: { ...mundo.p }, historial: mundo.historial });
   },
 
   guardar() {

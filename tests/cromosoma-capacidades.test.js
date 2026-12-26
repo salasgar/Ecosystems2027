@@ -20,6 +20,10 @@ const BASE8 = JSON.parse(readFileSync(new URL('../experimentos/08-cromosoma-circ
 const L = 150;
 const DOS32 = 4294967296;
 const TODAS = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion'];
+// Con las de las sustancias (tercera parte; sus tests están en cromosoma-sustancias.test.js).
+const CON_SUSTANCIAS = [...TODAS, 'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
+// Y con los tipos de ataque 2 a 4 (sus tests están en cromosoma-tipos-ataque.test.js).
+const TABLA_ENTERA = [...CON_SUSTANCIAS, 'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
 const APAGADAS = { ataqueCromosoma: 'no', movilidadCromosoma: 'no', reproduccionCromosoma: 'no' };
 const ENCENDIDAS = { ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si' };
 
@@ -113,7 +117,7 @@ test('parámetros: los cinco nuevos existen y vienen apagados', () => {
 });
 
 test('activas: según lo encendido, en el orden de la tabla', () => {
-  assert.deepEqual(CAPACIDADES_CROMOSOMA, TODAS);
+  assert.deepEqual(CAPACIDADES_CROMOSOMA, TABLA_ENTERA);
   assert.deepEqual(activas(APAGADAS), ['fotosintesis', 'neutra']);
   assert.deepEqual(activas(porDefecto()), ['fotosintesis', 'neutra']);
   assert.deepEqual(activas(ENCENDIDAS), TODAS);
@@ -141,7 +145,7 @@ test('nivelesDe: solo las capacidades encendidas, de 0 a 14', () => {
 
 test('tabla: con 0, las seis secuencias fijadas', () => {
   const t = tablaDeCodigo(0);
-  assert.deepEqual(Object.keys(t).sort(), [...TODAS].sort());
+  assert.deepEqual(Object.keys(t).sort(), [...TABLA_ENTERA].sort());
   for (const nombre of TODAS) {
     assert.ok(t[nombre] instanceof Uint8Array, nombre);
     assert.equal(textoDeLetras(t[nombre]), SEC[nombre], nombre);
@@ -431,3 +435,47 @@ test('encendido: guardar a mitad y restaurar continúa exactamente igual', () =>
   comprobarCifras(b);
   verificarEstado(b);
 });
+
+// ---------------------------------------------------------------- La entrada propia en el selector de la app
+// La segunda parte tiene su opción en el selector: `08-cromosoma-circular/capacidades`, con sus
+// parámetros y su descripción en esa subcarpeta.
+
+{
+  const { readFileSync, existsSync } = await import('node:fs');
+  const { DEFINICIONES, validar } = await import('../js/motor/parametros.js');
+  const raizExperimentos = new URL('../experimentos/', import.meta.url);
+  const VARIANTE = '08-cromosoma-circular/capacidades';
+  const leerJson = (ruta) => JSON.parse(readFileSync(new URL(ruta, raizExperimentos), 'utf8'));
+
+  test('selector: la segunda parte del experimento 8 tiene su opción, con la ficha a la que apunta', () => {
+    const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+    const opcion = html.match(new RegExp(`<option value="${VARIANTE}"[^>]*>`));
+    assert.ok(opcion, 'la opción está en index.html');
+    const ficha = opcion[0].match(/data-ficha="([^"#]+)#/);
+    assert.ok(ficha, 'lleva data-ficha con un apartado');
+    assert.ok(existsSync(new URL(ficha[1], raizExperimentos)), ficha[1]);
+  });
+
+  test('selector: los parámetros de la segunda parte están completos y solo cambian lo previsto', () => {
+    const datos = leerJson(`${VARIANTE}/parametros.json`);
+    assert.ok(Number.isInteger(datos.semilla) && datos.semilla >= 0, 'semilla');
+    assert.deepEqual(Object.keys(datos.parametros).sort(), DEFINICIONES.map((d) => d.clave).sort());
+    assert.deepEqual(validar(datos.parametros), datos.parametros);
+    const base = leerJson('08-cromosoma-circular/parametros.json').parametros;
+    const distintos = Object.keys(base).filter((k) => base[k] !== datos.parametros[k]).sort();
+    assert.deepEqual(distintos, ['ataqueCromosoma', 'columnas', 'filas', 'longitudCromosoma', 'mortalidad',
+      'movilidadCromosoma', 'poblacionArranque', 'reproduccionCromosoma']);
+    assert.equal(datos.parametros.ataqueCromosoma, 'si');
+    assert.equal(datos.parametros.movilidadCromosoma, 'si');
+    assert.equal(datos.parametros.reproduccionCromosoma, 'si');
+  });
+
+  test('selector: la descripción de la segunda parte no cita archivos que falten', () => {
+    const html = readFileSync(new URL(`${VARIANTE}/descripcion.html`, raizExperimentos), 'utf8');
+    assert.match(html, /<h3>/, 'empieza con un título');
+    assert.match(html, /class="resumen"/, 'lleva el resumen');
+    const citados = [...html.matchAll(/\b(?:src|href)="([^"#][^"]*)"/g)].map((m) => m[1]).filter((r) => !/^[a-z]+:/i.test(r));
+    assert.ok(citados.length >= 5, 'cita sus imágenes');
+    for (const r of citados) assert.ok(existsSync(new URL(`${VARIANTE}/${r}`, raizExperimentos)), r);
+  });
+}

@@ -5,7 +5,8 @@ import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
-import { prepararCromosomas, ponerCromosoma, letrasDeClon, cromosomaDe, fallosDeCromosoma, LETRAS } from './cromosoma.js';
+import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
+import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -34,6 +35,7 @@ export const CAMPOS_REALES = [
   'nivel',             // 0 = planta (o autótrofo), 1 = herbívoro, 2 = carnívoro (ver NIVELES)
   'fuerza',            // gen de los carnívoros: probabilidad de cazar F/(1+F); pesa
   'distSemilla',       // gen de las plantas: distancia a la que lanzan la semilla
+  'distCria', 'testigoDistCria', // gen: distancia a la que nacen sus crías, y su testigo (distanciaHeredable = si)
   'tramo',             // gen de los «por tramos»: ciclos que mantienen cada rumbo
   'finTramo',          // ciclo en que el «por tramos» sortea un rumbo nuevo
   'giro',              // gen de los «con giro»: desviación del giro de su rumbo en cada ciclo (radianes)
@@ -85,13 +87,18 @@ export const HERBIVORO = 1;
 export const CARNIVORO = 2;
 export const NIVELES = ['Plantas', 'Herbívoros', 'Carnívoros'];
 
+/** Si la distancia de nacimiento es un gen (con la cadena trófica no actúa). */
+export function conDistanciaHeredable(p) {
+  return p.distanciaHeredable === 'si' && p.cadenaTrofica !== 'si';
+}
+
 /** Partidas de la contabilidad de energía y contadores de sucesos. */
 export function contabilidadVacia() {
   return {
     pasos: 0,            // pasos de organismo (organismos × ciclos)
     ingreso: 0,          // energía realmente almacenada
     desperdicio: 0,      // luz que no cupo por el tope de capacidad
-    gastoFijo: 0,        // mantenimiento + capacidad + tamaño de la reserva
+    gastoFijo: 0,        // mantenimiento + capacidad + tamaño de la reserva + rutas metabólicas
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
     gastoReserva: 0,     // la parte del gasto fijo debida al tamaño de la reserva (costeReserva)
     movimiento: 0,       // coste de los saltos
@@ -123,8 +130,18 @@ export function contabilidadVacia() {
     energiaRepuestos: 0,   // la energía con la que entraron
     peleasTipo2: 0,        // ataques resueltos con el ataque 2 (solo con dos tipos de ataque)
     muertesTipo2: 0,       // de los comidos, los que cayeron por un ataque 2
+    peleasTipo3: 0,        // lo mismo con los ataques 3 y 4 (solo con cromosoma)
+    muertesTipo3: 0,
+    peleasTipo4: 0,
+    muertesTipo4: 0,
     // Experimento 8 (cromosoma circular):
     clonados: 0,           // clones de organismos vivos añadidos por la reposición del arranque
+    gastoCromosoma: 0,     // la parte del gasto fijo que cuestan las letras del cromosoma (costeLetra)
+    gastoToxicos: 0,       // la parte del gasto fijo que se debe a los tóxicos
+    ingresoNutrientes: 0,  // la parte del ingreso que viene de los nutrientes
+    // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
+    gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
+    quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
   };
 }
 
@@ -164,18 +181,45 @@ export function crearMundo(parametros, semilla = 1) {
     alMorir: null,
     // Fase de arranque con reposición (ver reponerArranque). `diaFin`: día en que acabó, o -1.
     arranque: { activo: p.poblacionArranque > 0, diasSinReponer: 0, diaFin: -1 },
+    // Cambios de parámetros hechos en marcha (ver cambiarParametros), en orden:
+    // { ciclo, cambios: { clave: { de, a } } }. `completo` es falso si viene de un
+    // archivo guardado antes de que se anotaran.
+    historial: { completo: true, cambios: [] },
     // Cromosoma circular (experimento 8; ver cromosoma.js). Sin él, null.
     cromosoma: null,
     fundador: null,
     largoCromosoma: 0,
+    letras: null,          // cuántas letras tiene cada organismo
+    cambiaLongitud: false, // si se insertan y borran letras (experimento 19)
     nFundadores: 0,
     tablaCodigo: null,
     // Capacidades del cromosoma que se encienden por separado (ver cromosoma.js).
     cromAtaque: false,
+    ataques: null,  // con varios tipos de ataque: la cifra de cada tipo, un array por tipo
+    defensas: null, // y la de su defensa
     cromMovilidad: false,
     cromSuma: false, // si las copias repetidas de un gen se suman
     cria: null,
     umbralCria: null,
+    // Sustancias repartidas por el tablero (tóxicos y nutrientes; ver cromosoma.js).
+    campoToxico1: null,
+    campoToxico2: null,
+    sinResistencia1: null,
+    sinResistencia2: null,
+    campoNutriente1: null,
+    campoNutriente2: null,
+    absorcion1: null,
+    absorcion2: null,
+    // Rutas metabólicas (experimento 17; ver rutas.js). Sin ellas, null.
+    tablaRutas: null,
+    rutasDe: null,
+    costeRutas: null,
+    sustancias: null,
+    sumasRutas: null,
+    metabolismo: null,
+    intermedias: 0,
+    bitsRutas: 0,
+    mascaraRutas: 0,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -183,6 +227,10 @@ export function crearMundo(parametros, semilla = 1) {
     prepararCromosomas(mundo);
     // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
     mundo.arranque.nacimientosAlReponer = 0;
+  }
+  if (p.rutas === 'si') {
+    prepararRutas(mundo);
+    mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
   }
   return mundo;
 }
@@ -195,6 +243,7 @@ export function derivar(mundo, i) {
   const mant = nivel === HERBIVORO ? p.mantenimientoHerbivoro : nivel === CARNIVORO ? p.mantenimientoCarnivoro : p.mantenimiento;
   const base = nivel === HERBIVORO ? p.pesoBaseHerbivoro : nivel === CARNIVORO ? p.pesoBaseCarnivoro : p.pesoBase;
   mundo.gastoFijo[i] = mant + p.costeCapacidad * mundo.cap[i];
+  if (mundo.letras !== null && p.costeLetra > 0) mundo.gastoFijo[i] += p.costeLetra * mundo.letras[i];
   // Con α = 3 se multiplica a mano: Math.pow podría diferir en el último bit.
   mundo.kv3[i] = p.costeMovimiento * (p.expVelocidad === 3 ? v * v * v : Math.pow(v, p.expVelocidad));
   mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + base + (nivel === CARNIVORO ? p.pesoMusculo * mundo.fuerza[i] : 0);
@@ -211,6 +260,11 @@ export function derivar(mundo, i) {
   const conRumbo = mundo.especie[i] !== ERRANTE;
   mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
   mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
+  // Rutas metabólicas: lo que cuestan las que tiene va dentro de su gasto fijo.
+  if (mundo.rutasDe !== null) {
+    derivarRutas(mundo, i);
+    mundo.gastoFijo[i] += mundo.costeRutas[i];
+  }
 }
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
@@ -263,6 +317,8 @@ export function rejillaDe(mundo, nivel) {
  * cromosoma, `cromosoma` (texto o array con sus letras; sin él, se sortea) y
  * `fundador` (el del organismo del que es clon; sin él, es un fundador nuevo); si
  * la movilidad se lee del cromosoma, su velocidad es la que salga de él y no `vel`.
+ * Con rutas metabólicas, `rutas` (la máscara de las que tiene; sin ella, se
+ * sortea) y `fundador`, igual que con cromosoma.
  * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
  * de su capa está ocupada.
  */
@@ -301,6 +357,9 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.nivel[i] = nivel;
   mundo.fuerza[i] = nivel === CARNIVORO ? (genes.fuerza ?? 0) : 0;
   mundo.distSemilla[i] = nivel === PLANTA ? (genes.distSemilla ?? 0) : 0;
+  const distancia = conDistanciaHeredable(mundo.p);
+  mundo.distCria[i] = distancia ? (genes.distCria ?? 1) : 0;
+  mundo.testigoDistCria[i] = distancia ? (genes.testigoDistCria ?? mundo.distCria[i]) : 0;
   mundo.tramo[i] = mundo.especie[i] === POR_TRAMOS ? (genes.tramo ?? 1) : 0;
   mundo.finTramo[i] = mundo.t + mundo.tramo[i];
   mundo.giro[i] = mundo.especie[i] === CON_GIRO ? (genes.giro ?? 0) : 0;
@@ -319,6 +378,8 @@ export function colocar(mundo, fila, col, genes, energia) {
   // Con cromosoma, las cifras del reparto se leen de él: el de `genes.cromosoma` o,
   // sin él, uno al azar (es lo último que se sortea).
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
+  // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
+  if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
   derivar(mundo, i);
   return i;
 }
@@ -396,6 +457,11 @@ export function genesAlAzar(mundo) {
     reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
     testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
   };
+  // Sin distancia heredable, la siembra gasta los mismos números al azar que sin este gen.
+  if (conDistanciaHeredable(p)) {
+    genes.distCria = entre(p.distanciaCriaInicialMin, p.distanciaCriaInicialMax);
+    genes.testigoDistCria = entre(p.distanciaCriaInicialMin, p.distanciaCriaInicialMax);
+  }
   if (p.fraccionConRumbo + p.fraccionHerederos > 0) {
     const u = uniforme(s);
     if (u < p.fraccionConRumbo) {
@@ -415,6 +481,10 @@ export function genesAlAzar(mundo) {
       genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
     }
     if (p.tiposAtaque === 'dos' && p.eleccionAtaque === 'hereditaria') genes.preferenciaAtaque1 = uniforme(s);
+  } else if (p.cromosoma === 'si' && p.parentesco === 'si') {
+    // El gen de parentesco no se lee del cromosoma: se sortea como sin él.
+    genes.parentesco = Math.floor(uniforme(s) * 4294967296);
+    genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
   }
   sortearTestigos(mundo, genes, false);
   return genes;
@@ -449,7 +519,7 @@ function sortearTestigos(mundo, genes, animal) {
  * hasta que haya `poblacionArranque`. Devuelve cuántos ha añadido. Si el tablero
  * está tan lleno que no encuentra sitio, deja de intentarlo.
  *
- * Con cromosoma y `clonesArranque` = «si», después añade otros tantos clones de
+ * Con cromosoma o con rutas, y `clonesArranque` = «si», después añade otros tantos clones de
  * los que ya estaban vivos (ver `clonarVivos`), que también cuenta. Al sembrar
  * (`conClones` = false) no se clona, aunque la densidad inicial haya puesto a alguien.
  */
@@ -469,7 +539,7 @@ function completarPoblacion(mundo, conClones = true) {
     puestos++;
   }
   mundo.cont.repuestos += puestos;
-  if (conClones && mundo.cromosoma !== null && p.clonesArranque === 'si' && vivos > 0) puestos += clonarVivos(mundo, faltan, vivos);
+  if (conClones && (mundo.cromosoma !== null || mundo.rutasDe !== null) && p.clonesArranque === 'si' && vivos > 0) puestos += clonarVivos(mundo, faltan, vivos);
   return puestos;
 }
 
@@ -478,7 +548,8 @@ function completarPoblacion(mundo, conClones = true) {
  * los organismos al azar, se añaden `cuantos` clones de organismos vivos. Cada
  * clon copia a uno elegido al azar entre los `vivos` primeros (los que había
  * antes de reponer; puede repetirse): mismos genes, su cromosoma con las
- * mutaciones de un nacimiento y el mismo fundador. Entra en una casilla libre al
+ * mutaciones de un nacimiento (o sus rutas, en el experimento 17) y el mismo fundador (y, con el gen de parentesco, su
+ * cadena con un bit cambiado y su mismo umbral). Entra en una casilla libre al
  * azar con la energía de un sembrado (su umbral), que se apunta en
  * `energiaRepuestos`. Devuelve cuántos ha añadido, y los cuenta en `clonados`.
  */
@@ -496,9 +567,11 @@ function clonarVivos(mundo, cuantos, vivos) {
       testigoCap: mundo.testigoCap[o], testigoUmbral: mundo.testigoUmbral[o], testigoReserva: mundo.testigoReserva[o],
       testigoFidelidad: mundo.testigoFidelidad[o],
       especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
-      cromosoma: letrasDeClon(mundo, o),
+      cromosoma: mundo.cromosoma !== null ? letrasDeClon(mundo, o) : undefined,
       fundador: mundo.fundador[o],
+      ...parentescoDeClon(mundo, o),
     };
+    if (mundo.rutasDe !== null) genes.rutas = rutasDeClon(mundo, o);
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;
     mundo.cont.energiaRepuestos += mundo.energia[i];
@@ -516,7 +589,7 @@ function clonarVivos(mundo, cuantos, vivos) {
  * población se mantiene sola: el arranque acaba y ya no se crea ninguno más.
  * Devuelve cuántos ha añadido.
  *
- * Con cromosoma hace falta además que haya nacido alguien desde la última
+ * Con cromosoma o con rutas hace falta además que haya nacido alguien desde la última
  * reposición. Sin esa condición el arranque podría acabar en falso: un organismo
  * con algo de fotosíntesis, pero no la suficiente, tarda semanas en morir de
  * hambre, y una población de ellos aguanta 30 días sin reponer sin que ninguno
@@ -526,7 +599,7 @@ function clonarVivos(mundo, cuantos, vivos) {
 export function reponerArranque(mundo) {
   const a = mundo.arranque;
   if (!a.activo) return 0;
-  const conCromosoma = mundo.cromosoma !== null;
+  const conCromosoma = mundo.cromosoma !== null || mundo.rutasDe !== null; // los dos arranques son iguales
   if (mundo.N >= mundo.p.poblacionArranque) {
     a.diasSinReponer++;
     if (a.diasSinReponer >= mundo.p.diasEstablesArranque
@@ -754,7 +827,9 @@ export function comprobarInvariantes(mundo) {
     if (mundo.cromosoma !== null) {
       // Con cromosoma, las cifras son las que se leen de él (no suman 100).
       const L = mundo.largoCromosoma;
-      for (let k = 0; k < L; k++) {
+      const largo = mundo.letras[i];
+      if (mundo.cambiaLongitud ? largo < LARGO_MINIMO || largo > L : largo !== L) fallos.push(`organismo ${i}: cromosoma de ${largo} letras`);
+      for (let k = 0; k < largo; k++) {
         if (mundo.cromosoma[i * L + k] >= LETRAS) { fallos.push(`organismo ${i}: letra ${mundo.cromosoma[i * L + k]} en su cromosoma`); break; }
       }
       for (const fallo of fallosDeCromosoma(mundo, i)) fallos.push(fallo);
@@ -774,6 +849,17 @@ export function comprobarInvariantes(mundo) {
       const pr = mundo.preferenciaAtaque1[i];
       if (pr < 0 || pr > 1) fallos.push(`organismo ${i}: preferencia por el ataque 1 fuera de [0, 1] (${pr})`);
     }
+    if (mundo.rutasDe !== null) {
+      const I = mundo.intermedias;
+      if ((mundo.rutasDe[i] & ~mascaraDe(mundo.bitsRutas)) !== 0) fallos.push(`organismo ${i}: tiene rutas que no existen (${mundo.rutasDe[i]})`);
+      if (mundo.costeRutas[i] !== mundo.p.costeRuta * cuantasRutas(mundo.rutasDe[i])) fallos.push(`organismo ${i}: el coste de sus rutas (${mundo.costeRutas[i]}) no es el de las que tiene`);
+      if (mundo.nivel[i] === PLANTA && mundo.gastoFijo[i] !== mundo.p.mantenimiento + mundo.p.costeCapacidad * mundo.cap[i] + mundo.costeRutas[i]) fallos.push(`organismo ${i}: su gasto fijo (${mundo.gastoFijo[i]}) no incluye el de sus rutas`);
+      for (let s = 0; s < I; s++) {
+        const v = mundo.sustancias[i * I + s];
+        if (!(v >= 0) || v > mundo.cap[i] * (1 + 1e-12)) fallos.push(`organismo ${i}: reserva de la sustancia ${s + 2} fuera de 0..capacidad (${v})`);
+      }
+      if (mundo.fundador[i] < 0 || mundo.fundador[i] >= mundo.nFundadores) fallos.push(`organismo ${i}: fundador ${mundo.fundador[i]} fuera de 0..${mundo.nFundadores - 1}`);
+    }
     if (mundo.fuerza[i] < 0) fallos.push(`organismo ${i}: fuerza negativa`);
     if (mundo.testigoVel[i] < 0 || mundo.testigoCap[i] < 0 || mundo.testigoUmbral[i] < 0 || mundo.testigoReserva[i] < 0) fallos.push(`organismo ${i}: gen testigo negativo`);
     if (mundo.testigoFidelidad[i] < 0 || mundo.testigoFidelidad[i] > 1) fallos.push(`organismo ${i}: testigo de la fidelidad fuera de [0, 1]`);
@@ -787,20 +873,24 @@ export function comprobarInvariantes(mundo) {
 
 /**
  * Cambia parámetros con la simulación en marcha. Devuelve las claves aplicadas
- * y las que no se pueden aplicar sin crear un mundo nuevo.
+ * y las que no se pueden aplicar sin crear un mundo nuevo. Los aplicados se anotan
+ * en `mundo.historial` con el ciclo exacto: actúan a partir de ese ciclo, incluido.
  */
 export function cambiarParametros(mundo, cambios, definiciones) {
   const aplicados = [];
   const requierenReinicio = [];
   const candidata = validar({ ...mundo.p, ...cambios });
   const tipos = new Set();
+  const anotados = {};
   for (const d of definiciones) {
     if (!(d.clave in cambios) || candidata[d.clave] === mundo.p[d.clave]) continue;
     if (d.cambio === 'reiniciar') { requierenReinicio.push(d.clave); continue; }
+    anotados[d.clave] = { de: mundo.p[d.clave], a: candidata[d.clave] };
     mundo.p[d.clave] = candidata[d.clave];
     aplicados.push(d.clave);
     tipos.add(d.cambio);
   }
+  if (aplicados.length > 0) mundo.historial.cambios.push({ ciclo: mundo.t, cambios: anotados });
   if (tipos.has('derivados')) recalcularDerivados(mundo);
   if (tipos.has('mortalidad')) resortearCandidatos(mundo);
   if (tipos.has('luz')) mundo.diaLuz = -1;
@@ -826,7 +916,8 @@ export function gananciaEnDia(p, dia) {
 export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'testigoVel', 'edad', 'especie', 'cadena',
   'ataque', 'fotosintesis', 'defensa', 'umbralParentesco',
   'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1',
-  'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad'];
+  'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad',
+  'distCria', 'testigoDistCria'];
 
 /** Posición de cada modalidad de movimiento en el modo 'cadena' (la «con rumbo», con los herederos). */
 const MODALIDAD_EN_CADENA = [0, 1, 1, 2, 3];
@@ -895,10 +986,20 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     ataque2: mundo.ataque2[i], defensa2: mundo.defensa2[i], neutra: mundo.neutra[i],
     preferenciaAtaque1: mundo.preferenciaAtaque1[i],
     nivel: mundo.nivel[i], fuerza: mundo.fuerza[i], distSemilla: mundo.distSemilla[i],
+    distCria: mundo.distCria[i], testigoDistCria: mundo.testigoDistCria[i],
     tramo: mundo.tramo[i], giro: mundo.giro[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
+    // Con varios tipos de ataque leídos del cromosoma: las cifras de cada tipo, por orden.
+    ...(mundo.ataques !== null ? { ataques: mundo.ataques.map((a) => a[i]), defensas: mundo.defensas.map((d) => d[i]) } : {}),
+    // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.
+    ...(mundo.sinResistencia1 !== null ? { resistencia1: Math.round((1 - mundo.sinResistencia1[i]) * 14), resistencia2: Math.round((1 - mundo.sinResistencia2[i]) * 14) } : {}),
+    ...(mundo.absorcion1 !== null ? { absorcion1: Math.round(mundo.absorcion1[i] * 14), absorcion2: Math.round(mundo.absorcion2[i] * 14) } : {}),
+    ...(mundo.rutasDe !== null ? {
+      rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
+      sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),
+    } : {}),
   };
 }

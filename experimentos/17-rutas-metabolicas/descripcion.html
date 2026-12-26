@@ -1,0 +1,30 @@
+<!-- Descripción del experimento 17 (rutas metabólicas al azar), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Las cifras salen de resultados/ (ver EXPERIMENTO.md, «Resultados»). -->
+<h3>17 · Rutas metabólicas al azar</h3>
+<p class="pregunta">La química del mundo se sortea: 24 rutas que transforman una sustancia en otra, sin ningún plan. Los organismos empiezan con rutas al azar y casi ninguno puede vivir. ¿Se quedan con las que los hacen viables?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El caos está en la química.</strong> De cada ruta se sortea qué sustancia gasta, cuál produce y con qué rendimiento. Hay luz, energía y cuatro sustancias intermedias.</li>
+    <li><strong>El genoma es qué rutas se tienen.</strong> Al sembrar, cada una con probabilidad 1/2. Cada ruta que se tiene cuesta energía, sirva o no.</li>
+    <li><strong>Vivir pide una cadena completa</strong> de la luz a la energía y pocas rutas más. Solo 1 de cada 15 000 a 40 000 organismos al azar lo consigue.</li>
+    <li><strong>Lo que sale: la vida se enciende</strong> en 46 de 48 ejecuciones, con entre 5 y 15 veces menos organismos de los que harían falta sorteando, y dura 20 años sin sembrar más.</li>
+    <li><strong>Casi todas acaban en la mejor cadena de su mundo,</strong> pero cargadas de rutas que no necesitan.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>Al principio la población se repone cada día con organismos al azar y con copias de los que siguen vivos. Durante unas semanas no pasa nada; cuando alguno consigue criar, el tablero se llena en pocos días. Pincha en un organismo para ver qué rutas tiene, cuánto le sobra por ciclo y sus reservas de cada sustancia. Prueba a cambiar «Tabla de rutas» para tener otra química (con muchas tablas no hay vida posible) y la luz: con menos luz, vivir es más improbable.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Tablero de 64 × 32, cuatro tablas de rutas (las 4, 7, 14 y 88) y 12 semillas con cada una.</p>
+<ol>
+  <li><strong>Se enciende antes que sorteando, pero no mucho antes.</strong> Hasta el primer nacimiento se crean unos 1 800 organismos; sorteando harían falta de 11 000 a 27 000. Sin copiar a los que siguen vivos, tarda lo mismo que sorteando. Sin herencia, no se enciende.</li>
+  <li><strong>Cuanto más improbable es la vida, más pesa la selección.</strong> Con la mitad de luz solo vale 1 organismo de cada 4 millones, y aun así se enciende con unos 9 400 creados: 294 veces menos que sorteando.</li>
+  <li><strong>Casi siempre gana la mejor cadena.</strong> 42 de 46 poblaciones acaban en la que más energía deja. En la tabla 88, donde la mejor no es la más fácil de encontrar, son 11 de 12, cuando por azar se esperaban 6 o 7.</li>
+  <li><strong>Pero no siempre.</strong> Dos poblaciones llevan 20 años viviendo de la peor cadena de su mundo, la primera que encontraron. La cadena se decide en las primeras semanas y ya no cambia.</li>
+  <li><strong>Lo que sobra no se limpia mientras se pueda pagar.</strong> Los organismos llevan entre 5 y 7 rutas cuando les bastan 2 o 3. Las dos poblaciones de la peor cadena, que no tienen margen, llevan justo las 3 que necesitan.</li>
+  <li><strong>Hay organismos que ni mueren ni crían.</strong> Tienen una cadena completa y, además, una ruta que quema su reserva: sacan lo justo para seguir vivos y nunca juntan para criar. Si llenan la población de arranque, nadie muere y la vida no llega a encenderse. Pasó en 2 de 48 ejecuciones, y con la luz más alta que se probó, en 3 de 6.</li>
+</ol>
+<p>La ficha completa, con los criterios fijados antes de simular y los controles, está en <code>experimentos/17-rutas-metabolicas/EXPERIMENTO.md</code>.</p>

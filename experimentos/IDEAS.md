@@ -15,7 +15,7 @@ Estado a 2026-12-25. Las características son las numeradas en [FILOSOFIA.md](..
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
-**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven especialistas de cada zona, más cuanto más largo es el cromosoma (hallazgos 8.19 a 8.22). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
@@ -45,7 +45,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
-**8. Ritmo de la evolución.** Nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
+**8. Ritmo de la evolución.** El [experimento 19](19-longitud-del-cromosoma/EXPERIMENTO.md) deja que cambie la longitud del cromosoma: con un solo gen útil, se acorta más cuanto más cuesta la letra; con varios, se alarga aunque cueste. De la velocidad de la evolución, nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
 
 - Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
 
@@ -482,7 +482,9 @@ tipos distintos, plantas que ni se mueven ni atacan y cazadores con ataque y vel
   puede ser fijo, proporcional a las reservas, mixto o una función de las reservas. Hay
   individuos agresivos (atacan a todos) y vengativos (solo a quien les ha atacado).
 - **n armas y n escudos.** Cada arma tiene su escudo. Se puede pagar por mantener un arma
-  permanente o por poder reforzarla en el momento.
+  permanente o por poder reforzarla en el momento. La primera frase ya se puede probar: hasta cuatro
+  tipos de ataque con su defensa en el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#opción-varios-tipos-de-ataque),
+  donde lo que cuestan es el sitio en el cromosoma. Los dos pagos en energía están sin hacer.
 - **Pacto de no agresión.** Dos especies obligadas a convivir desarrollan cada una el escudo del
   arma de la otra. Como el apetito por una especie también cuesta energía, acaban perdiéndolo y
   bajan la guardia entre ellas.

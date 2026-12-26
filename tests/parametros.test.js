@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { porDefecto, validar, avisos, DEFINICIONES, definicion } from '../js/motor/parametros.js';
+import { porDefecto, validar, avisos, desconocidas, DEFINICIONES, definicion } from '../js/motor/parametros.js';
 
 test('parámetros: porDefecto() pasa validar sin cambios', () => {
   assert.deepEqual(validar(porDefecto()), porDefecto());
@@ -29,6 +29,12 @@ test('parámetros: validar descarta claves desconocidas y rellena las que faltan
   assert.ok(!('inventada' in p));
   assert.equal(p.columnas, 50);
   assert.equal(p.filas, porDefecto().filas);
+});
+
+test('parámetros: desconocidas dice qué claves no son de esta versión', () => {
+  assert.deepEqual(desconocidas(porDefecto()), []);
+  assert.deepEqual(desconocidas({ columnas: 50, inventada: 7, otraMas: 'x' }), ['inventada', 'otraMas']);
+  assert.deepEqual(desconocidas(), []);
 });
 
 test('parámetros: validar ordena los pares Min/Max', () => {

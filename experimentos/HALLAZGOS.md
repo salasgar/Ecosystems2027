@@ -179,7 +179,7 @@ que se diga otra cosa. Las cifras son medianas.
 - **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con seis secuencias
   sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
 
-**Segunda parte** (en la rama `experimento-8`, sin fusionar en `main`). Del mismo cromosoma se
+**Segunda parte.** Del mismo cromosoma se
 leen además el ataque, la defensa, la movilidad y la reproducción, cada una con su secuencia de
 17 letras. Ninguna cuesta energía: lo que cuesta es el sitio. Se cambia la longitud del cromosoma
 (34, 51, 68, 102, 150 y 300 letras; en 34 caben dos capacidades enteras y en 102, todas).
@@ -214,6 +214,73 @@ a 40 ± error típico.
 - **8.18. Puede extinguirse.** En 1 de las 52 simulaciones con ataque, un linaje con ataque y
   fotosíntesis justo por debajo de lo que hace falta para vivir se come a toda la población y
   muere de hambre. En el experimento 6 no hubo ninguna extinción en 130 ejecuciones.
+
+**Tercera parte** (hallazgos sin revisar por Juan Luis). Dos tóxicos repartidos por mitades cruzadas del
+tablero (el 1 al este y el 2 al sur), y dos capacidades más en el cromosoma: resistir a cada uno. Sin
+resistencia, estar en una casilla con un tóxico cuesta 1 de energía por ciclo, lo mismo que seguir
+vivo. Cromosomas de 34 a 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los
+años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin cazar.
+
+- **8.19. Un tablero desigual da formas de vida distintas.** Con 75 letras o más, en 5 o 6 semillas
+  de 6 conviven dos nichos o más: especialistas del tóxico 1 y especialistas del tóxico 2, cada uno en
+  su zona y casi sin la otra resistencia.
+- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
+  tóxicos repartidos por igual hay un solo nicho en las 12 simulaciones.
+- **8.21. La falta de sitio en el cromosoma no la favorece: es al revés.** El número efectivo de
+  nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300. Con 34 letras nadie sale de la zona
+  sin tóxicos.
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras, solo el 23 ± 8 % resiste a los dos
+  tóxicos: en cada zona se selecciona lo que allí sirve y lo demás se pierde por mutación.
+- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo:** en 2 semillas de
+  6 con 300 letras. Con 150 o menos no pasa del 4 %.
+- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
+  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
+- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
+
+## Experimento 17: rutas metabólicas al azar
+
+Ficha: [17-rutas-metabolicas](17-rutas-metabolicas/EXPERIMENTO.md). Tablero de 64 × 32, cuatro tablas de rutas
+sorteadas (4, 7, 14 y 88), 12 semillas por tabla y 20 años después del arranque. Los criterios se fijaron antes de
+simular.
+
+- **17.1. Con una química sorteada, la vida se enciende.** En 46 de 48 ejecuciones, cuando solo es viable 1 de
+  cada 15 500 a 38 800 organismos al azar. Las 46 poblaciones siguen vivas 20 años después de dejar de sembrar.
+- **17.2. Se enciende antes que sorteando, pero menos de lo que se fijó como criterio.** Hasta el primer nacimiento
+  se crean de 5 a 15 veces menos organismos que sorteando; el criterio pedía 10 veces en 3 de las 4 tablas y solo
+  lo cumple una. Sin clonar a los vivos tarda como sorteando (de 0,96 a 1,32 veces) y sin herencia no se enciende
+  ninguna de 24.
+- **17.3. Cuanto más improbable es la vida, más pesa la selección.** En la tabla 88, con luz 2 es viable 1 de cada
+  4 millones y se enciende con 9 446 organismos creados, 294 veces menos que sorteando; con luz 6, 3 veces menos.
+- **17.4. Casi todas acaban en la cadena de más margen, pero solo una tabla lo distingue del azar.** 42 de 46. En
+  tres tablas esa cadena es también la más fácil de encontrar por azar; en la 88 no, y la llevan 11 de 12 cuando
+  por azar se esperaban 6,6.
+- **17.5. La cadena se decide durante el arranque y no cambia después.** En las 46, la del primer año es la de
+  los 20 años. Dos poblaciones llevan 20 años en la peor cadena de su tabla (margen 0,065 frente a 1,03, y 0,034
+  frente a 1,88).
+- **17.6. Lo que sobra no se limpia mientras haya margen para pagarlo.** Los organismos llevan de 4,7 a 7,2 rutas
+  cuando su cadena pide 2 o 3, y de 1 a 1,6 rutas testigo de 4. Las dos poblaciones sin margen llevan 3,04 rutas
+  y casi ningún testigo.
+- **17.7. Hay organismos que ni mueren ni crían, y pueden atascar el arranque.** Llevan una cadena completa y una
+  ruta que quema la reserva. En la tabla 88 son 94 de cada 200 000 al azar, frente a 18 que crían. Si llenan la
+  población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
+  Juan Luis decidió el 2026-12-26 dejar la regla como está.
+
+## Experimento 19: la longitud del cromosoma
+
+Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
+ecosistema. Sin revisar por Juan Luis.
+
+- **19.1. No aparece una longitud óptima en 40 años.** Con cinco capacidades, desde 20, 40 y 80 letras se llega a
+  38, 65 y 72. Dos de las tres series seguían creciendo.
+- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
+  gastos de 0, 0,01 y 0,02.
+- **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
+  se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
+  más alto crece menos.
+- **19.4. Siempre sobran letras.** Ni con un solo gen y el gasto más alto se llega a 17: quedan unas 6 de más, y
+  bajando.
+- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
+  casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
 
 ## Sobre el propio simulador
 
@@ -259,7 +326,11 @@ a 40 ± error típico.
   ataque y a los que no?** No es solo deriva (lo lleva del 20 % al 52 %, y el de la capacidad sin
   efecto, del 1 % al 12 %). Lo más probable es que vivan en parte de los que pierden la defensa
   por mutación; no está medido.
-- **¿Daría formas de vida distintas la competencia por el sitio del cromosoma en un mundo que no
-  sea igual en todas partes?** Con todas las casillas iguales, todos reparten el cromosoma igual
-  (hallazgos 8.11 y 8.12). Falta probar con sustancias tóxicas o nutrientes repartidos de forma
-  desigual.
+- **¿Por qué, en la tercera parte del experimento 8, los cromosomas cortos no pueblan las zonas con
+  tóxico?** Un especialista cabe en unas 22 letras y el código de la resistencia aparece también con 34.
+  Quizá falten letras libres donde ensayar un código nuevo, o quizá solo tarden más de 100 años. No
+  está medido.
+- **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
+  que se usaban poco.
+- **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
+  años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.

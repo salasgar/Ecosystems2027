@@ -105,7 +105,7 @@ test('la suma es la mayor posible, no baja de la mejor copia y no depende de por
 test('en el mundo: topan la fotosíntesis, la reproducción y la que no hace nada; ataque, defensa y movilidad no', () => {
   const todas = { ...BASE, poblacionArranque: 0, longitudCromosoma: 220, copiasGen: 'suma', ataqueCromosoma: 'si', movilidadCromosoma: 'si' };
   const v = Array(220).fill('3');
-  Object.values(TABLA).forEach((s, k) => { for (const pos of [18 * k, 110 + 18 * k]) [...textoDeLetras(s)].forEach((c, j) => { v[pos + j] = c; }); });
+  ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion'].map((n) => TABLA[n]).forEach((s, k) => { for (const pos of [18 * k, 110 + 18 * k]) [...textoDeLetras(s)].forEach((c, j) => { v[pos + j] = c; }); });
   const m = crearMundo(todas, 1);
   colocar(m, 3, 3, { vel: 0, cap: 500, umbral: 180, reserva: 70, cromosoma: v.join('') }, 100);
   assert.equal(m.fotosintesis[0], 100);
