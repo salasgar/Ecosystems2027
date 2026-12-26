@@ -11,6 +11,8 @@
 //     `defensa2`). Lo decide `probAtaque1` o, con `eleccionAtaque` =
 //     «hereditaria», el gen `preferenciaAtaque1` de cada organismo.
 //   - `caracteristicaNeutra` = «si»: hay además `neutra`, que no hace nada.
+//   - `carrona` = «si» (experimento 28): hay además `carronero`, la parte de la
+//     carroña que se come (carrona.js).
 //   - `combate` = «azar»: el ataque no gana por tener la cifra mayor, sino por
 //     sacar el número mayor en un sorteo.
 // La fotosíntesis es siempre lo que falta hasta 100.
@@ -19,6 +21,7 @@
 // en cada turno (la luz) va escrito en línea en ciclo.js.
 
 import { entero32 } from './azar.js';
+import { dejarCarrona } from './carrona.js';
 
 /** Unidades que se reparten entre las tres capacidades. */
 export const TOTAL_CAPACIDADES = 100;
@@ -119,6 +122,11 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   cont.muertesDepredacion++;
   if (tipo2) cont.muertesTipo2++;
   if (tipo > 0) cont[MUERTES_TIPO[tipo]]++;
+  // Experimento 28: lo que no aprovecha quien se lo come queda en la casilla como carroña.
+  if (mundo.carrona !== null) {
+    mundo.cazaDe[i] += comido;
+    dejarCarrona(mundo, mundo.celda[j], presa - comido);
+  }
   // Los dos últimos datos son quién se lo come y cuánta energía gana (para medir; no cambian nada).
   if (mundo.alMorir !== null) mundo.alMorir(j, t, false, false, true, i, comido);
   mundo.rejilla[mundo.celda[j]] = -1;
@@ -185,17 +193,20 @@ export function rebotar(valor, tope) {
  * fotosíntesis es lo que falta hasta 100. Con dos tipos de ataque se sortean
  * también `ataque2` y `defensa2`, y con la característica sin efecto, `neutra`
  * (las tres entre 0 y 100, en ese orden, detrás de ataque y defensa), y se repite
- * si entre todas pasan de 100. Devuelve { ataque, defensa, ataque2, defensa2, neutra }.
+ * si entre todas pasan de 100; con carroña, detrás de todas, `carronero`. Devuelve
+ * { ataque, defensa, ataque2, defensa2, neutra } y, con carroña, también `carronero`.
  */
 export function sortearCapacidades(p, azar) {
   const entre = (a, b) => a + (b - a) * (entero32(azar) / DOS32);
   const dos = p.tiposAtaque === 'dos';
   const conNeutra = p.caracteristicaNeutra === 'si';
+  const conCarrona = p.carrona === 'si';
   let ataque;
   let defensa;
   let ataque2 = 0;
   let defensa2 = 0;
   let neutra = 0;
+  let carronero = 0;
   do {
     ataque = entre(p.ataqueInicialMin, p.ataqueInicialMax);
     defensa = entre(p.defensaInicialMin, p.defensaInicialMax);
@@ -204,17 +215,18 @@ export function sortearCapacidades(p, azar) {
       defensa2 = entre(0, TOTAL_CAPACIDADES);
     }
     if (conNeutra) neutra = entre(0, TOTAL_CAPACIDADES);
-  } while (ataque + defensa + ataque2 + defensa2 + neutra > TOTAL_CAPACIDADES);
-  return { ataque, defensa, ataque2, defensa2, neutra };
+    if (conCarrona) carronero = entre(0, TOTAL_CAPACIDADES);
+  } while (ataque + defensa + ataque2 + defensa2 + neutra + carronero > TOTAL_CAPACIDADES);
+  return { ataque, defensa, ataque2, defensa2, neutra, ...(conCarrona ? { carronero } : {}) };
 }
 
 // Parejas de capacidades entre las que puede pasar la mutación, según las
 // opciones. Cada pareja son dos números: 0 ataque, 1 defensa, 2 ataque2,
-// 3 defensa2, 4 neutra y −1 la fotosíntesis. Las tres primeras son siempre las
+// 3 defensa2, 4 neutra, 5 carronero y −1 la fotosíntesis. Las tres primeras son siempre las
 // del reparto de tres cifras, en su orden de siempre.
 const PAREJAS = new Map();
-function parejasDe(dos, conNeutra) {
-  const clave = (dos ? 2 : 0) + (conNeutra ? 1 : 0);
+function parejasDe(dos, conNeutra, conCarrona) {
+  const clave = (conCarrona ? 4 : 0) + (dos ? 2 : 0) + (conNeutra ? 1 : 0);
   let lista = PAREJAS.get(clave);
   if (lista) return lista;
   const pares = [0, -1, 1, -1, 0, 1];
@@ -222,6 +234,7 @@ function parejasDe(dos, conNeutra) {
   const extra = [];
   if (dos) extra.push(2, 3);
   if (conNeutra) extra.push(4);
+  if (conCarrona) extra.push(5);
   for (const nueva of extra) {
     pares.push(nueva, -1);
     for (const otra of activas) pares.push(nueva, otra);
@@ -234,10 +247,10 @@ function parejasDe(dos, conNeutra) {
 
 /** Número de parejas entre las que puede pasar la mutación (3 con el reparto de tres cifras). */
 export function numeroDeParejas(p) {
-  return parejasDe(p.tiposAtaque === 'dos', p.caracteristicaNeutra === 'si').length / 2;
+  return parejasDe(p.tiposAtaque === 'dos', p.caracteristicaNeutra === 'si', p.carrona === 'si').length / 2;
 }
 
-const CIFRAS = new Float64Array(5); // ataque, defensa, ataque2, defensa2, neutra de la cría que nace
+const CIFRAS = new Float64Array(6); // ataque, defensa, ataque2, defensa2, neutra, carronero de la cría que nace
 
 /**
  * Capacidades de la cría `j` del organismo `i`, con el generador `est` (el del
@@ -265,10 +278,11 @@ export function nacerConCapacidades(mundo, i, j, est) {
   v[2] = mundo.ataque2[i];
   v[3] = mundo.defensa2[i];
   v[4] = mundo.neutra[i];
-  let f = TOTAL_CAPACIDADES - v[0] - v[1] - v[2] - v[3] - v[4];
+  v[5] = mundo.carronero === null ? 0 : mundo.carronero[i];
+  let f = TOTAL_CAPACIDADES - v[0] - v[1] - v[2] - v[3] - v[4] - v[5];
   if (f < 0) f = 0;
 
-  const pares = parejasDe(p.tiposAtaque === 'dos', p.caracteristicaNeutra === 'si');
+  const pares = parejasDe(p.tiposAtaque === 'dos', p.caracteristicaNeutra === 'si', p.carrona === 'si');
   const pareja = Math.floor((entero32(est) / DOS32) * (pares.length >> 1));
   const u1 = (entero32(est) + 1) / (DOS32 + 1);
   const u2 = entero32(est) / DOS32;
@@ -285,13 +299,14 @@ export function nacerConCapacidades(mundo, i, j, est) {
     v[una] = rebotar(v[una] + paso, suma);
     v[otra] = suma - v[una];
   }
-  f = TOTAL_CAPACIDADES - v[0] - v[1] - v[2] - v[3] - v[4];
+  f = TOTAL_CAPACIDADES - v[0] - v[1] - v[2] - v[3] - v[4] - v[5];
   if (f < 0) f = 0;
   mundo.ataque[j] = v[0];
   mundo.defensa[j] = v[1];
   mundo.ataque2[j] = v[2];
   mundo.defensa2[j] = v[3];
   mundo.neutra[j] = v[4];
+  if (mundo.carronero !== null) mundo.carronero[j] = v[5];
   mundo.fotosintesis[j] = f;
 
   if (p.parentesco === 'si') {

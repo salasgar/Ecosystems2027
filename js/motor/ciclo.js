@@ -19,6 +19,9 @@
 //   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
 //   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
 //       ver capacidades.js
+//   6c. (con carroña, experimento 28) prueba una casilla y come de su carroña; ver
+//       carrona.js. Los que mueren en 5 y en 6b dejan la suya en su casilla, y al
+//       principio de cada ciclo se descompone una parte de toda la que haya.
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
@@ -37,6 +40,7 @@
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
+import { comerCarrona, dejarCarrona, descomponer, moverCarrona, nacerConCarrona } from './carrona.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
@@ -161,6 +165,8 @@ export function avanzar(mundo, nCiclos) {
   const cLetra = conCromosoma ? p.costeLetra : 0;
   const letras = mundo.letras;
   let cGastoCrom = 0;
+  // Carroña (experimento 28). Apagada, `null`, y no se ejecuta ninguna de sus ramas.
+  const { carronero, luzDe } = mundo;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -262,6 +268,7 @@ export function avanzar(mundo, nCiclos) {
     let nMuertos = 0;
     // Metabolismo de todos, antes de los turnos (no gasta azar).
     if (conRutas) metabolizarTodos(mundo, N0, gRutas);
+    if (carronero !== null) descomponer(mundo);
 
     for (let q = 0; q < N0; q++) {
       if (celda[i] === -1) {
@@ -315,6 +322,8 @@ export function avanzar(mundo, nCiclos) {
           E += gan;
         }
       }
+
+      if (carronero !== null) luzDe[i] += E - energia[i];
 
       // 2. Gasto fijo: el suyo y el del testigo de la capacidad (0 si no paga).
       const gf = gastoFijo[i];
@@ -404,6 +413,7 @@ export function avanzar(mundo, nCiclos) {
       if (!vivo) {
         cEnergiaMuertos += E;
         if (alMorir !== null) alMorir(i, t, E < 0);
+        if (carronero !== null) dejarCarrona(mundo, celda[i], E);
         rej[celda[i]] = -1;
         celda[i] = -1;
         muertos[nMuertos++] = i;
@@ -518,6 +528,13 @@ export function avanzar(mundo, nCiclos) {
             }
             nMuertos = mundo.nMuertosCiclo;
           }
+        }
+
+        // 6c. Comer carroña (experimento 28).
+        if (carronero !== null && carronero[i] > 0) {
+          est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+          E = comerCarrona(mundo, i, ff, cc, E, C, est);
+          ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
         }
 
         // 6b. Comer (herbívoros) o cazar (carnívoros).
@@ -761,6 +778,7 @@ export function avanzar(mundo, nCiclos) {
                   ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
+                if (carronero !== null) nacerConCarrona(mundo, i, j);
                 if (conRutas) nacerConRutas(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
@@ -862,6 +880,7 @@ export function avanzar(mundo, nCiclos) {
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
+        if (carronero !== null) moverCarrona(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;

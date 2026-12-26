@@ -8,6 +8,7 @@
 import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
+import { estadoDeCarrona, restaurarCarrona } from './carrona.js';
 import { derivarRutas } from './rutas.js';
 
 const TIPOS = {
@@ -39,6 +40,7 @@ export function estadoDeMundo(mundo) {
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
   }
+  if (mundo.carrona !== null) e.carrona = estadoDeCarrona(mundo); // experimento 28
   if (mundo.rutasDe !== null) {
     // Rutas metabólicas (experimento 17): el genoma de cada organismo, sus reservas y su fundador.
     e.rutasDe = mundo.rutasDe.slice(0, mundo.N);
@@ -77,6 +79,7 @@ export function mundoDeEstado(e) {
     mundo.nFundadores = e.nFundadores;
     rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
   }
+  if (mundo.carrona !== null && e.carrona) restaurarCarrona(mundo, e.carrona); // experimento 28
   // Rutas metabólicas (experimento 17). El coste de las rutas es un derivado: se recalcula.
   if (mundo.rutasDe !== null && e.rutasDe) {
     mundo.rutasDe.set(e.rutasDe);

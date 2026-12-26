@@ -370,6 +370,23 @@ y quién las tomó, está en la
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
 
+## Carroña (experimento 28)
+
+Se enciende con `carrona = si`; apagada (por defecto) no gasta azar ni cambia nada. Necesita el reparto de 100 unidades (`capacidades`), y se
+apaga sola con el cromosoma circular y con la cadena trófica. El código está en `js/motor/carrona.js`.
+
+- Cada casilla guarda carroña (energía), aparte de quien la ocupe. Al morir alguien queda en su casilla `fraccionCarrona` · (reserva sin aprovechar +
+  `cuerpoCarrona`). La reserva sin aprovechar es toda si muere al azar, lo que no gana quien se lo come si lo comen, y 0 si muere de hambre. Quien se
+  come a otro gana lo mismo que sin carroña.
+- Al principio de cada ciclo, antes de los turnos, cada casilla pierde la parte `descomposicion` de la suya.
+- `carronero` (G) es una cifra más del reparto: se siembra, muta y suma 100 con las demás.
+- Paso 6c del turno, después de atacar y antes de criar: quien tiene G > 0 prueba una casilla al azar entre la suya y las 8 vecinas (gasta un número al
+  azar, haya carroña o no) y se come la parte (G/100)^`exponenteCarronero` de la que haya, sin pasar de su capacidad. No importa que la casilla esté ocupada.
+- Anotaciones por organismo, solo para medir: `luzDe`, `cazaDe` y `carronaDe` (lo ingresado en su vida por cada vía) y `marcaCarrona` (se hereda).
+
+Contadores: `carronaGenerada` = `ingresoCarrona` (la comida) + `carronaDescompuesta` + la que hay en el tablero. `ingresoCarrona` entra en el balance como un
+ingreso más. Si `cuerpoCarrona` no pasa de `costeCriaFijo`, la carroña no crea energía: el cuerpo es una parte de lo que costó criarlo.
+
 ## Detalles de implementación que afectan a los resultados
 
 - **Sin coste no hay salto.** El salto solo se da si su coste es mayor que 0. Con

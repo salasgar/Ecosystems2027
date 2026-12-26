@@ -1,0 +1,207 @@
+// Carroña (experimento 28): js/motor/carrona.js y sus enganches.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal, cambiarParametros } from '../js/motor/mundo.js';
+import { avanzar } from '../js/motor/ciclo.js';
+import { intentarAtaque, numeroDeParejas, nacerConCapacidades } from '../js/motor/capacidades.js';
+import { carronaTotal, comerCarrona, descomponer, dejarCarrona } from '../js/motor/carrona.js';
+import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
+import { DEFINICIONES, validar } from '../js/motor/parametros.js';
+
+const ficha = JSON.parse(readFileSync(new URL('../experimentos/28-carrona/parametros.json', import.meta.url), 'utf8')).parametros;
+const base = { ...ficha, columnas: 16, filas: 16, poblacionArranque: 40, cuerpoCarrona: 20 };
+// Un mundo casi parado: sin luz, sin gasto, sin muertes al azar y sin ataques.
+const quieto = { ...base, poblacionArranque: 0, densidadInicial: 0, ganancia: 0, mantenimiento: 0, costeCapacidad: 0, mortalidad: 0, frecuenciaAtaque: 0, descomposicion: 0, cuerpoCarrona: 0 };
+const genes = (x = {}) => ({ vel: 0, cap: 1000, umbral: 900, reserva: 50, ataque: 0, defensa: 0, neutra: 0, carronero: 0, ...x });
+const cerca = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${a} ≠ ${b}`);
+const suma = (v) => Array.from(v).reduce((a, b) => a + b, 0);
+
+test('carroña: apagada no hay nada, y las demás opciones del grupo no cambian nada', () => {
+  const correr = (extra) => {
+    const m = crearMundo({ ...base, carrona: 'no', ...extra }, 5);
+    sembrar(m);
+    avanzar(m, 5000);
+    return m;
+  };
+  const a = correr({});
+  const b = correr({ fraccionCarrona: 0.3, cuerpoCarrona: 7, descomposicion: 0.5, exponenteCarronero: 3 });
+  assert.equal(a.carrona, null);
+  assert.equal(a.carronero, null);
+  assert.deepEqual(Array.from(a.azar), Array.from(b.azar));
+  assert.equal(a.N, b.N);
+  assert.equal(energiaTotal(a), energiaTotal(b));
+  assert.equal(a.cont.carronaGenerada, 0);
+});
+
+test('carroña: se apaga sola sin reparto de capacidades, con cromosoma y con cadena trófica', () => {
+  assert.equal(validar(base).carrona, 'si');
+  for (const extra of [{ capacidades: 'no' }, { cromosoma: 'si' }, { cadenaTrofica: 'si' }]) assert.equal(validar({ ...base, ...extra }).carrona, 'no');
+});
+
+test('carroña: quien se come a otro gana lo mismo que sin ella, y queda lo que no gana más el cuerpo', () => {
+  const pelea = (extra) => {
+    const m = crearMundo({ ...quieto, combate: 'determinista', ...extra }, 1);
+    const a = colocar(m, 5, 5, genes({ ataque: 50 }), 100);
+    const b = colocar(m, 5, 6, genes(), 80);
+    m.nMuertosCiclo = 0;
+    const E = intentarAtaque(m, a, 4, 5, 5, 100, 1000, 0, m.azar); // la vecina 4 es la del este
+    assert.equal(m.celda[b], -1);
+    return [m, E];
+  };
+  const [sin, E0] = pelea({ carrona: 'no' });
+  const [con, E1] = pelea({ cuerpoCarrona: 30 });
+  const [mitad] = pelea({ cuerpoCarrona: 30, fraccionCarrona: 0.5 });
+  assert.equal(E0, 140);
+  assert.equal(E1, E0);
+  assert.equal(sin.carrona, null);
+  assert.equal(con.carrona[5 * 16 + 6], 40 + 30);
+  assert.equal(mitad.carrona[5 * 16 + 6], 35);
+  assert.equal(con.cazaDe[0], 40);
+  // Lo que no le cabe a quien se lo come también queda.
+  const m = crearMundo({ ...quieto, combate: 'determinista' }, 1);
+  colocar(m, 5, 5, genes({ ataque: 50, cap: 110 }), 100);
+  colocar(m, 5, 6, genes(), 80);
+  m.nMuertosCiclo = 0;
+  assert.equal(intentarAtaque(m, 0, 4, 5, 5, 100, 110, 0, m.azar), 110);
+  assert.equal(m.carrona[5 * 16 + 6], 70);
+});
+
+test('carroña: el que muere de hambre no deja reserva, solo su cuerpo; el que muere al azar, las dos cosas', () => {
+  for (const cuerpo of [0, 12]) {
+    const m = crearMundo({ ...quieto, mantenimiento: 5, cuerpoCarrona: cuerpo }, 1);
+    colocar(m, 3, 3, genes(), 7);
+    avanzar(m, 1);
+    assert.equal(m.carrona[3 * 16 + 3], 0);
+    avanzar(m, 1);
+    assert.equal(m.N, 0);
+    assert.equal(m.carrona[3 * 16 + 3], cuerpo);
+  }
+  const m = crearMundo({ ...quieto, mortalidad: 0.1, cuerpoCarrona: 12 }, 2);
+  for (const c of [3, 4]) colocar(m, 3, c, genes(), 60);
+  while (m.N === 2) avanzar(m, 1);
+  assert.equal(m.cont.muertesAzar, 1);
+  cerca(suma(m.carrona), 72);
+});
+
+test('carroña: en cada bocado se come la parte (G/100)^s, sin pasar de la capacidad', () => {
+  for (const s of [1, 2, 3.5]) {
+    const m = crearMundo({ ...quieto, exponenteCarronero: s }, 3);
+    const i = colocar(m, 8, 8, genes({ carronero: 40, cap: 1e6 }), 10);
+    m.carrona.fill(100);
+    cerca(comerCarrona(m, i, 8, 8, 10, 1e6, m.azar), 10 + 100 * 0.4 ** s);
+    cerca(m.carronaDe[i], 100 * 0.4 ** s);
+    cerca(suma(m.carrona), 25600 - 100 * 0.4 ** s);
+    assert.equal(comerCarrona(m, i, 8, 8, 10, 11, m.azar), 11);
+  }
+});
+
+test('carroña: prueba por igual su casilla y las 8 vecinas, y nunca otra, también en los bordes', () => {
+  const m = crearMundo({ ...quieto }, 4);
+  const i = colocar(m, 0, 0, genes({ carronero: 100, cap: 1e12 }), 10);
+  const veces = new Map();
+  for (let k = 0; k < 18000; k++) {
+    m.carrona.fill(1);
+    comerCarrona(m, i, 0, 0, 10, 1e12, m.azar);
+    const c = m.carrona.indexOf(0);
+    veces.set(c, (veces.get(c) ?? 0) + 1);
+  }
+  assert.deepEqual([...veces.keys()].sort((a, b) => a - b), [-1, 0, 1, 15, 16, 17, 31]); // -1: se salía por el polo
+  assert.ok(veces.get(-1) > 5700 && veces.get(-1) < 6300, `${veces.get(-1)}`);
+  for (const c of [0, 1, 15, 16, 17, 31]) assert.ok(veces.get(c) > 1800 && veces.get(c) < 2200, `${c}: ${veces.get(c)}`);
+});
+
+test('carroña: se descompone la parte que toca en cada ciclo y la cuenta cuadra', () => {
+  const m = crearMundo({ ...quieto, descomposicion: 0.1 }, 1);
+  dejarCarrona(m, 7, 200);
+  dejarCarrona(m, 9, -3); // muerto de hambre, sin cuerpo: nada
+  descomponer(m);
+  descomponer(m);
+  cerca(m.carrona[7], 162);
+  assert.equal(m.carrona[9], 0);
+  for (let k = 0; k < 500; k++) descomponer(m);
+  assert.equal(m.carrona[7], 0);
+  cerca(m.cont.carronaDescompuesta, 200);
+});
+
+test('carroña: es una cifra más del reparto: se siembra, muta en pareja con las demás y todas suman 100', () => {
+  const p = validar(base);
+  assert.equal(numeroDeParejas(p), 10); // A, F, D, sin efecto y carroñera
+  assert.equal(numeroDeParejas({ ...p, carrona: 'no' }), 6);
+  const m = crearMundo(base, 1);
+  colocar(m, 0, 0, genes({ ataque: 20, defensa: 20, neutra: 20, carronero: 20 }), 100);
+  cerca(m.fotosintesis[0], 20);
+  let cambia = 0;
+  let total = 0;
+  const veces = 20000;
+  for (let k = 0; k < veces; k++) {
+    nacerConCapacidades(m, 0, 1, m.azar);
+    cerca(m.ataque[1] + m.defensa[1] + m.neutra[1] + m.carronero[1] + m.fotosintesis[1], 100);
+    if (m.carronero[1] !== 20) cambia++;
+    total += m.carronero[1] - 20;
+  }
+  assert.ok(Math.abs(cambia / veces - 0.4) < 0.015, `${cambia / veces}`);
+  assert.ok(Math.abs(total / veces) < 0.05);
+});
+
+test('carroña: al simular, los invariantes y el balance de energía cuadran', () => {
+  for (const extra of [{}, { exponenteCarronero: 2, descomposicion: 0.001 }, { modoLuz: 'binaria', inclinacion: 23.44 }]) {
+    const m = crearMundo({ ...base, ...extra }, 9);
+    sembrar(m);
+    for (let k = 0; k < 8; k++) {
+      avanzar(m, 700);
+      assert.deepEqual(comprobarInvariantes(m), []);
+    }
+    const c = m.cont;
+    assert.ok(c.ingresoCarrona > 0 && c.muertesDepredacion > 0);
+    cerca(energiaTotal(m), c.energiaRepuestos + c.ingreso + c.ingresoPresas + c.ingresoCarrona
+      - c.gastoFijo - c.movimiento - c.reproduccion - c.recorteCria - c.energiaMuertos, 1e-7);
+    cerca(c.carronaGenerada, c.ingresoCarrona + c.carronaDescompuesta + carronaTotal(m), 1e-7);
+    // Lo que ha ingresado cada uno en su vida: nunca negativo, y no más que lo de todos juntos.
+    assert.ok(suma(m.luzDe.subarray(0, m.N)) <= c.ingreso);
+    assert.ok(suma(m.carronaDe.subarray(0, m.N)) <= c.ingresoCarrona * (1 + 1e-9));
+  }
+});
+
+test('carroña: sin que quede nada (fracción 0), la cifra carroñera no hace nada', () => {
+  // Da lo mismo cuánto se descomponga y cuánto rinda la cifra: el mundo es el mismo.
+  const correr = (extra) => {
+    const m = crearMundo({ ...base, fraccionCarrona: 0, ...extra }, 5);
+    sembrar(m);
+    avanzar(m, 5000);
+    assert.equal(m.cont.carronaGenerada, 0);
+    return m;
+  };
+  const a = correr({});
+  const b = correr({ exponenteCarronero: 3, descomposicion: 0.9 });
+  assert.deepEqual(Array.from(a.azar), Array.from(b.azar));
+  assert.equal(energiaTotal(a), energiaTotal(b));
+});
+
+test('carroña: la cría empieza con sus ingresos a cero y la marca de su progenitor', () => {
+  const m = crearMundo({ ...quieto }, 6);
+  colocar(m, 8, 8, genes({ umbral: 100, cap: 5000, carronero: 30 }), 1000);
+  m.marcaCarrona[0] = 7;
+  m.luzDe[0] = 5; m.cazaDe[0] = 6; m.carronaDe[0] = 8;
+  while (m.N === 1) avanzar(m, 1);
+  assert.equal(m.marcaCarrona[1], 7);
+  assert.deepEqual([m.luzDe[1], m.cazaDe[1], m.carronaDe[1]], [0, 0, 0]);
+  assert.deepEqual([m.luzDe[0], m.cazaDe[0], m.carronaDe[0]], [5, 6, 8]);
+});
+
+test('carroña: guardar y cargar continúa igual, y las dos ramas de una bifurcación salen del mismo estado', () => {
+  const m = crearMundo(base, 11);
+  sembrar(m);
+  avanzar(m, 4000);
+  const guardado = guardarSimulacion(m, null);
+  const copia = cargarSimulacion(guardado).mundo;
+  const sin = cargarSimulacion(guardado).mundo;
+  assert.deepEqual(Array.from(copia.carrona), Array.from(m.carrona));
+  assert.deepEqual(cambiarParametros(sin, { fraccionCarrona: 0 }, DEFINICIONES).aplicados, ['fraccionCarrona']);
+  for (const x of [m, copia, sin]) avanzar(x, 4000);
+  assert.deepEqual(Array.from(copia.azar), Array.from(m.azar));
+  assert.equal(energiaTotal(copia), energiaTotal(m));
+  assert.deepEqual(Array.from(copia.carronaDe.subarray(0, m.N)), Array.from(m.carronaDe.subarray(0, m.N)));
+  assert.deepEqual(comprobarInvariantes(sin), []);
+  assert.ok(sin.cont.carronaGenerada < m.cont.carronaGenerada);
+});

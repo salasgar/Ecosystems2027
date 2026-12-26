@@ -7,3 +7,4 @@ experimentos/**/resultados/**/*.log
 experimentos/**/resultados/**/*.pid
 experimentos/19-longitud-del-cromosoma/resultados/*.log
 experimentos/19-longitud-del-cromosoma/resultados/*.parcial
+experimentos/28-carrona/crudos.tar.gz

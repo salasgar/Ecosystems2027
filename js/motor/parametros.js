@@ -17,6 +17,7 @@ export const GRUPOS = [
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
+  { clave: 'carrona', nombre: 'Carroña (experimento 28)' },
   { clave: 'siembra', nombre: 'Población inicial' },
   { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
 ];
@@ -218,6 +219,19 @@ export const DEFINICIONES = [
     opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
 
+  // --- Carroña (experimento 28). Con «No», nada de este grupo interviene.
+  { clave: 'carrona', grupo: 'carrona', nombre: 'Los muertos quedan en el tablero', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: su energía se pierde'], ['si', 'Sí: como carroña, que se puede comer']],
+    ayuda: 'Al morir alguien, la energía que nadie ha aprovechado queda en su casilla y se va descomponiendo. Quien se come a otro gana lo mismo que sin esta opción; lo que queda es lo que antes se perdía. Comer carroña es una cifra más del reparto de 100 unidades, junto al ataque, la fotosíntesis y la defensa. Solo funciona con ese reparto, y no con el cromosoma ni con la cadena trófica.' },
+  { clave: 'fraccionCarrona', grupo: 'carrona', nombre: 'Parte de la energía del muerto que queda', defecto: 1, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'De la que nadie ha aprovechado, más el cuerpo. Con 0 no queda nada, y la cifra de comer carroña no sirve para nada: es el control.' },
+  { clave: 'cuerpoCarrona', grupo: 'carrona', nombre: 'Energía del cuerpo', defecto: 0, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Lo que deja cualquier muerto además de su reserva, también el que muere de hambre. Hacer el cuerpo es parte del coste fijo de reproducirse: con un valor mayor que ese coste, la carroña crearía energía de la nada.' },
+  { clave: 'descomposicion', grupo: 'carrona', nombre: 'Descomposición por ciclo', defecto: 0.01, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Parte de la carroña de cada casilla que se pierde en cada ciclo. Con 0,01 queda la mitad a los 69 ciclos; con 0,1, a los 7.' },
+  { clave: 'exponenteCarronero', grupo: 'carrona', nombre: 'Exponente de la capacidad de comer carroña', defecto: 1, min: 0.1, max: 10, cambio: 'nada',
+    ayuda: 'En cada ciclo se prueba una casilla (la propia o una de las 8 vecinas) y se come la parte (G/100)^s de su carroña, con G la cifra de cada uno y s este valor. Con 1, el doble de G da el doble, como la fotosíntesis con la luz. Con más de 1, un poco de G casi no sirve y mucha sirve de verdad: compensa especializarse.' },
+
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Fracción del tablero.' },
@@ -359,6 +373,8 @@ export function validar(entrada = {}) {
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
   }
+  // Carroña (experimento 28): comerla es una cifra del reparto, y solo hay una capa de organismos.
+  if (p.capacidades === 'no' || p.cromosoma === 'si' || p.cadenaTrofica === 'si') p.carrona = 'no';
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
   if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;

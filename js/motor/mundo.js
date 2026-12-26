@@ -6,6 +6,7 @@ import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
+import { prepararCarrona, ponerCarrona, fallosDeCarrona } from './carrona.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
@@ -139,6 +140,10 @@ export function contabilidadVacia() {
     gastoCromosoma: 0,     // la parte del gasto fijo que cuestan las letras del cromosoma (costeLetra)
     gastoToxicos: 0,       // la parte del gasto fijo que se debe a los tóxicos
     ingresoNutrientes: 0,  // la parte del ingreso que viene de los nutrientes
+    // Experimento 28 (carroña): generada = comida + descompuesta + la que queda en el tablero.
+    carronaGenerada: 0,
+    ingresoCarrona: 0,     // la que se comen (energía ganada)
+    carronaDescompuesta: 0,
     // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
     gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
     quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
@@ -209,6 +214,13 @@ export function crearMundo(parametros, semilla = 1) {
     campoNutriente2: null,
     absorcion1: null,
     absorcion2: null,
+    // Carroña (experimento 28; ver carrona.js). Sin ella, null.
+    carrona: null,
+    carronero: null,
+    luzDe: null,
+    cazaDe: null,
+    carronaDe: null,
+    marcaCarrona: null,
     // Rutas metabólicas (experimento 17; ver rutas.js). Sin ellas, null.
     tablaRutas: null,
     rutasDe: null,
@@ -227,6 +239,7 @@ export function crearMundo(parametros, semilla = 1) {
     // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
     mundo.arranque.nacimientosAlReponer = 0;
   }
+  if (p.carrona === 'si') prepararCarrona(mundo);
   if (p.rutas === 'si') {
     prepararRutas(mundo);
     mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
@@ -349,7 +362,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.defensa2[i] = genes.defensa2 ?? 0;
   mundo.neutra[i] = genes.neutra ?? 0;
   mundo.fotosintesis[i] = Math.max(0, TOTAL_CAPACIDADES - mundo.ataque[i] - mundo.defensa[i]
-    - mundo.ataque2[i] - mundo.defensa2[i] - mundo.neutra[i]);
+    - mundo.ataque2[i] - mundo.defensa2[i] - mundo.neutra[i] - (mundo.carrona !== null ? genes.carronero ?? 0 : 0));
   mundo.preferenciaAtaque1[i] = genes.preferenciaAtaque1 ?? mundo.p.probAtaque1;
   mundo.parentesco[i] = (genes.parentesco ?? 0) >>> 0;
   mundo.umbralParentesco[i] = genes.umbralParentesco ?? 0;
@@ -377,6 +390,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   // Con cromosoma, las cifras del reparto se leen de él: el de `genes.cromosoma` o,
   // sin él, uno al azar (es lo último que se sortea).
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
+  if (mundo.carrona !== null) ponerCarrona(mundo, i, genes);
   // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
   if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
   derivar(mundo, i);
@@ -841,7 +855,7 @@ export function comprobarInvariantes(mundo) {
       const d2 = mundo.defensa2[i];
       const ne = mundo.neutra[i];
       if (a < 0 || fo < 0 || d < 0 || a2 < 0 || d2 < 0 || ne < 0) fallos.push(`organismo ${i}: capacidad negativa (${a}, ${fo}, ${d}, ${a2}, ${d2}, ${ne})`);
-      const suma = a + fo + d + a2 + d2 + ne;
+      const suma = a + fo + d + a2 + d2 + ne + (mundo.carronero !== null ? mundo.carronero[i] : 0);
       if (Math.abs(suma - TOTAL_CAPACIDADES) > 1e-9) fallos.push(`organismo ${i}: sus capacidades suman ${suma}`);
       if (mundo.p.tiposAtaque !== 'dos' && (a2 !== 0 || d2 !== 0)) fallos.push(`organismo ${i}: tiene ataque 2 o defensa 2 con un solo tipo de ataque`);
       if (mundo.p.caracteristicaNeutra !== 'si' && ne !== 0) fallos.push(`organismo ${i}: tiene característica sin efecto y no está activada`);
@@ -867,6 +881,7 @@ export function comprobarInvariantes(mundo) {
     }
     if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
+  if (mundo.carrona !== null) fallos.push(...fallosDeCarrona(mundo));
   return fallos;
 }
 
@@ -996,6 +1011,10 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.
     ...(mundo.sinResistencia1 !== null ? { resistencia1: Math.round((1 - mundo.sinResistencia1[i]) * 14), resistencia2: Math.round((1 - mundo.sinResistencia2[i]) * 14) } : {}),
     ...(mundo.absorcion1 !== null ? { absorcion1: Math.round(mundo.absorcion1[i] * 14), absorcion2: Math.round(mundo.absorcion2[i] * 14) } : {}),
+    ...(mundo.carrona !== null ? {
+      carronero: mundo.carronero[i], luzDe: mundo.luzDe[i], cazaDe: mundo.cazaDe[i], carronaDe: mundo.carronaDe[i],
+      carrona: mundo.carrona[mundo.celda[i]],
+    } : {}),
     ...(mundo.rutasDe !== null ? {
       rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
       sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),
