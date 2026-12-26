@@ -34,7 +34,7 @@ for (const carpeta of process.argv.slice(2)) {
   console.log(`== ${basename(carpeta)} · semilla ${J.semilla}: plantas topadas, máximo ${pct(topadas.max)}${topadas.anio ? ` (año ${a(topadas.anio)})` : ''}`);
   console.log(cinco === null ? `   no hay escape logrado (escapadas, máximo ${pct(mejor.total)})` : `   ESCAPE en el año ${a(cinco)}; máximo ${pct(mejor.total)} de la población en el año ${a(mejor.anio)}: ${CAMINOS.map((k, i) => `${k} ${pct(mejor.reales[i])}`).join(', ')}`);
   for (const x of [...seg.aperturas].filter((y) => y.maxReal >= 0.01).sort((y, z) => z.maxReal - y.maxReal).slice(0, 5)) {
-    console.log(`   ${x.camino}: año ${a((J.muestras[x.t].dia) / p.diasPorAnio)}, mueve ${x.mueve}, fotosíntesis-defensa ${x.de.join('-')} (techo ${a(x.ref)}) → ${x.a.join('-')} (${a(x.techo)}); llega al ${pct(x.maxReal)}`);
+    console.log(`   ${x.camino}: año ${a((J.muestras[x.t].dia) / p.diasPorAnio)}, mueve ${x.mueve}, fotosíntesis-defensa ${x.de.join('-')} (techo ${a(x.ref)}) → ${x.a.join('-')} (${a(x.techo)}); llega al ${pct(x.maxReal)}; ataque ${a(x.ataqueTopada)} de topada y ${a(x.ataqueAbrir)} al abrir`);
   }
   const n = porCamino(seg.aperturas, 'maxReal');
   console.log(`   aperturas, nacen / 0,1 % / 1 % / 5 %: ${CAMINOS.map((k) => `${k} ${n[k].join('/')}`).join(' · ')}`);

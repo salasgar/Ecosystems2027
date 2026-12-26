@@ -3,13 +3,20 @@
 // cambien los criterios.
 //
 //   node herramientas/puerta-trasera-analisis.mjs --entrada carpeta [--csv mundos.csv]
+//
+// Mientras la tanda no esté completa (ver `faltaPara`) no dice nada de lo que ha salido, y acaba con código 3.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CAMINOS } from './puerta-trasera-medida.mjs';
 import { leerArgumentos, numeroCsv } from './argumentos.mjs';
 
-export const ALFA = 0.05, MINIMO_MUNDOS = 12, ANECDOTA = 0.10, IGUAL = 0.10, PREVIAS_MAX = 0.01;
+export const ALFA = 0.05, MINIMO_MUNDOS = 12, PREVIAS_MAX = 0.01;
+export const OBJETIVO = 25, SEMILLAS = [1001, 1080]; // mundos que valen a los que se quiere llegar, o todas estas semillas
+export const EXISTE = 0.10;       // C1: proporción de mundos con escape por la caza
+export const LIMITE_NEGATIVO = 0.25; // los veredictos negativos piden que el límite superior del IC del 95 % quede por debajo
+export const HACE_FALTA = 1 / 3;  // «hace falta»: el límite superior de los que escapan con la puerta tapiada queda por debajo
+export const SIN_COMER = 0.05;    // dieta por debajo de la cual se dice que un linaje no comía
 
 /** Probabilidad de sacar `k` o más caras en `n` tiradas de una moneda equilibrada. */
 export function colaBinomial(k, n) {
@@ -22,6 +29,21 @@ export function wilson(k, n) {
   if (n === 0) return [0, 1];
   const z = 1.96, q = k / n, d = 1 + (z * z) / n, m = (q + (z * z) / (2 * n)) / d, a = (z * Math.sqrt((q * (1 - q)) / n + (z * z) / (4 * n * n))) / d;
   return [Math.max(0, m - a), Math.min(1, m + a)];
+}
+
+/** Intervalo del 95 % (Agresti y Min) para la diferencia de dos proporciones emparejadas: `si` y `no`, los cambios en cada sentido. */
+export function diferenciaPareada(si, no, n) {
+  const a = si + 0.5, b = no + 0.5, N = n + 2, d = (a - b) / N, e = (1.96 * Math.sqrt(a + b - ((a - b) ** 2) / N)) / N;
+  return [d - e, d + e];
+}
+/** Qué falta para poder analizar, o null. `R`: { semilla: { empezada, raiz, caza, tapiada… } }. */
+export function faltaPara(R) {
+  const s = Object.keys(R).map(Number), vale = (x) => x.raiz && x.raiz.bifurca !== null && x.raiz.abiertasAntes < PREVIAS_MAX;
+  const sinRaiz = s.filter((k) => !R[k].raiz).length, sinBrazos = s.filter((k) => vale(R[k]) && !(R[k].caza && R[k].tapiada)).length;
+  const buenos = s.filter((k) => vale(R[k])).length, todas = s.length >= SEMILLAS[1] - SEMILLAS[0] + 1;
+  if (sinRaiz || sinBrazos) return `semillas empezadas sin acabar: ${sinRaiz + sinBrazos}`;
+  if (buenos < OBJETIVO && !todas) return `${buenos} mundos topados de ${OBJETIVO}, y quedan semillas`;
+  return null;
 }
 
 /** Camino de un escape logrado: el que tiene más de la mitad de las escapadas en su máximo; si ninguno, `mixto`. */
@@ -39,14 +61,16 @@ export function veredicto(mundos) {
   const escapan = mundos.filter((m) => m.caza.escapa), via = escapan.filter((m) => caminoDelMundo(m.caza) === 'caza').length;
   const par = (b) => { const w = mundos.filter((m) => m[b]), si = w.filter((m) => m.caza.escapa && !m[b].escapa).length, no = w.filter((m) => !m.caza.escapa && m[b].escapa).length; return { n: w.length, si, no, p: colaBinomial(si, si + no), diferencia: (si - no) / w.length }; };
   const tapiada = par('tapiada'), sinataque = par('sinataque');
-  const c1 = porCaza / n > ANECDOTA, c2 = escapan.length > 0 && colaBinomial(via, escapan.length) <= ALFA, c3 = tapiada.p <= ALFA, c4 = sinataque.p <= ALFA;
+  const c1 = porCaza / n > EXISTE, c2 = escapan.length > 0 && colaBinomial(via, escapan.length) <= ALFA, c3 = tapiada.p <= ALFA, c4 = sinataque.p <= ALFA;
+  const escapanTapiada = c((m) => m.tapiada.escapa), ic = diferenciaPareada(tapiada.si, tapiada.no, n);
+  const haceFalta = c3 && wilson(escapanTapiada, n)[1] < HACE_FALTA;
   let v;
   if (n < MINIMO_MUNDOS) v = 'NO CONCLUYENTE (pocos mundos)';
-  else if (!c1) v = 'NO SE CONFIRMA: anécdota';
-  else if (c3) v = c2 ? 'SE CONFIRMA, y es el camino habitual' : 'SE CONFIRMA, pero no como camino único ni claramente mayoritario';
-  else if (tapiada.diferencia <= IGUAL) v = 'NO SE CONFIRMA: es un camino real, pero no hace falta';
+  else if (wilson(porCaza, n)[1] < LIMITE_NEGATIVO) v = 'NO SE CONFIRMA: anécdota';
+  else if (c1 && c3) v = `SE CONFIRMA: con la puerta abierta se escapa más en 10 años; ${c2 ? 'es el camino habitual' : 'no se ha demostrado que sea el camino habitual'}${haceFalta ? ', y hace falta' : ''}`;
+  else if (c1 && ic[1] < LIMITE_NEGATIVO) v = 'NO SE CONFIRMA: es un camino real, pero tapiarlo apenas cambia cuántos escapan';
   else v = 'NO CONCLUYENTE';
-  return { n, porCaza, escapan: escapan.length, via, pVia: colaBinomial(via, escapan.length), tapiada, sinataque, c1, c2, c3, c4, veredicto: v };
+  return { n, porCaza, escapan: escapan.length, via, pVia: colaBinomial(via, escapan.length), tapiada, sinataque, escapanTapiada, ic, haceFalta, c1, c2, c3, c4, veredicto: v };
 }
 
 const pct = (x, d = 0) => `${(100 * x).toFixed(d).replace('.', ',')} %`;
@@ -61,12 +85,14 @@ if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera-analisis.mjs') 
   const con = semillas.filter((s) => R[s].raiz?.bifurca != null);
   const previas = con.filter((s) => R[s].raiz.abiertasAntes >= PREVIAS_MAX);
   const enteros = con.filter((s) => !previas.includes(s) && ['caza', 'tapiada'].every((b) => R[s][b]));
+  const falta = faltaPara(R);
+  if (falta) { console.log(`TANDA INCOMPLETA: ${falta}. No se analiza hasta que acabe.`); process.exit(3); }
   const mundos = enteros.map((s) => R[s]), L = [];
   L.push(`Semillas simuladas: ${semillas.length} (${semillas[0]} a ${semillas.at(-1)}). Llegan a tener la mitad de la población topada: ${con.length}. Descartadas por tener ya abiertas al bifurcar: ${previas.length}${previas.length ? ` (${previas.join(', ')})` : ''}. Con los brazos «caza» y «tapiada» acabados: ${enteros.length}; de ellos, con el brazo sin ataque, ${enteros.filter((s) => R[s].sinataque).length}.`, '');
   const v = veredicto(mundos);
-  L.push(`VEREDICTO: ${v.veredicto}`, '');
   const ic = (k, n) => `${k} de ${n} (${pct(k / n)}; IC 95 %: ${wilson(k, n).map((x) => pct(x)).join(' a ')})`;
-  L.push(`C1. Mundos en que las escapadas por la caza llegan al 5 %: ${ic(v.porCaza, v.n)} → ${v.c1 ? 'no es una anécdota' : 'anécdota'}`);
+  L.push(`VEREDICTO: ${v.veredicto}`, `Con la puerta tapiada escapan ${ic(v.escapanTapiada, v.n)}; con ella abierta, ${ic(v.escapan, v.n)}. Diferencia: ${pct(v.tapiada.diferencia)} (IC 95 %: ${v.ic.map((x) => pct(x)).join(' a ')}).`, '');
+  L.push(`C1. Mundos en que las escapadas por la caza llegan al 5 %: ${ic(v.porCaza, v.n)} → ${v.c1 ? 'cumplido' : 'no cumplido'}`);
   L.push(`C2. De los mundos que escapan, por la caza: ${ic(v.via, v.escapan)}; p = ${num(v.pVia)} → ${v.c2 ? 'cumplido' : 'no cumplido'}`);
   for (const [c, b, t] of [['C3', 'tapiada', 'puerta tapiada'], ['C4', 'sinataque', 'sin ataque']]) L.push(`${c}. En ${v[b].n} mundos, escapan con caza y no con ${t}: ${v[b].si}; al revés: ${v[b].no}; p = ${num(v[b].p)} → ${v[c.toLowerCase()] ? 'cumplido' : 'no cumplido'}`);
   L.push('', 'Brazo      | escapan | por caza / débil / sin defensa / directo / mixto | años hasta el escape, mediana | abiertas (5 % o más) | defensa media al final | comidos, parte de las muertes | muertos por tapiar, mediana');
@@ -74,6 +100,17 @@ if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera-analisis.mjs') 
     const w = mundos.map((m) => m[b]).filter(Boolean), cu = (k) => w.filter((x) => caminoDelMundo(x) === k).length;
     const comidos = (x) => x.serie.reduce((s, f) => s + f.comidos, 0) / x.serie.reduce((s, f) => s + f.muertes, 0);
     L.push(`${b.padEnd(10)} | ${w.filter((x) => x.escapa).length} de ${w.length} | ${[...CAMINOS, 'mixto'].map(cu).join(' / ')} | ${num(mediana(w.map((x) => x.aniosHastaEscape ?? NaN)), 1)} | ${w.filter((x) => x.abiertas.max >= 0.05).length} | ${num(mediana(w.map((x) => x.serie.at(-1)?.defensa)), 1)} | ${pct(mediana(w.map(comidos)), 1)} | ${mediana(w.map((x) => x.matados))}`);
+  }
+  // Lo que no decide, pero hay que mirar.
+  const libresAntes = (m) => m.raiz.serie.at(-1).libres, sub = mundos.filter((m) => libresAntes(m) < 0.1);
+  if (sub.length) { const w = veredicto(sub); L.push('', `Solo mundos con menos del 10 % de plantas sin tope al bifurcar (${w.n}): por la caza, ${ic(w.porCaza, w.n)}; escapan con caza y no tapiada ${w.tapiada.si}, al revés ${w.tapiada.no}, p = ${num(w.tapiada.p)}.`); }
+  const bajo = (b, k) => mundos.filter((m) => m[b].logroTechoBajo[k] !== null).length;
+  L.push(`Solo escapadas que partían de un techo de 5 o menos, mundos en que llegan al 5 %: con caza, por la caza ${bajo('caza', 'caza')} y directo ${bajo('caza', 'directo')}; tapiada, directo ${bajo('tapiada', 'directo')}.`);
+  L.push(`Muertos por tapiar, en total: ${mundos.reduce((s, m) => s + m.tapiada.matados, 0)}; de ellos, del camino débil: ${mundos.reduce((s, m) => s + m.tapiada.matadosDebil, 0)}.`);
+  L.push('', 'Ataque y dieta (parte de su gasto que cubrió el linaje con presas en los últimos cien días) de las aperturas que llegaron al 0,5 % de la población, brazo «caza», ponderado por lo que llegó a ser cada una:');
+  for (const k of CAMINOS) {
+    const a = mundos.flatMap((m) => m.caza.aperturasMayores.filter((x) => x.camino === k)), t = a.reduce((s, x) => s + x.max, 0), md = (q) => num(a.reduce((s, x) => s + x.max * x[q], 0) / t, 2);
+    if (a.length) L.push(`${k.padEnd(10)} | ${a.length} aperturas · ataque ${md('ataqueTopada')} de topada, ${md('ataqueAbrir')} al abrir · dieta ${md('dietaTopada')} de topada, ${md('dietaAbrir')} al abrir · abren sin comer (dieta menor del 5 %): ${pct(a.filter((x) => x.dietaAbrir < SIN_COMER).reduce((s, x) => s + x.max, 0) / t)}`);
   }
   // Tasas de aparición y de éxito, por camino.
   L.push('', 'Aperturas independientes por camino, sumando mundos: nacen / llegan al 0,1 % / 1 % / 5 % de la población (escapadas)');

@@ -16,6 +16,8 @@
 //                10 días son 20 días o más, y la reserva llena dura 16,5: tuvo que comer); `debil`: pasó por no ser
 //                planta, pero menos tiempo o con el gen; `sinDefensa`: siempre planta, y perdió el gen de la
 //                defensa por el camino; `directo`: siempre planta y con los dos genes.
+// Además, sin que decida el camino, se apunta el ataque y la «dieta»: qué parte de lo que cuesta seguir vivo ha cubierto
+// el linaje con presas en los últimos cien días, más o menos. Una planta puede comer y seguir siendo planta.
 // Solo mira: no gasta azar ni cambia el mundo.
 
 import { nivelDe, posicionDe, tablaDeCodigo, nivelViable, LETRAS, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
@@ -23,9 +25,11 @@ import { nivelDe, posicionDe, tablaDeCodigo, nivelViable, LETRAS, CIFRA_POR_NIVE
 export const TOPE = 7;
 export const MARGEN = 1;
 export const SIN_LUZ_MIN = 3;
+export const REF_BAJA = 5;   // techo de partida claramente bajo: esas escapadas se cuentan también aparte
+const OLVIDO = 0.9;          // lo comido en cada muestra pesa 0,9 de lo que pesa lo de la siguiente
 export const CAMINOS = ['caza', 'debil', 'sinDefensa', 'directo'];
-const CAMPOS = { ref: Float32Array, ev: Int32Array, mu: Int32Array, nl: Int32Array, sg: Int32Array, sgm: Int32Array, sd: Uint8Array, cz: Uint8Array, pF: Int32Array, pD: Int32Array };
-const VACIO = { ref: -1, ev: -1, mu: -1, nl: 0, sg: 0, sgm: 0, sd: 0, cz: 0, pF: -1, pD: -1 };
+const CAMPOS = { ref: Float32Array, ev: Int32Array, mu: Int32Array, nl: Int32Array, sg: Int32Array, sgm: Int32Array, sd: Uint8Array, cz: Uint8Array, pF: Int32Array, pD: Int32Array, co: Float32Array, aT: Float32Array, dT: Float32Array };
+const VACIO = { ref: -1, ev: -1, mu: -1, nl: 0, sg: 0, sgm: 0, sd: 0, cz: 0, pF: -1, pD: -1, co: 0, aT: 0, dT: 0 };
 
 /** Defensa máxima que puede tener una planta con el gen de la fotosíntesis en `posF` y el de la defensa en `posD`. */
 export function techoDeDefensa(posF, posD, L, tabla, viable) {
@@ -58,6 +62,7 @@ export function crearSeguidor(p, estado = null, sinLuzMin = SIN_LUZ_MIN) {
   const L = p.longitudCromosoma, tabla = tablaDeCodigo(p.semillaCodigo), viable = nivelViable(p, p.capacidadInicialMax);
   const techos = new Map();
   const techo = (a, b) => { const k = a * L + b; let x = techos.get(k); if (x === undefined) techos.set(k, x = techoDeDefensa(a, b, L, tabla, viable)); return x; };
+  const gastoMuestra = 10 * p.ciclosPorDia * (p.mantenimiento + p.costeCapacidad * p.capacidadInicialMax);
   let s = estado?.s ?? null;
   const aperturas = estado?.aperturas ?? []; // { t, camino, mueve, de, a, ref, techo, sinGen, cazadora, previa, max, maxReal }
   const mudanzas = estado?.mudanzas ?? [];   // cambios de sitio de cualquier planta: { t, camino, mueve, topada, max }
@@ -66,20 +71,24 @@ export function crearSeguidor(p, estado = null, sinLuzMin = SIN_LUZ_MIN) {
 
   /**
    * Una muestra. `padre[i]`: número que tenía en la muestra anterior el antepasado del organismo `i` (−1: no hay).
+   * `foto.comido[i]`, si está: energía que ha sacado de presas ese linaje desde la muestra anterior.
    * Devuelve la cuenta de la muestra; `nuevas` son los organismos que abren en ella por la caza (`caza` o `debil`).
    */
   function muestra(t, foto, padre) {
     const { N, crom } = foto;
     const e = {};
     for (const c in CAMPOS) e[c] = new CAMPOS[c](N).fill(VACIO[c]);
-    const c = { N, topadas: 0, libres: 0, sinDefensa: 0, cazadoras: 0, nada: 0, previas: 0, abiertas: {}, reales: {}, defensaPlantas: 0, plantas: 0, conAtaque: 0, nuevas: [] };
-    for (const k of CAMINOS) { c.abiertas[k] = 0; c.reales[k] = 0; }
+    const c = { N, topadas: 0, libres: 0, sinDefensa: 0, cazadoras: 0, nada: 0, previas: 0, abiertas: {}, reales: {}, defensaPlantas: 0, plantas: 0, conAtaque: 0, nuevas: [], nuevasDebil: 0, reales5: {}, perfil: {} };
+    const apunta = (k, A, dieta) => { const v = (c.perfil[k] ??= [0, 0, 0, 0]); v[0]++; v[1] += A; if (A > 0) v[2]++; v[3] += dieta; }; // cuántas, suma del ataque, con ataque, suma de la dieta
+    for (const k of CAMINOS) { c.abiertas[k] = 0; c.reales[k] = 0; c.reales5[k] = 0; }
     const clavesA = new Map(), clavesM = new Map(), nA = new Map(), nR = new Map(), nM = new Map();
     for (let i = 0; i < N; i++) {
       const F = foto.F[i] / foto.porNivel, A = foto.A[i] / foto.porNivel, D = foto.D[i] / foto.porNivel;
       const a = s === null ? -1 : padre[i];
       if (a >= 0) for (const k in CAMPOS) e[k][i] = s[k][a];
       if (A > 0) c.conAtaque++;
+      e.co[i] = OLVIDO * e.co[i] + (foto.comido ? foto.comido[i] : 0);
+      const dieta = ((1 - OLVIDO) * e.co[i]) / gastoMuestra;
       if (!(F > viable + 1e-9)) {
         e.nl[i]++;
         if (F === 0) { e.sg[i]++; if (e.sg[i] > e.sgm[i]) e.sgm[i] = e.sg[i]; } else e.sg[i] = 0;
@@ -107,17 +116,17 @@ export function crearSeguidor(p, estado = null, sinLuzMin = SIN_LUZ_MIN) {
         let k = clavesA.get(clave);
         if (k === undefined) {
           clavesA.set(clave, k = aperturas.length);
-          aperturas.push({ t, camino: caminoDe(e, i), mueve: (f !== e.pF[i] ? 'F' : '') + (d !== e.pD[i] ? 'D' : ''), de: [e.pF[i], e.pD[i]], a: [f, d], ref: +e.ref[i].toFixed(3), techo: T, sinGen: e.sgm[i], cazadora: e.cz[i], previa: false, max: 0, maxReal: 0 });
+          aperturas.push({ t, camino: caminoDe(e, i), mueve: (f !== e.pF[i] ? 'F' : '') + (d !== e.pD[i] ? 'D' : ''), de: [e.pF[i], e.pD[i]], a: [f, d], ref: +e.ref[i].toFixed(3), techo: T, sinGen: e.sgm[i], cazadora: e.cz[i], ataqueTopada: +e.aT[i].toFixed(2), ataqueAbrir: +A.toFixed(2), dietaTopada: +e.dT[i].toFixed(3), dietaAbrir: +dieta.toFixed(3), previa: false, max: 0, maxReal: 0 });
         }
         e.ev[i] = k;
-        if (aperturas[k].camino === 'caza' || aperturas[k].camino === 'debil') c.nuevas.push(i);
+        if (aperturas[k].camino === 'caza' || aperturas[k].camino === 'debil') { c.nuevas.push(i); if (aperturas[k].camino === 'debil') c.nuevasDebil++; }
       }
       e.pF[i] = f; e.pD[i] = d; e.nl[i] = 0; e.sg[i] = 0; e.sgm[i] = 0; e.sd[i] = 0; e.cz[i] = 0;
-      if (T < TOPE) { c.topadas++; expuesto.topadas++; } else if (e.ev[i] < 0) c.libres++;
+      if (T < TOPE) { c.topadas++; expuesto.topadas++; e.aT[i] = A; e.dT[i] = dieta; apunta('topadas', A, dieta); } else if (e.ev[i] < 0) c.libres++;
       if (e.mu[i] >= 0) nM.set(e.mu[i], (nM.get(e.mu[i]) ?? 0) + 1);
       if (e.ev[i] >= 0) {
         const x = aperturas[e.ev[i]], real = D >= e.ref[i] + MARGEN - 1e-6;
-        if (x.previa) c.previas++; else { c.abiertas[x.camino]++; if (real) c.reales[x.camino]++; }
+        if (x.previa) c.previas++; else { c.abiertas[x.camino]++; if (real) { c.reales[x.camino]++; if (e.ref[i] <= REF_BAJA) c.reales5[x.camino]++; apunta(x.camino, A, dieta); } }
         nA.set(e.ev[i], (nA.get(e.ev[i]) ?? 0) + 1);
         if (real) nR.set(e.ev[i], (nR.get(e.ev[i]) ?? 0) + 1);
       }

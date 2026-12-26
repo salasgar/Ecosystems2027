@@ -9,10 +9,12 @@
 // Hasta que alguien abre viniendo de la caza, `tapiada` es `caza` número a número: no se repite, se copia y sigue desde ahí.
 //
 //   node herramientas/puerta-trasera.mjs --parametros archivo.json --semillas 101,102 --salida carpeta
-//        [--estados carpeta] [--hilos 6] [--anioMax 12] [--horizonte 10] [--minutosSemillas 0]
-//        [--sinAtaqueHasta 1e9] [clave=valor ...]
+//        [--estados carpeta] [--hilos 6] [--anioMax 12] [--horizonte 10] [--objetivo 0]
+//        [--minutosTareas 0] [--sinAtaqueHasta 1e9] [clave=valor ...]
 //
-// --minutosSemillas M: pasados M minutos no empieza semillas nuevas (0: sin límite); acaba los brazos pendientes.
+// --objetivo K: con K mundos bifurcados que valgan, no empieza semillas nuevas; acaba las empezadas (0: todas).
+// --minutosTareas M: pasados M minutos no empieza nada más (0: sin límite). Para seguir, se repite la orden.
+// El brazo sin ataque va al final. El seguimiento no dice qué sale en cada mundo, para no decidir nada mirándolo.
 // Es reanudable: lo que ya está en la carpeta de salida (sNNN-raiz.json, sNNN-BRAZO.json) no se repite.
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -37,11 +39,21 @@ const suma = (o) => CAMINOS.reduce((s, k) => s + o[k], 0);
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
 
 /** Avanza `mundo` una muestra y la mide. */
+// El rastro lleva dos anotaciones, que las crías heredan: el número en la muestra anterior y lo comido desde entonces.
+function rastrear(mundo) {
+  mundo.rastroLargo = 2;
+  mundo.rastro = new Int32Array(2 * mundo.capacidad).fill(-1);
+  ponerACero(mundo);
+  mundo.alMorir = (j, t, a, b, comido, i, gana) => { if (comido === true) mundo.rastro[2 * i + 1] += Math.round(gana); };
+}
+function ponerACero(mundo) { for (let i = 0; i < mundo.N; i++) { mundo.rastro[2 * i] = i; mundo.rastro[2 * i + 1] = 0; } }
 function paso(mundo, seg, dia) {
   const p = mundo.p;
   avanzar(mundo, MUESTRA * p.ciclosPorDia);
-  const c = seg.muestra(dia, fotoDeMundo(mundo), mundo.rastro);
-  for (let i = 0; i < mundo.N; i++) mundo.rastro[i] = i;
+  const N = mundo.N, padre = new Int32Array(N), comido = new Int32Array(N);
+  for (let i = 0; i < N; i++) { padre[i] = mundo.rastro[2 * i]; comido[i] = padre[i] < 0 ? 0 : mundo.rastro[2 * i + 1]; }
+  const c = seg.muestra(dia, { ...fotoDeMundo(mundo), comido }, padre);
+  ponerACero(mundo);
   return c;
 }
 function fila(dia, c, mundo, antes, matados) {
@@ -49,7 +61,8 @@ function fila(dia, c, mundo, antes, matados) {
   const muertes = d('muertesDepredacion') + d('muertesAzar') + d('muertesInanicion');
   const f = { dia, N: c.N, topadas: r4(c.topadas / c.N), libres: r4(c.libres / c.N), sinDefensa: r4(c.sinDefensa / c.N), cazadoras: r4(c.cazadoras / c.N), previas: r4(c.previas / c.N),
     abiertas: CAMINOS.map((k) => r4(c.abiertas[k] / c.N)), reales: CAMINOS.map((k) => r4(c.reales[k] / c.N)), defensa: r4(c.defensaPlantas / Math.max(1, c.plantas)), conAtaque: r4(c.conAtaque / c.N),
-    comidos: d('muertesDepredacion'), muertes, presas: Math.round(d('ingresoPresas')), luz: Math.round(d('ingreso')), matados };
+    comidos: d('muertesDepredacion'), muertes, presas: Math.round(d('ingresoPresas')), luz: Math.round(d('ingreso')), matados,
+    perfil: Object.fromEntries(Object.entries(c.perfil).map(([k, v]) => [k, [v[0], r4(v[1] / v[0]), r4(v[2] / v[0]), r4(v[3] / v[0])]])) }; // cuántas, ataque medio, parte con ataque, dieta media
   for (const k of ['muertesDepredacion', 'muertesAzar', 'muertesInanicion', 'ingresoPresas', 'ingreso']) antes[k] = q[k];
   return f;
 }
@@ -64,11 +77,9 @@ const eventos = (seg) => ({
 function raiz({ parametros, semilla, anioMax, estados }) {
   const mundo = crearMundo(parametros, semilla);
   sembrar(mundo);
-  mundo.rastroLargo = 1;
-  mundo.rastro = new Int32Array(mundo.capacidad).fill(-1);
   const p = mundo.p, seg = crearSeguidor(p), serie = [], antes = {};
-  seg.muestra(0, fotoDeMundo(mundo), mundo.rastro);
-  for (let i = 0; i < mundo.N; i++) mundo.rastro[i] = i;
+  seg.muestra(0, fotoDeMundo(mundo), null);
+  rastrear(mundo);
   let bifurca = null, maxTopadas = 0, n = 0;
   for (let dia = MUESTRA; dia <= anioMax * p.diasPorAnio && mundo.N > 0; dia += MUESTRA) {
     const c = paso(mundo, seg, dia);
@@ -95,13 +106,11 @@ function brazo({ semilla, nombre, horizonte, estados }) {
   const e = leerEstado(sigue ? primera : join(estados, `s${semilla}.eco`));
   const mundo = mundoDeEstado(e.mundo), p = mundo.p;
   if (nombre === 'sinataque') p.frecuenciaAtaque = 0; // se lee en cada tramo: no hay nada que recalcular
-  mundo.rastroLargo = 1;
-  mundo.rastro = new Int32Array(mundo.capacidad).fill(-1);
-  for (let i = 0; i < mundo.N; i++) mundo.rastro[i] = i;
+  rastrear(mundo);
   const seg = crearSeguidor(p, e.seg), fin = e.dia + horizonte * p.diasPorAnio;
   // La cuenta del brazo. logro: día en que las escapadas llegan al 5 %, en total y por cada camino.
-  const q = sigue ? e.cuenta : { antes: { ...mundo.cont }, serie: [], logro: {}, mejor: { total: 0, reales: null, dia: null }, abiertas: { max: 0, reparto: null }, matados: 0, para: null, n: 0, dia: e.dia };
-  if (sigue) q.matados += matar(mundo, e.nuevas);
+  const q = sigue ? e.cuenta : { antes: { ...mundo.cont }, serie: [], logro: {}, logro5: {}, mejor: { total: 0, reales: null, dia: null }, abiertas: { max: 0, reparto: null }, matados: 0, matadosDebil: 0, para: null, n: 0, dia: e.dia };
+  if (sigue) { q.matados += matar(mundo, e.nuevas); q.matadosDebil += e.nuevasDebil; }
   let guardada = false;
   for (let dia = q.dia + MUESTRA; dia <= fin && (q.para === null || dia <= q.para) && mundo.N > 0; dia += MUESTRA) {
     const c = paso(mundo, seg, dia);
@@ -110,32 +119,33 @@ function brazo({ semilla, nombre, horizonte, estados }) {
     if (total > q.mejor.total) q.mejor = { total: r4(total), reales: CAMINOS.map((k) => r4(c.reales[k] / c.N)), dia };
     if (ab > q.abiertas.max) q.abiertas = { max: r4(ab), reparto: CAMINOS.map((k) => r4(c.abiertas[k] / c.N)) };
     if (total >= EXITO && q.logro.total === undefined) { q.logro.total = dia; q.para = dia + ANIOS_TRAS_EXITO * p.diasPorAnio; }
-    for (const k of CAMINOS) if (c.reales[k] / c.N >= EXITO) q.logro[k] ??= dia;
+    for (const k of CAMINOS) { if (c.reales[k] / c.N >= EXITO) q.logro[k] ??= dia; if (c.reales5[k] / c.N >= EXITO) q.logro5[k] ??= dia; }
     if (++q.n % CADA === 0) q.serie.push(fila(dia, c, mundo, q.antes, q.matados));
     if (c.nuevas.length) {
-      if (nombre === 'tapiada') q.matados += matar(mundo, c.nuevas);
+      if (nombre === 'tapiada') { q.matados += matar(mundo, c.nuevas); q.matadosDebil += c.nuevasDebil; }
       else if (nombre === 'caza' && !guardada) {
-        writeFileSync(primera, Buffer.from(empaquetar({ mundo: estadoDeMundo(mundo), seg: seg.guardar(), dia: e.dia, cuenta: q, nuevas: Int32Array.from(c.nuevas) })));
+        writeFileSync(primera, Buffer.from(empaquetar({ mundo: estadoDeMundo(mundo), seg: seg.guardar(), dia: e.dia, cuenta: q, nuevas: Int32Array.from(c.nuevas), nuevasDebil: c.nuevasDebil })));
         guardada = true;
       }
     }
   }
   const anios = (d) => (d === undefined || d === null ? null : +((d - e.dia) / p.diasPorAnio).toFixed(2));
-  return { semilla, brazo: nombre, anioBifurca: e.dia / p.diasPorAnio, escapa: q.logro.total !== undefined, aniosHastaEscape: anios(q.logro.total), logroPorCamino: Object.fromEntries(CAMINOS.map((k) => [k, anios(q.logro[k])])),
-    mejor: { total: q.mejor.total, reales: q.mejor.reales, anios: anios(q.mejor.dia) }, abiertas: q.abiertas, matados: q.matados, N: mundo.N, hayPrimera: guardada, mudanzas: mudanzasDesde(seg, e.dia), ...eventos(seg), serie: q.serie };
+  return { semilla, brazo: nombre, anioBifurca: e.dia / p.diasPorAnio, escapa: q.logro.total !== undefined, aniosHastaEscape: anios(q.logro.total), logroPorCamino: Object.fromEntries(CAMINOS.map((k) => [k, anios(q.logro[k])])), logroTechoBajo: Object.fromEntries(CAMINOS.map((k) => [k, anios(q.logro5[k])])),
+    mejor: { total: q.mejor.total, reales: q.mejor.reales, anios: anios(q.mejor.dia) }, abiertas: q.abiertas, matados: q.matados, matadosDebil: q.matadosDebil, N: mundo.N, hayPrimera: guardada, mudanzas: mudanzasDesde(seg, e.dia), ...eventos(seg), serie: q.serie };
 }
 
 if (!isMainThread) {
   parentPort.on('message', (tarea) => { parentPort.postMessage({ tarea, r: (tarea.nombre ? brazo : raiz)({ ...workerData, ...tarea }) }); });
 } else if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera.mjs')) {
-  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), { semillas: [101], salida: null, estados: '/tmp/eco-cola/exp8pt', hilos: 6, anioMax: 12, horizonte: 10, minutosSemillas: 0, sinAtaqueHasta: 1e9 });
+  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), { semillas: [101], salida: null, estados: '/tmp/eco-cola/exp8pt', hilos: 6, anioMax: 12, horizonte: 10, objetivo: 0, minutosTareas: 0, sinAtaqueHasta: 1e9 });
   if (!o.salida) { console.error('Falta --salida carpeta'); process.exit(1); }
   mkdirSync(o.salida, { recursive: true }); mkdirSync(o.estados, { recursive: true });
   const t0 = Date.now(), min = () => ((Date.now() - t0) / 60000).toFixed(1);
   const ruta = (s, que) => join(o.salida, `s${s}-${que}.json`), estado = (s) => join(o.estados, `s${s}.eco`);
   const leer = (s, que) => JSON.parse(readFileSync(ruta(s, que), 'utf8'));
   const primera = (s) => join(o.estados, `s${s}-primera.eco`);
-  const brazos = [], semillas = [];
+  const brazos = [], semillas = [], ultimos = []; // `ultimos`: los brazos sin ataque
+  let buenos = 0; // mundos bifurcados que valen
   const hecho = (s, b) => existsSync(ruta(s, b));
   const faltan = (s) => BRAZOS.filter((b) => !hecho(s, b) && (b !== 'sinataque' || s <= o.sinAtaqueHasta));
   const guardar = (s, que, r) => { writeFileSync(`${ruta(s, que)}.tmp`, JSON.stringify(r)); renameSync(`${ruta(s, que)}.tmp`, ruta(s, que)); };
@@ -145,28 +155,41 @@ if (!isMainThread) {
       const c = leer(s, 'caza');
       if (!c.hayPrimera) guardar(s, 'tapiada', { ...c, brazo: 'tapiada', copiadaDeCaza: true });
     }
-    const lista = faltan(s).filter((b) => (b === 'tapiada' ? hecho(s, 'caza') : true)).map((b) => ({ semilla: s, nombre: b })).filter((t) => !pedidos.has(`${t.semilla}${t.nombre}`));
+    const lista = faltan(s).filter((b) => (b === 'tapiada' ? hecho(s, 'caza') : true)).map((b) => ({ semilla: s, nombre: b })).filter((t) => !pedidos.has(`${t.semilla}${t.nombre}`) && existsSync(t.nombre === 'tapiada' ? primera(s) : estado(s)));
     for (const t of lista) pedidos.add(`${t.semilla}${t.nombre}`);
-    if (delante) brazos.unshift(...lista); else brazos.push(...lista);
-    if (faltan(s).length === 0) { rmSync(estado(s), { force: true }); rmSync(primera(s), { force: true }); }
+    ultimos.push(...lista.filter((t) => t.nombre === 'sinataque'));
+    const antes = lista.filter((t) => t.nombre !== 'sinataque');
+    if (delante) brazos.unshift(...antes); else brazos.push(...antes);
+    if (hecho(s, 'tapiada')) rmSync(primera(s), { force: true });
+    if (faltan(s).length === 0) rmSync(estado(s), { force: true });
   };
-  const pedidos = new Set();
+  const pedidos = new Set(), empezadas = []; // `empezadas`: raíces que se quedaron a medias; se acaban siempre
+  const vale = (x) => x.bifurca !== null && x.abiertasAntes < 0.01;
   for (const s of o.semillas) {
-    if (!hecho(s, 'raiz')) { semillas.push(s); continue; }
-    if (leer(s, 'raiz').bifurca === null || faltan(s).length === 0) continue;
+    if (!hecho(s, 'raiz')) { (hecho(s, 'empezada') ? empezadas : semillas).push(s); continue; }
+    const x = leer(s, 'raiz');
+    if (vale(x)) buenos++;
+    if (!vale(x) || faltan(s).length === 0) continue;
     const c = hecho(s, 'caza') ? leer(s, 'caza') : null;
-    const sirve = faltan(s).every((b) => (b === 'tapiada' && c ? !c.hayPrimera || existsSync(primera(s)) : existsSync(estado(s))));
+    const sirve = faltan(s).filter((b) => b !== 'sinataque').every((b) => (b === 'tapiada' && c ? !c.hayPrimera || existsSync(primera(s)) : existsSync(estado(s))));
     if (sirve) { poner(s); continue; }
     for (const b of BRAZOS) rmSync(ruta(s, b), { force: true }); // sin los estados hay que rehacerla desde la raíz
-    semillas.push(s);
+    buenos--;
+    empezadas.push(s);
   }
-  const sinTiempo = () => o.minutosSemillas > 0 && Date.now() - t0 > o.minutosSemillas * 60000;
-  const siguiente = () => brazos.shift() ?? (sinTiempo() ? undefined : semillas.length ? { semilla: semillas.shift() } : undefined);
+  const sinTiempo = () => o.minutosTareas > 0 && Date.now() - t0 > o.minutosTareas * 60000;
+  const semillaNueva = () => {
+    const s = empezadas.shift() ?? (o.objetivo > 0 && buenos >= o.objetivo ? undefined : semillas.shift());
+    if (s === undefined) return undefined;
+    guardar(s, 'empezada', {});
+    return { semilla: s };
+  };
+  const siguiente = () => (sinTiempo() ? undefined : brazos.shift() ?? semillaNueva() ?? ultimos.shift());
   let enMarcha = 0;
   const libres = [];
   const repartir = () => {
     while (libres.length) { const t = siguiente(); if (!t) break; enMarcha++; libres.shift().postMessage(t); }
-    if (enMarcha === 0) { for (const w of trabajadores) w.terminate(); console.error(`fin a los ${min()} min · semillas sin empezar: ${semillas.length}`); }
+    if (enMarcha === 0) { for (const w of trabajadores) w.terminate(); console.error(`fin a los ${min()} min · mundos que valen: ${buenos} · pendientes: ${brazos.length + ultimos.length + empezadas.length} tareas; semillas sin empezar: ${semillas.length}`); }
   };
   const trabajadores = Array.from({ length: o.hilos }, () => {
     const w = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, anioMax: o.anioMax, horizonte: o.horizonte, estados: o.estados } });
@@ -176,9 +199,9 @@ if (!isMainThread) {
       guardar(tarea.semilla, que, r);
       if (que === 'raiz') {
         console.error(`${min()} min · s${tarea.semilla}: ${r.bifurca === null ? `sin bifurcar (topadas, máximo ${(100 * r.maxTopadas).toFixed(0)} %)` : `bifurca en el año ${r.anioBifurca.toFixed(1)}`}`);
-        if (r.bifurca !== null) poner(tarea.semilla);
+        if (vale(r)) { buenos++; poner(tarea.semilla); } else rmSync(estado(tarea.semilla), { force: true });
       } else {
-        console.error(`${min()} min · s${tarea.semilla} ${que}: ${r.escapa ? `escapa a los ${r.aniosHastaEscape} años` : 'no escapa'} · escapadas, máximo ${(100 * r.mejor.total).toFixed(1)} % (${CAMINOS.map((k, i) => `${k} ${(100 * (r.mejor.reales?.[i] ?? 0)).toFixed(1)}`).join(', ')})`);
+        console.error(`${min()} min · s${tarea.semilla} ${que}: acabado`);
         poner(tarea.semilla, true);
       }
       enMarcha--; libres.push(w); repartir();

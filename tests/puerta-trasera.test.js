@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { crearSeguidor, techoDeDefensa, porCamino, TOPE } from '../herramientas/puerta-trasera-medida.mjs';
-import { veredicto, colaBinomial, caminoDelMundo } from '../herramientas/puerta-trasera-analisis.mjs';
+import { veredicto, colaBinomial, caminoDelMundo, faltaPara, diferenciaPareada } from '../herramientas/puerta-trasera-analisis.mjs';
 import { nivelDe, tablaDeCodigo, nivelViable, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
 import { validar } from '../js/motor/parametros.js';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
@@ -156,11 +156,42 @@ test('puerta trasera: los criterios dan el veredicto escrito en la ficha', () =>
   const rep = (n, ...x) => Array.from({ length: n }, () => mundo(...x));
   assert.equal(caminoDelMundo(b('directo')), 'directo');
   assert.match(veredicto(rep(5, 'caza', null, null)).veredicto, /pocos mundos/);
-  assert.match(veredicto([...rep(8, 'caza', null, null), ...rep(6, null, null, null)]).veredicto, /^SE CONFIRMA, y es el camino habitual/);
-  assert.match(veredicto([...rep(8, 'caza', null, null), ...rep(5, 'directo', 'directo', null)]).veredicto, /^SE CONFIRMA, pero/);
-  assert.match(veredicto([...rep(1, 'caza', null, null), ...rep(13, 'directo', 'directo', null)]).veredicto, /anécdota/);
-  assert.match(veredicto([...rep(8, 'caza', 'directo', null), ...rep(6, null, null, null)]).veredicto, /no hace falta/);
+  assert.match(veredicto([...rep(8, 'caza', null, null), ...rep(6, null, null, null)]).veredicto, /^SE CONFIRMA.*; es el camino habitual, y hace falta$/);
+  assert.match(veredicto([...rep(8, 'caza', null, null), ...rep(5, 'directo', 'directo', null)]).veredicto, /^SE CONFIRMA.*no se ha demostrado que sea el camino habitual$/);
+  assert.match(veredicto([...rep(1, 'caza', null, null), ...rep(24, 'directo', 'directo', null)]).veredicto, /anécdota/);
+  // Con pocos mundos no se puede decir que es una anécdota.
+  assert.match(veredicto([...rep(1, 'caza', null, null), ...rep(14, 'directo', 'directo', null)]).veredicto, /^NO CONCLUYENTE$/);
+  assert.match(veredicto([...rep(8, 'caza', 'directo', null), ...rep(17, null, null, null)]).veredicto, /apenas cambia/);
+  const [a, z] = diferenciaPareada(4, 1, 25);
+  assert.ok(a < 0 && z > 0.28 && z < 0.29);
   assert.match(veredicto([...rep(3, 'caza', null, null), ...rep(11, null, null, null)]).veredicto, /^NO CONCLUYENTE$/);
   assert.equal(TOPE, 7);
   assert.deepEqual(porCamino([{ camino: 'caza', max: 0.2 }, { camino: 'caza', max: 0.0001 }], 'max').caza, [2, 1, 1, 1]);
+});
+
+test('puerta trasera: no se analiza hasta que toda semilla empezada esté acabada y se llegue al objetivo', () => {
+  const buena = { empezada: {}, raiz: { bifurca: 100, abiertasAntes: 0 }, caza: {}, tapiada: {} }, mala = { empezada: {}, raiz: { bifurca: null } };
+  const R = {};
+  for (let k = 0; k < 24; k++) R[1001 + k] = buena;
+  assert.match(faltaPara(R), /24 mundos/);
+  R[1025] = mala; R[1026] = buena;
+  assert.equal(faltaPara(R), null);
+  assert.match(faltaPara({ ...R, 1027: { empezada: {} } }), /sin acabar: 1/);
+  assert.match(faltaPara({ ...R, 1027: { ...buena, tapiada: undefined } }), /sin acabar: 1/);
+  const todas = {};
+  for (let k = 1001; k <= 1080; k++) todas[k] = mala;
+  assert.equal(faltaPara(todas), null);
+});
+
+test('puerta trasera: se apunta el ataque y lo que ha comido el linaje', () => {
+  const s = crearSeguidor(p);
+  s.muestra(0, foto([topada()]), [-1]);
+  s.muestra(1, { ...foto([topada()]), comido: [151] }, [0]);
+  const c = s.muestra(2, { ...foto([{ ...libre(), a: 4 }]), comido: [0] }, [0]);
+  const x = s.aperturas[0];
+  assert.equal(x.ataqueTopada, 0);
+  assert.equal(x.ataqueAbrir, 4);
+  assert.ok(x.dietaTopada > 0.045 && x.dietaTopada < 0.055 && x.dietaAbrir < x.dietaTopada);
+  assert.equal(c.perfil.directo[1], 4);
+  assert.equal(c.reales5.directo, 1);
 });

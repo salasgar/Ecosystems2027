@@ -9,9 +9,9 @@
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 0/0/0/0 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 0/0/0/0
 == r0223-s1 · semilla 1: plantas topadas, máximo 89,0 % (año 7,1)
    ESCAPE en el año 9,9; máximo 43,7 % de la población en el año 11,1: caza 43,7 %, debil 0,0 %, sinDefensa 0,0 %, directo 0,0 %
-   caza: año 9,1, mueve F, fotosíntesis-defensa 13-4 (techo 6,5) → 17-4 (10,3); llega al 34,0 %
-   caza: año 9,2, mueve F, fotosíntesis-defensa 13-4 (techo 6,5) → 17-4 (10,3); llega al 11,6 %
-   caza: año 9,0, mueve F, fotosíntesis-defensa 13-4 (techo 6,5) → 17-4 (10,3); llega al 3,0 %
+   caza: año 9,1, mueve F, fotosíntesis-defensa 13-4 (techo 6,5) → 17-4 (10,3); llega al 34,0 %; ataque 7,0 de topada y 1,0 al abrir
+   caza: año 9,2, mueve F, fotosíntesis-defensa 13-4 (techo 6,5) → 17-4 (10,3); llega al 11,6 %; ataque 7,0 de topada y 0,0 al abrir
+   caza: año 9,0, mueve F, fotosíntesis-defensa 13-4 (techo 6,5) → 17-4 (10,3); llega al 3,0 %; ataque 7,0 de topada y 0,0 al abrir
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 547/9/3/2 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 4/0/0/0
 == r0223-s2 · semilla 2: plantas topadas, máximo 0,1 % (año 6,3)
    no hay escape logrado (escapadas, máximo 0,0 %)
@@ -30,11 +30,11 @@
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 0/0/0/0 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 23/0/0/0
 == 0257-s1 · semilla 1: plantas topadas, máximo 99,9 % (año 8,5)
    ESCAPE en el año 15,2; máximo 92,2 % de la población en el año 19,8: caza 92,2 %, debil 0,0 %, sinDefensa 0,0 %, directo 0,0 %
-   caza: año 14,3, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 6-11 (14,0); llega al 79,7 %
-   caza: año 14,7, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 6-11 (14,0); llega al 17,8 %
-   caza: año 14,9, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 8-11 (14,0); llega al 7,5 %
-   caza: año 15,1, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 8-11 (14,0); llega al 3,5 %
-   caza: año 14,8, mueve F, fotosíntesis-defensa 17-13 (techo 3,1) → 10-13 (14,0); llega al 2,9 %
+   caza: año 14,3, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 6-11 (14,0); llega al 79,7 %; ataque 5,0 de topada y 5,0 al abrir
+   caza: año 14,7, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 6-11 (14,0); llega al 17,8 %; ataque 5,0 de topada y 5,0 al abrir
+   caza: año 14,9, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 8-11 (14,0); llega al 7,5 %; ataque 5,0 de topada y 5,0 al abrir
+   caza: año 15,1, mueve F, fotosíntesis-defensa 17-11 (techo 4,4) → 8-11 (14,0); llega al 3,5 %; ataque 5,0 de topada y 7,0 al abrir
+   caza: año 14,8, mueve F, fotosíntesis-defensa 17-13 (techo 3,1) → 10-13 (14,0); llega al 2,9 %; ataque 2,6 de topada y 3,0 al abrir
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 73/16/6/3 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 49/0/0/0
 == 0257-s2 · semilla 2: plantas topadas, máximo 27,2 % (año 16,4)
    no hay escape logrado (escapadas, máximo 0,2 %)
@@ -44,11 +44,11 @@
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 0/0/0/0 · debil 0/0/0/0 · sinDefensa 2/0/0/0 · directo 12/0/0/0
 == r0257-s4 · semilla 4: plantas topadas, máximo 95,6 % (año 10,0)
    ESCAPE en el año 11,2; máximo 27,5 % de la población en el año 19,9: caza 26,1 %, debil 0,0 %, sinDefensa 0,0 %, directo 1,4 %
-   caza: año 10,6, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 9,2 %
-   caza: año 10,7, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 8,5 %
-   caza: año 10,8, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 8,4 %
-   caza: año 10,9, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 6,8 %
-   directo: año 10,9, mueve F, fotosíntesis-defensa 3-29 (techo 3,1) → 7-29 (8,3); llega al 1,6 %
+   caza: año 10,6, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 9,2 %; ataque 2,8 de topada y 3,0 al abrir
+   caza: año 10,7, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 8,5 %; ataque 2,8 de topada y 1,5 al abrir
+   caza: año 10,8, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 8,4 %; ataque 2,8 de topada y 3,5 al abrir
+   caza: año 10,9, mueve F, fotosíntesis-defensa 3-1 (techo 3,8) → 21-1 (14,0); llega al 6,8 %; ataque 2,8 de topada y 3,1 al abrir
+   directo: año 10,9, mueve F, fotosíntesis-defensa 3-29 (techo 3,1) → 7-29 (8,3); llega al 1,6 %; ataque 1,1 de topada y 1,1 al abrir
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 14/5/4/4 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 6/1/1/0
 == r0257-s5 · semilla 5: plantas topadas, máximo 21,5 % (año 19,8)
    no hay escape logrado (escapadas, máximo 0,0 %)
@@ -61,11 +61,11 @@
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 0/0/0/0 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 0/0/0/0
 == r0257-s8 · semilla 8: plantas topadas, máximo 95,4 % (año 4,5)
    ESCAPE en el año 6,6; máximo 93,5 % de la población en el año 8,4: caza 0,0 %, debil 0,0 %, sinDefensa 0,0 %, directo 93,5 %
-   directo: año 5,4, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-17 (13,0); llega al 61,0 %
-   directo: año 4,9, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 31,4 %
-   directo: año 5,2, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 23,9 %
-   directo: año 4,5, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 8,2 %
-   directo: año 4,8, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 3,1 %
+   directo: año 5,4, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-17 (13,0); llega al 61,0 %; ataque 1,8 de topada y 1,8 al abrir
+   directo: año 4,9, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 31,4 %; ataque 1,8 de topada y 1,1 al abrir
+   directo: año 5,2, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 23,9 %; ataque 1,8 de topada y 1,1 al abrir
+   directo: año 4,5, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 8,2 %; ataque 1,8 de topada y 1,2 al abrir
+   directo: año 4,8, mueve D, fotosíntesis-defensa 3-1 (techo 3,8) → 3-11 (14,0); llega al 3,1 %; ataque 1,8 de topada y 1,1 al abrir
    aperturas, nacen / 0,1 % / 1 % / 5 %: caza 1/0/0/0 · debil 0/0/0/0 · sinDefensa 0/0/0/0 · directo 32/6/5/4
 == r0332-s1 · semilla 1: plantas topadas, máximo 0,0 % (año 13,2)
    no hay escape logrado (escapadas, máximo 0,0 %)

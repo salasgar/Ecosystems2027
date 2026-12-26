@@ -27,6 +27,7 @@ dejar de vivir de la luz. Al pasar la medida nueva por los 18 mundos ya simulado
 - Los tres casos del artículo salen igual (02:57 semillas 1 y 4, 02:23 semilla 1): escapan **por la caza**.
 - **Hay un cuarto mundo topado que escapó, y no está en el artículo: 02:57, semilla 8.** En el año 4,5 el 95 % eran plantas
   topadas; en el 8,4, el 93,5 % eran escapadas, **todas sin dejar de ser plantas**, moviendo el gen de la defensa.
+  Tenían algo de ataque (1,1 a 1,8 de 14), así que alguna presa pudieron comer; esas corridas no guardaron cuánto.
 
 La cuenta de partida no es 3 de 3, sino 3 de 4. Por eso la medida de abajo mira los dos genes.
 
@@ -55,8 +56,11 @@ El tope de 7 y el margen de 1 se han elegido viendo los mundos del artículo. Lo
 - **Mundo:** el archivo de las 02:57 del artículo (`parametros-20261226-0257.json`), el que dio más linajes de cazadores. En
   [`parametros.json`](parametros.json) está completo, con los parámetros posteriores en su valor por defecto. Con la semilla 1, el motor de hoy
   da la misma población que el artículo, muestra a muestra, en los tres primeros años (lo comprobado).
-- **Semillas:** de la 1001 a la 1080, por orden. Ninguna se ha usado en el artículo ni en la ficha del 8. No se empiezan
-  semillas nuevas pasados 80 minutos; las empezadas se acaban. El corte es por reloj, no por lo que vaya saliendo.
+- **Semillas:** de la 1001 a la 1080, por orden. Ninguna se ha usado en el artículo ni en la ficha del 8. Se
+  empiezan semillas hasta tener **25 mundos topados** que valgan, o hasta acabar las 80. Las empezadas se acaban todas (pueden salir
+  algunos mundos más de 25). Si hacen falta varias tandas, se encolan sin mirar resultados: el seguimiento no los dice, y el
+  programa de análisis se niega a dar nada mientras quede una semilla empezada sin sus brazos `caza` y `tapiada`. Es importante,
+  porque los brazos que escapan acaban antes: con la tanda a medias sobrarían los que escapan.
 - **Raíz.** Cada semilla se simula tal cual hasta la primera muestra con 20 000 organismos o más en la que **la mitad de la
   población son plantas topadas**, con un máximo de 12 años. Si no llega, no sirve para la pregunta y se para (se cuenta).
   Si al llegar ya ha abierto el 1 % de la población, se descarta (se cuenta). Lo que abriera antes de ese día no cuenta como
@@ -71,7 +75,7 @@ El tope de 7 y el margen de 1 se han elegido viendo los mundos del artículo. Lo
 
 `tapiada` es `caza`, número a número, hasta la primera vez que alguien abre viniendo de la caza. Por eso no se repite ese trozo: se
 continúa desde ahí, y si no pasa nunca se copia el resultado. El brazo sin ataque cuesta lo mismo que el de `caza` y no decide el
-veredicto (abajo se dice por qué), así que va solo en las primeras semillas y lo ahorrado se gasta en más mundos.
+veredicto (abajo se dice por qué), así que va solo en las primeras semillas, y al final.
 
 **Por qué hacen falta los dos controles.** Apagar el ataque quita dos cosas a la vez: la puerta (no se puede vivir de la caza)
 y el **motivo** para salir (sin ataques, defenderse no sirve). Si sin ataque nadie escapa, no se sabe por cuál de las dos. El
@@ -93,25 +97,46 @@ La unidad es el **mundo** (una semilla con los brazos `caza` y `tapiada` acabado
 - **C1, existe.** En más de 1 de cada 10 mundos topados del brazo `caza`, las escapadas **por la caza** llegan al 5 % de la población.
 - **C2, es el camino habitual.** De los mundos con escape logrado, los que lo logran con mayoría de escapadas por la caza son
   significativamente más de la mitad (por ejemplo, 5 de 5, 7 de 8, 9 de 11 o 12 de 15).
-- **C3, hace falta.** Hay significativamente más mundos que escapan con `caza` y no con `tapiada` que al revés.
-- **C4, sin ataque.** Lo mismo con `sinataque`. Se da, pero **no decide**, por lo dicho arriba.
+- **C3, cambia algo.** Hay significativamente más mundos que escapan con `caza` y no con `tapiada` que al revés: tener la puerta
+  abierta **aumenta la probabilidad de escapar en 10 años**. Eso no quiere decir que haga falta: `caza` tiene dos salidas y `tapiada`, una.
+- **Hace falta.** Solo se dice si se cumple C3 y además escapan pocos con la puerta tapiada: el límite superior del intervalo del
+  95 % de esa proporción queda por debajo de 1/3 (con 25 mundos, 3 o menos).
+- **C4, sin ataque.** Lo mismo que C3 con `sinataque`. Se da, pero **no decide**, por lo dicho arriba.
 
-| Veredicto | Cuándo |
+| Veredicto | Cuándo (se leen de arriba abajo) |
 |---|---|
 | **No concluyente** | Menos de 12 mundos |
-| **No se confirma: anécdota** | No se cumple C1 |
-| **Se confirma, y es el camino habitual** | C1, C3 y C2 |
-| **Se confirma, pero no como camino único ni claramente mayoritario** | C1 y C3, sin C2 |
-| **No se confirma: camino real, pero no hace falta** | C1 sin C3, y la diferencia de mundos que escapan entre `caza` y `tapiada` es de 10 puntos o menos |
-| **No concluyente** | C1 sin C3, con una diferencia mayor |
+| **No se confirma: anécdota** | El límite superior del intervalo del 95 % de la proporción de C1 queda por debajo del 25 % (con 25 mundos, 2 o menos) |
+| **Se confirma** | C1 y C3. Se añade si es el camino habitual (C2) y si hace falta |
+| **No se confirma: camino real, pero tapiarlo apenas cambia cuántos escapan** | C1 sin C3, y el límite superior del intervalo del 95 % de la diferencia `caza` − `tapiada` queda por debajo de 25 puntos |
+| **No concluyente** | Todo lo demás |
 
-Se leen de arriba abajo. Con unos 25 mundos topados, C3 puede cumplirse con solo 5 cambios de signo si todos van en el mismo sentido;
-C2, en cambio, es exigente: si la caza fuera el camino en 3 de cada 4 escapes, como en el artículo, con 16 escapes saldría unas 6 veces
-de cada 10. Que C2 no se cumpla no demuestra que el camino directo sea igual de frecuente. **Me haría concluir que era una anécdota** que solo salga en 1 de cada 10 mundos topados o menos; y que era un
-adorno, que al tapiarla escapen los mismos.
+Junto al veredicto va siempre la proporción de mundos que escapa en `tapiada`. Los intervalos son el de Wilson y, para la diferencia entre
+brazos del mismo mundo, el de Agresti y Min.
 
-Se dará también, sin que decida: cuánto tardan en escapar, cuántas aperturas nacen y prosperan por cada camino y por año de
-vida de planta topada o de cazadora, y qué pasa en los mundos que no escapan.
+**Lo que estos criterios pueden y no pueden ver** (calculado antes de simular, con 25 mundos):
+
+- Si la frecuencia real de C1 fuera del 20 %, se diría «anécdota» por error el 10 % de las veces; si fuera del 25 %, el 3 %.
+- Si la puerta decidiera en el 30 % de los mundos, con un 2 % de cambios al revés por azar, C3 se cumpliría el 77 % de las veces. Con un
+  5 % de cambios al revés, el 59 %; y si decidiera en el 40 %, el 82 %.
+- Si no cambiara nada, con un 5 a 10 % de cambios por azar en cada sentido, C3 saldría en el 1 % de los casos o menos, y «apenas cambia», en más del 80 %.
+- C2 es exigente: si la caza fuera el camino en 3 de cada 4 escapes, como en el artículo, con 16 escapes saldría unas 6 veces de cada
+  10. Que no se cumpla no demuestra que el camino directo sea igual de frecuente.
+
+**Me haría concluir que era una anécdota** que solo salga en 2 de 25 mundos topados o menos; y que era un adorno, que al tapiarla escapen los mismos.
+
+Se dará también, sin que decida:
+
+- cuánto tardan en escapar, cuántas aperturas nacen y prosperan por cada camino y por año de vida de planta topada o de cazadora,
+  y qué pasa en los mundos que no escapan;
+- **si los que escapan sin dejar de ser plantas comían.** «Planta» solo exige que la luz cubra los gastos: puede además cazar. En cada
+  apertura se guarda el ataque y la *dieta* (qué parte de su gasto cubrió el linaje con presas en los últimos cien días, más o
+  menos), como topada y al abrir. «Sin comer» es una dieta menor del 5 %. Hasta ver eso, el camino directo es «sin dejar de ser
+  planta», no «sin cazar»;
+- C1 y C3 solo con los mundos que al bifurcar tenían menos del 10 % de plantas sin tope (en los otros, los topados pueden
+  desaparecer porque ganan las que nunca lo estuvieron);
+- los escapes que partían de un techo de 5 o menos, lejos del listón de 7;
+- cuántos mueren por tapiar, y cuántos de ellos venían del camino débil, que C1 no cuenta como caza.
 
 ## Predicciones (Claude, antes de simular)
 
@@ -126,7 +151,24 @@ vida de planta topada o de cazadora, y qué pasa en los mundos que no escapan.
 
 - `tapiada` hace lo que dice: desde el año 8,3 del mundo de las 02:23, semilla 1, en 1,2 años las escapadas por la caza llegan al
   1,8 % en `caza` y se quedan en el 0,1 % en `tapiada` (las nacidas desde la última muestra), con parecidos cazadores.
-- Un año con el tablero lleno tarda unos 45 s en un hilo. Con 6 hilos y 120 minutos se esperan entre 15 y 25 mundos topados.
+- Un año con el tablero lleno tarda unos 45 s con un hilo, y entre 65 y 90 s con seis a la vez. Llegar a 25 mundos topados pide unas
+  2,5 a 3 horas con 6 hilos, más que los 120 minutos del encargo: van dos tandas de 120 minutos como mucho.
+- Cortar una tanda y repetir la orden sigue donde se quedó (probado).
+
+## Cambios tras una revisión independiente (antes de simular)
+
+El 2026-12-26, con la tanda todavía en la cola y sin haber simulado ninguna de sus semillas, otro agente revisó el plan. Cambia esto:
+
+| Antes | Ahora | Por qué |
+|---|---|---|
+| «Anécdota» si C1 no pasaba de 1 de cada 10; «no hace falta» si la diferencia entre brazos era de 10 puntos o menos | Los dos veredictos negativos piden que el límite superior del intervalo quede por debajo del 25 % | Con 15 mundos, 0 o 1 casos ya daban «anécdota» aunque la frecuencia real fuera del 20 % |
+| Los mundos que cupieran en 80 minutos | 25 mundos topados, o las 80 semillas, en las tandas que hagan falta | Según el revisor, cabían unos 13, y con 15 C3 fallaría la mitad de las veces aunque la puerta decidiera en el 30 % de los mundos |
+| C3 se llamaba «hace falta» | «Cambia algo»; «hace falta» tiene su propia condición, y se da siempre cuántos escapan con la puerta tapiada | Con bastantes mundos C3 se cumple aunque muchos escapen también tapiada |
+| Se analizaba lo que hubiera | No se analiza hasta que toda semilla empezada esté acabada | Los que escapan acaban antes |
+| No se guardaba si las plantas que escapan comían | Ataque y dieta en cada apertura y en la serie | Después no se puede recuperar |
+| — | Los recuentos aparte (sin plantas libres, techo bajo, muertos del camino débil) | Casos dudosos que convenía separar |
+
+Las definiciones de topada, escapada y camino, las semillas y las predicciones no han cambiado.
 
 ## Límites conocidos de antemano
 
