@@ -381,21 +381,33 @@ commit (`d36fb52`).
 
 ## Experimento 19: la longitud del cromosoma
 
-Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
-ecosistema. Sin revisar por Juan Luis.
+Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40
+años por ecosistema; 120 en cuatro series, de las que salen 19.1 y 19.4. Una sola tabla de código.
+Entre corchetes, el intervalo del 95 %. Sin revisar por Juan Luis.
 
-- **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
-  llega a 57, 71 y 84. La diferencia está sobre todo en las letras de más: la longitud de partida deja huella.
-- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
-  gastos de 0, 0,01 y 0,02.
-- **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
-  se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
-  más alto crece menos.
+- **19.1. No se ha encontrado una longitud óptima única, ni en 120 años.** Con cinco capacidades,
+  desde 20, 40 y 80 letras se llega a 57, 71 y 84. La diferencia está sobre todo en las letras de
+  más. *En revisión: que la longitud de partida deje huella no está demostrado. Las series de 40 y
+  80 letras coinciden en los años 50 a 60 (diferencia, 0,6 [−12,8; 14,0]) y se separan después
+  (11,9 [0,7; 23,1] en los años 110 a 120); la de 20 sigue más corta que la de 40, pero la
+  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]).*
+- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** A los
+  40 años, 43, 32 y 23 letras con gastos de 0, 0,01 y 0,02. No son cifras de equilibrio: con gasto
+  seguían bajando.
+- **19.3. Con cinco capacidades y partiendo de 40 letras, el cromosoma crece en 40 años con
+  cualquier gasto probado.** Los organismos se quedan con tres genes y compensan el gasto con más
+  fotosíntesis (del nivel 8,4 al 12,2). Con el gasto de 0,02 queda más corto que con 0,005 y 0,01.
+  El efecto de los gastos menores no se puede medir con seis semillas: entre gratis y 0,01 hay
+  −4,9 letras [−19,8; 10,0], y con 0,005 sale más corto que con 0,01 (8,6 [1,6; 15,6]), al revés
+  de lo que haría el gasto.
 - **19.4. Con un solo gen que sirva, el cromosoma puede acabar más corto que el gen.** A los 120 años la media es de
   unas 18 letras y sigue bajando; una semilla está en 15. Se lee dando más de una vuelta. (A los 40 años parecía
   que siempre sobraban letras.)
-- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
-  casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
+- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una
+  fotosíntesis de casi 13, y puede que quede poca energía para letras; no está comprobado. *En
+  revisión: con dos nutrientes, que apenas se usan, también sale más corto (51; diferencia en los
+  años 20 a 40, 10,3 [3,5; 17,2]), así que parte del efecto puede venir de añadir dos capacidades
+  al código. Falta el control con un tóxico que no cueste.*
 
 ## Sobre el propio simulador
 
@@ -451,5 +463,6 @@ ecosistema. Sin revisar por Juan Luis.
   está medido.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
-- **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
-  años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+- **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80
+  letras?** A los 120 años, no; pero la de 20 se va acercando, y entre las de 40 y 80 la
+  diferencia va y viene (hallazgo 19.1). Harían falta más semillas o corridas más largas.

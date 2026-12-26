@@ -40,9 +40,10 @@ Por eso la base usa gastos de ese orden, que hacen que las letras pesen en el ba
 
 ## Corridas
 
-Base (`parametros.json`): tablero de 64 × 32, cinco capacidades (fotosíntesis, ataque, defensa, movilidad y
-reproducción), luz 6, mortalidad 10⁻⁴, 40 letras al empezar, las dos mutaciones a 0,005 y gasto de 0,01
-por letra. Seis semillas (1 a 6) y 40 años, unas 1 200 generaciones. Todas con
+Base (`parametros.json`): tablero de 64 × 32, cinco capacidades (fotosíntesis, ataque, defensa,
+movilidad y reproducción), luz 6, mortalidad 10⁻⁴, 40 letras al empezar, las dos mutaciones a
+0,005 y gasto de 0,01 por letra. Seis semillas (1 a 6) y 40 años, unas 1 300 generaciones (la
+semilla 3, bastantes más, y por eso la media es 1 611). Todas con
 `bash herramientas/series-longitud.sh`.
 
 | Serie | Qué cambia respecto a la base |
@@ -132,10 +133,11 @@ de seis acaban por encima.
 
 ### Con cinco capacidades, los genes que sirven pesan más que el gasto
 
-Los organismos se quedan con tres capacidades: fotosíntesis (99,8 %), reproducción (97 %) y defensa (94 %). El
-ataque lo tiene el 28 % y la movilidad, el 3 %. Tres genes son 51 letras, y las útiles son 47. El cromosoma
-**crece** desde 40 letras en las seis semillas de la base aunque cada letra cueste, y el gasto se compensa
-con más fotosíntesis: el nivel que hace falta para cubrir gastos sube, y el que tienen sube con él.
+Los organismos se quedan con tres capacidades: fotosíntesis (99,8 %), reproducción (97 %) y
+defensa (94 %). El ataque lo tiene el 28 % y la movilidad, el 3 %. Tres genes son 51 letras, y las
+útiles son 47. El cromosoma **crece** desde 40 letras en las seis semillas de la base aunque cada
+letra cueste (desde 80, baja a 72), y el gasto se compensa con más fotosíntesis: el nivel que hace
+falta para cubrir gastos sube, y el que tienen sube con él.
 
 | Gasto por letra | Letras (años 30-40) | Nivel que hace falta | Nivel que tienen | Margen |
 |---|---|---|---|---|
@@ -144,8 +146,10 @@ con más fotosíntesis: el nivel que hace falta para cubrir gastos sube, y el qu
 | 0,01 | 64,6 ± 2,7 | 7,6 | 10,9 | 3,3 |
 | 0,02 | 46,3 ± 2,2 | 9,0 | 12,2 | 3,2 |
 
-Hasta 0,01 no se ve que el gasto acorte el cromosoma. Con 0,02 también crece, pero se queda más corto, y ahí la fotosíntesis ya está cerca de su
-tope de 14: queda poco con que compensar. Que sea esa la causa no está comprobado.
+Hasta 0,01 no se ve que el gasto acorte el cromosoma, pero con seis semillas tampoco se puede
+descartar: entre gratis y 0,01 hay −4,9 letras, con un intervalo del 95 % de [−19,8; 10,0]. Con
+0,02 también crece, pero se queda más corto, y ahí la fotosíntesis ya está cerca de su tope de 14:
+queda poco con que compensar. Que sea esa la causa no está comprobado.
 
 ### Por qué crece aunque cueste
 
@@ -163,15 +167,19 @@ Dos explicaciones, ninguna comprobada del todo:
 
 ### Los demás ecosistemas
 
-- **Tóxicos: más corto, no más largo.** Las resistencias apenas aparecen (las tienen el 16 % y el 5 %, con un nivel
-  medio de 0,2 a 0,3). Aguantan el tóxico con una fotosíntesis casi entera (12,9), y lo probable es que les sobre poca energía para letras.
-  Al final la longitud ya casi no se mueve (deriva 0,1 ± 0,9).
-- **Nutrientes:** apenas se usan (los absorbe el 3 % y el 10 %). La longitud sale 11 letras menor que en la
-  base y no sabemos por qué.
+- **Tóxicos: más corto, no más largo.** Las resistencias apenas aparecen (las tienen el 16 % y el
+  5 %, con un nivel medio de 0,2 a 0,3). Aguantan el tóxico con una fotosíntesis casi entera
+  (12,9), y puede que les sobre poca energía para letras; no está comprobado, y con nutrientes
+  también sale más corto. Al final la longitud ya casi no se mueve (deriva 0,1 ± 0,9).
+- **Nutrientes:** apenas se usan (los absorbe el 3 % y el 10 %). La longitud sale 11 letras menor
+  que en la base (10,3 [3,5; 17,2]) y no sabemos por qué. Puede ser cosa de añadir dos capacidades
+  al código, y entonces contaría también en los tóxicos: entre tóxicos y nutrientes hay 7,2 letras
+  [−0,1; 14,5] (en los años 30 a 40, 9,5 [2,0; 16,9]).
 - **Doble de luz:** igual que la base. La luz de más no se gasta en letras, sino en dejar caer la fotosíntesis
   a 6,6.
-- **Poca mortalidad:** 43 letras, pero en 40 años hay 595 generaciones y no 1 611. La base tenía 46 ± 1 con
-  esas mismas generaciones (años 9 a 14): **va más despacio, no a otro sitio.**
+- **Poca mortalidad:** 43 letras, pero en 40 años hay 595 generaciones y no 1 611. En la misma
+  ventana de generaciones la base tenía 47,5: la diferencia es de 4,3 letras [−1,4; 10,0]. **Es
+  compatible con que vaya más despacio y no a otro sitio**, pero no lo demuestra.
 
 ### Las predicciones
 
@@ -205,11 +213,15 @@ ANIOS=120 TOPE=5400 SOLAS="base desde-20 desde-80 solo-luz" \
 - **Se han frenado.** La de 20 todavía sube, cada vez más despacio. Media de las seis semillas al final de cada tramo de 10 años, del año 50 al 120: desde 20,
   40 · 44 · 48 · 51 · 53 · 56 · 57 · 58; base, 72 · 75 · 76 · 74 · 72 · 71 · 71 · 72; desde 80, 74 · 76 · 79 ·
   84 · 86 · 83 · 83 · 84.
-- **La base y la de 80 están quietas en sitios distintos.** La de 80 no se quedaba en 72, como parecía a los 40
-  años: después sube.
-- **La diferencia está sobre todo en las letras de más** (10, 22 y 31). Las útiles se parecen mucho más (44, 51
-  y 52), y las capacidades que se tienen son las mismas. La longitud de partida deja huella al menos 120 años.
-  No sabemos si es que se juntan mucho más despacio o que hay toda una franja de longitudes igual de buenas.
+- **Entre la base y la de 80, la diferencia va y viene.** En los años 50 a 60 es de 0,6 letras,
+  con un intervalo del 95 % de [−12,8; 14,0]; en los años 110 a 120, de 11,9 [0,7; 23,1]. La de 80
+  no se quedaba en 72, como parecía a los 40 años: después sube.
+- **La de 20 se acerca a la base:** de 31,4 letras de diferencia [21,7; 41,1] en los años 50 a 60
+  a 14,1 [1,6; 26,5] en los años 110 a 120.
+- **La diferencia está sobre todo en las letras de más** (10, 22 y 31). Las útiles se parecen
+  mucho más (44, 51 y 52), y las capacidades que se tienen son las mismas. No sabemos si es que se
+  juntan mucho más despacio, que hay toda una franja de longitudes igual de buenas por la que las
+  poblaciones vagan o que la longitud de partida deja huella (en revisión).
 - **Con solo fotosíntesis, sigue bajando:** de 32 letras a los 40 años a una media de 18 en los años 110-120.
   Una semilla acaba con 15, menos de lo que mide un gen.
 
@@ -219,18 +231,29 @@ medio 9,6).
 
 ## Hallazgos
 
-- **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
-  llega a 57, 71 y 84. La diferencia está sobre todo en las letras de más: la longitud de partida deja huella.
-- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
-  gastos de 0, 0,01 y 0,02.
-- **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
-  se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
-  más alto crece menos.
+- **19.1. No se ha encontrado una longitud óptima única, ni en 120 años.** Con cinco capacidades,
+  desde 20, 40 y 80 letras se llega a 57, 71 y 84. La diferencia está sobre todo en las letras de
+  más. *En revisión: que la longitud de partida deje huella no está demostrado. Las series de 40 y
+  80 letras coinciden en los años 50 a 60 (diferencia, 0,6 [−12,8; 14,0]) y se separan después
+  (11,9 [0,7; 23,1] en los años 110 a 120); la de 20 sigue más corta que la de 40, pero la
+  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]).*
+- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** A los
+  40 años, 43, 32 y 23 letras con gastos de 0, 0,01 y 0,02. No son cifras de equilibrio: con gasto
+  seguían bajando.
+- **19.3. Con cinco capacidades y partiendo de 40 letras, el cromosoma crece en 40 años con
+  cualquier gasto probado.** Los organismos se quedan con tres genes y compensan el gasto con más
+  fotosíntesis (del nivel 8,4 al 12,2). Con el gasto de 0,02 queda más corto que con 0,005 y 0,01.
+  El efecto de los gastos menores no se puede medir con seis semillas: entre gratis y 0,01 hay
+  −4,9 letras [−19,8; 10,0], y con 0,005 sale más corto que con 0,01 (8,6 [1,6; 15,6]), al revés
+  de lo que haría el gasto.
 - **19.4. Con un solo gen que sirva, el cromosoma puede acabar más corto que el gen.** A los 120 años la media es de
   unas 18 letras y sigue bajando; una semilla está en 15. Se lee dando más de una vuelta. (A los 40 años parecía
   que siempre sobraban letras.)
-- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
-  casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
+- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una
+  fotosíntesis de casi 13, y puede que quede poca energía para letras; no está comprobado. *En
+  revisión: con dos nutrientes, que apenas se usan, también sale más corto (51; diferencia en los
+  años 20 a 40, 10,3 [3,5; 17,2]), así que parte del efecto puede venir de añadir dos capacidades
+  al código. Falta el control con un tóxico que no cueste.*
 
 ## Notas y límites
 

@@ -268,7 +268,14 @@ titulo('Experimento 19 · letras por organismo (media por semilla)');
   const l = (d, n, a, b) => [...porSemilla(csv(`19-longitud-del-cromosoma/${d}/${n}.csv`)).values()].map((v) => media(v.filter((x) => x.anio > a && x.anio <= b + 1e-6).map((x) => x.letras)));
   const r = (n) => l('resultados', n, 30, 40), z = (n, a, b) => l('resultados-120', n, a, b);
   for (const [a, b] of [['base', 'toxicos'], ['base', 'nutrientes'], ['nutrientes', 'toxicos'], ['base', 'coste-0.005'], ['base', 'coste-0.02'], ['coste-0.005', 'coste-0.02'], ['gratis', 'base'], ['gratis', 'coste-0.02'], ['solo-luz-gratis', 'solo-luz'], ['solo-luz', 'solo-luz-coste-0.02']]) di(`años 30-40, ${a} − ${b}: ${con(welch(r(a), r(b)), 1)}`);
+  for (const [a, b] of [['base', 'toxicos'], ['base', 'nutrientes'], ['nutrientes', 'toxicos']]) di(`años 20-40, ${a} − ${b}: ${con(welch(l('resultados', a, 20, 40), l('resultados', b, 20, 40)), 1)}`);
   for (const [a, b] of [[20, 40], [50, 60], [60, 120], [90, 120], [110, 120]]) {
     for (const [x, y] of [['base', 'desde-20'], ['desde-80', 'base']]) di(`años ${a}-${b}, ${x} − ${y}: ${con(welch(z(x, a, b), z(y, a, b)), 1)}`);
   }
+  // Generaciones: nacimientos entre dos muestras, divididos entre la población media de las dos.
+  const reloj = (n) => [...porSemilla(csv(`19-longitud-del-cromosoma/resultados/${n}.csv`)).values()].map((v) => { let g = 0; return v.map((x, i) => { if (i) g += (x.nacimientos - v[i - 1].nacimientos) / ((x.N + v[i - 1].N) / 2); return { g, letras: x.letras }; }); });
+  const b = reloj('base'), p = reloj('poco-recambio'), fin = (v) => v[v.length - 1].g;
+  di('generaciones en 40 años, por semilla: base', b.map((v) => f(fin(v), 0)).join(', '), '· poca mortalidad', p.map((v) => f(fin(v), 0)).join(', '));
+  const g0 = media(p.map((v) => v[Math.floor(v.length * 0.75)].g)), g1 = media(p.map(fin));
+  di(`entre las generaciones ${f(g0, 0)} y ${f(g1, 0)} (años 30-40 con poca mortalidad), base − poca mortalidad: ${con(welch(b.map((v) => media(v.filter((x) => x.g >= g0 && x.g <= g1).map((x) => x.letras))), r('poco-recambio')), 1)}`);
 }
