@@ -81,7 +81,7 @@ const titulo = (t) => di(`\n## ${t}\n`);
 const S6 = [1, 2, 3, 4, 5, 6];
 
 di('Recálculo de cifras tras las auditorías del 26-12-2026 (herramientas/recalcula-auditoria.mjs). No simula: lee experimentos/.');
-di('Aquí están solo las cifras que se rehacen con este guion. Otras de las corregidas ese día vienen de los guiones de los auditores (los\nintervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el hallazgo 19) y no salen aquí.');
+di('Aquí están solo las cifras que se rehacen con este guion. Otras de las corregidas ese día vienen de los guiones de los auditores (los\nintervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y ahorros de 8.1, 8.2 y 8.6, lo que se dice de 64 × 32 en el hallazgo 19 y, en 8.26 a 8.28, cuántos atacan y a cuántos pueden comerse, el máximo de cazadores,\nel nivel de los ataques y los armados del control) y no salen aquí.');
 di('± = error típico entre semillas (con n − 1); [ ] = intervalo de confianza del 95 %.');
 
 // ================= Experimentos 2 y 3 =================
@@ -211,6 +211,56 @@ titulo('Experimento 8 · varios tipos de ataque (hallazgos 8.26 a 8.30), años 5
     const e = Math.sqrt(p.reduce((a, [x, y]) => a + (y - my - b * (x - mx)) ** 2, 0) / (p.length - 2) / sxx);
     di(`   por cada tipo más: ${f(b, 1)} ± ${f(e, 1)} puntos · «mejor» − «azar», con 4 tipos: ${con(welch(por['t4-mejor'].map((x) => x.con), por.t4.map((x) => x.con)), 1)}`);
   }
+}
+titulo('Experimento 8 · varios tipos de ataque: lo que acompaña a la depredación, las armas y las defensas (hallazgos 8.26 a 8.30), años 50-100');
+{
+  di('p = prueba exacta de permutaciones entre semillas, no prevista en el diseño ni corregida por hacer muchas. Solo las simulaciones que no se extinguen.');
+  const dt = `${dir8}tipos/`, D = ['defensa', 'defensa2', 'defensa3', 'defensa4'];
+  const viv = (n) => JSON.parse(texto(`${dt}${n}.json`)).porSemilla.filter((r) => r.extincion === null);
+  const perm = (a, b) => {
+    const z = [...a, ...b], tot = z.reduce((x, y) => x + y, 0), d0 = Math.abs(media(a) - media(b));
+    let k = 0, n = 0;
+    for (let m = 0; m < 1 << z.length; m++) {
+      let c = 0, s = 0;
+      for (let i = 0; i < z.length; i++) if (m >> i & 1) { c++; s += z[i]; }
+      if (c !== a.length) continue;
+      n++; if (Math.abs(s / c - (tot - s) / b.length) >= d0 - 1e-12) k++;
+    }
+    return k / n;
+  };
+  const suma = (r, t) => D.slice(0, t).reduce((a, d) => a + r[`nivel.${d}`], 0);
+  const lista = (v, d) => v.map((x) => f(x, d)).join(', ');
+  for (const L of [150, 300]) {
+    const ctl = viv(`L${L}-control`), t1 = viv(`L${L}-t1`), t4 = viv(`L${L}-t4`);
+    for (const [n, t] of [['t1', 1], ['t2', 2], ['t3', 3], ['t4', 4], ['t4-mejor', 4]]) {
+      const v = viv(`L${L}-${n}`), S = porSemilla(csv(`${dt}L${L}-${n}.csv`)), com = [], otr = [], sin = [], pes = [], arm = [];
+      for (const r of v) {
+        const q = tramo(S.get(r.semilla), 50, 100).filter((x) => x.organismos > 0), m = q.filter((x) => Number.isFinite(x.muertes_depredacion));
+        com.push(media(m.map((x) => x.nacimientos_por_dia * x.muertes_depredacion)));
+        otr.push(media(m.map((x) => x.nacimientos_por_dia * (1 - x.muertes_depredacion))));
+        // Energía que entra, salvo una constante: la luz (organismos × nivel de fotosíntesis) entre la parte que no viene de presas.
+        const e = m.map((x) => [x.energia_presas, x.organismos * x.nivel_fotosintesis / (1 - x.energia_presas)]);
+        sin.push(100 * media(e.map((x) => x[0]))); pes.push(100 * e.reduce((a, [x, w]) => a + x * w, 0) / e.reduce((a, x) => a + x[1], 0));
+        arm.push(100 * q.filter((x) => x.con_arma >= 0.2).length / q.length);
+      }
+      const a = v.map((r) => r[`armamentosCon${t}`]), c = ctl.map((r) => r[`armamentosCon${t}`]);
+      di(`${L} letras, ${n} (${v.length} semillas)`);
+      di(`   al día (estimado, 1 muestra de cada 20): comidos ${pm(una(com), 1)}, las demás muertes ${pm(una(otr), 1)} · energía de presas, sin pesar ${f(media(sin))} %, pesada ${f(media(pes))} %`);
+      di(`   viven de la luz ${f(100 * media(v.map((r) => r.plantas + r.mixtos)), 1)} % · conviven armas, por semilla: ${lista(v.map((r) => 100 * r[`armasConvivenCon${t}`]), 0)} % · muestras con el 20 % de la población armada o más: ${f(media(arm), 0)} %`);
+      di(`   armamentos ${pm(una(a))} frente a ${pm(una(c))} en el control con los mismos tipos${t > 1 ? ` (p = ${f(perm(a, c), 3)})` : ''}`);
+      di(`   suma de las defensas ${pm(una(v.map((r) => suma(r, t))), 1)} · cada una ${pm(una(v.map((r) => suma(r, t) / t)), 1)} · en quien la lleva ${pm(una(v.map((r) => media(D.slice(0, t).map((d) => r[`nivel.${d}`] / r[`con.${d}`])))), 1)} · la del tipo 1 ${pm(una(v.map((r) => suma(r, 1))), 1)}`);
+    }
+    const dif = (nom, a, b) => { const w = welch(a, b); di(`   ${nom}: ${pm(una(a), 1)} frente a ${pm(una(b), 1)}, diferencia ${con(w, 1)} (p = ${f(perm(a, b), 3)})`); return w; };
+    di(`${L} letras, 4 tipos frente a otros:`);
+    dif('tipos efectivos de organismo, 4 tipos − control', t4.map((r) => r.tiposEfectivos), ctl.map((r) => r.tiposEfectivos));
+    dif('cada defensa, 4 tipos − 1', t4.map((r) => suma(r, 4) / 4), t1.map((r) => suma(r, 1)));
+    dif('reproducción, 4 tipos − 1', t4.map((r) => r['nivel.reproduccion']), t1.map((r) => r['nivel.reproduccion']));
+    dif('suma de todos los niveles, 4 tipos − 1', t4.map((r) => r.sumaNiveles), t1.map((r) => r.sumaNiveles));
+  }
+  const cada = (n, t) => viv(n).map((r) => suma(r, t) / t);
+  const g = [cada('L150-t1', 1), cada('L150-t4', 4), cada('L300-t1', 1), cada('L300-t4', 4)].map(una);
+  di(`bajada de cada defensa con 150 letras − bajada con 300: ${f(g[0].m - g[1].m - g[2].m + g[3].m, 1)} ± ${f(Math.hypot(...g.map((x) => x.e)), 1)} · nivel con 4 tipos, 150 frente a 300 letras: p = ${f(perm(cada('L150-t4', 4), cada('L300-t4', 4)), 3)}`);
+  di(`extinciones de una población asentada: 1 de 22 con cuatro tipos (sin dos arranques fallidos), intervalo exacto ${exacto(1, 22).map((x) => f(100 * x, 1)).join(' a ')} %; frente a 0 de 36 con uno a tres tipos, Fisher p = ${f(fisher(1, 21, 0, 36))}`);
 }
 titulo('Experimento 8 · cuánto sube la reproducción al quitar el ataque y la defensa, años 20-40 (8.10 y 8.14)');
 {

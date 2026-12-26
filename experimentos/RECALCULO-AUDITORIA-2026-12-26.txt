@@ -1,6 +1,7 @@
 Recálculo de cifras tras las auditorías del 26-12-2026 (herramientas/recalcula-auditoria.mjs). No simula: lee experimentos/.
 Aquí están solo las cifras que se rehacen con este guion. Otras de las corregidas ese día vienen de los guiones de los auditores (los
-intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el hallazgo 19) y no salen aquí.
+intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y ahorros de 8.1, 8.2 y 8.6, lo que se dice de 64 × 32 en el hallazgo 19 y, en 8.26 a 8.28, cuántos atacan y a cuántos pueden comerse, el máximo de cazadores,
+el nivel de los ataques y los armados del control) y no salen aquí.
 ± = error típico entre semillas (con n − 1); [ ] = intervalo de confianza del 95 %.
 
 ## Experimento 2 · hallazgo 9: puntos que pierden los errantes en cada década (6 semillas)
@@ -82,6 +83,72 @@ rachas largas: 34 letras, semilla 4, años 7-18: 93→97 · 51 letras, semilla 1
 300 letras, t4 (4 semillas): publicado, media de cocientes 24,8 ± 1,0 · la misma con las muestras guardadas 24,2 ± 0,8 · pesada por nacimientos 36,2 ± 1,8   por semilla: 1: 27→34 · 2: 25→37 · 4: 23→33 · 6: 24→41
 300 letras, t4-mejor (6 semillas): publicado, media de cocientes 29,8 ± 1,5 · la misma con las muestras guardadas 29,3 ± 2,1 · pesada por nacimientos 40,3 ± 2,7   por semilla: 1: 28→39 · 2: 30→45 · 3: 32→37 · 4: 35→47 · 5: 24→29 · 6: 29→44
    por cada tipo más: 10,3 ± 1,0 puntos · «mejor» − «azar», con 4 tipos: 4,1 ± 3,2 [−3,4; 11,5]
+
+## Experimento 8 · varios tipos de ataque: lo que acompaña a la depredación, las armas y las defensas (hallazgos 8.26 a 8.30), años 50-100
+
+p = prueba exacta de permutaciones entre semillas, no prevista en el diseño ni corregida por hacer muchas. Solo las simulaciones que no se extinguen.
+150 letras, t1 (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 3,4 ± 0,2, las demás muertes 57,5 ± 0,1 · energía de presas, sin pesar 0,10 %, pesada 0,10 %
+   viven de la luz 99,5 % · conviven armas, por semilla: 0, 0, 0, 0, 0, 0 % · muestras con el 20 % de la población armada o más: 0 %
+   armamentos 1,18 ± 0,01 frente a 1,04 ± 0,01 en el control con los mismos tipos
+   suma de las defensas 11,2 ± 0,7 · cada una 11,2 ± 0,7 · en quien la lleva 11,4 ± 0,6 · la del tipo 1 11,2 ± 0,7
+150 letras, t2 (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 12,2 ± 1,4, las demás muertes 57,9 ± 0,1 · energía de presas, sin pesar 0,36 %, pesada 0,35 %
+   viven de la luz 99,4 % · conviven armas, por semilla: 6, 5, 6, 12, 5, 10 % · muestras con el 20 % de la población armada o más: 18 %
+   armamentos 1,34 ± 0,02 frente a 1,09 ± 0,01 en el control con los mismos tipos (p = 0,002)
+   suma de las defensas 16,5 ± 1,1 · cada una 8,3 ± 0,6 · en quien la lleva 8,6 ± 0,6 · la del tipo 1 8,6 ± 1,1
+150 letras, t3 (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 23,0 ± 4,9, las demás muertes 57,9 ± 0,2 · energía de presas, sin pesar 0,66 %, pesada 0,66 %
+   viven de la luz 99,2 % · conviven armas, por semilla: 7, 6, 30, 6, 22, 9 % · muestras con el 20 % de la población armada o más: 40 %
+   armamentos 1,53 ± 0,08 frente a 1,16 ± 0,01 en el control con los mismos tipos (p = 0,002)
+   suma de las defensas 19,3 ± 1,3 · cada una 6,4 ± 0,4 · en quien la lleva 6,9 ± 0,4 · la del tipo 1 6,4 ± 0,6
+150 letras, t4 (5 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 51,6 ± 10,0, las demás muertes 56,9 ± 0,4 · energía de presas, sin pesar 1,45 %, pesada 1,45 %
+   viven de la luz 98,8 % · conviven armas, por semilla: 32, 20, 27, 12, 27 % · muestras con el 20 % de la población armada o más: 48 %
+   armamentos 1,78 ± 0,08 frente a 1,20 ± 0,02 en el control con los mismos tipos (p = 0,002)
+   suma de las defensas 20,7 ± 0,3 · cada una 5,2 ± 0,1 · en quien la lleva 5,7 ± 0,1 · la del tipo 1 5,3 ± 0,2
+150 letras, t4-mejor (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 48,7 ± 11,4, las demás muertes 58,2 ± 0,3 · energía de presas, sin pesar 1,34 %, pesada 1,32 %
+   viven de la luz 98,7 % · conviven armas, por semilla: 16, 21, 18, 11, 12, 25 % · muestras con el 20 % de la población armada o más: 44 %
+   armamentos 1,66 ± 0,05 frente a 1,20 ± 0,02 en el control con los mismos tipos (p = 0,002)
+   suma de las defensas 22,7 ± 0,5 · cada una 5,7 ± 0,1 · en quien la lleva 6,0 ± 0,1 · la del tipo 1 6,4 ± 0,9
+150 letras, 4 tipos frente a otros:
+   tipos efectivos de organismo, 4 tipos − control: 8,8 ± 0,4 frente a 1,6 ± 0,1, diferencia 7,2 ± 0,4 [6,1; 8,3] (p = 0,002)
+   cada defensa, 4 tipos − 1: 5,2 ± 0,1 frente a 11,2 ± 0,7, diferencia −6,0 ± 0,7 [−7,7; −4,3] (p = 0,004)
+   reproducción, 4 tipos − 1: 8,4 ± 1,0 frente a 12,4 ± 0,3, diferencia −4,0 ± 1,0 [−6,6; −1,3] (p = 0,004)
+   suma de todos los niveles, 4 tipos − 1: 43,2 ± 1,0 frente a 35,9 ± 0,8, diferencia 7,3 ± 1,3 [4,4; 10,2] (p = 0,002)
+300 letras, t1 (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 4,4 ± 0,4, las demás muertes 57,7 ± 0,1 · energía de presas, sin pesar 0,13 %, pesada 0,13 %
+   viven de la luz 99,5 % · conviven armas, por semilla: 0, 0, 0, 0, 0, 0 % · muestras con el 20 % de la población armada o más: 1 %
+   armamentos 1,16 ± 0,02 frente a 1,15 ± 0,03 en el control con los mismos tipos
+   suma de las defensas 10,5 ± 0,8 · cada una 10,5 ± 0,8 · en quien la lleva 10,8 ± 0,8 · la del tipo 1 10,5 ± 0,8
+300 letras, t2 (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 12,3 ± 2,1, las demás muertes 57,9 ± 0,2 · energía de presas, sin pesar 0,35 %, pesada 0,35 %
+   viven de la luz 99,4 % · conviven armas, por semilla: 6, 5, 8, 1, 2, 8 % · muestras con el 20 % de la población armada o más: 16 %
+   armamentos 1,33 ± 0,02 frente a 1,28 ± 0,06 en el control con los mismos tipos (p = 0,526)
+   suma de las defensas 17,3 ± 1,2 · cada una 8,7 ± 0,6 · en quien la lleva 8,9 ± 0,6 · la del tipo 1 8,7 ± 1,0
+300 letras, t3 (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 25,9 ± 3,1, las demás muertes 58,1 ± 0,1 · energía de presas, sin pesar 0,74 %, pesada 0,75 %
+   viven de la luz 99,2 % · conviven armas, por semilla: 11, 14, 7, 10, 12, 12 % · muestras con el 20 % de la población armada o más: 39 %
+   armamentos 1,55 ± 0,02 frente a 1,47 ± 0,08 en el control con los mismos tipos (p = 0,333)
+   suma de las defensas 21,7 ± 1,0 · cada una 7,2 ± 0,3 · en quien la lleva 7,6 ± 0,3 · la del tipo 1 7,2 ± 0,6
+300 letras, t4 (4 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 33,1 ± 2,7, las demás muertes 57,9 ± 0,1 · energía de presas, sin pesar 0,93 %, pesada 0,94 %
+   viven de la luz 99,1 % · conviven armas, por semilla: 18, 15, 16, 10 % · muestras con el 20 % de la población armada o más: 44 %
+   armamentos 1,63 ± 0,06 frente a 1,61 ± 0,11 en el control con los mismos tipos (p = 0,890)
+   suma de las defensas 24,3 ± 0,9 · cada una 6,1 ± 0,2 · en quien la lleva 6,4 ± 0,2 · la del tipo 1 6,6 ± 0,4
+300 letras, t4-mejor (6 semillas)
+   al día (estimado, 1 muestra de cada 20): comidos 40,1 ± 4,1, las demás muertes 58,1 ± 0,2 · energía de presas, sin pesar 1,11 %, pesada 1,09 %
+   viven de la luz 99,0 % · conviven armas, por semilla: 13, 23, 13, 20, 12, 12 % · muestras con el 20 % de la población armada o más: 45 %
+   armamentos 1,66 ± 0,04 frente a 1,61 ± 0,11 en el control con los mismos tipos (p = 0,680)
+   suma de las defensas 25,9 ± 0,8 · cada una 6,5 ± 0,2 · en quien la lleva 6,7 ± 0,2 · la del tipo 1 6,4 ± 0,3
+300 letras, 4 tipos frente a otros:
+   tipos efectivos de organismo, 4 tipos − control: 9,9 ± 0,4 frente a 2,8 ± 0,3, diferencia 7,1 ± 0,6 [5,7; 8,4] (p = 0,005)
+   cada defensa, 4 tipos − 1: 6,1 ± 0,2 frente a 10,5 ± 0,8, diferencia −4,5 ± 0,8 [−6,5; −2,4] (p = 0,010)
+   reproducción, 4 tipos − 1: 10,1 ± 0,2 frente a 12,8 ± 0,0, diferencia −2,8 ± 0,2 [−3,3; −2,2] (p = 0,005)
+   suma de todos los niveles, 4 tipos − 1: 49,4 ± 1,1 frente a 35,8 ± 1,0, diferencia 13,6 ± 1,5 [10,1; 17,1] (p = 0,005)
+bajada de cada defensa con 150 letras − bajada con 300: 1,5 ± 1,1 · nivel con 4 tipos, 150 frente a 300 letras: p = 0,008
+extinciones de una población asentada: 1 de 22 con cuatro tipos (sin dos arranques fallidos), intervalo exacto 0,1 a 22,8 %; frente a 0 de 36 con uno a tres tipos, Fisher p = 0,38
 
 ## Experimento 8 · cuánto sube la reproducción al quitar el ataque y la defensa, años 20-40 (8.10 y 8.14)
 
