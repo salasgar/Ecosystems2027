@@ -52,7 +52,8 @@ function crom(niveles = {}) {
   const s = v.join('');
   const letras = letrasDeTexto(s);
   const tabla = tablaDeCodigo(0);
-  for (const nombre of CAPACIDADES_CROMOSOMA) {
+  // Las 16 primeras: los genes leídos del cromosoma (cromosoma-genes.test.js) están apagados aquí.
+  for (const nombre of CAPACIDADES_CROMOSOMA.slice(0, 16)) {
     assert.equal(nivelDe(letras, 0, L, tabla[nombre]), niveles[nombre] ?? 0, `${nombre} en el cromosoma construido`);
   }
   return s;

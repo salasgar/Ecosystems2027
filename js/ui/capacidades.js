@@ -6,6 +6,7 @@ import { gananciaEnDia } from '../motor/mundo.js';
 import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
 import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
+import { dibujarApiladas } from './graficas/apiladas.js';
 
 const $ = (id) => document.getElementById(id);
 const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
@@ -322,6 +323,18 @@ export function dibujarCapacidades({ s, x, e, enMundo, X, lineasDe }) {
     ],
     etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
   });
+  if (!$('g-cap-genoma').hidden) {
+    dibujarApiladas($('g-cap-genoma'), {
+      x,
+      series: [
+        { nombre: 'ADN basura', y: e('genomaBasura'), color: '#8a8f98' },
+        { nombre: 'Una capacidad', y: e('genomaUna'), color: '#257de0' },
+        { nombre: 'Dos a la vez', y: e('genomaDos'), color: '#d28e05' },
+        { nombre: 'Tres o más', y: e('genomaTres'), color: '#b0487e' },
+      ],
+      etiquetaX: X, etiquetaY: 'Porcentaje del genoma', titulo: 'Cuántas capacidades codifica cada parte del genoma', normalizar: true,
+    });
+  }
   lineasDe('g-cap-muertes', {
     x,
     series: [
@@ -403,6 +416,12 @@ export function leyendaSustancias(enMundo) {
 
 // ---------------------------------------------------------------- Inspector y arranque
 
+// Las capacidades que dan valor a un gen (cromosoma.js, GENES_LEIDOS); la longevidad, la última.
+const NOMBRE_GEN = {
+  almacen: 'de almacenamiento', umbral: 'del umbral de reproducción', reserva: 'de energía para la cría',
+  distancia: 'de distancia de nacimiento', longevidad: 'de longevidad',
+};
+
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
 export function detalleCapacidades(datos, enMundo) {
   if (!datos || !enMundo || enMundo.capacidades === 'no') return '';
@@ -427,6 +446,16 @@ export function detalleCapacidades(datos, enMundo) {
     if (datos.absorcion1 !== undefined) {
       texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
       if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
+    }
+    // Genes que se leen del cromosoma: su valor ya sale en la ficha; aquí, el nivel que lo da.
+    if (datos.niveles !== undefined) {
+      for (const [clave, nombre] of Object.entries(NOMBRE_GEN)) {
+        if (datos.niveles[clave] !== undefined) texto += ` · nivel ${nombre} ${decimal(datos.niveles[clave], 2)}`;
+      }
+      if (datos.niveles.longevidad !== undefined) {
+        const riesgo = 1 + ((enMundo.riesgoNivelMaximo - 1) * datos.niveles.longevidad) / 14;
+        texto += ` (riesgo de morir al azar: ${decimal(100 * riesgo, 0)} % del normal)`;
+      }
     }
     return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma de ${datos.cromosoma.length} letras: ${datos.cromosoma}`;
   }

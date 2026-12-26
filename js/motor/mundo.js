@@ -7,6 +7,7 @@ import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
+import { nivelesDe } from './cromosoma.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -89,7 +90,8 @@ export const NIVELES = ['Plantas', 'Herbívoros', 'Carnívoros'];
 
 /** Si la distancia de nacimiento es un gen (con la cadena trófica no actúa). */
 export function conDistanciaHeredable(p) {
-  return p.distanciaHeredable === 'si' && p.cadenaTrofica !== 'si';
+  const enCromosoma = p.cromosoma === 'si' && p.distanciaCromosoma === 'si'; // la lee cromosoma.js
+  return (p.distanciaHeredable === 'si' || enCromosoma) && p.cadenaTrofica !== 'si';
 }
 
 /** Partidas de la contabilidad de energía y contadores de sucesos. */
@@ -194,6 +196,8 @@ export function crearMundo(parametros, semilla = 1) {
     nFundadores: 0,
     tablaCodigo: null,
     // Capacidades del cromosoma que se encienden por separado (ver cromosoma.js).
+    genesLeidos: [], // genes que se leen del cromosoma (almacenamiento, umbral, dote, distancia, longevidad)
+    riesgo: null,    // con longevidad: por cuánto se multiplica la probabilidad de morir al azar de cada uno
     cromAtaque: false,
     ataques: null,  // con varios tipos de ataque: la cifra de cada tipo, un array por tipo
     defensas: null, // y la de su defensa
@@ -315,7 +319,8 @@ export function rejillaDe(mundo, nivel) {
  * (sin él es una planta), `fuerza` (carnívoros) y `distSemilla` (plantas). Con
  * cromosoma, `cromosoma` (texto o array con sus letras; sin él, se sortea) y
  * `fundador` (el del organismo del que es clon; sin él, es un fundador nuevo); si
- * la movilidad se lee del cromosoma, su velocidad es la que salga de él y no `vel`.
+ * la movilidad se lee del cromosoma, su velocidad es la que salga de él y no `vel`,
+ * y lo mismo con la capacidad, el umbral, la reserva y la distancia (cromosoma.js).
  * Con rutas metabólicas, `rutas` (la máscara de las que tiene; sin ella, se
  * sortea) y `fundador`, igual que con cromosoma.
  * `energia` se recorta a su capacidad. Devuelve su índice, o -1 si la casilla
@@ -379,6 +384,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
   // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
   if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
+  mundo.energia[i] = Math.min(energia, mundo.cap[i]); // la capacidad puede haber salido del cromosoma
   derivar(mundo, i);
   return i;
 }
@@ -989,6 +995,8 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     tramo: mundo.tramo[i], giro: mundo.giro[i],
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
+    // Con genes leídos del cromosoma: el nivel (0 a 14) de todas las capacidades encendidas.
+    ...(mundo.genesLeidos.length > 0 ? { niveles: nivelesDe(mundo, i) } : {}),
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
     // Con varios tipos de ataque leídos del cromosoma: las cifras de cada tipo, por orden.

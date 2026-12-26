@@ -303,6 +303,23 @@ decisiones y quién las tomó, está en la
   - `reproduccionCromosoma = si`: en el paso 7 del turno, quien pasa de su umbral solo intenta
     criar con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14`
     (`1240 3101001213020`); gasta un número al azar por organismo y ciclo en que pasa del umbral.
+- **Cinco genes que se pueden leer del cromosoma**, cada uno con su opción (apagadas, todo va igual,
+  número a número). El valor va en línea recta del de «sin el código» al del nivel 14 y sustituye al
+  gen de siempre, que deja de heredarse como cifra y de mutar con `sigmaLog`:
+
+  | Opción | Qué pone el nivel | Sin el código → nivel 14 (por defecto) | Secuencia |
+  |---|---|---|---|
+  | `almacenCromosoma` | la capacidad `cap` (reserva máxima) | `almacenSinCodigo` 500 → `almacenNivelMaximo` 3000 | `0124 3322000100111` |
+  | `umbralCromosoma` | el umbral de reproducción | `umbralSinCodigo` 400 → `umbralNivelMaximo` 110 | `2104 0302210001311` |
+  | `reservaCromosoma` | la energía que recibe la cría | `reservaSinCodigo` 30 → `reservaNivelMaximo` 150 | `3133 2020011030113` |
+  | `distanciaCromosoma` | la distancia de nacimiento (la regla de `distanciaHeredable`) | `distanciaSinCodigo` 1 → `distanciaNivelMaximo` 8 | `1333 2030110231001` |
+  | `longevidadCromosoma` | por cuánto se multiplica la probabilidad `k/8` del paso 5 | 1 → `riesgoNivelMaximo` 0,1 | `3331 0110003311220` |
+
+  Con las cuatro letras del código de la nota solo cabían dos códigos más. Los demás usan otras
+  letras: se toman los de probabilidad más parecida a la del de la fotosíntesis (con
+  `semillaCodigo = 0`, 0,91 veces la suya). Los organismos al azar siguen entrando con la energía
+  sorteada en el rango inicial del umbral, sin pasar de su capacidad. La longevidad no protege del
+  hambre ni de los ataques.
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
   apagan los dos tipos de ataque y la cadena trófica. `parentesco` se apaga salvo con
   `ataqueCromosoma = si`.
@@ -335,6 +352,11 @@ decisiones y quién las tomó, está en la
   desde la última reposición.
 - Contabilidad: se añade `clonados`; cada organismo lleva `fundador`, el organismo al azar del
   que desciende.
+- **Reparto del genoma** (solo se mide si la longitud cambia; `js/motor/genoma.js`). Una letra codifica una
+  capacidad si está en las 17 de la copia que cuenta, la de más nivel, aunque no coincida con la secuencia.
+  Los genes pueden solaparse, así que puede codificar varias. Es **ADN basura** la que no codifica ninguna:
+  también las copias peores de un gen repetido y el gen de la capacidad sin efecto. Se da la fracción del
+  cromosoma que codifica 0, 1, 2 y 3 capacidades o más, de media entre los organismos.
 
 ## Rutas metabólicas al azar (experimento 17)
 

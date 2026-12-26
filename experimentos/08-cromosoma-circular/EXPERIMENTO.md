@@ -554,6 +554,14 @@ primera parte, número a número.
 | `reproduccionCromosoma` | `no` | `si`: la probabilidad de intentar criar se lee del cromosoma |
 | `probCriaSinCodigo` | 0,002 | probabilidad por ciclo de intentar criar sin el código de la reproducción |
 
+Desde el 2026-12-26 se pueden leer también del cromosoma, cada una con su opción, el almacenamiento
+(`almacenCromosoma`), el umbral de reproducción (`umbralCromosoma`), la energía que se da a la cría
+(`reservaCromosoma`), la distancia de nacimiento (`distanciaCromosoma`) y la longevidad
+(`longevidadCromosoma`). Las pidió Juan Luis («que más capacidades dependan del cromosoma»); la lista
+concreta y los valores por defecto son de Claude, **sin revisar por Juan Luis**. En las corridas de
+esta ficha están apagadas y no hay nada medido con ellas. Las reglas, en
+[ESPECIFICACION.md](../../ESPECIFICACION.md).
+
 **Decisiones**
 
 | Decisión | Quién | Por qué |

@@ -71,3 +71,19 @@ Escrito el 2026-12-26, con todas las corridas terminadas. Los informes están en
 - **03:32, semilla 1** (exploración; es el mundo exportado hasta el año 10,6): convivencia en el 63 % de las
   muestras de los años 10 a 20, el único mundo de 18 que cumple el criterio. En él la puerta no se cierra
   (cociente de H2, 1,34).
+
+## Añadido tras una revisión
+
+Escrito el 2026-12-26 por la noche, después de ver todos los datos. Nada de esto es comprobación: es otra lectura de los mismos 18 mundos.
+
+- **No consta en git que el protocolo sea anterior a los datos**: entraron en el mismo commit (`4a5b014`).
+- **Convivencia:** solo 15 mundos llegan al año 10, así que es 1 de 15. En el 03:32 depende del mínimo que se pida a cada forma: 82 % de las
+  muestras con el 3 %, 63 % con el 5 % (el fijado), 34 % con el 7 % y 15 % con el 10 %.
+- **Umbral de luz:** el protocolo dice «la luz le cubre gastos» sin decir en qué latitud. Se usó el del ecuador. Con el de cada latitud, el 03:32
+  baja al 47,4 %, y ningún mundo cumple el criterio (`datos/umbral-por-latitud.txt`).
+- **Sitios nuevos del gen de la fotosíntesis:** 17 llegaron al 5 % de la población. H3 se miró en 12; los otros 5 venían de organismos
+  sembrados al azar al principio.
+- **Salidas del techo de defensa:** la medida 5 solo seguía el gen de la fotosíntesis. Siguiendo también el de la defensa hay cuatro mundos en que
+  se sale, no tres: en 02:57, semilla 8, se salió sin dejar de ser planta (`datos/salidas-del-techo.txt`).
+- **Herencia de «protegida» y «expuesta»:** se compara (parte que sigue − azar) / (1 − azar), a un año. Es peor en las protegidas en 6 de los 8
+  mundos con linajes duraderos, y prácticamente igual en 03:32 (0,90 y 0,90) y en 02:57, semilla 1 (0,93 y 0,95).

@@ -23,12 +23,18 @@ const filas = [
   ['02:23, semilla 1', s('0223', 1)], ['01:24, semilla 1', s('0124', 1)],
 ].map(([n, d]) => `<tr><th scope="row" class="name">${n}</th><td>${p100(d.maximoCazadores, 0)}</td><td>${p100(d.convivencia, 0)}</td><td>${sigue(d, 1, 0)}</td><td>${sigue(d, 4, 0)}</td><td>${sigue(d, 1, 1)}</td><td>${sigue(d, 1, 2)}</td></tr>`).join('');
 
+// Convivencia del 03:32 si se pide otro mínimo a cada forma. Como en el informe, sin la muestra del día en que empieza el año 10.
+const muestras = t332.serie.filter((m) => m.a > 10);
+const conCorte = (c) => muestras.filter((m) => [0, 1, 2].every((k) => m.c[k] >= c * m.N)).length / muestras.length;
+if (Math.abs(conCorte(0.05) - t332.convivencia) > 1e-6) throw new Error('El recuento con el 5 % no coincide con el del informe.');
+const cortes = [0.03, 0.07, 0.1].map((c) => p100(conCorte(c), 0));
 const pico = s1.formas[0], final = s1.formas[1];
 const arb = arbol(s1, { alto: 520 });
 const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Callejones con puerta trasera</title>
-<meta name="claude:search" content="Artículo de divulgación sobre vida artificial, en español. Comprueba si en el simulador Ecosystems2027 hay callejones evolutivos: linajes de cazadores que siguen siendo cazadores y plantas atrapadas por el orden de sus genes. Incluye un árbol genealógico, gráficas, tablas, límites y cómo repetirlo.">
+<meta name="author" content="Juan Luis Salas García">
+<meta name="claude:search" content="Artículo de divulgación sobre vida artificial, en español. Comprueba si en el simulador Ecosystems2027 hay callejones evolutivos: linajes de cazadores que siguen siendo cazadores y plantas con un tope de defensa por el orden de sus genes. Incluye un árbol genealógico, gráficas, tablas, límites y cómo repetirlo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10161c);--ink:light-dark(#14202b,#e6ebef);--gris:light-dark(#586673,#9dabb7);--raya:light-dark(#d9dfe4,#2b3640);--campo:light-dark(#eef3ef,#17212a);--caz:light-dark(#d8412f,#ef5b4c);--ori:light-dark(#00a07c,#17b08c);--nue:light-dark(#2f6fd6,#4a8cf0)}
@@ -64,8 +70,8 @@ footer{padding:0 0 60px}
 </style></head><body>
 <header><div class="ancho">
 <h1>Callejones con puerta trasera</h1>
-<p>En un mundo artificial, muchos descendientes de cazadores siguen cazando y muchas plantas siguen siendo como eran. Pero casi ningún callejón está cerrado del todo, y a veces la salida pasa por dejar de ser planta.</p>
-<p class="firma">Un análisis de 18 mundos simulados con Ecosystems2027 · 26 de diciembre de 2026 · Simulador e hipótesis: el autor de Ecosystems2027 · Análisis y redacción: Claude</p>
+<p>En un mundo artificial, algunos linajes de cazadores cambian durante años sin dejar de cazar, y algunas plantas tienen un tope de defensa por el orden de sus genes. A veces, la salida pasa por dejar de ser planta durante un tiempo.</p>
+<p class="firma">Un análisis de 18 mundos simulados con Ecosystems2027 · 26 de diciembre de 2026 · Simulador e hipótesis: Juan Luis Salas García · Análisis y redacción: Claude · Segunda versión, <a href="#cambios">corregida tras una revisión</a></p>
 <div class="clave"><span style="--c:var(--ori)">planta, con el gen de la fotosíntesis en su sitio original</span><span style="--c:var(--caz)">cazador</span><span style="--c:var(--nue)">planta, con el gen en un sitio nuevo</span></div>
 <div class="scroll arbol">${arb.svg('', 'Árbol genealógico de 90 organismos vivos al final de un mundo: las plantas originales dan cazadores, y de los cazadores salen plantas con el gen de la fotosíntesis en otro sitio')}</div>
 <p class="firma">Antepasados de 90 organismos elegidos al azar entre los vivos en el año 20 (archivo de las 02:57, semilla 1). Cada línea es un linaje; el tiempo va hacia la derecha.</p>
@@ -76,9 +82,9 @@ footer{padding:0 0 60px}
 <p>El autor del simulador guardó varios mundos porque le parecía ver en ellos tres maneras de vivir que no se mezclaban: depredadores que evolucionan y dan variantes, pero siguen siendo depredadores; organismos que viven de la luz con pocas defensas, y otros que viven de la luz muy defendidos. Es decir, biodiversidad y callejones evolutivos. ¿Es así, o es una impresión?</p>
 <p>La respuesta corta tiene tres partes:</p>
 <ul>
-<li><b>Los linajes duraderos de cazadores existen, pero no en todos los mundos.</b> Aparecen en 8 de los 18. En 5 de esos 8, al menos el 94 % de los descendientes de un cazador siguen cazando un año después.</li>
-<li><b>Las tres formas de vida conviven de forma prolongada en un solo mundo,</b> justo el último que guardó el autor. En los demás, la convivencia es breve o no llega a darse.</li>
-<li><b>Los callejones son reales, pero tienen salida.</b> El orden de los genes en el cromosoma impide a algunas plantas defenderse. En tres mundos, los que escaparon de ese límite descendían de cazadores que habían perdido la fotosíntesis y volvieron a adquirirla en otro sitio del cromosoma.</li>
+<li><b>Los linajes duraderos de cazadores existen, pero no en todos los mundos.</b> Aparecen en 8 de los 18, y en 3 de los 10 que se simularon para comprobarlo (los demás sirvieron para explorar, y varios se guardaron porque ya se veía algo en ellos). En 5 de los 8, al menos el 94 % de los descendientes de un cazador siguen cazando un año después.</li>
+<li><b>Las tres formas de vida conviven de forma prolongada en un solo mundo,</b> el último que guardó el autor, de los 15 que llegan al año 10. Depende de cuánto se le pida a cada forma, y ese mundo no se ha repetido con otra semilla.</li>
+<li><b>El orden de los genes pone un tope a la defensa de algunas plantas,</b> y ese tope dura mientras los genes no cambien de sitio. Se vio salir de él en cuatro mundos. En tres, los que salieron descendían de cazadores que habían perdido la fotosíntesis y la recuperaron en otro sitio del cromosoma; en el cuarto, de plantas que no habían dejado de serlo.</li>
 </ul>
 
 <h2>Cómo es este mundo</h2>
@@ -91,9 +97,10 @@ footer{padding:0 0 60px}
 <ul>
 <li><b>Cazador:</b> tiene ataque, y la luz sola no le cubre los gastos.</li>
 <li><b>Planta protegida o expuesta:</b> vive de la luz, y su defensa resiste, o no, a la mitad de los cazadores que hay en ese momento.</li>
-<li><b>Conviven</b> las tres si cada una es al menos el 5 % de la población.</li>
+<li><b>Conviven</b> las tres en un momento dado si cada una es al menos el 5 % de la población.</li>
 <li><b>Linaje duradero de cazadores:</b> dura dos años o más y llega al 1 % de la población.</li>
 </ul>
+<p>«Protegida» y «expuesta» son los dos lados de una raya: el ataque típico de los cazadores de ese momento. Si ellos cambian, la raya se mueve. No está demostrado que las plantas formen dos grupos separados.</p>
 <p>Los mundos se nombran por la hora a la que se guardó su archivo. El de las 03:32 merece mención aparte: la repetición sigue la serie exportada por el autor hasta su último día (año 10,6), así que se trata del mismo mundo que él vio. El de las 02:57 no se pudo reproducir: la mortalidad de su serie no corresponde a la del archivo, probablemente porque se cambió con la simulación en marcha. Lo analizado es lo que sale de ese archivo.</p>
 
 <h2>Los cazadores, si se asientan, suelen seguir cazando</h2>
@@ -114,10 +121,12 @@ footer{padding:0 0 60px}
 <div class="scroll tabla"><table><thead><tr><th class="name">Mundo</th><th>Máximo de cazadores</th><th>Tiempo en que conviven las tres</th><th>Cazadores que siguen a 1 año</th><th>Cazadores que siguen a 4 años</th><th>Expuestas que siguen a 1 año</th><th>Protegidas que siguen a 1 año</th></tr></thead><tbody>${filas}</tbody></table></div></figure></div>
 <div class="texto">
 <p>El mundo de las 03:32 es el que mejor da la razón al autor. En el tramo que él vio, hasta el año 10,6, los cazadores acababan de asentarse y ya eran cerca de un tercio de la población. Al continuar la simulación, las tres formas convivieron el ${p100(t332.convivencia, 0)} del tiempo entre los años 10 y 20, el único caso que supera el listón de la mitad. El 97 % de los descendientes de cazadores cazaba un año después, y el 78 %, a los cuatro años. Pero tampoco ahí fue para siempre: desde el año 17 los cazadores se desploman, y en el 20 quedan 115 en una población de 56 000.</p>
+<p>Ese ${p100(t332.convivencia, 0)} depende de lo que se pida a cada forma. Con un mínimo del 3 % de la población sería el ${cortes[0]}; con el 7 %, el ${cortes[1]}, y con el 10 %, el ${cortes[2]}. La forma que falla es casi siempre la de las plantas protegidas, que entre los años 11 y 16 son pocas. Además, es una sola semilla: no se sabe si otro mundo con los mismos parámetros haría lo mismo.</p>
 <p>También hay variantes dentro de un linaje. En la semilla 3 de las 02:57, un único linaje de cazadores nació en el año 6,3 y seguía vivo casi catorce años después. En su mejor momento sumaba 3 968 individuos con 510 cromosomas distintos, que diferían de media en 7 letras de 30. Su ataque había subido de 4 a 8. Había cambiado mucho sin dejar de cazar.</p>
 <p>Pero hay excepciones. En la semilla 4 de ese mismo archivo, solo el 9 % de los descendientes de cazadores cazaba un año después: el resto eran plantas protegidas. En la semilla 1 pasó lo mismo, más despacio: a los cuatro años quedaba el 0,3 %. Ahí cazar no fue un destino, sino una etapa.</p>
-<p>¿Y viven de verdad de la caza? Casi siempre: en las semillas 4, 6 y 8 de las 02:57, al menos el 98 % de su energía viene de las presas, y en el mundo de las 03:32, el 89 %. La excepción es la semilla 1 de las 02:23, cuyos cazadores conservaban una fotosíntesis débil: ahí solo se puede asegurar el 43 %.</p>
-<p>De las tres formas, <b>las plantas muy defendidas son la menos estable</b>: según el mundo, al cabo de un año sigue protegida entre el 5 % y el 97 % de su descendencia, mientras que en las expuestas nunca baja del 67 %. Parte de eso no es culpa suya. Si los cazadores mejoran, una planta deja de contar como protegida sin haber cambiado.</p>
+<p>¿Y viven de verdad de la caza? En cuatro de los cinco mundos de la tabla en que se midió, sí: en las semillas 4, 6 y 8 de las 02:57, al menos el 97 % de su energía viene de las presas, y en el mundo de las 03:32, al menos el 88 %. La excepción es la semilla 1 de las 02:23, cuyos cazadores conservaban una fotosíntesis débil: ahí solo se puede asegurar el 42 %. En los otros tres mundos (las semillas 1 y 3 de las 02:57 y el de las 01:24) no se midió la energía, así que no se sabe.</p>
+<p>¿Se heredan igual las dos formas de ser planta? En seis de los ocho mundos de la tabla, <b>estar protegida se hereda peor que estar expuesta</b>, una vez descontado lo que saldría por azar. En los otros dos, el de las 03:32 y la semilla 1 de las 02:57, se heredan prácticamente igual. Parte de la diferencia no es cosa de las plantas: si los cazadores mejoran, una planta deja de contar como protegida sin haber cambiado.</p>
+<p>Fuera de la tabla, estar expuesta tampoco es siempre estable. Al cabo de un año seguía expuesto el 47 % de los descendientes en la semilla 2 de las 02:57, el 11 % en la semilla 5 y el 5 % en el mundo de las 01:02, aunque este último dato sale de solo 491 descendientes.</p>
 
 <h2>¿Se les cierra la puerta a los cazadores?</h2>
 <p>Que los hijos se parezcan a los padres no basta para hablar de callejón. Un callejón es un sitio del que cuesta salir. Para un cazador, salir es recuperar la fotosíntesis, y se puede calcular con exactitud la probabilidad de que una cría lo consiga cambiando una sola letra.</p>
@@ -134,46 +143,58 @@ footer{padding:0 0 60px}
 <p>El límite más claro no estaba en los cazadores. Para cada disposición de los genes se puede calcular la defensa máxima que permite a una planta seguir viviendo de la luz, por muchas mutaciones que acumule sin mover los genes de sitio. En algunos mundos ese techo es bajo:</p>
 <ul>
 <li>02:57, semilla 1: defensa máxima 4,4 de 14.</li>
-<li>02:57, semilla 4: 3,1, apenas por encima del ataque típico de sus cazadores, que era 3.</li>
+<li>02:57, semilla 4: 3,1 o 3,8, según dónde esté el gen de la defensa. El ataque típico de sus cazadores era 3.</li>
+<li>02:57, semilla 8: 3,8.</li>
 <li>02:23, semilla 1: 6,5. Los cazadores atacaban con 7.</li>
 </ul>
-<p>Mejorar letra a letra no sirve de nada contra un techo así. Hay que cambiar un gen de sitio, y para una planta eso es peligroso, porque mientras tanto puede quedarse sin fotosíntesis. Un cazador no tiene ese problema: ya vive sin ella.</p>
-<p>Eso es lo que muestra el árbol del principio. Unas plantas perdieron el gen de la fotosíntesis y vivieron de la caza, de media, algo más de un año. Mientras cazaban podían acumular cambios en el trozo de cromosoma donde había estado el gen. Después una sola letra creó la clave en otro sitio, y sus descendientes volvieron a la luz con un techo de defensa de 14.</p>
+<p>Mientras los genes sigan donde están, cambiar letras no permite pasar de ese techo. Para superarlo hay que mover un gen de sitio. Eso es lo calculado; no significa que ningún linaje pueda salir, y de hecho en estos cuatro mundos salieron.</p>
+<h3>Tres salidas pasando por la caza</h3>
+<p>El árbol del principio muestra una de ellas. Unas plantas perdieron el gen de la fotosíntesis y vivieron de la caza, de media, algo más de un año. Mientras cazaban podían acumular cambios en el trozo de cromosoma donde había estado el gen. Después una sola letra creó la clave en otro sitio, y sus descendientes volvieron a la luz con un techo de defensa de 14.</p>
 <figure><figcaption><b>Tres cromosomas del mismo mundo</b> (02:57, semilla 1, año 15), los más comunes de cada grupo. Cada fila marca las letras que ocupa un gen: en color, las que suman; en gris, las que no encajan.</figcaption>
 <h3>Planta original</h3>${cromosoma(pico.original.comun[0])}
 <h3>Cazador</h3>${cromosoma(pico.cazador.comun[0])}
 <h3>Planta con el gen en un sitio nuevo</h3>${cromosoma(pico.nuevo.comun[0])}</figure>
-<p>En los tres mundos con techo bajo, esas nuevas plantas acabaron siendo mayoría en algún momento: el 93 %, el 99 % y el 61 % de la población. En los tres, prácticamente todas descendían de cazadores.</p>
+<p>En las semillas 1 y 4 de las 02:57 y en la 1 de las 02:23, las plantas con el gen en un sitio nuevo acabaron siendo mayoría en algún momento: el 93 %, el 99 % y el 61 % de la población. En los tres mundos, prácticamente todas descendían de cazadores. Pero tener un techo más alto no es lo mismo que aprovecharlo. Las que de verdad tenían más defensa de la que permitía el sitio anterior llegaron, como mucho, al 92,2 %, el 27,5 % y el 43,7 %.</p>
+<p>¿Por qué cazando? Una explicación posible es que mover el gen de la fotosíntesis le sale caro a una planta, que mientras tanto puede quedarse sin luz, y no a un cazador, que ya vive sin ella. Es una interpretación: no se ha medido, y no vale para todos los casos.</p>
+<h3>Y una sin dejar de ser planta</h3>
+<p>En la semilla 8 de las 02:57, el 95 % de la población tenía un techo de 3,8 hacia el año 4,5. Cuatro años después, el 93,5 % eran plantas con más defensa que ese techo, y lo habían conseguido sin pasar por la caza: habían movido el gen de la <b>defensa</b>, no el de la fotosíntesis. La primera versión de este artículo no lo vio porque solo seguía el de la fotosíntesis. Esas plantas tenían un poco de ataque, y no se guardó si comían algo.</p>
+<p>La cuenta es, por tanto, de tres salidas de cuatro pasando por la caza. En otros dos mundos (la semilla 5 de las 02:23 y la 6 de las 02:57) más de la mitad de la población llegó a tener un techo bajo (menos de 7 de 14), y no se vio ninguna salida de ese tipo que prosperase. Con tan pocos casos no se puede decir cuál es el camino habitual.</p>
 </div>
 
 <div class="campo"><div class="texto"><h2>Lo que no salió como se esperaba</h2>
 <ul>
-<li><b>Cazar no es la única salida.</b> La hipótesis escrita de antemano decía que un gen de la fotosíntesis en un sitio nuevo vendría siempre de un antepasado cazador, y que un solo caso en contra la desmentía. Hubo cuatro. De los doce sitios nuevos que llegaron al 5 % de la población, ocho vinieron de cazadores y cuatro de plantas que pasaron de un sitio a otro sin dejar de vivir de la luz.</li>
-<li><b>El desvío no siempre mejora el techo.</b> De los ocho sitios que vinieron de cazadores, solo cuatro, en tres mundos, permitían más defensa que el anterior. Que las tres mayorías salieran de cazadores se vio después de mirar los datos: es una pista, no una confirmación.</li>
-<li><b>La convivencia es la excepción.</b> El criterio era que las tres formas fueran abundantes en más de la mitad de las muestras. Lo cumplió un mundo de 18, y ninguno de los diez de comprobación.</li>
+<li><b>Cazar no es la única salida.</b> La hipótesis escrita de antemano decía que un gen de la fotosíntesis en un sitio nuevo vendría siempre de un antepasado cazador, y que un solo caso en contra la desmentía. Hubo cuatro. En total, 17 sitios nuevos llegaron al 5 % de la población. Cinco no cuentan aquí, porque ya los traían organismos sembrados al azar al principio: no los produjo la evolución. De los otros doce, ocho vinieron de cazadores y cuatro de plantas que pasaron de un sitio a otro sin dejar de vivir de la luz.</li>
+<li><b>El desvío no siempre mejora el techo.</b> De los ocho sitios que vinieron de cazadores, solo cuatro, en tres mundos, permitían más defensa que el anterior. Que tres de las cuatro salidas pasaran por la caza se vio después de mirar los datos: es una pista, no una confirmación.</li>
+<li><b>La convivencia es la excepción.</b> El criterio era que las tres formas fueran abundantes en más de la mitad de las muestras. Lo cumplió uno de los 15 mundos que llegaron al año 10, y ninguno de los diez de comprobación.</li>
 <li><b>El mundo de las 02:23 no se repite.</b> Lo que se ve en la semilla guardada no apareció en ninguna de las cinco de comprobación.</li>
 </ul></div></div>
 
 <div class="texto">
 <h2>Qué se puede concluir</h2>
-<p>La impresión del autor es correcta para el mundo que tenía delante y para varios más: hay linajes que se diversifican sin dejar de cazar, y plantas expuestas cuyos descendientes siguen expuestos. No es una propiedad garantizada de esas reglas. Depende del azar de cada semilla y suele durar años, no toda la simulación.</p>
-<p>Sobre los callejones conviene separar dos cosas. Una es seguir igual porque los genes no dejan otra opción; la otra, seguir igual porque cambiar no compensa. En las plantas con techo bajo se ha encontrado lo primero. En los cazadores del mundo de las 03:32, con la vuelta genéticamente abierta, parece lo segundo.</p>
+<p>En el mundo que el autor tenía delante se ve lo que él decía: linajes de cazadores que se diversifican sin dejar de cazar, y plantas a los dos lados del ataque de esos cazadores, durante unos nueve años. Lo de los cazadores aparece también en otros mundos; la convivencia prolongada de las tres formas, no. Nada de eso está garantizado por las reglas: depende del azar de cada semilla y suele durar años, no toda la simulación. Queda por saber si las plantas protegidas y las expuestas son dos grupos o los extremos de uno solo.</p>
+<p>Sobre los callejones conviene separar dos cosas. Una es seguir igual porque los genes no dejan otra opción; la otra, seguir igual porque cambiar no compensa. En las plantas con techo bajo hay un límite de la primera clase, calculado, aunque solo dura hasta que un gen cambia de sitio. En los cazadores del mundo de las 03:32, con la vuelta genéticamente abierta, podría ser lo segundo, pero falta medirlo.</p>
 <p>La biología tiene preguntas parecidas. Bridgham, Ortlund y Thornton encontraron una proteína que ya no podía recuperar fácilmente su función antigua porque habían cambiado otras piezas a su alrededor. Y en Avida, otro mundo artificial, se ha visto que mutaciones perjudiciales pueden servir de paso hacia algo mejor. Perder la fotosíntesis y acabar siendo una planta mejor defendida se parece a esto último. Es una semejanza, no una prueba de que ocurra por las mismas causas.</p>
 
 <h2>Límites</h2>
 <ul>
 <li>Son pocas semillas: ocho, seis y una de cada uno de los demás archivos. Los tres mundos de 75 letras solo se siguieron entre 5 y 8 años.</li>
 <li>Las semillas 1 a 3 de las 02:57, la 1 de las 02:23 y las de los otros cuatro archivos sirvieron para explorar. Como comprobación solo cuentan las semillas 2 a 6 de las 02:23 y 4 a 8 de las 02:57.</li>
+<li>El protocolo se escribió antes de simular las semillas de comprobación, pero en el repositorio entró a la vez que los datos, así que otra persona no puede comprobarlo.</li>
+<li>Todos los mundos usan la misma tabla de claves para los genes. No se sabe qué pasaría con otra.</li>
+<li>La luz disminuye hacia los polos, y aquí se decide quién «vive de la luz» con lo que hace falta en el ecuador. Algunas plantas con algo de ataque no cubrirían gastos donde están. Si se cuentan como cazadores, la convivencia del mundo de las 03:32 baja del 63 al 47 %, por debajo del listón de la mitad, y la de la semilla 1 de las 02:57 sube del 15 al 46 %. Con ese criterio, ningún mundo llegaría al listón. Las cuatro salidas del techo son las mismas con los dos.</li>
 <li>Con una foto cada 40 días se pierden los cambios más breves.</li>
 <li>En cromosomas tan cortos los genes chocan casi por fuerza. El único mundo de 75 letras con un cambio de sitio no tenía un techo bajo, así que el callejón de las plantas puede ser propio de los cromosomas cortos.</li>
 </ul>
+
+<h2 id="cambios">Qué ha cambiado en esta versión</h2>
+<p>Una revisión de la primera versión encontró que las cifras coincidían con los datos, pero que varias frases decían más de lo que los datos permiten. Se ha añadido el cuarto mundo que salió del techo, se ha corregido lo que se decía de la estabilidad de las plantas y se han separado mejor los cálculos de las interpretaciones. Hay una repetición preparada, con mundos nuevos, para comprobar la convivencia y la salida por la caza.</p>
 
 <h2>Cómo repetirlo</h2>
 <p>Los programas, el protocolo y los resultados de cada mundo están en el repositorio, en <code>articulos/callejones-evolutivos</code>. Para un mundo:</p>
 <pre>node herramientas/genealogia-cromosoma.mjs --parametros experimentos/parametros-20261226-0257.json \\
      --semilla 1 --anios 20 --muestra 40 --salida /tmp/mundo
 node herramientas/analizar-genealogia.mjs --entrada /tmp/mundo --desde 10 --json /tmp/mundo.json</pre>
-<p>Las medidas de la tabla son de los años 10 a 20, salvo en el de las 01:24 (años 1 a 4,8). El tramo del mundo de las 03:32 que vio el autor está analizado aparte, en <code>datos/0332-s1-exportado.txt</code>.</p>
+<p>Las medidas de la tabla son de los años 10 a 20, salvo en el de las 01:24 (años 1 a 4,8). El tramo del mundo de las 03:32 que vio el autor está analizado aparte, en <code>datos/0332-s1-exportado.txt</code>. Las salidas del techo están en <code>datos/salidas-del-techo.txt</code>, y la convivencia con el umbral de luz de cada latitud, en <code>datos/umbral-por-latitud.txt</code>; esas dos medidas se hicieron con herramientas que todavía no están en la rama principal.</p>
 </div></main>
 <footer><div class="texto"><h2>Referencias</h2><ul>
 <li>Bridgham, J. T., Ortlund, E. A. y Thornton, J. W. (2009). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6141187">An epistatic ratchet constrains the direction of glucocorticoid receptor evolution</a>. <i>Nature</i> 461, 515-519.</li>
