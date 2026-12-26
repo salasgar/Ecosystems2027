@@ -257,6 +257,17 @@ test('validar: el máximo nunca es menor que las letras del principio', () => {
   assert.equal(validar({ longitudCromosoma: 60, longitudMaxima: 80 }).longitudMaxima, 80);
 });
 
+test('se puede empezar con solo 5 letras, y el mundo sigue siendo coherente', () => {
+  assert.equal(validar({ longitudCromosoma: 5 }).longitudCromosoma, 5);
+  assert.equal(validar({ longitudCromosoma: 4 }).longitudCromosoma, 5);
+  const m = mundo19({ longitudCromosoma: 5, mutacionLongitud: 0.05 });
+  assert.equal(m.p.longitudCromosoma, 5);
+  avanzar(m, 3000);
+  verificarEstado(m);
+  assert.ok(m.N > 0);
+  assert.ok(Array.from(m.letras.subarray(0, m.N)).some((n) => n > 5));
+});
+
 test('colocar: con longitud variable vale cualquier longitud permitida; con la fija, solo la del parámetro', () => {
   const m = mundoMudo({ cromosoma: 'si', longitudCromosoma: 20, mutacionLongitud: 0.01, longitudMaxima: 40 });
   assert.throws(() => colocar(m, 0, 0, genes({ cromosoma: '102' }), 1), /letras/);
