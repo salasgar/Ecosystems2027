@@ -409,8 +409,16 @@ export function desconocidas(entrada = {}) {
 }
 
 /** Avisos sobre combinaciones de parámetros que suelen acabar mal. */
-export function avisos(p) {
+export function avisos(parametros) {
   const lista = [];
+  // De los genes que se lean del cromosoma cuentan sus valores extremos, no los de la siembra.
+  const p = { ...parametros };
+  for (const [gen, inicial] of [['almacen', 'capacidad'], ['umbral', 'umbral'], ['reserva', 'reserva']]) {
+    if (p.cromosoma !== 'si' || p[`${gen}Cromosoma`] !== 'si') continue;
+    const extremos = [p[`${gen}SinCodigo`], p[`${gen}NivelMaximo`]];
+    p[`${inicial}InicialMin`] = Math.min(...extremos);
+    p[`${inicial}InicialMax`] = Math.max(...extremos);
+  }
   const noche = p.ciclosPorDia / 2;
   const gastoMin = p.mantenimiento + p.costeCapacidad * p.capacidadInicialMin;
   if (p.modoLuz !== 'elevacion' && p.ganancia <= 2 * p.mantenimiento) {

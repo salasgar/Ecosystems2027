@@ -565,6 +565,16 @@ function valorDeGen(mundo, i, gen) {
   return gen.sin + (gen.salto * nivel) / NIVEL_MAXIMO;
 }
 
+/**
+ * Cifra (0 a 100) del nivel que tiene el organismo `i` en un gen leído del cromosoma (uno
+ * de `mundo.genesLeidos`). Se saca del valor del gen; si vale lo mismo con cualquier nivel,
+ * hay que volver a leer las letras.
+ */
+export function cifraDeGen(mundo, i, gen) {
+  if (gen.salto !== 0) return (100 * (gen.valores[i] - gen.sin)) / gen.salto;
+  return CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
+}
+
 /** Lee del cromosoma del organismo `i` el ataque y la defensa de los tipos desde el número `desde` (0 es el primero). */
 function leerAtaques(mundo, i, desde) {
   if (mundo.ataques === null) return;
