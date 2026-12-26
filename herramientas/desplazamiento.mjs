@@ -89,7 +89,7 @@ function simular({ parametros, semilla, anios, medida }) {
 }
 
 /** Resumen de un grupo de muertes (índices `idx` sobre las columnas `d`). */
-function resumen(titulo, d, idx, p) {
+export function resumen(titulo, d, idx, p) {
   const n = idx.length;
   if (n === 0) return;
   const D = p.ciclosPorDia;

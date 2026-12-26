@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import {
   media, errorTipico, margen, medir, calcularTasas, medidasDelResumen, resumirMuestras, programa,
 } from '../herramientas/cromosoma-capacidades.mjs';
-import { activas, tablaDeCodigo, textoDeLetras, letrasDeTexto, nivelDe } from '../js/motor/cromosoma.js';
+import { activas, distanciaGenetica, tablaDeCodigo, textoDeLetras, letrasDeTexto, nivelDe } from '../js/motor/cromosoma.js';
 import { crearAzar } from '../js/motor/azar.js';
 import { mundoMudo, genes, colocar } from './ayudas.js';
 import { salidaDe, carpetaTemporal, cerca, leerCsv } from './herramientas-ayudas.js';
@@ -153,4 +153,65 @@ test('resumen: el nivel de una zona pesa cada muestra por los organismos que hab
   const medidas = medidasDelResumen({ caps: ['fotosintesis'], tiposAtaque: 0, haySustancias: true, conArmas: false, zonas: [{ casillas: 100 }] });
   const lista = [[1, 14], [9, 4], [0, NaN]].map(([n, nivel], k) => ({ ...muestra(10 * (k + 1)), zonas: [{ n, nivel: { fotosintesis: nivel } }] }));
   cerca(resumirMuestras(lista, 0, 10, 10, medidas)['zona0.nivel.fotosintesis'], (14 + 9 * 4) / 10);
+});
+
+/** Con un tóxico en la mitad este del tablero; los organismos, en las columnas que se dicen. */
+function mundoConToxico(organismos) {
+  const m = mundoMudo({
+    columnas: 16, filas: 16, cromosoma: 'si', longitudCromosoma: L, mutacionLetra: 0, ganancia: 4,
+    mantenimiento: 1, ataqueCromosoma: 'si', toxicos: 1, costeToxico: 5,
+  });
+  organismos.forEach(([col, c, fila = 2]) => colocar(m, fila, col, genes({ cromosoma: c }), 100));
+  return m;
+}
+
+test('zonas: noroeste, noreste, suroeste y sureste, por columna y fila', () => {
+  const m = medirMundo(mundoConToxico([[0, PLANTA], [2, PLANTA], [4, PLANTA], [12, PLANTA], [0, PLANTA, 12], [2, PLANTA, 12],
+    [8, PLANTA, 12], [10, PLANTA, 12], [12, PLANTA, 12], [14, PLANTA, 12]]));
+  assert.deepEqual(m.zonas.map((z) => z.n), [3, 1, 2, 4]);
+});
+
+test('sustancias: quién está ajustado a su casilla, a quién le falta, y quién está en su nicho', () => {
+  // Una planta sin resistencia vive en el oeste; en el este le falta y allí no puede vivir.
+  const m = medirMundo(mundoConToxico([[0, PLANTA], [2, PLANTA], [12, PLANTA]]));
+  cerca(m.ajustados, 2 / 3);
+  cerca(m.faltos, 1 / 3);
+  assert.equal(m.sobrados, 0);
+  cerca(m.enSuNicho, 2 / 3);
+  cerca(m.anchoNicho, 2); // noroeste y suroeste, las tres
+});
+
+test('distancia genética dentro de una zona y entre zonas', () => {
+  // Cada zona, un solo cromosoma: dentro, cero; entre, la distancia entre los dos.
+  const mundo = mundoConToxico([[0, PLANTA], [2, PLANTA], [4, PLANTA], [12, MIXTO], [14, MIXTO], [10, MIXTO]]);
+  const entre = distanciaGenetica(mundo, 0, 3);
+  assert.ok(entre > 0);
+  const m = medirMundo(mundo);
+  assert.equal(m.distanciaDentro, 0);
+  cerca(m.distanciaEntre, entre);
+});
+
+test('dos tipos conviven si cada uno es al menos el 10 %; con menos, no', () => {
+  const de = (mixtos, plantas) => medirMundo(mundoConToxico([
+    ...Array.from({ length: mixtos }, (_, k) => [2 * (k % 4), MIXTO, 2 * Math.floor(k / 4)]),
+    ...Array.from({ length: plantas }, (_, k) => [2 * (k % 4), PLANTA, 6 + 2 * Math.floor(k / 4)]),
+  ])).conviven;
+  assert.equal(de(3, 17), 1); // 15 %
+  assert.equal(de(1, 19), 0); // 5 %
+});
+
+test('brote: al menos la cuarta parte de las muertes del tramo son por depredación', () => {
+  const lista = [muestra(0), muestra(20, { depredacion: 3, azar: 7 }), muestra(40, { depredacion: 5, azar: 15 })];
+  calcularTasas(lista, false);
+  assert.equal(lista[1].brote, 1); // 3 de 10
+  assert.equal(lista[2].brote, 0); // 2 de 10
+});
+
+test('peleas y comidos de cada tipo de ataque: los del primero son el resto', () => {
+  const lista = [muestra(0), muestra(20, { peleas: 100, peleas2: 10, peleas3: 20, peleas4: 30, depredacion: 10, muertes2: 1, muertes3: 2, muertes4: 3 })];
+  calcularTasas(lista, false);
+  [0.4, 0.1, 0.2, 0.3].forEach((v, k) => {
+    cerca(lista[1][`peleasDeTipo${k + 1}`], v);
+    cerca(lista[1][`muertesDeTipo${k + 1}`], v);
+  });
 });

@@ -9,7 +9,7 @@ import { medir as medirCromosoma, genFinal, primerNacido, programa as cromosoma 
 import { mediana as medianaCadena, resumen, programa as cadena } from '../herramientas/cadena.mjs';
 import { medir as medirRutas, mediana as medianaRutas, media as mediaRutas, programa as rutas } from '../herramientas/rutas.mjs';
 import { bits, combinaciones, minimosDe, crearEvaluador } from '../herramientas/rutas-maneras.mjs';
-import { programa as desplazamiento } from '../herramientas/desplazamiento.mjs';
+import { programa as desplazamiento, resumen as resumenDesplazamiento } from '../herramientas/desplazamiento.mjs';
 import { programa as latitud } from '../herramientas/latitud.mjs';
 import { tablaDeRutas, energiaNeta } from '../js/motor/rutas.js';
 import { tablaDeCodigo, textoDeLetras } from '../js/motor/cromosoma.js';
@@ -119,4 +119,18 @@ test('latitud: si la población se extingue a mitad de década, lo medido hasta 
   assert.equal(r.extinguida, true);
   assert.ok(r.periodos.length >= 2, `periodos: ${r.periodos.map((p) => p.nombre).join(', ')}`);
   assert.match(r.periodos.at(-1).nombre, /^años (1|11)-\d+$/);
+});
+
+test('desplazamiento: neto, latitud, camino y cambios de casilla de dos muertes contadas a mano', async () => {
+  // Uno se va 3 columnas y 4 filas (neto 5) andando 12; el otro no se mueve del sitio neto pero anda 18.
+  const d = {
+    dx: [3, 0], dy: [-4, 0], camino: [12, 18], cambios: [6, 0], edad: [100, 300], vel: [0.5, 0], inanicion: [1, 0], especie: [0, 0],
+  };
+  const salida = await salidaDe(() => resumenDesplazamiento('PRUEBA', d, [0, 1], { ciclosPorDia: 10, filas: 90 }));
+  assert.match(salida, /vida \(días\): +media 20 /);
+  assert.match(salida, /inanición: +50 %/);
+  assert.match(salida, /\n +media 2\.5 +mediana 5 .*máximo 5\n/);
+  assert.match(salida, /solo en latitud: +media 2 filas = 4°/);
+  assert.match(salida, /camino recorrido \(casillas\): media 15 /);
+  assert.match(salida, /cambios de casilla: +media 3 +no salen de su casilla: 50 %/);
 });

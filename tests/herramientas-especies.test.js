@@ -64,3 +64,24 @@ test('CSV: tantas columnas en cada fila como nombres en la cabecera', async () =
   assert.equal(de('n_porTramos'), '0');
   assert.ok(Number(de('vel_conRumbo').replace(',', '.')) > 0, `vel_conRumbo = ${de('vel_conRumbo')}`);
 });
+
+test('el día en que se extingue cada especie', async () => {
+  const base = new URL('../experimentos/02-dos-especies/parametros.json', import.meta.url).pathname;
+  // Un gasto que ninguna reserva aguanta un ciclo: todos mueren el primer día.
+  const salida = await salidaDe(() => programa(['--parametros', base, 'columnas=16', 'filas=16', 'diasPorAnio=10',
+    'ganancia=0', 'mantenimiento=1000000', '--semillas', '1', '--anios', '1', '--hilos', '1']));
+  assert.match(salida, /se extinguen: errantes \(día 1, año 0\.1\), con rumbo \(día 1, año 0\.1\)|se extinguen: .*\(día 1, año 0\.1\).*\(día 1, año 0\.1\)/);
+  assert.match(salida, /no queda nadie/);
+});
+
+test('CSV: cada especie de animal en la columna de su nombre', async () => {
+  const csv = join(carpeta, 'animales.csv');
+  const base = new URL('../experimentos/04-depredadores/parametros.json', import.meta.url).pathname;
+  // Todos los animales, «por tramos»: esa columna tiene gente y la de «con giro», nadie.
+  await salidaDe(() => programa(['--parametros', base, 'columnas=32', 'filas=16', 'fraccionTramosAnimales=1', 'fraccionHerederosAnimales=0',
+    'fraccionGiroAnimales=0', '--semillas', '1', '--anios', '0', '--hilos', '1', '--salida', csv]));
+  const { cabecera, filas } = leerCsv(readFileSync(csv, 'utf8'));
+  const de = (nombre) => Number(filas[0][cabecera.indexOf(nombre)]);
+  assert.ok(de('n_porTramos') > 0, `n_porTramos = ${de('n_porTramos')}`);
+  assert.equal(de('n_conGiro'), 0);
+});

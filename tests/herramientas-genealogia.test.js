@@ -6,9 +6,9 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { programa as analizar } from '../herramientas/analizar-genealogia.mjs';
-import { programa as genealogia } from '../herramientas/genealogia-cromosoma.mjs';
+import { programa as genealogia, claseDeAtacante } from '../herramientas/genealogia-cromosoma.mjs';
 import { umbralesPorFila } from '../herramientas/viable.mjs';
-import { tablaDeCodigo, nivelDe } from '../js/motor/cromosoma.js';
+import { tablaDeCodigo, nivelDe, textoDeLetras, letrasDeTexto, FRECUENCIAS } from '../js/motor/cromosoma.js';
 import { crearMundo } from '../js/motor/mundo.js';
 import { salidaDe, carpetaTemporal, cerca } from './herramientas-ayudas.js';
 
@@ -23,7 +23,7 @@ const BASE = {
 const org = (F, A, D, padre = -1, fila = 8) => ({ F, A, D, padre, fila });
 
 /** Escribe una genealogía a mano, con las muestras separadas un año. */
-function escribir(nombre, muestras, parametros = {}) {
+function escribir(nombre, muestras, parametros = {}, extra = []) {
   const dir = join(carpeta, nombre);
   mkdirSync(dir);
   const p = crearMundo({ ...BASE, ...parametros }, 1).p;
@@ -34,12 +34,12 @@ function escribir(nombre, muestras, parametros = {}) {
   writeFileSync(join(dir, 'genealogia.bin'), binario(Int32Array.from(todos, (o) => o.padre)));
   writeFileSync(join(dir, 'celdas.bin'), binario(Int32Array.from(todos, (o) => o.fila * p.columnas)));
   writeFileSync(join(dir, 'niveles.bin'), binario(niveles));
-  writeFileSync(join(dir, 'cromosomas.bin'), Buffer.alloc(L * todos.length, 3));
+  writeFileSync(join(dir, 'cromosomas.bin'), Buffer.concat(todos.map((o) => (o.crom ? Buffer.from(letrasDeTexto(o.crom)) : Buffer.alloc(L, 3)))));
   const conFundador = todos.some((o) => o.fundador !== undefined);
   if (conFundador) writeFileSync(join(dir, 'fundadores.bin'), binario(Int32Array.from(todos, (o) => o.fundador ?? 0)));
   writeFileSync(join(dir, 'indice.json'), JSON.stringify({
     semilla: 1, muestra: p.diasPorAnio, parametros: p, fundadores: conFundador,
-    muestras: muestras.map((m, t) => ({ dia: t * p.diasPorAnio, N: m.length, muertesDepredacion: t * 30, muertesAzar: t * 60, muertesInanicion: t * 10 })),
+    muestras: muestras.map((m, t) => ({ dia: t * p.diasPorAnio, N: m.length, muertesDepredacion: t * 30, muertesAzar: t * 60, muertesInanicion: t * 10, ...extra[t] })),
   }));
   return dir;
 }
@@ -207,4 +207,88 @@ test('linajes por defecto, como en el artículo: los que no tienen antepasado va
   // Muestra 1: antepasados 0, 2, 1 y ninguno. Muestra 2: el de la planta hija.
   assert.equal(d.linajes.total, 5);
   assert.equal(d.linajes.pasos, undefined);
+});
+
+const TABLA = tablaDeCodigo(0);
+const SEC_F = textoDeLetras(TABLA.fotosintesis), SEC_D = textoDeLetras(TABLA.defensa);
+/** Cromosoma de relleno «3» con los trozos puestos donde se dice. */
+const cromosoma = (...trozos) => {
+  const v = Array(L).fill('3');
+  for (const [sitio, texto] of trozos) for (let k = 0; k < texto.length; k++) v[sitio + k] = texto[k];
+  return v.join('');
+};
+
+test('plantas atrapadas: la defensa cuyo gen pisa al de la fotosíntesis no deja tener las dos cosas', async () => {
+  // Las dos secuencias, una 4 letras detrás de la otra: con la defensa entera, de las 13 letras de
+  // nivel de la fotosíntesis solo quedan las que casualmente coinciden.
+  const coinciden = [...SEC_F.slice(4)].filter((c, k) => c === SEC_D[k]).length;
+  assert.ok(1 + coinciden <= 7, `el caso necesita pocas coincidencias y hay ${coinciden}`);
+  const pisados = cromosoma([5, SEC_F.slice(0, 4)], [9, SEC_D.slice(0, 4)]);
+  const separados = cromosoma([5, SEC_F], [80, SEC_D]);
+  const muestra = [
+    ...Array.from({ length: 60 }, () => org(0, 14, 0)), // con ataque 14, protege la defensa 14
+    ...Array.from({ length: 3 }, () => ({ ...org(14, 0, 0), crom: pisados })),
+    { ...org(14, 0, 0), crom: separados },
+  ];
+  const d = await analiza(escribir('atrapadas', [muestra, muestra.map((o, i) => ({ ...o, padre: i }))]));
+  assert.equal(d.serie[1].u, 14);
+  cerca(d.atrapadas[0], 3 / 4);
+  assert.deepEqual(d.salida[1].M, [[0, 0, 0, 0], [0, 0, 0, 0]]); // sin pareja de muestras a un año dentro del periodo
+});
+
+test('vuelta a la luz: probabilidad de que una sola letra mutada devuelva la fotosíntesis que cubre gastos', async () => {
+  // Gen de la fotosíntesis con el código y 6 de las 13 letras: nivel 7, y hace falta más de 7.
+  const bueno = SEC_F.slice(0, 10);
+  const mal = [...SEC_F.slice(10)].map((c) => (c === '3' ? '2' : '3')).join('');
+  const s = cromosoma([30, bueno + mal]);
+  assert.equal(nivelDe(letrasDeTexto(s), 0, L, TABLA.fotosintesis), 7);
+  const cazador = { ...org(7, 5, 0), crom: s };
+  const d = await analiza(escribir('vuelta', [[cazador], [{ ...cazador, padre: 0 }]]));
+  // Cada una de las 7 letras mal puestas sirve si muta justo a la que toca.
+  const prob = crearMundo(BASE, 1).p.mutacionLetra * [...SEC_F.slice(10)].reduce((a, c) => a + FRECUENCIAS[Number(c)], 0);
+  assert.equal(d.vueltas[0].n, 1);
+  cerca(d.vueltas[0].prob, prob);
+  assert.equal(d.vueltas[0].lejos, 0);
+});
+
+test('energía de los cazadores que viene de presas: presas entre presas más la luz que pudieron recibir', async () => {
+  const cazadores = Array.from({ length: 60 }, () => org(7, 5, 0));
+  const muestra = [...cazadores, ...Array.from({ length: 10 }, () => org(14, 0, 0))];
+  const p = crearMundo(BASE, 1).p;
+  const ciclos = p.diasPorAnio * p.ciclosPorDia;
+  const luz = (F, n) => n * (F / 14) * (BASE.ganancia / 2) * ciclos;
+  const caza = (e) => ({ presas: [e ? 4 : 0, e ? 6 : 0, e ? 8 : 0], energia: [e, 2 * e, 100 * e], defensa: [0, 1, 2].map(() => Array(15).fill(0)) });
+  const e = luz(7, 60); // energía[0] + energía[1] = 3e: tres veces la luz de los cazadores
+  const d = await analiza(escribir('presas', [muestra, muestra.map((o, i) => ({ ...o, padre: i }))], {}, [
+    { caza: caza(0), ingreso: 0, desperdicio: 0 },
+    { caza: caza(e), ingreso: luz(7, 60) + luz(14, 10), desperdicio: 0 },
+  ]));
+  cerca(d.energia.partePresas, 3 / 4);
+  cerca(d.energia.control, 1);
+  assert.deepEqual(d.energia.presasPorAtacante, [4, 6, 8]);
+});
+
+test('herencia a uno y dos años: se sigue al antepasado todos los pasos, no el número de orden', async () => {
+  const base = [...Array.from({ length: 60 }, () => org(0, 5, 0)), ...Array.from({ length: 60 }, () => org(14, 0, 0))];
+  const con = (padre) => base.map((o) => ({ ...o, padre }));
+  // En la muestra 2 todos descienden del cazador 0 de la 1; en la 3, de la planta 60 de la 2.
+  // La muestra 0 queda antes del periodo.
+  const d = await analiza(escribir('antepasados', [base, con(-1), con(0), con(60)]));
+  assert.deepEqual(d.consistencia[1].M[0], [60, 60, 0, 0]);
+  assert.deepEqual(d.consistencia[1].M[1], [60, 60, 0, 0]);
+  assert.deepEqual(d.consistencia[2].M[0], [60, 60, 0, 0]);
+  assert.deepEqual(d.consistencia[2].M[1], [0, 0, 0, 0]);
+});
+
+test('quién caza: sin fotosíntesis, con ella pero insuficiente, o viviendo de la luz', () => {
+  assert.deepEqual([0, 3, 7, 7.1, 14].map((f) => claseDeAtacante(f, 7)), [0, 1, 1, 2, 2]);
+});
+
+test('genealogia-cromosoma: con luz por latitud apunta también quién caza con el umbral de cada fila', async () => {
+  const dir = join(carpeta, 'caza-fila');
+  await salidaDe(() => genealogia(['--salida', dir, ...MUNDO_GENEALOGIA, 'modoLuz=elevacion']));
+  const { muestras } = JSON.parse(readFileSync(join(dir, 'indice.json'), 'utf8'));
+  const u = muestras.at(-1);
+  const total = (c) => c.presas.reduce((a, b) => a + b, 0);
+  assert.equal(total(u.cazaFila), total(u.caza), 'las mismas presas, repartidas con otro umbral');
 });

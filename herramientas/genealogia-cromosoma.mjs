@@ -30,6 +30,9 @@ import { esPrograma } from './programa.mjs';
 export const ESCALA_NIVELES = 100; // centésimas: con décimas se confundían niveles a un lado y otro del umbral
 export const CAPS = ['fotosintesis', 'ataque', 'defensa', 'movilidad', 'reproduccion', 'neutra'];
 
+/** Atacante: 0, sin el código de la fotosíntesis; 1, con él pero sin cubrir gastos; 2, cubre gastos con la luz. */
+export const claseDeAtacante = (fotosintesis, necesita) => (fotosintesis === 0 ? 0 : fotosintesis <= necesita ? 1 : 2);
+
 // El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
 export async function programa(argumentos) {
 const { parametros, opciones } = leerArgumentos(argumentos, { semilla: 1, anios: 20, muestra: 40, salida: null });
@@ -60,7 +63,7 @@ mundo.alMorir = (j, t, a, b, comido, i, gana) => {
   if (comido !== true) return;
   const f = mundo.fotosintesis[i] / CIFRA_POR_NIVEL;
   const apuntar = (c, necesita) => {
-    const k = f === 0 ? 0 : f <= necesita ? 1 : 2;
+    const k = claseDeAtacante(f, necesita);
     c.presas[k]++;
     c.energia[k] += gana;
     c.defensa[k][Math.floor(mundo.defensa[j] / CIFRA_POR_NIVEL + 1e-9)]++;

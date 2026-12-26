@@ -93,3 +93,14 @@ test('analizarSerie: una deriva sin onda no se toma por un ciclo', () => {
   const serie = Array.from({ length: 2000 }, (_, i) => 10 + (10 * i) / 2000);
   assert.equal(analizarSerie(serie, 5).claro, false);
 });
+
+test('analizarSerie: un máximo de la autocorrelación por debajo de 0,3 no cuenta como ciclo claro', () => {
+  // Dos ondas de periodos 40 y 17 y amplitudes 1 y b: la autocorrelación es la mezcla de sus cosenos
+  // con pesos 1/(1+b²) y b²/(1+b²). Su primer máximo tras cruzar cero cae cerca de 17.
+  const serie = (b) => Array.from({ length: 6800 }, (_, i) => 10 + Math.sin((2 * Math.PI * i) / 40) + b * Math.sin((2 * Math.PI * i) / 17));
+  const debil = analizarSerie(serie(1.2), 1); // ronda 0,2
+  assert.ok(debil.valor > 0.1 && debil.valor < 0.29, `autocorrelación ${debil.valor} en ${debil.periodo}`);
+  assert.equal(debil.claro, false);
+  const fuerte = analizarSerie(serie(3), 1); // ronda 0,8
+  assert.equal(fuerte.claro, true);
+});
