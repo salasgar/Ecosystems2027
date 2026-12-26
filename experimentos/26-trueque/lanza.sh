@@ -2,6 +2,7 @@
 # Series del experimento 26 (trueque). Desde la raíz del repositorio:
 #   bash experimentos/26-trueque/lanza.sh [hilos]
 # Cada semilla deja su JSON en CRUDOS y no se repite si ya está: se puede cortar y volver a lanzar.
+# Se encola dos veces (exp26-principal y exp26-principal-2): la segunda acaba lo que la primera no haya empezado.
 # Con HASTA=AAAAMMDDHHMM, a partir de esa hora no empieza otra serie.
 # El orden es el de importancia: si la tanda llega a su tope, falta lo último.
 set -u
@@ -26,22 +27,24 @@ serie neutro       $D truequeMueve=no turnoTrueque=no
 serie c0           $D contrasteMinerales=0
 serie huecos       $D mortalidad=0.001
 serie huecos-nada  $D mortalidad=0.001 truequeMueve=no
-serie huecos-c0    $D mortalidad=0.001 contrasteMinerales=0
+serie huecos-ralo  $D mortalidad=0.001 contrasteMinerales=0 aporteMineral=0.045 # tantos organismos como en huecos, sin nada que ir a buscar
 serie c0.6         $D contrasteMinerales=0.6
 serie c0.7         $D contrasteMinerales=0.7
-serie c0.4         $D contrasteMinerales=0.4
 serie c0.9         $D contrasteMinerales=0.9
+serie c0.4         $D contrasteMinerales=0.4
+serie huecos-c0.4  $D mortalidad=0.001 contrasteMinerales=0.4
 serie desde1-c0.8  $D truequeInicialMin=1 truequeInicialMax=1
 serie desde1-c0.6  $D truequeInicialMin=1 truequeInicialMax=1 contrasteMinerales=0.6
 # Exploratorias, sin veredicto.
+serie huecos-c0    $S mortalidad=0.001 contrasteMinerales=0
 serie precio       $S tipoCambio=heredable
 serie huecos-quietos $S mortalidad=0.001 velocidadInicialMax=0 sigmaVelocidad=0
-serie lote8        $S loteTrueque=8
 serie franjas8     $S franjasMinerales=8
+serie lote8        $S loteTrueque=8
 
 analiza() { "$NODE" herramientas/trueque-analisis.mjs "$CRUDOS" "$E/resultados" > /dev/null || echo "análisis: ERROR"; }
 for s in "${SERIES[@]}"; do
-  # Pasados 100 minutos no se empieza otra serie: la cola mata la tanda a los 120, y tiene que quedar hecho el informe.
+  # Pasados 100 minutos no se empieza otra serie: la cola mata la tanda a los 130, y tiene que quedar hecho el informe.
   [ $SECONDS -gt 6000 ] && { echo "Sin tiempo para $s y las siguientes"; break; }
   [ -n "${HASTA:-}" ] && [ "$(date +%Y%m%d%H%M)" -ge "$HASTA" ] && { echo "Pasada la hora límite ($HASTA): faltan $s y las siguientes"; break; }
   read -r nombre semillas resto <<< "$s"

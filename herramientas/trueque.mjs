@@ -9,13 +9,13 @@
 // semilla 1 queda además el mundo final (SERIE-1.eco, se abre en la app).
 //
 // Medidas (las definiciones, en la ficha). Un registro por año:
-//   - medias de 10 fotos (cada 36 días), por distancia a la frontera (1 = la columna que la toca):
+//   - medias de 10 fotos (cada 35 días), por distancia a la frontera (1 = la columna que la toca):
 //     organismos, disposición, testigo, velocidad y su testigo, quién tiene los dos minerales
-//     para criar, quién ha dado de los dos en su vida (intermediarios) y cuántos están en la zona
+//     para criar, quién ha dado de los dos en su vida (`intermediarios`; puede ser un ir y venir, no un oficio) y cuántos están en la zona
 //     contraria a la que los vio nacer;
 //   - cuentas del año: nacimientos, muertes, tratos (y dónde), crías por distancia y lo que pasa
 //     de una zona a otra por trueque y a pie;
-//   - tres seguimientos al año, de 11 días: se marca a todos los vivos, se mira durante 1 día quién
+//   - nueve seguimientos al año, de 11 días: se marca a todos los vivos, se mira durante 1 día quién
 //     hace algún trato y, durante los 10 siguientes, cuántas crías tiene cada uno y si sigue vivo.
 //     Se compara dentro de cada columna, zona y clase de edad. De ahí salen dos cosas: la
 //     diferencia entre quien ha comerciado y quien no, y la pendiente de los descendientes sobre
@@ -35,7 +35,7 @@ import { guardarSimulacion } from '../js/motor/serializar.js';
 import { leerArgumentos } from './argumentos.mjs';
 
 const FOTOS = 10;                  // por año
-const SEGUIMIENTOS = [1, 4, 7];    // después de estas fotos
+const SEGUIMIENTOS = [1, 2, 3, 4, 5, 6, 7, 8, 9]; // después de estas fotos (duran 11 días y las fotos van cada 35: no se pisan)
 const DIAS_CLASIFICAR = 1;
 const DIAS_CONTAR = 10;
 const EDADES = [0, 2, 5, 10, 20];  // clases de edad, en días
@@ -45,6 +45,7 @@ const CUENTAS = ['nacimientos', 'muertesInanicion', 'muertesAzar', 'cambiosLogra
 const red = (v, n = 5) => (Number.isFinite(v) ? Number(v.toPrecision(n)) : null);
 
 function simular({ parametros, semilla, anios, serie }) {
+  const empieza = Date.now();
   const m = crearMundo(parametros, semilla);
   sembrar(m);
   activarRastro(m, 1); // distancia a la frontera del antepasado, en la última anotación
@@ -168,7 +169,7 @@ function simular({ parametros, semilla, anios, serie }) {
     registros.push(r);
   }
   return {
-    datos: { serie, semilla, anios, parametros: m.p, columnasEn: Array.from({ length: P }, (_, z) => T.profundidad.filter((d) => d === z + 1).length), registros },
+    datos: { serie, semilla, anios, segundos: Math.round((Date.now() - empieza) / 1000), parametros: m.p, columnasEn: Array.from({ length: P }, (_, z) => T.profundidad.filter((d) => d === z + 1).length), registros },
     eco: semilla === 1 ? guardarSimulacion(m, null) : null,
   };
 }
