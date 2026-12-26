@@ -5,3 +5,5 @@ node_modules/
 experimentos/**/resultados/**/*.log
 *.parcial
 experimentos/**/resultados/**/*.pid
+experimentos/19-longitud-del-cromosoma/resultados/*.log
+experimentos/19-longitud-del-cromosoma/resultados/*.parcial

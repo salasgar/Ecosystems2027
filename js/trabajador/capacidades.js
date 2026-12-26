@@ -33,7 +33,7 @@ export const LADO_TRIANGULO = 40;
 
 /**
  * Como `campo`, pero admite además los modos 'resistencias', 'tipoAtaque' y 'tipoDefensa'
- * (experimento 8) y 'rgb': cada casilla ocupada lleva un solo número con los tres colores
+ * (experimento 8), 'letras' (experimento 19) y 'rgb': cada casilla ocupada lleva un solo número con los tres colores
  * empaquetados, rojo·65536 + verde·256 + azul (cabe exacto en un Float32). Rojo = ataque,
  * verde = fotosíntesis, azul = defensa, de 0 a 100 → 0 a 255 (con varios tipos de ataque,
  * ver `cifraConjunta`).
@@ -46,6 +46,12 @@ export function campoConRgb(mundo, modo, salida) {
     for (let i = 0; i < mundo.N; i++) {
       salida[mundo.celda[i]] = sinResistencia1 === null ? 0 : (sinResistencia1[i] < 1 ? 1 : 0) + (sinResistencia2[i] < 1 ? 2 : 0);
     }
+    return salida;
+  }
+  if (modo === 'letras') {
+    // Cuántas letras tiene su cromosoma (experimento 19).
+    salida.fill(NaN);
+    if (mundo.letras !== null) for (let i = 0; i < mundo.N; i++) salida[mundo.celda[i]] = mundo.letras[i];
     return salida;
   }
   if (modo === 'tipoAtaque' || modo === 'tipoDefensa') {

@@ -119,7 +119,8 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   cont.muertesDepredacion++;
   if (tipo2) cont.muertesTipo2++;
   if (tipo > 0) cont[MUERTES_TIPO[tipo]]++;
-  if (mundo.alMorir !== null) mundo.alMorir(j, t, false, false, true);
+  // Los dos últimos datos son quién se lo come y cuánta energía gana (para medir; no cambian nada).
+  if (mundo.alMorir !== null) mundo.alMorir(j, t, false, false, true, i, comido);
   mundo.rejilla[mundo.celda[j]] = -1;
   mundo.celda[j] = -1;
   mundo.muertos[mundo.nMuertosCiclo++] = j;

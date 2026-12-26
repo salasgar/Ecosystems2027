@@ -50,6 +50,13 @@
 // menor que su umbral. La cadena y el umbral se heredan aparte: no se leen del
 // cromosoma ni ocupan sitio en él. Apagado, no se gasta ni un número al azar.
 //
+// La longitud puede cambiar al heredarse (experimento 19). Con `mutacionLongitud`
+// mayor que 0, en cada nacimiento cada letra tiene esa probabilidad de sufrir un
+// cambio de longitud: la mitad de las veces se borra y la otra mitad se inserta
+// delante de ella una letra nueva al azar. Y con `costeLetra` mayor que 0, cada
+// letra cuesta esa energía por ciclo. Con los dos a 0 (por defecto) todos tienen
+// `longitudCromosoma` letras, gratis, y no se gasta ni un número al azar.
+//
 // Aquí está lo que ocurre pocas veces (sembrar, nacer, clonar, medir). En el
 // bucle de ciclo.js solo hay dos enganches: el nacimiento y la compactación.
 
@@ -69,6 +76,8 @@ export const LARGO_CODIGO = 4;
 export const LARGO_NIVEL = 13;
 /** Nivel de una capacidad cuando coinciden las 17 letras: 1 por el código y 1 por cada letra de nivel. */
 export const NIVEL_MAXIMO = 1 + LARGO_NIVEL;
+/** Letras que tiene como poco un cromosoma cuya longitud cambia: las del código, para que quepa uno. */
+export const LARGO_MINIMO = LARGO_CODIGO;
 /** Cuando la prima por letra acertada baja de aquí (a la séptima letra fallada), se deja de contar. */
 export const PRIMA_MINIMA = 0.01;
 /** Cifra (de 0 a 100, como las del experimento 6) que corresponde a un nivel. */
@@ -202,13 +211,14 @@ export function sustanciasEn(p, f, c, n, m) {
  * `nivelesDe`) en una casilla con esas sustancias (lo que da `sustanciasEn`):
  * luz más nutrientes, menos el gasto de seguir vivo y menos los tóxicos. No
  * cuenta lo que gane cazando ni lo que deje de ganar con la reserva llena: dice
- * solo si ese organismo podría vivir en esa casilla sin comerse a nadie.
+ * solo si ese organismo podría vivir en esa casilla sin comerse a nadie. `letras`
+ * son las de su cromosoma, que cuestan si `costeLetra` es mayor que 0.
  */
-export function balanceEn(p, niveles, capacidad, hay) {
+export function balanceEn(p, niveles, capacidad, hay, letras = p.longitudCromosoma) {
   const nivel = (c) => (niveles[c] ?? 0) / NIVEL_MAXIMO;
   return (p.ganancia / 2) * nivel('fotosintesis')
     + p.gananciaNutriente * (hay.nutriente1 * nivel('nutriente1') + hay.nutriente2 * nivel('nutriente2'))
-    - p.mantenimiento - p.costeCapacidad * capacidad
+    - p.mantenimiento - p.costeCapacidad * capacidad - (p.costeLetra > 0 ? p.costeLetra * letras : 0)
     - p.costeToxico * (hay.toxico1 * (1 - nivel('toxico1')) + hay.toxico2 * (1 - nivel('toxico2')));
 }
 
@@ -377,7 +387,7 @@ function mejorCopia(letras, desde, L, secuencia) {
     let k = 1;
     for (; k < LARGO_CODIGO; k++) {
       let pos = i + k;
-      if (pos >= L) pos -= L;
+      while (pos >= L) pos -= L; // un cromosoma más corto que la secuencia se lee dando más de una vuelta
       if (letras[desde + pos] !== secuencia[k]) break;
     }
     if (k < LARGO_CODIGO) continue;
@@ -385,7 +395,7 @@ function mejorCopia(letras, desde, L, secuencia) {
     let prima = 1;
     for (; k < total; k++) {
       let pos = i + k;
-      if (pos >= L) pos -= L;
+      while (pos >= L) pos -= L; // un cromosoma más corto que la secuencia se lee dando más de una vuelta
       if (letras[desde + pos] === secuencia[k]) {
         nivel += prima;
       } else {
@@ -410,9 +420,12 @@ export function posicionDe(letras, desde, L, secuencia) {
   return posicionMejor;
 }
 
-/** Nivel de fotosíntesis por debajo del cual un organismo no cubre el gasto de seguir vivo con la luz uniforme. */
-export function nivelViable(p, capacidad) {
-  const gasto = p.mantenimiento + p.costeCapacidad * capacidad;
+/**
+ * Nivel de fotosíntesis por debajo del cual un organismo con un cromosoma de
+ * `letras` letras no cubre el gasto de seguir vivo con la luz uniforme.
+ */
+export function nivelViable(p, capacidad, letras = p.longitudCromosoma) {
+  const gasto = p.mantenimiento + p.costeCapacidad * capacidad + (p.costeLetra > 0 ? p.costeLetra * letras : 0);
   return p.ganancia > 0 ? (gasto * NIVEL_MAXIMO) / (p.ganancia / 2) : Infinity;
 }
 
@@ -422,9 +435,12 @@ export function nivelViable(p, capacidad) {
 
 /** Reserva en el mundo el sitio de los cromosomas. Se llama al crear el mundo, solo con `cromosoma` = «si». */
 export function prepararCromosomas(mundo) {
-  const L = mundo.p.longitudCromosoma;
+  // Sitio que se reserva para cada organismo: si la longitud puede cambiar, el de la mayor permitida.
+  const L = mundo.p.mutacionLongitud > 0 ? mundo.p.longitudMaxima : mundo.p.longitudCromosoma;
   mundo.largoCromosoma = L;
-  mundo.cromosoma = new Uint8Array(mundo.capacidad * L); // las letras del organismo i: de i·L a i·L + L − 1
+  mundo.cambiaLongitud = mundo.p.mutacionLongitud > 0;
+  mundo.letras = new Int32Array(mundo.capacidad);        // cuántas letras tiene cada organismo (nunca más de L)
+  mundo.cromosoma = new Uint8Array(mundo.capacidad * L); // las letras del organismo i, desde la posición i·L
   mundo.fundador = new Int32Array(mundo.capacidad);       // número del organismo al azar del que desciende
   mundo.nFundadores = 0;                                  // organismos al azar creados hasta ahora
   mundo.tablaCodigo = tablaDeCodigo(mundo.p.semillaCodigo);
@@ -478,8 +494,8 @@ function leerAtaques(mundo, i, desde) {
   if (mundo.ataques === null) return;
   const L = mundo.largoCromosoma;
   for (let k = desde; k < mundo.ataques.length; k++) {
-    mundo.ataques[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[ATAQUES[k]]);
-    mundo.defensas[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[DEFENSAS[k]]);
+    mundo.ataques[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], mundo.tablaCodigo[ATAQUES[k]]);
+    mundo.defensas[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], mundo.tablaCodigo[DEFENSAS[k]]);
   }
 }
 
@@ -512,12 +528,12 @@ function leerSustancias(mundo, i) {
   const crom = mundo.cromosoma;
   const p = mundo.p;
   if (mundo.sinResistencia1 !== null) {
-    mundo.sinResistencia1[i] = 1 - nivelDe(crom, i * L, L, tabla.toxico1) / NIVEL_MAXIMO;
-    mundo.sinResistencia2[i] = p.toxicos >= 2 ? 1 - nivelDe(crom, i * L, L, tabla.toxico2) / NIVEL_MAXIMO : 1;
+    mundo.sinResistencia1[i] = 1 - nivelDe(crom, i * L, mundo.letras[i], tabla.toxico1) / NIVEL_MAXIMO;
+    mundo.sinResistencia2[i] = p.toxicos >= 2 ? 1 - nivelDe(crom, i * L, mundo.letras[i], tabla.toxico2) / NIVEL_MAXIMO : 1;
   }
   if (mundo.absorcion1 !== null) {
-    mundo.absorcion1[i] = nivelDe(crom, i * L, L, tabla.nutriente1) / NIVEL_MAXIMO;
-    mundo.absorcion2[i] = p.nutrientes >= 2 ? nivelDe(crom, i * L, L, tabla.nutriente2) / NIVEL_MAXIMO : 0;
+    mundo.absorcion1[i] = nivelDe(crom, i * L, mundo.letras[i], tabla.nutriente1) / NIVEL_MAXIMO;
+    mundo.absorcion2[i] = p.nutrientes >= 2 ? nivelDe(crom, i * L, mundo.letras[i], tabla.nutriente2) / NIVEL_MAXIMO : 0;
   }
 }
 
@@ -563,11 +579,12 @@ export function leerCromosoma(mundo, i) {
   const tabla = mundo.tablaCodigo;
   const crom = mundo.cromosoma;
   const desde = i * L;
-  mundo.fotosintesis[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.fotosintesis);
-  mundo.neutra[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.neutra);
+  const n = mundo.letras[i];
+  mundo.fotosintesis[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.fotosintesis);
+  mundo.neutra[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.neutra);
   if (mundo.cromAtaque) {
-    mundo.ataque[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.ataque);
-    mundo.defensa[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.defensa);
+    mundo.ataque[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.ataque);
+    mundo.defensa[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.defensa);
   } else {
     mundo.ataque[i] = 0;
     mundo.defensa[i] = 0;
@@ -576,10 +593,10 @@ export function leerCromosoma(mundo, i) {
   mundo.defensa2[i] = 0;
   leerAtaques(mundo, i, 1);
   if (mundo.cromMovilidad) {
-    mundo.vel[i] = velocidadDeMovilidad(mundo.p, CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.movilidad));
+    mundo.vel[i] = velocidadDeMovilidad(mundo.p, CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.movilidad));
   }
   if (mundo.cria !== null) {
-    const cifra = CIFRA_POR_NIVEL * nivelDe(crom, desde, L, tabla.reproduccion);
+    const cifra = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.reproduccion);
     mundo.cria[i] = cifra;
     mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
   }
@@ -596,7 +613,7 @@ export function rederivarCromosomas(mundo) {
   const L = mundo.largoCromosoma;
   for (let i = 0; i < mundo.N; i++) {
     if (mundo.cria !== null) {
-      const cifra = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo.reproduccion);
+      const cifra = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], mundo.tablaCodigo.reproduccion);
       mundo.cria[i] = cifra;
       mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
     }
@@ -613,7 +630,7 @@ export function fallosDeCromosoma(mundo, i) {
   const fallos = [];
   const L = mundo.largoCromosoma;
   const tabla = mundo.tablaCodigo;
-  const cifra = (nombre) => CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, L, tabla[nombre]);
+  const cifra = (nombre) => CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], tabla[nombre]);
   const comparar = (nombre, tiene, debe) => {
     if (tiene !== debe) fallos.push(`organismo ${i}: su ${nombre} (${tiene}) no es la de su cromosoma (${debe})`);
   };
@@ -634,7 +651,7 @@ export function fallosDeCromosoma(mundo, i) {
     comparar('capacidad de reproducirse', mundo.cria[i], cifra('reproduccion'));
     comparar('probabilidad de criar', mundo.umbralCria[i], probabilidadDeCria(mundo.p, cifra('reproduccion')) * DOS32);
   }
-  const nivel = (nombre) => nivelDe(mundo.cromosoma, i * L, L, tabla[nombre]);
+  const nivel = (nombre) => nivelDe(mundo.cromosoma, i * L, mundo.letras[i], tabla[nombre]);
   if (mundo.sinResistencia1 !== null) {
     comparar('falta de resistencia al tóxico 1', mundo.sinResistencia1[i], 1 - nivel('toxico1') / NIVEL_MAXIMO);
     comparar('falta de resistencia al tóxico 2', mundo.sinResistencia2[i], mundo.p.toxicos >= 2 ? 1 - nivel('toxico2') / NIVEL_MAXIMO : 1);
@@ -648,20 +665,27 @@ export function fallosDeCromosoma(mundo, i) {
 
 /**
  * Cromosoma de un organismo recién colocado (`colocar`, en mundo.js). Con
- * `letras` (texto o array de L letras), ese; sin ellas, uno al azar, letra a
- * letra, con el generador del mundo. Con `fundador`, desciende de ese organismo
+ * `letras` (texto o array), ese: tiene que tener `longitudCromosoma` letras, o
+ * cualquier longitud permitida si puede cambiar. Sin ellas, uno al azar de
+ * `longitudCromosoma` letras, letra a letra, con el generador del mundo. Con `fundador`, desciende de ese organismo
  * al azar (es un clon); sin él, es un fundador nuevo.
  */
 export function ponerCromosoma(mundo, i, letras, fundador) {
-  const L = mundo.largoCromosoma;
+  const L = mundo.p.longitudCromosoma;
   const crom = mundo.cromosoma;
-  const desde = i * L;
+  const desde = i * mundo.largoCromosoma;
   if (letras === undefined || letras === null) {
     for (let k = 0; k < L; k++) crom[desde + k] = letraAlAzar(mundo.azar);
+    mundo.letras[i] = L;
   } else {
     const v = typeof letras === 'string' ? letrasDeTexto(letras) : letras;
-    if (v.length !== L) throw new Error(`El cromosoma tiene ${v.length} letras y hacen falta ${L}.`);
-    for (let k = 0; k < L; k++) crom[desde + k] = v[k];
+    if (mundo.p.mutacionLongitud > 0) {
+      if (v.length < LARGO_MINIMO || v.length > mundo.largoCromosoma) {
+        throw new Error(`El cromosoma tiene ${v.length} letras y tiene que tener entre ${LARGO_MINIMO} y ${mundo.largoCromosoma}.`);
+      }
+    } else if (v.length !== L) throw new Error(`El cromosoma tiene ${v.length} letras y hacen falta ${L}.`);
+    for (let k = 0; k < v.length; k++) crom[desde + k] = v[k];
+    mundo.letras[i] = v.length;
   }
   mundo.fundador[i] = fundador === undefined || fundador === null ? mundo.nFundadores++ : fundador;
   leerCromosoma(mundo, i);
@@ -690,9 +714,45 @@ export function mutarCromosoma(letras, desde, L, mu, est) {
 }
 
 /**
+ * Mutación de la longitud (experimento 19): cada una de las `L` letras sufre un
+ * cambio con probabilidad `mu`. La mitad de las veces la letra se borra; la otra
+ * mitad se inserta delante de ella una letra nueva, sorteada con las frecuencias
+ * de las letras. Como el cromosoma es circular, delante de la primera es también
+ * detrás de la última: puede entrar en cualquier sitio. Las dos cosas son igual de
+ * probables, así que la mutación por sí sola no alarga ni acorta de media.
+ *
+ * Lo que dejaría menos de `LARGO_MINIMO` letras o más de `maximo` no se hace. Las
+ * letras se cambian en su sitio (`letras`, desde `desde`; tiene que haber `maximo`
+ * reservadas). Devuelve [letras que quedan, cambios hechos]. Con `mu` = 0 no
+ * gasta azar.
+ */
+export function mutarLongitud(letras, desde, L, maximo, mu, est) {
+  if (!(mu > 0)) return [L, 0];
+  let largo = L;
+  let cambios = 0;
+  // `pos` recorre las letras que había; las ya tratadas han corrido a las demás largo − L sitios.
+  for (let pos = geometrica(est, mu) - 1; pos < L; pos += geometrica(est, mu)) {
+    const k = desde + pos + (largo - L);
+    if (entero32(est) < DOS32 / 2) {
+      if (largo <= LARGO_MINIMO) continue;
+      letras.copyWithin(k, k + 1, desde + largo);
+      largo--;
+    } else {
+      if (largo >= maximo) continue;
+      letras.copyWithin(k + 1, k, desde + largo);
+      letras[k] = letraAlAzar(est);
+      largo++;
+    }
+    cambios++;
+  }
+  return [largo, cambios];
+}
+
+/**
  * Cromosoma de la cría `j` del organismo `i`, con el generador `est` (el del
- * mundo, ya volcado). Es el del progenitor con sus mutaciones; con
- * `herenciaCromosoma` = «no» (el control), uno nuevo al azar. Desciende del
+ * mundo, ya volcado). Es el del progenitor con sus mutaciones (primero las de
+ * letra y después las de longitud); con `herenciaCromosoma` = «no» (el control),
+ * uno nuevo al azar, de `longitudCromosoma` letras. Desciende del
  * mismo fundador que su progenitor. Con la movilidad leída del cromosoma, deja
  * la velocidad de la cría en `mundo.vel[j]`: ciclo.js la recoge de ahí.
  */
@@ -701,11 +761,20 @@ export function nacerConCromosoma(mundo, i, j, est) {
   const crom = mundo.cromosoma;
   let cambios;
   if (mundo.p.herenciaCromosoma === 'no') {
-    for (let k = 0; k < L; k++) crom[j * L + k] = letraAlAzar(est);
+    const n = mundo.p.longitudCromosoma;
+    for (let k = 0; k < n; k++) crom[j * L + k] = letraAlAzar(est);
+    mundo.letras[j] = n;
     cambios = 1;
   } else {
-    crom.copyWithin(j * L, i * L, (i + 1) * L);
-    cambios = mutarCromosoma(crom, j * L, L, mundo.p.mutacionLetra, est);
+    const n = mundo.letras[i];
+    crom.copyWithin(j * L, i * L, i * L + n);
+    cambios = mutarCromosoma(crom, j * L, n, mundo.p.mutacionLetra, est);
+    mundo.letras[j] = n;
+    if (mundo.cambiaLongitud) {
+      const [largo, deLongitud] = mutarLongitud(crom, j * L, n, L, mundo.p.mutacionLongitud, est);
+      mundo.letras[j] = largo;
+      cambios += deLongitud;
+    }
   }
   mundo.fundador[j] = mundo.fundador[i];
   if (cambios > 0) {
@@ -758,24 +827,29 @@ export function parentescoDeClon(mundo, i) {
 
 /**
  * Letras del clon del organismo `i`: las suyas con sus mutaciones, como una
- * cría (o al azar, en el control sin herencia). Devuelve un array nuevo de L
- * letras; usa el generador del mundo.
+ * cría (o al azar, en el control sin herencia). Devuelve un array nuevo; usa el
+ * generador del mundo.
  */
 export function letrasDeClon(mundo, i) {
-  const L = mundo.largoCromosoma;
-  const v = mundo.cromosoma.slice(i * L, (i + 1) * L);
   if (mundo.p.herenciaCromosoma === 'no') {
-    for (let k = 0; k < L; k++) v[k] = letraAlAzar(mundo.azar);
-  } else {
-    mutarCromosoma(v, 0, L, mundo.p.mutacionLetra, mundo.azar);
+    const v = new Uint8Array(mundo.p.longitudCromosoma);
+    for (let k = 0; k < v.length; k++) v[k] = letraAlAzar(mundo.azar);
+    return v;
   }
-  return v;
+  const L = mundo.largoCromosoma;
+  const n = mundo.letras[i];
+  const v = mundo.cromosoma.slice(i * L, (i + 1) * L); // con el sitio que haga falta para alargarse
+  mutarCromosoma(v, 0, n, mundo.p.mutacionLetra, mundo.azar);
+  if (!mundo.cambiaLongitud) return v;
+  const [largo] = mutarLongitud(v, 0, n, L, mundo.p.mutacionLongitud, mundo.azar);
+  return v.slice(0, largo);
 }
 
 /** Copia el cromosoma y el fundador del organismo `u` en el hueco `h` (compactación, en ciclo.js). */
 export function moverCromosoma(mundo, h, u) {
   const L = mundo.largoCromosoma;
-  mundo.cromosoma.copyWithin(h * L, u * L, (u + 1) * L);
+  mundo.cromosoma.copyWithin(h * L, u * L, u * L + mundo.letras[u]);
+  mundo.letras[h] = mundo.letras[u];
   mundo.fundador[h] = mundo.fundador[u];
   if (mundo.cria !== null) {
     mundo.cria[h] = mundo.cria[u];
@@ -787,7 +861,7 @@ export function moverCromosoma(mundo, h, u) {
 
 /** Cromosoma del organismo `i`, como texto. */
 export function cromosomaDe(mundo, i) {
-  return textoDeLetras(mundo.cromosoma, i * mundo.largoCromosoma, mundo.largoCromosoma);
+  return textoDeLetras(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i]);
 }
 
 /** Nivel (0 a 14) de la fotosíntesis del organismo `i`. */
@@ -833,19 +907,69 @@ export function nivelNeutra(mundo, i) {
 }
 
 /**
+ * Letras del cromosoma del organismo `i` que hacen algo: las posiciones que ocupa
+ * la copia de más nivel (la que cuenta) de cada capacidad encendida que tenga, sin
+ * la capacidad sin efecto. Dos capacidades que comparten letras las cuentan una vez.
+ * Las demás, hasta `mundo.letras[i]`, están de más. `caps` es lo que da `activas`.
+ */
+export function letrasUtiles(mundo, i, caps) {
+  const n = mundo.letras[i];
+  const desde = i * mundo.largoCromosoma;
+  const usada = new Uint8Array(n);
+  let cuantas = 0;
+  for (const nombre of caps) {
+    if (nombre === 'neutra') continue;
+    const secuencia = mundo.tablaCodigo[nombre];
+    const pos = posicionDe(mundo.cromosoma, desde, n, secuencia);
+    if (pos < 0) continue;
+    for (let k = 0; k < secuencia.length; k++) {
+      const q = (pos + k) % n;
+      if (usada[q] === 0) { usada[q] = 1; cuantas++; }
+    }
+  }
+  return cuantas;
+}
+
+/**
  * Distancia genética entre los organismos `i` y `j`: la fracción de posiciones
  * del cromosoma en que tienen letras distintas. Entre dos cromosomas al azar
  * vale de media 1 − Σ frecuencia² (0,70 con las frecuencias de la nota).
+ *
+ * Si la longitud puede cambiar, comparar posición a posición no sirve: una letra
+ * insertada corre a todas las de detrás. Entonces es la distancia de edición (cuántas
+ * letras hay que cambiar, insertar o borrar para pasar de uno a otro) dividida por la
+ * longitud del más largo. Entre dos al azar vale menos que la otra.
  */
 export function distanciaGenetica(mundo, i, j) {
   const L = mundo.largoCromosoma;
   const crom = mundo.cromosoma;
+  if (mundo.cambiaLongitud) {
+    const a = crom.subarray(i * L, i * L + mundo.letras[i]);
+    const b = crom.subarray(j * L, j * L + mundo.letras[j]);
+    return distanciaDeEdicion(a, b) / Math.max(a.length, b.length);
+  }
   let distintas = 0;
   for (let k = 0; k < L; k++) if (crom[i * L + k] !== crom[j * L + k]) distintas++;
   return distintas / L;
 }
 
-/** Distancia genética media entre dos cromosomas al azar. */
+/** Cambios, inserciones y borrados de una letra que hacen falta, como poco, para pasar de `a` a `b`. */
+export function distanciaDeEdicion(a, b) {
+  const fila = new Int32Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) fila[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let diagonal = fila[0];
+    fila[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const arriba = fila[j];
+      fila[j] = Math.min(arriba + 1, fila[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diagonal = arriba;
+    }
+  }
+  return fila[b.length];
+}
+
+/** Distancia genética media entre dos cromosomas al azar de la misma longitud, posición a posición. */
 export function distanciaAlAzar() {
   let iguales = 0;
   for (const f of FRECUENCIAS) iguales += f * f;

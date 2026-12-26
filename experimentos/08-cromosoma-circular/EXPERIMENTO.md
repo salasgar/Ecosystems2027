@@ -988,8 +988,110 @@ dividida por su error típico:
   de un organismo con ataque con un vecino (muchos de los demás tampoco acaban en caza, por la defensa). El heredable, que empieza
   entre 2 y 8, queda de media en 6,2 ± 0,3 con luz 8 y en 4,9 ± 0,5 con luz 4.
 - **Límites:** seis semillas, 20 años y un tablero 17 veces menor que el de Juan Luis (264 × 132). En el
-  suyo caben más grupos a la vez y las etapas de depredación podrían ser más frecuentes o durar más. No
-  se ha medido cuánto duran las poblaciones pequeñas de cazadores, que era la pregunta de partida.
+  suyo caben más grupos a la vez y las etapas de depredación podrían ser más frecuentes o durar más. Cuánto
+  duran las poblaciones pequeñas de cazadores, que era la pregunta de partida, se mide aparte (abajo).
+
+#### Cuánto duran las poblaciones de cazadores
+
+Pregunta: con el umbral, ¿duran más las pequeñas poblaciones de cazadores que surgen y se extinguen?
+
+Con la primera configuración de Juan Luis (luz 4, mortalidad 3,5 · 10⁻⁵), en su tablero de 264 × 132.
+Se simula con el gen de parentesco puesto pero sin efecto (umbral 0) hasta el primer día con 100
+cazadores vivos. De ese mismo estado salen tres copias que solo difieren en el umbral: **sin** (0),
+**fijo** (5 para todos) y **heredable** (uno al azar entre 2 y 8 para cada organismo, con σ 0,5).
+
+Un linaje empieza con un cazador (con ataque y con una fotosíntesis que no le cubre gastos) cuyo
+progenitor no lo era, y lo forman él y sus descendientes mientras sigan siendo cazadores. Se cuentan los
+que nacen en los 100 días siguientes a la separación, y a cada uno se le sigue 60 días: todos tienen el
+mismo tiempo para durar. Nueve semillas (1 a 9).
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-parametros.json \
+  --semilla 1 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-1.json
+```
+
+**Fijado antes de mirar los resultados.** Por semilla: (1) parte de los linajes que duran 30 días o más;
+(2) duración media de los que llegan a 10 cazadores a la vez; (3) media de cazadores vivos. Se compara
+cada copia con la de «sin» de su misma semilla. Mismo criterio que arriba: «aumenta» si la diferencia
+media pasa del doble de su error típico, «apunta» entre una y dos veces, «no se ve diferencia» por
+debajo. Son seis comparaciones. De qué mueren (hambre, comidos, azar) y cuántos linajes llegan a 10
+cazadores se dan para entender el resultado, no para decidirlo.
+
+**Resultado (sin revisar por Juan Luis).** No duran más: duran algo menos. La semilla 7 no llegó a 100
+cazadores en 1500 días (el tope de la herramienta) y no cuenta; quedan ocho. Medias ± error típico y,
+entre corchetes, la diferencia con «sin» por semilla dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| (1) linajes que duran 30 días o más | 3,3 ± 0,4 % | 1,1 ± 0,2 % [−6,0] | 1,6 ± 0,5 % [−4,6] |
+| (2) duración de los que llegan a 10 cazadores | 33,4 ± 1,9 días | 29,2 ± 1,4 días [−2,6] | 28,3 ± 1,2 días [−3,6] |
+| (3) cazadores vivos | 850 ± 170 | 870 ± 90 [+0,2] | 950 ± 130 [+0,9] |
+| linajes que nacen | 1670 ± 220 | 4820 ± 540 [+6,1] | 3980 ± 650 [+3,8] |
+| linajes que llegan a 10 cazadores | 41 ± 6 | 55 ± 6 [+3,1] | 58 ± 6 [+4,2] |
+| linajes que duran 30 días o más (número) | 51 ± 6 | 46 ± 6 [−1,2] | 49 ± 8 [−0,5] |
+| cazas al día, de todos | 770 ± 170 | 2220 ± 230 [+10,5] | 1670 ± 320 [+5,0] |
+
+- **La bajada de (1) se debe sobre todo a que nacen entre dos y tres veces más linajes**, casi todos muy
+  breves: el número de los que duran 30 días o más no cambia de forma clara.
+- **(2) baja entre 4 y 5 días**, en siete de las ocho semillas con cada umbral. Llegan más linajes a 10
+  cazadores, pero su mayor tamaño es el mismo (unos 20) y se acaban antes.
+- **De qué mueren** los de linajes que llegan a 10: comidos, del 30 ± 8 % al 49 ± 6 % con el umbral fijo
+  [+2,4] y al 37 ± 7 % con el heredable [+1,6]; de hambre, del 57 ± 7 % al 43 ± 5 % y al 51 ± 6 %. No se
+  ha registrado quién se los come. Con el umbral fijo no puede ser su familia cercana.
+- **Explicación posible, sin comprobar del todo:** quien ataca deja de perder a sus crías y el ataque se
+  extiende antes entre las plantas; de ellas nacen más cazadores, y también más organismos capaces de
+  comérselos. En tres semillas miradas después, las plantas con ataque eran a los 100 días el 80 % con
+  umbral fijo frente al 54 % sin él (semilla 3) y el 74 % frente al 53 % (semilla 8), pero en la 6 fue al
+  revés (73 % frente a 82 %).
+- **Límites:** una sola configuración (la de luz 8, abajo), y solo la época en que empieza a haber cazadores (100 días
+  desde que hay 100 vivos), no los años posteriores. A los que siguen vivos a los 60 días se les cuentan
+  60. El umbral se pone de golpe en un mundo que ha evolucionado sin él.
+
+#### Lo mismo con luz 8
+
+Con la segunda configuración (luz 8, mortalidad 0,00235), las mismas nueve semillas y hasta 3000 días
+para llegar a 100 cazadores. Dos semillas de prueba, que no cuentan: la 101 no llega en 3000 días, y en
+la 102 nacen unos 27 000 linajes en 100 días, pero ninguno llega a 10 cazadores ni dura 30 días. Las
+medidas (1) y (2) no sirven aquí, y se cambian por otras **antes de lanzar las nueve semillas**:
+
+(1') duración media de todos los linajes; (2') parte de los linajes que llegan a 3 cazadores a la vez;
+(3) media de cazadores vivos. Mismo criterio y otras seis comparaciones. Se dirá también cuántos llegan
+a 10 cazadores y cuántos duran 30 días. Las semillas que no lleguen a 100 cazadores se sustituyen por las
+siguientes (10, 11…) hasta tener ocho válidas, como con luz 4 (añadido con las corridas en marcha, al ver
+que la 3 se extinguió antes de tener cazadores, y sin haber visto ningún resultado).
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-parametros.json \
+  --semilla 1 --tope 3000 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-1.json
+```
+
+**Resultado (sin revisar por Juan Luis).** Tampoco duran más; y aquí casi no hay poblaciones de cazadores,
+con umbral ni sin él. Las semillas 3 y 6 no llegaron a 100 cazadores; con la 10 quedan ocho. Medias ±
+error típico y, entre corchetes, la diferencia con «sin» por semilla dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| (1') duración media de un linaje, en días | 0,497 ± 0,005 | 0,494 ± 0,007 [−0,8] | 0,495 ± 0,005 [−0,8] |
+| (2') linajes que llegan a 3 cazadores | 0,44 ± 0,12 % | 0,29 ± 0,03 % [−1,6] | 0,29 ± 0,04 % [−1,7] |
+| (3) cazadores vivos | 140 ± 6 | 163 ± 6 [+8,9] | 163 ± 7 [+6,4] |
+| linajes que nacen | 26 300 ± 1400 | 31 000 ± 1400 [+14,7] | 31 200 ± 1600 [+5,9] |
+| muertes de esos cazadores: al azar | 54 ± 1 % | 50 ± 1 % [−8,1] | 51 ± 1 % [−6,7] |
+| de hambre | 34 ± 1 % | 30 ± 1 % [−5,2] | 31 ± 1 % [−3,6] |
+| comidos | 12 ± 1 % | 21 ± 1 % [+7,5] | 17 ± 1 % [+6,2] |
+| cazas al día, de todos | 3300 ± 310 | 5950 ± 330 [+10,0] | 5110 ± 470 [+7,4] |
+
+- **No se ve diferencia en la duración.** Que lleguen a 3 cazadores apunta a bajar, no a subir.
+- **Hay un 16 % más de cazadores vivos**, en las ocho semillas y con los dos umbrales, porque nacen más
+  de progenitores que no lo son (un 18-19 % más de linajes), no porque sus linajes duren más.
+- **Casi ningún linaje crece.** De unos 700 000 linajes seguidos entre las tres copias, uno llegó a 10
+  cazadores y ninguno duró 30 días; el más largo de cada copia dura entre 7 y 9 días de media.
+- **Por qué, probablemente:** la mitad de estos cazadores muere al azar. Con seis casillas vecinas
+  ocupadas, esa muerte llega de media a los 0,7 días (48 días con la mortalidad de la otra
+  configuración). No se ha comprobado cambiando solo la mortalidad.
+- **Es probable que la mayoría de las cazas las hagan plantas con ataque:** serían más de 20 al día por
+  cazador si fueran todas suyas. No se ha registrado quién caza.
+- **Límites:** los mismos que con luz 4. Los datos de cada linaje no se guardan en el repositorio (unos
+  40 MB); se regeneran con la orden de arriba, y el resumen está en `resultados/duracion-cazadores-l8.txt`.
 
 
 ### Opción: varios tipos de ataque

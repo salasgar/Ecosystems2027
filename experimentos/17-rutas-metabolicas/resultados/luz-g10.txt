@@ -1,0 +1,27 @@
+# Rutas metabólicas al azar (experimento 17)
+# tablero 64 × 32, población de arranque 125, luz 5 por ciclo, 6 sustancias, 24 rutas y 4 testigos, capacidadRuta 4, costeRuta 0,1, mutacionRuta 0,01, herenciaRutas si, clonesArranque si
+# tablas 88; semillas 1, 2, 3, 4, 5, 6; años que se espera al arranque, como mucho: 20; años que sigue después: 0
+
+## Tabla 88
+Organismos al azar viables: 1 de cada 6 535 (4 783 subconjuntos de rutas). Sorteando haría falta crear 4 529 para dar con el primero (mediana).
+Maneras mínimas de vivir: 5. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (1,88; 0,446): 9: C → energía (0,98) · 15: luz → B (0,83) · 18: B → C (0,98)
+  M2 (0,452; 0,279): 9: C → energía (0,98) · 14: luz → C (0,42)
+  M3 (0,301; 0,0215): 7: D → energía (0,94) · 13: C → D (0,56) · 15: luz → B (0,83) · 18: B → C (0,98)
+  M4 (0,184; 0,217): 8: luz → C (0,35) · 9: C → energía (0,98)
+  M5 (0,0343; 0,0364): 7: D → energía (0,94) · 12: B → D (0,43) · 15: luz → B (0,83)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,326.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;—;—;—;—;853;728;7120;sin encender;125;—;—;M1;100 %;0 %;8,7;1,08;3;21
+2;0;3;623;374;37;572;447;38;fin;2048;—;—;M1;100 %;96,4 %;7,85;1,95;2;99
+3;0;—;—;—;—;528;278;7120;sin encender;125;—;—;M2;100 %;0 %;6,98;0,064;1;10
+4;0;3;479;302;41;377;252;42;fin;2009;—;—;M1;99,9 %;92,5 %;5,59;2,18;2;138
+5;0;7;1041;583;44;654;529;45;fin;189;—;—;M1;99,5 %;35,4 %;8,65;1,95;1;18
+6;1;0;125;125;33;315;190;34;fin;1626;—;—;M1;99,9 %;93,8 %;8,44;0,946;1;132
+
+Se encienden 4 de 6. Primer nacimiento: en 4 de 6; día 3 y 551 organismos creados (medianas), contando solo las que lo tienen. Sorteando, 4 529: se crean 0,122 veces los que harían falta sorteando (1 de cada 8,22).
+
+## Resumen
+tabla;se encienden;creados hasta el primer nacimiento (mediana);harían falta sorteando;cociente
+88;4 de 6;551;4 529;0,122

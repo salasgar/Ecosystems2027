@@ -34,6 +34,7 @@ export const ESCALAS = {
   edad: { nombre: 'Edad (días)', min: 0, max: 712, log: false, paleta: 'secuencial' },
   // Categórica: cada valor (0, 1, 2) es una especie con su color fijo.
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
+  letras: { nombre: 'Letras del cromosoma', min: 15, max: 500, log: true, paleta: 'secuencial' },
   ...ESCALAS_CAPACIDADES,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).

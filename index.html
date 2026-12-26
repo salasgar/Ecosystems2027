@@ -72,6 +72,7 @@
               <option value="cadena">Cadena trófica (nivel y modalidad)</option>
               <option value="rgb">Ataque, fotosíntesis y defensa (RGB)</option>
               <option value="resistencias" data-toxicos="si">Resistencia a los tóxicos</option>
+              <option value="letras" data-longitud="si">Letras del cromosoma</option>
               <option value="tipoAtaque" data-tipos-ataque="si">Ataque de más nivel (tipo)</option>
               <option value="tipoDefensa" data-tipos-ataque="si">Defensa de más nivel (tipo)</option>
               <option value="ataque">Ataque</option>
@@ -173,6 +174,7 @@
         <div class="hoja" data-hoja="capacidades" hidden>
           <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
           <canvas class="grafica" id="g-cap-medias"></canvas>
+          <canvas class="grafica" id="g-cap-letras" hidden></canvas>
           <canvas class="grafica" id="g-cap-muertes"></canvas>
           <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
           <canvas class="grafica" id="g-cap-parentesco"></canvas>
@@ -201,9 +203,13 @@
           </optgroup>
           <optgroup label="Orden a partir del caos">
             <option value="08-cromosoma-circular">8 · Cromosoma circular</option>
+            <option value="17-rutas-metabolicas">17 · Rutas metabólicas al azar</option>
           </optgroup>
           <optgroup label="Complejidad">
             <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
+          </optgroup>
+          <optgroup label="Ritmo de la evolución">
+            <option value="19-longitud-del-cromosoma">19 · La longitud del cromosoma</option>
           </optgroup>
           <optgroup label="Biodiversidad">
             <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
@@ -222,7 +228,7 @@
       <form id="formulario" autocomplete="off"></form>
       <div class="botones-archivo">
         <button id="b-defecto" type="button">Valores por defecto</button>
-        <button id="b-exportar-parametros" type="button">Exportar parámetros</button>
+        <button id="b-exportar-parametros" type="button" title="Guarda la semilla y los parámetros de la simulación en marcha, no los cambios del panel que esperan a reiniciar. Incluye cada cambio hecho en marcha y el ciclo en que se hizo.">Exportar parámetros</button>
         <button id="b-importar-parametros" type="button">Importar parámetros</button>
         <button id="b-exportar-csv" type="button">Exportar series (CSV)</button>
         <button id="b-guardar" type="button">Guardar simulación</button>

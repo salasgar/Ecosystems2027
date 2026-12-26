@@ -165,7 +165,7 @@ function medir(mundo, azar, caps) {
     tipos.set(tipo, (tipos.get(tipo) ?? 0) + 1);
     fundadores.add(mundo.fundador[i]);
     // Papel: según si la luz le cubre el gasto de seguir vivo y si tiene ataque.
-    const cubre = niveles.fotosintesis > nivelViable(mundo.p, mundo.cap[i]);
+    const cubre = niveles.fotosintesis > nivelViable(mundo.p, mundo.cap[i], mundo.letras[i]);
     let ataques = 0;
     let defensas = 0;
     for (let k = 0; k < tiposAtaque; k++) {
@@ -186,7 +186,7 @@ function medir(mundo, azar, caps) {
       const zona = porZona[z];
       let nicho = '';
       for (let k = 0; k < 4; k++) {
-        if (balanceEn(mundo.p, niveles, mundo.cap[i], hayEnZona[k]) > 0) {
+        if (balanceEn(mundo.p, niveles, mundo.cap[i], hayEnZona[k], mundo.letras[i]) > 0) {
           nicho += (nicho ? '+' : '') + SIGLAS[k];
           anchoNicho++;
           if (k === z) enSuNicho++;

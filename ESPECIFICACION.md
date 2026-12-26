@@ -29,12 +29,17 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    del cromosoma también el ataque, la defensa, la movilidad y la reproducción: si compiten por
    el sitio, ¿salen formas de vida distintas? En la tercera hay tóxicos en unas zonas del tablero
    y no en otras, y resistirlos es una capacidad más.
+17. **Rutas metabólicas al azar.** El mundo tiene una tabla de rutas sorteada, y la luz solo
+   llega a la reserva por las rutas que tenga cada organismo. Si se siembran organismos con
+   rutas al azar, ¿se quedan con las que los hacen viables?
+19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
+   cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
 depredación dentro de una sola especie; el 8, un cromosoma de letras del que se leen las
-capacidades. Los tres mecanismos están apagados por defecto (ver la ficha del 4, «Ataque,
-fotosíntesis y defensa» y «Cromosoma circular»).
+capacidades; el 17, rutas metabólicas. Los cuatro mecanismos están apagados por defecto (ver la
+ficha del 4, «Ataque, fotosíntesis y defensa», «Cromosoma circular» y «Rutas metabólicas al azar»).
 
 ## El mundo
 
@@ -316,12 +321,54 @@ decisiones y quién las tomó, está en la
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
   probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
   `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
+- **Longitud que cambia** (`mutacionLongitud`, por defecto 0; experimento 19). En cada nacimiento y en
+  cada clon, después de las mutaciones de letra, cada letra tiene esa probabilidad de provocar un
+  cambio: la mitad de las veces se borra y la otra mitad se inserta delante de ella una letra al azar.
+  Las dos cosas son igual de probables, así que la mutación sola no alarga ni acorta de media. Los
+  organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`.
+  Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Coste por letra** (`costeLetra`, por defecto 0). El gasto fijo de cada ciclo sube en `costeLetra` por
+  cada letra del cromosoma, haga algo o no. Vale también con la longitud fija.
 - **Reposición con clones** (`clonesArranque = si`, sobre la fase de arranque): cada día, si
   faltan `n` organismos, además de `n` al azar entran `n` clones de organismos vivos elegidos al
   azar, con sus mutaciones. Con cromosoma, el arranque no acaba mientras no haya nacido alguien
   desde la última reposición.
 - Contabilidad: se añade `clonados`; cada organismo lleva `fundador`, el organismo al azar del
   que desciende.
+
+## Rutas metabólicas al azar (experimento 17)
+
+Apagado por defecto (`rutas = no`): entonces nada de este apartado interviene ni se gasta azar,
+y el motor hace lo mismo que sin él, número a número. La descripción completa, con las decisiones
+y quién las tomó, está en la
+[ficha del experimento 17](experimentos/17-rutas-metabolicas/EXPERIMENTO.md). En resumen:
+
+- **Sustancias.** `sustancias` en total: la luz, la energía (la reserva de siempre) y las
+  intermedias (A, B, C…), todas medidas en unidades de energía. De cada intermedia el organismo
+  lleva una reserva, que empieza en 0 y no pasa de su capacidad.
+- **La tabla de rutas.** `numeroRutas` rutas sorteadas con `semillaRutas` (un generador propio):
+  de cada una, el reactivo, el producto (otra sustancia) y el rendimiento, uniforme entre 0 y 1.
+  Hay además `rutasTestigo` rutas que cuestan lo mismo y no hacen nada.
+- **El genoma** es qué rutas y testigos tiene el organismo (una máscara de hasta 32 bits). Al
+  sembrar, cada una entra con probabilidad 1/2.
+- **Metabolismo.** Al principio de cada ciclo, antes de los turnos, cada ruta de cada organismo
+  transforma hasta `capacidadRuta` unidades de su reactivo en `rendimiento` veces esa cantidad de
+  su producto; si varias piden la misma sustancia y no hay para todas, se la reparten a partes
+  iguales. Todas actúan a la vez sobre la luz de ese ciclo (la que el organismo recibiría sin
+  rutas), la reserva y las reservas de intermedias. La energía producida va a la reserva (con el
+  tope de la capacidad); la luz no usada y la producida se pierden. En el turno no hay ingreso de
+  luz.
+- **Coste.** `costeRuta` por ciclo por cada ruta y cada testigo que se tiene, dentro del gasto
+  fijo.
+- **Herencia y mutación.** La cría lleva las rutas del progenitor y cada una se gana o se pierde
+  con probabilidad `mutacionRuta`; no hereda las reservas de intermedias. Con
+  `herenciaRutas = no` (control), recibe un genoma nuevo al azar.
+- **Reposición con clones**, como con cromosoma: `clonesArranque` vale también aquí, y el
+  arranque no acaba mientras no haya nacido alguien desde la última reposición.
+- Contabilidad: `ingreso` es la energía que las rutas dejan en la reserva; se añaden
+  `quemaRutas` (lo que gastan de la reserva las rutas que la tienen de reactivo, que se resta en
+  el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
+  lleva `fundador`, como con cromosoma.
 
 ## Detalles de implementación que afectan a los resultados
 
