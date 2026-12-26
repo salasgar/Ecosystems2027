@@ -250,15 +250,17 @@ titulo('Experimento 17 · organismos creados hasta el primer nacimiento, frente 
   for (const [k, filas] of Object.entries(por)) {
     const s = Math.log(2) / F[k], todos = filas.map((x) => (x[3] === '—' ? Infinity : num(x[3])));
     const q = (v) => { const w = v.filter(Number.isFinite); return `${f(mediana(w) / s, 3)} [${remuestreo(w).map((x) => f(x / s, 2)).join('; ')}]`; };
-    di(`tabla ${k}: ${filas.length} semillas; cociente ${q(todos)}; con las seis primeras ${q(todos.slice(0, 6))}; por debajo de la mediana sorteando ${todos.filter((x) => x < s).length} de ${filas.length}; manera 1 en ${filas.filter((x) => x[13] === 'M1').length} de ${filas.length}`);
+    di(`tabla ${k}: ${filas.length} semillas; cociente ${q(todos)}; con las seis primeras ${q(todos.slice(0, 6))}; por debajo de la mediana sorteando ${todos.filter((x) => x < s).length} de ${filas.length}; manera 1 en ${filas.filter((x) => x[9] === 'fin' && x[13] === 'M1').length} de las ${filas.filter((x) => x[9] === 'fin').length} que se encienden`);
   }
-  for (const luz of [6, 5, 4]) {
-    const t2 = texto(`17-rutas-metabolicas/resultados/luz-g${luz}.txt`), s = num(t2.match(/Sorteando har.a falta crear ([\d \u00a0\u202f]+)/)[1].replace(/\D/g, ''));
+  for (const g2 of [12, 10, 6, 5, 4]) { // el archivo lleva la ganancia; la luz por ciclo es la mitad
+    const luz = f(g2 / 2, g2 % 2), t2 = texto(`17-rutas-metabolicas/resultados/luz-g${g2}.txt`), s = num(t2.match(/Sorteando har.a falta crear ([\d \u00a0\u202f]+)/)[1].replace(/\D/g, ''));
     const v = t2.split('\n').filter((l) => /^\d+;\d+;/.test(l) && l.split(';').length > 16).map((l) => num(l.split(';')[3]));
     di(`tabla 88, luz ${luz}: creados por semilla ${v.map((x) => (Number.isFinite(x) ? x : 'ninguno')).join(', ')}; ahorro (mediana de las que se encendieron) ${f(s / mediana(v.filter(Number.isFinite)), 0)} veces [${remuestreo(v.filter(Number.isFinite)).reverse().map((x) => f(s / x, 0)).join('; ')}]`);
   }
   let p = 0;
   for (const k of [11, 12]) p += comb(12, k) * 0.546 ** k * 0.454 ** (12 - k);
+  const sc = texto('17-rutas-metabolicas/resultados/sin-clones.txt').split('\n').filter((l) => /^\d+;\d+;/.test(l) && l.split(';').length > 16).map((l) => l.split(';')).filter((x) => x[9] === 'fin');
+  di(`sin clones, las cuatro tablas juntas: manera 1 en ${sc.filter((x) => x[13] === 'M1').length} de ${sc.length}`);
   di('tabla 88: probabilidad de 11 o 12 veces la manera 1 si cada vez sale con 0,546 (lo que da el azar):', f(p, 4));
 }
 titulo('Experimento 19 · letras por organismo (media por semilla)');

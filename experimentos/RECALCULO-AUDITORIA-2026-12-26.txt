@@ -116,13 +116,16 @@ sin-ataque-L150: con más de la mitad de las muestras de los años 50-100, convi
 
 ## Experimento 17 · organismos creados hasta el primer nacimiento, frente a la mediana sorteando
 
-tabla 4: 12 semillas; cociente 0,073 [0,05; 0,17]; con las seis primeras 0,064 [0,04; 0,19]; por debajo de la mediana sorteando 12 de 12; manera 1 en 12 de 12
-tabla 7: 12 semillas; cociente 0,088 [0,06; 0,13]; con las seis primeras 0,128 [0,09; 0,15]; por debajo de la mediana sorteando 11 de 12; manera 1 en 10 de 12
-tabla 14: 12 semillas; cociente 0,176 [0,08; 0,25]; con las seis primeras 0,186 [0,06; 0,49]; por debajo de la mediana sorteando 11 de 12; manera 1 en 11 de 12
-tabla 88: 12 semillas; cociente 0,119 [0,06; 0,20]; con las seis primeras 0,138 [0,05; 0,24]; por debajo de la mediana sorteando 12 de 12; manera 1 en 11 de 12
-tabla 88, luz 6: creados por semilla 5545, ninguno, 1599, 373, 5142, 1011; ahorro (mediana de las que se encendieron) 40 veces [11; 170]
-tabla 88, luz 5: creados por semilla 6655, 3453, 1300, 373, 5788, 1249; ahorro (mediana de las que se encendieron) 52 veces [20; 153]
-tabla 88, luz 4: creados por semilla 13031, 5861, 21010, 3043, 17260, 5189; ahorro (mediana de las que se encendieron) 294 veces [145; 675]
+tabla 4: 12 semillas; cociente 0,073 [0,05; 0,17]; con las seis primeras 0,064 [0,04; 0,19]; por debajo de la mediana sorteando 12 de 12; manera 1 en 12 de las 12 que se encienden
+tabla 7: 12 semillas; cociente 0,088 [0,06; 0,13]; con las seis primeras 0,128 [0,09; 0,15]; por debajo de la mediana sorteando 11 de 12; manera 1 en 9 de las 11 que se encienden
+tabla 14: 12 semillas; cociente 0,176 [0,08; 0,25]; con las seis primeras 0,186 [0,06; 0,49]; por debajo de la mediana sorteando 11 de 12; manera 1 en 10 de las 11 que se encienden
+tabla 88: 12 semillas; cociente 0,119 [0,06; 0,20]; con las seis primeras 0,138 [0,05; 0,24]; por debajo de la mediana sorteando 12 de 12; manera 1 en 11 de las 12 que se encienden
+tabla 88, luz 6: creados por semilla ninguno, 1589, ninguno, 561, ninguno, 125; ahorro (mediana de las que se encendieron) 3 veces [1; 15]
+tabla 88, luz 5: creados por semilla ninguno, 623, ninguno, 479, 1041, 125; ahorro (mediana de las que se encendieron) 8 veces [4; 36]
+tabla 88, luz 3: creados por semilla 5545, ninguno, 1599, 373, 5142, 1011; ahorro (mediana de las que se encendieron) 40 veces [11; 170]
+tabla 88, luz 2,5: creados por semilla 6655, 3453, 1300, 373, 5788, 1249; ahorro (mediana de las que se encendieron) 52 veces [20; 153]
+tabla 88, luz 2: creados por semilla 13031, 5861, 21010, 3043, 17260, 5189; ahorro (mediana de las que se encendieron) 294 veces [145; 675]
+sin clones, las cuatro tablas juntas: manera 1 en 24 de 24
 tabla 88: probabilidad de 11 o 12 veces la manera 1 si cada vez sale con 0,546 (lo que da el azar): 0,0077
 
 ## Experimento 19 · letras por organismo (media por semilla)

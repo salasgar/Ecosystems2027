@@ -341,31 +341,43 @@ a 100. *Arma*: un ataque que supera la defensa de al menos el 10 % de la poblaci
 
 ## Experimento 17: rutas metabólicas al azar
 
-Ficha: [17-rutas-metabolicas](17-rutas-metabolicas/EXPERIMENTO.md). Tablero de 64 × 32, cuatro tablas de rutas
-sorteadas (4, 7, 14 y 88), 12 semillas por tabla y 20 años después del arranque. Los criterios se fijaron antes de
-simular.
+Ficha: [17-rutas-metabolicas](17-rutas-metabolicas/EXPERIMENTO.md). Tablero de 64 × 32, cuatro
+tablas de rutas (4, 7, 14 y 88), 12 semillas por tabla y 20 años después del arranque. Las cuatro
+son las que, de 100 sorteadas, cumplen una regla: solo cadenas de dos o más rutas, tres maneras de
+vivir o más y muy pocos organismos viables al azar. Los criterios se fijaron antes de simular,
+según la ficha; en git no se puede comprobar, porque diseño y resultados entraron en el mismo
+commit (`d36fb52`).
 
-- **17.1. Con una química sorteada, la vida se enciende.** En 46 de 48 ejecuciones, cuando solo es viable 1 de
-  cada 15 500 a 38 800 organismos al azar. Las 46 poblaciones siguen vivas 20 años después de dejar de sembrar.
-- **17.2. Se enciende antes que sorteando, pero menos de lo que se fijó como criterio.** Hasta el primer nacimiento
-  se crean de 5 a 15 veces menos organismos que sorteando; el criterio pedía 10 veces en 3 de las 4 tablas y solo
-  lo cumple una. Sin clonar a los vivos tarda como sorteando (de 0,96 a 1,32 veces) y sin herencia no se enciende
-  ninguna de 24.
-- **17.3. Cuanto más improbable es la vida, más pesa la selección.** En la tabla 88, con luz 2 es viable 1 de cada
-  4 millones y se enciende con 9 446 organismos creados, 294 veces menos que sorteando; con luz 6, 3 veces menos.
-- **17.4. Casi todas acaban en la cadena de más margen, pero solo una tabla lo distingue del azar.** 42 de 46. En
-  tres tablas esa cadena es también la más fácil de encontrar por azar; en la 88 no, y la llevan 11 de 12 cuando
-  por azar se esperaban 6,6.
+- **17.1. En las 4 tablas de cada 100 que exigen cadenas y donde vivir es muy improbable, la vida
+  se enciende.** En 46 de 48 ejecuciones, cuando solo es viable 1 de cada 15 500 a 38 800
+  organismos al azar. Las 46 poblaciones siguen vivas 20 años después de dejar de sembrar. De las
+  100 tablas, 21 no admiten vida y 47 tienen un atajo de una sola ruta.
+- **17.2. Se enciende antes que sorteando, de 5 a 15 veces antes; no se puede decir si se llega a
+  las 10 que pedía el criterio.** Con las seis semillas fijadas lo cumple una tabla de las tres
+  que se pedían; con las 12, dos. Los cuatro intervalos del 95 % incluyen la décima parte: 0,073
+  [0,05; 0,17], 0,088 [0,06; 0,13], 0,176 [0,08; 0,25] y 0,119 [0,06; 0,20] (tablas 4, 7, 14 y
+  88). Sin clonar a los vivos tarda como sorteando (de 0,96 a 1,32 veces) y sin herencia no se
+  enciende ninguna de 24.
+- **17.3. Cuanto más improbable es la vida, más pesa la selección.** En la tabla 88, con luz 2 es
+  viable 1 de cada 4 millones y se enciende con 9 446 organismos creados, 294 veces menos que
+  sorteando (intervalo del 95 %, de 145 a 675); con luz 4, unas 8 veces menos. Con luz 5 o 6
+  también se adelanta cuando se enciende (8 y 3 veces), pero 2 y 3 de cada 6 ejecuciones se
+  atascan. Es una sola tabla.
+- **17.4. Casi todas acaban en la cadena de más margen, pero solo una tabla lo distingue del
+  azar.** 42 de 46. En las cuatro tablas esa cadena es también la más fácil de encontrar por azar.
+  En tres, el azar ya la da entre el 67 y el 99,7 % de las veces y no se distingue; en la 88 la
+  daría el 55 % y la llevan 11 de 12 (p = 0,008). Sin clonar en el arranque sale igual, 6 de 6.
 - **17.5. La cadena se decide durante el arranque y no cambia después.** En las 46, la del primer año es la de
   los 20 años. Dos poblaciones llevan 20 años en la peor cadena de su tabla (margen 0,065 frente a 1,03, y 0,034
   frente a 1,88).
-- **17.6. Lo que sobra no se limpia mientras haya margen para pagarlo.** Los organismos llevan de 4,7 a 7,2 rutas
-  cuando su cadena pide 2 o 3, y de 1 a 1,6 rutas testigo de 4. Las dos poblaciones sin margen llevan 3,04 rutas
-  y casi ningún testigo.
-- **17.7. Hay organismos que ni mueren ni crían, y pueden atascar el arranque.** Llevan una cadena completa y una
-  ruta que quema la reserva. En la tabla 88 son 94 de cada 200 000 al azar, frente a 18 que crían. Si llenan la
-  población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
-  Juan Luis decidió el 2026-12-26 dejar la regla como está.
+- **17.6. Lo que sobra no se limpia en 20 años mientras haya margen para pagarlo.** Los organismos
+  llevan de 4,7 a 7,2 rutas cuando su cadena pide 2 o 3, y de 1 a 1,6 rutas testigo de 4. Las dos
+  poblaciones sin margen llevan 3,04 rutas y casi ningún testigo.
+- **17.7. Hay organismos que ni mueren ni crían, y pueden atascar el arranque.** Llevan una cadena
+  completa y una ruta que quema la reserva. En la tabla 88 son 94 de cada 200 000 al azar, frente
+  a 18 que crían. Si llenan la población de arranque, nadie muere y no entra nadie más: pasa en 2
+  de 48 ejecuciones, y en 3 de 6 con luz 6 (con tan pocas, el intervalo del 95 % va del 12 al
+  88 %). Juan Luis decidió el 2026-12-26 dejar la regla como está.
 
 ## Experimento 19: la longitud del cromosoma
 
