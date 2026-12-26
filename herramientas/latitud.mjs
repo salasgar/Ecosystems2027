@@ -20,8 +20,10 @@ import { writeFileSync } from 'node:fs';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { definicion } from '../js/motor/parametros.js';
+import { esPrograma } from './programa.mjs';
 
-const argumentos = process.argv.slice(2);
+// El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
+export async function programa(argumentos) {
 let semilla = 1;
 let anios = 60;
 let salida = null;
@@ -142,3 +144,6 @@ for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
 resultado.extinguida = mundo.N === 0;
 resultado.cont = { ...mundo.cont };
 writeFileSync(salida, JSON.stringify(resultado));
+}
+
+if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

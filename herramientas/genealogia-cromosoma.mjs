@@ -22,10 +22,13 @@ import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { nivelesDe, nivelViable, CIFRA_POR_NIVEL } from '../js/motor/cromosoma.js';
 import { leerArgumentos } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 export const CAPS = ['fotosintesis', 'ataque', 'defensa', 'movilidad', 'reproduccion', 'neutra'];
 
-const { parametros, opciones } = leerArgumentos(process.argv.slice(2), { semilla: 1, anios: 20, muestra: 40, salida: null });
+// El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
+export async function programa(argumentos) {
+const { parametros, opciones } = leerArgumentos(argumentos, { semilla: 1, anios: 20, muestra: 40, salida: null });
 const { semilla, anios, muestra, salida } = opciones;
 if (!salida) { console.error('Falta --salida carpeta'); process.exit(1); }
 mkdirSync(salida, { recursive: true });
@@ -86,3 +89,6 @@ for (let dia = 0; dia < dias && (mundo.N > 0 || mundo.arranque.activo);) {
   process.stderr.write(`año ${(dia / p.diasPorAnio).toFixed(2)} · ${mundo.N} organismos · ${Math.round((Date.now() - t0) / 1000)} s\n`);
 }
 for (const f of Object.values(archivos)) closeSync(f);
+}
+
+if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

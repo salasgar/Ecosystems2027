@@ -67,6 +67,7 @@ import {
 } from '../js/motor/cromosoma.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
 import { armamentos, diversidadDeArmas, puedeComer, relevosDeArma, PRESAS_ARMA, ARMAMENTO_CONVIVE, ANIO_DE_CAZA } from './armas.mjs';
+import { esPrograma } from './programa.mjs';
 
 // ---------------------------------------------------------------------------
 // Constantes que se pueden cambiar
@@ -96,12 +97,12 @@ const SUSTANCIAS = { toxico1: 'T1', toxico2: 'T2', nutriente1: 'N1', nutriente2:
 const ZONAS = ['noroeste', 'noreste', 'suroeste', 'sureste'];
 const SIGLAS = ['NO', 'NE', 'SO', 'SE'];
 const CLASES_FINALES = 4;      // clases que se listan
-const media = (v) => {
+export const media = (v) => {
   const w = v.filter(Number.isFinite);
   return w.length ? w.reduce((a, b) => a + b, 0) / w.length : NaN;
 };
 /** Error típico de la media (desviación entre semillas / raíz del número de semillas). */
-const errorTipico = (v) => {
+export const errorTipico = (v) => {
   const w = v.filter(Number.isFinite);
   if (w.length < 2) return NaN;
   const m = media(w);
@@ -117,7 +118,7 @@ const errorTipico = (v) => {
  * el del mundo: medir no cambia la simulación), para elegir las parejas con que
  * se estima la distancia genética. `caps` son las capacidades encendidas.
  */
-function medir(mundo, azar, caps) {
+export function medir(mundo, azar, caps) {
   const N = mundo.N;
   // Sustancias: capacidades que tienen que ver con ellas y zona de cada organismo.
   const deSustancias = caps.filter((c) => c in SUSTANCIAS);
@@ -380,13 +381,103 @@ function simular({ parametros, semilla, anios, muestra, conArmas }) {
 }
 
 // ---------------------------------------------------------------------------
+// Cuentas sobre las muestras (exportadas para sus tests)
+// ---------------------------------------------------------------------------
+
+/** Tasas entre muestras consecutivas (lo que el motor da acumulado): se añaden a cada muestra. */
+export function calcularTasas(lista, haySustancias) {
+  for (let k = 0; k < lista.length; k++) {
+    const m = lista[k];
+    const a = k > 0 ? lista[k - 1] : null;
+    const d = (campo) => (a ? m[campo] - a[campo] : NaN);
+    const muertes = d('depredacion') + d('inanicion') + d('azar');
+    m.fraccionDepredacion = muertes > 0 ? d('depredacion') / muertes : NaN;
+    m.brote = Number.isFinite(m.fraccionDepredacion) ? (m.fraccionDepredacion >= BROTE ? 1 : 0) : NaN;
+    const ingresos = d('ingreso') + d('ingresoPresas');
+    m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
+    m.fraccionPerdonados = d('encuentros') > 0 ? d('perdonados') / d('encuentros') : NaN;
+    // Parte de las peleas y de los comidos que corresponde a cada tipo de ataque (la del primero es el resto).
+    for (const [nombre, total] of [['peleas', d('peleas')], ['muertes', d('depredacion')]]) {
+      const otros = [2, 3, 4].map((k) => d(`${nombre}${k}`));
+      [total - otros[0] - otros[1] - otros[2], ...otros].forEach((v, k) => { m[`${nombre}DeTipo${k + 1}`] = total > 0 ? v / total : NaN; });
+    }
+    m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
+    if (haySustancias) {
+      m.fraccionNutrientes = ingresos > 0 ? d('ingresoNutrientes') / ingresos : NaN;
+      m.toxicoPorCiclo = d('pasos') > 0 ? d('gastoToxicos') / d('pasos') : NaN;
+      m.razonDistancias = m.distanciaDentro > 0 ? m.distanciaEntre / m.distanciaDentro : NaN;
+    }
+  }
+}
+
+/** Lo que se resume de cada semilla: parejas [nombre, cómo se saca de una muestra]. */
+export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, zonas }) {
+  const numerosDeTipo = Array.from({ length: tiposAtaque }, (_, k) => k + 1);
+  return [
+    ['N', (m) => m.N],
+    ['tiposPresentes', (m) => m.tiposPresentes],
+    ['tiposEfectivos', (m) => m.tiposEfectivos],
+    ['conviven', (m) => m.conviven],
+    ['plantas', (m) => m.plantas],
+    ['mixtos', (m) => m.mixtos],
+    ['cazadores', (m) => m.cazadores],
+    ['fraccionDepredacion', (m) => m.fraccionDepredacion],
+    ['brote', (m) => m.brote],
+    ['fraccionPresas', (m) => m.fraccionPresas],
+    ['sumaNiveles', (m) => m.sumaNiveles],
+    ['umbralParentesco', (m) => m.umbralParentesco],
+    ['fraccionPerdonados', (m) => m.fraccionPerdonados],
+    ...(tiposAtaque > 1 ? [
+      ['ataquesQueLleva', (m) => m.ataquesQueLleva],
+      ['defensasQueLleva', (m) => m.defensasQueLleva],
+      ['todasLasDefensas', (m) => m.todasLasDefensas],
+      ...numerosDeTipo.flatMap((k) => ['peleas', 'muertes'].map((q) => [`${q}DeTipo${k}`, (m) => m[`${q}DeTipo${k}`]])),
+    ] : []),
+    ...(conArmas ? [
+      ['comibles', (m) => m.armas.comibles],
+      ...numerosDeTipo.flatMap((k) => [['efectivos', 'armamentos'], ['conviven', 'armasConviven'], ['armados', 'armados']]
+        .map(([de, nombre]) => [`${nombre}Con${k}`, (m) => m.armas.porTipos[k - 1][de]])),
+    ] : []),
+    ['distancia', (m) => m.distancia],
+    ['fundadores', (m) => m.fundadores],
+    ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
+    ...caps.map((c) => [`con.${c}`, (m) => m.con[c]]),
+    ...(haySustancias ? [
+      ['clasesEfectivas', (m) => m.clasesEfectivas],
+      ['clasesConviven', (m) => m.clasesConviven],
+      ['ajustados', (m) => m.ajustados],
+      ['faltos', (m) => m.faltos],
+      ['sobrados', (m) => m.sobrados],
+      ['generalistas', (m) => m.generalistas],
+      ['nichosEfectivos', (m) => m.nichosEfectivos],
+      ['nichosConviven', (m) => m.nichosConviven],
+      ['enSuNicho', (m) => m.enSuNicho],
+      ['anchoNicho', (m) => m.anchoNicho],
+      ['distanciaDentro', (m) => m.distanciaDentro],
+      ['distanciaEntre', (m) => m.distanciaEntre],
+      ['razonDistancias', (m) => m.razonDistancias],
+      ['fraccionNutrientes', (m) => m.fraccionNutrientes],
+      ['toxicoPorCiclo', (m) => m.toxicoPorCiclo],
+      ...zonas.flatMap((zona, z) => [
+        [`zona${z}.ocupacion`, (m) => m.zonas[z].n / zona.casillas],
+        ...caps.map((c) => [`zona${z}.nivel.${c}`, (m) => m.zonas[z].nivel[c]]),
+      ]),
+    ] : []),
+  ];
+}
+
+/** Medias de las muestras con organismos entre los años `a` (sin incluir) y `b`. `A`: días por año. */
+export function resumirMuestras(lista, a, b, A, medidas) {
+  const dentro = lista.filter((m) => m.dia > a * A && m.dia <= b * A && m.N > 0);
+  return Object.fromEntries(medidas.map(([nombre, de]) => [nombre, media(dentro.map(de))]));
+}
+
+// ---------------------------------------------------------------------------
 // Hilo principal
 // ---------------------------------------------------------------------------
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6],
     anios: 60,
     resumen: -1,
@@ -448,88 +539,11 @@ if (!isMainThread) {
     lanzar();
   });
 
-  // --- Tasas entre muestras consecutivas (lo que el motor da acumulado).
-  for (const lista of muestras.values()) {
-    for (let k = 0; k < lista.length; k++) {
-      const m = lista[k];
-      const a = k > 0 ? lista[k - 1] : null;
-      const d = (campo) => (a ? m[campo] - a[campo] : NaN);
-      const muertes = d('depredacion') + d('inanicion') + d('azar');
-      m.fraccionDepredacion = muertes > 0 ? d('depredacion') / muertes : NaN;
-      m.brote = Number.isFinite(m.fraccionDepredacion) ? (m.fraccionDepredacion >= BROTE ? 1 : 0) : NaN;
-      const ingresos = d('ingreso') + d('ingresoPresas');
-      m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
-      m.fraccionPerdonados = d('encuentros') > 0 ? d('perdonados') / d('encuentros') : NaN;
-      // Parte de las peleas y de los comidos que corresponde a cada tipo de ataque (la del primero es el resto).
-      for (const [nombre, total] of [['peleas', d('peleas')], ['muertes', d('depredacion')]]) {
-        const otros = [2, 3, 4].map((k) => d(`${nombre}${k}`));
-        [total - otros[0] - otros[1] - otros[2], ...otros].forEach((v, k) => { m[`${nombre}DeTipo${k + 1}`] = total > 0 ? v / total : NaN; });
-      }
-      m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
-      if (haySustancias) {
-        m.fraccionNutrientes = ingresos > 0 ? d('ingresoNutrientes') / ingresos : NaN;
-        m.toxicoPorCiclo = d('pasos') > 0 ? d('gastoToxicos') / d('pasos') : NaN;
-        m.razonDistancias = m.distanciaDentro > 0 ? m.distanciaEntre / m.distanciaDentro : NaN;
-      }
-    }
-  }
+  for (const lista of muestras.values()) calcularTasas(lista, haySustancias);
 
   // --- Resumen de cada semilla: medias de sus muestras desde el año `desde`.
-  const MEDIDAS = [
-    ['N', (m) => m.N],
-    ['tiposPresentes', (m) => m.tiposPresentes],
-    ['tiposEfectivos', (m) => m.tiposEfectivos],
-    ['conviven', (m) => m.conviven],
-    ['plantas', (m) => m.plantas],
-    ['mixtos', (m) => m.mixtos],
-    ['cazadores', (m) => m.cazadores],
-    ['fraccionDepredacion', (m) => m.fraccionDepredacion],
-    ['brote', (m) => m.brote],
-    ['fraccionPresas', (m) => m.fraccionPresas],
-    ['sumaNiveles', (m) => m.sumaNiveles],
-    ['umbralParentesco', (m) => m.umbralParentesco],
-    ['fraccionPerdonados', (m) => m.fraccionPerdonados],
-    ...(tiposAtaque > 1 ? [
-      ['ataquesQueLleva', (m) => m.ataquesQueLleva],
-      ['defensasQueLleva', (m) => m.defensasQueLleva],
-      ['todasLasDefensas', (m) => m.todasLasDefensas],
-      ...numerosDeTipo.flatMap((k) => ['peleas', 'muertes'].map((q) => [`${q}DeTipo${k}`, (m) => m[`${q}DeTipo${k}`]])),
-    ] : []),
-    ...(conArmas ? [
-      ['comibles', (m) => m.armas.comibles],
-      ...numerosDeTipo.flatMap((k) => [['efectivos', 'armamentos'], ['conviven', 'armasConviven'], ['armados', 'armados']]
-        .map(([de, nombre]) => [`${nombre}Con${k}`, (m) => m.armas.porTipos[k - 1][de]])),
-    ] : []),
-    ['distancia', (m) => m.distancia],
-    ['fundadores', (m) => m.fundadores],
-    ...caps.map((c) => [`nivel.${c}`, (m) => m.nivel[c]]),
-    ...caps.map((c) => [`con.${c}`, (m) => m.con[c]]),
-    ...(haySustancias ? [
-      ['clasesEfectivas', (m) => m.clasesEfectivas],
-      ['clasesConviven', (m) => m.clasesConviven],
-      ['ajustados', (m) => m.ajustados],
-      ['faltos', (m) => m.faltos],
-      ['sobrados', (m) => m.sobrados],
-      ['generalistas', (m) => m.generalistas],
-      ['nichosEfectivos', (m) => m.nichosEfectivos],
-      ['nichosConviven', (m) => m.nichosConviven],
-      ['enSuNicho', (m) => m.enSuNicho],
-      ['anchoNicho', (m) => m.anchoNicho],
-      ['distanciaDentro', (m) => m.distanciaDentro],
-      ['distanciaEntre', (m) => m.distanciaEntre],
-      ['razonDistancias', (m) => m.razonDistancias],
-      ['fraccionNutrientes', (m) => m.fraccionNutrientes],
-      ['toxicoPorCiclo', (m) => m.toxicoPorCiclo],
-      ...zonas.flatMap((zona, z) => [
-        [`zona${z}.ocupacion`, (m) => m.zonas[z].n / zona.casillas],
-        ...caps.map((c) => [`zona${z}.nivel.${c}`, (m) => m.zonas[z].nivel[c]]),
-      ]),
-    ] : []),
-  ];
-  const resumenDe = (lista, a, b) => {
-    const dentro = lista.filter((m) => m.dia > a * A && m.dia <= b * A && m.N > 0);
-    return Object.fromEntries(MEDIDAS.map(([nombre, de]) => [nombre, media(dentro.map(de))]));
-  };
+  const MEDIDAS = medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, zonas });
+  const resumenDe = (lista, a, b) => resumirMuestras(lista, a, b, A, MEDIDAS);
   const resumenes = new Map(semillas.map((s) => [s, resumenDe(muestras.get(s), desde, anios)]));
   if (conArmas) {
     // Relevos del ataque que más mata, año a año, desde el año `desde`.
@@ -781,3 +795,6 @@ if (!isMainThread) {
     process.stderr.write(`Serie escrita en ${salida}\n`);
   }
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

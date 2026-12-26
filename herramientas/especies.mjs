@@ -24,6 +24,7 @@ import { crearMundo, sembrar, ESPECIES, ERRANTE, HEREDERO } from '../js/motor/mu
 import { avanzar } from '../js/motor/ciclo.js';
 import { diasDeSolsticio } from '../js/motor/astronomia.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 const E = ESPECIES.length;
 const DECILES = 10;
@@ -36,14 +37,14 @@ const ESTACIONES = [
 ];
 
 /** Organismos de cada especie en cada franja de latitud: perfil[franja][especie]. */
-function perfil(mundo) {
+export function perfil(mundo) {
   const p = Array.from({ length: BANDAS }, () => new Array(E).fill(0));
   for (let i = 0; i < mundo.N; i++) p[Math.floor((mundo.fila[i] * BANDAS) / mundo.m)][mundo.especie[i]]++;
   return p;
 }
 
 /** Recuento por especie en el estado actual. */
-function recuento(mundo) {
+export function recuento(mundo) {
   const r = {
     n: new Array(E).fill(0),        // organismos
     vel: new Array(E).fill(0),      // velocidad media
@@ -124,10 +125,8 @@ function simular({ parametros, semilla, anios }) {
   }
 }
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6],
     anios: 60,
     media: 5,
@@ -261,3 +260,6 @@ if (!isMainThread) {
     console.error(`Escrito ${salida}`);
   }
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

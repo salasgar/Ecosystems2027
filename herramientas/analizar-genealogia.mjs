@@ -18,13 +18,16 @@ import {
 import { luzDelDia } from '../js/motor/astronomia.js';
 import { crearAzar, entero32 } from '../js/motor/azar.js';
 import { leerArgumentos, cifras as f } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 const MINIMO_CAZADORES = 50; // con menos no se decide qué defensa protege
 const PARTE_CONVIVE = 0.05;
 const CAZADOR = 0, EXPUESTA = 1, PROTEGIDA = 2, NADA = 3, SIN_DECIDIR = 4;
 const NOMBRES = ['cazadores', 'plantas expuestas', 'plantas protegidas', 'ni luz ni ataque', 'plantas (sin decidir)'];
 
-const { opciones: o } = leerArgumentos(process.argv.slice(2), { entrada: null, desde: 10, hasta: 999, arbol: 90, json: null });
+// El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
+export async function programa(argumentos) {
+const { opciones: o } = leerArgumentos(argumentos, { entrada: null, desde: 10, hasta: 999, arbol: 90, json: null });
 const J = JSON.parse(readFileSync(join(o.entrada, 'indice.json'), 'utf8'));
 const p = J.parametros;
 const L = p.longitudCromosoma;
@@ -423,3 +426,6 @@ datos.formas = [pico, fin].map((t) => {
 });
 console.log(lineas.join('\n'));
 if (o.json) writeFileSync(o.json, JSON.stringify(datos));
+}
+
+if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));
