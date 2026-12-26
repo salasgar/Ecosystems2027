@@ -289,6 +289,13 @@ function simular({ parametros, semilla, anios, corte, tras }) {
       for (let a = 0; a < foto.N; a++) { wl[foto.tercioLejos[a]] += hijos[a]; nl[foto.tercioLejos[a]]++; }
       x.descendenciaLejos3 = wl.map((v, k) => red((v / nl[k]) / (N / foto.N)));
       x.lejos3 = foto.lejos3;
+      x.nivel3 = foto.nivel3; // nivel medio de fotosíntesis de cada tercio
+      // Lo mismo solo entre los que tienen el nivel de fotosíntesis más frecuente (tercios hechos entre ellos): así
+      // «ser distinto» no se confunde con «tener mejor fotosíntesis». 1 = la media de ese grupo.
+      const wn = [0, 0, 0], nn = [0, 0, 0];
+      for (let a = 0; a < foto.N; a++) { const t = foto.tercioNivel[a]; if (t < 3) { wn[t] += hijos[a]; nn[t]++; } }
+      const mediaGrupo = (wn[0] + wn[1] + wn[2]) / (nn[0] + nn[1] + nn[2]);
+      x.mismoNivel = { nivel: foto.nivelModal, n: nn[0] + nn[1] + nn[2], descendientes: wn[0] + wn[1] + wn[2], descendencia3: wn.map((v, k) => red((v / nn[k]) / mediaGrupo)) };
       // Lo mismo por tramos fijos de abundancia y según si estaba infectado al empezar: [organismos, descendientes].
       const porTramo = Array.from({ length: 2 * (TRAMOS.length + 1) }, () => [0, 0]);
       for (let a = 0; a < foto.N; a++) { const q = porTramo[2 * tramoDe(foto.abundancia[a]) + (foto.infectado[a] ? 1 : 0)]; q[0]++; q[1] += hijos[a]; }
@@ -326,10 +333,17 @@ function simular({ parametros, semilla, anios, corte, tras }) {
     const s3 = [0, 0, 0], n3 = [0, 0, 0];
     for (let i = 0; i < N; i++) { s3[tercio[i]] += a[i]; n3[tercio[i]]++; }
     const losSitios = sitios();
-    const l3 = [0, 0, 0];
-    for (let i = 0; i < N; i++) l3[tercioLejos[i]] += lejos[i];
+    const l3 = [0, 0, 0], v3 = [0, 0, 0];
+    const cuantosNivel = new Int32Array(LARGO_NIVEL * 16 + 1);
+    const nivel = Uint8Array.from({ length: N }, (_, i) => Math.round((m.fotosintesis[i] * 14) / 100));
+    for (let i = 0; i < N; i++) { l3[tercioLejos[i]] += lejos[i]; v3[tercioLejos[i]] += nivel[i]; cuantosNivel[nivel[i]]++; }
+    const nivelModal = cuantosNivel.indexOf(Math.max(...cuantosNivel));
+    const delNivel = [];
+    for (let i = 0; i < N; i++) if (nivel[i] === nivelModal) delNivel.push(i);
+    const tercioNivel = new Uint8Array(N).fill(9); // 9 = es de otro nivel
+    tercios(Float64Array.from(delNivel, (i) => -lejos[i])).forEach((t, k) => { tercioNivel[delNivel[k]] = t; });
     foto = {
-      N, tercioLejos, lejos3: l3.map((v, k) => red(v / n3[k])), cromosoma: m.cromosoma.slice(0, N * L), generacion: par.generacion.slice(0, N),
+      N, tercioLejos, tercioNivel, nivelModal, nivel3: v3.map((v, k) => red(v / n3[k])), lejos3: l3.map((v, k) => red(v / n3[k])), cromosoma: m.cromosoma.slice(0, N * L), generacion: par.generacion.slice(0, N),
       utiles: Array.from({ length: N }, (_, i) => utiles(m.cromosoma, i * L)),
       tercio, abundancia: a, infectado: Uint8Array.from({ length: N }, (_, i) => (par.hay[i] > 0 ? 1 : 0)), abundancia3: s3.map((v, k) => red(v / n3[k])),
       modelos: losSitios.length ? new Uint8Array(losSitios.length * L) : null,

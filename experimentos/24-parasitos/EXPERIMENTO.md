@@ -88,20 +88,34 @@ Semillas 1 y 101 a 106, casi siempre una por caso, de 8 a 18 años. No cuentan c
 
 Las predicciones de abajo están escritas **después** de ver estos pilotos y **antes** de la tanda.
 
+## Revisión independiente, antes de la tanda
+
+El 2026-12-26, con los pilotos ya vistos y **antes de que corriera la tanda**, un revisor independiente leyó la ficha, las herramientas y el
+motor. No encontró fallos en el mecanismo. **Los criterios de abajo son los corregidos tras esa revisión**; los primeros están en el
+commit `5bed1b8`. Lo que cambió:
+
+- **Pregunta 2.** «Ser raro» se confundía con «tener mejor fotosíntesis»: en un piloto con umbral 1, donde ser raro no puede proteger, los raros
+  ganaban por 1,75 en el año 6, mientras subía el nivel. Ahora decide la cuenta hecha solo entre los del mismo nivel.
+- **Pregunta 4.** Un solo escape al principio podía pasar por carrera sin fin. Ahora se pide también en los años 31 a 50 por separado.
+- **Extinciones.** En `u0.2` y `u0.1` la corrida sigue hasta el año 50 aunque se extingan los parásitos, porque a veces se extinguen
+  justo cuando los hospedadores se han diversificado.
+- **Semillas.** 12 en vez de 8 en las tres series que deciden.
+- **Pregunta 5.** No había criterio para la mortalidad. Ahora lo hay, y `todos-m0.25` dura 50 años.
+
 ## Series
 
 Tablero de 64 × 32, cromosoma de 150 letras, luz 6, mortalidad 10⁻⁴ por vecina (8 · 10⁻⁴ por ciclo: unos 12 días de
-vida). El orden de la tabla es el de [lanza.sh](lanza.sh). Si la tanda llega a su tope de 150 minutos, falta lo último.
+vida). El orden de la tabla es el de [lanza.sh](lanza.sh). Si la tanda llega a su tope de 170 minutos, falta lo último.
 
 | Serie | Qué cambia | Semillas | Años |
 |---|---|---|---|
-| `sin` | control 1: sin parásitos | 8 | 50 |
-| `todos` | control 2: umbral 1, el parásito infecta a cualquiera | 8 | 50 |
-| **`u0.2`** | **serie principal: umbral 0,2** | 8 | 50 |
+| `sin` | control 1: sin parásitos | 12 | 50 |
+| `todos` | control 2: umbral 1, el parásito infecta a cualquiera | 12 | 50 |
+| **`u0.2`** | **serie principal: umbral 0,2** | 12 | 50 |
 | `u0.2-fijo` | control 3: los modelos no mutan (el robo sí) | 8 | 50 |
 | `u0.1`, `u0.15`, `u0.3`, `u0.05` | otros umbrales | 8 | 50 |
 | `todos-poco` | umbral 1; todos los parásitos empiezan robando 0,001 | 6 | 30 |
-| `todos-m0.25`, `-m4`, `-m0.5`, `-m2` | umbral 1 y la mortalidad por ese número | 6 | 30 |
+| `todos-m0.25`, `-m4`, `-m0.5`, `-m2` | umbral 1 y la mortalidad por ese número | 6 | 30 (`-m0.25`, 50) |
 | `todos-poco-r2`, `-r4`, `-tablero` | como `todos-poco`, y el contagio llega a 2 casillas, a 4 o a todo el tablero | 6 | 30 |
 | `todos-r4` | umbral 1 y contagio a 4 casillas, con el robo inicial de siempre | 6 | 30 |
 | `u0.2-r2` | umbral 0,2 y contagio a 2 casillas | 6 | 50 |
@@ -111,11 +125,12 @@ vida). El orden de la tabla es el de [lanza.sh](lanza.sh). Si la tanda llega a s
 | `u0.1-muta` | umbral 0,1 y el modelo muta cuatro veces más que el hospedador | 8 | 50 |
 | `grande-sin`, `grande-u0.2` | tablero de 128 × 64, con cuatro veces más parásitos iniciales | 3 | 30 |
 
-- **Semillas:** 2 a 9 donde hay ocho, 2 a 6 y 9 donde hay seis. Son las primeras, quitando la 1 (usada en pilotos), que acaban el
-  arranque antes del año 4 con todas las mortalidades: la 7 y la 8 tardan más con alguna. No se cambia ninguna después.
+- **Semillas:** 2 a 13 donde hay doce, 2 a 9 donde hay ocho, 2 a 6 y 9 donde hay seis. Son las primeras, quitando la 1 (usada en pilotos),
+  que acaban el arranque antes del año 4 con la mortalidad de su serie: la 7 y la 8 tardan más con alguna. No se cambia ninguna después.
 - Las series con la misma semilla y la misma mortalidad son **el mismo mundo hasta el año 5**, así que se comparan por parejas.
-- **Si los parásitos se extinguen, la corrida se corta 5 años después** y cuenta como «no se mantienen». Sus demás medidas quedan en
-  blanco: sin parásitos no dicen nada de los parásitos.
+- **Si los parásitos se extinguen, la corrida se corta 5 años después**, salvo en `u0.2` y `u0.1`, que siguen hasta el final. En todas
+  cuenta como «no se mantienen» y sus demás medidas quedan en blanco, también la ventaja de los raros. Eso quita justo las corridas en
+  las que los hospedadores escaparon del todo; por eso los tipos se dan **además** con todas las semillas, sin que decidan.
 - **`u0.2` es la única serie con la que se contestan las preguntas 2, 3 y 4**, elegida antes de la tanda. Con cinco umbrales y
   tres medidas, alguna saldría por azar: lo que se vea en las otras es exploratorio y se dirá así.
 
@@ -125,31 +140,39 @@ Las cuentas están en `herramientas/parasitos-analisis.mjs`, comiteado a la vez 
 se hace una foto de toda la población y, con una marca que heredan las crías, se sabe de quién desciende cada organismo un año después.
 
 **Regla común.** Las comparaciones son por semillas emparejadas. Una pasa si cumple dos cosas: la media llega al tamaño que se
-pide, y el intervalo del 95 % (t de Student, con 6 semillas o más) deja fuera la igualdad. En las preguntas 2, 3 y 4 hay que pasar
+pide, y el intervalo del 95 % (t de Student) deja fuera la igualdad. Hacen falta 6 parejas (5 en las series de seis semillas); con menos, la
+pregunta queda **sin contestar**, que no es lo mismo que un no. En las preguntas 2, 3 y 4 hay que pasar
 **frente a los dos controles**: `sin` dice si hacen algo los parásitos, y `todos` si es por estar especializados o solo por robar energía.
 
 1. **Mantenerse.** Los parásitos siguen vivos al acabar en el 75 % de las semillas o más.
 2. **Ser raro protege.** Raro es el tercio de la población con más distancia media a los demás; común, el que tiene menos. La **ventaja
    de los raros** es la descendencia un año después de los raros menos la de los comunes (1 es lo que toca de media), promediada en los
-   años 11 en adelante que empiezan con un 5 % de infectados o más. Se pide **0,3 más** que en cada control. Los raros llevan más
+   años 11 en adelante que empiezan con un 5 % de infectados o más. **Decide la cuenta hecha solo entre los organismos del nivel de
+   fotosíntesis más frecuente** de ese año, con los tercios hechos entre ellos, y en los años con 150 organismos de ese nivel y 150
+   descendientes suyos, o más; hacen falta 10 años así. Se pide **0,3 más** que en cada control. Al lado se dan la misma cuenta con toda la población y el
+   nivel medio de cada tercio. Los raros llevan más
    mutaciones, también dañinas, así que sin parásitos se espera un valor algo negativo: por eso no se compara con cero.
    - Como apoyo, lo mismo con otra definición de raro: el tercio cuyo tipo abunda menos. Dos organismos son del mismo **tipo** si se
      diferencian en menos del 15 % de las letras, corte igual para todas las series.
    - También se guarda qué parte de los parásitos encaja con cada tercio. Eso **no prueba nada**: sale casi solo de la
      regla. Sirve para comprobar que el mecanismo funciona.
 3. **Diversidad.** **Tipos efectivos:** 1 / (probabilidad de que dos organismos al azar sean del mismo tipo), media geométrica
-   de los años 25 a 50. Se pide **1,5 veces** la de cada control. Aparte se dan, sin criterio, la distancia media, la variedad de las letras
+   de los años 25 a 50. Se pide **1,5 veces** la de cada control. **La comparación limpia es con `todos`**: los parásitos llevan antes la
+   fotosíntesis a su tope, y en `sin` puede haber todavía mejoras que barran la diversidad entre los años 25 y 50. Aparte se dan, sin criterio, la distancia media, la variedad de las letras
    que no son de la fotosíntesis, los tipos con el doble de corte, los **linajes que conviven** (cuántos organismos de hace 10 años
    tienen hoy al menos el 5 % de la población cada uno) y la desviación del nivel de fotosíntesis.
 4. **Carrera.** **Ritmo de cambio** de las letras que no son de la fotosíntesis: letras cambiadas a lo largo de cada línea de
    antepasados, por generación, partidas por lo que daría la mutación sola (0,0005 · 0,702). Vale 1 si esas letras no importan y más si
-   conviene cambiar. Años 11 a 50. Se pide **1,15 veces** el de cada control, con los parásitos vivos al final en 6 semillas o más.
-   En 40 años cambian unas 40 a 60 letras de la línea común, así que cada semilla tiene un error del 15 % y la media de ocho cocientes,
-   del 7 %: una carrera más floja que un 15 % no se podría ver. Aparte se dan el ritmo de los modelos y los **relevos**, que son los años en
+   conviene cambiar. Se pide **1,15 veces** el de cada control en los años 11 a 50, **y otra vez en los años 31 a 50 por separado**: un solo
+   escape seguido de décadas neutras no es una carrera sin fin. En 40 años cambian unas 40 a 60 letras de la línea común, así que
+   calculo un error del 15 % por semilla y del 6 % en la media de doce cocientes; en los 20 últimos años, del 9 %. Por eso una
+   carrera tardía más floja que un 20 % no se podría ver. Aparte se dan el ritmo por décadas, el de los modelos y los **relevos**, que son los años en
    que casi todos descienden de menos de 5 organismos del año anterior (número efectivo).
 5. **Virulencia.** Hay valor intermedio si, en `todos`, se cumplen las cuatro: el robo está parado (último tercio entre el del
    medio, de 0,8 a 1,25); las semillas coinciden (la que más entre la que menos, menos de 1,5); el testigo del robo, que no
    hace nada, se dispersa (más de 2); y empezando en 0,001 se acaba igual (a menos de un factor 1,5).
+   **Según la mortalidad:** hay más robo a más mortalidad si `todos-m4` acaba con **1,1 veces** el de `todos-m0.25`. Solo se contesta si el
+   robo está parado en las dos. Se da al lado el nivel de fotosíntesis, porque el robo que se aguanta depende de él.
 6. **Alcance del contagio.** Boots y Sasaki (1999) predicen que, cuanto más lejos llega el contagio, más daña el parásito. Se compara el robo
    final con radio 2, 4 y todo el tablero con el de radio 1, todos empezando en 0,001. Se pide **1,1 veces**. Si se extinguen, se dice, y no
    cuenta ni a favor ni en contra del valor del robo.
@@ -176,6 +199,8 @@ más diversidad, porque el raro que escapa se queda con todo el tablero: por eso
 - **50 años no bastan para que `sin` llegue a su equilibrio**: su diversidad sigue subiendo. La pregunta 3 se contesta para los años 25 a
   50, no «a la larga».
 - La fotosíntesis tiene un tope de 14 y, con parásitos, se llega a él. El robo que se alcance depende de ese tope.
+- Un organismo raro del mismo nivel puede llevar también otras mutaciones que cuentan (perder la fotosíntesis, por ejemplo). Eso va en
+  contra de los raros, y pasa igual en los controles.
 - Raro y sano van juntos: la ventaja de los raros no separa «se infecta menos» de «desciende de alguien que escapó». Las dos cosas son
   efecto de los parásitos, y para eso están los controles.
 - El umbral es el mismo para todos los parásitos y no evoluciona. Si pudiera, quizá todos se volvieran generalistas.
@@ -184,7 +209,7 @@ más diversidad, porque el raro que escapa se queda con todo el tablero: por eso
 
 ```
 node --test tests/parasitos.test.js
-bash experimentos/24-parasitos/lanza.sh 6          # unas dos horas con 6 hilos; deja los datos en /tmp/eco-cola/exp24-crudos
+bash experimentos/24-parasitos/lanza.sh 6          # entre dos y tres horas con 6 hilos; deja los datos en /tmp/eco-cola/exp24-crudos
 node herramientas/parasitos-analisis.mjs /tmp/eco-cola/exp24-crudos
 ```
 
@@ -193,7 +218,7 @@ Se puede cortar y volver a lanzar: no repite lo que ya está. Una semilla suelta
 
 ## Decisiones tomadas
 
-Todas de Claude, 2026-12-26, **sin revisar por Juan Luis**.
+Todas de Claude, 2026-12-26, **sin revisar por Juan Luis** (la revisión independiente también la hizo Claude, en otra sesión).
 
 | Decisión | Por qué | Alternativa |
 |---|---|---|
