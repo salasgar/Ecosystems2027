@@ -25,10 +25,15 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    capacidades y se come a un vecino si su ataque supera la defensa del otro. ¿Equilibrio,
    ciclos o autodestrucción? (El 5 está en otra rama.)
 8. **Cromosoma circular.** Cada organismo lleva un cromosoma de letras y su fotosíntesis se lee de
-   él. Si se siembran cromosomas al azar, ¿se enciende la vida sola?
+   él. Si se siembran cromosomas al azar, ¿se enciende la vida sola? En su segunda parte se leen
+   del cromosoma también el ataque, la defensa, la movilidad y la reproducción: si compiten por
+   el sitio, ¿salen formas de vida distintas? En la tercera hay tóxicos en unas zonas del tablero
+   y no en otras, y resistirlos es una capacidad más.
 17. **Rutas metabólicas al azar.** El mundo tiene una tabla de rutas sorteada, y la luz solo
    llega a la reserva por las rutas que tenga cada organismo. Si se siembran organismos con
    rutas al azar, ¿se quedan con las que los hacen viables?
+19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
+   cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -283,11 +288,47 @@ decisiones y quién las tomó, está en la
   `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
   (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa
   valen 0. Las cifras no suman 100. `semillaCodigo` distinto de 0 sortea otras secuencias.
+- **Cuatro capacidades más, que se encienden aparte** (apagadas, todo lo anterior va igual,
+  número a número). Sus secuencias son las letras de la fotosíntesis en otro orden. Ninguna
+  cuesta energía por tenerla.
+  - `ataqueCromosoma = si`: las cifras `ataque` (`0214 0020011131230`) y `defensa`
+    (`4210 1100103200123`) valen `100 · nivel / 14`, y se pelea como en el experimento 6.
+    Con `tiposAtaqueCromosoma` de 2 a 4 (por defecto 1) hay otras dos capacidades por tipo, un ataque
+    y su defensa, que solo sirve contra el ataque de su tipo. `usoAtaques` dice cuál usa quien tiene
+    varios: `azar` (uno de los suyos, con la misma probabilidad; gasta un número al azar) o `mejor`
+    (el de mayor diferencia con la defensa de la presa).
+  - `movilidadCromosoma = si`: la velocidad vale `velocidadCromosoma · nivel / 14`
+    (`1204 1303220100011`); la de la cría sale de su propio cromosoma. Moverse cuesta lo de
+    siempre.
+  - `reproduccionCromosoma = si`: en el paso 7 del turno, quien pasa de su umbral solo intenta
+    criar con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14`
+    (`1240 3101001213020`); gasta un número al azar por organismo y ciclo en que pasa del umbral.
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
-  apagan `parentesco`, los dos tipos de ataque y la cadena trófica.
+  apagan los dos tipos de ataque y la cadena trófica. `parentesco` se apaga salvo con
+  `ataqueCromosoma = si`.
+- **Tóxicos y nutrientes** (`toxicos` y `nutrientes`, de 0 a 2; por defecto 0). El tóxico 1 está en la
+  mitad este, el 2 en la mitad sur, el nutriente 1 en la mitad oeste y el 2 en la mitad norte (con
+  `repartoSustancias = uniforme`, la mitad de cada uno en todas las casillas). Resistir cada tóxico
+  (`1042 0320030101121` y `0412 1001200230113`) y absorber cada nutriente (`4021 0230123010110` y
+  `2014 2331111200000`) son capacidades del cromosoma. En cada ciclo, un tóxico quita
+  `costeToxico · (1 − nivel / 14)` y un nutriente da `gananciaNutriente · nivel / 14`, que se suma a la
+  luz y tiene el mismo tope. Contabilidad: `gastoToxicos` (parte del gasto fijo) e
+  `ingresoNutrientes` (parte del ingreso).
+- **Gen de parentesco con cromosoma** (`parentesco = si` y `ataqueCromosoma = si`): la regla del
+  experimento 6. La cadena y el umbral se sortean al sembrar y se heredan con su mutación aparte
+  del cromosoma, sin ocupar letras. El clon del arranque lleva la cadena de su original con un bit
+  cambiado y su mismo umbral.
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
   probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
   `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
+- **Longitud que cambia** (`mutacionLongitud`, por defecto 0; experimento 19). En cada nacimiento y en
+  cada clon, después de las mutaciones de letra, cada letra tiene esa probabilidad de provocar un
+  cambio: la mitad de las veces se borra y la otra mitad se inserta delante de ella una letra al azar.
+  Las dos cosas son igual de probables, así que la mutación sola no alarga ni acorta de media. Los
+  organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`.
+  Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Coste por letra** (`costeLetra`, por defecto 0). El gasto fijo de cada ciclo sube en `costeLetra` por
+  cada letra del cromosoma, haga algo o no. Vale también con la longitud fija.
 - **Reposición con clones** (`clonesArranque = si`, sobre la fase de arranque): cada día, si
   faltan `n` organismos, además de `n` al azar entran `n` clones de organismos vivos elegidos al
   azar, con sus mutaciones. Con cromosoma, el arranque no acaba mientras no haya nacido alguien

@@ -1,0 +1,211 @@
+# Experimento 19: la longitud del cromosoma
+
+**Característica:** 8, el ritmo de la evolución ([FILOSOFIA.md](../../FILOSOFIA.md)): qué tamaño de
+cromosoma sale de la mutación y del coste. Es una variante del
+[experimento 8](../08-cromosoma-circular/EXPERIMENTO.md), propuesta por Juan Luis el 2026-12-26.
+
+**Estado (2026-12-26): hecho a 40 años.** Motor, tests, corridas y hallazgos. Queda abierto dónde se para la
+longitud: harían falta corridas más largas (ver «Lo que queda»).
+
+**La pregunta.** Se añade una mutación que inserta o borra una letra del cromosoma, y un gasto de energía
+por cada letra. ¿Cuál es la longitud óptima del cromosoma en cada ecosistema?
+
+## En qué cambia el modelo
+
+Todo lo del experimento 8, segunda parte, sigue igual. Lo nuevo:
+
+- **`mutacionLongitud`** (0: apagada). En cada nacimiento, después de las mutaciones de letra, cada letra
+  tiene esa probabilidad de provocar un cambio: la mitad de las veces se borra y la otra mitad se inserta
+  delante de ella una letra al azar, con las frecuencias de siempre. Va por letra, como la otra mutación:
+  si fuera por cromosoma, uno largo protegería a sus genes solo por ser largo.
+- Insertar y borrar son igual de probables: **la mutación sola no alarga ni acorta de media**. Si la
+  longitud media se mueve siempre hacia el mismo lado, es selección.
+- Una letra insertada o borrada dentro de un gen corre a las de detrás y suele estropearlo.
+- **`costeLetra`** (0: gratis). Cada letra cuesta esa energía por ciclo, haga algo o no.
+- **`longitudMaxima`** (1000): sitio reservado en memoria. El mínimo son 4 letras, las de un código.
+- `longitudCromosoma` pasa a ser la longitud de los organismos al azar del arranque.
+
+Con los dos primeros a 0, los experimentos anteriores dan lo mismo, número a número.
+
+## Pilotos
+
+Semilla 101, de 6 a 12 años; no cuentan como resultado. Sirvieron para elegir la base:
+
+- Con luz 4 y gastos de 0,001 a 0,003 por letra, 150 letras se quedan en unas 150 con más de 90 inútiles.
+  Con el tablero lleno, casi todos tienen la reserva llena: la energía que ahorra un cromosoma corto se
+  desperdicia, y cría quien tiene al lado un hueco. Subir la mortalidad cambia poco.
+- Con luz 6 y 0,02 por letra, 40 letras bajan a unas 35, casi todas útiles.
+
+Por eso la base usa gastos de ese orden, que hacen que las letras pesen en el balance.
+
+## Corridas
+
+Base (`parametros.json`): tablero de 64 × 32, cinco capacidades (fotosíntesis, ataque, defensa, movilidad y
+reproducción), luz 6, mortalidad 10⁻⁴, 40 letras al empezar, las dos mutaciones a 0,005 y gasto de 0,01
+por letra. Seis semillas (1 a 6) y 40 años, unas 1 200 generaciones. Todas con
+`bash herramientas/series-longitud.sh`.
+
+| Serie | Qué cambia respecto a la base |
+|---|---|
+| `base` | nada |
+| `solo-luz` | solo la fotosíntesis: sin ataque, defensa, movilidad ni reproducción |
+| `toxicos` | dos tóxicos por mitades cruzadas del tablero (`toxicos=2`) |
+| `nutrientes` | dos nutrientes por mitades cruzadas (`nutrientes=2`) |
+| `mas-luz` | luz 12 |
+| `poco-recambio` | mortalidad 3,5 · 10⁻⁵ |
+| `gratis`, `coste-0.005`, `coste-0.02` | gasto por letra 0, 0,005 y 0,02 |
+| `desde-20`, `desde-80` | 20 y 80 letras al empezar |
+| `solo-luz-coste-0.02` | solo la fotosíntesis, con gasto 0,02 |
+| `solo-luz-gratis` | solo la fotosíntesis, con gasto 0. **Añadida después de ver las otras doce**: faltaba para saber si lo que acorta a `solo-luz` es el gasto |
+
+## Medidas, fijadas antes de las corridas
+
+Muestra cada 20 días; el resumen de cada semilla es la media de los años 20 a 40, y el de cada serie, la
+media de las semillas ± error típico.
+
+- **Letras:** longitud media de los cromosomas de la población.
+- **Útiles:** letras que ocupan las copias que cuentan (17 cada una) de las capacidades que tiene el
+  organismo, sin la que no hace nada. Las compartidas se cuentan una vez.
+- **De más:** las demás.
+- **Deriva:** letras en el último cuarto menos letras en el tercero.
+
+**Qué se llamará longitud óptima.** Aquella a la que se llega se parta de donde se parta: `desde-20`,
+`base` y `desde-80` tienen que coincidir en el último cuarto, con diferencias menores que el doble de su
+error típico combinado y que el 15 %. Si no coinciden, no se ha encontrado un óptimo: o no existe uno solo, o
+no ha dado tiempo, y se dará el intervalo.
+
+**Predicciones de Claude, antes de las corridas:** (1) gratis, la longitud vaga sin rumbo y cada semilla
+acaba en un sitio; (2) cuanto más cuesta la letra, más corto y con menos letras de más; (3) solo luz < cinco
+capacidades < tóxicos o nutrientes; (4) con más luz, más largo; (5) con menos recambio, más largo; (6) ni con
+solo luz se queda en 17: siempre sobra algo.
+
+Predicción para `solo-luz-gratis`, escrita antes de verla: si el empuje de la mutación que se explica en
+«Por qué crece» existe, la longitud sube unas 2 o 3 letras en vez de bajar.
+
+## Resultados
+
+Las 78 simulaciones se encienden y ninguna se extingue. «Letras», «útiles» y «de más» son de los años 20 a
+40; «años 30-40», del último cuarto. Tabla completa: `resultados/comparacion.txt`; cada serie, en
+`resultados/NOMBRE.txt` y `.csv`.
+
+| Ecosistema | Letras | Útiles | De más | Años 30-40 | Nivel de fotosíntesis |
+|---|---|---|---|---|---|
+| Solo fotosíntesis | 33,4 ± 1,4 | 17,0 | 16,5 ± 1,4 | 32,4 ± 1,4 | 10,4 |
+| Cinco capacidades (base) | 61,6 ± 2,5 | 47,2 ± 1,6 | 14,3 ± 1,4 | 64,6 ± 2,7 | 10,9 |
+| Con dos tóxicos | 44,1 ± 2,7 | 38,6 ± 2,1 | 5,5 ± 1,4 | 44,2 ± 2,5 | 12,9 |
+| Con dos nutrientes | 51,2 ± 1,6 | 44,3 ± 0,6 | 6,9 ± 1,3 | 53,5 ± 2,2 | 10,3 |
+| Doble de luz | 62,8 ± 3,8 | 46,3 ± 1,8 | 16,5 ± 2,8 | 65,1 ± 4,2 | 6,6 |
+| Poca mortalidad | 42,4 ± 1,8 | 38,7 ± 0,9 | 3,7 ± 1,1 | 43,1 ± 1,8 | 9,2 |
+| Letras gratis | 57,4 ± 4,9 | 45,4 ± 1,7 | 12,0 ± 3,7 | 59,7 ± 5,7 | 8,4 |
+| Gasto 0,005 | 53,5 ± 1,2 | 44,7 ± 1,1 | 8,8 ± 1,2 | 56,0 ± 1,1 | 9,3 |
+| Gasto 0,02 | 45,9 ± 2,7 | 40,4 ± 1,3 | 5,5 ± 1,5 | 46,3 ± 2,2 | 12,2 |
+| Solo fotosíntesis, gasto 0,02 | 24,7 ± 1,0 | 16,9 | 7,8 ± 1,0 | 23,1 ± 0,8 | 11,0 |
+| Solo fotosíntesis, letras gratis | 42,9 ± 1,1 | 17,0 | 25,9 ± 1,1 | 43,0 ± 1,3 | 8,8 |
+| Empezando en 20 letras | 35,6 ± 2,1 | 34,1 ± 2,0 | 1,5 ± 0,3 | 37,8 ± 1,7 | 9,9 |
+| Empezando en 80 letras | 72,2 ± 4,3 | 49,5 ± 0,8 | 22,7 ± 4,1 | 72,2 ± 4,5 | 11,3 |
+
+![Letras útiles y de más en cada ecosistema](imagenes/ecosistemas.svg)
+
+### ¿Hay una longitud óptima?
+
+**Con el criterio fijado, no se ha encontrado.** En los años 30 a 40, desde 20 letras se está en 37,8 ± 1,7;
+desde 40, en 64,6 ± 2,7, y desde 80, en 72,2 ± 4,5. Las dos últimas coinciden; la primera, no. Pero la de
+20 y la de 40 seguían subiendo (4,4 y 6,1 letras del tercer cuarto al último), así que **no está claro si
+no hay un óptimo o si 40 años no bastan**. Lo que se puede decir es que, con cinco capacidades, la longitud
+crece desde 20 y desde 40, y desde 80 baja a unas 72 y ahí se queda (deriva del último cuarto, −0,1 ± 2,2).
+
+![Longitud según la de partida](imagenes/partidas.svg)
+
+### Con un solo gen que sirva, el gasto acorta el cromosoma
+
+Cuando la única capacidad que hay es la fotosíntesis, basta un gen de 17 letras y todo lo demás sobra. La
+longitud depende entonces del gasto (años 30-40, partiendo de 40 letras):
+
+| Gasto por letra | Letras | Nivel de fotosíntesis |
+|---|---|---|
+| 0 | 43,0 ± 1,3 | 8,8 |
+| 0,01 | 32,4 ± 1,4 | 10,4 |
+| 0,02 | 23,1 ± 0,8 | 11,0 |
+
+Con gasto, las doce simulaciones acaban por debajo de 40 letras, y de media seguían bajando; sin gasto, cinco
+de seis acaban por encima.
+
+### Con cinco capacidades, los genes que sirven pesan más que el gasto
+
+Los organismos se quedan con tres capacidades: fotosíntesis (99,8 %), reproducción (97 %) y defensa (94 %). El
+ataque lo tiene el 28 % y la movilidad, el 3 %. Tres genes son 51 letras, y las útiles son 47. El cromosoma
+**crece** desde 40 letras en las seis semillas de la base aunque cada letra cueste, y el gasto se compensa
+con más fotosíntesis: el nivel que hace falta para cubrir gastos sube, y el que tienen sube con él.
+
+| Gasto por letra | Letras (años 30-40) | Nivel que hace falta | Nivel que tienen | Margen |
+|---|---|---|---|---|
+| 0 | 59,7 ± 5,7 | 4,7 | 8,4 | 3,6 |
+| 0,005 | 56,0 ± 1,1 | 6,0 | 9,3 | 3,3 |
+| 0,01 | 64,6 ± 2,7 | 7,6 | 10,9 | 3,3 |
+| 0,02 | 46,3 ± 2,2 | 9,0 | 12,2 | 3,2 |
+
+Hasta 0,01 no se ve que el gasto acorte el cromosoma. Con 0,02 también crece, pero se queda más corto, y ahí la fotosíntesis ya está cerca de su
+tope de 14: queda poco con que compensar. Que sea esa la causa no está comprobado.
+
+### Por qué crece aunque cueste
+
+Dos explicaciones, ninguna comprobada del todo:
+
+1. **Hace falta sitio para los genes nuevos.** Desde 20 letras se pasa de un gen a dos o tres.
+2. **La mutación inofensiva no es simétrica.** Insertar y borrar son igual de probables, pero no igual de
+   inofensivos: si hay J letras de más, se pueden borrar J sin daño e insertar en J sitios y además
+   justo delante de cada gen. Entre los que sobreviven, la longitud sube de media la mitad de `mutacionLongitud` por
+   nacimiento y por gen: unas 3 letras en 40 años con un gen y unas 10 con tres. En `gratis` sube 20 ± 6.
+
+   El control `solo-luz-gratis` cuadra con la segunda: con un gen y letras gratis sube 3,0 ± 1,3 letras
+   (predicción: 2 o 3). Con cinco capacidades sube el doble de lo que daría esa cuenta, así que ahí debe de contar
+   también la primera.
+
+### Los demás ecosistemas
+
+- **Tóxicos: más corto, no más largo.** Las resistencias apenas aparecen (las tienen el 16 % y el 5 %, con un nivel
+  medio de 0,2 a 0,3). Aguantan el tóxico con una fotosíntesis casi entera (12,9), y lo probable es que les sobre poca energía para letras.
+  Al final la longitud ya casi no se mueve (deriva 0,1 ± 0,9).
+- **Nutrientes:** apenas se usan (los absorbe el 3 % y el 10 %). La longitud sale 11 letras menor que en la
+  base y no sabemos por qué.
+- **Doble de luz:** igual que la base. La luz de más no se gasta en letras, sino en dejar caer la fotosíntesis
+  a 6,6.
+- **Poca mortalidad:** 43 letras, pero en 40 años hay 595 generaciones y no 1 611. La base tenía 46 ± 1 con
+  esas mismas generaciones (años 9 a 14): **va más despacio, no a otro sitio.**
+
+### Las predicciones
+
+(1) *Gratis, vaga sin rumbo*: a medias. Cada semilla acaba en un sitio (de 47 a 85), pero las seis suben.
+(2) *Más gasto, más corto*: con solo fotosíntesis, sí; con cinco capacidades, solo de 0,01 a 0,02. (3) *Solo luz < cinco < tóxicos o nutrientes*: lo primero sí;
+lo segundo salió al revés. (4) *Más luz, más largo*: no. (5) *Menos recambio, más largo*: no. (6) *Con solo luz
+no se queda en 17*: sí, de momento. El control `solo-luz-gratis`: acertada.
+
+## Hallazgos
+
+- **19.1. No aparece una longitud óptima en 40 años.** Con cinco capacidades, desde 20, 40 y 80 letras se llega a
+  38, 65 y 72. Dos de las tres series seguían creciendo.
+- **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
+  gastos de 0, 0,01 y 0,02.
+- **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
+  se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
+  más alto crece menos.
+- **19.4. Siempre sobran letras.** Ni con un solo gen y el gasto más alto se llega a 17: quedan unas 6 de más, y
+  bajando.
+- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
+  casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
+
+## Notas y límites
+
+- **Entre series hay más diferencia de la que dice el error típico.** El gasto de 0,005 da 56,0 ± 1,1 y el de 0,01,
+  64,6 ± 2,7, al revés de lo que cabría esperar. Con seis semillas, no hay que fiarse de diferencias de unas
+  10 letras entre dos series.
+- Al comparar diez parejas de series, alguna diferencia puede salir por azar.
+- «Útiles» cuenta las 17 letras enteras de cada gen que se lee, aunque algunas de ellas no sumen nivel.
+- Todo es con un tablero de 64 × 32, una sola tabla de código y una sola tasa de mutación de longitud.
+
+## Lo que queda
+
+1. **Las corridas largas:** `base`, `desde-20` y `desde-80` con 120 años o más, para ver si se juntan. Es lo que
+   falta para responder del todo a la pregunta.
+2. `gratis` con más semillas, para separar las dos explicaciones de por qué crece.
+3. Otra tasa de `mutacionLongitud`: si las letras de más dependen de ella, son cosa de la mutación.

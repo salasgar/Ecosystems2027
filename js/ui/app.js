@@ -1,7 +1,7 @@
 // Aplicación: une el Worker de la simulación, el mapa, el panel de parámetros
 // y las gráficas.
 
-import { DEFINICIONES, definicion, porDefecto, validar, avisos } from '../motor/parametros.js';
+import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } from '../motor/parametros.js';
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
@@ -10,7 +10,9 @@ import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
-import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque } from './capacidades.js';
+import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
+import { exportacion, avisoDeCambios } from './exportacion.js';
+import { conDistanciaHeredable } from '../motor/mundo.js';
 import { detalleRutas } from './rutas.js';
 
 const CLAVE = 'ecosystems2027.';
@@ -59,6 +61,8 @@ let csvPendiente = false;
 // { carpeta, semilla, parametros }, o null si los parámetros son libres.
 let experimento = leer('experimento', null);
 let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
+let avisoImportacion = '';  // el último archivo importado traía parámetros que esta versión no conoce
+let avisoExportacion = '';  // lo último exportado no coincide con el panel, o se cambió sobre la marcha
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
@@ -72,6 +76,7 @@ function crearMundo() {
   const semilla = Math.max(0, Math.round(Number($('i-semilla').value) || 0));
   guardar('semilla', semilla);
   ultimasSeries = null;
+  avisoExportacion = '';
   celdaElegida = null;
   $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
   trabajador.postMessage({ tipo: 'crear', parametros, semilla });
@@ -92,6 +97,8 @@ trabajador.onmessage = ({ data }) => {
         $('i-semilla').value = data.semilla;
       }
       mapa.configurar(data.columnas, data.filas);
+      mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
+      leyendaSustancias(enMundo);
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);
@@ -124,6 +131,9 @@ trabajador.onmessage = ({ data }) => {
       break;
     case 'organismo':
       mostrarFicha(data);
+      break;
+    case 'parametrosEnMarcha':
+      exportarParametros({ semilla: data.semilla, parametros: data.parametros, historial: data.historial });
       break;
     case 'guardado':
       descargar(new Blob([data.buffer], { type: 'application/octet-stream' }), `simulacion-${sello()}.eco`);
@@ -318,7 +328,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -394,7 +404,9 @@ function dibujarPestana() {
     // Con un solo testigo, los de la capacidad, el umbral y la reserva no existen.
     const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
     for (const gen of GENES) {
-      $(`g-gen-${gen.clave}`).hidden = Boolean(gen.testigoDe) && gen.clave !== 'testigoVel' && !cinco;
+      $(`g-gen-${gen.clave}`).hidden = gen.distancia
+        ? !(enMundo && conDistanciaHeredable(enMundo))
+        : Boolean(gen.testigoDe) && gen.clave !== 'testigoVel' && !cinco;
     }
   }
 
@@ -502,6 +514,7 @@ function dibujarPestana() {
       series: [
         { nombre: 'Seguir vivo', y: e('gastoBase') },
         { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
+        ...(enMundo && enMundo.cromosoma === 'si' && enMundo.costeLetra > 0 ? [{ nombre: 'Letras del cromosoma', y: e('gastoCromosoma') }] : []),
         { nombre: 'Moverse', y: e('movimiento') },
         { nombre: 'Reproducirse', y: e('reproduccion') },
         ...(enMundo && enMundo.testigos === 'cinco' ? [{ nombre: 'Genes testigo', y: e('gastoTestigos') }] : []),
@@ -589,8 +602,15 @@ function actualizarPanel() {
   // Los colores de los testigos que solo existen con uno por gen, solo entonces.
   const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
   for (const op of $('s-color').querySelectorAll('[data-testigos="cinco"]')) op.hidden = !cinco;
+  const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
+  for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
+  for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
+  for (const op of $('s-color').querySelectorAll('[data-longitud="si"]')) op.hidden = !conLongitud(enMundo);
+  for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
   const lista = $('avisos');
   const textos = avisos(parametros);
+  if (avisoImportacion) textos.unshift(avisoImportacion);
+  if (avisoExportacion) textos.unshift(avisoExportacion);
   lista.textContent = '';
   for (const texto of textos) {
     const li = document.createElement('li');
@@ -617,6 +637,11 @@ const CARACTERISTICAS_EXPERIMENTOS = Object.fromEntries(
     .map((o) => [o.value, o.parentElement.label]),
 );
 const FICHAS = 'https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/';
+// La ficha de cada entrada: la de su carpeta, salvo que la opción diga otra con `data-ficha`
+// (la parte de un experimento que tiene entrada propia apunta a su apartado de la ficha).
+const FICHAS_EXPERIMENTOS = Object.fromEntries(
+  [...$('s-experimento').options].filter((o) => o.value).map((o) => [o.value, o.dataset.ficha ?? `${o.value}/EXPERIMENTO.md`]),
+);
 
 const semillaDelPanel = () => Math.max(0, Math.round(Number($('i-semilla').value) || 0));
 
@@ -671,13 +696,21 @@ async function mostrarDescripcion(carpeta) {
   actualizarExperimento();
 }
 
+/** ¿Hay tóxicos repartidos por el tablero (experimento 8, tercera parte)? */
+const conToxicos = (p) => Boolean(p) && p.cromosoma === 'si' && p.toxicos > 0;
+
+/** ¿Puede cambiar la longitud del cromosoma (experimento 19)? */
+const conLongitud = (p) => Boolean(p) && p.cromosoma === 'si' && p.mutacionLongitud > 0;
+
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {
   try {
     experimento = await leerFicha(carpeta);
-    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== 'rgb') {
-      // El mapa en color RGB es lo que enseña el experimento 6.
-      $('s-color').value = 'rgb';
+    // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
+    // longitud del cromosoma cambia, las letras.
+    const colorCapacidades = conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
+    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
+      $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
     }
     guardar('experimento', experimento);
@@ -696,7 +729,11 @@ async function cargarExperimento(carpeta) {
     const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
-      || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')) {
+      || (modoColor === 'letras' && !conLongitud(experimento.parametros))
+      || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
+      || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
+      || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')
+      || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(experimento.parametros))) {
       $('s-color').value = 'vel';
       $('s-color').dispatchEvent(new Event('change'));
     }
@@ -759,7 +796,7 @@ function actualizarExperimento() {
     sub.append(' · ', aDescripcion);
   }
   const enlace = document.createElement('a');
-  enlace.href = `${FICHAS}${experimento.carpeta}/EXPERIMENTO.md`;
+  enlace.href = `${FICHAS}${FICHAS_EXPERIMENTOS[experimento.carpeta]}`;
   enlace.target = '_blank';
   enlace.rel = 'noopener';
   enlace.textContent = 'ficha';
@@ -770,6 +807,7 @@ function actualizarExperimento() {
 }
 
 function alCambiarParametro(clave, valor) {
+  avisoExportacion = '';
   parametros = validar({ ...parametros, [clave]: valor });
   rellenarFormulario($('formulario'), parametros);
   guardar('parametros', parametros);
@@ -780,7 +818,10 @@ function alCambiarParametro(clave, valor) {
   actualizarPanel();
 }
 
-function ponerParametros(nuevos) {
+/** Cambia de golpe todos los parámetros del panel. El aviso solo lo trae la importación. */
+function ponerParametros(nuevos, aviso = '') {
+  avisoImportacion = aviso;
+  avisoExportacion = '';
   parametros = validar(nuevos);
   rellenarFormulario($('formulario'), parametros);
   guardar('parametros', parametros);
@@ -818,6 +859,16 @@ function descargar(blob, nombre) {
   enlace.click();
   enlace.remove();
   setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+}
+
+/** Archivo de parámetros de lo que está en marcha (`mundo`), o del panel si aún no hay nada. */
+function exportarParametros(mundo) {
+  const { datos, aviso } = exportacion({
+    panel: { semilla: semillaDelPanel(), parametros }, mundo, definiciones: DEFINICIONES,
+  });
+  descargar(new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }), `parametros-${sello()}.json`);
+  avisoExportacion = aviso;
+  actualizarPanel();
 }
 
 /** CSV para hoja de cálculo en español: separador «;» y coma decimal. */
@@ -908,10 +959,22 @@ $('pestanas').addEventListener('click', (suceso) => {
 });
 
 $('b-exportar-parametros').addEventListener('click', () => {
-  const contenido = JSON.stringify({ semilla: Number($('i-semilla').value), parametros }, null, 2);
-  descargar(new Blob([contenido], { type: 'application/json' }), `parametros-${sello()}.json`);
+  if (enMundo) trabajador.postMessage({ tipo: 'exportarParametros' });
+  else exportarParametros(null);
 });
 $('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
+
+/** Aviso para un archivo con parámetros que esta versión no conoce (validar los descarta). */
+function avisoDeDesconocidos(claves) {
+  if (claves.length === 0) return '';
+  const MAXIMO = 8;
+  let lista = claves.slice(0, MAXIMO).join(', ');
+  if (claves.length > MAXIMO) lista += ` y ${claves.length - MAXIMO} más`;
+  const que = claves.length === 1
+    ? 'un parámetro que esta versión de la página no conoce y que se ha ignorado'
+    : `${claves.length} parámetros que esta versión de la página no conoce y que se han ignorado`;
+  return `El archivo importado trae ${que}: ${lista}. Seguramente es de otra versión, así que la simulación puede no salir igual.`;
+}
 $('f-parametros').addEventListener('change', async () => {
   const archivo = $('f-parametros').files[0];
   $('f-parametros').value = '';
@@ -919,7 +982,8 @@ $('f-parametros').addEventListener('change', async () => {
   try {
     const datos = JSON.parse(await archivo.text());
     if (datos.semilla !== undefined) $('i-semilla').value = datos.semilla;
-    ponerParametros(datos.parametros ?? datos);
+    const nuevos = datos.parametros ?? datos;
+    ponerParametros(nuevos, [avisoDeDesconocidos(desconocidas(nuevos)), avisoDeCambios(datos)].filter(Boolean).join(' '));
     mostrarError('');
   } catch {
     mostrarError('Ese archivo no contiene parámetros válidos.');

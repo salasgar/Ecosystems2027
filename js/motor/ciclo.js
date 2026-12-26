@@ -21,7 +21,8 @@
 //       ver capacidades.js
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
-//   7. reproducción (las plantas de la cadena trófica lanzan una semilla)
+//   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
+//      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad
 //
 // Con la cadena trófica y días de arranque, al empezar cada día del arranque se
 // reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
@@ -35,14 +36,19 @@
 // en que nacen.
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
-import { nacerConCromosoma, moverCromosoma } from './cromosoma.js';
+import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
+import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
+
+/** Las 65 536 direcciones en que puede nacer una cría con distancia heredable. */
+const TABLA_SENO = Float64Array.from({ length: 65536 }, (_, k) => Math.sin((DOS_PI * k) / 65536));
+const TABLA_COSENO = Float64Array.from({ length: 65536 }, (_, k) => Math.cos((DOS_PI * k) / 65536));
 
 // Dos normales exactas (Box–Muller) para las mutaciones; quedan en Z[0] y Z[1].
 const Z = new Float64Array(2);
@@ -94,6 +100,7 @@ export function avanzar(mundo, nCiclos) {
   // Ataque, fotosíntesis y defensa (experimento 6).
   const { ataque, fotosintesis, defensa, parentesco, umbralParentesco } = mundo;
   const { ataque2, defensa2, neutra, preferenciaAtaque1 } = mundo;
+  const { distCria, testigoDistCria } = mundo;
 
   // Parámetros que se leen en cada ciclo.
   const D = p.ciclosPorDia;
@@ -121,6 +128,8 @@ export function avanzar(mundo, nCiclos) {
   const { df: vecDf, dc: vecDc, total: nVecinas } = vecindad(p.radioCria);
   const sigmaV = p.sigmaVelocidad;
   const sigmaLog = p.sigmaLog;
+  // Distancia de nacimiento heredable: apagada, no se gasta azar.
+  const distHeredable = conDistanciaHeredable(p);
   const sigmaFid = p.sigmaFidelidad;
   // Un testigo por gen (testigos = cinco). Con «uno», ninguna de las ramas `cinco`
   // se ejecuta ni se gasta azar, y los costes de los testigos valen 0.
@@ -137,9 +146,21 @@ export function avanzar(mundo, nCiclos) {
   // Freno del tamaño (costeReserva): gasto extra por ciclo = frenoReserva · E². 0 = apagado.
   const frenoReserva = capProporcional ? p.costeReserva / (p.reservaReferencia * p.reservaReferencia) : 0;
   const dosTipos = hayCap && p.tiposAtaque === 'dos';
-  const azarEnAtaque = dosTipos || p.combate === 'azar'; // el ataque gasta números al azar
+  const variosAtaques = mundo.ataques !== null; // varios tipos de ataque leídos del cromosoma
+  const azarEnAtaque = dosTipos || variosAtaques || p.combate === 'azar'; // el ataque gasta números al azar
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
   const conCromosoma = mundo.cromosoma !== null;
+  // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
+  const movilidadCromosoma = mundo.cromMovilidad;
+  const umbralCria = mundo.umbralCria;
+  // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
+  const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
+  const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
+  let cToxicos = 0, cNutrientes = 0;
+  // Lo que cuesta cada letra del cromosoma (experimento 19); 0 = nada, y no se toca ninguna cuenta.
+  const cLetra = conCromosoma ? p.costeLetra : 0;
+  const letras = mundo.letras;
+  let cGastoCrom = 0;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -274,14 +295,23 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      // Nutrientes de la casilla: se suman a la luz, según lo que el organismo absorba.
+      let nut = 0;
+      if (campoNutriente1 !== null) {
+        const cc = f * n + cl;
+        nut = campoNutriente1[cc] * absorcion1[i] + campoNutriente2[cc] * absorcion2[i];
+        gan += nut;
+      }
       if (gan > 0) {
         const hueco = C - E;
         if (gan > hueco) {
           cDesperdicio += gan - hueco;
           cIngreso += hueco;
+          if (nut > 0) cNutrientes += (nut * hueco) / gan;
           E = C;
         } else {
           cIngreso += gan;
+          cNutrientes += nut;
           E += gan;
         }
       }
@@ -292,11 +322,27 @@ export function avanzar(mundo, nCiclos) {
       E -= gf + gt;
       cGastoFijo += gf;
       cTestigos += gt;
-      cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
+      if (cLetra > 0) {
+        const gl = cLetra * letras[i];
+        cGastoCrom += gl;
+        cGastoCap += bCap * C;
+      } else {
+        cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
+      }
       if (gr > 0) {
         E -= gr;
         cGastoFijo += gr;
         cGastoReserva += gr;
+      }
+      // Tóxicos de la casilla: cuestan según lo que al organismo le falte de resistencia.
+      if (campoToxico1 !== null) {
+        const cc = f * n + cl;
+        const tx = campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i];
+        if (tx > 0) {
+          E -= tx;
+          cGastoFijo += tx;
+          cToxicos += tx;
+        }
       }
 
       // 3. Coste del salto. Si los testigos pagan, el de la velocidad paga como si
@@ -454,7 +500,7 @@ export function avanzar(mundo, nCiclos) {
         // 6b. Ataque. Con probabilidad `frecuenciaAtaque` prueba una de las 8 casillas
         // vecinas; si hay alguien, no es un pariente al que respete y su ataque
         // supera la defensa del otro, se lo come (capacidades.js, intentarAtaque).
-        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0))) {
+        if (hayCap && (ataque[i] > 0 || (dosTipos && ataque2[i] > 0) || (variosAtaques && tieneOtroAtaque(mundo, i)))) {
           tt = (((ra + rb) | 0) + rd) | 0;
           rd = (rd + 1) | 0;
           ra = rb ^ (rb >>> 9);
@@ -529,8 +575,19 @@ export function avanzar(mundo, nCiclos) {
           }
         }
 
-        // 7. Reproducción.
-        if (E > umbral[i]) {
+        // 7. Reproducción. Con la capacidad de reproducirse leída del cromosoma, quien
+        // pasa del umbral solo lo intenta con la probabilidad que le dé su nivel.
+        let cria = E > umbral[i];
+        if (cria && umbralCria !== null) {
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
+          cria = (tt >>> 0) < umbralCria[i];
+        }
+        if (cria) {
           const dada = reserva[i];
           const coste = costeFijo + costeProp * dada;
           // El testigo de la reserva paga el coste proporcional, pero no da nada a la cría.
@@ -566,6 +623,30 @@ export function avanzar(mundo, nCiclos) {
                 if (rejilla[de] < 0) destino = de; // ocupada también si cae en la suya
               }
               if (destino < 0) cSemPerdidas += dada;
+            }
+          } else if (distHeredable) {
+            // La cría cae a la distancia del gen, en una dirección al azar.
+            if (E >= dada + coste + costeT) {
+              const d = distCria[i];
+              // La dirección sale de una tabla: se intenta en cada ciclo, casi siempre
+              // contra una casilla ocupada, y calcular seno y coseno cada vez pesa.
+              tt = (((ra + rb) | 0) + rd) | 0;
+              rd = (rd + 1) | 0;
+              ra = rb ^ (rb >>> 9);
+              rb = (rc + (rc << 3)) | 0;
+              rc = (rc << 21) | (rc >>> 11);
+              rc = (rc + tt) | 0;
+              const ang = tt >>> 16;
+              sy = y[i] + d * TABLA_SENO[ang];
+              hf = Math.floor(sy + 0.5);
+              if (hf >= 0 && hf < m) {
+                sx = x[i] + d * TABLA_COSENO[ang];
+                if (sx < -0.5 || sx >= n - 0.5) sx -= n * Math.floor((sx + 0.5) / n);
+                hc = Math.floor(sx + 0.5);
+                if (hc >= n) { hc = 0; sx -= n; }
+                const de = hf * n + hc;
+                if (rej[de] < 0) destino = de; // ocupada también si cae en la suya
+              }
             }
           } else if (E >= dada + coste + costeT) {
             // Se sondea una casilla al azar del cuadrado de radio R.
@@ -638,9 +719,21 @@ export function avanzar(mundo, nCiclos) {
                     if (hGiro < 0) hGiro = 0;
                   }
                 }
+                let hDistCria = 0;
+                let hTDistCria = 0;
+                if (distHeredable) {
+                  dosNormales(est);
+                  // Por debajo de 1 rebota (en escala logarítmica).
+                  hDistCria = distCria[i] * Math.exp(sigmaLog * Z[0]);
+                  if (hDistCria < 1) hDistCria = 1 / hDistCria;
+                  hTDistCria = testigoDistCria[i] * Math.exp(sigmaLog * Z[1]);
+                  if (hTDistCria < 1) hTDistCria = 1 / hTDistCria;
+                }
                 const hE = dada > hC ? hC : dada;
-                const hx = semilla ? sx : hc + entero32(est) / DOS32 - 0.5;
-                const hy = semilla ? sy : hf + entero32(est) / DOS32 - 0.5;
+                // Con distancia (semilla o gen), nace en el punto al que se ha lanzado.
+                const lanzada = semilla || distHeredable;
+                const hx = lanzada ? sx : hc + entero32(est) / DOS32 - 0.5;
+                const hy = lanzada ? sy : hf + entero32(est) / DOS32 - 0.5;
                 const hCandidato = t + geometrica(est, p8);
                 // La cría es de la especie del progenitor. Con rumbo: el suyo se
                 // sortea. Heredero: su fidelidad (la del progenitor, mutada, rebotando
@@ -659,6 +752,7 @@ export function avanzar(mundo, nCiclos) {
                 }
                 if (conCromosoma) {
                   nacerConCromosoma(mundo, i, j, est);
+                  if (movilidadCromosoma) hv = vel[j]; // la velocidad sale del cromosoma de la cría
                 } else if (hayCap) {
                   nacerConCapacidades(mundo, i, j, est);
                 } else {
@@ -699,6 +793,7 @@ export function avanzar(mundo, nCiclos) {
                   gastoFijo[j] = mantC + bCap * hC;
                   pesoFijo[j] = aPeso * hC + baseC + pesoMus * hFuerza;
                 }
+                if (cLetra > 0) gastoFijo[j] += cLetra * letras[j];
                 if (conRutas) gastoFijo[j] += mundo.costeRutas[j]; // lo que cuestan sus rutas
                 kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 candidato[j] = hCandidato;
@@ -713,6 +808,8 @@ export function avanzar(mundo, nCiclos) {
                 nivel[j] = nv;
                 fuerza[j] = hFuerza;
                 distSemilla[j] = hDist;
+                distCria[j] = hDistCria;
+                testigoDistCria[j] = hTDistCria;
                 tramo[j] = hTramo;
                 finTramo[j] = t + hTramo;
                 giro[j] = hGiro;
@@ -755,6 +852,7 @@ export function avanzar(mundo, nCiclos) {
         especie[hueco] = especie[u]; rumbo[hueco] = rumbo[u];
         pasoX[hueco] = pasoX[u]; pasoY[hueco] = pasoY[u]; fidelidad[hueco] = fidelidad[u];
         nivel[hueco] = nivel[u]; fuerza[hueco] = fuerza[u]; distSemilla[hueco] = distSemilla[u];
+        distCria[hueco] = distCria[u]; testigoDistCria[hueco] = testigoDistCria[u];
         tramo[hueco] = tramo[u]; finTramo[hueco] = finTramo[u]; giro[hueco] = giro[u];
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
@@ -792,6 +890,9 @@ export function avanzar(mundo, nCiclos) {
   cont.nacimientos += cNacimientos;
   cont.muertesInanicion += cInanicion;
   cont.muertesAzar += cAzar;
+  cont.gastoCromosoma += cGastoCrom;
+  cont.gastoToxicos += cToxicos;
+  cont.ingresoNutrientes += cNutrientes;
   cont.saltos += cSaltos;
   cont.cambiosIntentados += cIntentados;
   cont.cambiosLogrados += cLogrados;

@@ -1,0 +1,60 @@
+r0257-s8 · semilla 8 · 20 años · 55602 organismos al final · nivel de fotosíntesis que cubre gastos: más de 1.13
+Medidas entre los años 10 y 20 (89 muestras).
+
+1. Conviven las tres formas (5 % cada una): 0 % de las muestras.
+   Media: cazadores 0.304 % · plantas expuestas 76.9 % · plantas protegidas 17.1 % · ni luz ni ataque 0.0938 % · plantas (sin decidir) 5.61 %. Máximo de cazadores: 5.11 %.
+2. Energía de los cazadores que viene de presas: al menos el 100 %. (Comprobación: la luz calculada así para todos es 1 veces la del motor.)
+   Presas cazadas por organismos sin fotosíntesis 671606, con ella pero insuficiente 33, y que viven de la luz 4674580.
+3. Dónde están los descendientes al cabo de 1 año (73 parejas de muestras):
+   de cazadores           siguen  94.4 % (por azar, 0.33 %) · plantas expuestas 4.8 % · plantas protegidas 0 % · ni luz ni ataque 0.8 % · descendientes contados 5235
+   de plantas expuestas   siguen  96.8 % (por azar, 84 %) · cazadores 0.24 % · plantas protegidas 2.9 % · ni luz ni ataque 0.1 % · descendientes contados 3232815
+   de plantas protegidas  siguen  68.8 % (por azar, 15.6 %) · cazadores 0.053 % · plantas expuestas 31 % · ni luz ni ataque 0.065 % · descendientes contados 772964
+3. Dónde están los descendientes al cabo de 2 años (22 parejas de muestras):
+   de cazadores           siguen  91.4 % (por azar, 0.325 %) · plantas expuestas 8 % · plantas protegidas 0 % · ni luz ni ataque 0.56 % · descendientes contados 1248
+   de plantas expuestas   siguen  95.6 % (por azar, 84.3 %) · cazadores 0.27 % · plantas protegidas 4 % · ni luz ni ataque 0.099 % · descendientes contados 1007896
+   de plantas protegidas  siguen  72.4 % (por azar, 15.3 %) · cazadores 0.039 % · plantas expuestas 28 % · ni luz ni ataque 0.065 % · descendientes contados 200368
+3. Dónde están los descendientes al cabo de 4 años (16 parejas de muestras):
+   de cazadores           siguen  99.2 % (por azar, 0.265 %) · plantas expuestas 0 % · plantas protegidas 0 % · ni luz ni ataque 0.82 % · descendientes contados 244
+   de plantas expuestas   siguen  94.6 % (por azar, 83 %) · cazadores 0.27 % · plantas protegidas 5 % · ni luz ni ataque 0.097 % · descendientes contados 743446
+   de plantas protegidas  siguen  80.9 % (por azar, 16.7 %) · cazadores 0.037 % · plantas expuestas 19 % · ni luz ni ataque 0.073 % · descendientes contados 134774
+4. Veces que un linaje de plantas se hace cazador: 6314. Llegan a 50 cazadores: 19. Los mayores:
+   nace (año) | dura (años) | máximo | cromosomas distintos en su máximo | letras distintas entre dos cualesquiera | ataque al nacer → en su máximo | sigue vivo al final
+   4.83 | 5.06 | 2247 | 88 | 1.88 de 30 | 2.1 → 6.3 | no
+   11.1 | 6.52 | 285 | 49 | 3.21 de 30 | 7.8 → 7.8 | no
+   18.7 | 1.35 | 132 | 21 | 2.42 de 30 | 6.4 → 6.4 | sí
+   4.04 | 1.12 | 129 | 16 | 1.22 de 30 | 1.2 → 1.2 | no
+   4.04 | 3.26 | 123 | 9 | 0.879 de 30 | 1.8 → 3.4 | no
+   4.27 | 0.787 | 118 | 15 | 1.96 de 30 | 1.2 → 1.2 | no
+   19 | 0.899 | 114 | 16 | 2.67 de 30 | 6.6 → 6.5 | no
+   3.71 | 0.562 | 91 | 9 | 1.52 de 30 | 1.2 → 1.2 | no
+   4.49 | 1.46 | 84 | 10 | 0.609 de 30 | 1.8 → 1.8 | no
+   3.82 | 0.674 | 75 | 6 | 0.241 de 30 | 1.2 → 1.2 | no
+   5.51 | 1.12 | 73 | 10 | 1.12 de 30 | 1.9 → 2.4 | no
+   19.1 | 0.899 | 68 | 18 | 2.62 de 30 | 7.4 → 6.9 | sí
+5b. Cazadores según los años que lleva cazando su linaje: probabilidad de que una cría recupere la luz por mutación de una letra | parte de los cazadores a los que no les basta una letra | sin el código de la fotosíntesis
+   0 a 0.25 años (17206): 0.0582 % | 1.37 % | 99.6 %
+   0.25 a 0.5 años (3117): 0.045 % | 4.94 % | 99.3 %
+   0.5 a 1 años (4042): 0.0332 % | 10.4 % | 99.5 %
+   1 a 2 años (4484): 0.0501 % | 34.7 % | 99.9 %
+   2 a 4 años (17306): 0.0158 % | 81.9 % | 99.7 %
+   4 a … años (887): 0.0335 % | 62.6 % | 100 %
+5c. Dónde empieza cada gen (los sitios más frecuentes al final) y cromosoma más común:
+   cazadores (291): F no tiene 100 % · A 8 100 % · D no tiene 74 %, 17 26 % · R 25 99 %, no tiene 1.4 %
+      101021410214002004100110312403 × 21 · niveles medios: fotosíntesis 0, ataque 6.45, defensa 1.08, movilidad 0, reproducción 6.16
+   plantas expuestas (46063): F 3 100 %, 7 0.017 %, 14 0.0065 % · A no tiene 87 %, 8 12 %, 14 0.92 % · D 17 81 %, no tiene 15 %, 11 4.5 % · R 25 99 %, no tiene 0.65 %
+      101102410231002014210110012403 × 8272 · niveles medios: fotosíntesis 8.13, ataque 0.539, defensa 4.73, movilidad 0.00255, reproducción 5.5
+   plantas protegidas (9180): F 3 100 % · A no tiene 59 %, 8 41 % · D 11 99 %, 17 0.73 % · R 25 99 %, no tiene 1.4 %
+      101102410214210110011100012403 × 507 · niveles medios: fotosíntesis 4.15, ataque 0.414, defensa 7.51, movilidad 0.00241, reproducción 5.45
+   Techo exacto (defensa → fotosíntesis máxima) de las disposiciones más frecuentes al final:
+   fotosíntesis en 3, defensa en 17 (67 %; 4 letras en conflicto): 14 → 0 · 13 → 11 · 0 → 14
+   fotosíntesis en 3, defensa en 11 (20.1 %; 7 letras en conflicto): 14 → 5.05 · 9 → 5.06 · 8 → 5.09 · 7 → 5.16 · 4.5 → 5.19 · 4 → 5.25 · 2.75 → 5.31 · 0 → 14
+5d. Descendientes de las plantas expuestas, según si estaban atrapadas, y sitio del gen de la fotosíntesis:
+   a 1 año: de atrapadas (0) protegidas —, cazadoras — · de no atrapadas (3232815) protegidas 2.85 %, cazadoras 0.244 % · gen de la fotosíntesis en el mismo sitio: 100 %
+   a 2 años: de atrapadas (0) protegidas —, cazadoras — · de no atrapadas (1007896) protegidas 3.99 %, cazadoras 0.269 % · gen de la fotosíntesis en el mismo sitio: 100 %
+   a 4 años: de atrapadas (0) protegidas —, cazadoras — · de no atrapadas (743446) protegidas 5.02 %, cazadoras 0.274 % · gen de la fotosíntesis en el mismo sitio: 100 %
+   Plantas expuestas que están atrapadas: 0.000526 % de media.
+5e. Sitio original del gen de la fotosíntesis (año 1.57): 3.
+   sitio nuevo 1: 5 % de la población en el año 1.57, máximo 18.2 % en el 2.36. De ellos, vienen de un cazador 0 %, de otro organismo sin el gen 0 %, de una planta 0 %, sembrados 100 % (0 apariciones; 0 años sin el gen de media).
+      defensa máxima viviendo de la luz, con el gen de la defensa en -1: — desde el sitio original, — desde el nuevo.
+   sitio nuevo 7: 5 % de la población en el año 5.51, máximo 11.8 % en el 6.07. De ellos, vienen de un cazador 0 %, de otro organismo sin el gen 0 %, de una planta 100 %, sembrados 0 % (1 apariciones; 0 años sin el gen de media).
+      defensa máxima viviendo de la luz, con el gen de la defensa en 1: 3.75 desde el sitio original, 4.38 desde el nuevo.

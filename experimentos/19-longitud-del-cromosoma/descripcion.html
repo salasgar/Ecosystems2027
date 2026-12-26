@@ -1,0 +1,34 @@
+<!-- Descripción del experimento 19 (longitud del cromosoma), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/comparar-longitud.mjs -->
+<h3>19 · La longitud del cromosoma</h3>
+<p class="pregunta">En el experimento 8, todos los cromosomas tienen las mismas letras. Ahora una mutación inserta o borra letras, y cada letra cuesta energía. ¿Cuál es la longitud óptima del cromosoma en cada ecosistema?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo es el de la segunda parte del experimento 8:</strong> luz igual en todas partes, cromosomas al azar para empezar y cinco capacidades posibles, de 17 letras cada una.</li>
+    <li><strong>Insertar y borrar letras:</strong> en cada nacimiento, cada letra tiene un 0,5 % de probabilidad de provocar un cambio. La mitad de las veces se borra y la otra mitad se le pone delante una letra nueva.</li>
+    <li><strong>Cada letra cuesta energía,</strong> sirva o no: 0,01 por ciclo. Cincuenta letras cuestan la mitad que seguir vivo.</li>
+    <li><strong>Lo que sale: en 40 años no aparece una longitud óptima única.</strong> Empezando con 20, 40 y 80 letras se llega a 38, 65 y 72.</li>
+    <li><strong>Depende de cuántos genes sirvan.</strong> Si solo sirve la fotosíntesis, el cromosoma se acorta, y más cuanto más cuesta la letra. Si hay cinco capacidades, se alarga aunque las letras cuesten.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>El mapa pinta cada organismo según las letras de su cromosoma. En la pestaña «Capacidades» está la longitud media, la mayor y la menor; en «Energía», lo que se gasta en letras. Los cambios son lentos: hacen falta 10 o 20 años para verlos. Prueba a cambiar «Gasto por letra del cromosoma» y «Letras del cromosoma (al empezar)».</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Tablero de 64 × 32, seis semillas y 40 años por ecosistema. Las cifras de la gráfica de barras son de los años 20 a 40.</p>
+<ol>
+  <li><strong>Con la fotosíntesis sola, manda el gasto.</strong> Basta un gen de 17 letras y lo demás sobra: a los 40 años quedan 43 letras si son gratis, 32 si cuestan 0,01 y 23 si cuestan 0,02.</li>
+  <li><strong>Con cinco capacidades, mandan los genes.</strong> Los organismos se quedan con tres: fotosíntesis, reproducción y defensa, que son 51 letras. El gasto lo compensan con más fotosíntesis, que sube del nivel 8 al 12, y el cromosoma solo queda más corto con el gasto más alto.</li>
+  <li><strong>Siempre sobran letras.</strong> Ni con un solo gen y el gasto más alto se llega a 17.</li>
+</ol>
+<figure>
+  <img src="imagenes/ecosistemas.svg" alt="Barras con las letras útiles y de más en cada ecosistema: con solo fotosíntesis, 33 letras; con cinco capacidades, 62; con dos tóxicos, 44" width="720">
+  <figcaption>Letras que ocupan los genes que sirven (útiles) y las que no hacen nada (de más).</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/partidas.svg" alt="Longitud media con los años: desde 20 letras sube a 38, desde 40 sube a 65 y desde 80 se queda en 72" width="720">
+  <figcaption>La misma base empezando con 20, 40 y 80 letras. A los 40 años no se han juntado.</figcaption>
+</figure>

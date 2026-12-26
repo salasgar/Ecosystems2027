@@ -4,6 +4,7 @@
 import { color } from './paletas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
+import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,6 +14,13 @@ const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDi
 export const COLOR_ATAQUE = '#e03a3a';
 export const COLOR_FOTOSINTESIS = '#2da44e';
 export const COLOR_DEFENSA = '#2f6fdb';
+
+// Colores de los tipos de ataque 1 a 4 (y de sus defensas) en el mapa; delante, el de no tener ninguno.
+const COLORES_TIPO = ['#3f4650', '#e03a3a', '#e8a13a', '#8e5bd0', '#1fa8b8'];
+const categoriasDeTipo = (ninguno, nombre) => COLORES_TIPO.map((c, k) => ({ nombre: k === 0 ? ninguno : `${nombre} ${k}`, color: c }));
+
+/** Cuántos tipos de ataque leídos del cromosoma hay en el mundo en marcha (0 sin cromosoma). */
+export const tiposEnCromosoma = (p) => (p && p.cromosoma === 'si' ? tiposDeAtaque(p) : 0);
 
 /** Escalas de mapa que se suman a las de `mapa.js`. */
 export const ESCALAS_CAPACIDADES = {
@@ -26,6 +34,21 @@ export const ESCALAS_CAPACIDADES = {
   neutra: { nombre: 'Característica sin efecto', min: 0, max: 100, log: false, paleta: 'secuencial' },
   preferenciaAtaque1: { nombre: 'Preferencia por el ataque 1', min: 0, max: 1, log: false, paleta: 'secuencial' },
   umbralParentesco: { nombre: 'Umbral de parentesco', min: 0, max: 33, log: false, paleta: 'secuencial' },
+  // Categórica (experimento 8, tercera parte): qué resistencias a los tóxicos tiene cada organismo.
+  // El valor lo calcula trabajador/capacidades.js: 1 por la resistencia 1 más 2 por la resistencia 2.
+  resistencias: {
+    nombre: 'Resistencia a los tóxicos',
+    categorias: [
+      { nombre: 'Ninguna', color: '#3f4650' },
+      { nombre: 'Solo al 1', color: '#6a4ce2' },
+      { nombre: 'Solo al 2', color: '#f47230' },
+      { nombre: 'A los dos', color: '#00b894' },
+    ],
+  },
+  // Categóricas (experimento 8 con varios tipos de ataque): en qué tipo tiene más nivel cada
+  // organismo. El valor, de 0 (ninguno) a 4, lo calcula trabajador/capacidades.js.
+  tipoAtaque: { nombre: 'Ataque de más nivel', categorias: categoriasDeTipo('Sin ataque', 'Ataque') },
+  tipoDefensa: { nombre: 'Defensa de más nivel', categorias: categoriasDeTipo('Sin defensa', 'Defensa') },
 };
 
 // ---------------------------------------------------------------- Triángulo
@@ -120,6 +143,7 @@ export function leyendaRgb(escala, enMundo) {
   if (!escala.rgb) return false;
   let nombre = 'Ataque, fotosíntesis y defensa';
   if (enMundo && enMundo.tiposAtaque === 'dos') nombre += ' (rojo y azul suman los dos tipos)';
+  if (tiposEnCromosoma(enMundo) > 1) nombre += ' (rojo y azul: el tipo en que tiene más nivel)';
   if (enMundo && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
   $('leyenda-nombre').textContent = nombre;
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max', 'leyenda-categorias']) $(id).hidden = true;
@@ -246,7 +270,7 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
   const conParentesco = !apagado && enMundo.parentesco === 'si';
   const visibles = apagado ? [] : conParentesco ? IDS : IDS.slice(0, 3);
   for (const id of IDS) $(id).hidden = !visibles.includes(id);
-  if (apagado) return;
+  if (apagado) { $('g-cap-letras').hidden = true; return; }
 
   const medias = [
     { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
@@ -257,12 +281,31 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
     medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
     if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
   }
+  const COLORES_MAS_TIPOS = [['#e8913a', '#27a4b8'], ['#b0487e', '#6f86c9'], ['#8c5a2b', '#5a4fb0']];
+  for (let k = 2; k <= tiposEnCromosoma(enMundo); k++) {
+    const [deAtaque, deDefensa] = COLORES_MAS_TIPOS[k - 2];
+    medias.push({ nombre: `Ataque ${k}`, y: e(`ataque${k}Media`), color: deAtaque }, { nombre: `Defensa ${k}`, y: e(`defensa${k}Media`), color: deDefensa });
+  }
   if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
   dibujarLineas($('g-cap-medias'), {
     x,
     series: medias,
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
+  // Longitud del cromosoma, si puede cambiar (experimento 19).
+  const conLongitud = enMundo.cromosoma === 'si' && enMundo.mutacionLongitud > 0;
+  $('g-cap-letras').hidden = !conLongitud;
+  if (conLongitud) {
+    dibujarLineas($('g-cap-letras'), {
+      x,
+      series: [
+        { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
+        { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
+        { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
+      ],
+      etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
+    });
+  }
   dibujarLineas($('g-cap-muertes'), {
     x,
     series: [
@@ -287,6 +330,63 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
   }
 }
 
+// ---------------------------------------------------------------- Sustancias en el mapa
+
+const VACIO = [226, 223, 214]; // el color de una casilla vacía de día (el de mapa.js)
+// Lo que cambia ese color cada sustancia: los tóxicos lo tiñen de malva y de naranja (los dos
+// juntos, de rojizo); los nutrientes, de verde y de azul.
+const TINTE = {
+  toxico1: [-10, -38, -6],
+  toxico2: [0, -22, -48],
+  nutriente1: [-40, -4, -16],
+  nutriente2: [-30, -22, 12],
+};
+
+/**
+ * Color de las casillas vacías de un tablero con tóxicos o nutrientes (experimento 8, tercera
+ * parte): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
+ */
+export function fondoSustancias(enMundo, n, m) {
+  if (!enMundo || enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0)) return null;
+  const fondo = new Uint8ClampedArray(n * m * 3);
+  for (let f = 0; f < m; f++) {
+    for (let c = 0; c < n; c++) {
+      const hay = sustanciasEn(enMundo, f, c, n, m);
+      for (let k = 0; k < 3; k++) {
+        let v = VACIO[k];
+        for (const s in TINTE) v += hay[s] * TINTE[s][k];
+        fondo[3 * (f * n + c) + k] = v;
+      }
+    }
+  }
+  return fondo;
+}
+
+const NOMBRE_SUSTANCIA = { toxico1: 'tóxico 1', toxico2: 'tóxico 2', nutriente1: 'nutriente 1', nutriente2: 'nutriente 2' };
+
+/** Leyenda de esos colores: una entrada por cada mezcla de sustancias que hay en el tablero. */
+export function leyendaSustancias(enMundo) {
+  const caja = $('leyenda-sustancias');
+  if (!caja) return;
+  const fondo = enMundo ? fondoSustancias(enMundo, 2, 2) : null; // una casilla por cuarto
+  caja.hidden = fondo === null;
+  caja.replaceChildren();
+  if (fondo === null) return;
+  const vistas = new Set();
+  for (let k = 0; k < 4; k++) {
+    const hay = sustanciasEn(enMundo, k >> 1, k & 1, 2, 2);
+    const presentes = Object.keys(TINTE).filter((s) => hay[s] > 0);
+    const texto = presentes.length > 0 ? presentes.map((s) => NOMBRE_SUSTANCIA[s]).join(' y ') : 'sin sustancias';
+    if (vistas.has(texto)) continue;
+    vistas.add(texto);
+    const entrada = document.createElement('span');
+    const muestra = document.createElement('i');
+    muestra.style.background = `rgb(${fondo.slice(3 * k, 3 * k + 3).join(', ')})`;
+    entrada.append(muestra, `Vacía, ${texto}`);
+    caja.append(entrada);
+  }
+}
+
 // ---------------------------------------------------------------- Inspector y arranque
 
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
@@ -295,8 +395,26 @@ export function detalleCapacidades(datos, enMundo) {
   if (enMundo.cromosoma === 'si') {
     // Con cromosoma (experimento 8), las cifras son niveles de 0 a 14 leídos de sus letras.
     const nivel = (cifra) => decimal((cifra * 14) / 100, 2);
-    return ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`
-      + ` · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
+    let texto = ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`;
+    // Las capacidades que se encienden por separado (ataque y defensa, movilidad y reproducción).
+    if (enMundo.ataqueCromosoma === 'si') texto += ` · nivel de ataque ${nivel(datos.ataque)} · nivel de defensa ${nivel(datos.defensa)}`;
+    if (datos.ataques !== undefined) {
+      for (let k = 1; k < datos.ataques.length; k++) texto += ` · ataque ${k + 1}: ${nivel(datos.ataques[k])} · defensa ${k + 1}: ${nivel(datos.defensas[k])}`;
+    }
+    if (enMundo.movilidadCromosoma === 'si' && enMundo.velocidadCromosoma > 0) {
+      texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
+    }
+    if (enMundo.reproduccionCromosoma === 'si' && datos.cria !== undefined) texto += ` · nivel de reproducción ${nivel(datos.cria)}`;
+    // Sustancias repartidas por el tablero (tercera parte): resistencias y absorciones.
+    if (datos.resistencia1 !== undefined) {
+      texto += ` · resistencia al tóxico 1: ${datos.resistencia1}`;
+      if (enMundo.toxicos >= 2) texto += ` · resistencia al tóxico 2: ${datos.resistencia2}`;
+    }
+    if (datos.absorcion1 !== undefined) {
+      texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
+      if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
+    }
+    return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma de ${datos.cromosoma.length} letras: ${datos.cromosoma}`;
   }
   let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
   if (enMundo.tiposAtaque === 'dos') {

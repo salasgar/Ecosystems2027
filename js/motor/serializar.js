@@ -5,6 +5,7 @@
 // JSON y, a continuación, los arrays tipados en binario. En la cabecera, cada
 // array aparece como { __array: tipo, desde, n }.
 
+import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 import { derivarRutas } from './rutas.js';
@@ -26,6 +27,7 @@ export function estadoDeMundo(mundo) {
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     arranque: { ...mundo.arranque },
+    historial: structuredClone(mundo.historial),
     campos: {},
   };
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
@@ -33,6 +35,7 @@ export function estadoDeMundo(mundo) {
   if (mundo.cromosoma !== null) {
     // Cromosoma circular (experimento 8): las letras de cada organismo y su fundador.
     e.cromosoma = mundo.cromosoma.slice(0, mundo.N * mundo.largoCromosoma);
+    e.letras = mundo.letras.slice(0, mundo.N);
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
   }
@@ -56,6 +59,8 @@ export function mundoDeEstado(e) {
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
   if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
+  // Un archivo anterior no trae los cambios de parámetros: no se sabe si los hubo.
+  mundo.historial = e.historial ? structuredClone(e.historial) : { completo: false, cambios: [] };
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
   // se quedan a 0 (errantes; plantas).
   // El testigo de la velocidad se llamaba `testigo`.
@@ -65,8 +70,12 @@ export function mundoDeEstado(e) {
   // Cromosoma circular (experimento 8): letras y fundador de cada organismo.
   if (mundo.cromosoma !== null && e.cromosoma) {
     mundo.cromosoma.set(e.cromosoma);
+    // Un archivo anterior al experimento 19 no trae las longitudes: todos tienen las del parámetro.
+    if (e.letras) mundo.letras.set(e.letras);
+    else mundo.letras.fill(mundo.p.longitudCromosoma, 0, mundo.N);
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
+    rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
   }
   // Rutas metabólicas (experimento 17). El coste de las rutas es un derivado: se recalcula.
   if (mundo.rutasDe !== null && e.rutasDe) {

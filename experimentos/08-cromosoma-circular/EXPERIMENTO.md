@@ -1,10 +1,19 @@
 # Experimento 8: cromosoma circular
 
-**Característica:** 5, orden a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)).
+**Característica:** 5, orden a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)). La segunda
+parte y la tercera, la 1, biodiversidad.
 
 **Estado (2026-12-25): hecho. Motor, tests, herramientas, interfaz y resultados (ver «Resultados» y
 «Hallazgos»).** Con el cromosoma apagado, que es como está por defecto, los experimentos
 anteriores dan lo mismo, número a número. Está en `main` desde el 2026-12-25.
+
+**La [segunda parte](#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma)** (ataque,
+defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en `main` desde el
+2026-12-25, con su propia entrada en el selector de la app.
+
+**La [tercera parte](#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes)** (tóxicos en unas
+zonas del tablero y no en otras) está hecha y en `main` desde el 2026-12-26, también con entrada propia.
+Faltan las corridas largas con nutrientes.
 
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
@@ -19,8 +28,10 @@ La idea es de la nota «Código genético multifunción»
 > por sí misma, las poblaciones de organismos que consigan mantenerse con vida tendrán la ayuda de
 > la clonación artificial y seguirán siendo objeto de mutación.
 
-Esta es la versión más sencilla, acordada con Juan Luis el 2026-12-25: una sola capacidad útil.
-Lo que la nota trae de más está en «Lo que queda para después».
+La primera parte es la versión más sencilla, acordada con Juan Luis el 2026-12-25: una sola
+capacidad útil. La segunda añade cuatro capacidades más, y la tercera, tóxicos y
+nutrientes. Lo demás que trae la nota está en «Lo que
+queda para después».
 
 ## Preguntas
 
@@ -83,7 +94,8 @@ copia de más nivel. Ejemplo de la nota: `1024 1043100101103` frente a `1024 102
 - El ataque y la defensa valen 0 en todos: nadie ataca a nadie.
 - Las cifras **no suman 100**: cada una depende solo de su trozo de cromosoma.
 - Al encender el cromosoma, `capacidades` pasa a `absolutas`, `caracteristicaNeutra` a `si`, y
-  `parentesco`, `tiposAtaque`, `eleccionAtaque` y `cadenaTrofica` a sus valores apagados. Así la
+  `tiposAtaque`, `eleccionAtaque` y `cadenaTrofica` a sus valores apagados (y `parentesco`, salvo
+  con el ataque de la segunda parte encendido). Así la
   app enseña la fotosíntesis y la cifra sin efecto con lo que ya tenía para el experimento 6.
 - **Reproducirse no es una capacidad**: cualquiera cría si junta energía, como siempre.
 
@@ -460,19 +472,1039 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
   de energía. Mientras dura el arranque, el mundo recibe energía de fuera; después, solo luz.
 - Tests: `tests/cromosoma.test.js` (40, con la huella de replicabilidad de este experimento).
 
+## Segunda parte: varias capacidades que compiten por el cromosoma
+
+**Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
+**Estado (2026-12-25): hecho y en `main`.** Motor, tests, herramienta de medida, gráficas,
+entrada propia en el selector de la app, con su descripción, y resultados. Con las tres opciones nuevas
+apagadas, que es como están por defecto, la primera parte da lo mismo número a número.
+
+**En una frase:** las capacidades compiten por el sitio, pero esa competencia no da formas de vida
+distintas: con poco sitio todos renuncian a lo mismo (ver «Hallazgos de la segunda parte»).
+
+Encargo de Juan Luis del 2026-12-25:
+
+> De momento la única característica que hay disponible es la fotosíntesis. Hay que añadir más
+> capacidades: ataque, defensa, movilidad, capacidad reproductiva (probabilidad de reproducirte
+> cuando tienes suficiente reserva energética), etc. […] La idea es que tener una capacidad ocupa
+> un espacio en el cromosoma que no podrá ser usado para otra capacidad (o sí podrá, pero no con
+> tanta eficacia). Esa competencia de las capacidades puede dar lugar a biodiversidad. Eso es lo
+> que quiero comprobar.
+
+Es lo que dice la nota original: «Como el tamaño del genoma es limitado, un organismo no podrá
+estar especializado en muchas capacidades a la vez».
+
+### Preguntas
+
+1. Con varias capacidades leídas del mismo cromosoma, ¿cuáles se seleccionan y cuáles no?
+2. **¿Salen formas de vida distintas que conviven?** Por ejemplo, plantas que se defienden y
+   cazadores que no hacen la fotosíntesis.
+3. **¿Depende de que falte sitio en el cromosoma?** Es la hipótesis de Juan Luis. Cada capacidad
+   entera ocupa 17 letras: en un cromosoma de 300 caben todas de sobra y en uno de 34, solo dos.
+   Si la hipótesis es cierta, con cromosomas cortos tiene que haber más tipos que con largos.
+
+### En qué cambia el modelo
+
+Todo lo de la primera parte sigue igual. Lo nuevo son cuatro capacidades más, que se encienden
+con tres parámetros. Con los tres en `no` (su valor por defecto) el motor hace lo mismo que en la
+primera parte, número a número.
+
+| Capacidad | Parámetro que la enciende | Código | Nivel | Qué hace |
+|---|---|---|---|---|
+| Ataque | `ataqueCromosoma` | `0214` | `0020011131230` | Es el ataque del experimento 6, con la cifra `100 · nivel / 14` |
+| Defensa | `ataqueCromosoma` | `4210` | `1100103200123` | Es la defensa del experimento 6, con la cifra `100 · nivel / 14` |
+| Movilidad | `movilidadCromosoma` | `1204` | `1303220100011` | Su velocidad es `velocidadCromosoma · nivel / 14` (0,5 con el nivel 14). Sin el código no se mueve |
+| Reproducción | `reproduccionCromosoma` | `1240` | `3101001213020` | Pasado el umbral de reproducción, intenta criar en cada ciclo con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14` |
+
+- **El nivel se lee igual que el de la fotosíntesis**: 1 punto por el código y hasta 13 por las
+  letras siguientes, de 0 a 14.
+- **Las secuencias** son las letras de la fotosíntesis en otro orden, como la de la capacidad sin
+  efecto: las seis son igual de probables por azar (el 3,5 % de los cromosomas de 150 letras trae
+  cada código) y ningún código aparece dentro de otra secuencia, ni al derecho ni al revés. Con
+  otra `semillaCodigo` se sortean de la misma manera; la fotosíntesis y la capacidad sin efecto de
+  cada tabla son las mismas que en la primera parte.
+- **Ataque y defensa.** Como en el experimento 6 con el combate determinista: en cada ciclo, quien
+  tiene ataque prueba con probabilidad `frecuenciaAtaque` (0,05) una de las 8 casillas vecinas. Si
+  hay alguien y su nivel de ataque es mayor que el nivel de defensa del otro, se lo come y gana la
+  mitad de su reserva (`aprovechamientoPresa`). Con niveles iguales no pasa nada. En las
+  corridas de esta ficha no hay gen de parentesco: se ataca también a los parientes. Desde el
+  2026-12-26 se puede encender (ver [«Opción: umbral de parentesco»](#opción-umbral-de-parentesco)).
+- **Movilidad.** Quien tiene velocidad salta a ciegas, como los errantes del experimento 1, y
+  paga lo mismo que ellos: `costeMovimiento · velocidad³ · peso²` en cada ciclo. Con el nivel 1
+  (velocidad 0,036) el coste es de 0,0006 por ciclo; con el nivel 14 (0,5), de 1,6, más de lo que
+  da la luz. La velocidad de la cría sale de su propio cromosoma.
+- **Reproducción.** En la primera parte, quien pasa del umbral intenta criar en todos los ciclos.
+  Ahora lo intenta con una probabilidad que va de `probCriaSinCodigo` (0,002: una vez cada cinco
+  días) sin el código a 1 con las 17 letras. Con solo el código (nivel 1) ya es 0,073.
+- **Ninguna capacidad cuesta energía por tenerla.** Lo único que cuesta es moverse. El coste de
+  tener una capacidad es el sitio: sus 17 letras no pueden ser a la vez las de otra.
+- **Cuando falta sitio.** Dos capacidades pueden compartir letras si el final de una coincide con
+  el principio de la otra, o tener una entera y de la otra solo el código y unas pocas letras: la
+  regla del nivel da puntos por las que coincidan. Es el «sí podrá, pero no con tanta eficacia»
+  del encargo, y sale de la regla del nivel, sin regla nueva.
+
+**Parámetros nuevos**
+
+| Parámetro | Por defecto | Qué es |
+|---|---|---|
+| `ataqueCromosoma` | `no` | `si`: el ataque y la defensa se leen del cromosoma |
+| `movilidadCromosoma` | `no` | `si`: la velocidad se lee del cromosoma |
+| `velocidadCromosoma` | 0,5 | velocidad con el nivel 14 de movilidad |
+| `reproduccionCromosoma` | `no` | `si`: la probabilidad de intentar criar se lee del cromosoma |
+| `probCriaSinCodigo` | 0,002 | probabilidad por ciclo de intentar criar sin el código de la reproducción |
+
+**Decisiones**
+
+| Decisión | Quién | Por qué |
+|---|---|---|
+| Las capacidades: ataque, defensa, movilidad y reproducción, y que compitan por el sitio del cromosoma | Juan Luis, 2026-12-25 | Es el experimento |
+| La reproducción es la probabilidad de intentar criar cuando se tiene reserva suficiente | Juan Luis, 2026-12-25 | Es el experimento |
+| Tener una capacidad no cuesta energía | Claude, revisable | Que el único coste sea el sitio, que es lo que se quiere comprobar |
+| Sin el código de la reproducción se cría poco, pero se cría (0,002 por ciclo) | Claude, revisable | Con 0, quien hace la fotosíntesis y no cría no muere ni deja descendencia, llena el cupo de la reposición y el arranque se queda parado (lo que ya se preveía en la primera parte) |
+| Probabilidad de criar y velocidad, en línea recta con el nivel | Claude, revisable | Lo más simple, como la fotosíntesis |
+| Velocidad 0,5 con el nivel 14 | Claude, revisable | Es la mayor velocidad de siembra del experimento 1 |
+| Combate determinista, intentos de ataque 0,05 por ciclo y aprovechamiento de la presa 0,5 | Claude, revisable | Los valores del experimento 6. El combate al azar es una variante |
+| Las secuencias nuevas son las letras de la fotosíntesis en otro orden | Claude, revisable | Que todas las capacidades sean igual de probables por azar: lo que las distinga será la selección |
+| Solo lectura hacia delante | Claude, revisable | Una regla nueva cada vez. Las cuatro lecturas de la nota son otra manera de que las capacidades compitan y quedan para después |
+| Mortalidad de 3,5 · 10⁻⁵, diez veces la de la base | Claude, revisable | Con la de la base hay una generación al año y la mejora se para con el tablero lleno (hallazgo 8.7); con esta hay unas diez generaciones al año |
+| La variable del experimento es la longitud del cromosoma | Claude, revisable | Es lo que pone o quita la competencia por el sitio sin tocar nada más |
+
+### Corridas
+
+La base de esta parte es la de la primera con las tres opciones encendidas y más mortalidad:
+
+```
+P=experimentos/08-cromosoma-circular/parametros.json
+PEQ="columnas=64 filas=32 poblacionArranque=125"
+CAP="ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si mortalidad=3.5e-5"
+COMUN="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 40"
+```
+
+Las mismas advertencias que en la primera parte: en `bash`, no en `zsh`. `R` es
+`experimentos/08-cromosoma-circular/resultados`.
+
+| Nº | Qué | Orden | Salida en `resultados/` |
+|---|---|---|---|
+| 10 | La longitud del cromosoma | `node herramientas/cromosoma-capacidades.mjs $COMUN --salida $R/capacidades-LN.csv $PEQ $CAP longitudCromosoma=N`, con N = 34, 51, 68, 102, 150 y 300 | `capacidades-LN.txt` y `.csv` |
+| 11 | Combate al azar | la 10 con `combate=azar` al final y `capacidades-azar-LN.csv` en `--salida`, con N = 51 y 150 | `capacidades-azar-LN.txt` y `.csv` |
+| 12 | Sin ataque ni defensa (control) | la 10 con `ataqueCromosoma=no` al final y `capacidades-sin-ataque-LN.csv` en `--salida`, con N = 51 y 150 | `capacidades-sin-ataque-LN.txt` y `.csv` |
+| 13 | Tablero grande | `node herramientas/cromosoma-capacidades.mjs --parametros $P --hilos 6 --semillas 1,2,3,4 --anios 20 --salida $R/capacidades-grande-L51.csv $CAP longitudCromosoma=51` | `capacidades-grande-L51.txt` y `.csv` |
+| 14 | Gráficas | `node herramientas/graficas-cromosoma-capacidades.mjs` | `imagenes/capacidades-*.svg` |
+
+En un cromosoma de 34 letras caben 2 capacidades enteras; en uno de 51, 3; en uno de 68, 4; en
+uno de 102, las 6 (contando la que no hace nada); en los de 150 y 300 sobra sitio. La 12 dice qué
+parte de lo que salga se debe a que unos se comen a otros. La 13 usa la base tal cual (128 × 64,
+arranque de 500).
+
+**En la app:** selector «Experimento» → «8 · Segunda parte: capacidades que compiten por el
+cromosoma». Carga `capacidades/parametros.json`: la base de esta parte con el tablero de 64 × 32,
+51 letras y la semilla 1, que es la simulación de la gráfica de más abajo (en paz hasta el año 12
+y «todos contra todos» hasta el 38). La longitud se cambia en «Letras del cromosoma», en el grupo
+«Cromosoma circular» del panel. Con el mapa en color RGB, el rojo es el ataque, el verde la
+fotosíntesis y el azul la defensa. La descripción que enseña la app es
+`capacidades/descripcion.html`.
+
+### Medidas, fijadas antes de mirar los resultados
+
+Antes de fijarlas se hicieron cuatro pilotos de 10 a 12 años con la semilla 1 (cromosomas de 34,
+51, 68 y 150 letras) para comprobar que el motor funcionaba y ver cuánto tardaba; de ellos salió
+la medida de los brotes. Las corridas de la tabla se lanzaron después.
+
+Se toma una muestra cada 20 días. El resumen de cada semilla es la media de sus muestras de la
+segunda mitad (años 20 a 40), y el de cada caso, la media de las seis semillas con su error típico.
+
+- **Tipo** de un organismo: qué capacidades tiene (nivel mayor que 0), sin contar la que no hace
+  nada. Se escribe con una letra por capacidad o una raya: `FAD-R` hace la fotosíntesis, ataca,
+  se defiende, no se mueve y tiene la capacidad de reproducirse.
+- **Tipos presentes:** los que son al menos el 5 % de la población.
+- **Número efectivo de tipos:** `1 / Σ fracción²`. Vale 1 si todos son del mismo tipo y 2 si hay
+  dos tipos a partes iguales.
+- **Conviven:** parte de las muestras en que hay dos tipos o más con al menos el 10 % cada uno.
+- **Papeles:** *planta* (la luz le cubre gastos y no tiene ataque), *mixto* (la luz le cubre
+  gastos y tiene ataque) y *cazador* (tiene ataque y la luz no le cubre gastos).
+- **Depredación:** parte de las muertes que son por depredación, parte de la energía ingresada
+  que viene de comerse a otro, y **brotes** (parte de las muestras en que la depredación es al
+  menos la cuarta parte de las muertes desde la muestra anterior).
+- **Nivel medio de cada capacidad**, comparado con el de la capacidad sin efecto en la misma
+  semilla: lo que no la supere no está seleccionado.
+- Suma de los niveles de las cinco capacidades útiles, distancia genética media y fundadores.
+
+**Qué se considerará biodiversidad:** que en la segunda mitad convivan dos tipos o más (al menos
+el 10 % cada uno) en más de la mitad de las muestras, en 4 semillas de 6 o más. **Qué apoyaría
+la hipótesis:** que el número efectivo de tipos y la convivencia sean mayores con los cromosomas
+cortos (34, 51 y 68 letras) que con los largos (150 y 300), con diferencias mayores que el error
+típico. Si salen iguales, o mayores con los largos, la competencia por el sitio no es lo que da
+la diversidad en este modelo.
+
+**Qué se espera** (predicciones de Claude, escritas antes de las corridas):
+
+- Con el cromosoma largo, la «paz armada» del experimento 6: todos con defensa, que no cuesta
+  nada, y el ataque sin seleccionar.
+- Con el cromosoma corto, la defensa compite con la fotosíntesis y con la reproducción. Si se
+  pierde cuando no hay atacantes, los atacantes pueden volver: brotes de depredación repetidos.
+- La movilidad no se selecciona: sin estaciones, moverse solo cuesta.
+- La reproducción sí, y más con el tablero lleno, donde cría quien antes prueba la casilla que
+  queda libre.
+
+### Resultados de la segunda parte
+
+Tablero de 64 × 32, 6 semillas, 40 años. Las cifras son de los años 20 a 40: media de las
+semillas ± error típico. En las 36 simulaciones el arranque acaba (entre el día 88 y el 1 721) y
+toda la población desciende de un solo organismo al azar.
+
+#### Los tipos (`capacidades-LN.txt`)
+
+| Letras | Caben | Tipos presentes | N.º efectivo de tipos | Conviven | Semillas que cumplen el criterio |
+|---|---|---|---|---|---|
+| 34 | 2 | 1,67 ± 0,21 | 1,37 ± 0,12 | 50 ± 16 % | 3 de 6 |
+| 51 | 3 | 2,09 ± 0,13 | 1,60 ± 0,06 | 72 ± 6 % | 6 de 6 |
+| 68 | 4 | 2,31 ± 0,12 | 1,74 ± 0,11 | 74 ± 2 % | 6 de 6 |
+| 102 | todas | 2,33 ± 0,16 | 1,70 ± 0,16 | 79 ± 13 % | 4 de 5 (la sexta se extingue) |
+| 150 | todas | 2,31 ± 0,09 | 1,89 ± 0,10 | 92 ± 3 % | 6 de 6 |
+| 300 | todas | 2,88 ± 0,33 | 2,38 ± 0,35 | 88 ± 7 % | 6 de 6 |
+
+![Número efectivo de tipos según la longitud del cromosoma](imagenes/capacidades-tipos.svg)
+
+Juntando las semillas, el número efectivo de tipos es 1,57 ± 0,07 con los cromosomas cortos (34,
+51 y 68 letras; 18 simulaciones) y 2,14 ± 0,19 con los largos (150 y 300; 12 simulaciones).
+Conviven dos tipos o más en el 65 ± 6 % de las muestras con los cortos y en el 90 ± 4 % con los
+largos. **Sale al revés de lo que pedía la hipótesis: hay más tipos cuanto más sitio hay.**
+
+El criterio de biodiversidad, tal como se fijó, se cumple con todas las longitudes menos con 34.
+Pero hay que mirar qué tipos son los que conviven:
+
+| Letras | Los dos tipos más frecuentes, cuando conviven | Se diferencian en |
+|---|---|---|
+| 34 | `F---R` + `F-D-R` 45 %, `F-D-R` + `FAD-R` 29 % | defensa 45 %, ataque 41 % |
+| 51 | `F-D-R` + `FAD-R` 50 %, `F---R` + `F-D-R` 28 % | ataque 58 %, defensa 36 % |
+| 68 | `F-D-R` + `FAD-R` 54 %, `F---R` + `F-D-R` 25 % | ataque 55 %, defensa 30 %, movilidad 14 % |
+| 102 | `F-D-R` + `FAD-R` 84 % | ataque 91 % |
+| 150 | `F-D-R` + `FAD-R` 86 % | ataque 86 % |
+| 300 | `F-D-R` + `FAD-R` 62 %, `F-DMR` + `FADMR` 24 % | ataque 86 %, movilidad 8 % |
+
+Con cualquier longitud, los tipos que conviven son la misma planta con el código del ataque o sin
+él (o con el de la defensa o sin él). No son formas de vida distintas:
+
+| Letras | Plantas | Mixtos | Cazadores | Energía que viene de presas |
+|---|---|---|---|---|
+| 34 | 79 ± 7 % | 21 ± 7 % | 0,06 ± 0,02 % | 0,10 ± 0,04 % |
+| 51 | 55 ± 14 % | 45 ± 14 % | 0,23 ± 0,15 % | 3,4 ± 3,2 % |
+| 68 | 48 ± 15 % | 51 ± 15 % | 0,61 ± 0,40 % | 3,2 ± 2,6 % |
+| 102 | 80 ± 5 % | 20 ± 5 % | 0,04 ± 0,01 % | 0,03 ± 0,01 % |
+| 150 | 48 ± 9 % | 52 ± 9 % | 0,17 ± 0,07 % | 0,21 ± 0,11 % |
+| 300 | 53 ± 6 % | 47 ± 6 % | 0,15 ± 0,06 % | 0,14 ± 0,07 % |
+
+Los cazadores (con ataque y sin luz bastante) no pasan del 0,6 % con ninguna longitud. El 99,9 %
+o más de los organismos tiene el código de la fotosíntesis: **todos viven de la luz.**
+
+#### Los niveles: la competencia por el sitio sí existe
+
+| Letras | Fotosíntesis | Reproducción | Defensa | Ataque | Movilidad | Sin efecto | Suma de las cinco útiles |
+|---|---|---|---|---|---|---|---|
+| 34 | 10,2 ± 0,4 | 3,5 ± 1,6 | 1,1 ± 0,4 | 0,25 ± 0,08 | 0,02 ± 0,01 | 0,01 ± 0,01 | 15,1 ± 2,1 |
+| 51 | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 | 0,01 ± 0,01 | 0,01 ± 0,01 | 22,9 ± 1,0 |
+| 68 | 11,2 ± 0,5 | 5,4 ± 0,8 | 7,0 ± 1,2 | 3,1 ± 1,1 | 0,24 ± 0,16 | 0,16 ± 0,08 | 27,0 ± 1,9 |
+| 102 | 11,4 ± 0,1 | 8,3 ± 1,1 | 7,7 ± 1,3 | 1,1 ± 0,6 | 0,18 ± 0,16 | 0,10 ± 0,09 | 28,7 ± 1,5 |
+| 150 | 10,6 ± 0,4 | 8,1 ± 0,7 | 10,0 ± 1,2 | 3,4 ± 0,9 | 0,08 ± 0,02 | 0,03 ± 0,01 | 32,2 ± 1,5 |
+| 300 | 10,7 ± 0,2 | 10,0 ± 0,7 | 12,0 ± 1,0 | 3,9 ± 0,7 | 0,47 ± 0,27 | 0,08 ± 0,02 | 36,9 ± 1,8 |
+
+![Nivel medio de cada capacidad según la longitud del cromosoma](imagenes/capacidades-niveles.svg)
+
+- **La suma de los niveles crece con el sitio**, de 15 con 34 letras a 37 con 300, y no se para al
+  llegar a las 102 letras en las que ya caben todas las capacidades: que quepan no quiere decir
+  que sea igual de fácil encontrarlas. Lo más probable (no está medido) es que en un cromosoma
+  largo haya más sitios donde puede aparecer el código de una capacidad sin estropear otra.
+- **Con poco sitio se renuncia siempre a lo mismo y en el mismo orden.** La fotosíntesis no baja
+  (entre 10,2 y 11,4 con todas las longitudes). Lo primero que se pierde es la defensa (de 12,0 a
+  1,1), después la reproducción (de 10,0 a 3,5). Con 34 letras, dos semillas de seis acaban sin el
+  código de la reproducción y una, sin ninguna capacidad más que la fotosíntesis (`F----`, el 100 %
+  de la población).
+- **Reproducción:** seleccionada con todas las longitudes (entre 3,5 y 10 puntos por encima de la
+  capacidad sin efecto).
+- **Defensa:** seleccionada con todas las longitudes. Con 150 y 300 letras la tiene el 98 % o más.
+- **Ataque:** por encima de la capacidad sin efecto con todas las longitudes (de 0,23 ± 0,08 con 34
+  letras a 3,8 ± 0,7 con 300), pero casi siempre por debajo de la defensa. Lo tiene entre el 20 %
+  y el 52 % de la población.
+- **Movilidad:** no se distingue de la capacidad sin efecto (la diferencia va de 0,00 ± 0,01 a
+  0,08 ± 0,19), salvo quizá con 300 letras (0,39 ± 0,26, y la tiene el 25 ± 13 % de la población,
+  con niveles de 1 a 3: velocidades de 0,04 a 0,1, que casi no cuestan).
+
+#### La depredación
+
+| Letras | Muertes por depredación | Brotes | Semillas con más de 10 años seguidos de depredación |
+|---|---|---|---|
+| 34 | 3,0 ± 0,9 % | 2,6 ± 1,4 % | 1 (la 4, del año 7 al 18) |
+| 51 | 20 ± 14 % | 22 ± 15 % | 1 (la 1, del año 13 al 38) |
+| 68 | 25 ± 14 % | 30 ± 16 % | 1 (la 2, del año 9 al 40, el final) |
+| 102 | 1,5 ± 0,3 % | 0,2 ± 0,1 % | 0 |
+| 150 | 4,8 ± 1,7 % | 4,8 ± 2,3 % | 0 |
+| 300 | 4,2 ± 1,3 % | 3,4 ± 2,1 % | 0 |
+
+![Parte de las muertes que son por depredación según la longitud del cromosoma](imagenes/capacidades-depredacion.svg)
+
+«Años seguidos de depredación» es la racha más larga de muestras en que la depredación es al
+menos la mitad de las muertes (medida añadida después de ver los resultados, contando los 40
+años). En las otras 33 simulaciones la racha más larga dura menos de 5 años.
+
+Hay dos estados, y la misma simulación puede pasar de uno a otro:
+
+- **Paz.** El tablero está lleno (unos 2 000 organismos en 2 048 casillas) y casi nadie muere
+  comido.
+- **Todos contra todos.** Del 87 % al 97 % de las muertes son por depredación y el tablero se
+  queda, de media, entre un tercio y la mitad (de 620 a 970 organismos en las tres rachas largas).
+  No hay cazadores y presas: del 80 % al 93 % de los organismos son del mismo papel, el mixto, que
+  hace la fotosíntesis y se come a sus vecinos, que son sus parientes. Los cazadores sin luz
+  bastante son del 1 % al 2 %. De la energía que ingresa, del 12 % al 21 % viene de comerse a
+  otro; el resto, de la luz.
+
+| Racha larga | Organismos | Muertes por depredación | Energía de presas | Ataque | Defensa | Fotosíntesis | Tipo más frecuente |
+|---|---|---|---|---|---|---|---|
+| 34 letras, semilla 4 | 619 | 96 % | 20 % | 1,9 | 0,1 | 12,7 | `FA--R` |
+| 51 letras, semilla 1 | 698 | 97 % | 21 % | 4,1 | 3,5 | 13,3 | `FAD-R` |
+| 68 letras, semilla 2 | 974 | 87 % | 12 % | 6,4 | 6,5 | 10,3 | `FAD-R`, y desde el año 24 `FADMR` |
+
+![Una simulación con el cromosoma de 51 letras](imagenes/capacidades-historia-51.svg)
+
+En la semilla 1 con 51 letras ese estado dura 25 años y se acaba cuando la defensa media pasa de
+3,5 a 9: en dos años el tablero se vuelve a llenar y el ataque baja a 1. Mientras dura, la
+fotosíntesis sube hasta 13,6 de 14 (antes, con el tablero lleno, estaba entre 7,5 y 8,5): con
+medio tablero vacío y muertes continuas hay mucho recambio, que es lo que hacía mejorar el nivel
+en la primera parte (hallazgo 8.7).
+
+![Una simulación con el cromosoma de 300 letras](imagenes/capacidades-historia-300.svg)
+
+Con 300 letras (semilla 2) hay un brote al principio (el 93 % de las muertes entre los años 2 y
+4), la defensa llega a 13 antes del año 8 y desde entonces la depredación se queda entre el 2 % y
+el 4 % de las muertes: la «paz armada» del experimento 6.
+
+**Una extinción.** Con 102 letras, la semilla 2 se queda sin organismos el día 1 126, ya pasado
+el arranque (que acabó el día 282 y no vuelve a activarse). Venía de un «todos contra todos» con
+unos 620 organismos, casi todos sin defensa. Un linaje con ataque 1,2, defensa 2,6 y fotosíntesis
+de nivel 7,0, justo por debajo de lo que hace falta para cubrir gastos (7,07), se los come a todos
+en 100 días; cuando ya no queda a quién comerse, muere de hambre en otros 100. Es 1 de 36; en el
+experimento 6 no hubo ninguna en 130 ejecuciones.
+
+#### Los controles: combate al azar y sin ataque (`capacidades-azar-LN.txt`, `capacidades-sin-ataque-LN.txt`)
+
+Con el combate al azar, el atacante saca un número entre 0 y su ataque y el atacado otro entre 0
+y su defensa: un ataque menor que la defensa también gana a veces. Sin ataque (`ataqueCromosoma =
+no`) solo quedan la fotosíntesis, la movilidad y la reproducción.
+
+| Caso | Organismos | N.º efectivo de tipos | Conviven | Muertes por depredación | Fotosíntesis | Reproducción | Defensa | Ataque | Movilidad menos sin efecto |
+|---|---|---|---|---|---|---|---|---|---|
+| 51 letras | 1 770 ± 200 | 1,60 ± 0,06 | 72 ± 6 % | 20 ± 14 % | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 | 0,00 ± 0,01 |
+| 51, combate al azar | 1 320 ± 250 | 1,17 ± 0,06 | 20 ± 11 % | 87 ± 11 % | 13,2 ± 0,4 | 6,7 ± 1,0 | 5,9 ± 1,0 | 4,2 ± 1,1 | 0,45 ± 0,51 |
+| 51, sin ataque | 2 050 ± 0 | 1,01 ± 0,00 | 0 % | — | 9,7 ± 0,3 | 10,9 ± 0,5 | — | — | 0,00 ± 0,00 |
+| 150 letras | 2 040 ± 6 | 1,89 ± 0,10 | 92 ± 3 % | 4,8 ± 1,7 % | 10,6 ± 0,4 | 8,1 ± 0,7 | 10,0 ± 1,2 | 3,4 ± 0,9 | 0,05 ± 0,03 |
+| 150, combate al azar | 1 080 ± 200 | 1,40 ± 0,10 | 52 ± 14 % | 98 ± 0 % | 13,0 ± 0,6 | 5,9 ± 1,4 | 12,4 ± 1,4 | 8,9 ± 1,3 | 1,59 ± 0,41 |
+| 150, sin ataque | 2 050 ± 0 | 1,02 ± 0,00 | 0 % | — | 10,1 ± 0,3 | 10,1 ± 0,7 | — | — | −0,02 ± 0,01 |
+
+- **Sin ataque ni defensa hay un solo tipo.** Con las dos longitudes, el 98 % o más de los
+  organismos es `F-R` (fotosíntesis y reproducción, sin movilidad) en las 12 simulaciones, y en
+  ninguna muestra conviven dos tipos. Todos los tipos de la serie principal salen de tener o no
+  los códigos del ataque y de la defensa.
+- **El ataque y la defensa le quitan sitio a la reproducción.** En el cromosoma de 51 letras, la
+  reproducción llega a 10,9 ± 0,5 sin ellos y se queda en 5,4 ± 1,1 con ellos. En el de 150, 10,1
+  ± 0,7 frente a 8,1 ± 0,7.
+- **Con el combate al azar, «todos contra todos» es lo normal:** el 87 % de las muertes con 51
+  letras (5 semillas de 6) y el 98 % con 150 (las 6), con el tablero a la mitad o a dos tercios.
+  El 86 % y el 98 % de los organismos son mixtos; los cazadores sin luz bastante, el 0,6 % y el
+  0,7 %. De la energía que ingresa, el 19 % y el 21 % viene de comerse a otro.
+- **Cuando se comen entre sí hay menos tipos, no más:** 1,17 frente a 1,60 con 51 letras y 1,40
+  frente a 1,89 con 150. Casi todos llevan los códigos del ataque (87 % y 99 %) y de la defensa.
+- **La movilidad solo se selecciona así.** Con el combate al azar y 150 letras queda 1,59 ± 0,41
+  por encima de la capacidad sin efecto, y la tiene el 65 ± 15 % de la población (con niveles de
+  hasta 5: velocidad 0,18). Sin ataque, nada: −0,02 ± 0,01.
+
+#### El tablero grande (`capacidades-grande-L51.txt`)
+
+Tablero de 128 × 64 (8 192 casillas), 51 letras, 4 semillas, 20 años; cifras de los años 10 a 20.
+
+| Tablero | N.º efectivo de tipos | Conviven | Cazadores | Muertes por depredación | Fotosíntesis | Reproducción | Defensa | Ataque |
+|---|---|---|---|---|---|---|---|---|
+| 64 × 32 (años 20 a 40) | 1,60 ± 0,06 | 72 ± 6 % | 0,23 ± 0,15 % | 20 ± 14 % | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 |
+| 128 × 64 (años 10 a 20) | 1,71 ± 0,07 | 86 ± 5 % | 0,46 ± 0,40 % | 27 ± 24 % | 11,1 ± 0,8 | 4,1 ± 1,0 | 4,5 ± 0,8 | 1,9 ± 1,6 |
+
+Sale lo mismo con cuatro veces más casillas. Tres semillas acaban en paz con el tablero lleno
+(unos 8 180 organismos) y una, la 1, en «todos contra todos»: 1 815 organismos de media, el 98,6 %
+de las muertes por depredación, el 96 % mixtos y el 1,7 % cazadores, con movilidad de nivel 1,9.
+Tampoco aquí aparecen cazadores y presas como dos formas de vida.
+
+### Hallazgos de la segunda parte
+
+- **8.10. Las capacidades compiten por el sitio del cromosoma.** La suma de los niveles de las
+  cinco capacidades útiles va de 15 con 34 letras a 37 con 300. Y al quitar el ataque y la defensa
+  de un cromosoma de 51 letras, la reproducción sube de 5,4 a 10,9.
+- **8.11. Con poco sitio, todos renuncian a lo mismo.** La fotosíntesis se queda entre 10 y 11
+  con todas las longitudes; la defensa baja de 12,0 (300 letras) a 1,1 (34), y la reproducción, de
+  10,0 a 3,5.
+- **8.12. Esa competencia no da formas de vida distintas.** Con todas las longitudes, el 99,9 % de
+  los organismos vive de la luz. Los cazadores (con ataque y sin luz bastante) no pasan del 0,7 %
+  en ningún caso, tampoco con el combate al azar. Los tipos que conviven son la misma planta con
+  el código del ataque o sin él.
+- **8.13. Hay más tipos con el cromosoma largo que con el corto,** al revés de lo que pedía la
+  hipótesis: número efectivo de tipos 1,57 ± 0,07 con 34, 51 y 68 letras y 2,14 ± 0,19 con 150 y
+  300. Con sitio de sobra se acumulan códigos que apenas hacen nada.
+- **8.14. Todos los tipos salen del ataque y la defensa.** Sin ellos hay un solo tipo (`F-R`,
+  número efectivo 1,01) con 51 y con 150 letras.
+- **8.15. Se seleccionan la reproducción y la defensa; el ataque, a medias; la movilidad, solo si
+  hay depredación continua.** El ataque queda por encima de la capacidad sin efecto con todas las
+  longitudes, pero lo lleva solo entre el 20 % y el 52 % de la población, casi siempre con menos
+  nivel que la defensa de los demás. La movilidad no se distingue de la capacidad sin efecto salvo
+  con el combate al azar y 150 letras (1,59 ± 0,41 por encima).
+- **8.16. Hay dos estados: paz y todos contra todos.** En paz el tablero está lleno. En el otro,
+  un solo tipo que hace la fotosíntesis se come a sus vecinos, el tablero se queda entre un tercio
+  y dos tercios y casi todas las muertes (del 87 % al 98 %) son por depredación. Con el combate determinista
+  dura más de diez años seguidos en 3 simulaciones de 36, todas con 34 a 68 letras; con el
+  combate al azar es lo normal (11 de 12). En el tablero grande pasa igual (1 semilla de 4).
+- **8.17. Cuando se comen entre sí hay menos tipos y mejor fotosíntesis.** Con el combate al azar,
+  el número efectivo de tipos baja de 1,60 a 1,17 (51 letras) y de 1,89 a 1,40 (150), y la
+  fotosíntesis sube de 11 a 13.
+- **8.18. Puede extinguirse.** En 1 de las 52 simulaciones con ataque (102 letras, semilla 2), un
+  linaje con ataque y fotosíntesis justo por debajo de lo que hace falta para vivir se come a
+  toda la población y muere de hambre el día 1 126. En el experimento 6 no hubo ninguna extinción
+  en 130 ejecuciones.
+
+**Las predicciones.** La paz armada con el cromosoma largo: sí (defensa 12 con 300 letras), aunque
+el ataque no queda «sin seleccionar» del todo. Brotes repetidos con el cromosoma corto: a medias;
+hay más depredación con 51 y 68 letras, pero por dos semillas con rachas de décadas, y con 34 casi
+no hay. La movilidad no se selecciona: sí. La reproducción sí: sí.
+
+**La respuesta a la pregunta del encargo.** Las capacidades compiten por el sitio (8.10), pero en
+este mundo esa competencia no da biodiversidad (8.12, 8.13): todas las casillas son iguales, así
+que hay una sola manera buena de repartir el cromosoma y todos acaban en ella. Lo que el encargo
+deja para más adelante (sustancias tóxicas y nutrientes repartidos de forma desigual) es lo que
+haría que cada sitio premiara un reparto distinto. Es el siguiente paso natural.
+
+### Notas y límites de la segunda parte
+
+- **El «tipo» cuenta códigos, no maneras de vivir.** Por eso el criterio de biodiversidad fijado
+  de antemano se cumple con casi todas las longitudes sin que haya formas de vida distintas. La
+  medida que sí las distingue es la de los papeles (planta, mixto, cazador) y la energía que viene
+  de las presas.
+- **No se sabe qué mantiene juntos a los que llevan el ataque y a los que no.** No es solo deriva:
+  el código del ataque lo lleva del 20 % al 52 % de la población, y el de la capacidad sin efecto,
+  del 1 % al 12 %. Lo más probable es que quien ataca viva en parte de los que pierden la defensa
+  por mutación (del 1,5 % al 5 % de las muertes en paz son por depredación). No está medido.
+- **La depredación tiene mucha varianza.** Las medias de 51 y 68 letras (20 % y 25 % de las
+  muertes) salen de una semilla cada una con décadas de «todos contra todos»; en las otras cinco
+  va del 1 % al 31 %. Con seis semillas no se puede decir con qué frecuencia pasa.
+- **Las rachas de depredación** se midieron después de ver los resultados. Lo demás estaba fijado.
+- **Un solo valor de casi todo:** mortalidad de 3,5 · 10⁻⁵, intentos de ataque 0,05 por ciclo,
+  aprovechamiento de la presa 0,5, velocidad máxima 0,5, probabilidad de criar sin el código 0,002,
+  luz 4 y una sola tabla del código.
+- **No se ha medido cuánto se solapan las capacidades** (letras que sirven a dos a la vez) en los
+  cromosomas cortos.
+- **Las capacidades no cuestan energía.** Con un coste por tenerlas, además del sitio, la
+  renuncia podría ser otra.
+- Tests: `tests/cromosoma-capacidades.test.js` (24).
+
+### Opción: umbral de parentesco
+
+Pedida por Juan Luis el 2026-12-26, para que los cazadores no se coman a su propia familia.
+**Apagada por defecto**; apagada, no se gasta azar y todo da lo mismo que antes, número a número.
+
+- **Se enciende** con `parentesco = si`, y solo cuenta con `ataqueCromosoma = si`. Es la regla del
+  [experimento 6](../06-ataque-fotosintesis-defensa/EXPERIMENTO.md): cada organismo lleva una
+  cadena de 32 bits, a cada cría le cambia uno, y nadie ataca a otro cuya cadena difiera de la
+  suya en menos bits que su umbral (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre
+  extraños). Con umbral 0 se ataca a todos; con más de 32, a nadie.
+- **La cadena y el umbral no se leen del cromosoma** ni ocupan sitio en él: se heredan aparte. El
+  umbral muta con `sigmaUmbralParentesco`. Para tener un umbral igual para todos y fijo, esa σ a 0
+  y el mínimo y el máximo al empezar iguales.
+- **Los clones del arranque** llevan la cadena de su original con un bit cambiado, como una cría, y
+  su mismo umbral, sin mutar, como los demás genes del clon.
+- **En la app:** grupo «Ataque, fotosíntesis y defensa», «Gen de parentesco». Hay que reiniciar. La
+  pestaña «Capacidades» enseña entonces el umbral medio y los encuentros en que se perdona, y el
+  mapa se puede colorear por el umbral. `herramientas/cromosoma-capacidades.mjs` añade una línea
+  con las dos cosas.
+- **Al arrancar casi siempre queda un solo fundador**, así que el umbral de toda la población sale
+  del de ese organismo: con el rango de 0 a 33, puede tocar uno tan alto que casi nadie ataque a
+  nadie durante mucho tiempo.
+- Tests: `tests/cromosoma-parentesco.test.js` (8).
+
+#### Corridas del umbral de parentesco
+
+Pregunta: con el umbral, ¿hay más depredación y más biodiversidad que sin él?
+
+Dos configuraciones de Juan Luis del 2026-12-26, en un tablero de 64 × 32 (la suya es de
+264 × 132): cromosoma de 75 letras, mutación de 0,005 por letra y arranque de 125, con
+
+- **luz 4 y mortalidad 3,5 · 10⁻⁵** (la primera), o
+- **luz 8 y mortalidad 0,00235** (la segunda).
+
+En cada una, tres casos: **sin** umbral; umbral **fijo** de 5 para todos; y umbral **heredable**, de
+2 a 8 al empezar y con σ 0,5. Seis semillas, 20 años.
+
+```
+P=experimentos/08-cromosoma-circular/capacidades/parametros.json
+R=experimentos/08-cromosoma-circular/resultados
+COMUN="--parametros $P --hilos 3 --semillas 1,2,3,4,5,6 --anios 20"
+L4="longitudCromosoma=75 mutacionLetra=0.005 ganancia=4 mortalidad=3.5e-5"
+L8="longitudCromosoma=75 mutacionLetra=0.005 ganancia=8 mortalidad=0.00235"
+FIJO="parentesco=si umbralParentescoInicialMin=5 umbralParentescoInicialMax=5 sigmaUmbralParentesco=0"
+HERED="parentesco=si umbralParentescoInicialMin=2 umbralParentescoInicialMax=8"
+node herramientas/cromosoma-capacidades.mjs $COMUN --salida $R/parentesco-l8-sin.csv $L8 > $R/parentesco-l8-sin.txt
+```
+
+y lo mismo con `$L8 $FIJO`, `$L8 $HERED`, `$L4`, `$L4 $FIJO` y `$L4 $HERED` (en `bash`, no en `zsh`).
+
+**Fijado antes de mirar los resultados.** Se comparan las medias de los años 10 a 20 de cada semilla.
+Depredación: parte de las muertes que son por depredación, parte de la energía que viene de presas y
+parte de cazadores. Biodiversidad: número efectivo de tipos y distancia genética media. Se dirá que el
+umbral aumenta algo si la diferencia de medias con el caso sin umbral pasa del doble de su error
+típico; entre una y dos veces, que apunta a ello; por debajo, que no se ve diferencia. Son 20
+comparaciones: alguna puede pasar del doble por azar, así que cuenta más lo que salga igual en las dos
+configuraciones o en los dos tipos de umbral.
+
+**Resultado (sin revisar por Juan Luis).** El umbral no aumenta de forma general ni la depredación ni
+la biodiversidad. Medias de las seis semillas ± error típico, y entre corchetes la diferencia con «sin»
+dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| **Luz 8** · muertes por depredación | 4,2 ± 0,3 % | 5,5 ± 0,4 % [+2,8] | 10,1 ± 5,5 % [+1,1] |
+| energía de presas | 1,08 ± 0,07 % | 1,40 ± 0,06 % [+3,5] | 2,8 ± 1,6 % [+1,1] |
+| cazadores | 0,56 ± 0,02 % | 0,55 ± 0,05 % [−0,1] | 0,65 ± 0,09 % [+1,0] |
+| n.º efectivo de tipos | 2,33 ± 0,05 | 2,46 ± 0,07 [+1,6] | 2,26 ± 0,04 [−1,0] |
+| distancia genética | 25,9 ± 1,7 % | 25,4 ± 1,4 % [−0,2] | 24,6 ± 1,7 % [−0,6] |
+| **Luz 4** · muertes por depredación | 12,3 ± 8,3 % | 21 ± 15 % [+0,5] | 7,3 ± 1,7 % [−0,6] |
+| energía de presas | 0,8 ± 0,7 % | 2,8 ± 2,7 % [+0,7] | 0,3 ± 0,1 % [−0,7] |
+| cazadores | 0,50 ± 0,28 % | 0,47 ± 0,31 % [−0,1] | 0,37 ± 0,12 % [−0,4] |
+| n.º efectivo de tipos | 2,04 ± 0,04 | 1,77 ± 0,09 [−2,7] | 1,86 ± 0,08 [−2,0] |
+| distancia genética | 26,5 ± 1,7 % | 24,0 ± 0,9 % [−1,4] | 25,3 ± 1,4 % [−0,6] |
+
+- **Depredación:** solo aumenta, según el criterio, con luz 8 y umbral fijo, y poco: del 4,2 % al 5,5 %
+  de las muertes. No se repite con luz 4. Lo que apunta el heredable con luz 8 se debe a una sola
+  semilla (la 5, con el 38 %); las otras cinco están entre el 3 y el 5,5 %, como sin umbral.
+- **Biodiversidad:** no aumenta en ningún caso. Con luz 4 hay menos tipos efectivos: baja con el umbral
+  fijo y apunta a bajar con el heredable (1,99 veces). Con luz 8 y umbral fijo apunta a subir.
+- **Las etapas de mucha depredación dependen de la semilla.** Con más del 35 % de las muertes hay una
+  semilla de seis en tres casos: luz 4 sin umbral (la 2, 54 %), luz 4 con umbral fijo (la 6, 96 %) y luz 8
+  heredable (la 5, 38 %). Aparecen con umbral y sin él; seis semillas no bastan para saber si el umbral
+  cambia su frecuencia.
+- **El umbral sí actúa:** descarta por parentesco entre el 27 y el 36 % de los encuentros
+  de un organismo con ataque con un vecino (muchos de los demás tampoco acaban en caza, por la defensa). El heredable, que empieza
+  entre 2 y 8, queda de media en 6,2 ± 0,3 con luz 8 y en 4,9 ± 0,5 con luz 4.
+- **Límites:** seis semillas, 20 años y un tablero 17 veces menor que el de Juan Luis (264 × 132). En el
+  suyo caben más grupos a la vez y las etapas de depredación podrían ser más frecuentes o durar más. Cuánto
+  duran las poblaciones pequeñas de cazadores, que era la pregunta de partida, se mide aparte (abajo).
+
+#### Cuánto duran las poblaciones de cazadores
+
+Pregunta: con el umbral, ¿duran más las pequeñas poblaciones de cazadores que surgen y se extinguen?
+
+Con la primera configuración de Juan Luis (luz 4, mortalidad 3,5 · 10⁻⁵), en su tablero de 264 × 132.
+Se simula con el gen de parentesco puesto pero sin efecto (umbral 0) hasta el primer día con 100
+cazadores vivos. De ese mismo estado salen tres copias que solo difieren en el umbral: **sin** (0),
+**fijo** (5 para todos) y **heredable** (uno al azar entre 2 y 8 para cada organismo, con σ 0,5).
+
+Un linaje empieza con un cazador (con ataque y con una fotosíntesis que no le cubre gastos) cuyo
+progenitor no lo era, y lo forman él y sus descendientes mientras sigan siendo cazadores. Se cuentan los
+que nacen en los 100 días siguientes a la separación, y a cada uno se le sigue 60 días: todos tienen el
+mismo tiempo para durar. Nueve semillas (1 a 9).
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-parametros.json \
+  --semilla 1 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-1.json
+```
+
+**Fijado antes de mirar los resultados.** Por semilla: (1) parte de los linajes que duran 30 días o más;
+(2) duración media de los que llegan a 10 cazadores a la vez; (3) media de cazadores vivos. Se compara
+cada copia con la de «sin» de su misma semilla. Mismo criterio que arriba: «aumenta» si la diferencia
+media pasa del doble de su error típico, «apunta» entre una y dos veces, «no se ve diferencia» por
+debajo. Son seis comparaciones. De qué mueren (hambre, comidos, azar) y cuántos linajes llegan a 10
+cazadores se dan para entender el resultado, no para decidirlo.
+
+**Resultado (sin revisar por Juan Luis).** No duran más: duran algo menos. La semilla 7 no llegó a 100
+cazadores en 1500 días (el tope de la herramienta) y no cuenta; quedan ocho. Medias ± error típico y,
+entre corchetes, la diferencia con «sin» por semilla dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| (1) linajes que duran 30 días o más | 3,3 ± 0,4 % | 1,1 ± 0,2 % [−6,0] | 1,6 ± 0,5 % [−4,6] |
+| (2) duración de los que llegan a 10 cazadores | 33,4 ± 1,9 días | 29,2 ± 1,4 días [−2,6] | 28,3 ± 1,2 días [−3,6] |
+| (3) cazadores vivos | 850 ± 170 | 870 ± 90 [+0,2] | 950 ± 130 [+0,9] |
+| linajes que nacen | 1670 ± 220 | 4820 ± 540 [+6,1] | 3980 ± 650 [+3,8] |
+| linajes que llegan a 10 cazadores | 41 ± 6 | 55 ± 6 [+3,1] | 58 ± 6 [+4,2] |
+| linajes que duran 30 días o más (número) | 51 ± 6 | 46 ± 6 [−1,2] | 49 ± 8 [−0,5] |
+| cazas al día, de todos | 770 ± 170 | 2220 ± 230 [+10,5] | 1670 ± 320 [+5,0] |
+
+- **La bajada de (1) se debe sobre todo a que nacen entre dos y tres veces más linajes**, casi todos muy
+  breves: el número de los que duran 30 días o más no cambia de forma clara.
+- **(2) baja entre 4 y 5 días**, en siete de las ocho semillas con cada umbral. Llegan más linajes a 10
+  cazadores, pero su mayor tamaño es el mismo (unos 20) y se acaban antes.
+- **De qué mueren** los de linajes que llegan a 10: comidos, del 30 ± 8 % al 49 ± 6 % con el umbral fijo
+  [+2,4] y al 37 ± 7 % con el heredable [+1,6]; de hambre, del 57 ± 7 % al 43 ± 5 % y al 51 ± 6 %. No se
+  ha registrado quién se los come. Con el umbral fijo no puede ser su familia cercana.
+- **Explicación posible, sin comprobar del todo:** quien ataca deja de perder a sus crías y el ataque se
+  extiende antes entre las plantas; de ellas nacen más cazadores, y también más organismos capaces de
+  comérselos. En tres semillas miradas después, las plantas con ataque eran a los 100 días el 80 % con
+  umbral fijo frente al 54 % sin él (semilla 3) y el 74 % frente al 53 % (semilla 8), pero en la 6 fue al
+  revés (73 % frente a 82 %).
+- **Límites:** una sola configuración (la de luz 8, abajo), y solo la época en que empieza a haber cazadores (100 días
+  desde que hay 100 vivos), no los años posteriores. A los que siguen vivos a los 60 días se les cuentan
+  60. El umbral se pone de golpe en un mundo que ha evolucionado sin él.
+
+#### Lo mismo con luz 8
+
+Con la segunda configuración (luz 8, mortalidad 0,00235), las mismas nueve semillas y hasta 3000 días
+para llegar a 100 cazadores. Dos semillas de prueba, que no cuentan: la 101 no llega en 3000 días, y en
+la 102 nacen unos 27 000 linajes en 100 días, pero ninguno llega a 10 cazadores ni dura 30 días. Las
+medidas (1) y (2) no sirven aquí, y se cambian por otras **antes de lanzar las nueve semillas**:
+
+(1') duración media de todos los linajes; (2') parte de los linajes que llegan a 3 cazadores a la vez;
+(3) media de cazadores vivos. Mismo criterio y otras seis comparaciones. Se dirá también cuántos llegan
+a 10 cazadores y cuántos duran 30 días. Las semillas que no lleguen a 100 cazadores se sustituyen por las
+siguientes (10, 11…) hasta tener ocho válidas, como con luz 4 (añadido con las corridas en marcha, al ver
+que la 3 se extinguió antes de tener cazadores, y sin haber visto ningún resultado).
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-parametros.json \
+  --semilla 1 --tope 3000 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-1.json
+```
+
+**Resultado (sin revisar por Juan Luis).** Tampoco duran más; y aquí casi no hay poblaciones de cazadores,
+con umbral ni sin él. Las semillas 3 y 6 no llegaron a 100 cazadores; con la 10 quedan ocho. Medias ±
+error típico y, entre corchetes, la diferencia con «sin» por semilla dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| (1') duración media de un linaje, en días | 0,497 ± 0,005 | 0,494 ± 0,007 [−0,8] | 0,495 ± 0,005 [−0,8] |
+| (2') linajes que llegan a 3 cazadores | 0,44 ± 0,12 % | 0,29 ± 0,03 % [−1,6] | 0,29 ± 0,04 % [−1,7] |
+| (3) cazadores vivos | 140 ± 6 | 163 ± 6 [+8,9] | 163 ± 7 [+6,4] |
+| linajes que nacen | 26 300 ± 1400 | 31 000 ± 1400 [+14,7] | 31 200 ± 1600 [+5,9] |
+| muertes de esos cazadores: al azar | 54 ± 1 % | 50 ± 1 % [−8,1] | 51 ± 1 % [−6,7] |
+| de hambre | 34 ± 1 % | 30 ± 1 % [−5,2] | 31 ± 1 % [−3,6] |
+| comidos | 12 ± 1 % | 21 ± 1 % [+7,5] | 17 ± 1 % [+6,2] |
+| cazas al día, de todos | 3300 ± 310 | 5950 ± 330 [+10,0] | 5110 ± 470 [+7,4] |
+
+- **No se ve diferencia en la duración.** Que lleguen a 3 cazadores apunta a bajar, no a subir.
+- **Hay un 16 % más de cazadores vivos**, en las ocho semillas y con los dos umbrales, porque nacen más
+  de progenitores que no lo son (un 18-19 % más de linajes), no porque sus linajes duren más.
+- **Casi ningún linaje crece.** De unos 700 000 linajes seguidos entre las tres copias, uno llegó a 10
+  cazadores y ninguno duró 30 días; el más largo de cada copia dura entre 7 y 9 días de media.
+- **Por qué, probablemente:** la mitad de estos cazadores muere al azar. Con seis casillas vecinas
+  ocupadas, esa muerte llega de media a los 0,7 días (48 días con la mortalidad de la otra
+  configuración). No se ha comprobado cambiando solo la mortalidad.
+- **Es probable que la mayoría de las cazas las hagan plantas con ataque:** serían más de 20 al día por
+  cazador si fueran todas suyas. No se ha registrado quién caza.
+- **Límites:** los mismos que con luz 4. Los datos de cada linaje no se guardan en el repositorio (unos
+  40 MB); se regeneran con la orden de arriba, y el resumen está en `resultados/duracion-cazadores-l8.txt`.
+
+
+### Opción: varios tipos de ataque
+
+Pedida por Juan Luis el 2026-12-26: poder poner varios tipos de ataque, cada uno con su defensa. Es
+la idea «n armas y n escudos» de [IDEAS.md](../IDEAS.md#armas-y-escudos). **Por defecto hay un solo
+tipo**, y entonces todo da lo mismo que antes, número a número.
+
+- **Se enciende** con `tiposAtaqueCromosoma` (de 1 a 4; 1 por defecto), y solo cuenta con
+  `ataqueCromosoma = si`. Cada tipo añade dos capacidades al cromosoma, un ataque y su defensa, cada
+  una con su secuencia de 17 letras y su nivel de 0 a 14.
+- **Una defensa solo sirve contra el ataque de su tipo.** El ataque 2 se compara con la defensa 2 de
+  la presa, tenga la que tenga de las demás. Lo demás del combate no cambia: gana el nivel
+  estrictamente mayor, o el sorteo si `combate = azar`, y el parentesco perdona igual.
+- **Con qué ataque ataca quien tiene varios** lo dice `usoAtaques`: con `azar` (por defecto), con uno
+  de los que tiene, todos con la misma probabilidad; con `mejor`, con el que más ventaja le da contra
+  esa presa (su nivel menos el de la defensa de ese tipo; si empatan, el de número más bajo). Con
+  `mejor`, a la presa le basta que le falte una defensa para estar en peligro. Quien tiene un solo
+  ataque usa siempre ese.
+- **No cuesta energía** tener un ataque o una defensa, como las demás capacidades. Con cuatro tipos
+  hacen falta 68 letras solo para las cuatro defensas enteras: para que quepa todo, hay que alargar
+  el cromosoma.
+
+| Tipo | Ataque | Defensa |
+|---|---|---|
+| 1 | `0214 0020011131230` | `4210 1100103200123` |
+| 2 | `4120 1031100020123` | `1402 2312010030110` |
+| 3 | `2401 3010031010221` | `4201 1023110201300` |
+| 4 | `1420 3121020113000` | `0421 1300122103010` |
+
+- **Las secuencias** son, como las otras, las letras de la fotosíntesis en otro orden, así que todas
+  son igual de probables por azar. Eso vale con `semillaCodigo = 0`: con otra tabla, las de los tipos
+  2 a 4 casi siempre se tienen que sortear con otras letras, y unos tipos son más fáciles de
+  encontrar por azar que otros.
+- **En la app:** grupo «Cromosoma circular», «Tipos de ataque, cada uno con su defensa» (hay que
+  reiniciar). El mapa se puede colorear por el ataque o por la defensa de más nivel de cada
+  organismo; en el color RGB, el rojo y el azul son el tipo en que tiene más nivel. La pestaña
+  «Capacidades» dibuja la media de cada tipo, y al pulsar en un organismo salen todos sus niveles.
+- **Para medir:** `herramientas/cromosoma-capacidades.mjs` añade cuántos ataques y cuántas defensas
+  lleva cada organismo, y qué parte de las peleas y de los comidos es de cada tipo.
+- **Sin corridas todavía.** Solo se ha comprobado que funciona (dos semillas, 3 años, 150 letras, tres
+  tipos): no hay resultados sobre si con más tipos hay más biodiversidad.
+- Tests: `tests/cromosoma-tipos-ataque.test.js` (18).
+
+| Decisión | Quién | Por qué |
+|---|---|---|
+| Varios tipos de ataque, cada uno con su defensa | Juan Luis, 2026-12-26 | Es el encargo |
+| Hasta cuatro tipos | Claude, revisable | Con las letras de la nota hay 24 códigos posibles, y con cuatro tipos ya se usan 16 |
+| Solo se ataca con los ataques que se tienen | Claude, revisable | En el experimento 6 el tipo se sortea aunque no se tenga ese ataque; aquí, el que se especializara en uno perdería casi todos los intentos |
+| Al azar entre los que tiene, por defecto | Claude, revisable | Es lo más parecido al experimento 6. La otra regla queda como opción |
+
+## Tercera parte: un biotopo que no es igual en todas partes
+
+**Características:** 1, biodiversidad, y 3, el medio físico ([FILOSOFIA.md](../../FILOSOFIA.md)).
+
+**Estado (2026-12-26): hechos los tóxicos; los nutrientes, solo en pilotos.** Con las sustancias
+apagadas, que es como están por defecto, la primera y la segunda parte dan lo mismo número a número.
+Los hallazgos (8.19 a 8.25) están sin revisar por Juan Luis.
+
+Encargo de Juan Luis del 2026-12-25, en el mismo mensaje que la segunda parte:
+
+> Más adelante, añadiremos la capacidad de sobrevivir a sustancias tóxicas, que estarán
+> distribuidas no uniformemente por el biotopo, capacidad de absorber cada nutriente del medio, etc.
+
+La segunda parte acabó en que la competencia por el sitio del cromosoma existe, pero no da formas
+de vida distintas, porque todas las casillas son iguales y hay una sola manera buena de repartir
+el cromosoma (hallazgos 8.12 y 8.13). Aquí cada parte del tablero premia un reparto distinto.
+
+### Preguntas
+
+1. Si cada parte del tablero pide una capacidad distinta, **¿salen formas de vida distintas, cada
+   una en su sitio?**
+2. **¿Depende de que falte sitio en el cromosoma?** Es la hipótesis de Juan Luis, ahora con un
+   mundo en el que puede cumplirse: con un cromosoma corto no caben todas las resistencias a la
+   vez y tendría que haber especialistas de cada zona; con uno largo cabe todo y bastaría un
+   generalista.
+3. ¿Qué parte de lo que salga se debe a que el tablero no es igual en todas partes, y qué parte a
+   que hay más capacidades? Lo dice el control con las mismas sustancias repartidas por igual.
+
+### En qué cambia el modelo
+
+Todo lo de la primera y la segunda parte sigue igual. Lo nuevo son hasta dos tóxicos y dos
+nutrientes, que se encienden con `toxicos` y `nutrientes` (0, 1 o 2; por defecto 0). Resistir
+cada tóxico y absorber cada nutriente es una capacidad más del cromosoma, con su secuencia de 17
+letras y su nivel de 0 a 14.
+
+| Sustancia | Dónde está | Capacidad | Código | Nivel |
+|---|---|---|---|---|
+| Tóxico 1 | mitad este (columnas de la mitad en adelante) | resistencia 1 | `1042` | `0320030101121` |
+| Tóxico 2 | mitad sur (filas de la mitad en adelante) | resistencia 2 | `0412` | `1001200230113` |
+| Nutriente 1 | mitad oeste | absorción 1 | `4021` | `0230123010110` |
+| Nutriente 2 | mitad norte | absorción 2 | `2014` | `2331111200000` |
+
+- **Las zonas.** Con dos sustancias de una clase el tablero queda en cuatro cuartos. Con los dos
+  tóxicos: noroeste sin ninguno, noreste con el 1, suroeste con el 2 y sureste con los dos. Con
+  los dos nutrientes: noroeste con los dos, noreste con el 2, suroeste con el 1 y sureste sin
+  ninguno. El tablero es un cilindro: en el sentido este-oeste cada zona toca a su vecina por
+  los dos lados.
+- **Tóxico.** En cada ciclo, quien está en una casilla con un tóxico pierde
+  `costeToxico · (1 − nivel/14)`: todo sin el código de la resistencia y nada con las 17 letras.
+  Con los dos tóxicos se suman las dos pérdidas.
+- **Nutriente.** En cada ciclo, quien está en una casilla con un nutriente gana
+  `gananciaNutriente · nivel/14`: nada sin el código de la absorción. Se suma a la energía de la
+  luz y tiene el mismo tope (la capacidad de la reserva).
+- **Ninguna capacidad cuesta energía por tenerla**, como en la segunda parte: el coste es el sitio.
+- **Reparto de control** (`repartoSustancias` = `uniforme`): todas las casillas tienen la mitad
+  de cada tóxico y de cada nutriente. En el tablero entero hay lo mismo, pero ningún sitio es
+  distinto de otro.
+- **Las cuentas con luz 4** (que da `2 · nivel/14` por ciclo, con un gasto de seguir vivo de
+  1,01): sin tóxicos hace falta un nivel de fotosíntesis de más de 7,07. Con un tóxico de coste
+  `c`, hace falta `2 · f + c · r > 14,14 + 14 · c`, donde `f` es el nivel de fotosíntesis y `r` el
+  de la resistencia.
+
+**Las secuencias nuevas.** Son, como las de la segunda parte, las letras de la fotosíntesis en
+otro orden, para que por azar sean igual de probables. La regla de la primera parte (que ningún
+código aparezca dentro de otra secuencia ni al derecho ni al revés) no deja sitio para tantas:
+con las letras del código salen 24 códigos, y cada capacidad gasta el suyo y su inverso. Las
+cuatro secuencias nuevas cumplen la regla solo al derecho, que es como lee el motor. Las seis
+anteriores no cambian. (Con `semillaCodigo` de 3 en adelante, algunas secuencias de las
+capacidades añadidas caen en el sorteo letra a letra y dejan de tener las mismas letras: ya
+pasaba en la segunda parte. Todas las corridas usan la tabla 0.)
+
+**Parámetros nuevos**
+
+| Parámetro | Por defecto | Qué es |
+|---|---|---|
+| `toxicos` | 0 | número de tóxicos (0, 1 o 2) |
+| `costeToxico` | 1 | energía que se pierde por ciclo en una casilla con un tóxico, sin resistencia |
+| `nutrientes` | 0 | número de nutrientes (0, 1 o 2) |
+| `gananciaNutriente` | 1 | energía que se gana por ciclo en una casilla con un nutriente, con el nivel 14 |
+| `repartoSustancias` | `zonas` | `uniforme`: la mitad de cada sustancia en todas las casillas (control) |
+
+**Contabilidad:** lo que quitan los tóxicos va dentro del gasto fijo y además aparte
+(`gastoToxicos`); lo que dan los nutrientes, dentro del ingreso y además aparte
+(`ingresoNutrientes`).
+
+**En la app:** la ficha del organismo da sus niveles de resistencia y de absorción, y las casillas
+vacías se tiñen según sus sustancias (malva y naranja los tóxicos, rojizo donde están los dos;
+verde y azul los nutrientes), con su leyenda debajo. El color «Resistencia a los tóxicos» pinta cada
+organismo según las resistencias que tiene. Entrada propia en el selector: «8 · Tercera parte: tóxicos
+en medio tablero», que carga `sustancias/parametros.json` (75 letras, semilla 3).
+
+**Decisiones**
+
+| Decisión | Quién | Por qué |
+|---|---|---|
+| Tóxicos y nutrientes repartidos de forma desigual, con una capacidad para cada uno | Juan Luis, 2026-12-25 | Es el experimento |
+| Reparto por mitades cruzadas, fijo | Claude, revisable | Lo más simple que da zonas con ninguna, una y dos sustancias, y del mismo tamaño |
+| Pérdida y ganancia en línea recta con el nivel | Claude, revisable | Como la fotosíntesis |
+| El nutriente se suma a la luz y tiene su mismo tope | Claude, revisable | Una sola reserva de energía, sin regla nueva |
+| Las secuencias nuevas, con la regla solo al derecho | Claude, revisable | No caben más con la regla entera (ver arriba) |
+| 100 años, 75 letras de base y mutación de 0,005 por letra | Juan Luis, 2026-12-26 | Dar tiempo y ocasiones a que aparezcan los códigos, sin tocar las reglas |
+| `costeToxico` = 1 | Claude, revisable | Con menos, las zonas con un tóxico se pueblan sin resistencia (pilotos) |
+| Un control con las sustancias repartidas por igual | Claude, a propuesta de otra sesión | Separa el efecto de que el tablero sea desigual del de tener más capacidades |
+
+### Pilotos
+
+Antes de fijar nada se hicieron pilotos de 20 años con las semillas 101, 102 y 103 (distintas de
+las de las series), en el tablero de 64 × 32 y con la base de la segunda parte. Sus informes
+están en `resultados/pilotos-sustancias/`.
+
+Medias de los años 10 a 20 (± error típico de las tres semillas). «Ocupación»: organismos por
+casilla en el cuarto sin tóxico, en los dos cuartos con un tóxico y en el cuarto con los dos.
+
+| Piloto | Organismos | Ocupación: sin tóxico / T1 / T2 / T1+T2 | Fotosíntesis | Resistencia 1 | Resistencia 2 |
+|---|---|---|---|---|---|
+| 51 letras, coste 1 | 346 ± 39 | 66 % / 0,5 % / 0,6 % / 0,02 % | 8,6 ± 0,3 | 0,000 | 0,005 |
+| 51 letras, coste 0,75 | 1 390 ± 110 | 92 % / 88 % / 88 % / 1,7 % | 12,7 ± 0,1 | 0,19 ± 0,10 | 0,07 ± 0,04 |
+| 51 letras, coste 0,5 | 1 330 ± 95 | 92 % / 83 % / 81 % / 3,9 % | 11,3 ± 0,6 | 0,004 | 0,001 |
+| 150 letras, coste 1 | 791 ± 190 | 94 % / 35 % / 25 % / 0,5 % | 11,4 ± 0,8 | 1,02 ± 0,97 | 0,49 ± 0,49 |
+| 150 letras, coste 0,75 | 1 000 ± 290 | 93 % / 51 % / 52 % / 0,7 % | 11,0 ± 1,1 | 0,03 ± 0,01 | 0,007 |
+| 150 letras, coste 0,5 | 1 500 ± 75 | 99 % / 91 % / 94 % / 8,3 % | 11,8 ± 0,1 | 0,014 | 0,004 |
+
+| Piloto | Organismos | Fotosíntesis | Absorción 1 | Absorción 2 | Energía que viene de los nutrientes |
+|---|---|---|---|---|---|
+| 51 letras, ganancia 1 | 1 880 ± 73 | 11,1 ± 1,0 | 1,06 ± 0,98 | 0,001 | 2,5 ± 2,3 % |
+| 51 letras, ganancia 2 | 1 970 ± 63 | 8,9 ± 1,4 | 0,26 ± 0,23 | 0,51 ± 0,51 | 7,9 ± 7,7 % |
+| 150 letras, ganancia 1 | 2 040 ± 2 | 10,8 ± 0,1 | 0,05 ± 0,04 | 0,012 | 0,1 % |
+| 150 letras, ganancia 2 | 2 020 ± 22 | 9,5 ± 0,8 | 0,29 ± 0,27 | 0,007 | 1,6 ± 1,4 % |
+
+Lo que dicen:
+
+- **Con coste menor que 1, las zonas con un tóxico se pueblan sin resistencia**, subiendo la
+  fotosíntesis (de 10-11 a 12-13). Es lo que dice la cuenta: con coste 0,5 basta un nivel de
+  10,6, y con 0,75, de 12,3. La resistencia casi no aparece en 20 años.
+- **Con coste 1 la resistencia hace falta** (ni con el nivel 14 de fotosíntesis se cubre), y
+  entonces las zonas con tóxico tardan: con 51 letras no las puebla nadie en 20 años; con 150,
+  en dos de las tres semillas, y ahí sí con resistencia (en una, el 92 % lleva la resistencia 1;
+  en otra conviven los que no llevan ninguna, 40 %, los que llevan la 2, 40 %, y los que llevan
+  las dos, 16 %).
+- **El cuarto con los dos tóxicos queda casi vacío en todos** (menos del 9 %).
+- **Los nutrientes se usan poco**: como mucho el 8 % de la energía. Solo en una semilla (51
+  letras, ganancia 2) hay dos clases de absorción repartidas por el tablero.
+- **Lo que frena es encontrar el código nuevo, no el sitio.** Los códigos de las capacidades
+  nuevas llevan la letra 4, que sale el 1 % de las veces. Es lo que ya pasaba con la defensa y la
+  reproducción en la segunda parte, pero aquí hay más códigos que encontrar. Y encontrarlos es
+  más fácil con el cromosoma largo, lo que se mezcla con lo que se quiere medir.
+
+### Lo que se decidió tras los pilotos
+
+Con las reglas y los tiempos de los pilotos, lo que se mide es sobre todo **cuánto se tarda en
+encontrar cada código**, que depende de la longitud por una razón distinta de la del sitio. Claude
+propuso cuatro salidas: empezar con las capacidades ya puestas en los organismos del arranque (la que
+recomendaba), inmigración, correr más tiempo o más mutación. **Juan Luis decidió el 2026-12-26 no
+tocar las reglas** y dar más ocasiones de encontrar los códigos:
+
+- **100 años** en vez de 40;
+- **75 letras** como longitud de base, en vez de 51 (caben 4,4 capacidades enteras);
+- **mutación de 0,005** por letra, en vez de 0,002.
+
+El coste del tóxico se queda en 1, que es el único de los probados con el que la resistencia hace
+falta. El arranque sigue siendo al azar.
+
+### Medidas, fijadas antes de las corridas
+
+Las de la segunda parte, y además, por zonas (los cuatro cuartos del tablero):
+
+- **Ocupación** de cada zona (organismos por casilla) y **nivel medio** de cada capacidad en ella.
+- **Nicho** de un organismo: las zonas en las que ganaría energía sin cazar (luz más nutrientes,
+  menos el gasto de seguir vivo y menos los tóxicos). Se escribe con las siglas de las zonas:
+  `NO+NE` puede vivir en el noroeste y en el noreste. No se fijan grupos de antemano: salen de
+  esa cuenta, organismo a organismo.
+- **Número efectivo de nichos** (`1 / Σ fracción²`) y **nichos que conviven** (parte de las
+  muestras con dos nichos o más de al menos el 10 % de la población cada uno).
+- **En su nicho:** organismos cuya zona es una de las de su nicho. **Zonas por nicho:** en
+  cuántas zonas, de media, podría vivir un organismo (de 0 a 4).
+- **Clase:** qué capacidades de sustancias tiene un organismo (nivel mayor que 0). Con ella,
+  *ajustados* (justo las de las sustancias de su casilla), *les falta*, *les sobra* y
+  *generalistas* (las tienen todas). Es la medida por códigos; la de los nichos es la que cuenta.
+- **Distancia genética entre zonas y dentro de una zona**, y su cociente. En el control dice
+  cuánta diferencia sale solo de que las crías nacen al lado de sus padres.
+
+**Qué se considerará biodiversidad:** que en la segunda mitad convivan dos nichos o más (al menos
+el 10 % cada uno) en más de la mitad de las muestras, en 4 semillas de 6 o más, **y** que esos
+nichos no sean uno parte del otro en todos los casos (un organismo que puede vivir en todas
+partes y otro que solo puede en una son el mismo generalista con más o menos nivel, no dos
+maneras de vivir). **Qué apoyaría la hipótesis:** que el número efectivo de nichos y la
+convivencia sean mayores con los cromosomas cortos (34, 51 y 68 letras) que con los largos (150
+y 300), y las zonas por nicho, menores, con diferencias mayores que el error típico; y que en el
+control uniforme no pase.
+
+**Qué se espera** (predicciones de Claude, escritas antes de las corridas):
+
+- Con el cromosoma corto (34 y 51 letras), si los códigos están disponibles: un especialista en
+  cada zona con tóxico (fotosíntesis y su resistencia) y el cuarto con los dos tóxicos vacío o
+  casi, porque no caben tres capacidades enteras con buen nivel.
+- Con el cromosoma largo (150 y 300): un generalista con las dos resistencias en todo el tablero.
+- En el control uniforme: un solo nicho con cualquier longitud.
+- Con las reglas tal como están y 40 años: las zonas con tóxico, más pobladas cuanto más largo el
+  cromosoma, que es lo contrario de la hipótesis y por otra razón (lo que se tarda en encontrar
+  cada código).
+
+Predicciones para las corridas de 100 años con mutación 0,005 (de Claude, escritas el 2026-12-26
+antes de lanzarlas, pero viendo ya los primeros 40 años de los pilotos de 75 letras):
+
+- Con 34 letras, en la mayoría de las semillas solo se puebla el noroeste.
+- Con 51 y 75, en la mayoría se puebla al menos una zona con un tóxico, con especialistas de esa
+  zona; el cuarto con los dos tóxicos, vacío o casi.
+- Con 150 y 300, las zonas con tóxico se pueblan antes, y con el tiempo ganan los que llevan las dos
+  resistencias: menos nichos efectivos y más zonas por nicho que con 75.
+- En el control uniforme, un solo nicho.
+
+### Corridas
+
+La base es la de la segunda parte (`$P`, `$PEQ` y `$CAP` de su apartado «Corridas»), con seis
+semillas (1 a 6), 100 años y la mutación nueva. El resumen de cada semilla es la media de los años
+50 a 100. Como allí, en `bash` y no en `zsh`.
+
+```
+SUS="mutacionLetra=0.005 toxicos=2 costeToxico=1"
+COMUN="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 100"
+```
+
+| Nº | Qué | Orden | Salida en `resultados/` |
+|---|---|---|---|
+| 15 | La longitud del cromosoma, con dos tóxicos | `node herramientas/cromosoma-capacidades.mjs $COMUN --salida $R/sustancias-LN.csv $PEQ $CAP $SUS longitudCromosoma=N`, con N = 34, 51, 75, 102, 150 y 300 | `sustancias-LN.txt` y `.csv` |
+| 16 | Control: los mismos tóxicos por igual en todo el tablero | la 15 con `repartoSustancias=uniforme` al final y `sustancias-uniforme-LN.csv` en `--salida`, con N = 75 y 150 | `sustancias-uniforme-LN.txt` y `.csv` |
+| 17 | Control: sin ataque ni defensa | la 15 con `ataqueCromosoma=no` al final y `sustancias-sin-ataque-LN.csv` en `--salida`, con N = 75 y 150 | `sustancias-sin-ataque-LN.txt` y `.csv` |
+
+Las gráficas salen de `node herramientas/graficas-cromosoma-sustancias.mjs`. Los `.csv` guardados
+llevan una muestra de cada veinte, una cada 400 días (con todas ocupan 61 MB): se sacan con `--cadaCsv 20`. Los informes `.txt`
+están calculados con todas las muestras.
+
+Los nutrientes, solos y junto con los tóxicos, quedan para después de ver estas: en los pilotos se
+usaban poco. El control sin sustancias es la serie de la segunda parte (`capacidades-LN`), con la
+salvedad de que allí son 40 años y mutación de 0,002.
+
+### Resultados de la tercera parte
+
+Medias de los años 50 a 100, seis semillas, ± error típico. «Conviven»: semillas en las que dos nichos
+o más pasan del 10 % en más de la mitad de las muestras (el criterio fijado). «No anidados»: semillas
+en las que, además, dos de esos nichos no son uno parte del otro en más de la mitad de las muestras
+(solo se guardan los tres nichos más frecuentes, así que es una cota inferior).
+
+| Letras | N.º efectivo de nichos | Conviven | No anidados | Zonas por nicho | Generalistas | Ocupación: sin tóxico / T1 / T2 / T1+T2 |
+|---|---|---|---|---|---|---|
+| 34 | 1,02 ± 0,01 | 0 de 6 | 0 | 0,99 ± 0,00 | 0,0 % | 97 % / 3 % / 3 % / 0,0 % |
+| 51 | 1,53 ± 0,33 | 2 de 6 | 1 | 1,20 ± 0,13 | 2,4 ± 1,9 % | 100 % / 21 % / 29 % / 0,6 % |
+| 75 | 2,29 ± 0,28 | 5 de 6 | 3 | 1,49 ± 0,11 | 1,9 ± 0,9 % | 94 % / 71 % / 57 % / 1,5 % |
+| 102 | 2,23 ± 0,34 | 5 de 6 | 3 | 1,50 ± 0,12 | 8,6 ± 3,5 % | 100 % / 43 % / 77 % / 1,7 % |
+| 150 | 2,68 ± 0,22 | 5 de 6 | 4 | 1,66 ± 0,09 | 3,4 ± 1,2 % | 96 % / 76 % / 89 % / 2,8 % |
+| 300 | 3,42 ± 0,28 | 6 de 6 | 5 | 2,06 ± 0,15 | 23 ± 8 % | 100 % / 100 % / 97 % / 33 % |
+| 75, tóxicos por igual | 1,04 ± 0,00 | 0 de 6 | 0 | 3,56 ± 0,36 | 21 ± 9 % | 90 % en las cuatro |
+| 150, tóxicos por igual | 1,03 ± 0,00 | 0 de 6 | 0 | 3,94 ± 0,00 | 29 ± 9 % | 100 % en las cuatro |
+| 75, sin ataque | 2,34 ± 0,34 | 5 de 6 | 3 | 1,57 ± 0,13 | 1,3 ± 0,7 % | 100 % / 59 % / 80 % / 2,3 % |
+| 150, sin ataque | 2,84 ± 0,15 | 6 de 6 | 5 | 1,72 ± 0,05 | 2,6 ± 1,1 % | 100 % / 95 % / 92 % / 3,5 % |
+
+**Quién vive en cada zona.** Donde una zona con un tóxico está poblada, sus habitantes llevan de
+media un nivel de 2 a 6 en la resistencia de su zona y casi nada en la otra (de 0,0 a 0,2 en la
+mayoría de los casos; 1,7 como mucho), y una fotosíntesis de 13 a 14. En el noroeste la
+fotosíntesis se queda entre 10 y 12. Es lo que dice la cuenta: con fotosíntesis 13,5 basta un nivel de resistencia
+mayor que 1,1. O sea, que vivir con un tóxico no pide las 17 letras de la resistencia, sino una
+fotosíntesis casi entera y poco más que el código.
+
+**Cuándo se pueblan** (una zona con un tóxico pasa del 50 % de ocupación):
+
+| Letras | Zonas pobladas alguna vez (de 12) | Año en que se puebla la primera, por semilla | Zonas que después se vacían (menos del 10 %) |
+|---|---|---|---|
+| 34 | 0 | — | — |
+| 51 | 4 | 21, 39 | 3 (2 semillas) |
+| 75 | 10 | 15, 24, 28, 41, 68 | 4 (2 semillas) |
+| 102 | 9 | 14, 22, 46, 48, 69 | 5 (3 semillas) |
+| 150 | 12 | 6, 17, 23, 24, 38, 79 | 1 |
+| 300 | 12 | 7, 11, 15, 18, 33, 49 | 0 |
+| 75, sin ataque | 10 | 23, 24, 31, 31, 64, 99 | 0 |
+| 150, sin ataque | 12 | 15, 33, 33, 34, 38, 67 | 0 |
+
+**El código aparece en todos los casos, pero con el cromosoma corto no prospera.** Con 34 letras,
+las seis semillas llegan a tener alguna de las dos resistencias en el 5 % de la población
+(por primera vez entre los años 1 y 51) y ninguna puebla una zona con tóxico. En el noroeste, donde aparece, la
+resistencia no sirve de nada; para cruzar hace falta a la vez una fotosíntesis alta, que allí
+tampoco es necesaria.
+
+**Las zonas se vacían cuando vuelve la depredación.** En la semilla 3 con 75 letras, los especialistas de las dos
+zonas conviven desde el año 27 hasta que, pasado el 75, la depredación sube del 2 % de las muertes a más del
+50 %; el ataque y la defensa suben y las dos zonas bajan del 10 % hacia el año 90 (la del tóxico 1 se
+repuebla después a medias). En las 12
+simulaciones sin ataque no se vacía ninguna de las 22 zonas pobladas.
+
+![Número efectivo de nichos según la longitud](imagenes/sustancias-nichos.svg)
+
+![Ocupación de cada zona según la longitud](imagenes/sustancias-ocupacion.svg)
+
+![La semilla 3 con 75 letras](imagenes/sustancias-historia-75.svg)
+
+### Hallazgos de la tercera parte
+
+- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas y
+  75 letras o más, en 5 o 6 semillas de 6 conviven dos nichos o más: especialistas del tóxico 1 y
+  especialistas del tóxico 2, cada uno en su zona, con la resistencia de esa zona y casi sin la otra. Se
+  cumple el criterio de biodiversidad fijado de antemano. Es la primera vez en el experimento 8.
+- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
+  tóxicos repartidos por igual hay un solo nicho (número efectivo 1,03 y 1,04) en las 12
+  simulaciones: con la fotosíntesis en 14 y un poco de cualquiera de las dos resistencias se vive en
+  todas partes, y ahí acaban todos.
+- **8.21. La falta de sitio no la favorece: es al revés.** El número efectivo de nichos sube de 1,02
+  con 34 letras a 3,42 con 300. Con 34 nadie sale de la zona sin tóxicos; con 51, en 2 semillas de 6.
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras caben 17 capacidades enteras y solo
+  hay 7 útiles, y aun así los que resisten a los dos tóxicos son el 23 ± 8 %. La especialización no
+  sale de que el sitio obligue a elegir, sino de que en cada zona solo se selecciona lo que allí
+  sirve y lo demás se pierde por mutación.
+- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo.** Con 300 letras,
+  en 2 semillas de 6 (89 % y 96 % de ocupación), y allí conviven generalistas con especialistas de las
+  otras zonas. Con 150 o menos no pasa del 4 %.
+- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
+  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna. Sin ataque salen los mismos
+  nichos (2,34 frente a 2,29 con 75 letras; 2,84 frente a 2,68 con 150).
+- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99; en los
+  pilotos de 20 años apenas se veía. Con cromosomas cortos la serie sigue cambiando a los 100 años.
+
+**Las predicciones.** Con 34 letras solo se puebla el noroeste: sí, en las seis. Con 51 y 75 se puebla
+al menos una zona con tóxico en la mayoría: con 75 sí, con 51 no. El cuarto con los dos tóxicos,
+vacío: sí. Con 150 y 300 las zonas se pueblan antes: sí. Con 150 y 300 ganan los generalistas y hay
+menos nichos que con 75: **no**, hay más. En el control uniforme, un solo nicho: sí.
+
+**La respuesta a las preguntas.** 1: sí, salen formas de vida distintas, cada una en su sitio. 2: no
+dependen de que falte sitio; con poco sitio no llegan a salir. 3: todo lo que sale se debe a que el
+tablero es desigual.
+
+### Notas y límites de la tercera parte
+
+- **No está separado por qué fallan los cromosomas cortos.** Para vivir con un tóxico bastan unas 22
+  letras (la fotosíntesis entera y poco más que el código de la resistencia), así que en 34 cabe un especialista. Lo más probable es
+  que falten letras libres donde pueda aparecer el código nuevo: con 34, dos capacidades
+  enteras (la fotosíntesis y la reproducción, por ejemplo) ya no dejan ninguna. Sería otra manera de que el sitio cuente, en contra de la diversidad
+  y no a favor. No está medido.
+- **Los años importan.** Parte de la diferencia entre longitudes puede ser retraso: con más de 100
+  años, los cromosomas de 51 letras quizá poblaran más zonas.
+- **«No anidados» no estaba definido con esa precisión** antes de mirar: el criterio decía que los
+  nichos no fueran uno parte del otro «en todos los casos». Con la lectura estricta de la tabla lo
+  cumplen en más de la mitad de las muestras 3 semillas de 6 con 75 y 102 letras, 4 con 150 y 5 con
+  300. La causa principal de que no sean más es que la segunda zona se puebla tarde.
+- **La tabla de zonas que se vacían** y la de los años en que se pueblan se pensaron después de ver los
+  resultados.
+- **Un solo valor de casi todo:** coste del tóxico 1, luz 4, mutación 0,005, tablero de 64 × 32, una
+  sola tabla del código y zonas fijas. Tablero grande, sin probar.
+- **Los nutrientes** solo se han visto en pilotos de 20 años.
+
+**Tests:** `tests/cromosoma-sustancias.test.js`. Comprobado el 2026-12-26: `npm test` en verde, y los
+experimentos anteriores, iguales a los de `main`.
+
 ## Lo que queda para después
 
-Con una sola capacidad útil no puede salir biodiversidad: todos acaban siendo la misma planta.
-Esta versión responde a si la vida se enciende, no a si después surgen formas de vida distintas.
-Lo que la nota trae de más, en el orden en que parece razonable añadirlo (propuesta de Claude,
-vista con Juan Luis el 2026-12-25):
+Lo que la nota trae de más, en el orden en que parecía razonable añadirlo (propuesta de Claude,
+vista con Juan Luis el 2026-12-25). Los puntos 1 y 2 están hechos en la segunda parte, menos las
+cuatro lecturas:
 
-1. **Movimiento** (el nivel da la velocidad) y **las cuatro lecturas** del cromosoma (al derecho,
-   al revés, las posiciones impares y, al revés, las múltiplos de 3). Con una sola capacidad, las
-   lecturas solo multiplican las oportunidades de que aparezca el código; hacen falta dos
-   capacidades para que una misma letra sirva a dos cosas.
-2. **Ataque y defensa por niveles**, con el combate del experimento 6, que ya está hecho. Aquí
-   puede haber quien viva sin fotosíntesis.
+1. **Movimiento** (el nivel da la velocidad): hecho. **Las cuatro lecturas** del cromosoma (al
+   derecho, al revés, las posiciones impares y, al revés, las múltiplos de 3): sin hacer. Con
+   varias capacidades, hacen que una misma letra sirva a dos cosas: es otra manera de que
+   compitan.
+2. **Ataque y defensa por niveles**, con el combate del experimento 6: hecho. No ha salido nadie
+   que viva sin fotosíntesis.
 3. **Duplicación de genes** (sumar las copias en vez de quedarse con la mejor) y las mutaciones de
    copiar e intercambiar trozos, que van juntas.
 4. **Discapacidades**: una fila más de la tabla, con efecto negativo.

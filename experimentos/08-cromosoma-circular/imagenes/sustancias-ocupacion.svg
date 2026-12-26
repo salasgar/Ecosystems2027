@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Parte de las casillas ocupadas en las zonas sin tóxicos, con uno y con los dos, según las letras del cromosoma">
+<title>Parte de las casillas ocupadas en las zonas sin tóxicos, con uno y con los dos, según las letras del cromosoma</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+  .fref { fill: #5d646d; }
+  .anillo { stroke: #fbfaf7; stroke-width: 2; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .fina { fill: none; stroke-width: 1; opacity: 0.4; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .c1 { stroke: #008a17; } .fc1 { fill: #008a17; }
+  .c2 { stroke: #257de0; } .fc2 { fill: #257de0; }
+  .c3 { stroke: #f47230; } .fc3 { fill: #f47230; }
+  .c4 { stroke: #6a4ce2; } .fc4 { fill: #6a4ce2; }
+  .c5 { stroke: #ec4647; } .fc5 { fill: #ec4647; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; } .fref { fill: #a0a6ae; }
+    .anillo { stroke: #1d2126; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .c1 { stroke: #0aac23; } .fc1 { fill: #0aac23; }
+    .c2 { stroke: #338ced; } .fc2 { fill: #338ced; }
+    .c3 { stroke: #e76624; } .fc3 { fill: #e76624; }
+    .c4 { stroke: #9887ef; } .fc4 { fill: #9887ef; }
+    .c5 { stroke: #eb6263; } .fc5 { fill: #eb6263; }
+  }
+</style>
+<line class="rejilla" x1="52" x2="502" y1="276" y2="276"/><text x="46" y="280" text-anchor="end" class="suave">0 %</text><line class="rejilla" x1="52" x2="502" y1="211" y2="211"/><text x="46" y="215" text-anchor="end" class="suave">25 %</text><line class="rejilla" x1="52" x2="502" y1="146" y2="146"/><text x="46" y="150" text-anchor="end" class="suave">50 %</text><line class="rejilla" x1="52" x2="502" y1="81" y2="81"/><text x="46" y="85" text-anchor="end" class="suave">75 %</text><line class="rejilla" x1="52" x2="502" y1="16" y2="16"/><text x="46" y="20" text-anchor="end" class="suave">100 %</text><line class="eje" x1="52" x2="502" y1="276" y2="276"/><text x="89.5" y="292" text-anchor="middle">34</text><text x="89.5" y="307" text-anchor="middle" class="suave">caben 2</text><text x="164.5" y="292" text-anchor="middle">51</text><text x="164.5" y="307" text-anchor="middle" class="suave">caben 3</text><text x="239.5" y="292" text-anchor="middle">75</text><text x="239.5" y="307" text-anchor="middle" class="suave">caben 4</text><text x="314.5" y="292" text-anchor="middle">102</text><text x="314.5" y="307" text-anchor="middle" class="suave">caben 6</text><text x="389.5" y="292" text-anchor="middle">150</text><text x="389.5" y="307" text-anchor="middle" class="suave">caben 8</text><text x="464.5" y="292" text-anchor="middle">300</text><text x="464.5" y="307" text-anchor="middle" class="suave">caben 17</text><text x="277" y="326" text-anchor="middle" class="suave">Letras del cromosoma (cada capacidad entera ocupa 17; hay 7 útiles)</text><path class="c1 linea" d="M89.5,23.3L164.5,16.6L239.5,32.4L314.5,16.3L389.5,27.4L464.5,16.1"/><circle class="fc1 anillo" cx="89.5" cy="23.3" r="4.5"/><circle class="fc1 anillo" cx="164.5" cy="16.6" r="4.5"/><circle class="fc1 anillo" cx="239.5" cy="32.4" r="4.5"/><circle class="fc1 anillo" cx="314.5" cy="16.3" r="4.5"/><circle class="fc1 anillo" cx="389.5" cy="27.4" r="4.5"/><circle class="fc1 anillo" cx="464.5" cy="16.1" r="4.5"/><path class="c2 linea" d="M89.5,267.5L164.5,210.6L239.5,109.7L314.5,120.5L389.5,61.2L464.5,20.3"/><circle class="fc2 anillo" cx="89.5" cy="267.5" r="4.5"/><circle class="fc2 anillo" cx="164.5" cy="210.6" r="4.5"/><circle class="fc2 anillo" cx="239.5" cy="109.7" r="4.5"/><circle class="fc2 anillo" cx="314.5" cy="120.5" r="4.5"/><circle class="fc2 anillo" cx="389.5" cy="61.2" r="4.5"/><circle class="fc2 anillo" cx="464.5" cy="20.3" r="4.5"/><path class="c3 linea" d="M89.5,275.9L164.5,274.4L239.5,272L314.5,271.5L389.5,268.8L464.5,190.2"/><circle class="fc3 anillo" cx="89.5" cy="275.9" r="4.5"/><circle class="fc3 anillo" cx="164.5" cy="274.4" r="4.5"/><circle class="fc3 anillo" cx="239.5" cy="272" r="4.5"/><circle class="fc3 anillo" cx="314.5" cy="271.5" r="4.5"/><circle class="fc3 anillo" cx="389.5" cy="268.8" r="4.5"/><circle class="fc3 anillo" cx="464.5" cy="190.2" r="4.5"/><circle class="fc1" cx="509" cy="16.1" r="4"/><text x="516" y="20.1" text-anchor="start">Sin tóxicos, 100 %</text><circle class="fc2" cx="509" cy="31.1" r="4"/><text x="516" y="35.1" text-anchor="start">Con un tóxico, 98 %</text><circle class="fc3" cx="509" cy="190.2" r="4"/><text x="516" y="194.2" text-anchor="start">Con los dos, 33 %</text><text x="12" y="352" text-anchor="start" class="suave">Parte de las casillas ocupadas en cada zona, años 50 a 100, media de seis semillas.</text>
+</svg>

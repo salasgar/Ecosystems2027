@@ -2,7 +2,7 @@
 // series de memoria acotada. Sin DOM.
 
 import { avanzar } from './ciclo.js';
-import { gananciaEnDia } from './mundo.js';
+import { gananciaEnDia, conDistanciaHeredable } from './mundo.js';
 import { SerieDiezmada, SerieReciente } from './serie.js';
 
 /** Número de intervalos de los histogramas de genes. */
@@ -24,6 +24,9 @@ export const GENES = [
   { clave: 'testigoCap', nombre: 'Testigo de la capacidad', min: 10, max: 1e5, testigoDe: 'cap' },
   { clave: 'testigoUmbral', nombre: 'Testigo del umbral', min: 10, max: 1e5, testigoDe: 'umbral' },
   { clave: 'testigoReserva', nombre: 'Testigo de la reserva al nacer', min: 1, max: 1e4, testigoDe: 'reserva' },
+  // Solo con distanciaHeredable = si.
+  { clave: 'distCria', nombre: 'Distancia de nacimiento', min: 1, max: 1000, distancia: true },
+  { clave: 'testigoDistCria', nombre: 'Testigo de la distancia de nacimiento', min: 1, max: 1000, testigoDe: 'distCria', distancia: true },
 ];
 /** Cuántos genes de GENES tienen histograma con `testigos = uno` (los primeros). */
 const GENES_CON_UNO = 5;
@@ -69,6 +72,13 @@ export const ESCALARES = [
   'testigoCapMediana', 'testigoUmbralMediana', 'testigoReservaMediana',
   'testigoFidelidadMedia', // media del testigo de la fidelidad entre los herederos
   'gastoTestigos',         // lo que cuestan los genes testigo, por organismo y ciclo
+  'distCriaMedia', 'testigoDistCriaMedia', // medias (distanciaHeredable = si; sin ella, sin dato)
+  // Tipos de ataque 3 y 4 leídos del cromosoma (experimento 8); sin ellos, sin dato:
+  'ataque3Media', 'defensa3Media', 'ataque4Media', 'defensa4Media',
+  'muertesTipo3', 'muertesTipo4', // comidos ese día por un ataque de ese tipo
+  // Longitud del cromosoma (experimento 19); sin cromosoma, sin dato:
+  'letrasMedia', 'letrasMinima', 'letrasMaxima',
+  'gastoCromosoma',        // lo que cuestan las letras, por organismo y ciclo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -79,6 +89,13 @@ function intervalo(valor, lnMin, factor, total) {
   if (!(valor > 0)) return 0;
   const k = Math.floor((Math.log(valor) - lnMin) * factor);
   return k < 0 ? 0 : k >= total ? total - 1 : k;
+}
+
+/** Media de los `N` primeros valores de un array. */
+function mediaDe(valores, N) {
+  let suma = 0;
+  for (let i = 0; i < N; i++) suma += valores[i];
+  return suma / N;
 }
 
 /** Cuantil q de un histograma de frecuencias, interpolado en escala log. */
@@ -182,10 +199,13 @@ export class Registro {
     let sumaAtaque2 = 0, sumaDefensa2 = 0, sumaNeutra = 0, sumaPreferencia = 0;
     const arrays = GENES.map((g) => mundo[g.clave]);
     const cinco = p.testigos === 'cinco';
-    const nGenes = cinco ? GENES.length : GENES_CON_UNO;
+    const distancia = conDistanciaHeredable(p);
+    const hay = GENES.map((g, k) => (g.distancia ? distancia : cinco || k < GENES_CON_UNO));
+    let sumaDist = 0, sumaTestigoDist = 0;
     let sumaTestigoFid = 0;
     for (let i = 0; i < N; i++) {
-      for (let k = 0; k < nGenes; k++) {
+      for (let k = 0; k < GENES.length; k++) {
+        if (!hay[k]) continue;
         this._hist[k][intervalo(arrays[k][i], escalas[k].lnMin, escalas[k].factor, INTERVALOS)]++;
       }
       const v = mundo.vel[i];
@@ -208,6 +228,8 @@ export class Registro {
         sumaTestigoFid += mundo.testigoFidelidad[i];
       }
       sumaTestigo += mundo.testigoVel[i];
+      sumaDist += mundo.distCria[i];
+      sumaTestigoDist += mundo.testigoDistCria[i];
       sumaAtaque += mundo.ataque[i];
       sumaFoto += mundo.fotosintesis[i];
       sumaDefensa += mundo.defensa[i];
@@ -223,8 +245,8 @@ export class Registro {
       if (v === 0) ceros++;
       if (v < 0.01) casiCeros++;
     }
-    // Con un solo testigo, los histogramas de los demás quedan sin dato.
-    for (let k = nGenes; k < GENES.length; k++) this._hist[k].fill(NaN);
+    // Los histogramas de los genes que no existen quedan sin dato.
+    for (let k = 0; k < GENES.length; k++) if (!hay[k]) this._hist[k].fill(NaN);
     if (N > 0) {
       for (const h of this._hist) for (let k = 0; k < INTERVALOS; k++) h[k] /= N;
       for (let k = 0; k < this.hist2d.length; k++) this.hist2d[k] /= N;
@@ -262,7 +284,7 @@ export class Registro {
     esc[IDX.ingreso] = porPaso('ingreso');
     esc[IDX.desperdicio] = porPaso('desperdicio');
     esc[IDX.gastoCapacidad] = porPaso('gastoCapacidad');
-    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad)) / pasos : NaN;
+    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad) - (c.gastoCromosoma - a.gastoCromosoma)) / pasos : NaN;
     esc[IDX.movimiento] = porPaso('movimiento');
     esc[IDX.reproduccion] = porPaso('reproduccion');
     esc[IDX.recorteCria] = porPaso('recorteCria');
@@ -294,6 +316,28 @@ export class Registro {
     esc[IDX.testigoReservaMediana] = cinco ? cuantil(this._hist[7], 0.5, GENES[7]) : NaN;
     esc[IDX.testigoFidelidadMedia] = cinco && cuentaEsp[2] > 0 ? sumaTestigoFid / cuentaEsp[2] : NaN;
     esc[IDX.gastoTestigos] = porPaso('testigos');
+    esc[IDX.distCriaMedia] = distancia ? sinPoblacion * (sumaDist / N) : NaN;
+    esc[IDX.testigoDistCriaMedia] = distancia ? sinPoblacion * (sumaTestigoDist / N) : NaN;
+    for (const tipo of [3, 4]) {
+      const existe = mundo.ataques !== null && mundo.ataques.length >= tipo;
+      esc[IDX[`ataque${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.ataques[tipo - 1], N) : NaN;
+      esc[IDX[`defensa${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.defensas[tipo - 1], N) : NaN;
+      esc[IDX[`muertesTipo${tipo}`]] = existe ? c[`muertesTipo${tipo}`] - a[`muertesTipo${tipo}`] : NaN;
+    }
+    let sumaLetras = 0, pocas = Infinity, muchas = -Infinity;
+    if (mundo.letras !== null) {
+      for (let i = 0; i < N; i++) {
+        const L = mundo.letras[i];
+        sumaLetras += L;
+        if (L < pocas) pocas = L;
+        if (L > muchas) muchas = L;
+      }
+    }
+    const hayLetras = mundo.letras !== null && N > 0;
+    esc[IDX.letrasMedia] = hayLetras ? sumaLetras / N : NaN;
+    esc[IDX.letrasMinima] = hayLetras ? pocas : NaN;
+    esc[IDX.letrasMaxima] = hayLetras ? muchas : NaN;
+    esc[IDX.gastoCromosoma] = porPaso('gastoCromosoma');
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 

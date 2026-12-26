@@ -14,7 +14,7 @@ Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia
 son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
 
 Los experimentos están clasificados por la característica de los ecosistemas que estudian, de las
-once de [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
+numeradas en [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
 cambia: es el de su carpeta, y va por orden de creación.
 
 | Característica | Nº | Experimento | Pregunta | Etiqueta de git |
@@ -24,15 +24,18 @@ cambia: es el de su carpeta, y va por orden de creación.
 | **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
 | **4. Pluricelularidad** | | *ninguno todavía* | | |
 | **5. Orden a partir del caos** | 8 | [Cromosoma circular](08-cromosoma-circular/EXPERIMENTO.md) | Si se siembran cromosomas al azar, ¿se enciende la vida sola? | sin etiqueta; está en `main` |
+| | 8, segunda parte (es de la característica 1, biodiversidad) | [Varias capacidades en el cromosoma](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) | Si las capacidades compiten por el sitio del cromosoma, ¿salen formas de vida distintas? | sin etiqueta; está en `main` |
+| | 8, tercera parte (es de la característica 1, biodiversidad) | [Tóxicos en medio tablero](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) | Si cada parte del tablero pide una capacidad distinta, ¿sale una forma de vida para cada sitio? | sin etiqueta; está en `main` |
 |  | 17 | [Rutas metabólicas al azar](17-rutas-metabolicas/EXPERIMENTO.md) | Con una química sorteada al azar, ¿se quedan los organismos con las rutas que los hacen viables? | — |
 | **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
 | **7. Reproducción sexual** | | *ninguno todavía* | | |
-| **8. Ritmo de la evolución** | | *ninguno todavía* | | |
+| **8. Ritmo de la evolución** | 19 | [La longitud del cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md) | Si se insertan y borran letras y cada una cuesta, ¿qué longitud es la óptima en cada ecosistema? | sin etiqueta; está en `main` |
 | **9. Ciclo vital** | | *ninguno todavía* | | |
 | **10. Dispersión y migración** | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
 | **11. Complejidad a partir de reglas simples** | | *ninguno todavía* | | |
+| **12. Callejones evolutivos sin salida** | | *ninguno todavía; el candidato es una variante del 8* | | |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).

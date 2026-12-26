@@ -35,6 +35,7 @@
           <span class="leyenda-extremo" id="leyenda-max"></span>
           <canvas id="leyenda-triangulo" width="150" height="150" hidden aria-label="Triángulo de color: rojo es ataque, verde fotosíntesis y azul defensa"></canvas>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
+          <span class="leyenda-categorias" id="leyenda-sustancias" hidden></span>
           <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
         </div>
         <p class="ficha" id="ficha">Pulsa en una casilla para ver el organismo que la ocupa.</p>
@@ -64,10 +65,16 @@
               <option value="testigoReserva" data-testigos="cinco">Testigo de la reserva al nacer</option>
               <option value="fidelidad">Fidelidad al rumbo</option>
               <option value="testigoFidelidad" data-testigos="cinco">Testigo de la fidelidad</option>
+              <option value="distCria" data-distancia="si">Distancia de nacimiento</option>
+              <option value="testigoDistCria" data-distancia="si">Testigo de la distancia de nacimiento</option>
               <option value="edad">Edad</option>
               <option value="especie">Especie</option>
               <option value="cadena">Cadena trófica (nivel y modalidad)</option>
               <option value="rgb">Ataque, fotosíntesis y defensa (RGB)</option>
+              <option value="resistencias" data-toxicos="si">Resistencia a los tóxicos</option>
+              <option value="letras" data-longitud="si">Letras del cromosoma</option>
+              <option value="tipoAtaque" data-tipos-ataque="si">Ataque de más nivel (tipo)</option>
+              <option value="tipoDefensa" data-tipos-ataque="si">Defensa de más nivel (tipo)</option>
               <option value="ataque">Ataque</option>
               <option value="fotosintesis">Fotosíntesis</option>
               <option value="defensa">Defensa</option>
@@ -118,6 +125,8 @@
           <canvas class="grafica" id="g-gen-testigoUmbral"></canvas>
           <canvas class="grafica" id="g-gen-reserva"></canvas>
           <canvas class="grafica" id="g-gen-testigoReserva"></canvas>
+          <canvas class="grafica" id="g-gen-distCria"></canvas>
+          <canvas class="grafica" id="g-gen-testigoDistCria"></canvas>
         </div>
 
         <div class="hoja" data-hoja="latitud" hidden>
@@ -165,6 +174,7 @@
         <div class="hoja" data-hoja="capacidades" hidden>
           <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
           <canvas class="grafica" id="g-cap-medias"></canvas>
+          <canvas class="grafica" id="g-cap-letras" hidden></canvas>
           <canvas class="grafica" id="g-cap-muertes"></canvas>
           <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
           <canvas class="grafica" id="g-cap-parentesco"></canvas>
@@ -198,8 +208,14 @@
           <optgroup label="Complejidad">
             <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
           </optgroup>
+          <optgroup label="Ritmo de la evolución">
+            <option value="19-longitud-del-cromosoma">19 · La longitud del cromosoma</option>
+          </optgroup>
           <optgroup label="Biodiversidad">
             <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
+            <!-- Una parte de un experimento con entrada propia: su subcarpeta, con sus parámetros y su descripción. -->
+            <option value="08-cromosoma-circular/capacidades" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma">8 · Segunda parte: capacidades que compiten por el cromosoma</option>
+            <option value="08-cromosoma-circular/sustancias" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes">8 · Tercera parte: tóxicos en medio tablero</option>
           </optgroup>
         </select>
       </label>
@@ -212,7 +228,7 @@
       <form id="formulario" autocomplete="off"></form>
       <div class="botones-archivo">
         <button id="b-defecto" type="button">Valores por defecto</button>
-        <button id="b-exportar-parametros" type="button">Exportar parámetros</button>
+        <button id="b-exportar-parametros" type="button" title="Guarda la semilla y los parámetros de la simulación en marcha, no los cambios del panel que esperan a reiniciar. Incluye cada cambio hecho en marcha y el ciclo en que se hizo.">Exportar parámetros</button>
         <button id="b-importar-parametros" type="button">Importar parámetros</button>
         <button id="b-exportar-csv" type="button">Exportar series (CSV)</button>
         <button id="b-guardar" type="button">Guardar simulación</button>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 358" width="640" height="358" role="img" aria-label="Número efectivo de tipos de organismo según las letras del cromosoma">
+<title>Número efectivo de tipos de organismo según las letras del cromosoma</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+  .fref { fill: #5d646d; }
+  .anillo { stroke: #fbfaf7; stroke-width: 2; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .fina { fill: none; stroke-width: 1; opacity: 0.4; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .c1 { stroke: #008a17; } .fc1 { fill: #008a17; }
+  .c2 { stroke: #257de0; } .fc2 { fill: #257de0; }
+  .c3 { stroke: #f47230; } .fc3 { fill: #f47230; }
+  .c4 { stroke: #6a4ce2; } .fc4 { fill: #6a4ce2; }
+  .c5 { stroke: #ec4647; } .fc5 { fill: #ec4647; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; } .fref { fill: #a0a6ae; }
+    .anillo { stroke: #1d2126; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .c1 { stroke: #0aac23; } .fc1 { fill: #0aac23; }
+    .c2 { stroke: #338ced; } .fc2 { fill: #338ced; }
+    .c3 { stroke: #e76624; } .fc3 { fill: #e76624; }
+    .c4 { stroke: #9887ef; } .fc4 { fill: #9887ef; }
+    .c5 { stroke: #eb6263; } .fc5 { fill: #eb6263; }
+  }
+</style>
+<line class="rejilla" x1="52" x2="616" y1="274" y2="274"/><text x="46" y="278" text-anchor="end" class="suave">1,0</text><line class="rejilla" x1="52" x2="616" y1="197.3" y2="197.3"/><text x="46" y="201.3" text-anchor="end" class="suave">2,0</text><line class="rejilla" x1="52" x2="616" y1="120.7" y2="120.7"/><text x="46" y="124.7" text-anchor="end" class="suave">3,0</text><line class="rejilla" x1="52" x2="616" y1="44" y2="44"/><text x="46" y="48" text-anchor="end" class="suave">4,0</text><line class="eje" x1="52" x2="616" y1="274" y2="274"/><text x="99" y="290" text-anchor="middle">34</text><text x="99" y="305" text-anchor="middle" class="suave">caben 2</text><text x="193" y="290" text-anchor="middle">51</text><text x="193" y="305" text-anchor="middle" class="suave">caben 3</text><text x="287" y="290" text-anchor="middle">68</text><text x="287" y="305" text-anchor="middle" class="suave">caben 4</text><text x="381" y="290" text-anchor="middle">102</text><text x="381" y="305" text-anchor="middle" class="suave">caben todas</text><text x="475" y="290" text-anchor="middle">150</text><text x="475" y="305" text-anchor="middle" class="suave">caben todas</text><text x="569" y="290" text-anchor="middle">300</text><text x="569" y="305" text-anchor="middle" class="suave">caben todas</text><text x="334" y="324" text-anchor="middle" class="suave">Letras del cromosoma (cada capacidad entera ocupa 17)</text><circle class="fa anillo" cx="86.5" cy="236.2" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="91.5" cy="228.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="96.5" cy="255.5" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="101.5" cy="213.4" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="106.5" cy="265.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="111.5" cy="273.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="180.5" cy="237.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="185.5" cy="223.1" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="190.5" cy="242.7" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="195.5" cy="233" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="200.5" cy="213" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="205.5" cy="218.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="274.5" cy="228.2" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="279.5" cy="222.6" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="284.5" cy="178.8" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="289.5" cy="236.6" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="294.5" cy="220" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="299.5" cy="216.7" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="371" cy="222.1" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="376" cy="235.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="381" cy="175.7" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="386" cy="222" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="391" cy="244.7" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="462.5" cy="177.4" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="467.5" cy="224.8" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="472.5" cy="197.3" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="477.5" cy="208.4" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="482.5" cy="224.3" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="487.5" cy="203.5" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="556.5" cy="227.6" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="561.5" cy="108.9" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="566.5" cy="218.7" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="571.5" cy="180.3" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="576.5" cy="65.7" r="4.5" opacity="0.55"/><circle class="fa anillo" cx="581.5" cy="205.8" r="4.5" opacity="0.55"/><path class="a linea" d="M99,245.6L193,228.1L287,217.2L381,220.1L475,205.9L569,167.8"/><text x="46" y="20" text-anchor="end" class="suave">media</text><line class="a" stroke-width="2.5" x1="87" x2="111" y1="245.6" y2="245.6"/><text x="99" y="20" text-anchor="middle">1,37</text><line class="a" stroke-width="2.5" x1="181" x2="205" y1="228.1" y2="228.1"/><text x="193" y="20" text-anchor="middle">1,60</text><line class="a" stroke-width="2.5" x1="275" x2="299" y1="217.2" y2="217.2"/><text x="287" y="20" text-anchor="middle">1,74</text><line class="a" stroke-width="2.5" x1="369" x2="393" y1="220.1" y2="220.1"/><text x="381" y="20" text-anchor="middle">1,70</text><line class="a" stroke-width="2.5" x1="463" x2="487" y1="205.9" y2="205.9"/><text x="475" y="20" text-anchor="middle">1,89</text><line class="a" stroke-width="2.5" x1="557" x2="581" y1="167.8" y2="167.8"/><text x="569" y="20" text-anchor="middle">2,38</text><text x="12" y="350" text-anchor="start" class="suave">Número efectivo de tipos de los años 20 a 40. Un punto por semilla; la raya es la media.</text>
+</svg>

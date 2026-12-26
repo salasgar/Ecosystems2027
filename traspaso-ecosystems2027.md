@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027
 
-Actualizado: 2026-12-25 (`testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado; montado el reparto EXP con los ocho experimentos siguientes; experimento 8 fusionado en `main` y subido) · Sesiones previas: al menos 10
+Actualizado: 2026-12-25 (segunda parte del experimento 8 hecha, en `main` y subida; `testigos-con-coste` fusionada en `main` y subida; experimento 5 diseñado; montado el reparto EXP con los ocho experimentos siguientes; experimento 8 fusionado en `main` y subido) · Sesiones previas: al menos 10
 
 ## Objetivo
 
@@ -106,6 +106,30 @@ Lo demás del 2026-12-24:
    - Lo que queda de la nota, por orden, está en «Lo que queda para después» de la ficha:
      movimiento y las cuatro lecturas del cromosoma; ataque y defensa por niveles; duplicación
      de genes; discapacidades; envejecimiento; ataque y defensa por secuencias; sexo.
+   - **Segunda parte (2026-12-25), fusionada en `main` y subida** (a petición de Juan Luis, con
+     los CSV de resultados). Antes se trajo `origin/main` a la rama (`ae2a7e9`, sin conflictos).
+     Tiene entrada propia en el selector de la app («8 · Segunda parte: capacidades que compiten
+     por el cromosoma», subcarpeta `capacidades/` con sus parámetros y su descripción). Encargo
+     suyo: añadir al cromosoma ataque, defensa, movilidad y reproducción, y comprobar si la
+     competencia de las capacidades por el sitio del cromosoma da biodiversidad.
+     - Hecho y comprobado: motor (`js/motor/cromosoma.js` y enganches en `ciclo.js`, `mundo.js`,
+       `serializar.js` y `parametros.js`), cinco parámetros nuevos apagados por defecto,
+       `herramientas/cromosoma-capacidades.mjs` (medida) y `graficas-cromosoma-capacidades.mjs`,
+       24 tests nuevos (`npm test`: 339 de 339), ficha, `HALLAZGOS.md` (8.10 a 8.18), `README.md`,
+       `IDEAS.md`, `ESPECIFICACION.md` y la descripción de la app. La primera parte da lo mismo
+       número a número. Probado en la app sin ventana. Fusión de prueba (`git merge-tree`) sin
+       conflictos con `main`, `origin/main` (`a24e4b2`), `experimento-16`, `experimento-17`,
+       `experimento-6`, `especies` y `descripciones`.
+     - Resultado: las capacidades compiten por el sitio (la suma de niveles va de 15 con 34 letras
+       a 37 con 300), pero no sale biodiversidad: con poco sitio todos renuncian a lo mismo
+       (defensa y reproducción) y todos viven de la luz. Hay más tipos con el cromosoma largo, al
+       revés de la hipótesis. Detalle en «Segunda parte» de la ficha.
+     - Siguiente, aprobado por Juan Luis el 2026-12-25: un biotopo que no sea igual en todas
+       partes (sustancias tóxicas y nutrientes repartidos de forma desigual), para ver si así la
+       competencia por el sitio da formas de vida distintas. **A medias** (motor, tests y pilotos
+       hechos; una decisión de diseño abierta): el estado está en `traspaso-experimento-8.md`.
+     - Los 11 CSV de resultados (`resultados/capacidades-*.csv`, 8,7 MB) están en el commit por
+       decisión suya del 2026-12-25.
 
 **Barreras geográficas: el reparto ECO**, en `reparto/` (no se commitea: está en
 `.git/info/exclude`). El tablón es `reparto/_ESTADO.md`, y la ficha, `reparto/proyecto.md`. El

@@ -15,8 +15,7 @@ experimento 8 (cromosoma circular) con el caos en la química del mundo en vez d
 
 Todo está en la rama `experimento-17` (creada desde `origin/main` = `7501d99`, sin upstream), en el
 worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-17`.
-**Nada commiteado, nada fusionado, nada subido.** Lo nuevo está sin seguimiento de git y lo
-modificado, sin confirmar (`git status --short`).
+Commiteado, fusionado en `main` y subido a GitHub el 2026-12-26 (ver más abajo).
 
 Hecho:
 
@@ -58,25 +57,21 @@ el apartado «Resultados» de la ficha. En corto:
   arranque, lo atascan: 2 de 48 con la base, 3 de 6 con luz 6. Contados con
   `herramientas/rutas-ni-mueren.mjs` (salida en `resultados/ni-mueren-ni-crian.csv`).
 
-**Decisión pendiente de Juan Luis** (planteada el 2026-12-26, sin respuesta todavía): qué hacer con
-esos organismos. Las tres salidas están en la ficha, «Lo que no estaba previsto»: dejar la regla y
-contarlo como resultado; cambiar la reposición para que no se atasque; o cambiar la química para
-que quien quema reserva muera. Con cualquier cambio hay que repetir las corridas.
+**Decisión de Juan Luis (2026-12-26): la regla se queda como está** y lo de los organismos que ni
+mueren ni crían se cuenta como resultado. Está anotado en la ficha.
 
-Fusión de prueba del 2026-12-25 (`git merge-tree` contra `origin/main` = `ebfdb97`, que ya lleva la
-segunda parte del experimento 8 y la distancia de nacimiento): chocan `ESPECIFICACION.md`,
-`experimentos/README.md`, `js/motor/mundo.js` y `js/ui/app.js`, todos por inserciones en el mismo
-punto. Al fusionar habrá que añadir además los parámetros nuevos de `origin/main` al
-`parametros.json` del 17 y volver a pasar los tests. Con `experimento-16` chocan `ciclo.js`,
-`mundo.js` y `serializar.js`.
+**Fusionado y subido el 2026-12-26.** Commit del experimento en la rama `experimento-17`, fusión de
+`origin/main` dentro de la rama (traía el experimento 19 y las partes segunda y tercera del 8) y
+`git push origin HEAD:main`. Los conflictos eran inserciones en el mismo punto y se resolvieron
+dejando lo de las dos partes. Después de fusionar: tests, 481 de 481; los experimentos 1, 2, 3, 4,
+6, 8 (sus tres partes) y 19 dan lo mismo que en `origin/main` número a número (tablero 32 × 16,
+semilla 7, 2 años); y cuatro ejecuciones del 17 repiten las cifras guardadas. Con la fusión
+entraron también `descripcion.html` y el apartado del 17 en `experimentos/HALLAZGOS.md`. El `main`
+del árbol principal no se ha tocado: irá por detrás de `origin/main` hasta que alguien haga `pull`.
 
 Sin hacer:
 
-- `descripcion.html` y la entrada en `experimentos/HALLAZGOS.md` (archivo compartido). Se dejaron
-  para después de la decisión pendiente, por si hay que repetir las corridas.
-- Commit, fusión y subida: esperan a que Juan Luis lo pida.
-- Ojo: en una prueba de humo anterior a las corridas se ejecutó la tabla 88 con las semillas 1 y
-  101; no se usó para ajustar nada.
+- Nada del experimento tal como se diseñó. Ver «Siguiente paso» para lo que queda abierto.
 
 Rendimiento con las rutas apagadas, medido el 2026-12-26 con la máquina tranquila (8 alternancias
 entre una copia limpia del motor de `HEAD` y este worktree, mínimos en ns por paso): inmóviles sin
@@ -85,19 +80,18 @@ motor no va más lento. Tests del 2026-12-26: 357 de 357.
 
 ## Siguiente paso
 
-1. **Esperar la respuesta de Juan Luis a la decisión pendiente** (va primero). Si cambia la regla:
-   programarlo como opción apagada por defecto, repetir las tandas con las órdenes de la ficha y
-   rehacer «Resultados».
-2. Cuando lo pida: commit con rutas explícitas, fusión con `origin/main` (probarla antes con
-   `git merge-tree`; ver arriba los archivos que chocan) y subida.
-3. `descripcion.html` (formato del experimento 8, con `<h3>` y `class="resumen"`) y
-   `experimentos/HALLAZGOS.md`.
-4. Ofrecerle publicar el experimento en la web y proponerle anotar en `experimentos/IDEAS.md` su
-   apunte de mezclar el cromosoma circular con las rutas.
+El experimento está cerrado. Lo que queda es opcional y lo decide Juan Luis:
 
-Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto) — si cambia la regla hay que tocar
-el motor sin alterar los experimentos anteriores y volver a juzgar resultados contra los criterios;
-si solo queda commitear y fusionar, vale MEDIO (Sonnet 5.5, esfuerzo Medio).
+1. Seguir la genealogía del primer organismo que cría, para comprobar si desciende de uno de los
+   que ni mueren ni crían (va primero si se retoma: es lo único interpretado y no medido).
+2. Más tablas como la 88, en las que la cadena de más margen no sea la más fácil de encontrar.
+3. Anotar en `experimentos/IDEAS.md` su apunte de mezclar el cromosoma circular con las rutas (está
+   en la ficha, no en esa lista).
+4. Gráficas para `descripcion.html` (ahora no lleva ninguna).
+
+Banda de modelo para retomar: MEDIO (Sonnet 5.5, esfuerzo Medio) — lo que queda son herramientas
+de análisis sobre un motor que ya está hecho; ALTO (Opus 5.5, esfuerzo Alto) solo para redactar
+hallazgos nuevos.
 
 ## Decisiones tomadas
 
@@ -121,6 +115,8 @@ están ahí:
 | Sustancias elementales y núcleo de la matriz de composición en esta versión | Solo aportan algo con dos o más elementales, y eso pide materias primas del suelo. Queda en «Lo que queda para después» |
 | Capacidad graduable por ruta | Lo que se quiere ver es qué subconjunto queda |
 | Añadir tablas con atajo o de una sola manera como referencia | Juan Luis aprobó hacerlo solo con las cuatro; alargaría las corridas |
+| Cambiar la reposición para que el arranque no se atasque (sustituir a los más viejos) | Juan Luis, 2026-12-26: la regla se queda como está; además toca una regla compartida con el experimento 8 |
+| Cambiar la química para que quien quema reserva muera | Juan Luis, 2026-12-26: los organismos que ni mueren ni crían son un resultado, no un defecto |
 
 ## Archivos
 
@@ -166,7 +162,7 @@ experimento del que este copia la reposición y la forma de las medidas), y
   commitear lo que no sea de este experimento. El `main` local puede ir por detrás de
   `origin/main`.
 - La instrucción de Juan Luis del 2026-12-25 para este experimento fue «commitea y sube solo cuando
-  yo lo pida». Su norma general del mismo día dice que un experimento terminado, con tests en
+  yo lo pida»; lo pidió el 2026-12-26 y se hizo. Para cambios posteriores vuelve a valer. Su norma general del mismo día dice que un experimento terminado, con tests en
   verde y los anteriores iguales, se fusiona en `main` sin preguntar; para este manda la
   instrucción concreta mientras no diga otra cosa.
 - Apunte de Juan Luis para una versión futura: mezclar el cromosoma circular del experimento 8 con
