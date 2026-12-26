@@ -33,6 +33,8 @@ export const conArranque = (p) => p.poblacionArranque > 0;
 export const conSiembraNormal = (p) => !conCadena(p) || conArranque(p);
 export const testigosPagan = (p) => p.testigos === 'cinco' && p.costeTestigos === 'si';
 export const conMovilidadCromosoma = (p) => conCromosoma(p) && p.movilidadCromosoma === 'si';
+/** El gen (`almacen`, `umbral`, `reserva`, `distancia` o `longevidad`) se lee del cromosoma. */
+export const enCromosoma = (p, gen) => conCromosoma(p) && p[`${gen}Cromosoma`] === 'si';
 /** La velocidad es un gen (o, si sale del cromosoma, al menos cuenta lo que paga su testigo). */
 export const velocidadEsGen = (p) => !conMovilidadCromosoma(p) || testigosPagan(p);
 /** Alguien puede moverse. */
@@ -48,9 +50,10 @@ export const conRumbo = (p) => conHerederos(p) || (seMueven(p) && ((conSiembraNo
 /**
  * Si los organismos pueden ser distintos en un gen (`capacidad`, `umbral` o `reserva`):
  * porque muta o porque se siembra con valores distintos. En la cadena trófica, siempre:
- * las plantas y los animales tienen cada uno su rango.
+ * las plantas y los animales tienen cada uno su rango. Si se lee del cromosoma, también.
  */
 export const varia = (p, gen) => p.sigmaLog > 0 || conCadena(p)
+  || enCromosoma(p, gen === 'capacidad' ? 'almacen' : gen)
   || (conSiembraNormal(p) && p[`${gen}InicialMin`] < p[`${gen}InicialMax`]);
 
 /**
@@ -89,9 +92,9 @@ const REGLAS = {
   radioCria: (p) => !conDistanciaHeredable(p),
   sigmaVelocidad: velocidadEsGen,
   sigmaFidelidad: conHerederos,
-  distanciaHeredable: (p) => !conCadena(p),
-  distanciaCriaInicialMin: conDistanciaHeredable,
-  distanciaCriaInicialMax: conDistanciaHeredable,
+  distanciaHeredable: (p) => !conCadena(p) && !enCromosoma(p, 'distancia'),
+  distanciaCriaInicialMin: (p) => conDistanciaHeredable(p) && !enCromosoma(p, 'distancia'),
+  distanciaCriaInicialMax: (p) => conDistanciaHeredable(p) && !enCromosoma(p, 'distancia'),
 
   // Ataque, fotosíntesis y defensa. El reparto y la cadena trófica son dos maneras
   // distintas de decidir quién se come a quién: con una encendida, la otra no se ofrece.
@@ -131,6 +134,20 @@ const REGLAS = {
   usoAtaques: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   movilidadCromosoma: conCromosoma,
   velocidadCromosoma: conMovilidadCromosoma,
+  almacenCromosoma: conCromosoma,
+  almacenSinCodigo: (p) => enCromosoma(p, 'almacen'),
+  almacenNivelMaximo: (p) => enCromosoma(p, 'almacen'),
+  umbralCromosoma: conCromosoma,
+  umbralSinCodigo: (p) => enCromosoma(p, 'umbral'),
+  umbralNivelMaximo: (p) => enCromosoma(p, 'umbral'),
+  reservaCromosoma: conCromosoma,
+  reservaSinCodigo: (p) => enCromosoma(p, 'reserva'),
+  reservaNivelMaximo: (p) => enCromosoma(p, 'reserva'),
+  distanciaCromosoma: conCromosoma,
+  distanciaSinCodigo: (p) => enCromosoma(p, 'distancia'),
+  distanciaNivelMaximo: (p) => enCromosoma(p, 'distancia'),
+  longevidadCromosoma: conCromosoma,
+  riesgoNivelMaximo: (p) => enCromosoma(p, 'longevidad'),
   reproduccionCromosoma: conCromosoma,
   probCriaSinCodigo: (p) => conCromosoma(p) && p.reproduccionCromosoma === 'si',
   toxicos: conCromosoma,
@@ -154,6 +171,12 @@ const REGLAS = {
   fraccionHerederos: (p) => conSiembraNormal(p) && seMueven(p),
   velocidadInicialMin: (p) => conSiembraNormal(p) && velocidadEsGen(p),
   velocidadInicialMax: (p) => conSiembraNormal(p) && velocidadEsGen(p),
+  // Si el gen sale del cromosoma, su rango solo cuenta para lo que paga su testigo. El del
+  // umbral se ve siempre: de él sale la energía con la que entran los sembrados.
+  capacidadInicialMin: (p) => !enCromosoma(p, 'almacen') || testigosPagan(p),
+  capacidadInicialMax: (p) => !enCromosoma(p, 'almacen') || testigosPagan(p),
+  reservaInicialMin: (p) => !enCromosoma(p, 'reserva') || testigosPagan(p),
+  reservaInicialMax: (p) => !enCromosoma(p, 'reserva') || testigosPagan(p),
   fidelidadInicialMin: conHerederos,
   fidelidadInicialMax: conHerederos,
   // La cadena trófica tiene su propio arranque (diasArranque).
@@ -208,6 +231,8 @@ const REGLAS_COLORES = {
   cadena: conCadena,
   rgb: (p) => p.capacidades !== 'no',
   resistencias: (p) => conCromosoma(p) && p.toxicos > 0,
+  rutas: conRutas,
+  numeroRutas: conRutas,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
   tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,

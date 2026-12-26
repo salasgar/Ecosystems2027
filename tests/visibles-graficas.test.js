@@ -131,3 +131,14 @@ test('visibles-graficas: el gasto de seguir vivo dice qué más lleva dentro', (
   assert.equal(nombreGastoBase(ficha('17-rutas-metabolicas')), 'Seguir vivo y mantener las rutas');
   assert.equal(nombreGastoBase(ficha('08-cromosoma-circular/sustancias')), 'Seguir vivo y aguantar los tóxicos');
 });
+
+test('visibles-graficas: con genes leídos del cromosoma salen sus gráficas, aunque nada más mute', () => {
+  const base = { ...ficha('08-cromosoma-circular'), ...PEQUENO, poblacionArranque: 80 };
+  const graficas = { almacen: 'g-gen-cap', umbral: 'g-gen-umbral', reserva: 'g-gen-reserva', distancia: 'g-gen-distCria' };
+  for (const [gen, id] of Object.entries(graficas)) {
+    assert.ok(!graficaConSentido(id, validar(base)), id);
+    assert.ok(graficaConSentido(id, validar({ ...base, [`${gen}Cromosoma`]: 'si' })), id);
+  }
+  const todos = { almacenCromosoma: 'si', umbralCromosoma: 'si', reservaCromosoma: 'si', distanciaCromosoma: 'si', longevidadCromosoma: 'si' };
+  comprobar(validar({ ...base, ...todos }), 'genes leídos del cromosoma');
+});

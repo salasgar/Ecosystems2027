@@ -19,6 +19,7 @@ import { mundoMudo, genes, verificarEstado, instantanea, contCercana, colocar } 
 const BASE = JSON.parse(readFileSync(new URL('../experimentos/08-cromosoma-circular/capacidades/parametros.json', import.meta.url))).parametros;
 const L = 180;
 const TABLA = tablaDeCodigo(0);
+const LAS_16 = CAPACIDADES_CROMOSOMA.slice(0, 16); // sin los genes leídos del cromosoma (cromosoma-genes.test.js)
 const SEC = Object.fromEntries(CAPACIDADES_CROMOSOMA.map((n) => [n, textoDeLetras(TABLA[n])]));
 
 const cerca = (a, b, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${a} ≠ ${b}`);
@@ -33,7 +34,7 @@ function crom(niveles) {
     for (let k = 0; k < s.length; k++) v[22 * t + 2 + k] = s[k];
   });
   const letras = letrasDeTexto(v.join(''));
-  for (const nombre of CAPACIDADES_CROMOSOMA) assert.equal(nivelDe(letras, 0, L, TABLA[nombre]), niveles[nombre] ?? 0, `${nombre} en el cromosoma construido`);
+  for (const nombre of LAS_16) assert.equal(nivelDe(letras, 0, L, TABLA[nombre]), niveles[nombre] ?? 0, `${nombre} en el cromosoma construido`);
   return v.join('');
 }
 
@@ -78,12 +79,12 @@ test('activas: cada tipo añade un ataque y su defensa, y solo con el ataque enc
   assert.deepEqual(activas({ ...p, tiposAtaqueCromosoma: 3 }), [...uno, 'ataque2', 'defensa2', 'ataque3', 'defensa3']);
   assert.deepEqual(activas({ ...p, ataqueCromosoma: 'no', tiposAtaqueCromosoma: 3 }), ['fotosintesis', 'neutra']);
   assert.equal(tiposDeAtaque({ ...p, ataqueCromosoma: 'no', tiposAtaqueCromosoma: 3 }), 0);
-  assert.deepEqual(activas({ ...p, movilidadCromosoma: 'si', reproduccionCromosoma: 'si', toxicos: 2, nutrientes: 2, tiposAtaqueCromosoma: 4 }), CAPACIDADES_CROMOSOMA);
+  assert.deepEqual(activas({ ...p, movilidadCromosoma: 'si', reproduccionCromosoma: 'si', toxicos: 2, nutrientes: 2, tiposAtaqueCromosoma: 4 }), LAS_16);
 });
 
 test('tabla 0: las 16 secuencias tienen las mismas letras en otro orden', () => {
   const orden = (s) => [...s].sort().join('');
-  for (const nombre of CAPACIDADES_CROMOSOMA) {
+  for (const nombre of LAS_16) {
     assert.equal(orden(SEC[nombre].slice(0, 4)), orden(SEC.fotosintesis.slice(0, 4)), nombre);
     assert.equal(orden(SEC[nombre].slice(4)), orden(SEC.fotosintesis.slice(4)), nombre);
   }
@@ -92,9 +93,9 @@ test('tabla 0: las 16 secuencias tienen las mismas letras en otro orden', () => 
 test('tabla: 16 códigos distintos y ninguno dentro de otra secuencia al derecho (semillas 0 a 30)', () => {
   for (let semilla = 0; semilla <= 30; semilla++) {
     const t = tablaDeCodigo(semilla);
-    const s = CAPACIDADES_CROMOSOMA.map((n) => textoDeLetras(t[n]));
+    const s = LAS_16.map((n) => textoDeLetras(t[n]));
     assert.equal(new Set(s.map((x) => x.slice(0, 4))).size, 16, `semilla ${semilla}`);
-    s.forEach((x, a) => s.forEach((y, b) => { if (a !== b) assert.ok(!y.includes(x.slice(0, 4)), `semilla ${semilla}: ${CAPACIDADES_CROMOSOMA[a]} en ${CAPACIDADES_CROMOSOMA[b]}`); }));
+    s.forEach((x, a) => s.forEach((y, b) => { if (a !== b) assert.ok(!y.includes(x.slice(0, 4)), `semilla ${semilla}: ${LAS_16[a]} en ${LAS_16[b]}`); }));
   }
 });
 

@@ -57,6 +57,9 @@ for (const carpeta of EXPERIMENTOS) {
   });
 }
 
+const GENES_LEIDOS = {
+  almacenCromosoma: 'si', umbralCromosoma: 'si', reservaCromosoma: 'si', distanciaCromosoma: 'si', longevidadCromosoma: 'si',
+};
 const COMBINACIONES = {
   'dos ataques con gen': { capacidades: 'absolutas', tiposAtaque: 'dos', eleccionAtaque: 'hereditaria', poblacionArranque: 80 },
   'dos ataques sin gen, con parentesco': { capacidades: 'proporcionales', tiposAtaque: 'dos', parentesco: 'si' },
@@ -66,6 +69,8 @@ const COMBINACIONES = {
   'testigos que pagan, con la velocidad en el cromosoma': { cromosoma: 'si', movilidadCromosoma: 'si', testigos: 'cinco', poblacionArranque: 80 },
   'cromosoma sin herencia': { cromosoma: 'si', herenciaCromosoma: 'no', mutacionLongitud: 0.01, poblacionArranque: 80 },
   'cromosoma con nutrientes y tres ataques': { cromosoma: 'si', ataqueCromosoma: 'si', tiposAtaqueCromosoma: 3, nutrientes: 2, poblacionArranque: 80 },
+  'cromosoma con los cinco genes leídos': { cromosoma: 'si', ...GENES_LEIDOS, poblacionArranque: 80 },
+  'cromosoma con los cinco genes leídos y testigos que pagan': { cromosoma: 'si', ...GENES_LEIDOS, testigos: 'cinco', poblacionArranque: 80 },
   'rutas sin herencia': { rutas: 'si', herenciaRutas: 'no', poblacionArranque: 80 },
   'rutas con cromosoma': { rutas: 'si', cromosoma: 'si', poblacionArranque: 80 },
   'distancia heredable': { distanciaHeredable: 'si' },
@@ -123,9 +128,22 @@ test('visibles: los colores del mapa son los de los mecanismos encendidos', () =
   const comunes = ['llenado', 'edad'];
   const genes = ['cap', 'umbral', 'reserva']; // en el 8 y el 17 son iguales en todos y no mutan
   assert.deepEqual(de('08-cromosoma-circular').sort(), [...comunes, 'rgb', 'fotosintesis', 'neutra'].sort());
-  assert.deepEqual(de('17-rutas-metabolicas').sort(), [...comunes].sort());
+  assert.deepEqual(de('17-rutas-metabolicas').sort(), [...comunes, 'rutas', 'numeroRutas'].sort());
   assert.deepEqual(de('01-coste-de-moverse').sort(), [...comunes, ...genes, 'vel', 'testigoVel'].sort());
   assert.ok(de('04-depredadores').includes('cadena') && !de('04-depredadores').includes('rgb'));
+});
+
+test('visibles: las cifras de un gen leído del cromosoma y su color salen al encender su opción', () => {
+  const p = ficha('08-cromosoma-circular');
+  const casos = [['almacen', ['almacenSinCodigo', 'almacenNivelMaximo'], 'cap'], ['umbral', ['umbralSinCodigo', 'umbralNivelMaximo'], 'umbral'],
+    ['reserva', ['reservaSinCodigo', 'reservaNivelMaximo'], 'reserva'], ['distancia', ['distanciaSinCodigo', 'distanciaNivelMaximo'], 'distCria'],
+    ['longevidad', ['riesgoNivelMaximo'], null]];
+  for (const [gen, cifras, color] of casos) {
+    const con = { ...p, [`${gen}Cromosoma`]: 'si' };
+    assert.ok(interviene(`${gen}Cromosoma`, p), gen);
+    for (const c of cifras) assert.deepEqual([interviene(c, p), interviene(c, con)], [false, true], c);
+    if (color) assert.deepEqual([colorConSentido(color, p), colorConSentido(color, con)], [false, true], color);
+  }
 });
 
 test('visibles: poner una mutación a 0 en marcha no esconde lo que ya ha cambiado', () => {
