@@ -175,7 +175,7 @@ if (!isMainThread) {
   const lineas = [];
   lineas.push('# Longitud del cromosoma (experimento 19)');
   lineas.push(`# ${p.columnas}×${p.filas}, ${anios} años, semillas ${semillas.join(',')}, muestra cada ${muestra} días`);
-  lineas.push(`# longitudCromosoma=${p.longitudCromosoma} mutacionLetra=${p.mutacionLetra} mutacionLongitud=${p.mutacionLongitud} costeLetra=${p.costeLetra} longitudMaxima=${p.longitudMaxima}`);
+  lineas.push(`# longitudCromosoma=${p.longitudCromosoma} mutacionLetra=${p.mutacionLetra} mutacionLongitudCiclo=${p.mutacionLongitudCiclo} mutacionLongitud=${p.mutacionLongitud} costeLetra=${p.costeLetra} longitudMaxima=${p.longitudMaxima}`);
   lineas.push(`# ganancia=${p.ganancia} mortalidad=${p.mortalidad} capacidades: ${caps.map((c) => NOMBRES[c]).join(', ')} toxicos=${p.toxicos} nutrientes=${p.nutrientes} repartoSustancias=${p.repartoSustancias}`);
   lineas.push('');
   lineas.push('Segunda mitad de la simulación. deriva = último cuarto menos tercero.');

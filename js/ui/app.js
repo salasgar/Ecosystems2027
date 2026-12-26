@@ -13,6 +13,7 @@ import { activarLectura } from './graficas/ejes.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
+import { puedeCambiarLongitud } from '../motor/cromosoma.js';
 import { detalleRutas } from './rutas.js';
 
 const CLAVE = 'ecosystems2027.';
@@ -700,7 +701,7 @@ async function mostrarDescripcion(carpeta) {
 const conToxicos = (p) => Boolean(p) && p.cromosoma === 'si' && p.toxicos > 0;
 
 /** ¿Puede cambiar la longitud del cromosoma (experimento 19)? */
-const conLongitud = (p) => Boolean(p) && p.cromosoma === 'si' && p.mutacionLongitud > 0;
+const conLongitud = (p) => Boolean(p) && puedeCambiarLongitud(p);
 
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {

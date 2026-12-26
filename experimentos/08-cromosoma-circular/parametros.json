@@ -54,6 +54,7 @@
     "cromosoma": "si",
     "longitudCromosoma": 150,
     "mutacionLetra": 0.002,
+    "mutacionLongitudCiclo": 0,
     "mutacionLongitud": 0,
     "costeLetra": 0,
     "longitudMaxima": 1000,

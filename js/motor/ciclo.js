@@ -38,7 +38,7 @@
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
-import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { reponerArranque, gananciaEnDia, mutarLongitudEnVida } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -161,6 +161,7 @@ export function avanzar(mundo, nCiclos) {
   const cLetra = conCromosoma ? p.costeLetra : 0;
   const letras = mundo.letras;
   let cGastoCrom = 0;
+  const mutaEnVida = conCromosoma && p.mutacionLongitudCiclo > 0;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -258,6 +259,8 @@ export function avanzar(mundo, nCiclos) {
     est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
+    // Letras que se insertan o se borran en vida (experimento 19), antes de los turnos.
+    if (mutaEnVida) mutarLongitudEnVida(mundo, N0, est);
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
     // Metabolismo de todos, antes de los turnos (no gasta azar).

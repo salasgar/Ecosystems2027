@@ -4,7 +4,7 @@
 import { color } from './paletas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
-import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
+import { sustanciasEn, tiposDeAtaque, puedeCambiarLongitud } from '../motor/cromosoma.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
 
 const $ = (id) => document.getElementById(id);
@@ -293,7 +293,7 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
   // Longitud del cromosoma, si puede cambiar (experimento 19).
-  const conLongitud = enMundo.cromosoma === 'si' && enMundo.mutacionLongitud > 0;
+  const conLongitud = puedeCambiarLongitud(enMundo);
   $('g-cap-letras').hidden = !conLongitud;
   if (conLongitud) {
     dibujarLineas($('g-cap-letras'), {

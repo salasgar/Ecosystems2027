@@ -22,7 +22,10 @@ energía, ¿cuál es la longitud óptima en cada ecosistema?
 
 ## Siguiente paso
 
-Nada comprometido. Ideas, sin proponer todavía fecha (ficha, «Lo que queda»): ver por qué las tres series no se
+**Repetir las corridas con la regla nueva** (`mutacionLongitudCiclo`, por individuo y ciclo), pedido por Juan Luis el
+2026-12-26: órdenes y avisos en `notas/pendiente-corridas-19-regla-nueva.md` del árbol principal.
+
+Otras ideas, sin proponer todavía fecha (ficha, «Lo que queda»): ver por qué las tres series no se
 juntan; `gratis` con más semillas; otra tasa de `mutacionLongitud`.
 
 Banda de modelo: MEDIO (Sonnet 5.6, esfuerzo Medio) para las corridas; ALTO si se trata de diseñar una prueba de
@@ -32,7 +35,7 @@ por qué no se juntan.
 
 | Decisión | Por qué |
 |---|---|
-| La mutación de longitud es por letra, no por cromosoma | Si fuera por cromosoma, uno largo protegería a sus genes solo por ser largo |
+| La mutación de longitud es por individuo y ciclo, y cambia al organismo en vida (Juan Luis, 2026-12-26). La de por letra al nacer queda como «regla antigua» | Lo decidió Juan Luis; la antigua hace falta para repetir las corridas ya hechas |
 | Mitad insertar y mitad borrar | Para que la mutación, por sí sola, no empuje la longitud media |
 | Todo apagado por defecto y sin gastar azar | Los experimentos anteriores tienen que salir iguales número a número |
 | El criterio de óptimo se fijó antes de las corridas | Para no elegirlo a la vista de los datos |

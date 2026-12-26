@@ -14,10 +14,14 @@ por cada letra. ¿Cuál es la longitud óptima del cromosoma en cada ecosistema?
 
 Todo lo del experimento 8, segunda parte, sigue igual. Lo nuevo:
 
-- **`mutacionLongitud`** (0: apagada). En cada nacimiento, después de las mutaciones de letra, cada letra
-  tiene esa probabilidad de provocar un cambio: la mitad de las veces se borra y la otra mitad se inserta
-  delante de ella una letra al azar, con las frecuencias de siempre. Va por letra, como la otra mutación:
-  si fuera por cromosoma, uno largo protegería a sus genes solo por ser largo.
+- **`mutacionLongitudCiclo`** (0: apagada; 0,0002 en `parametros.json`). En cada ciclo, cada organismo vivo
+  tiene esa probabilidad de ganar o perder una letra, tenga las que tenga: la mitad de las veces se inserta
+  una al azar, con las frecuencias de siempre, y la otra mitad se borra una de las suyas. Le cambia a él, en
+  vida, y lo heredan sus crías. Es la regla de Juan Luis (2026-12-26).
+- **`mutacionLongitud`** (0: apagada; 0,005 en `parametros-por-letra.json`). La regla antigua, **con la que
+  están hechas todas las corridas de esta ficha**: en cada nacimiento, después de las mutaciones de letra, cada
+  letra tiene esa probabilidad de provocar un cambio. Con ella, un cromosoma largo cambia más que uno corto;
+  con la nueva, los dos cambian igual.
 - Insertar y borrar son igual de probables: **la mutación sola no alarga ni acorta de media**. Si la
   longitud media se mueve siempre hacia el mismo lado, es selección.
 - Una letra insertada o borrada dentro de un gen corre a las de detrás y suele estropearlo.
@@ -25,7 +29,11 @@ Todo lo del experimento 8, segunda parte, sigue igual. Lo nuevo:
 - **`longitudMaxima`** (1000): sitio reservado en memoria. El mínimo son 4 letras, las de un código.
 - `longitudCromosoma` pasa a ser la longitud de los organismos al azar del arranque.
 
-Con los dos primeros a 0, los experimentos anteriores dan lo mismo, número a número.
+Con las dos mutaciones y el gasto a 0, los experimentos anteriores dan lo mismo, número a número.
+
+**Aviso: los resultados de abajo son de la regla antigua.** Con la nueva no se han repetido. El valor 0,0002
+está elegido para que haya más o menos los mismos cambios que en la base: 34 nacimientos por organismo y año
+(35 600 ciclos), con 40 letras a 0,005 cada una, dan 0,00019 cambios por organismo y ciclo.
 
 ## Pilotos
 
@@ -40,7 +48,7 @@ Por eso la base usa gastos de ese orden, que hacen que las letras pesen en el ba
 
 ## Corridas
 
-Base (`parametros.json`): tablero de 64 × 32, cinco capacidades (fotosíntesis, ataque, defensa, movilidad y
+Base (`parametros-por-letra.json`): tablero de 64 × 32, cinco capacidades (fotosíntesis, ataque, defensa, movilidad y
 reproducción), luz 6, mortalidad 10⁻⁴, 40 letras al empezar, las dos mutaciones a 0,005 y gasto de 0,01
 por letra. Seis semillas (1 a 6) y 40 años, unas 1 200 generaciones. Todas con
 `bash herramientas/series-longitud.sh`.
@@ -81,6 +89,110 @@ solo luz se queda en 17: siempre sobra algo.
 
 Predicción para `solo-luz-gratis`, escrita antes de verla: si el empuje de la mutación que se explica en
 «Por qué crece» existe, la longitud sube unas 2 o 3 letras en vez de bajar.
+
+## Predicciones para la regla nueva (escritas el 2026-12-26, antes de las corridas, por Claude; sin revisar por Juan Luis)
+
+Valen para las 13 series de 40 años y las 4 de 120 que se harán con `parametros.json` (`mutacionLongitudCiclo` =
+0,0002). Las medidas y el criterio de longitud óptima son los de arriba, sin cambios.
+
+**En qué se diferencian las reglas.** Con la antigua, la longitud solo cambia al nacer, y cada letra tiene su propia
+probabilidad (0,005): el doble de letras, el doble de cambios. Con la nueva, cada organismo vivo tiene en cada ciclo
+una probabilidad de 0,0002 de ganar o perder una letra, tenga las que tenga; le cambia a él en ese momento y lo
+heredan las crías que tenga después. Las mutaciones de letra (0,005 al nacer) son las mismas con las dos.
+
+### La cuenta
+
+Una generación son 35 600 ciclos entre los nacimientos por organismo y año: unos 1 040 ciclos en la base (34,2
+nacimientos). Cambios de longitud por organismo y generación:
+
+| Caso | Regla antigua (0,005 × letras) | Regla nueva (0,0002 × ciclos) |
+|---|---|---|
+| Base, 40 letras | 0,20 | 0,21 |
+| Base, 20 letras | 0,10 | 0,21 |
+| Base, 80 letras | 0,40 | 0,21 |
+| Solo fotosíntesis, 33 letras (1 210 ciclos) | 0,17 | 0,24 |
+| Poca mortalidad, 42 letras (2 980 ciclos) | 0,21 | 0,60 |
+
+Lo que más importa no es el total, sino **cuántos cambios caen dentro de un gen**. En la base, por generación:
+
+- **Antigua:** 17 × 0,005 = 0,085 por gen, con cualquier longitud. Las letras de más ni protegen ni estorban.
+- **Nueva:** 0,21 × 17 / letras. Con un gen son 0,18 con 20 letras, 0,09 con 40 y 0,04 con 80. **Las letras de más
+  protegen a los genes,** porque se llevan parte de los golpes.
+
+Un cambio dentro de un gen suele ser grave: en un gen perfecto (nivel 14), algo más de la mitad de los sitios lo dejan
+por debajo del nivel 7,6 que hace falta en la base. Así que la regla nueva añade una ventaja por ser largo que antes no
+existía. Es fuerte con pocas letras y se va perdiendo con muchas (baja con el cuadrado de la longitud). El gasto empuja
+al revés, y lo mismo con cualquier longitud. Debería haber, por tanto, una longitud en la que se compensen.
+
+Las cifras de abajo salen de una cuenta aproximada, no de una simulación: ventaja de protegerse, menos gasto, más el
+empuje de «Por qué crece», por lo variada que es la longitud en la población. El peso del gasto está ajustado con las series
+antiguas de solo fotosíntesis, así que acertarlas (30, 21 y 43 letras; salieron 32, 23 y 43) no la confirma. Con cinco
+capacidades se queda corta (45 en la base; salieron 65). Los valores centrales y los intervalos los he redondeado yo a
+ojo; espero que acierten unos cuatro de cada cinco.
+
+### Las 13 series de 40 años
+
+Letras en los años 30 a 40. Todas empiezan con 40 letras, menos `desde-20` y `desde-80`.
+
+| Serie | Antigua | Nueva (intervalo) | Por qué |
+|---|---|---|---|
+| `base` | 64,6 | 75 (65-90) | Más larga: tres genes que proteger. Pasadas las 40 letras hay menos cambios que antes, y eso la frena |
+| `desde-80` | 72,2 | 88 (78-100) | Más larga: antes bajaba de 80 a 72; ahora no debería bajar |
+| `desde-20` | 37,8 | 52 (42-65) | Más larga: con 20 letras hay el doble de cambios que antes, y es donde más protege cada letra |
+| `solo-luz` | 32,4 | 55 (45-70) | **Se invierte:** sube desde 40 en vez de bajar. A esa longitud, proteger el gen vale más que lo que cuesta la letra |
+| `toxicos` | 44,2 | 55 (46-68) | Más larga, pero menos que la base: la energía sigue justa |
+| `nutrientes` | 53,5 | 65 (54-78) | Más larga, como la base. No sé por qué salía más corta, así que supongo que la diferencia sigue |
+| `mas-luz` | 65,1 | 75 (62-90) | Como la base: el gasto pesa menos, pero con tanta luz un gen dañado también importa menos |
+| `poco-recambio` | 43,1 | 75 (58-95) | **La que más cambia:** casi el triple de cambios por generación. Deja de ir retrasada respecto a la base |
+| `coste-0.02` | 46,3 | 58 (48-70) | Más larga, y más corta que la base |
+| `coste-0.005` | 56,0 | 70 (58-85) | Más larga. No me atrevo a decir si por encima o por debajo de la base |
+| `gratis` | 59,7 | 78 (62-100) | Más larga: nada la frena. Seguirá subiendo a los 40 años y con mucha diferencia entre semillas |
+| `solo-luz-coste-0.02` | 23,1 | 46 (36-58) | **Deja de acortarse:** se queda cerca de las 40 de partida o algo por encima. Es la predicción más arriesgada |
+| `solo-luz-gratis` | 43,0 | 68 (55-85) | Mucho más larga. Si solo contara el empuje de «Por qué crece», subiría 3 o 4 letras, como antes |
+
+Las letras que se ganen serán casi todas **de más**: las útiles seguirán en 17 con solo fotosíntesis y entre 45 y 52 en la
+base, con los mismos tres genes. No espero ninguna extinción; si la hay, en `toxicos`.
+
+### Las 4 series de 120 años
+
+Letras en los años 90 a 120.
+
+| Serie | Antigua | Nueva (intervalo) | Por qué |
+|---|---|---|---|
+| `base` | 71,3 | 90 (75-110) | Sigue subiendo después de los 40 años, cada vez más despacio |
+| `desde-20` | 57,1 | 78 (60-95) | Sube más deprisa que antes, pero sale con retraso |
+| `desde-80` | 83,5 | 100 (85-120) | Cerca de donde protegerse y gastar se compensan; casi quieta |
+| `solo-luz` | 19,5 | 65 (50-85) | **Se invierte:** antes bajaba sin parar; ahora sube y se frena |
+
+### Los hallazgos, uno a uno
+
+- **19.1 (no hay una longitud óptima única): se mantiene con el criterio, pero más débil.** Espero que `base` y
+  `desde-80` coincidan a los 120 años y que `desde-20` siga por debajo, más cerca que antes en proporción. Ahora sí hay algo que
+  empuja hacia una misma longitud, así que las tres deberían acercarse con el tiempo. *Me equivoco* si las tres cumplen el
+  criterio a los 120 años (habría óptimo), o si la distancia entre `desde-20` y `desde-80` no es menor en los años 90-120
+  que en los 30-40. Ojo: según la auditoría, con seis semillas el criterio falla un 18 % de las veces aunque las tres
+  medias sean iguales, y con la regla antigua el par 40-80 lo incumplía por muy poco.
+- **19.2 (con un solo gen, más gasto, más corto): se mantiene el orden, cambia el resto.** Espero 68, 55 y 46 letras
+  con gastos de 0, 0,01 y 0,02: más corto cuanto más cuesta, pero ninguna claramente por debajo de las 40 de
+  partida. *Me equivoco* si el orden no sale o si `solo-luz` baja de 40.
+- **19.3 (con cinco capacidades se alarga aunque cueste): se mantiene y se refuerza.** Desde 40 letras crecerá con los
+  cuatro gastos, y el nivel de fotosíntesis volverá a subir con el gasto. *Me equivoco* si alguna de las cuatro series
+  acaba por debajo de 45 letras o si el nivel no sube de `gratis` a `coste-0.02`. No predigo el orden entre 0, 0,005 y 0,01:
+  con seis semillas no se distinguía antes y no creo que se distinga ahora.
+- **19.4 (el cromosoma puede acabar más corto que el gen): deja de pasar.** Con 17 letras, todos los cambios caen en el
+  gen, que es lo peor con la regla nueva. Ninguna semilla de `solo-luz` bajará de 30 en los años 90-120. *Me equivoco* si
+  alguna baja de 30 (y si es de 17, el hallazgo se mantiene); si la media baja de 40, falla la idea entera.
+- **19.5 (con tóxicos, más corto): se mantiene,** con unas 20 letras menos que la base (antes, unas 20 en los años
+  30-40). *Me equivoco* si el intervalo del 95 % de la diferencia en los años 30-40 incluye el 0. Aunque acierte, no dirá por qué: la causa
+  sigue sin comprobar, y estas 13 series no llevan el control que falta (un gasto parecido que no sea un tóxico).
+
+**La prueba más limpia son las tres series de solo fotosíntesis,** porque no se mezclan con el sitio que piden los genes
+nuevos. Si `solo-luz` acaba en 40 letras o menos y `solo-luz-gratis` por debajo de 50, las letras de más no protegen
+como digo, y los aciertos en las demás series no valdrían como apoyo de esta explicación.
+
+**Dónde no tengo base.** No sé cuánto variará la longitud dentro de la población con la regla nueva, y de eso depende la
+velocidad: si varía la mitad, irá hacia el mismo sitio más despacio. Tampoco sé cómo afecta que el cambio sea en vida, y
+no al nacer; he supuesto que da igual.
 
 ## Resultados
 
@@ -243,7 +355,9 @@ medio 9,6).
 
 ## Lo que queda
 
-1. **Por qué no se juntan:** ver si las letras de más se mueven al azar una vez que la población está en una
+1. **Repetir las corridas con la regla nueva** (`mutacionLongitudCiclo`): los hallazgos 19.1 a 19.5 son de la
+   antigua y pueden cambiar.
+2. **Por qué no se juntan:** ver si las letras de más se mueven al azar una vez que la población está en una
    longitud, o si hay algo que las sujeta. Las corridas largas de 120 años ya están hechas.
-2. `gratis` con más semillas, para separar las dos explicaciones de por qué crece.
-3. Otra tasa de `mutacionLongitud`: si las letras de más dependen de ella, son cosa de la mutación.
+3. `gratis` con más semillas, para separar las dos explicaciones de por qué crece.
+4. Otra tasa de `mutacionLongitud`: si las letras de más dependen de ella, son cosa de la mutación.

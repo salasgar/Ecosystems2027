@@ -5,7 +5,7 @@ import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
-import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
+import { prepararCromosomas, ponerCromosoma, cambiarLongitudDe, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
@@ -269,6 +269,18 @@ export function derivar(mundo, i) {
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
 export function recalcularDerivados(mundo) {
   for (let i = 0; i < mundo.N; i++) derivar(mundo, i);
+}
+
+/**
+ * Mutación de la longitud del cromosoma en vida (`mutacionLongitudCiclo`): cada uno de
+ * los `N` primeros organismos tiene esa probabilidad de ganar o perder una letra. En
+ * vez de tirar un dado por organismo, se sortea a cuántos está el siguiente que muta.
+ */
+export function mutarLongitudEnVida(mundo, N, est) {
+  const mu = mundo.p.mutacionLongitudCiclo;
+  for (let i = geometrica(est, mu) - 1; i < N; i += geometrica(est, mu)) {
+    if (cambiarLongitudDe(mundo, i, est)) derivar(mundo, i);
+  }
 }
 
 /** Vuelve a sortear el próximo ciclo candidato a muerte por azar de todos. */

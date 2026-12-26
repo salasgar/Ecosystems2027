@@ -7,7 +7,7 @@ import {
   LARGO_MINIMO, CIFRA_POR_NIVEL, letrasDeTexto, textoDeLetras, tablaDeCodigo, nivelDe, posicionDe, nivelViable, balanceEn,
   mutarLongitud, cromosomaDe, letrasUtiles, distanciaDeEdicion, distanciaGenetica, activas,
 } from '../js/motor/cromosoma.js';
-import { crearMundo, sembrar, recalcularDerivados } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, recalcularDerivados, mutarLongitudEnVida } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { crearAzar } from '../js/motor/azar.js';
 import { guardarSimulacion, cargarSimulacion, estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
@@ -274,4 +274,96 @@ test('estadísticas: letras media, mínima y máxima, y el gasto en letras separ
   assert.ok(ultimo('letrasMinima') <= ultimo('letrasMedia') && ultimo('letrasMedia') <= ultimo('letrasMaxima'));
   assert.ok(ultimo('gastoCromosoma') > 0);
   cerca(ultimo('gastoBase'), m.p.mantenimiento, 1e-5);
+});
+
+// --- La regla por individuo y ciclo (mutacionLongitudCiclo) ---------------------------
+
+const POR_CICLO = { mutacionLongitud: 0, mutacionLongitudCiclo: 0.0005 };
+
+/** Si `largo` es `corto` con una letra más en algún sitio. */
+const sobraUna = (corto, largo) => {
+  let q = 0;
+  while (q < corto.length && corto[q] === largo[q]) q++;
+  return largo.length === corto.length + 1 && corto.slice(q) === largo.slice(q + 1);
+};
+
+test('por ciclo: a cada individuo le toca con esa probabilidad, tenga las letras que tenga, y es una letra de más o de menos', () => {
+  const m = mundoMudo({ cromosoma: 'si', longitudCromosoma: 20, mutacionLongitudCiclo: 0.1, longitudMaxima: 400 });
+  const corto = '01234'.repeat(4), largo = '01234'.repeat(40);
+  for (let c = 0; c < 10; c++) colocar(m, 0, c, genes({ cromosoma: c % 2 ? largo : corto }), 1);
+  const veces = 20000;
+  const cambios = [0, 0], suma = [0, 0];
+  const sitios = new Set();
+  for (let k = 0; k < veces; k++) {
+    mutarLongitudEnVida(m, m.N, m.azar);
+    for (let i = 0; i < m.N; i++) {
+      const original = i % 2 ? largo : corto;
+      const d = m.letras[i] - original.length;
+      if (d === 0) continue;
+      const ahora = cromosomaDe(m, i);
+      assert.ok(d === 1 ? sobraUna(original, ahora) : sobraUna(ahora, original), `${original} → ${ahora}`);
+      cambios[i % 2]++;
+      suma[i % 2] += d;
+      if (i % 2 === 0) { let q = 0; while (q < 20 && ahora[q] === original[q]) q++; sitios.add(q); }
+      m.cromosoma.set(letrasDeTexto(original), i * m.largoCromosoma);
+      m.letras[i] = original.length;
+    }
+  }
+  const esperados = 5 * veces * 0.1;
+  for (const k of [0, 1]) {
+    assert.ok(Math.abs(cambios[k] - esperados) < 5 * Math.sqrt(esperados), `${cambios[k]} cambios y se esperaban ${esperados}`);
+    assert.ok(Math.abs(suma[k]) < 5 * Math.sqrt(cambios[k]), `balance ${suma[k]}: insertar y borrar, igual de probables`);
+  }
+  assert.ok(sitios.size >= 19, 'en cualquier sitio');
+});
+
+test('por ciclo: cambia al propio organismo en vida, con sus cifras y su gasto, sin que nazca nadie', () => {
+  const m = mundoMudo({ cromosoma: 'si', longitudCromosoma: 40, mutacionLongitudCiclo: 0.05, longitudMaxima: 100, costeLetra: 0.01, mantenimiento: 0.5 });
+  for (let c = 0; c < 8; c++) colocar(m, 4, c, genes({ cromosoma: FOTO + '3'.repeat(23), cap: 1e6 }), 1e5);
+  const cifras = Array.from(m.fotosintesis.subarray(0, 8));
+  avanzar(m, 400);
+  assert.equal(m.N, 8);
+  assert.equal(m.cont.nacimientos, 0);
+  assert.ok(Array.from(m.letras.subarray(0, 8)).some((n) => n !== 40));
+  assert.notDeepEqual(Array.from(m.fotosintesis.subarray(0, 8)), cifras);
+  for (let i = 0; i < 8; i++) cerca(m.gastoFijo[i], m.p.mantenimiento + m.p.costeCapacidad * m.cap[i] + 0.01 * m.letras[i]);
+  verificarEstado(m);
+});
+
+test('por ciclo: no baja del mínimo ni pasa del máximo', () => {
+  const m = mundoMudo({ cromosoma: 'si', longitudCromosoma: 20, mutacionLongitudCiclo: 1, longitudMaxima: 21 });
+  colocar(m, 0, 0, genes({ cromosoma: '01234' }), 1);
+  let menor = 99, mayor = 0;
+  for (let k = 0; k < 20000; k++) {
+    mutarLongitudEnVida(m, 1, m.azar);
+    menor = Math.min(menor, m.letras[0]);
+    mayor = Math.max(mayor, m.letras[0]);
+  }
+  assert.deepEqual([menor, mayor], [LARGO_MINIMO, 21]);
+});
+
+test('por ciclo: se hereda, trocear avanzar da lo mismo, y guardar y cargar continúa igual', () => {
+  const a = mundo19(POR_CICLO);
+  avanzar(a, 9000);
+  const b = mundo19(POR_CICLO);
+  for (let k = 0; k < 900; k++) avanzar(b, 10);
+  assert.deepEqual(estado(b), estado(a));
+  const { mundo: c } = cargarSimulacion(guardarSimulacion(a, null));
+  avanzar(a, 3000);
+  avanzar(c, 3000);
+  assert.deepEqual(estado(c), estado(a));
+  verificarEstado(a);
+  assert.ok(a.cont.nacimientos > 300);
+  assert.ok(new Set(a.letras.subarray(0, a.N)).size > 3);
+});
+
+// Calculada con el motor anterior a la regla por ciclo (commit 3cd49dd), con Node 26.5.0.
+const HUELLA = { N: 155, azar: [1356574388, -1853675454, -2045567870, 363552], nacimientos: 413, letras: 9327 };
+
+test('regla antigua: da lo mismo, número a número, que antes de añadir la regla por ciclo', () => {
+  const m = mundo19();
+  avanzar(m, 6000);
+  let suma = 0;
+  for (let i = 0; i < m.N; i++) suma += m.letras[i];
+  assert.deepEqual({ N: m.N, azar: Array.from(m.azar), nacimientos: m.cont.nacimientos, letras: suma }, HUELLA);
 });

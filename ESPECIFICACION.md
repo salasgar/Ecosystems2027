@@ -321,12 +321,17 @@ decisiones y quién las tomó, está en la
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
   probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
   `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
-- **Longitud que cambia** (`mutacionLongitud`, por defecto 0; experimento 19). En cada nacimiento y en
-  cada clon, después de las mutaciones de letra, cada letra tiene esa probabilidad de provocar un
-  cambio: la mitad de las veces se borra y la otra mitad se inserta delante de ella una letra al azar.
-  Las dos cosas son igual de probables, así que la mutación sola no alarga ni acorta de media. Los
-  organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`.
-  Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Longitud que cambia** (`mutacionLongitudCiclo`, por defecto 0; experimento 19). Al empezar cada ciclo,
+  antes de los turnos, cada organismo vivo tiene esa probabilidad de que su cromosoma cambie en una letra,
+  tenga las que tenga: la mitad de las veces se inserta una al azar en un sitio cualquiera y la otra mitad se
+  borra una de las suyas, elegida al azar. Cambia el propio organismo (sus capacidades y su gasto se vuelven a
+  calcular en ese momento) y lo heredan las crías que tenga después. Al nacer no hay cambios de longitud.
+  Los organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`:
+  lo que se saldría no se hace. Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Regla antigua de la longitud** (`mutacionLongitud`, por defecto 0), con la que se hicieron las corridas del
+  experimento 19 del 2026-12-26. En cada nacimiento y en cada clon, después de las mutaciones de letra, cada
+  letra tiene esa probabilidad de provocar un cambio: la mitad de las veces se borra y la otra mitad se
+  inserta delante de ella una letra al azar. Los límites son los mismos.
 - **Coste por letra** (`costeLetra`, por defecto 0). El gasto fijo de cada ciclo sube en `costeLetra` por
   cada letra del cromosoma, haga algo o no. Vale también con la longitud fija.
 - **Reposición con clones** (`clonesArranque = si`, sobre la fase de arranque): cada día, si

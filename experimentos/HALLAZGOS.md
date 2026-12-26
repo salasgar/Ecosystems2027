@@ -284,6 +284,9 @@ simular.
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
 ecosistema. Sin revisar por Juan Luis.
 
+Hallazgos obtenidos con la regla antigua (letras insertadas o borradas al nacer, con probabilidad por letra). Con
+la nueva, por individuo y ciclo, no se han repetido.
+
 - **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
   llega a 57, 71 y 84. La diferencia está sobre todo en las letras de más: la longitud de partida deja huella.
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
