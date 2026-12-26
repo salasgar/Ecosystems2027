@@ -5,6 +5,43 @@ import { tablaDeRutas, textoRuta, margenDe, nombreSustancia } from '../motor/rut
 
 const decimal = (v, n = 2) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: n }).format(v);
 
+/** Escalas de mapa que se suman a las de `mapa.js`. */
+export const ESCALAS_RUTAS = {
+  // `colorDirecto`: el Worker manda en cada casilla el color ya hecho (ver trabajador/rutas.js).
+  rutas: { nombre: 'Combinación de rutas', colorDirecto: true, min: 0, max: 1, paleta: 'secuencial' },
+  numeroRutas: { nombre: 'Número de rutas (sin los testigos)', min: 0, max: 12, log: false, paleta: 'secuencial' },
+};
+
+/** Si el color del mapa `modo` es de los que solo enseñan algo con rutas metabólicas. */
+export const esColorDeRutas = (modo) => modo in ESCALAS_RUTAS;
+
+/**
+ * Leyenda del mapa por combinación de rutas, en `caja`: las más corrientes, con su color y
+ * la parte de la población que las tiene. `combinaciones` es lo que manda el Worker con
+ * cada fotograma (o null si aún no hay). Solo toca la página si ha cambiado algo.
+ */
+export function leyendaDeRutas(caja, combinaciones) {
+  const { distintas = 0, lista = [] } = combinaciones ?? {};
+  const textos = lista.map((c) => `${c.rutas || 'ninguna'} (${decimal(100 * c.parte, 0)} %)`);
+  textos.push(distintas > lista.length
+    ? `${distintas - lista.length} combinaciones más. Mismo color, mismas rutas; los testigos no cuentan.`
+    : 'Mismo color, mismas rutas; los testigos no cuentan.');
+  const firma = textos.join('|');
+  if (caja.dataset.rutas === firma) return;
+  caja.textContent = '';
+  textos.forEach((texto, k) => {
+    const elemento = document.createElement('span');
+    if (k < lista.length) {
+      const muestra = document.createElement('i');
+      muestra.style.background = `#${lista[k].color.toString(16).padStart(6, '0')}`;
+      elemento.append(muestra);
+    }
+    elemento.append(texto);
+    caja.append(elemento);
+  });
+  caja.dataset.rutas = firma;
+}
+
 let tabla = null;
 let claveTabla = '';
 

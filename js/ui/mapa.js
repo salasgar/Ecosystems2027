@@ -4,6 +4,7 @@
 import { tablaDeColor } from './paletas.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { ESCALAS_CAPACIDADES } from './capacidades.js';
+import { ESCALAS_RUTAS } from './rutas.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
@@ -36,6 +37,7 @@ export const ESCALAS = {
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
   letras: { nombre: 'Letras del cromosoma', min: 4, max: 500, log: true, paleta: 'secuencial' },
   ...ESCALAS_CAPACIDADES,
+  ...ESCALAS_RUTAS,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
   cadena: {
@@ -146,7 +148,7 @@ export class Mapa {
           r = tabla[t];
           g = tabla[t + 1];
           b = tabla[t + 2];
-          if (escala.rgb) { r = (v >> 16) & 255; g = (v >> 8) & 255; b = v & 255; } // ver ESCALAS_CAPACIDADES
+          if (escala.rgb || escala.colorDirecto) { r = (v >> 16) & 255; g = (v >> 8) & 255; b = v & 255; } // ver ESCALAS_CAPACIDADES y ESCALAS_RUTAS
           if (!dia) {
             r = r * ATENUACION_NOCHE + VACIO_NOCHE[0] * (1 - ATENUACION_NOCHE);
             g = g * ATENUACION_NOCHE + VACIO_NOCHE[1] * (1 - ATENUACION_NOCHE);

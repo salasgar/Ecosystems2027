@@ -17,6 +17,7 @@ export function construirFormulario(formulario, valores, alCambiar) {
   formulario.textContent = '';
   for (const grupo of GRUPOS) {
     const detalles = document.createElement('details');
+    detalles.dataset.grupo = grupo.clave;
     detalles.open = ABIERTOS.has(grupo.clave);
     const resumen = document.createElement('summary');
     resumen.textContent = grupo.nombre;
@@ -70,6 +71,12 @@ export function construirFormulario(formulario, valores, alCambiar) {
     }
     formulario.append(detalles);
   }
+}
+
+/** Despliega un grupo de parámetros. */
+export function abrirGrupo(formulario, grupo) {
+  const detalles = formulario.querySelector(`details[data-grupo="${grupo}"]`);
+  if (detalles) detalles.open = true;
 }
 
 /** Vuelca unos valores en el formulario ya construido. */

@@ -5,7 +5,7 @@ import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } f
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
-import { construirFormulario, rellenarFormulario, marcarPendientes } from './controles.js';
+import { construirFormulario, rellenarFormulario, marcarPendientes, abrirGrupo } from './controles.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
@@ -14,7 +14,7 @@ import { COLORES_RGB, coloresEnMundo, ponerColor } from '../trabajador/capacidad
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
-import { detalleRutas } from './rutas.js';
+import { detalleRutas, esColorDeRutas, leyendaDeRutas } from './rutas.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -120,6 +120,7 @@ trabajador.onmessage = ({ data }) => {
       ultimoFotograma = data;
       enMarcha = data.enMarcha;
       pintarMapa();
+      if (modoColor === 'rutas' && data.modo === 'rutas') leyendaDeRutas($('leyenda-categorias'), data.combinaciones);
       actualizarMarcador(data);
       break;
     case 'series':
@@ -270,12 +271,17 @@ function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
   if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
-  const categorica = Boolean(escala.categorias);
+  const categorica = Boolean(escala.categorias) || modoColor === 'rutas';
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
   if (categorica) {
     const caja = $('leyenda-categorias');
+    delete caja.dataset.rutas;
     caja.textContent = '';
+    if (modoColor === 'rutas') {
+      if (ultimoFotograma?.modo === 'rutas') leyendaDeRutas(caja, ultimoFotograma.combinaciones);
+      return;
+    }
     for (const { nombre, color } of escala.categorias) {
       const elemento = document.createElement('span');
       const muestra = document.createElement('i');
@@ -286,7 +292,7 @@ function actualizarLeyenda() {
     return;
   }
   $('leyenda-min').textContent = cifras(escala.min);
-  $('leyenda-max').textContent = cifras(escala.max);
+  $('leyenda-max').textContent = cifras(escala.max) + (modoColor === 'numeroRutas' ? ' o más' : '');
   mapa.dibujarLeyenda($('leyenda-barra'), escala);
 }
 
@@ -607,6 +613,7 @@ function actualizarPanel() {
   const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
   for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
   for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
+  for (const op of $('s-color').querySelectorAll('[data-rutas="si"]')) op.hidden = enMundo?.rutas !== 'si';
   for (const op of $('s-color').querySelectorAll('[data-longitud="si"]')) op.hidden = !conLongitud(enMundo);
   for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
   const lista = $('avisos');
@@ -715,6 +722,15 @@ async function cargarExperimento(carpeta) {
       $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
     }
+    // Con rutas metabólicas los organismos solo se distinguen en qué rutas tienen: el mapa enseña
+    // eso de entrada, y su grupo de parámetros aparece desplegado.
+    if (experimento.parametros.rutas === 'si') {
+      if (!esColorDeRutas($('s-color').value)) {
+        $('s-color').value = 'rutas';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'rutas');
+    }
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
@@ -731,6 +747,7 @@ async function cargarExperimento(carpeta) {
     const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
+      || (esColorDeRutas(modoColor) && experimento.parametros.rutas !== 'si')
       || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
@@ -1026,6 +1043,15 @@ $('s-ritmo').value = leer('ritmo', '0');
 $('s-color').value = modoColor in ESCALAS ? modoColor : 'vel';
 modoColor = $('s-color').value;
 construirFormulario($('formulario'), parametros, alCambiarParametro);
+if (parametros.rutas === 'si') {
+  abrirGrupo($('formulario'), 'rutas');
+  // Si nadie se mueve, el mapa por velocidad sale de un solo color: se enseñan las rutas.
+  if (modoColor === 'vel' && parametros.velocidadInicialMax === 0 && parametros.sigmaVelocidad === 0) {
+    modoColor = 'rutas';
+    $('s-color').value = modoColor;
+    guardar('color', modoColor);
+  }
+}
 
 // La ficha recordada puede haber cambiado en el repositorio: se vuelve a leer.
 if (experimento && !(experimento.carpeta in NOMBRES_EXPERIMENTOS && experimento.parametros)) experimento = null;
