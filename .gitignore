@@ -1,5 +1,6 @@
 .DS_Store
 node_modules/
+experimentos/26-trueque/crudos.tar.gz
 .claude/sesiones/
 # Avance y salidas a medias de los lotes de simulaciones
 experimentos/**/resultados/**/*.log
@@ -7,4 +8,3 @@ experimentos/**/resultados/**/*.log
 experimentos/**/resultados/**/*.pid
 experimentos/19-longitud-del-cromosoma/resultados/*.log
 experimentos/19-longitud-del-cromosoma/resultados/*.parcial
-experimentos/26-trueque/crudos.tar.gz

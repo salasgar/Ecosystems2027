@@ -9,9 +9,6 @@
 //      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
 //      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
 //      (va dentro de su gasto fijo).
-//      Con trueque (experimento 26), también antes de los turnos se recogen los dos
-//      minerales y se hacen los tratos (trueque.js, comerciarTodos); en 7 hacen falta
-//      los dos para criar.
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -26,6 +23,8 @@
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
 //      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad
+//      Con trueque (experimento 26) hacen falta además dos minerales, que se recogen y se
+//      cambian antes de los turnos (trueque.js, comerciarTodos).
 //
 // Con la cadena trófica y días de arranque, al empezar cada día del arranque se
 // reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
