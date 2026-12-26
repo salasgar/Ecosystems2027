@@ -75,3 +75,8 @@ test('CSV: tantas columnas en cada fila como nombres en la cabecera (con las opc
     for (const f of filas) assert.equal(f.length, cabecera.length);
   }
 });
+
+test('errorTipicoDe: desviación con n − 1 dividida por la raíz de n', { todo: 'auditoría 8: divide por n' }, () => {
+  cerca(errorTipicoDe([1, 2, 3]), 1 / Math.sqrt(3));
+  cerca(errorTipicoDe([4, 6]), 1);
+});
