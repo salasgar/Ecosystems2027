@@ -1043,8 +1043,8 @@ tipo**, y entonces todo da lo mismo que antes, número a número.
 
 #### Corridas de los tipos de ataque
 
-**Estado (2026-12-26): preparadas, sin lanzar.** Pedidas por Juan Luis; el diseño es de Claude,
-revisable.
+**Estado (2026-12-26): lote en espera de que el Mac quede libre, sin resultados.** Pedidas por Juan
+Luis; el diseño es de Claude, revisable.
 
 **Preguntas**
 
@@ -1077,7 +1077,8 @@ bash herramientas/series-tipos-ataque.sh 6        # 6 hilos; en resultados/tipos
 node herramientas/comparar-tipos-ataque.mjs       # la comparación; vale con el lote a medias
 ```
 
-El lote se puede cortar y volver a lanzar: se salta las series terminadas.
+El lote se puede cortar y volver a lanzar: se salta las series terminadas. Para que empiece solo cuando
+acaben las simulaciones de otras sesiones: `bash herramientas/esperar-mac-libre.sh ORDEN`.
 
 **Medidas, fijadas antes de lanzarlas.** Las de la segunda parte, y además:
 
