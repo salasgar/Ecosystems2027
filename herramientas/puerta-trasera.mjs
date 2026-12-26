@@ -52,7 +52,8 @@ function paso(mundo, seg, dia) {
   avanzar(mundo, MUESTRA * p.ciclosPorDia);
   const N = mundo.N, padre = new Int32Array(N), comido = new Int32Array(N);
   for (let i = 0; i < N; i++) { padre[i] = mundo.rastro[2 * i]; comido[i] = padre[i] < 0 ? 0 : mundo.rastro[2 * i + 1]; }
-  const c = seg.muestra(dia, { ...fotoDeMundo(mundo), comido }, padre);
+  const desde = mundo.t - MUESTRA * p.ciclosPorDia, nacido = Uint8Array.from({ length: N }, (_, i) => (mundo.nacimiento[i] >= desde ? 1 : 0));
+  const c = seg.muestra(dia, { ...fotoDeMundo(mundo), comido, nacido }, padre);
   ponerACero(mundo);
   return c;
 }
@@ -63,6 +64,9 @@ function fila(dia, c, mundo, antes, matados) {
     abiertas: CAMINOS.map((k) => r4(c.abiertas[k] / c.N)), reales: CAMINOS.map((k) => r4(c.reales[k] / c.N)), defensa: r4(c.defensaPlantas / Math.max(1, c.plantas)), conAtaque: r4(c.conAtaque / c.N),
     comidos: d('muertesDepredacion'), muertes, presas: Math.round(d('ingresoPresas')), luz: Math.round(d('ingreso')), matados,
     perfil: Object.fromEntries(Object.entries(c.perfil).map(([k, v]) => [k, [v[0], r4(v[1] / v[0]), r4(v[2] / v[0]), r4(v[3] / v[0])]])) }; // cuántas, ataque medio, parte con ataque, dieta media
+  f.soloLatitud = c.soloLatitud; // no cubren gastos en su fila, pero sí los cubrirían en la de más luz: cuántos, y cuántos con ataque
+  f.franjas = c.franjas;         // cuántos en cada franja de 15° de latitud y, al final, en las dos filas del borde
+  f.crias = c.crias;             // de cada grupo de la muestra anterior: cuántos eran, descendientes vivos ahora, nacidos desde entonces
   for (const k of ['muertesDepredacion', 'muertesAzar', 'muertesInanicion', 'ingresoPresas', 'ingreso']) antes[k] = q[k];
   return f;
 }
@@ -71,7 +75,8 @@ const mudanzasDesde = (seg, d) => { const de = (topada) => porCamino(seg.mudanza
 const eventos = (seg) => ({
   aperturas: { abiertas: porCamino(seg.aperturas.filter((x) => !x.previa), 'max'), reales: porCamino(seg.aperturas.filter((x) => !x.previa), 'maxReal') },
   aperturasMayores: seg.aperturas.filter((x) => !x.previa && x.max >= 0.005).sort((a, b) => b.maxReal - a.maxReal).slice(0, 40),
-  expuesto: seg.expuesto,
+  expuesto: { ...seg.expuesto },
+  descendencia: structuredClone(seg.descendencia), // copias: al bifurcar se ponen a cero
 });
 
 function raiz({ parametros, semilla, anioMax, estados }) {

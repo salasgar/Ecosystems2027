@@ -8,7 +8,7 @@
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CAMINOS } from './puerta-trasera-medida.mjs';
+import { CAMINOS, FRANJAS } from './puerta-trasera-medida.mjs';
 import { leerArgumentos, numeroCsv } from './argumentos.mjs';
 
 export const ALFA = 0.05, MINIMO_MUNDOS = 12, PREVIAS_MAX = 0.01;
@@ -46,6 +46,22 @@ export function faltaPara(R) {
   return null;
 }
 
+/**
+ * ¿Deja menos descendientes la etapa de cazadora que quedarse topada? Por mundo: los descendientes vivos a los diez días de esos
+ * grupos (`k` = 1; con 2, solo los nacidos en esos días), divididos por los que habrían dejado siendo tan fecundos como las topadas de
+ * ese mismo mundo en esos mismos días. Solo mundos con MIN_CRIAS organismos o más de esos grupos, sumando muestras.
+ */
+export const MIN_CRIAS = 200;
+export function descendenciaRelativa(brazos, grupos, k = 1) {
+  const v = [];
+  for (const { descendencia } of brazos) {
+    const t = [0, 1, 2, 3, 4].map((j) => grupos.reduce((x, g) => x + descendencia[g][j], 0));
+    if (t[0] >= MIN_CRIAS && t[k + 2] > 0) v.push(t[k] / t[k + 2]);
+  }
+  const menos = v.filter((x) => x < 1).length, mas = v.filter((x) => x > 1).length;
+  return { v, menos, mas, pMenos: colaBinomial(menos, menos + mas), pMas: colaBinomial(mas, menos + mas) };
+}
+
 /** Camino de un escape logrado: el que tiene más de la mitad de las escapadas en su máximo; si ninguno, `mixto`. */
 export function caminoDelMundo(b) {
   if (!b.escapa) return null;
@@ -73,7 +89,7 @@ export function veredicto(mundos) {
   return { n, porCaza, escapan: escapan.length, via, pVia: colaBinomial(via, escapan.length), tapiada, sinataque, escapanTapiada, ic, haceFalta, c1, c2, c3, c4, veredicto: v };
 }
 
-const pct = (x, d = 0) => `${(100 * x).toFixed(d).replace('.', ',')} %`;
+const pct = (x, d = 0) => (Number.isNaN(x) ? '—' : `${(100 * x).toFixed(d).replace('.', ',')} %`);
 const num = (x, d = 3) => (Number.isFinite(x) ? x.toFixed(d).replace('.', ',') : '—');
 const mediana = (v) => { const w = v.filter(Number.isFinite).sort((a, b) => a - b); return w.length ? (w[(w.length - 1) >> 1] + w[w.length >> 1]) / 2 : NaN; };
 
@@ -95,7 +111,7 @@ if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera-analisis.mjs') 
   L.push(`C1. Mundos en que las escapadas por la caza llegan al 5 %: ${ic(v.porCaza, v.n)} → ${v.c1 ? 'cumplido' : 'no cumplido'}`);
   L.push(`C2. De los mundos que escapan, por la caza: ${ic(v.via, v.escapan)}; p = ${num(v.pVia)} → ${v.c2 ? 'cumplido' : 'no cumplido'}`);
   for (const [c, b, t] of [['C3', 'tapiada', 'puerta tapiada'], ['C4', 'sinataque', 'sin ataque']]) L.push(`${c}. En ${v[b].n} mundos, escapan con caza y no con ${t}: ${v[b].si}; al revés: ${v[b].no}; p = ${num(v[b].p)} → ${v[c.toLowerCase()] ? 'cumplido' : 'no cumplido'}`);
-  L.push('', 'Brazo      | escapan | por caza / débil / sin defensa / directo / mixto | años hasta el escape, mediana | abiertas (5 % o más) | defensa media al final | comidos, parte de las muertes | muertos por tapiar, mediana');
+  L.push('', 'Brazo      | escapan | por caza / débil / sin defensa / directo / latitud / mixto | años hasta el escape, mediana | abiertas (5 % o más) | defensa media al final | comidos, parte de las muertes | muertos por tapiar, mediana');
   for (const b of ['caza', 'tapiada', 'sinataque']) {
     const w = mundos.map((m) => m[b]).filter(Boolean), cu = (k) => w.filter((x) => caminoDelMundo(x) === k).length;
     const comidos = (x) => x.serie.reduce((s, f) => s + f.comidos, 0) / x.serie.reduce((s, f) => s + f.muertes, 0);
@@ -112,12 +128,29 @@ if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera-analisis.mjs') 
     const a = mundos.flatMap((m) => m.caza.aperturasMayores.filter((x) => x.camino === k)), t = a.reduce((s, x) => s + x.max, 0), md = (q) => num(a.reduce((s, x) => s + x.max * x[q], 0) / t, 2);
     if (a.length) L.push(`${k.padEnd(10)} | ${a.length} aperturas · ataque ${md('ataqueTopada')} de topada, ${md('ataqueAbrir')} al abrir · dieta ${md('dietaTopada')} de topada, ${md('dietaAbrir')} al abrir · abren sin comer (dieta menor del 5 %): ${pct(a.filter((x) => x.dietaAbrir < SIN_COMER).reduce((s, x) => s + x.max, 0) / t)}`);
   }
+  // ¿Otro oficio o un valle?
+  L.push('', 'Descendientes vivos a los diez días, por cada uno que dejan las plantas topadas del mismo mundo en los mismos días (brazo «caza»; mediana de los mundos y extremos):');
+  for (const [t, gs] of [['sin el gen de la fotosíntesis, menos de 3 muestras', ['recien']], ['sin él, 3 muestras o más (cazadoras)', ['cazadoras']], ['toda la etapa sin él', ['recien', 'cazadoras']], ['con un gen que no da para vivir', ['debiles']], ['plantas que nunca estuvieron topadas', ['libres']], ['escapadas', ['escapadas']]]) {
+    const w = mundos.map((m) => m.caza), d = descendenciaRelativa(w, gs), h = descendenciaRelativa(w, gs, 2);
+    if (d.v.length) L.push(`${t} | ${num(mediana(d.v), 2)} (${num(Math.min(...d.v), 2)} a ${num(Math.max(...d.v), 2)}); contando solo los nacidos, ${num(mediana(h.v), 2)} | dejan menos en ${d.menos} mundos (p = ${num(d.pMenos)}) y más en ${d.mas} (p = ${num(d.pMas)})`);
+  }
+  // Latitud.
+  L.push('', 'Latitud, brazo «caza», sumando mundos y muestras: parte de cada grupo en cada franja de 15°, del ecuador a los polos, y en las dos filas del borde:');
+  for (const k of ['todos', 'topadas', 'cazadoras', ...CAMINOS]) {
+    const t = new Array(FRANJAS + 1).fill(0);
+    for (const m of mundos) for (const f of m.caza.serie) f.franjas[k]?.forEach((x, j) => { t[j] += x; });
+    const n = t.slice(0, FRANJAS).reduce((a, b) => a + b, 0);
+    if (n) L.push(`${k.padEnd(10)} | ${t.slice(0, FRANJAS).map((x) => pct(x / n)).join(' · ')} | borde ${pct(t[FRANJAS] / n, 2)}`);
+  }
+  const fuera = [0, 0, 0, 0];
+  for (const m of mundos) for (const f of m.caza.serie) { fuera[0] += f.soloLatitud[0]; fuera[1] += f.soloLatitud[1]; fuera[2] += f.N; fuera[3] += f.cazadoras * f.N; }
+  L.push(`No cubren gastos en su fila, aunque sí en la de más luz (con un umbral único contarían como plantas): ${pct(fuera[0] / fuera[2], 1)} de la población; las que atacan son el ${pct(fuera[1] / fuera[3])} de las cazadoras.`);
   // Tasas de aparición y de éxito, por camino.
   L.push('', 'Aperturas independientes por camino, sumando mundos: nacen / llegan al 0,1 % / 1 % / 5 % de la población (escapadas)');
   for (const b of ['caza', 'tapiada', 'sinataque']) {
     const s = CAMINOS.map((k) => [0, 1, 2, 3].map((j) => mundos.reduce((x, m) => x + (m[b]?.aperturas.reales[k][j] ?? 0), 0)));
     const ex = ['topadas', 'cazadoras'].map((k) => mundos.reduce((x, m) => x + (m[b]?.expuesto[k] ?? 0), 0) * 10 / 356);
-    L.push(`${b.padEnd(10)} | ${CAMINOS.map((k, i) => `${k} ${s[i].join('/')}`).join(' · ')} | por millón de años de planta topada, ${num(1e6 * (s[2][0] + s[3][0]) / ex[0], 1)} sin dejar de ser planta; por millón de años de cazadora de linaje topado, ${num(1e6 * s[0][0] / ex[1], 1)} por la caza`);
+    L.push(`${b.padEnd(10)} | ${CAMINOS.map((k, i) => `${k} ${s[i].join('/')}`).join(' · ')} | por millón de años de planta topada, ${num(1e6 * (s[2][0] + s[3][0] + s[4][0]) / ex[0], 1)} sin perder un nivel que da para vivir en la fila con más luz; por millón de años de cazadora de linaje topado, ${num(1e6 * s[0][0] / ex[1], 1)} por la caza`);
   }
   // Control: cambios de sitio de los genes en linajes sin tope, en las raíces de todas las semillas y en el brazo `caza`.
   L.push('', 'Cambios de sitio de los genes (raíces de todas las semillas y brazo «caza»): nacen / 0,1 % / 1 % / 5 %');

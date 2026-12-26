@@ -25,8 +25,8 @@ dejar de vivir de la luz. Al pasar la medida nueva por los 18 mundos ya simulado
 ([`articulo-medida-nueva.txt`](resultados/articulo-medida-nueva.txt); son datos de exploración, no confirman nada):
 
 - Los tres casos del artículo salen igual (02:57 semillas 1 y 4, 02:23 semilla 1): escapan **por la caza**.
-- **Hay un cuarto mundo topado que escapó, y no está en el artículo: 02:57, semilla 8.** En el año 4,5 el 95 % eran plantas
-  topadas; en el 8,4, el 93,5 % eran escapadas, **todas sin dejar de ser plantas**, moviendo el gen de la defensa.
+- **Hay un cuarto mundo topado que escapó, y no está en el artículo: 02:57, semilla 8.** En el año 4,6 el 94 % eran plantas
+  topadas; en el 8,1, el 92,6 % eran escapadas, **todas sin dejar de ser plantas**, moviendo el gen de la defensa.
   Tenían algo de ataque (1,1 a 1,8 de 14), así que alguna presa pudieron comer; esas corridas no guardaron cuánto.
 
 La cuenta de partida no es 3 de 3, sino 3 de 4. Por eso la medida de abajo mira los dos genes.
@@ -38,14 +38,15 @@ nadie elige linajes.
 
 | Palabra | Qué es |
 |---|---|
-| Planta | La luz le cubre los gastos (la del artículo) |
-| Techo | Defensa máxima posible para quien siga siendo planta con los dos genes en esos sitios (cálculo exacto, el del artículo) |
+| Planta | La luz le cubre los gastos **en la fila donde vive**, con la luz media del año. En el ecuador hace falta un nivel de fotosíntesis de 1,14; a 45°, 1,6; a 60°, 2,2; a 80°, 5,7. El artículo usaba 1,13 en todas partes |
+| Techo | Defensa máxima posible para quien siga siendo planta con los dos genes en esos sitios (cálculo exacto, el del artículo). Se calcula con el umbral de la fila con más luz: es una propiedad del cromosoma y no cambia al mudarse |
 | Topada | Planta con los dos genes y techo menor que 7 (la mitad de 14) |
 | Abrir | Un linaje que venía de topada pasa a ser planta con techo de 7 o más, y al menos 1 mayor que el de su antepasada |
 | **Escapada** | Planta de un linaje que ha abierto y con una defensa **de verdad** al menos 1 mayor que el techo de su antepasada topada: algo que aquella no podía tener |
 | Camino | Qué hizo el linaje entre su última muestra de topada y la primera de abierta |
 | … por la caza | Estuvo 3 muestras seguidas o más (20 días) **sin el gen de la fotosíntesis**. La reserva llena dura 16,5 días: tuvo que comer |
-| … débil | Dejó de ser planta menos tiempo, o conservando un gen que no le daba para vivir |
+| … débil | Tuvo menos fotosíntesis de la que hace falta en la fila con más luz, pero menos tiempo o sin perder el gen |
+| … por latitud | Conservó siempre fotosíntesis de sobra para vivir en la fila con más luz, pero alguna vez no en la suya. No es la puerta trasera: nunca dejó de tener el gen que choca. No se tapia, y no cuenta como caza |
 | … directo, o sin defensa | Fue planta en todas las muestras (en el segundo, perdiendo por el camino el gen de la defensa) |
 | **Escape logrado** | En algún momento, el 5 % de la población o más son escapadas (el listón del artículo para un sitio nuevo) |
 
@@ -168,7 +169,48 @@ El 2026-12-26, con la tanda todavía en la cola y sin haber simulado ninguna de 
 | No se guardaba si las plantas que escapan comían | Ataque y dieta en cada apertura y en la serie | Después no se puede recuperar |
 | — | Los recuentos aparte (sin plantas libres, techo bajo, muertos del camino débil) | Casos dudosos que convenía separar |
 
-Las definiciones de topada, escapada y camino, las semillas y las predicciones no han cambiado.
+Las definiciones de topada, escapada y camino, las semillas y las predicciones no cambiaron en esa revisión. Una de ellas, la de planta,
+cambió en la siguiente.
+
+## Cambios tras la auditoría de las herramientas (antes de simular)
+
+El 2026-12-26 por la noche, todavía sin simular ninguna semilla de la réplica, una auditoría vio que el artículo decide quién «vive de la
+luz» con un umbral único, el del ecuador, en mundos donde la luz disminuye hacia los polos. La medida de esta réplica lo había heredado.
+
+| Antes | Ahora | Por qué |
+|---|---|---|
+| Umbral único de 1,13 para ser planta | El de cada fila, con la luz media del año | Lejos del ecuador contaba como plantas a quienes no cubrían gastos, y podía tomar por vuelta a la luz un cambio que ahí no da para vivir |
+| Cuatro caminos | Uno más, «por latitud» | Sin él, mudarse hacia un polo y volver habría pasado por camino débil, y se habría tapiado a quien no venía de cazar |
+| — | Cuántos cambian de clase con el umbral nuevo (`soloLatitud`) | Para saber cuánto pesaba el error |
+| — | En qué latitud está cada grupo, y cuántos en las dos filas del borde | Las casillas del borde tienen 5 vecinas en vez de 8 y son un refugio: hay que ver si las topadas o las escapadas se juntan ahí |
+| — | Descendientes vivos a los diez días de cada grupo | Ver «¿Otro oficio o un valle?» |
+
+El techo, el tope, el margen, los criterios, las semillas y los brazos son los mismos. Al volver a pasar la medida por los 18 mundos del
+artículo ([`articulo-medida-nueva.txt`](resultados/articulo-medida-nueva.txt)), escapan los mismos cuatro y por los mismos caminos; cambian los
+porcentajes (con el umbral único → por fila: 02:57 semilla 1, del 92 al 85 % de escapadas; semilla 4, 27 y 27 %; semilla 8, del 93,5 al 92,6 %; 02:23 semilla 1, 44 y 44 %).
+En los mundos de esos dos archivos el umbral único contaba como plantas a entre un 0,5 y un 6 % que no cubría gastos en su fila. Pesa
+más en los cazadores: entre el 15 y el 96 % de quienes atacan sin poder vivir de la luz donde están se contaban como plantas (los porcentajes más altos, en los mundos con pocos cazadores).
+
+**Las parejas son de verdad.** Dos mundos con la misma semilla y distintos parámetros no están emparejados: el azar se separa enseguida. Aquí no es el
+caso: `caza`, `tapiada` y `sinataque` salen del **mismo mundo ya formado**, guardado al bifurcar (`sNNN.eco`; función `brazo` de
+`puerta-trasera.mjs`), así que C3 y C4 comparan cada mundo consigo mismo.
+
+### ¿Otro oficio o un valle?
+
+Que un linaje empeore un rato y así llegue a algo mejor («cruzar un valle») ya está descrito, por ejemplo en organismos digitales (Lenski y otros, 2003;
+Covert y otros, 2013). Para saber si esto es lo mismo, se cuentan los descendientes vivos que deja a los diez días cada organismo sin
+el gen de la fotosíntesis y de linaje topado, y se dividen por los que dejan **las plantas topadas del mismo mundo en los mismos días**. Se da aparte para
+quien lo acaba de perder (menos de 3 muestras) y para las cazadoras asentadas. **No decide el veredicto**; se leerá así, con la prueba de
+signos por mundos al 5 %:
+
+- toda la etapa sin el gen deja menos en significativamente más de la mitad de los mundos: **es un valle**, aunque lo cruce cambiando de oficio;
+- deja más: **es otro oficio** que en ese momento rinde más;
+- ni una cosa ni la otra: no se sabe.
+
+Un aviso: las cazadoras asentadas son las que han sobrevivido 20 días, así que salen favorecidas; por eso decide la etapa entera.
+
+El brazo `tapiada` se parece a lo que hicieron Covert y otros (2013), que prohibían las mutaciones perjudiciales para ver qué se perdía. Aquí
+no se prohíbe perder la fotosíntesis, sino volver a ella con más techo.
 
 ## Límites conocidos de antemano
 
@@ -178,6 +220,7 @@ Las definiciones de topada, escapada y camino, las semillas y las predicciones n
   añade ruido en los dos sentidos por igual; por eso se comparan los cambios en un sentido con los del otro.
 - En `tapiada` queda una rendija: una cazadora puede volver a ser planta **todavía topada** en otro sitio y abrir después sin
   dejar de serlo. Contaría como escape directo, es decir, en contra de la puerta trasera.
+- El umbral de cada fila es el de la luz media del año. En invierno hace falta algo más y en verano algo menos.
 - La muestra es cada 10 días. Una etapa de caza de menos de 20 días cuenta como camino débil, no como caza.
 
 ## Cómo repetirlo
