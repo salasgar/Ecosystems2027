@@ -37,7 +37,9 @@ for (const [regla, fs] of porRegla) {
   const c = [...agrupar(fs, claseDe)].sort((x, y) => y[1].length - x[1].length)[0];
   claseRegla.set(regla, c[1].length >= 3 ? c[0] : 'depende de la sopa');
 }
-const esRica = (r) => porRegla.get(r).length === 4 && porRegla.get(r).every((f) => f.quedan === 'ambos' && f.periodo === 0);
+const conviven = (r) => porRegla.get(r).length === 4 && porRegla.get(r).every((f) => f.quedan === 'ambos');
+const ACTIVA = 0.01; // parte de las casillas que no está como 840 pasos antes
+const esRica = (r) => conviven(r) && porRegla.get(r).every((f) => f.periodo === 0 && f.renovacion >= ACTIVA);
 const con = [...porRegla.keys()].filter((r) => leerRegla(r).a > 0), sin = [...porRegla.keys()].filter((r) => leerRegla(r).a === 0);
 const ricas = con.filter(esRica);
 di(`1. EL MAPA DE LA FAMILIA: ${con.length} reglas con depredadores y ${sin.length} sin ellos, 4 sopas cada una`);
@@ -47,20 +49,22 @@ for (const c of CLASES) {
   const a = con.filter((r) => claseRegla.get(r) === c).length, b = sin.filter((r) => claseRegla.get(r) === c).length;
   di(`${c.padEnd(26)}${`${a} (${pc(a, con.length)})`.padEnd(22)}${b} (${pc(b, sin.length)})`);
 }
-di(`Reglas ricas (las cuatro sopas con las dos especies y sin repetirse): ${ricas.length} (${pc(ricas.length, con.length)})`);
+const juntas = con.filter(conviven);
+di(`Conviven (las dos especies en las cuatro sopas, se repita el tablero o no): ${juntas.length} (${pc(juntas.length, con.length)})`);
+di(`Ricas (conviven, sin repetirse y con el 1 % o más de las casillas distintas de 840 pasos antes): ${ricas.length} (${pc(ricas.length, con.length)}); por estar casi quietas se quedan fuera ${juntas.filter((r) => porRegla.get(r).every((f) => f.periodo === 0) && !esRica(r)).length}`);
 for (const [nombre, clave] of [['primer número de B', (r) => leerRegla(r).nace[0]], ['a', (r) => leerRegla(r).a], ['b', (r) => leerRegla(r).b], ['h', (r) => leerRegla(r).h]]) {
   di(`  según ${nombre}: ${[...agrupar(con, clave)].sort((x, y) => x[0] - y[0]).map(([k, l]) => `${k}: ${pc(l.filter(esRica).length, l.length)}`).join(' · ')}`);
 }
-const oscilaSopa = (f, min, max) => f.periodo >= min && f.periodo <= max && f.nitidez >= 0.3 && f.coherencia >= 0.5 && f.desfase > 0 && f.desfase < 0.5;
+const oscilaSopa = (f, min, max) => f.periodo >= min && f.periodo <= max && f.nitidez >= 0.3 && f.coherencia >= 0.5 && f.desfase > 0 && f.desfase < 0.5 && f.bandaPresas >= 0.05;
 {
   const v = ricas.flatMap((r) => porRegla.get(r));
-  di(`En las sopas de las reglas ricas (tablero de 128): el depredador va detrás (desfase entre 0 y 0,5 y coherencia ≥ 0,5) en ${pc(v.filter((f) => f.desfase > 0 && f.desfase < 0.5 && f.coherencia >= 0.5).length, v.length)}; amplitud relativa de la presa, mediana ${es(mediana(v.map((f) => f.cvPresas)))}; ≥ 5 % en ${pc(v.filter((f) => f.cvPresas >= 0.05).length, v.length)}`);
-  di(`  reglas ricas que cumplen todo el criterio de oscilación en las cuatro sopas: ${ricas.filter((r) => porRegla.get(r).every((f) => f.cvPresas >= 0.05 && oscilaSopa({ ...f, periodo: f.periodoPico }, 6, 512))).length}`);
+  di(`En las sopas de las reglas ricas (tablero de 128): el depredador va detrás (desfase entre 0 y 0,5 y coherencia ≥ 0,5) en ${pc(v.filter((f) => f.desfase > 0 && f.desfase < 0.5 && f.coherencia >= 0.5).length, v.length)}; amplitud relativa de la oscilación de la presa, mediana ${es(mediana(v.map((f) => f.bandaPresas)))} (con la deriva, ${es(mediana(v.map((f) => f.cvPresas)))}); ≥ 5 % en ${pc(v.filter((f) => f.bandaPresas >= 0.05).length, v.length)}`);
+  di(`  reglas ricas que cumplen todo el criterio de oscilación en las cuatro sopas: ${ricas.filter((r) => porRegla.get(r).every((f) => oscilaSopa({ ...f, periodo: f.periodoPico }, 6, 512))).length}`);
 }
 
 // ---------------------------------------------------------------- 2. Conway con depredadores
 
-di(); di('2. B3/S23 CON DEPREDADORES (10 sopas de 128 y 10 de 256, hasta 20 000 pasos)');
+di(); di('2. B3/S23 CON DEPREDADORES (10 sopas de 128 y 10 de 256, hasta 10 000 pasos)');
 di(`${'regla'.padEnd(20)}lado  sopas con depredadores al final  de ellas sin repetirse  último paso con depredadores (mediana, máximo)  presas al final`);
 for (const [k, fs] of [...agrupar(leer('conway'), (f) => `${f.regla.padEnd(20)}${f.lado}`)].sort()) {
   const vivos = fs.filter((f) => f.depredadores > 0);
@@ -75,52 +79,65 @@ const grupos = new Map(seleccion.map((f) => [f.regla, f.grupo]));
 grupos.set('B3/S23/a0/b1/h0', 'control'); grupos.set('B12345678/S012345678/a0/b1/h0', 'control');
 const G = (n) => agrupar(leer(n), (f) => f.regla);
 const duracion = G('duracion'), tamanos = G('tamanos'), sens = G('sensibilidad'), ondas = G('ondas'), censo = G('censo'), construir = G('construir');
-const censadas = leer('censo').filter((f) => f.clase !== 'total');
+const censadas = leer('censo'), sopasCenso = G('censo-sopas');
 const fondo = [];
 const curvas = [];
 for (const [regla, grupo] of grupos) {
   const x = { regla, grupo };
   const du = duracion.get(regla) ?? [];
-  const sigue = (f) => f.periodo === 0 && f.presas > 0 && f.depredadores > 0;
-  for (const lado of [64, 128, 256]) { const l = du.filter((f) => f.lado === lado); x[`dura${lado}`] = `${l.filter(sigue).length}/${l.length}`; }
-  x.convivenciaDura = [128, 256].every((lado) => du.some((f) => f.lado === lado) && du.filter((f) => f.lado === lado).every(sigue)) ? 'sí' : 'no';
+  const juntos = (f) => f.presas > 0 && f.depredadores > 0, activo = (f) => juntos(f) && f.periodo === 0 && f.renovacion >= ACTIVA;
+  for (const lado of [64, 128, 256]) {
+    const l = du.filter((f) => f.lado === lado);
+    x[`juntos${lado}`] = `${l.filter(juntos).length}/${l.length}`; x[`activos${lado}`] = `${l.filter(activo).length}/${l.length}`;
+  }
+  const todas = (vale) => ([128, 256].every((lado) => du.some((f) => f.lado === lado) && du.filter((f) => f.lado === lado).every(vale)) ? 'sí' : 'no');
+  x.convivenciaDura = todas(juntos); x.actividadDura = todas(activo);
   const ta = tamanos.get(regla) ?? [];
   const l128 = ta.filter((f) => f.lado === 128 && f.conviven);
   x.sopas128 = l128.length;
-  Object.assign(x, { cvPresas: media(l128.map((f) => f.cvPresas)), cvDepredadores: media(l128.map((f) => f.cvDepredadores)), periodo: mediana(l128.map((f) => f.periodo)), nitidez: media(l128.map((f) => f.nitidez)), desfase: mediana(l128.map((f) => f.desfase)), coherencia: media(l128.map((f) => f.coherencia)) });
-  x.oscila = l128.filter((f) => oscilaSopa(f, 6, 512) && f.cvPresas >= 0.05).length >= 5 ? 'sí' : 'no';
+  Object.assign(x, { cvPresas: media(l128.map((f) => f.cvPresas)), bandaPresas: media(l128.map((f) => f.bandaPresas)), bandaDepredadores: media(l128.map((f) => f.bandaDepredadores)), periodo: mediana(l128.map((f) => f.periodo)), nitidez: media(l128.map((f) => f.nitidez)), desfase: mediana(l128.map((f) => f.desfase)), coherencia: media(l128.map((f) => f.coherencia)) });
+  x.oscila = l128.filter((f) => oscilaSopa(f, 6, 512)).length >= 5 ? 'sí' : 'no';
   x.cuarto = x.oscila === 'sí' && x.desfase >= 0.15 && x.desfase <= 0.35 ? 'sí' : 'no';
-  x.cvVentana = media(l128.map((f) => f.cvPresasVentana)); x.periodoVentana = mediana(l128.map((f) => f.periodoVentana)); x.desfaseVentana = mediana(l128.map((f) => f.desfaseVentana));
-  // Pendiente de log(amplitud) frente a log(lado), con las sopas en las que siguen conviviendo y algo se mueve.
-  const puntos = ta.filter((f) => f.lado >= 64 && f.conviven && f.cvPresas > 0).map((f) => [Math.log(f.lado), Math.log(f.cvPresas)]);
-  if (new Set(puntos.map((p) => p[0])).size >= 3) {
+  x.bandaVentana = media(l128.map((f) => f.bandaPresasVentana)); x.periodoVentana = mediana(l128.map((f) => f.periodoVentana)); x.desfaseVentana = mediana(l128.map((f) => f.desfaseVentana));
+  // Pendiente de log(amplitud) frente a log(lado), con las sopas en las que siguen conviviendo y el tablero no se repite.
+  const sirven = ta.filter((f) => f.conviven && f.ciclo === 0 && f.bandaPresas > 0);
+  const pendiente = (campo) => {
+    const puntos = sirven.filter((f) => f.lado >= 64).map((f) => [Math.log(f.lado), Math.log(f[campo])]);
+    if (new Set(puntos.map((p) => p[0])).size < 3) return NaN;
     const mx = media(puntos.map((p) => p[0])), my = media(puntos.map((p) => p[1]));
-    x.alfa = -puntos.reduce((s, [a, b]) => s + (a - mx) * (b - my), 0) / puntos.reduce((s, [a]) => s + (a - mx) ** 2, 0);
-  }
-  curvas.push({ regla, grupo, puntos: [32, 64, 128, 256, 512].map((lado) => [lado, media(ta.filter((f) => f.lado === lado && f.conviven && f.cvPresas > 0).map((f) => f.cvPresas))]).filter((p) => Number.isFinite(p[1])) });
+    return -puntos.reduce((s, [a, b]) => s + (a - mx) * (b - my), 0) / puntos.reduce((s, [a]) => s + (a - mx) ** 2, 0);
+  };
+  x.alfa = pendiente('bandaPresas'); x.alfaTotal = pendiente('cvPresas');
+  curvas.push({ regla, grupo, puntos: [32, 64, 128, 256, 512].map((lado) => [lado, media(sirven.filter((f) => f.lado === lado).map((f) => f.bandaPresas))]).filter((p) => Number.isFinite(p[1])) });
   const se = sens.get(regla) ?? [];
   x.cambios = se.length;
-  x.explotan = se.filter((f) => f.d1000 >= 0.5 * f.distanciaAjenos * 65536).length;
+  x.explotan = se.filter((f) => f.d1000 > 0 && f.d1000 >= 0.5 * f.distanciaAjenos * 65536).length;
   x.seBorran = se.filter((f) => f.d1000 === 0).length;
   x.caos = se.length && x.explotan >= se.length / 2 ? 'sí' : 'no';
   x.velocidad = mediana(se.filter((f) => f.paso40 > 0).map((f) => 40 / f.paso40));
   const on = (ondas.get(regla) ?? []);
-  const espera = [10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 600].find((n) => n >= 3 * x.periodoVentana);
-  x.actividad = media(on.map((f) => f.actividad)); x.longitud = media(on.map((f) => f.longitud));
-  x.nucleo95 = media(on.map((f) => f.duracion95)); x.parteLarga = espera ? media(on.map((f) => f[`parte${espera}`])) : NaN;
-  x.espirales = !on.length ? '—' : !espera ? 'no se puede decir' : x.parteLarga >= 0.25 && x.actividad >= 0.01 ? 'sí' : 'no';
+  x.renovacion = media(on.map((f) => f.renovacion)); x.longitud = media(on.map((f) => f.longitud));
+  x.nucleo95 = media(on.map((f) => f.duracion95)); x.parte100 = media(on.map((f) => f.parte100)); x.giran2 = media(on.map((f) => f.giran2)); x.giroMaximo = Math.max(...on.map((f) => f.giroMaximo));
+  // Con ritmos lentos no da tiempo a que nada gire dos vueltas mientras se mira.
+  x.espirales = !on.length ? '—' : 840 / x.periodoVentana < 3 ? 'no se sabe' : x.giran2 >= 0.25 && x.renovacion >= ACTIVA ? 'sí' : 'no';
+  const sc = sopasCenso.get(regla) ?? [];
+  const suma = (k) => sc.reduce((s, f) => s + f[k], 0);
+  x.sueltos = suma('trozosSueltos') / sc.length; x.sinMirar = suma('trozosSueltos') ? suma('sinMirar') / suma('trozosSueltos') : NaN;
   const figs = agrupar(censadas.filter((f) => f.regla === regla), (f) => f.figura);
-  const solas = [...figs.values()].filter((fs) => new Set(fs.map((f) => f.semilla)).size >= 2).map((fs) => ({ ...fs[0], sopas: fs.length, veces: fs.reduce((s, f) => s + f.veces, 0) }));
+  // Aparece sola: en 2 sopas o más, y al menos el triple de veces que con las casillas barajadas.
+  const solas = [...figs.values()].map((fs) => ({ ...fs[0], sopas: new Set(fs.filter((f) => f.veces > 0).map((f) => f.semilla)).size, veces: fs.reduce((s, f) => s + f.veces, 0), barajadas: fs.reduce((s, f) => s + f.barajadas, 0) }))
+    .filter((f) => f.sopas >= 2 && f.veces >= 3 * Math.max(1, f.barajadas));
   x.solas = solas;
   for (const [nombre, clase] of [['fijas', 'fija'], ['osciladores', 'oscilador'], ['naves', 'nave']]) {
     x[`${nombre}Puras`] = solas.filter((f) => f.clase === clase && f.tipo !== 'mixta').length;
     x[`${nombre}Mixtas`] = solas.filter((f) => f.clase === clase && f.tipo === 'mixta').length;
   }
+  x.movilesQueDuran = solas.filter((f) => f.clase !== 'fija' && f.tipo === 'mixta' && Number.isFinite(f.vidaMaxima)).length;
   const co = construir.get(regla)?.[0];
   x.construirNavesMixtas = co?.navesMixtas; x.construirOsciladoresMixtos = co?.osciladoresMixtos; x.seCopian = co?.seCopian; x.seCopianMixtas = co?.seCopianMixtas;
   fondo.push(x);
 }
-const COLUMNAS = Object.keys(fondo[0]).concat('alfa').filter((k, i, l) => k !== 'solas' && l.indexOf(k) === i);
+const COLUMNAS = Object.keys(fondo[0]).filter((k, i, l) => k !== 'solas' && l.indexOf(k) === i);
 writeFileSync(`${R}/reglas.csv`, `${COLUMNAS.join(';')}\n${fondo.map((x) => COLUMNAS.map((k) => (typeof x[k] === 'number' ? (Number.isFinite(x[k]) ? es(x[k], 4) : '') : x[k] ?? '')).join(';')).join('\n')}\n`);
 
 const tabla = (titulo, columnas) => {
@@ -128,31 +145,49 @@ const tabla = (titulo, columnas) => {
   di(['regla'.padEnd(28), 'grupo'.padEnd(9), ...columnas.map(([n, , w = 11]) => n.padEnd(w))].join(''));
   for (const x of fondo) di([x.regla.padEnd(28), x.grupo.padEnd(9), ...columnas.map(([, f, w = 11]) => { const v = typeof f === 'function' ? f(x) : x[f]; return String(typeof v === 'number' ? es(v) : v ?? '—').padEnd(w); })].join(''));
 };
-tabla('3. CONVIVENCIA: sopas en que siguen las dos especies sin repetirse a los 100 000 pasos', [['lado 64', 'dura64'], ['lado 128', 'dura128'], ['lado 256', 'dura256'], ['dura', 'convivenciaDura']]);
-tabla('4. OSCILACIONES en el tablero de 128 (amplitud = desviación / media) y en ventanas de 16 × 16', [['ampl.pres', 'cvPresas'], ['ampl.dep', 'cvDepredadores'], ['periodo', 'periodo'], ['nitidez', 'nitidez'], ['desfase', 'desfase'], ['coher.', 'coherencia'], ['OSCILA', 'oscila', 8], ['1/4', 'cuarto', 5], ['ampl.vent', 'cvVentana'], ['per.vent', 'periodoVentana'], ['desf.vent', 'desfaseVentana'], ['alfa', 'alfa']]);
+tabla('3. CONVIVENCIA a los 100 000 pasos: sopas en que quedan las dos especies / en que además no se repite y sigue activo', [['lado 64', (x) => `${x.juntos64} ${x.activos64}`], ['lado 128', (x) => `${x.juntos128} ${x.activos128}`], ['lado 256', (x) => `${x.juntos256} ${x.activos256}`], ['CONVIVEN', 'convivenciaDura'], ['ACTIVAS', 'actividadDura']]);
+tabla('4. OSCILACIONES en el tablero de 128 (amplitud de la oscilación / media; «total» incluye la deriva) y en ventanas de 16 × 16', [['ampl.pres', 'bandaPresas'], ['ampl.dep', 'bandaDepredadores'], ['total pres', 'cvPresas'], ['periodo', 'periodo'], ['nitidez', 'nitidez'], ['desfase', 'desfase'], ['coher.', 'coherencia'], ['OSCILA', 'oscila', 8], ['1/4', 'cuarto', 5], ['ampl.vent', 'bandaVentana'], ['per.vent', 'periodoVentana'], ['desf.vent', 'desfaseVentana'], ['alfa', 'alfa'], ['alfa total', 'alfaTotal']]);
 tabla('5. CAMBIAR UNA CASILLA', [['cambios', 'cambios'], ['llegan lejos', 'explotan', 14], ['se borran', 'seBorran'], ['CAOS', 'caos', 7], ['casillas/paso', 'velocidad']]);
-tabla('6. FIGURAS que aparecen solas (en 2 sopas o más de 12), puras / mixtas; a la derecha, lo que se puede construir en 4 × 3', [['fijas', (x) => `${x.fijasPuras}/${x.fijasMixtas}`], ['oscil.', (x) => `${x.osciladoresPuras}/${x.osciladoresMixtas}`], ['naves', (x) => `${x.navesPuras}/${x.navesMixtas}`], ['4x3 naves mixtas', 'construirNavesMixtas', 18], ['4x3 oscil. mixtos', 'construirOsciladoresMixtos', 18], ['se copian', 'seCopian'], ['(mixtas)', 'seCopianMixtas']]);
-tabla('7. ONDAS: longitud de correlación, núcleos y espirales', [['actividad', 'actividad'], ['longitud', 'longitud'], ['núcleo p95', 'nucleo95'], ['per.vent', 'periodoVentana'], ['parte≥3per', 'parteLarga'], ['ESPIRALES', 'espirales']]);
+tabla('6. FIGURAS que aparecen solas (en 2 sopas o más de 12 y el triple que barajando), puras / mixtas; a la derecha, lo que se puede construir en 4 × 3', [['fijas', (x) => `${x.fijasPuras}/${x.fijasMixtas}`], ['oscil.', (x) => `${x.osciladoresPuras}/${x.osciladoresMixtas}`], ['naves', (x) => `${x.navesPuras}/${x.navesMixtas}`], ['4x3 naves mixtas', 'construirNavesMixtas', 18], ['4x3 oscil. mixtos', 'construirOsciladoresMixtos', 18], ['se copian', 'seCopian'], ['(mixtas)', 'seCopianMixtas'], ['trozos/sopa', 'sueltos', 13], ['sin mirar', (x) => (Number.isFinite(x.sinMirar) ? pc(x.sinMirar, 1) : '—')]]);
+tabla('7. ONDAS: longitud de correlación, y parte del tiempo de núcleo que está en núcleos que duran 100 pasos o que giran 2 vueltas', [['renovación', 'renovacion'], ['longitud', 'longitud'], ['núcleo p95', 'nucleo95'], ['duran 100', 'parte100'], ['giran 2', 'giran2'], ['giro máx.', 'giroMaximo'], ['ESPIRALES', 'espirales']]);
 
 const cuenta = (lista, f) => `${lista.filter(f).length} de ${lista.length}`;
 di(); di('RESUMEN por grupos');
 for (const g of ['azar', 'oscila', 'figuras', 'piloto']) {
   const l = fondo.filter((x) => x.grupo === g);
-  di(`${g.padEnd(9)}la convivencia dura: ${cuenta(l, (x) => x.convivenciaDura === 'sí')} · oscilan: ${cuenta(l, (x) => x.oscila === 'sí')} · α (mediana): ${es(mediana(l.map((x) => x.alfa)))} · caos: ${cuenta(l, (x) => x.caos === 'sí')} · con naves mixtas: ${cuenta(l, (x) => x.navesMixtas > 0)} · espirales: ${cuenta(l, (x) => x.espirales === 'sí')}`);
+  di(`${g.padEnd(9)}conviven: ${cuenta(l, (x) => x.convivenciaDura === 'sí')} · siguen activas: ${cuenta(l, (x) => x.actividadDura === 'sí')} · oscilan: ${cuenta(l, (x) => x.oscila === 'sí')} · α (mediana): ${es(mediana(l.map((x) => x.alfa)))} · caos: ${cuenta(l, (x) => x.caos === 'sí')} · con naves mixtas: ${cuenta(l, (x) => x.navesMixtas > 0)} · espirales: ${cuenta(l, (x) => x.espirales === 'sí')}`);
+}
+
+{ // El criterio de la característica 11, escrito en la ficha antes de la tanda.
+  const azar = fondo.filter((x) => x.grupo === 'azar'), conway = fondo.find((x) => x.regla === 'B3/S23/a0/b1/h0');
+  const moviles = (x) => x.navesPuras + x.navesMixtas + x.osciladoresPuras + x.osciladoresMixtas;
+  const uno = azar.filter((x) => x.caos === 'sí').length, dos = azar.filter((x) => x.movilesQueDuran > 0).length;
+  const mejor = fondo.filter((x) => x.grupo !== 'control').sort((a, b) => moviles(b) - moviles(a))[0];
+  const tres = moviles(mejor) > moviles(conway);
+  di(); di('CRITERIO DE LA CARACTERÍSTICA 11');
+  di(`(1) caos en la mitad o más de las 12 al azar: ${uno} de ${azar.length} -> ${uno >= azar.length / 2 ? 'sí' : 'no'}`);
+  di(`(2) en 3 o más de las 12 al azar aparecen solas naves u osciladores mixtos que duran más que sus organismos: ${dos} -> ${dos >= 3 ? 'sí' : 'no'}`);
+  di(`(3) alguna regla da más naves y osciladores distintos que Conway medido igual: ${mejor.regla}, ${moviles(mejor)}; Conway, ${moviles(conway)} -> ${tres ? 'sí' : 'no'}`);
 }
 
 di(); di('8. LAS FIGURAS MIXTAS QUE SE MUEVEN O LATEN, más frecuentes en el censo (en 2 sopas o más)');
 const mixtas = fondo.flatMap((x) => x.solas.filter((f) => f.tipo === 'mixta' && f.clase !== 'fija').map((f) => ({ ...f, regla: x.regla })));
-for (const f of mixtas.sort((a, b) => b.veces - a.veces).slice(0, 40)) di(`${f.regla.padEnd(26)}${f.clase.padEnd(10)} periodo ${String(f.periodo).padEnd(4)} se mueve ${f.dx},${f.dy}  organismo más viejo ${es(f.vidaMaxima).padEnd(8)} veces ${String(f.veces).padEnd(6)} sopas ${String(f.sopas).padEnd(3)} ${f.figura}`);
+for (const f of mixtas.sort((a, b) => b.veces - a.veces).slice(0, 40)) di(`${f.regla.padEnd(26)}${f.clase.padEnd(10)} periodo ${String(f.periodo).padEnd(4)} se mueve ${f.dx},${f.dy}  organismo más viejo ${es(f.vidaMaxima).padEnd(8)} veces ${String(f.veces).padEnd(6)} barajadas ${String(f.barajadas).padEnd(4)} sopas ${String(f.sopas).padEnd(3)} ${f.figura}`);
 const mov = mixtas.filter((f) => f.clase === 'nave');
 di(`Naves mixtas distintas: ${mov.length}; en ${mov.filter((f) => Number.isFinite(f.vidaMaxima)).length} todos sus organismos mueren y se renuevan. Organismo que más dura, mediana: ${es(mediana(mov.map((f) => f.vidaMaxima)))} pasos.`);
 
 di(); di('9. TODA LA FAMILIA');
 const bf = leer('barrido-figuras');
-const conNave = new Set(bf.filter((f) => f.clase === 'nave' && f.tipo === 'mixta').map((f) => f.regla));
-const conOsc = new Set(bf.filter((f) => f.clase === 'oscilador' && f.tipo === 'mixta').map((f) => f.regla));
-di(`Reglas con naves mixtas en el barrido (2 sopas): ${conNave.size} (${pc(conNave.size, con.length)}); de las ricas, ${ricas.filter((r) => conNave.has(r)).length} (${pc(ricas.filter((r) => conNave.has(r)).length, ricas.length)}). Con osciladores mixtos: ${conOsc.size} (${pc(conOsc.size, con.length)})`);
-const formas = agrupar(bf.filter((f) => f.clase === 'nave' && f.tipo === 'mixta'), (f) => f.figura);
+// Una regla tiene naves (u osciladores) mixtas si salen 3 veces o más en sus dos sopas, y el triple que barajando.
+const conFigura = (clase) => new Set([...agrupar(bf.filter((f) => f.clase === clase && f.tipo === 'mixta'), (f) => f.regla)]
+  .filter(([, fs]) => { const v = fs.reduce((s, f) => s + f.veces, 0), b = fs.reduce((s, f) => s + f.barajadas, 0); return v >= 3 * Math.max(1, b); }).map(([r]) => r));
+const conNave = conFigura('nave'), conOsc = conFigura('oscilador');
+{
+  const c = barrido.filter((f) => Number.isFinite(f.trozosSueltos) && esRica(f.regla) && leerRegla(f.regla).a > 0);
+  const t = c.reduce((s, f) => s + f.trozosSueltos, 0);
+  di(`Trozos sueltos de las reglas ricas que no se han llegado a clasificar en el barrido: ${pc(c.reduce((s, f) => s + f.sinMirar, 0), t)}. Sopas sin ningún trozo suelto: ${pc(c.filter((f) => f.trozosSueltos === 0).length, c.length)}`);
+}
+const formas = agrupar(bf.filter((f) => f.clase === 'nave' && f.tipo === 'mixta' && f.veces > 0 && conNave.has(f.regla)), (f) => f.figura);
 di(`Formas distintas de nave mixta: ${formas.size}. Las que salen en más reglas:`);
 for (const [figura, fs] of [...formas].map(([k, l]) => [k, new Set(l.map((f) => f.regla)), l[0]]).sort((a, b) => b[1].size - a[1].size).slice(0, 12).map(([k, s, f]) => [k, [s, f]])) di(`  ${String(fs[0].size).padEnd(6)} reglas  periodo ${fs[1].periodo}, se mueve ${fs[1].dx},${fs[1].dy}  ${figura}`);
 const sem = leer('semillas');
@@ -185,7 +220,7 @@ const T = (x, y, s, clase = '', ancla = 'start') => `<text x="${x.toFixed(1)}" y
   const filas = [...new Set(con.map((r) => leerRegla(r).nace.join('')))], cols = [...new Set(con.map((r) => leerRegla(r).vive.join('')))].sort((a, b) => a[0] - b[0] || a.length - b.length);
   const m = agrupar(con, (r) => `${leerRegla(r).nace.join('')}/${leerRegla(r).vive.join('')}`);
   const L = 22, x0 = 66, y0 = 104, c = [];
-  c.push(T(12, 22, 'Parte de las 27 reglas (a, b, h) de cada pareja B, S en las que presas y depredadores conviven', 'titulo'), T(12, 40, 'Cuatro sopas en un tablero de 128 × 128, 6 000 pasos, sin repetirse', 'suave'));
+  c.push(T(12, 22, 'Parte de las 27 reglas (a, b, h) de cada pareja B, S en las que presas y depredadores conviven', 'titulo'), T(12, 40, 'Cuatro sopas en un tablero de 128 × 128, 6 000 pasos, sin repetirse ni pararse', 'suave'));
   const NIVELES = ['ninguna', 'hasta 1/5', 'hasta 2/5', 'hasta 3/5', 'hasta 4/5', 'más'];
   NIVELES.forEach((n, i) => c.push(`<rect class="p${i}" x="${x0 + i * 92}" y="${50}" width="12" height="12" rx="2"/>`, T(x0 + i * 92 + 17, 60, n, 'suave')));
   filas.forEach((f, j) => {
@@ -205,7 +240,7 @@ const T = (x, y, s, clase = '', ancla = 'start') => `<text x="${x.toFixed(1)}" y
   const vals = curvas.flatMap((k) => k.puntos.map((p) => p[1]));
   const lo = Math.floor(Math.log10(Math.min(...vals))), hi = Math.ceil(Math.log10(Math.max(...vals)));
   const X = (l) => x0 + (x1 - x0) * (Math.log2(l) - 5) / 4, Y = (v) => y1 - (y1 - y0) * (Math.log10(v) - lo) / (hi - lo);
-  c.push(T(12, 22, 'Cuanto mayor es el tablero, menos oscila la población entera', 'titulo'), T(12, 40, 'Amplitud relativa de las presas (desviación / media). Una línea por regla; escalas logarítmicas', 'suave'));
+  c.push(T(12, 22, 'Cuanto mayor es el tablero, menos oscila la población entera', 'titulo'), T(12, 40, 'Amplitud relativa de la oscilación de las presas (desviación / media). Una línea por regla; escalas logarítmicas', 'suave'));
   for (let k = lo; k <= hi; k++) c.push(`<line class="rejilla" x1="${x0}" x2="${x1}" y1="${Y(10 ** k)}" y2="${Y(10 ** k)}"/>`, T(x0 - 6, Y(10 ** k) + 4, `${String(100 * 10 ** k).replace('.', ',').slice(0, 6)} %`, 'suave', 'end'));
   for (const l of [32, 64, 128, 256, 512]) c.push(T(X(l), y1 + 18, String(l), 'suave', 'middle'));
   c.push(T((x0 + x1) / 2, y1 + 38, 'lado del tablero', 'suave', 'middle'));

@@ -55,6 +55,20 @@ export function desviacion(s) {
   return Math.sqrt(x / s.length);
 }
 
+/**
+ * Pasos entre los dos tableros que se comparan para saber si uno sigue activo: 840 es
+ * múltiplo de todos los periodos de 1 a 8, así que lo quieto y lo que solo late vuelve a
+ * estar igual, y lo que cambia despacio, como una pradera, no.
+ */
+export const PLAZO = 840;
+
+/** Renovación: parte de las casillas en las que difieren dos tableros. */
+export function renovacion(antes, ahora) {
+  let n = 0;
+  for (let i = 0; i < ahora.length; i++) if (antes[i] !== ahora[i]) n++;
+  return n / ahora.length;
+}
+
 /** Correlación entre a(t) y b(t + k). */
 export function correlacion(a, b, k = 0) {
   const n = a.length - Math.abs(k);
@@ -127,7 +141,9 @@ export function espectro(a, b, trozo = 512) {
 
 /**
  * La oscilación de una pareja de series (presas, depredadores): amplitud relativa de cada
- * una, periodo del pico más alto del espectro de la presa, `nitidez` (parte de la varianza
+ * una (`cv`: con todas las frecuencias, también la deriva; `banda`: solo con las cercanas al
+ * pico, o sea, la de la propia oscilación), periodo del pico más alto del espectro de la
+ * presa, `nitidez` (parte de la varianza
  * que está a menos de un 20 % de esa frecuencia), y a esa frecuencia, el desfase del
  * depredador respecto a la presa en fracciones de periodo (positivo: el depredador va
  * detrás) y la coherencia entre las dos (de 0 a 1).
@@ -142,8 +158,13 @@ export function oscilacion(presas, depredadores, trozo = 512) {
     if (Math.abs(k - pico) > Math.max(1, 0.2 * pico)) continue;
     banda += e.pa[k]; sa += e.pa[k]; sb += e.pb[k]; cr += e.cr[k]; ci += e.ci[k];
   }
+  // Desviación típica de la parte de la serie que está en la banda: con ventana de Hann, los
+  // cuadrados de una frecuencia suman (por trozo) varianza · 0,375 · trozo² / 2.
+  const enBanda = (suma) => Math.sqrt(2 * suma / (e.trozos * 0.375 * trozo * trozo));
   return {
     presas: mp, depredadores: md,
+    bandaPresas: mp > 0 ? enBanda(sa) / mp : 0,
+    bandaDepredadores: md > 0 ? enBanda(sb) / md : 0,
     cvPresas: mp > 0 ? desviacion(presas) / mp : 0,
     cvDepredadores: md > 0 ? desviacion(depredadores) / md : 0,
     periodo: trozo / pico,
@@ -318,49 +339,71 @@ export function suavizar(campo, ancho, alto, r) {
   return a;
 }
 
-/**
- * Núcleos: puntos alrededor de los cuales la fase del ciclo (muchas presas, muchos
- * depredadores, pocos de los dos) da una vuelta entera. Es lo que hay en el centro de una
- * espiral. Devuelve [x, y, sentido] de cada uno. `presas` y `depredadores` son campos ya suavizados.
- */
-export function nucleos(presas, depredadores, ancho, alto) {
+const saltoDeFase = (a, b) => { let d = b - a; if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI; return d; };
+
+/** Fase del ciclo en cada casilla: muchas presas, muchos depredadores, pocos de los dos. Los campos, ya suavizados. */
+export function faseLocal(presas, depredadores) {
   const mp = media(presas), md = media(depredadores);
   const sp = desviacion(presas) || 1, sd = desviacion(depredadores) || 1;
-  const fase = Float32Array.from(presas, (v, i) => Math.atan2((depredadores[i] - md) / sd, (v - mp) / sp));
-  const salto = (a, b) => { let d = b - a; if (d > Math.PI) d -= 2 * Math.PI; else if (d < -Math.PI) d += 2 * Math.PI; return d; };
+  return Float32Array.from(presas, (v, i) => Math.atan2((depredadores[i] - md) / sd, (v - mp) / sp));
+}
+
+/**
+ * Núcleos: puntos alrededor de los cuales la fase da una vuelta entera. Es lo que hay en el
+ * centro de una espiral, pero también en cualquier campo desordenado: por sí solos no
+ * demuestran que nada gire (ver seguirNucleos). Devuelve [x, y, sentido] de cada uno.
+ */
+export function nucleos(fase, ancho, alto) {
   const lista = [];
   for (let y = 0; y < alto; y++) for (let x = 0; x < ancho; x++) {
     const x1 = (x + 1) % ancho, y1 = (y + 1) % alto;
     const a = fase[y * ancho + x], b = fase[y * ancho + x1], c = fase[y1 * ancho + x1], d = fase[y1 * ancho + x];
-    const vueltas = Math.round((salto(a, b) + salto(b, c) + salto(c, d) + salto(d, a)) / (2 * Math.PI));
+    const vueltas = Math.round((saltoDeFase(a, b) + saltoDeFase(b, c) + saltoDeFase(c, d) + saltoDeFase(d, a)) / (2 * Math.PI));
     if (vueltas) lista.push([x, y, vueltas]);
   }
   return lista;
 }
 
-/** Sigue los núcleos de un paso al siguiente (el más cercano del mismo sentido, a `radio` o menos). Devuelve cuánto dura cada uno. */
-export function seguirNucleos(porPaso, ancho, alto, radio = 3) {
-  let vivos = [];
-  const duraciones = [];
+/** Anillo de casillas a distancia 4 (o 5, por el lado en que el centro cae entre casillas). */
+const ANILLO = Array.from({ length: 16 }, (_, k) => [Math.round(0.5 + 4.5 * Math.cos(Math.PI * k / 8)), Math.round(0.5 + 4.5 * Math.sin(Math.PI * k / 8))]);
+
+/**
+ * Sigue los núcleos de un paso al siguiente (el más cercano del mismo sentido, a `radio` o
+ * menos) y suma cuánto avanza la fase en un anillo a su alrededor. Se le da cada paso con
+ * `paso(fase)`; `acabar()` devuelve { pasos, giro } de cada núcleo, con el giro en vueltas
+ * (positivo: presas, depredadores, vacío). Una espiral que gira de verdad suma vueltas; una
+ * zona quieta tiene un núcleo que dura, pero no gira.
+ */
+export function seguirNucleos(ancho, alto, radio = 3) {
+  let vivos = [], antes = null, cuantos = 0, fechas = 0;
+  const acabados = [];
   const cerca = (a, b, n) => { const d = Math.abs(a - b); return Math.min(d, n - d); };
-  for (const lista of porPaso) {
-    const libres = new Set(lista.map((_, i) => i));
-    const siguen = [];
-    for (const v of vivos) {
-      let mejor = -1, dist = radio + 0.5;
-      for (const i of libres) {
-        const [x, y, s] = lista[i];
-        if (s !== v.s) continue;
-        const d = Math.max(cerca(x, v.x, ancho), cerca(y, v.y, alto));
-        if (d < dist) { dist = d; mejor = i; }
+  const en = (fase, x, y) => fase[((y + alto) % alto) * ancho + ((x + ancho) % ancho)];
+  return {
+    paso(fase) {
+      const lista = nucleos(fase, ancho, alto);
+      cuantos += lista.length; fechas++;
+      const libres = new Set(lista.map((_, i) => i));
+      const siguen = [];
+      for (const v of vivos) {
+        let mejor = -1, dist = radio + 0.5;
+        for (const i of libres) {
+          const [x, y, s] = lista[i];
+          if (s !== v.s) continue;
+          const d = Math.max(cerca(x, v.x, ancho), cerca(y, v.y, alto));
+          if (d < dist) { dist = d; mejor = i; }
+        }
+        if (mejor < 0) { acabados.push(v); continue; }
+        libres.delete(mejor);
+        const [x, y] = lista[mejor];
+        let avance = 0;
+        for (const [dx, dy] of ANILLO) avance += saltoDeFase(en(antes, v.x + dx, v.y + dy), en(fase, x + dx, y + dy));
+        siguen.push({ x, y, s: v.s, pasos: v.pasos + 1, giro: v.giro + avance / ANILLO.length / (2 * Math.PI) });
       }
-      if (mejor < 0) { duraciones.push(v.pasos); continue; }
-      libres.delete(mejor);
-      siguen.push({ x: lista[mejor][0], y: lista[mejor][1], s: v.s, pasos: v.pasos + 1 });
-    }
-    for (const i of libres) siguen.push({ x: lista[i][0], y: lista[i][1], s: lista[i][2], pasos: 1 });
-    vivos = siguen;
-  }
-  for (const v of vivos) duraciones.push(v.pasos);
-  return duraciones;
+      for (const i of libres) siguen.push({ x: lista[i][0], y: lista[i][1], s: lista[i][2], pasos: 1, giro: 0 });
+      vivos = siguen;
+      antes = fase;
+    },
+    acabar: () => ({ nucleos: [...acabados, ...vivos].map(({ pasos, giro }) => ({ pasos, giro })), media: cuantos / fechas }),
+  };
 }

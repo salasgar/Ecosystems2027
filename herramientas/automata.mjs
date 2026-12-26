@@ -11,8 +11,8 @@
 //   duracion      ¿siguen conviviendo a los 100 000 pasos?    (duracion.csv)
 //   tamanos       oscilaciones según el lado del tablero      (tamanos.csv)
 //   sensibilidad  cambiar una sola casilla                    (sensibilidad.csv)
-//   ondas         núcleos de espiral y cuánto duran           (ondas.csv)
-//   censo         figuras que aparecen solas, a fondo         (censo.csv)
+//   ondas         núcleos: cuánto duran y si giran            (ondas.csv)
+//   censo         figuras que aparecen solas, a fondo         (censo.csv, censo-sopas.csv)
 //   construir     todas las figuras de 4 × 3: lo que las reglas permiten (construir.csv)
 //
 // Las tareas se reparten entre hilos y cada resultado se añade al archivo en cuanto está:
@@ -24,8 +24,8 @@ import { fileURLToPath } from 'node:url';
 
 import { crearAzar, enteroMenorQue } from '../js/motor/azar.js';
 import { DEPREDADOR, PRESA, VACIA, leerRegla } from '../js/automatas/regla.js';
-import { contar, crearTablero, dar, sembrarSopa } from '../js/automatas/tablero.js';
-import { buscarCiclo, clasificarFigura, media, nucleos, oscilacion, postura, seguirNucleos, suavizar, trozos } from '../js/automatas/medidas.js';
+import { contar, crearTablero, dar, huella, sembrarSopa } from '../js/automatas/tablero.js';
+import { PLAZO, buscarCiclo, clasificarFigura, faseLocal, media, oscilacion, postura, renovacion, seguirNucleos, suavizar, trozos } from '../js/automatas/medidas.js';
 import { familia, familiaSinDepredadores } from '../js/automatas/familia.js';
 
 const num = (v, n = 5) => (Number.isFinite(v) ? String(Number(v.toPrecision(n))).replace('.', ',') : v === Infinity ? 'siempre' : '');
@@ -38,50 +38,93 @@ const sopa = (regla, lado, semilla, dp = DP, dd = DD) => {
   return sembrarSopa(crearTablero(r, lado, lado), semilla, dp, r.a ? dd : 0);
 };
 
-/** Clasifica los trozos sueltos del tablero que no pasan de `maxCasillas`. `sabidas` evita repetir figuras. */
-function censar(t, sabidas, cuentas, { maxCasillas, maxDistintas, tope, lado }) {
+/** Posturas de los trozos sueltos de hasta `maxCasillas` casillas, con las veces que sale cada una. */
+function posturas(t, maxCasillas) {
+  const veces = new Map();
+  let grandes = 0;
   for (const trozo of trozos(t)) {
-    if (trozo.length > maxCasillas) continue;
+    if (trozo.length > maxCasillas) { grandes++; continue; }
     const p = postura(trozo);
-    let f = sabidas.get(p);
-    if (!f) {
-      if (sabidas.size >= maxDistintas) continue;
-      f = clasificarFigura(t.regla, p, { tope, lado });
-      // Lo que tarda en repetirse no estaba ahí todavía: solo cuenta la figura que ya está en su ciclo.
-      if (f.periodo && f.paso > 0) f = { clase: 'de paso' };
-      sabidas.set(p, f);
-    }
-    if (!f.periodo) continue;
-    const c = cuentas.get(f.nombre);
-    if (c) c.veces++; else cuentas.set(f.nombre, { ...f, veces: 1 });
+    veces.set(p, (veces.get(p) ?? 0) + 1);
   }
+  return { veces, grandes };
 }
-const filaFigura = (f) => [f.clase, f.mixta ? 'mixta' : f.presas ? 'presas' : 'depredadores', f.periodo, f.dx, f.dy, num(f.presas), num(f.depredadores), num(f.vida), f.veces, f.nombre];
-const CAB_FIGURA = 'clase;tipo;periodo;dx;dy;presas;depredadores;vidaMaxima;veces;figura';
+
+/** El mismo tablero con las casillas cambiadas de sitio al azar: tantas presas y depredadores, pero sin ningún orden. */
+function barajar(t, semilla) {
+  const b = crearTablero(t.regla, t.ancho, t.alto);
+  b.casillas.set(t.casillas);
+  const azar = crearAzar(semilla), c = b.casillas;
+  for (let i = c.length - 1; i > 0; i--) { const j = enteroMenorQue(azar, i + 1); const x = c[i]; c[i] = c[j]; c[j] = x; }
+  return contar(b);
+}
+
+/**
+ * Censo de figuras de varios tableros de la misma regla. Primero se cuentan las posturas de
+ * todos y después se clasifican, empezando por las que más salen, hasta `maxDistintas`: lo
+ * que se queda sin mirar es lo más raro, y se dice cuánto es. Cada tablero se mira también
+ * barajado, para saber qué figuras salen por casualidad.
+ */
+function censar(regla, tableros, semilla, { maxCasillas, maxDistintas, tope, lado }) {
+  const suma = (lista) => {
+    const veces = new Map();
+    let grandes = 0;
+    for (const x of lista) { grandes += x.grandes; for (const [p, n] of x.veces) veces.set(p, (veces.get(p) ?? 0) + n); }
+    return { veces, grandes };
+  };
+  const real = suma(tableros.map((t) => posturas(t, maxCasillas)));
+  const azar = suma(tableros.map((t, i) => posturas(barajar(t, 1000 * semilla + i), maxCasillas)));
+  const sabidas = new Map(), figuras = new Map();
+  const mirar = (veces, campo) => {
+    const orden = [...veces].sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1));
+    let sinMirar = 0, clasificadas = 0;
+    for (const [p, n] of orden) {
+      let f = sabidas.get(p);
+      if (!f) {
+        if (clasificadas >= maxDistintas) { sinMirar += n; continue; }
+        f = clasificarFigura(regla, p, { tope, lado });
+        clasificadas++;
+        // Lo que tarda en repetirse no estaba ahí todavía: solo cuenta la figura que ya está en su ciclo.
+        if (f.periodo && f.paso > 0) f = { clase: 'de paso' };
+        sabidas.set(p, f);
+      }
+      if (!f.periodo) continue;
+      if (!figuras.has(f.nombre)) figuras.set(f.nombre, { ...f, veces: 0, barajadas: 0 });
+      figuras.get(f.nombre)[campo] += n;
+    }
+    return sinMirar;
+  };
+  const total = (m) => [...m.values()].reduce((x, y) => x + y, 0);
+  return {
+    sinMirar: mirar(real.veces, 'veces'), sinMirarBarajadas: mirar(azar.veces, 'barajadas'),
+    sueltos: total(real.veces), grandes: real.grandes, sueltosBarajados: total(azar.veces),
+    figuras: [...figuras.values()],
+  };
+}
+const filaFigura = (f) => [f.clase, f.mixta ? 'mixta' : f.presas ? 'presas' : 'depredadores', f.periodo, f.dx, f.dy, num(f.presas), num(f.depredadores), num(f.vida), f.veces, f.barajadas ?? '', f.nombre];
+const CAB_FIGURA = 'clase;tipo;periodo;dx;dy;presas;depredadores;vidaMaxima;veces;barajadas;figura';
 
 // ---------------------------------------------------------------- trabajos (en los hilos)
 // Cada uno devuelve { archivo: [filas] }.
-
-/** Duraciones para las que se apunta qué parte del tiempo de núcleo está en núcleos que duran eso o más. */
-const ESPERAS = [10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 600];
 
 const TRABAJOS = {
   /** Una sopa en un tablero entero hasta que se repite o se acaban los pasos. */
   barrido({ regla, dp, dd, semilla, lado, pasos }) {
     const t = sopa(regla, lado, semilla, dp, dd);
     const p = new Float64Array(pasos + 1), d = new Float64Array(pasos + 1);
-    const c = buscarCiclo(t, pasos, (q) => { p[q.paso] = q.presas; d[q.paso] = q.depredadores; });
+    let antes = null;
+    const c = buscarCiclo(t, pasos, (q) => { p[q.paso] = q.presas; d[q.paso] = q.depredadores; if (q.paso === pasos - PLAZO) antes = q.casillas.slice(); });
     const o = c.periodo ? null : oscilacion(p.subarray(pasos - 4095), d.subarray(pasos - 4095), 1024);
     const n = lado * lado;
     const presas = o ? o.presas : c.presas, depredadores = o ? o.depredadores : c.depredadores;
     const quedan = c.presas > 0 ? (c.depredadores > 0 ? 'ambos' : 'presas') : c.depredadores > 0 ? 'depredadores' : 'nadie';
-    const cuentas = new Map();
-    if (semilla === 1) censar(t, new Map(), cuentas, { maxCasillas: 30, maxDistintas: 40, tope: 60, lado: 48 });
+    const censo = semilla === 1 ? censar(t.regla, [t], semilla, { maxCasillas: 30, maxDistintas: 40, tope: 60, lado: 48 }) : null;
     const clave = [regla, num(dp), num(dd), semilla];
     return {
       barrido: [[...clave, quedan, c.periodo, c.desde, num(presas / n), num(depredadores / n),
-        ...(o ? [num(o.cvPresas), num(o.cvDepredadores), num(o.periodo), num(o.nitidez), num(o.desfase), num(o.coherencia)] : ['', '', '', '', '', ''])]],
-      'barrido-figuras': [...cuentas.values()].map((f) => [...clave, ...filaFigura(f)]),
+        ...(o ? [num(o.cvPresas), num(o.cvDepredadores), num(o.periodo), num(o.nitidez), num(o.desfase), num(o.coherencia), num(o.bandaPresas), num(o.bandaDepredadores)] : ['', '', '', '', '', '', '', '']),
+        c.periodo ? '' : num(renovacion(antes, t.casillas)), ...(censo ? [censo.sueltos, censo.sinMirar, censo.grandes, censo.sinMirarBarajadas] : ['', '', '', ''])]],
+      'barrido-figuras': (censo?.figuras ?? []).map((f) => [...clave, ...filaFigura(f)]),
     };
   },
 
@@ -126,13 +169,14 @@ const TRABAJOS = {
 
   duracion({ regla, lado, semilla, pasos }) {
     const t = sopa(regla, lado, semilla);
-    let minP = Infinity, minD = Infinity, sinPresas = 0, sinDepredadores = 0;
+    let antes = null, minP = Infinity, minD = Infinity, sinPresas = 0, sinDepredadores = 0;
     const c = buscarCiclo(t, pasos, (q) => {
       if (q.paso > 1000) { minP = Math.min(minP, q.presas); minD = Math.min(minD, q.depredadores); }
+      if (q.paso === pasos - PLAZO) antes = q.casillas.slice();
       if (!q.presas && !sinPresas) sinPresas = q.paso;
       if (!q.depredadores && !sinDepredadores) sinDepredadores = q.paso;
     });
-    return { duracion: [[regla, lado, semilla, t.paso, c.periodo, c.desde, num(c.presas), num(c.depredadores), num(minP), num(minD), sinPresas, sinDepredadores]] };
+    return { duracion: [[regla, lado, semilla, t.paso, c.periodo, c.desde, num(c.presas), num(c.depredadores), num(minP), num(minD), sinPresas, sinDepredadores, c.periodo || !antes ? '' : num(renovacion(antes, t.casillas))]] };
   },
 
   /** Oscilaciones de todo el tablero y de 16 ventanas de 16 × 16 casillas. */
@@ -142,9 +186,12 @@ const TRABAJOS = {
     const p = new Float64Array(pasos), d = new Float64Array(pasos);
     const nv = Math.min(4, lado / 16);
     const vp = Array.from({ length: nv * nv }, () => new Float64Array(pasos)), vd = vp.map(() => new Float64Array(pasos));
+    const vistas = new Map();
+    let ciclo = 0; // periodo, si el tablero se repite mientras se mide
     for (let i = 0; i < pasos; i++) {
       dar(t);
       p[i] = t.presas; d[i] = t.depredadores;
+      if (!ciclo) { const h = huella(t); if (vistas.has(h)) ciclo = i - vistas.get(h); else vistas.set(h, i); }
       for (let v = 0; v < vp.length; v++) {
         const x0 = (v % nv) * (lado / nv), y0 = Math.floor(v / nv) * (lado / nv);
         let a = 0, b = 0;
@@ -157,15 +204,16 @@ const TRABAJOS = {
     }
     const vivos = p[pasos - 1] > 0 && d[pasos - 1] > 0;
     const n = lado * lado;
-    const fila = (o, casillas) => [num(o.presas / casillas), num(o.depredadores / casillas), num(o.cvPresas), num(o.cvDepredadores), num(o.periodo), num(o.nitidez), num(o.desfase), num(o.coherencia)];
+    const fila = (o, casillas) => [num(o.presas / casillas), num(o.depredadores / casillas), num(o.cvPresas), num(o.cvDepredadores), num(o.periodo), num(o.nitidez), num(o.desfase), num(o.coherencia), num(o.bandaPresas), num(o.bandaDepredadores)];
     const g = oscilacion(p, d, 2048);
-    // Ventanas: se promedian las medidas de cada una; el periodo, la mediana.
+    // Ventanas: se promedian las medidas de cada una; el periodo, la mediana; el desfase, con media circular.
     const l = vp.map((s, i) => oscilacion(s, vd[i], 2048)).filter((o) => o.cvPresas > 0);
     const m = (k) => media(l.map((o) => o[k]));
     const local = l.length ? { presas: m('presas'), depredadores: m('depredadores'), cvPresas: m('cvPresas'), cvDepredadores: m('cvDepredadores'),
-      periodo: l.map((o) => o.periodo).sort((x, y) => x - y)[l.length >> 1], nitidez: m('nitidez'), desfase: m('desfase'), coherencia: m('coherencia') } : null;
+      periodo: l.map((o) => o.periodo).sort((x, y) => x - y)[l.length >> 1], nitidez: m('nitidez'), coherencia: m('coherencia'), bandaPresas: m('bandaPresas'), bandaDepredadores: m('bandaDepredadores'),
+      desfase: Math.atan2(media(l.map((o) => Math.sin(2 * Math.PI * o.desfase))), media(l.map((o) => Math.cos(2 * Math.PI * o.desfase)))) / (2 * Math.PI) } : null;
     return {
-      tamanos: [[regla, lado, semilla, vivos ? 1 : 0, ...fila(g, n), ...(local ? fila(local, 256) : new Array(8).fill(''))]],
+      tamanos: [[regla, lado, semilla, vivos ? 1 : 0, ciclo, ...fila(g, n), ...(local ? fila(local, 256) : new Array(10).fill(''))]],
       ...(semilla === 1 && (lado === 64 || lado === 256) ? { series: Array.from({ length: 1000 }, (_, i) => [regla, lado, i, p[i], d[i], vp[0][i], vd[0][i]]) } : {}),
     };
   },
@@ -211,19 +259,18 @@ const TRABAJOS = {
     return { sensibilidad: filas };
   },
 
-  /** Núcleos de espiral: cuántos hay y cuántos pasos dura cada uno. */
+  /** Núcleos: cuántos hay, cuántos pasos dura cada uno y cuántas vueltas da la fase a su alrededor. */
   ondas({ regla, lado, semilla, antes, pasos, radio }) {
     const t = sopa(regla, lado, semilla);
     for (let i = 0; i < antes; i++) dar(t);
-    const porPaso = [];
-    let ocupPresas = null, cambios = 0;
+    const seguimiento = seguirNucleos(lado, lado);
+    const inicio = t.casillas.slice();
+    let ocupPresas = null;
     for (let i = 0; i < pasos; i++) {
-      const antesEra = i === pasos - 1 ? t.casillas.slice() : null;
       dar(t);
-      if (antesEra) for (let j = 0; j < antesEra.length; j++) if (antesEra[j] !== t.casillas[j]) cambios++;
       const p = suavizar(t.casillas.map((c) => (c === PRESA ? 1 : 0)), lado, lado, radio);
       const d = suavizar(t.casillas.map((c) => (c >= DEPREDADOR ? 1 : 0)), lado, lado, radio);
-      porPaso.push(nucleos(p, d, lado, lado));
+      seguimiento.paso(faseLocal(p, d));
       ocupPresas ??= p;
     }
     // Distancia a la que la densidad de presas deja de parecerse a sí misma (correlación < 1/e).
@@ -231,43 +278,49 @@ const TRABAJOS = {
     const m = media(ocupPresas);
     const cor = (k) => { let s = 0, v = 0; for (let y = 0; y < lado; y++) for (let x = 0; x < lado; x++) { const a = ocupPresas[y * lado + x] - m; s += a * (ocupPresas[y * lado + ((x + k) % lado)] - m); v += a * a; } return s / v; };
     while (longitud < lado / 2 && cor(longitud) > 1 / Math.E) longitud++;
-    const dur = seguirNucleos(porPaso, lado, lado).sort((x, y) => x - y);
+    const { nucleos: lista, media: cuantos } = seguimiento.acabar();
+    const dur = lista.map((n) => n.pasos).sort((x, y) => x - y);
     const q = (f) => dur[Math.min(dur.length - 1, Math.floor(f * dur.length))] ?? 0;
-    // En un momento dado se ven más los que duran: tiempo total de núcleo que está en núcleos largos.
+    // En un momento dado se ven más los que duran: parte del tiempo total de núcleo que está en los que cumplen algo.
     const total = dur.reduce((x, y) => x + y, 0);
-    const parte = (n) => dur.filter((x) => x >= n).reduce((x, y) => x + y, 0) / (total || 1);
-    return { ondas: [[regla, lado, semilla, radio, longitud, num(media(porPaso.map((l) => l.length)) / (lado * lado) * 1e4), dur.length, q(0.5), q(0.95), q(1), num(cambios / (lado * lado)), ...ESPERAS.map((n) => num(parte(n)))]] };
+    const parte = (vale) => lista.filter(vale).reduce((x, n) => x + n.pasos, 0) / (total || 1);
+    return { ondas: [[regla, lado, semilla, radio, longitud, num(cuantos / (lado * lado) * 1e4), dur.length, q(0.5), q(0.95), q(1), num(renovacion(inicio, t.casillas)),
+      num(parte((n) => n.pasos >= 100)), ...[1, 2, 3].map((v) => num(parte((n) => Math.abs(n.giro) >= v))),
+      lista.filter((n) => Math.abs(n.giro) >= 2).length, num(lista.reduce((x, n) => Math.max(x, Math.abs(n.giro)), 0))]] };
   },
 
   censo({ regla, lado, semilla, fechas }) {
     const t = sopa(regla, lado, semilla);
-    const cuentas = new Map(), sabidas = new Map();
-    let presas = 0, depredadores = 0;
+    const tableros = [];
     for (const f of fechas) {
       while (t.paso < f) dar(t);
-      presas += t.presas / fechas.length; depredadores += t.depredadores / fechas.length;
-      censar(t, sabidas, cuentas, { maxCasillas: 60, maxDistintas: 1500, tope: 256, lado: 64 });
+      const foto = crearTablero(t.regla, lado, lado);
+      foto.casillas.set(t.casillas);
+      tableros.push(contar(foto));
     }
-    // Una fila aunque no haya figuras, para saber que la sopa se ha mirado.
-    return { censo: [[regla, semilla, fechas.length, num(presas), num(depredadores), 'total', '', '', '', '', '', '', '', sabidas.size, ''],
-      ...[...cuentas.values()].map((f) => [regla, semilla, fechas.length, '', '', ...filaFigura(f)])] };
+    const c = censar(t.regla, tableros, semilla, { maxCasillas: 60, maxDistintas: 1500, tope: 256, lado: 64 });
+    return {
+      'censo-sopas': [[regla, semilla, fechas.length, num(media(tableros.map((q) => q.presas))), num(media(tableros.map((q) => q.depredadores))), c.sueltos, c.sinMirar, c.grandes, c.sueltosBarajados, c.sinMirarBarajadas]],
+      censo: c.figuras.map((f) => [regla, semilla, ...filaFigura(f)]),
+    };
   },
 };
 
 const CAB_ENUMERAR = 'regla;probadas;mueren;crecen;sinRepetirse;fijasPuras;fijasMixtas;osciladoresPuros;osciladoresMixtos;navesPuras;navesMixtas;seCopian;seCopianMixtas;ejemploCopia;pasoCopia';
-const CAB_OSC = (s) => ['presas', 'depredadores', 'cvPresas', 'cvDepredadores', 'periodo', 'nitidez', 'desfase', 'coherencia'].map((c) => c + s).join(';');
+const CAB_OSC = (s) => ['presas', 'depredadores', 'cvPresas', 'cvDepredadores', 'periodo', 'nitidez', 'desfase', 'coherencia', 'bandaPresas', 'bandaDepredadores'].map((c) => c + s).join(';');
 const CABECERAS = {
-  barrido: 'regla;densPresas;densDepredadores;semilla;quedan;periodo;desde;presas;depredadores;cvPresas;cvDepredadores;periodoPico;nitidez;desfase;coherencia',
+  barrido: 'regla;densPresas;densDepredadores;semilla;quedan;periodo;desde;presas;depredadores;cvPresas;cvDepredadores;periodoPico;nitidez;desfase;coherencia;bandaPresas;bandaDepredadores;renovacion;trozosSueltos;sinMirar;trozosGrandes;sinMirarBarajadas',
   'barrido-figuras': `regla;densPresas;densDepredadores;semilla;${CAB_FIGURA}`,
   semillas: CAB_ENUMERAR, 'semillas-figuras': `regla;${CAB_FIGURA}`,
   construir: CAB_ENUMERAR, 'construir-figuras': `regla;${CAB_FIGURA}`,
   conway: 'regla;lado;semilla;periodo;desde;presas;depredadores;ultimoPasoConDepredadores;maxDepredadores',
-  duracion: 'regla;lado;semilla;pasos;periodo;desde;presas;depredadores;minPresas;minDepredadores;sinPresas;sinDepredadores',
-  tamanos: `regla;lado;semilla;conviven;${CAB_OSC('')};${CAB_OSC('Ventana')}`,
+  duracion: 'regla;lado;semilla;pasos;periodo;desde;presas;depredadores;minPresas;minDepredadores;sinPresas;sinDepredadores;renovacion',
+  tamanos: `regla;lado;semilla;conviven;ciclo;${CAB_OSC('')};${CAB_OSC('Ventana')}`,
   series: 'regla;lado;paso;presas;depredadores;presasVentana;depredadoresVentana',
   sensibilidad: 'regla;semilla;cambio;que;distanciaAjenos;paso40;d1;d2;d4;d8;d16;d32;d64;d128;d256;d512;d1000',
-  ondas: `regla;lado;semilla;radio;longitud;nucleosPor10000;seguidos;duracionMediana;duracion95;duracionMaxima;actividad;${ESPERAS.map((n) => `parte${n}`).join(';')}`,
-  censo: `regla;semilla;fechas;mediaPresas;mediaDepredadores;${CAB_FIGURA}`,
+  ondas: 'regla;lado;semilla;radio;longitud;nucleosPor10000;seguidos;duracionMediana;duracion95;duracionMaxima;renovacion;parte100;giran1;giran2;giran3;nucleosQueGiran2;giroMaximo',
+  censo: `regla;semilla;${CAB_FIGURA}`,
+  'censo-sopas': 'regla;semilla;fechas;mediaPresas;mediaDepredadores;trozosSueltos;sinMirar;trozosGrandes;trozosBarajados;sinMirarBarajadas',
 };
 
 if (!isMainThread) {
@@ -353,13 +406,14 @@ const cifrasDe = (regla) => { const r = leerRegla(regla); return [r.nace[0], r.n
 
 /**
  * Elige las reglas que se miran a fondo, con el criterio escrito en la ficha antes del barrido.
- * «Ricas»: en las cuatro sopas quedan presas y depredadores y el tablero no se ha repetido.
+ * «Ricas»: en las cuatro sopas quedan presas y depredadores, el tablero no se ha repetido y
+ * al menos el 1 % de las casillas no está como 840 pasos antes.
  */
 function seleccionar(o) {
   const porRegla = new Map();
   for (const f of leerCsv(`${o.carpeta}/barrido.csv`)) porRegla.set(f.regla, [...(porRegla.get(f.regla) ?? []), f]);
   const orden = [...porRegla.keys()].sort();
-  const ricas = orden.filter((r) => porRegla.get(r).length === 4 && porRegla.get(r).every((f) => f.quedan === 'ambos' && f.periodo === '0'));
+  const ricas = orden.filter((r) => porRegla.get(r).length === 4 && porRegla.get(r).every((f) => f.quedan === 'ambos' && f.periodo === '0' && leerNum(f.renovacion) >= 0.01));
   const elegidas = [];
   const lejos = (r) => elegidas.every((e) => cifrasDe(e.regla).filter((v, i) => v !== cifrasDe(r)[i]).length >= 2);
   const tomar = (grupo, lista, n) => { for (const [regla, nota] of lista) { if (n <= 0) break; if (lejos(regla)) { elegidas.push({ regla, grupo, nota }); n--; } } };
@@ -369,12 +423,13 @@ function seleccionar(o) {
   for (let i = barajadas.length - 1; i > 0; i--) { const j = enteroMenorQue(azar, i + 1); [barajadas[i], barajadas[j]] = [barajadas[j], barajadas[i]]; }
   tomar('azar', barajadas.map((r) => [r, '']), 12);
   const osc = ricas.map((r) => [r, porRegla.get(r).map((f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, leerNum(v)])))])
-    .filter(([, fs]) => fs.every((f) => f.periodoPico >= 6 && f.periodoPico <= 256 && f.nitidez >= 0.3 && f.desfase > 0 && f.desfase < 0.5 && f.coherencia >= 0.5))
-    .map(([r, fs]) => [r, media(fs.map((f) => f.cvPresas))]).sort((x, y) => y[1] - x[1]);
+    .filter(([, fs]) => fs.every((f) => f.periodoPico >= 6 && f.periodoPico <= 256 && f.nitidez >= 0.3 && f.desfase > 0 && f.desfase < 0.5 && f.coherencia >= 0.5 && f.bandaPresas >= 0.05))
+    .map(([r, fs]) => [r, media(fs.map((f) => f.bandaPresas))]).sort((x, y) => y[1] - x[1]);
   tomar('oscila', osc.map(([r, v]) => [r, num(v)]), 8);
   const figuras = new Map();
   for (const f of leerCsv(`${o.carpeta}/barrido-figuras.csv`)) {
-    if (f.tipo !== 'mixta' || f.clase === 'fija') continue;
+    // Solo cuenta la que sale bastante más que en el tablero barajado.
+    if (f.tipo !== 'mixta' || f.clase === 'fija' || Number(f.veces) < 3 * Math.max(1, Number(f.barajadas))) continue;
     if (!figuras.has(f.regla)) figuras.set(f.regla, new Set());
     figuras.get(f.regla).add(f.figura);
   }
@@ -400,7 +455,7 @@ const ORDENES = {
     await repartir('enumerar', aFondo(o).map((regla) => ({ regla, ancho: 4, alto: 3, tope: 64, lado: 48, archivo: 'construir', clave: regla })), o, 'construir', 1);
   },
   async conway(args) {
-    const o = opciones(args, { pasos: 20000 });
+    const o = opciones(args, { pasos: 10000 });
     const reglas = [];
     for (let a = 1; a <= 3; a++) for (let b = 1; b <= 3; b++) for (let h = 0; h <= 2; h++) reglas.push(`B3/S23/a${a}/b${b}/h${h}`);
     await porReglas('conway', o, [...reglas, CONWAY], [128, 256].flatMap((lado) => rango(10).map((semilla) => ({ lado, semilla, pasos: o.pasos }))));
@@ -419,7 +474,7 @@ const ORDENES = {
   },
   async ondas(args) {
     const o = opciones(args);
-    await porReglas('ondas', o, aFondo(o, false), rango(3).map((semilla) => ({ lado: 256, semilla, antes: 2000, pasos: 800, radio: 2 })));
+    await porReglas('ondas', o, aFondo(o, false), rango(3).map((semilla) => ({ lado: 256, semilla, antes: 2000, pasos: PLAZO, radio: 2 })));
   },
   async censo(args) {
     const o = opciones(args);

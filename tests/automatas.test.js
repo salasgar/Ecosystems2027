@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leerRegla, escribirRegla, DEPREDADOR, PRESA, VACIA, hambriento } from '../js/automatas/regla.js';
 import { crearTablero, sembrarSopa, dar, ponerFigura, contar } from '../js/automatas/tablero.js';
-import { buscarCiclo, clasificarFigura, fft, nucleos, oscilacion, postura, seguirNucleos, trozos } from '../js/automatas/medidas.js';
+import { PLAZO, buscarCiclo, clasificarFigura, faseLocal, fft, nucleos, oscilacion, postura, renovacion, seguirNucleos, trozos } from '../js/automatas/medidas.js';
 import { familia, familiaSinDepredadores } from '../js/automatas/familia.js';
 
 /** La misma regla escrita casilla a casilla, tal como se lee en la ficha, sin tablas ni trucos. */
@@ -125,18 +125,49 @@ test('automatas: una cacería que avanza (nave mixta) y un depredador que vive j
   assert.deepEqual([guardado.clase, guardado.mixta, guardado.vida], ['fija', true, Infinity]);
 });
 
-test('automatas: una espiral dibujada a mano tiene un núcleo en su centro y se le sigue', () => {
+test('automatas: una espiral que gira tiene un núcleo y suma vueltas; una quieta, no', () => {
   const n = 64;
-  const pasos = Array.from({ length: 40 }, (_, k) => {
-    const p = new Float32Array(n * n), d = new Float32Array(n * n);
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const fase = Math.atan2(y - 31.5, x - 31.5) + 0.2 * Math.hypot(x - 31.5, y - 31.5) - 0.3 * k;
-      p[y * n + x] = Math.cos(fase); d[y * n + x] = Math.sin(fase);
+  // Espiral de centro (31,5; 31,5) que gira 0,3 radianes por paso, o que está parada.
+  const giroDe = (velocidad) => {
+    const s = seguirNucleos(n, n);
+    for (let k = 0; k < 100; k++) {
+      const p = new Float32Array(n * n), d = new Float32Array(n * n);
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+        const fase = Math.atan2(y - 31.5, x - 31.5) + 0.2 * Math.hypot(x - 31.5, y - 31.5) + velocidad * k;
+        p[y * n + x] = Math.cos(fase); d[y * n + x] = Math.sin(fase);
+      }
+      const f = faseLocal(p, d);
+      if (k === 0) assert.ok(nucleos(f, n, n).some(([x, y]) => x === 31 && y === 31));
+      s.paso(f);
     }
-    return nucleos(p, d, n, n).filter(([x, y]) => Math.abs(x - 31) < 20 && Math.abs(y - 31) < 20);
-  });
-  for (const l of pasos) assert.deepEqual(l.map(([x, y]) => [x, y]), [[31, 31]]);
-  assert.deepEqual(seguirNucleos(pasos, n, n), [40]);
+    // En el borde del tablero, donde la espiral no casa consigo misma, salen más núcleos: interesa el que más dura y más gira.
+    return s.acabar().nucleos.filter((q) => q.pasos === 100).reduce((m, q) => Math.max(m, Math.abs(q.giro)), 0);
+  };
+  assert.ok(Math.abs(giroDe(0.3) - 99 * 0.3 / (2 * Math.PI)) < 0.2, String(giroDe(0.3)));
+  assert.ok(giroDe(0) < 0.01);
+});
+
+test('automatas: la amplitud de la banda es la de la oscilación, sin la deriva', () => {
+  const n = 8192;
+  const onda = (i) => 100 + 10 * Math.sin(2 * Math.PI * i / 32);
+  const sola = oscilacion(Float64Array.from({ length: n }, (_, i) => onda(i)), Float64Array.from({ length: n }, (_, i) => onda(i - 8)), 1024);
+  assert.ok(Math.abs(sola.bandaPresas - 0.1 / Math.SQRT2) < 0.001, String(sola.bandaPresas));
+  assert.ok(Math.abs(sola.cvPresas - 0.1 / Math.SQRT2) < 0.001);
+  // Una deriva grande y lenta sube la desviación total, pero no la de la banda.
+  const deriva = (i) => 30 * Math.sin(2 * Math.PI * i / (4 * n));
+  const conDeriva = oscilacion(Float64Array.from({ length: n }, (_, i) => onda(i) + deriva(i)), Float64Array.from({ length: n }, (_, i) => onda(i - 8) + deriva(i)), 1024);
+  assert.equal(conDeriva.periodo, 32);
+  assert.ok(conDeriva.cvPresas > 0.09 && Math.abs(conDeriva.bandaPresas * conDeriva.presas - 10 / Math.SQRT2) < 0.2, `${conDeriva.cvPresas} ${conDeriva.bandaPresas}`);
+});
+
+test('automatas: lo que solo late no cuenta como tablero activo', () => {
+  const t = ponerFigura(crearTablero(leerRegla('B3/S23'), 20, 20), 'PPP');
+  const antes = t.casillas.slice();
+  dar(t);
+  assert.equal(renovacion(antes, t.casillas), 4 / 400);
+  while (t.paso < PLAZO) dar(t);
+  assert.equal(renovacion(antes, t.casillas), 0);
+  for (let p = 1; p <= 8; p++) assert.equal(PLAZO % p, 0);
 });
 
 test('automatas: la familia tiene las reglas que dice la ficha, sin repetir', () => {
