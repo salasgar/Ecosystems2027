@@ -158,6 +158,8 @@ node herramientas/regiones.mjs --parametros experimentos/05-barreras-geograficas
 
 Como en la primera: código 3 si se para por tiempo, y se repite la misma orden hasta que salga 0.
 
+Corridas hechas el 2026-12-26 con el commit `9952644` (tarea 09): control `29517db`, `r08-h08` `da5665a`, `r16-h04` `b87930e`. Salida: `resultados/tanda-2/` (los `.csv` van comprimidos, `.csv.gz`). Tiempo real: unos 5 años por tramo de 8 min con las seis semillas a la vez, es decir unos 60 min por disposición (≈ 90 s por año con las seis, ≈ 15 s por año y semilla), menos que los 75 min previstos. Ninguna extinción.
+
 **Cuánto tarda** (medido el 2026-12-26, máquina sin otra carga, 6 hilos con `nice 10`, control con regiones de 16): los
 dos primeros años, 102 y 112 s con las seis semillas a la vez. La misma medida con la tanda 1 dio 26 y 29 s, y su media en
 los 40 años fue de unos 25 s por año: los primeros años no engañan. Son unos 110 s por año, unos 75 minutos por
