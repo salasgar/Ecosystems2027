@@ -1,0 +1,149 @@
+Recálculo de cifras tras las auditorías del 26-12-2026 (herramientas/recalcula-auditoria.mjs). No simula: lee experimentos/.
+± = error típico entre semillas (con n − 1); [ ] = intervalo de confianza del 95 %.
+
+## Experimento 2 · hallazgo 9: puntos que pierden los errantes en cada década (6 semillas)
+
+años 0-10: 16,4 puntos
+años 10-20: 4,1 puntos
+años 20-30: 7,1 puntos
+años 30-40: 3,2 puntos
+años 40-50: 5,7 puntos
+años 50-60: 3,5 puntos
+escala logarítmica (logit), primera década menos la media de las otras cinco: −0,40 ± 0,21 [−0,94; 0,13]
+
+## Experimento 3 · hallazgos 17, 19, 20 y 21
+
+17. herederos entre los dos tipos con rumbo, año 60 (%): 47,2 ± 4,4 [35,9; 58,4]
+21. fidelidad de los herederos, año 60, con las tres especies: 0,49 ± 0,03 [0,40; 0,58]
+20. cambio de la fidelidad en los diez primeros años, solo herederos: −0,059 ± 0,006 [−0,075; −0,044]
+20. cambio de la fidelidad en los diez primeros años, tres especies, 128 × 64: −0,041 ± 0,038 [−0,138; 0,057]
+20. cambio de la fidelidad en los diez primeros años, tres especies, 64 × 32: −0,014 ± 0,075 [−0,206; 0,177]
+
+## Experimento 4 · hallazgo 4.1: ¿alguna pareja en que los herbívoros se extingan sin carnívoros y no con ellos?
+
+calibración, calibracion-robustez/b-g1.2.csv.gz, semilla 111: sin carnívoros se extinguen el día 40; con ellos quedan 1 el día 3560
+calibración con datos guardados: 1 de 264 parejas
+
+## Experimento 6 · los ± con n − 1 (los informes .txt dividen la desviación por n; con 6 semillas, el error típico sale un 9 % menor)
+
+neutra-g3: A1 − sin efecto = −0,06 ± 0,06 [−0,23; 0,10]
+neutra-g3: D1 − sin efecto = 13,88 ± 0,11 [13,59; 14,17]
+neutra-g4: A1 − sin efecto = 0,15 ± 0,19 [−0,33; 0,64]
+neutra-g4: D1 − sin efecto = 22,07 ± 0,35 [21,18; 22,96]
+neutra-g10: A1 − sin efecto = 1,34 ± 0,36 [0,42; 2,26]
+neutra-g10: D1 − sin efecto = 38,20 ± 1,05 [35,51; 40,89]
+neutra-g20: A1 − sin efecto = 5,64 ± 1,39 [2,06; 9,22]
+neutra-g20: D1 − sin efecto = 41,59 ± 0,69 [39,82; 43,35]
+neutra-sin-ataque-g4: A1 − sin efecto = −1,56 ± 1,70 [−5,94; 2,82]
+neutra-sin-ataque-g4: D1 − sin efecto = −1,76 ± 1,69 [−6,09; 2,58]
+azar-neutra-g4: A1 − sin efecto = 1,18 ± 0,01 [1,14; 1,21]
+azar-neutra-g4: D1 − sin efecto = 29,39 ± 0,03 [29,31; 29,46]
+dos-tipos-neutra-g4: A1 − sin efecto = 0,16 ± 0,10 [−0,09; 0,41]
+dos-tipos-neutra-g4: D1 − sin efecto = 13,86 ± 0,20 [13,34; 14,38]
+dos-tipos-neutra-g4: A2 − sin efecto = 0,25 ± 0,11 [−0,03; 0,53]
+dos-tipos-neutra-g4: D2 − sin efecto = 13,86 ± 0,31 [13,05; 14,67]
+
+## Experimento 8 · muertes por depredación (%): media de los cocientes de cada muestra → cociente de los totales
+
+capacidades-L34, años 20-40 (6 semillas): 3,0 ± 0,9 → 5,4 ± 2,4   por semilla: 1: 1→1 · 2: 6→17 · 3: 4→4 · 4: 4→5 · 5: 3→5 · 6: 1→1
+capacidades-L51, años 20-40 (6 semillas): 20,3 ± 14,2 → 27,0 ± 14,5   por semilla: 1: 91→97 · 2: 11→24 · 3: 5→20 · 4: 1→2 · 5: 1→1 · 6: 13→17
+capacidades-L68, años 20-40 (6 semillas): 24,7 ± 14,3 → 35,2 ± 14,4   por semilla: 1: 10→22 · 2: 93→96 · 3: 30→57 · 4: 1→1 · 5: 4→14 · 6: 10→21
+capacidades-L102, años 20-40 (5 semillas): 1,5 ± 0,3 → 1,6 ± 0,3   por semilla: 1: 2→2 · 3: 1→1 · 4: 2→3 · 5: 1→1 · 6: 1→1
+capacidades-L150, años 20-40 (6 semillas): 4,8 ± 1,7 → 10,1 ± 4,9   por semilla: 1: 1→2 · 2: 9→18 · 3: 2→3 · 4: 4→6 · 5: 2→2 · 6: 11→31
+capacidades-L300, años 20-40 (6 semillas): 4,2 ± 1,3 → 7,6 ± 3,3   por semilla: 1: 6→18 · 2: 2→2 · 3: 2→2 · 4: 3→3 · 5: 2→2 · 6: 10→18
+capacidades-azar-L51, años 20-40 (6 semillas): 86,9 ± 10,9 → 95,0 ± 3,0   por semilla: 1: 99→99 · 2: 96→96 · 3: 99→99 · 4: 98→98 · 5: 97→97 · 6: 33→80
+capacidades-azar-L150, años 20-40 (6 semillas): 98,0 ± 0,3 → 97,9 ± 0,3   por semilla: 1: 99→99 · 2: 98→98 · 3: 98→98 · 4: 98→98 · 5: 97→97 · 6: 98→98
+capacidades-grande-L51, años 10-20 (4 semillas): 27,0 ± 23,9 → 27,5 ± 23,7   por semilla: 1: 99→99 · 2: 1→1 · 3: 4→5 · 4: 4→5
+parentesco-l8-sin, años 10-20 (6 semillas): 4,2 ± 0,3 → 4,2 ± 0,3   por semilla: 1: 5→5 · 2: 3→3 · 3: 4→4 · 4: 5→5 · 5: 3→3 · 6: 4→4
+parentesco-l8-fijo, años 10-20 (6 semillas): 5,5 ± 0,4 → 5,0 ± 0,2   por semilla: 1: 5→5 · 2: 6→6 · 3: 5→5 · 4: 7→4 · 5: 5→5 · 6: 5→5
+parentesco-l8-hered, años 10-20 (6 semillas): 10,1 ± 5,5 → 10,0 ± 5,4   por semilla: 1: 4→4 · 2: 5→5 · 3: 3→3 · 4: 6→6 · 5: 38→37 · 6: 5→5
+   l8, fijo − sin: 0,9 ± 0,3 [0,1; 1,6], 2,6 veces su error típico
+   l8, heredable − sin: 5,8 ± 5,4 [−8,2; 19,8], 1,1 veces su error típico
+parentesco-l4-sin, años 10-20 (6 semillas): 12,3 ± 8,3 → 17,1 ± 12,5   por semilla: 1: 2→2 · 2: 54→80 · 3: 5→6 · 4: 4→4 · 5: 7→9 · 6: 2→2
+parentesco-l4-fijo, años 10-20 (6 semillas): 21,5 ± 15,0 → 21,7 ± 15,0   por semilla: 1: 3→3 · 2: 5→5 · 3: 4→4 · 4: 6→6 · 5: 15→16 · 6: 96→96
+parentesco-l4-hered, años 10-20 (6 semillas): 7,3 ± 1,7 → 12,9 ± 4,2   por semilla: 1: 2→2 · 2: 6→8 · 3: 10→18 · 4: 4→4 · 5: 9→16 · 6: 13→29
+   l4, fijo − sin: 4,6 ± 19,6 [−39,1; 48,4], 0,2 veces su error típico
+   l4, heredable − sin: −4,2 ± 13,2 [−36,4; 28,0], −0,3 veces su error típico
+rachas largas: 34 letras, semilla 4, años 7-18: 93→97 · 51 letras, semilla 1, años 13-38: 97→98 · 68 letras, semilla 2, años 9-40: 86→93
+
+## Experimento 8 · reproducción y códigos por semilla, años 20-40 (hallazgos 8.11, 8.12 y 8.15)
+
+34 letras: 6 semillas (1, 2, 3, 4, 5, 6); reproducción 9,9 · 4,3 · 0,0 · 5,7 · 0,9 · 0,0; defensa 2,6 · 1,4 · 0,7 · 1,1 · 1,0 · 0,0; fotosíntesis media 10,21 ± 0,38
+     con el código de la fotosíntesis 99,98 ± 0,01 % · cubren gastos con la luz (plantas + mixtos) 99,79 ± 0,02 % · cazadores 0,06 ± 0,02 % · máximo de cazadores en una muestra tras el arranque, por semilla: 2 % de 996 · 2 % de 2033 · 1 % de 1670 · 10 % de 1081 · 5 % de 1971 · 0 % de 1787
+51 letras: 6 semillas (1, 2, 3, 4, 5, 6); reproducción 4,6 · 2,3 · 9,1 · 7,6 · 5,6 · 3,0; defensa 4,1 · 9,1 · 1,0 · 0,6 · 5,2 · 7,3; fotosíntesis media 11,09 ± 0,56
+     con el código de la fotosíntesis 99,89 ± 0,09 % · cubren gastos con la luz (plantas + mixtos) 99,68 ± 0,14 % · cazadores 0,23 ± 0,15 % · máximo de cazadores en una muestra tras el arranque, por semilla: 29 % de 1336 · 2 % de 1490 · 3 % de 802 · 5 % de 2042 · 3 % de 1408 · 26 % de 1515
+68 letras: 6 semillas (1, 2, 3, 4, 5, 6); reproducción 7,6 · 4,0 · 3,7 · 5,5 · 7,8 · 4,0; defensa 5,5 · 6,1 · 5,2 · 4,5 · 8,3 · 12,3; fotosíntesis media 11,25 ± 0,45
+     con el código de la fotosíntesis 99,91 ± 0,06 % · cubren gastos con la luz (plantas + mixtos) 99,31 ± 0,39 % · cazadores 0,60 ± 0,40 % · máximo de cazadores en una muestra tras el arranque, por semilla: 6 % de 513 · 83 % de 517 · 21 % de 708 · 7 % de 1570 · 6 % de 1028 · 4 % de 1897
+102 letras: 5 semillas (1, 3, 4, 5, 6); reproducción 9,8 · 10,2 · 5,7 · 5,5 · 10,3; defensa 8,7 · 5,8 · 12,3 · 7,3 · 4,5; fotosíntesis media 11,40 ± 0,13
+     con el código de la fotosíntesis 99,99 ± 0,00 % · cubren gastos con la luz (plantas + mixtos) 99,82 ± 0,00 % · cazadores 0,04 ± 0,01 % · máximo de cazadores en una muestra tras el arranque, por semilla: 29 % de 1087 · 100 % de 141 · 23 % de 1333 · 14 % de 1616 · 23 % de 1811 · 4 % de 1225
+150 letras: 6 semillas (1, 2, 3, 4, 5, 6); reproducción 9,9 · 7,1 · 9,4 · 5,5 · 8,4 · 8,5; defensa 4,9 · 12,4 · 8,4 · 10,9 · 11,3 · 12,2; fotosíntesis media 10,63 ± 0,40
+     con el código de la fotosíntesis 99,96 ± 0,03 % · cubren gastos con la luz (plantas + mixtos) 99,76 ± 0,06 % · cazadores 0,17 ± 0,07 % · máximo de cazadores en una muestra tras el arranque, por semilla: 7 % de 1258 · 15 % de 1995 · 6 % de 2020 · 6 % de 1978 · 53 % de 813 · 4 % de 1558
+300 letras: 6 semillas (1, 2, 3, 4, 5, 6); reproducción 8,1 · 10,3 · 12,5 · 8,2 · 9,9 · 10,7; defensa 6,9 · 12,9 · 12,6 · 13,1 · 13,6 · 12,8; fotosíntesis media 10,65 ± 0,23
+     con el código de la fotosíntesis 99,99 ± 0,00 % · cubren gastos con la luz (plantas + mixtos) 99,77 ± 0,06 % · cazadores 0,15 ± 0,06 % · máximo de cazadores en una muestra tras el arranque, por semilla: 6 % de 1779 · 5 % de 1435 · 2 % de 592 · 4 % de 118 · 94 % de 125 · 14 % de 1736
+
+## Experimento 8 · tercera parte (hallazgos 8.19, 8.20, 8.22 y 8.24)
+
+Los CSV guardan una de cada 20 muestras: un vaciado breve puede no verse aquí y sí en la tabla de la ficha, hecha con todas.
+L34: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 0 semillas; los dos especialistas a la vez en 0 · zonas con tóxico que se pueblan (más del 50 %) 0, de ellas se vacían después (menos del 10 %) 0; en simulaciones: 0 de 0
+     resistencia 1 en el noreste menos en el suroeste −0,01 ± 0,01 [−0,05; 0,03] · resistencia 2 en el suroeste menos en el noreste 0,02 ± 0,02 [−0,04; 0,08]
+L51: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 2 semillas; los dos especialistas a la vez en 1 · zonas con tóxico que se pueblan (más del 50 %) 4, de ellas se vacían después (menos del 10 %) 2; en simulaciones: 2 de 2
+     resistencia 1 en el noreste menos en el suroeste 0,45 ± 0,32 [−0,37; 1,26] · resistencia 2 en el suroeste menos en el noreste 1,40 ± 0,95 [−1,05; 3,85]
+L75: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 5 semillas; los dos especialistas a la vez en 3 · zonas con tóxico que se pueblan (más del 50 %) 10, de ellas se vacían después (menos del 10 %) 3; en simulaciones: 2 de 5
+     resistencia 1 en el noreste menos en el suroeste 2,29 ± 0,92 [−0,07; 4,64] · resistencia 2 en el suroeste menos en el noreste 2,52 ± 0,68 [0,76; 4,27]
+L102: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 5 semillas; los dos especialistas a la vez en 3 · zonas con tóxico que se pueblan (más del 50 %) 8, de ellas se vacían después (menos del 10 %) 2; en simulaciones: 2 de 5
+     resistencia 1 en el noreste menos en el suroeste 1,17 ± 0,56 [−0,26; 2,61] · resistencia 2 en el suroeste menos en el noreste 3,51 ± 0,84 [1,34; 5,68]
+L150: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 5 semillas; los dos especialistas a la vez en 4 · zonas con tóxico que se pueblan (más del 50 %) 12, de ellas se vacían después (menos del 10 %) 1; en simulaciones: 1 de 6
+     resistencia 1 en el noreste menos en el suroeste 3,27 ± 0,89 [1,00; 5,55] · resistencia 2 en el suroeste menos en el noreste 4,88 ± 0,61 [3,30; 6,45]
+L300: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 6 semillas; los dos especialistas a la vez en 5 · zonas con tóxico que se pueblan (más del 50 %) 12, de ellas se vacían después (menos del 10 %) 0; en simulaciones: 0 de 6
+     resistencia 1 en el noreste menos en el suroeste 4,48 ± 0,61 [2,90; 6,05] · resistencia 2 en el suroeste menos en el noreste 5,17 ± 0,17 [4,73; 5,62]
+uniforme-L75: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 0 semillas; los dos especialistas a la vez en 0 · zonas con tóxico que se pueblan (más del 50 %) 12, de ellas se vacían después (menos del 10 %) 0; en simulaciones: 0 de 6
+     resistencia 1 en el noreste menos en el suroeste −0,00 ± 0,04 [−0,10; 0,09] · resistencia 2 en el suroeste menos en el noreste −0,05 ± 0,13 [−0,39; 0,29]
+uniforme-L150: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 0 semillas; los dos especialistas a la vez en 0 · zonas con tóxico que se pueblan (más del 50 %) 12, de ellas se vacían después (menos del 10 %) 0; en simulaciones: 0 de 6
+     resistencia 1 en el noreste menos en el suroeste −0,03 ± 0,09 [−0,26; 0,20] · resistencia 2 en el suroeste menos en el noreste −0,21 ± 0,18 [−0,68; 0,26]
+sin-ataque-L75: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 5 semillas; los dos especialistas a la vez en 3 · zonas con tóxico que se pueblan (más del 50 %) 10, de ellas se vacían después (menos del 10 %) 0; en simulaciones: 0 de 6
+     resistencia 1 en el noreste menos en el suroeste 2,62 ± 0,94 [0,20; 5,05] · resistencia 2 en el suroeste menos en el noreste 4,30 ± 1,06 [1,58; 7,02]
+sin-ataque-L150: con más de la mitad de las muestras de los años 50-100, conviven dos nichos o más en 6 semillas; los dos especialistas a la vez en 5 · zonas con tóxico que se pueblan (más del 50 %) 12, de ellas se vacían después (menos del 10 %) 0; en simulaciones: 0 de 6
+     resistencia 1 en el noreste menos en el suroeste 4,22 ± 0,43 [3,12; 5,31] · resistencia 2 en el suroeste menos en el noreste 5,35 ± 0,66 [3,66; 7,04]
+8.24 con ataque: se vacía alguna zona en 7 de 24 simulaciones (8 de 46 zonas); sin ataque, 0 de 12 (0 de 22 zonas). Por simulaciones, Fisher p = 0,070
+8.24 solo con las longitudes de los dos casos (75 y 150): 3 de 11 frente a 0 de 12, p = 0,093
+8.22 generalistas con 300 letras (%), por cuartos de siglo: 3 ± 2 · 9 ± 3 · 20 ± 6 · 25 ± 10
+
+## Proporciones con pocas semillas: intervalo exacto del 95 %
+
+8.23, zona con los dos tóxicos: 2 de 6 → 4 a 78 %
+17.7, tres de seis semillas: 3 de 6 → 12 a 88 %
+4.1, cero de cuarenta: 0 de 40 → 0 a 9 %
+
+## Experimento 17 · organismos creados hasta el primer nacimiento, frente a la mediana sorteando
+
+tabla 4: 12 semillas; cociente 0,073 [0,05; 0,17]; con las seis primeras 0,064 [0,04; 0,19]; por debajo de la mediana sorteando 12 de 12; manera 1 en 12 de 12
+tabla 7: 12 semillas; cociente 0,088 [0,06; 0,13]; con las seis primeras 0,128 [0,09; 0,15]; por debajo de la mediana sorteando 11 de 12; manera 1 en 10 de 12
+tabla 14: 12 semillas; cociente 0,176 [0,08; 0,25]; con las seis primeras 0,186 [0,06; 0,49]; por debajo de la mediana sorteando 11 de 12; manera 1 en 11 de 12
+tabla 88: 12 semillas; cociente 0,119 [0,06; 0,20]; con las seis primeras 0,138 [0,05; 0,24]; por debajo de la mediana sorteando 12 de 12; manera 1 en 11 de 12
+tabla 88, luz 6: creados por semilla 5545, ninguno, 1599, 373, 5142, 1011; ahorro (mediana de las que se encendieron) 40 veces [11; 170]
+tabla 88, luz 5: creados por semilla 6655, 3453, 1300, 373, 5788, 1249; ahorro (mediana de las que se encendieron) 52 veces [20; 153]
+tabla 88, luz 4: creados por semilla 13031, 5861, 21010, 3043, 17260, 5189; ahorro (mediana de las que se encendieron) 294 veces [145; 675]
+tabla 88: probabilidad de 11 o 12 veces la manera 1 si cada vez sale con 0,546 (lo que da el azar): 0,0077
+
+## Experimento 19 · letras por organismo (media por semilla)
+
+años 30-40, base − toxicos: 20,5 ± 3,7 [12,3; 28,6]
+años 30-40, base − nutrientes: 11,0 ± 3,5 [3,1; 18,9]
+años 30-40, nutrientes − toxicos: 9,5 ± 3,3 [2,0; 16,9]
+años 30-40, base − coste-0.005: 8,6 ± 2,9 [1,6; 15,6]
+años 30-40, base − coste-0.02: 18,3 ± 3,5 [10,5; 26,1]
+años 30-40, coste-0.005 − coste-0.02: 9,7 ± 2,4 [4,0; 15,4]
+años 30-40, gratis − base: −4,9 ± 6,3 [−19,8; 10,0]
+años 30-40, gratis − coste-0.02: 13,4 ± 6,1 [−1,3; 28,1]
+años 30-40, solo-luz-gratis − solo-luz: 10,6 ± 1,9 [6,3; 14,9]
+años 30-40, solo-luz − solo-luz-coste-0.02: 9,3 ± 1,6 [5,5; 13,1]
+años 20-40, base − desde-20: 26,0 ± 3,3 [18,6; 33,3]
+años 20-40, desde-80 − base: 10,6 ± 5,0 [−0,8; 22,1]
+años 50-60, base − desde-20: 31,4 ± 4,3 [21,7; 41,1]
+años 50-60, desde-80 − base: 0,6 ± 5,9 [−12,8; 14,0]
+años 60-120, base − desde-20: 18,9 ± 5,6 [6,3; 31,5]
+años 60-120, desde-80 − base: 10,3 ± 5,3 [−1,4; 22,1]
+años 90-120, base − desde-20: 14,2 ± 5,2 [2,6; 25,8]
+años 90-120, desde-80 − base: 12,2 ± 5,0 [1,1; 23,3]
+años 110-120, base − desde-20: 14,1 ± 5,6 [1,6; 26,5]
+años 110-120, desde-80 − base: 11,9 ± 4,7 [0,7; 23,1]
