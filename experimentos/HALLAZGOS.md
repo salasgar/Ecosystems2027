@@ -272,14 +272,16 @@ Falta una de las tablas de código.
 
 - **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
   7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
-- **18.2. Con la tabla de la nota, el callejón no se abrió en 1 400 años de linaje:** 0 salidas de 20, menos de un 0,21 % por año.
-- **18.3. Que las copias se sumen abre la salida, si el solape es fuerte.** A 10 letras salen los 10 linajes en menos de siete
-  años; a 12, ninguno de 6 en 40 años.
-- **18.4. El solape solo estorba si su techo está por debajo de donde llegaría el gen libre.** A 14 letras no se nota.
-- **18.5. Con otra tabla de código el callejón tiene puerta.** Sale 1 linaje de 4 y otros 2 van de camino, después de echar a
-  perder la reproducción.
-- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas,** y casi siempre el gen que se queda corto es la
-  reproducción.
+- **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
+  linaje:** 0 salidas de 20, menos de un 0,21 % por año.
+- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años. A 12 letras va más
+  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
+- **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
+  la prueba no informa, porque el libre no llega al techo.
+- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la
+  reproducción (visto después de mirar los datos). Con 4 semillas no se puede decir que la tasa sea distinta.
+- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
+  reproducción, que es el que va delante.
 
 ## Experimento 19: la longitud del cromosoma
 
@@ -348,7 +350,8 @@ ecosistema. Sin revisar por Juan Luis.
   está medido.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
-- **En el experimento 18, ¿qué decide si un callejón tiene puerta?** Con la tabla de la nota no salió nadie; con la 2, sí. Puede
-  ser lo a menudo que aparece el código por azar; no está comprobado.
+- **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
+  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar.
+- **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.

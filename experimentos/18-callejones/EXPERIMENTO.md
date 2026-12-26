@@ -3,11 +3,11 @@
 **Característica:** 12, callejones evolutivos sin salida ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
 **Estado (2026-12-26): corrido y analizado, salvo una tabla de código.** Falta `tabla-5`, que se cortó y está
-en la cola: decide si el callejón cerrado sale también con otras tablas. Lo demás está completo. Rama `experimento-18`.
-Resultados sin revisar por Juan Luis.
+en la cola: añade un caso más a la pregunta de si pasa con otras tablas. Lo demás está completo. Rama `experimento-18`.
+Resultados sin revisar por Juan Luis; otro agente ha revisado las conclusiones y se han corregido.
 
-**En una frase:** un gen pegado a otro se queda corto. Con la tabla de la nota, ninguno de 20 linajes salió, hasta 100 años; si las
-copias se suman, salieron los 10 de 10. Pero con otra tabla de código la puerta no está cerrada del todo.
+**En una frase:** un gen pegado a otro se queda corto. Con la tabla de la nota y 10 letras de un gen a otro, no salió ninguno de 20 linajes, en
+corridas de hasta 100 años; si las copias se suman, salieron 10 de 10. Con otra tabla de código salió 1 de 4.
 
 La idea es de Juan Luis, del 2026-12-25 ([IDEAS.md](../IDEAS.md#-callejones-evolutivos-sin-salida)):
 
@@ -220,12 +220,16 @@ es una regla que no depende de lo que convenga:
   con que no coincidan en uno.
 - **`largo-suma`** se corre si en `d10` el hueco con `suma` sigue cambiando, como ya estaba fijado.
 
+*Aclaración posterior.* El criterio de las tablas fijado antes de la tanda solo mira el hueco, y ya se cumple con las tablas 1 y 2:
+la 5 no puede cambiar esa respuesta. Pedir también el reforzado a las tablas se escribió aquí, con los niveles finales ya vistos. No
+cambia ninguna conclusión: lleva a simular más, no menos.
+
 ## Resultados
 
 Todo sale de `resultados/analisis.txt`; los informes y las series, en `resultados/`. Medias de las semillas ± error
 típico, en la última cuarta parte de cada corrida. No se extinguió ninguna población.
 
-### ¿Es un callejón de verdad? Con la tabla de la nota, sí
+### ¿Es un callejón de verdad? Con la tabla de la nota y 10 letras, sí
 
 ![Nivel de fotosíntesis con los años, con las dos reglas](imagenes/historia.svg)
 
@@ -235,8 +239,12 @@ típico, en la última cuarta parte de cada corrida. No se extinguió ninguna po
 | 100 años, semillas 11 a 20 | 7,50 | 11,8 | 4,29 ± 0,07 | 0 de 10 |
 
 Cumple el criterio del 25-12 y el reforzado. El pegado se queda clavado en su techo de 7,5. El hueco sigue creciendo porque es el libre
-el que todavía mejora. Juntando las dos corridas hay **0 salidas en 1 400 años de linaje: menos de un 0,21 % por año** (cota del 95 %).
-Es decir, si hay salida, hay que esperarla más de 470 años de media. No se puede decir «nunca».
+el que todavía mejora. Tampoco hay salidas a medias: la fotosíntesis media de los pegados no pasó de 7,53 en ninguna muestra. El pegado pierde
+además algo de reproducción: 13,0 frente a 13,6 del libre.
+
+Juntando las dos corridas hay **0 salidas en 1 400 años de linaje: menos de un 0,21 % por año** (cota superior del 95 %, de un solo lado
+y suponiendo que la tasa es constante). Es decir, si hay salida, hay que esperarla más de unos 467 años de media. No se puede decir
+«nunca», y vale para poblaciones de unos 2 000 organismos.
 
 ### ¿Lo abre que las copias se sumen? Con 10 letras, sí
 
@@ -259,13 +267,17 @@ Al libre la suma no le cambia nada (11,1 y 11,0): no es que ayude a todos por ig
 
 - **Con `mejor`, el hueco es justo lo que falta desde el techo hasta donde llega un linaje libre.** A 10 y a 12 letras coincide con el esperado:
   el solape pone el techo y el pegado se queda en él.
-- **Con 14 letras no se puede decir nada.** Un linaje libre se queda en 11,6, por debajo del techo de 12, así que el solape no llega a
-  estorbar. El criterio del 25-12 daba «sí» por un hueco de 0,18: era demasiado blando.
-- **Con 12 letras, la suma no abre la salida en 40 años.** Empiezan a verse segundas copias (1,2 por organismo) y el pegado sube 0,36 ± 0,09
-  niveles de la segunda cuarta parte a la última. Parece que va más despacio, quizá porque con 9,25 ya se vive holgado y una copia más aporta
-  menos; no está comprobado.
+- **Con 14 letras no se puede decir nada.** Un linaje libre se queda en 11,6, por debajo del techo de 12, así que la prueba no informa. El
+  hueco es pequeño pero no nulo (0,18, casi cuatro errores típicos), y no sabemos de qué viene. El criterio del 25-12 daba «sí» solo con eso.
+- **El libre no acaba igual en las tres distancias,** que es lo que se había fijado mirar. De 10 a 12 letras, sí; con 14 acaba 0,65 ± 0,11 niveles más arriba
+  que con 10. A los 40 años todavía se nota de dónde se partió.
+- **Con 12 letras y la suma, a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.** Estuvieron planos en 9,2 hasta el año 20 o 30, y
+  en los años 35 a 40 van por 9,59, 9,23, 10,01, 9,94, 9,63 y 9,81 (se cuenta como salida desde 10,25), cada vez con más copias. Va más despacio que con 10
+  letras y no se sabe si acaba saliendo. Quizá sea porque con 9,25 ya se vive holgado y una copia más aporta menos; no está comprobado.
+- **Los huecos con `mejor` son los de 40 años.** A 12 letras y con la tabla 1 seguían creciendo al acabar (0,45 ± 0,04 y 0,20 ± 0,07 de la
+  tercera cuarta parte a la última). La regla del 25-12 pedía alargar antes de concluir y solo se ha hecho con 10 letras.
 
-### ¿Pasa con otras tablas de código? No igual
+### ¿Pasa con otras tablas de código? El estorbo, sí; si la puerta está igual de cerrada, no se sabe
 
 | Tabla | Hueco con `mejor` | Salen con `mejor` | Criterio del 25-12 | Reforzado | Hueco con `suma` | Salen con `suma` |
 |---|---|---|---|---|---|---|
@@ -274,18 +286,25 @@ Al libre la suma no le cambia nada (11,1 y 11,0): no es que ayude a todos por ig
 | 5 | *en la cola* | | | | | |
 
 Con el criterio que se fijó para las tablas (hueco de más de dos errores típicos en dos de tres), el estorbo no es cosa de la tabla de la
-nota: ya lo cumplen dos. Que el callejón esté **cerrado** depende de la tabla 5, porque la 2 no pasa el criterio reforzado. Que la suma abre
-la salida se ve en las tres tablas que hay.
+nota: ya lo cumplen dos. La 2 no pasa el reforzado porque salió un linaje, y con 4 semillas «dos de cada diez» se queda en no permitir ninguna
+salida. Es muy poco para comparar: una salida en 149 años de linaje es un 0,67 % por año (intervalo del 95 %, de 0,02 a 3,7 %), y frente a las 0 en 1 400 de la
+tabla de la nota la probabilidad de ver algo así por azar es de un 10 %. **No está demostrado que las tablas tengan tasas distintas.** Tampoco el
+«sí» de la tabla 1 dice mucho: solo que sale menos de un 1,9 % por año. La tabla 5 añadirá un caso, no lo resolverá: con la tasa de la tabla 2, no ver
+ninguna salida en sus 4 linajes tendría una probabilidad del 34 %.
 
-**La puerta de la tabla 2** *(análisis posterior, hecho después de ver los datos)*. En las cuatro semillas la reproducción cae
+Que la suma abre la salida a 10 letras se ve en las tres tablas que hay.
+
+**Lo que pasó con la tabla 2** *(análisis posterior, hecho después de ver los datos)*. En las cuatro semillas la reproducción cae
 de 14 a unos 7: ahí, cambiar una sola letra compartida sube la fotosíntesis de 7,44 a 7,63 y deja la reproducción en 7,5, y como para vivir hacen
 falta 7,07, ese poco es la mitad más de energía sobrante. Más tarde, en tres de las cuatro aparece un gen de la
-fotosíntesis en otro sitio, que llega a más de la mitad de la población (años 13, 38 y 40, este último justo al acabar). En la semilla 2 dio tiempo a que la reproducción se
-recuperase, y es la que cuenta como salida.
+fotosíntesis en otro sitio, que llega a más de la mitad de la población (años 13, 38 y 40; el último, por
+un 52 % en las dos últimas muestras). Solo en la semilla 2 se recuperó la reproducción, unos 16 años después, y es la que cuenta como salida. La 4
+acaba con la reproducción en 6,6 y bajando: no se sabe si las otras dos acabarán saliendo. La reproducción cayó también en la semilla
+en la que el gen no cambió de sitio, así que perderla viene antes, pero no se puede decir que sea la causa.
 
 ![El linaje que sale con la tabla 2](imagenes/salida-tabla-2.svg)
 
-Por qué pasa ahí y no con la tabla de la nota no está comprobado. Una explicación posible es que el código de la fotosíntesis de la
+Si la tabla 2 deja salir de verdad más a menudo, una explicación posible es que el código de la fotosíntesis de la
 tabla 2 sale por azar 13 veces más a menudo (32 de cada 10 000 grupos de cuatro letras, frente a 2,4), así que hay más copias nuevas con las que probar.
 Pero en la tabla 1 sale 9 veces más y no salió ninguna de cuatro.
 
@@ -298,8 +317,13 @@ Sí, en 5 de las 16 semillas, con el criterio reforzado. Con `mejor` y 68 letras
 | Solape fuerte (hasta 11 letras) que sigue igual al final | 5 | 10,8 ± 0,9 | 6,1 ± 0,2 | 16,9 ± 0,7 |
 | Solape leve o ninguno | 11 | 10,9 ± 0,3 | 10,8 ± 0,8 | 21,6 ± 0,9 |
 
-La diferencia es de 4,7 ± 1,2. Ninguna de las 16 cambió después la separación entre sus dos genes. En cuatro de las cinco pierde la **reproducción**, y se queda a menos
-de 0,1 niveles del techo que le pone el solape (5,93 y 5,93 de 6; 5,56 de 5,63, y 6,29 de 6,38). Cinco de 16 es lo que daría colocar los genes al azar (uno de cada tres): no hay
+La diferencia es de 4,7 ± 1,2. En las 16, la separación del final es la del principio. En la semilla 3 convivieron durante unos 20 años dos separaciones, de 20 y de
+11 letras, y quedó la de 20.
+
+*Lo que sigue se vio después de mirar los datos.* En cuatro de las cinco pierde la **reproducción**, y se queda a menos
+de 0,1 niveles del techo que le pone el solape (5,93 y 5,93 de 6; 5,56 de 5,63, y 6,29 de 6,38). Lo explica la colocación: en las cuatro la reproducción va delante, a
+entre 7 y 9 letras, y es su final el que queda tapado. Con el orden inverso a esas distancias no hay combinación de letras que conserve los dos genes y dé para vivir. En la quinta (semilla 14, la
+fotosíntesis delante) pierden los dos: 7,62 y 6,73. Cinco de 16 es lo que daría colocar los genes al azar (uno de cada tres): no hay
 señal de que la selección evite los solapes fuertes ni de que los busque.
 
 Con el criterio de la mañana, el de «se pisan» sin distinguir cuánto, no salía (2,2 ± 1,8). El cambio se hizo antes de tener datos, pero
@@ -315,24 +339,32 @@ errores típicos*: se pisan 7; no llega con el criterio de la mañana y sí con 
 
 El [artículo](../../articulos/callejones-evolutivos/index.html) concluye que en el experimento 8 casi ningún callejón está cerrado del todo, y que a
 veces se sale dejando de ser planta. Aquí se ha quitado esa puerta (no hay ataque) y el callejón, con la tabla de la nota, no se abrió en 1 400 años de linaje. Las dos cosas
-son compatibles, pero **no prueban que la caza sea lo que abre la puerta**: aquí cambian también la longitud del cromosoma, la luz y las capacidades. Y la
-tabla 2 matiza lo de aquí: sin caza también se puede salir, y en el caso que se completó hubo antes una pérdida, esta vez de la reproducción.
+son compatibles, pero **no prueban que la caza sea lo que abre la puerta**: aquí cambian también la longitud del cromosoma, la luz y las capacidades, y allí
+el techo era de la defensa, no de la fotosíntesis.
 
-Que la suma abra la salida es lo que en biología se llama el dilema de Ohno: una copia extra de un gen se conserva mientras mejora si aporta algo desde
-el primer día (Ohno, 1970; Bergthorsson y otros, 2007, [doi](https://doi.org/10.1073/pnas.0707158104)). Era lo esperable; lo que añade el experimento es el control.
+Que se pueda salir sin cazar, como con la tabla 2, no es nuevo: en el artículo, de los 12 sitios nuevos que llegaron al 5 % de la población, 4 venían de plantas que
+nunca dejaron de vivir de la luz. (El «casi siempre después de una etapa de cazadores» que se escribió arriba, antes de simular, vale para las mayorías de tres
+mundos; contando sitios son 8 de 12.)
+
+Que la suma abra la salida tiene un paralelo en biología. El llamado dilema de Ohno es cómo se conserva una copia extra de un gen mientras mejora, si
+al principio no sirve de nada. Una solución propuesta es que aporte desde el primer día (Bergthorsson y otros, 2007,
+[doi](https://doi.org/10.1073/pnas.0707158104)), que es lo que hace `suma`. Era lo esperable; lo que añade el experimento es el control. (La cita viene de la bibliografía
+que preparó otro agente ese mismo día; no se ha leído el artículo entero.)
 
 ## Hallazgos
 
 - **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de 7,5 y la libre
   llega a 11,1 en 40 años y a 11,8 en 100.
-- **18.2. Con la tabla de la nota, el callejón no se abrió en 1 400 años de linaje:** 0 salidas de 20, menos de un 0,21 % por año.
-- **18.3. Que las copias se sumen abre la salida, si el solape es fuerte.** A 10 letras salen los 10 linajes en menos de siete años y el
-  hueco baja de 3,56 a 0,42. A 12 letras no sale ninguno de 6 en 40 años.
-- **18.4. El solape solo estorba si su techo está por debajo de donde llegaría el gen libre.** A 10 y 12 letras el hueco es justo esa diferencia;
-  a 14 no se nota.
-- **18.5. Con otra tabla de código el callejón tiene puerta.** Con la 2 sale 1 linaje de 4, y en otros 2 el gen ya se ha cambiado de sitio al acabar.
-  Antes se había echado a perder la reproducción. Falta la tabla 5.
-- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas,** y casi siempre el gen que se queda corto es la reproducción.
+- **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de linaje:** 0 salidas de 20, menos
+  de un 0,21 % por año.
+- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años y el hueco baja de 3,56 a 0,42. A 12
+  letras va más despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
+- **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14 la prueba no
+  informa, porque el libre no llega al techo.
+- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la reproducción (visto después
+  de mirar los datos). Con 4 semillas no se puede decir que la tasa sea distinta. Falta la tabla 5.
+- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la reproducción, que es el que
+  va delante.
 
 ## Notas y límites
 

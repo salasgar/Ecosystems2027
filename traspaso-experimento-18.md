@@ -14,7 +14,8 @@ Se trabaja en el worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/
 
 1. Con `resultados/tabla-5.txt` y `.csv`: `gzip -9` al `.csv` y `node herramientas/callejones-analisis.mjs > experimentos/18-callejones/resultados/analisis.txt`
    (en la jornada del 26, con `cola.sh --prueba 100 --`).
-2. Rellenar la fila de la tabla 5 y ajustar el hallazgo 18.5, el estado de la ficha, `HALLAZGOS.md` y este archivo.
+2. Rellenar la fila de la tabla 5 y ajustar el hallazgo 18.5, el estado de la ficha, `HALLAZGOS.md`, `IDEAS.md` y este archivo. En `README.md`, poner «está en `main`».
+   La tabla 5 añade un caso; no decide si el callejón está cerrado (4 linajes son pocos).
 3. Juntar `origin/main`, `npm test`, `herramientas/huellas.mjs` aquí y con `--raiz` en un worktree de `origin/main`, y subir a `main`.
 
 ## Decisiones que no hay que rehacer
