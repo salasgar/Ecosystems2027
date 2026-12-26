@@ -566,6 +566,12 @@ function clonarVivos(mundo, cuantos, vivos) {
       testigoCap: mundo.testigoCap[o], testigoUmbral: mundo.testigoUmbral[o], testigoReserva: mundo.testigoReserva[o],
       testigoFidelidad: mundo.testigoFidelidad[o],
       especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
+      distCria: mundo.distCria[o], testigoDistCria: mundo.testigoDistCria[o],
+      // Con cromosoma, el reparto se vuelve a leer del suyo; sin él (rutas), es este.
+      ataque: mundo.ataque[o], defensa: mundo.defensa[o], ataque2: mundo.ataque2[o], defensa2: mundo.defensa2[o],
+      neutra: mundo.neutra[o], preferenciaAtaque1: mundo.preferenciaAtaque1[o],
+      nivel: mundo.nivel[o], fuerza: mundo.fuerza[o], distSemilla: mundo.distSemilla[o],
+      tramo: mundo.tramo[o], giro: mundo.giro[o],
       cromosoma: mundo.cromosoma !== null ? letrasDeClon(mundo, o) : undefined,
       fundador: mundo.fundador[o],
       ...parentescoDeClon(mundo, o),
