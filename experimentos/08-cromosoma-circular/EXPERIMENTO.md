@@ -1047,6 +1047,22 @@ entre corchetes, la diferencia con «sin» por semilla dividida por su error tí
   desde que hay 100 vivos), no los años posteriores. A los que siguen vivos a los 60 días se les cuentan
   60. El umbral se pone de golpe en un mundo que ha evolucionado sin él.
 
+#### Lo mismo con luz 8
+
+Con la segunda configuración (luz 8, mortalidad 0,00235), las mismas nueve semillas y hasta 3000 días
+para llegar a 100 cazadores. Dos semillas de prueba, que no cuentan: la 101 no llega en 3000 días, y en
+la 102 nacen unos 27 000 linajes en 100 días, pero ninguno llega a 10 cazadores ni dura 30 días. Las
+medidas (1) y (2) no sirven aquí, y se cambian por otras **antes de lanzar las nueve semillas**:
+
+(1') duración media de todos los linajes; (2') parte de los linajes que llegan a 3 cazadores a la vez;
+(3) media de cazadores vivos. Mismo criterio y otras seis comparaciones. Se dirá también cuántos llegan
+a 10 cazadores y cuántos duran 30 días.
+
+```
+node herramientas/duracion-cazadores.mjs --parametros experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-parametros.json \
+  --semilla 1 --tope 3000 --salida experimentos/08-cromosoma-circular/resultados/duracion-cazadores-l8-1.json
+```
+
 
 ### Opción: varios tipos de ataque
 
