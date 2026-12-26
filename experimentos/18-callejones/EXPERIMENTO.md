@@ -201,6 +201,22 @@ minutos.
 (como la corrida 3, con 150 letras); la regla se cambia en «Copias repetidas de un gen», en el grupo
 «Cromosoma circular». La partida con los genes pegados solo está en la herramienta.
 
+## La tanda, cortada por el tope (2026-12-26)
+
+La cola la mató a los 130 minutos, como estaba fijado. Acabaron enteros, con todas sus semillas, siete de los
+ocho bloques: `d10`, `largo`, `d12`, `d14`, `azar`, `tabla-1` y `tabla-2`. De `tabla-5` habían acabado 6 de 16 simulaciones, que
+se pierden y no se analizan. Hacían falta unos 136 minutos: cada año de simulación costó 5,7 segundos de procesador con 150 letras
+(5 en la prueba) y 5 con 68 (3,4 en la prueba, que solo llegaba al año 4). No se atascó nada.
+
+**Qué se hace con lo que falta, decidido y comiteado antes de pasar el análisis.** El seguimiento de la tanda escribe el
+nivel final de cada simulación y se ha visto al mirar qué había acabado, así que esta decisión no es a ciegas; por eso
+es una regla que no depende de lo que convenga:
+
+- **`tabla-5`** solo hace falta si puede cambiar la respuesta, que pide dos tablas de tres. Si las tablas 1 y 2 coinciden (las dos
+  sí o las dos no), no se repite. Si no coinciden, se corre entera. Se mira con el criterio del 25-12 y con el reforzado, y basta
+  con que no coincidan en uno.
+- **`largo-suma`** se corre si en `d10` el hueco con `suma` sigue cambiando, como ya estaba fijado.
+
 ## Pruebas previas
 
 Para ajustar el diseño, con las semillas 101 y 102, que no se usan en las corridas, y 4 años. **No son

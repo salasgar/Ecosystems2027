@@ -3,9 +3,10 @@
 //
 //   node herramientas/callejones-analisis.mjs [carpeta de resultados] [carpeta de imágenes]
 //
-// Lee los .csv que deja experimentos/18-callejones/lanza.sh. Vale con la tanda a medias.
+// Lee los .csv (o .csv.gz) que deja experimentos/18-callejones/lanza.sh. Vale con la tanda a medias.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { cifras as f } from './argumentos.mjs';
 
@@ -28,9 +29,9 @@ const siNo = (x) => (x ? 'SÍ' : 'NO');
 
 /** Series de un bloque: { anios, semillas, serie(historia, regla, semilla) }, o null si no está. */
 function leer(bloque) {
-  const ruta = `${R}/${bloque}.csv`;
-  if (!existsSync(ruta)) return null;
-  const [cab, ...filas] = readFileSync(ruta, 'utf8').trim().split('\n').map((l) => l.split(';'));
+  const ruta = [`${R}/${bloque}.csv`, `${R}/${bloque}.csv.gz`].find((x) => existsSync(x));
+  if (!ruta) return null;
+  const [cab, ...filas] = (ruta.endsWith('.gz') ? gunzipSync(readFileSync(ruta)).toString() : readFileSync(ruta, 'utf8')).trim().split('\n').map((l) => l.split(';'));
   const series = new Map();
   for (const v of filas) {
     const m = Object.fromEntries(cab.map((c, k) => [c, k < 2 ? v[k] : num(v[k])]));
