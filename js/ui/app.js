@@ -10,6 +10,7 @@ import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
+import { COLORES_RGB, coloresEnMundo, ponerColor } from '../trabajador/capacidades.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
@@ -47,6 +48,7 @@ let enMarcha = false;
 let extinguida = false;
 let modoColor = leer('color', 'vel');
 if (modoColor === 'testigo') modoColor = 'testigoVel'; // el testigo de la velocidad se llamaba así
+let coloresRgb = leer('coloresRgb', COLORES_RGB); // qué capacidad se ha elegido para cada color del mapa RGB
 let pestana = 'poblacion';
 let ultimoFotograma = null;
 let bufer = null;          // búfer del mapa, que va y vuelve del Worker
@@ -267,7 +269,7 @@ function pintarMapa() {
 function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
-  if (leyendaRgb(escala, enMundo)) return;
+  if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
   const categorica = Boolean(escala.categorias);
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
@@ -295,7 +297,7 @@ function fotogramas() {
   esperandoFotograma = true;
   mapaSucio = false;
   const transferir = bufer ? [bufer.buffer] : [];
-  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer }, transferir);
+  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer, colores: coloresEnMundo(coloresRgb, enMundo) }, transferir);
   bufer = null;
 }
 
@@ -900,6 +902,14 @@ $('s-ritmo').addEventListener('change', () => {
 $('s-color').addEventListener('change', () => {
   modoColor = $('s-color').value;
   guardar('color', modoColor);
+  mapaSucio = true;
+  actualizarLeyenda();
+});
+$('leyenda-colores').addEventListener('change', (suceso) => {
+  const { canal } = suceso.target.dataset;
+  if (!canal) return;
+  coloresRgb = ponerColor(coloresEnMundo(coloresRgb, enMundo), canal, suceso.target.value);
+  guardar('coloresRgb', coloresRgb);
   mapaSucio = true;
   actualizarLeyenda();
 });
