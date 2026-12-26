@@ -169,6 +169,7 @@ js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
   visibles.js      qué parámetros y qué colores del mapa se enseñan: solo los que hacen algo
                    con lo que hay puesto (al añadir un parámetro, ponerle aquí su regla)
+  visibles-graficas.js  lo mismo para las gráficas, sus líneas y las pestañas
 tests/           node --test
 herramientas/    rendimiento, calibración, lotes, linajes, especies, desplazamiento,
                  muertes y cría
