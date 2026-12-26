@@ -1017,6 +1017,36 @@ media pasa del doble de su error típico, «apunta» entre una y dos veces, «no
 debajo. Son seis comparaciones. De qué mueren (hambre, comidos, azar) y cuántos linajes llegan a 10
 cazadores se dan para entender el resultado, no para decidirlo.
 
+**Resultado (sin revisar por Juan Luis).** No duran más: duran algo menos. La semilla 7 no llegó a 100
+cazadores en 1500 días (el tope de la herramienta) y no cuenta; quedan ocho. Medias ± error típico y,
+entre corchetes, la diferencia con «sin» por semilla dividida por su error típico:
+
+| | sin | fijo (5) | heredable |
+|---|---|---|---|
+| (1) linajes que duran 30 días o más | 3,3 ± 0,4 % | 1,1 ± 0,2 % [−6,0] | 1,6 ± 0,5 % [−4,6] |
+| (2) duración de los que llegan a 10 cazadores | 33,4 ± 1,9 días | 29,2 ± 1,4 días [−2,6] | 28,3 ± 1,2 días [−3,6] |
+| (3) cazadores vivos | 850 ± 170 | 870 ± 90 [+0,2] | 950 ± 130 [+0,9] |
+| linajes que nacen | 1670 ± 220 | 4820 ± 540 [+6,1] | 3980 ± 650 [+3,8] |
+| linajes que llegan a 10 cazadores | 41 ± 6 | 55 ± 6 [+3,1] | 58 ± 6 [+4,2] |
+| linajes que duran 30 días o más (número) | 51 ± 6 | 46 ± 6 [−1,2] | 49 ± 8 [−0,5] |
+| cazas al día, de todos | 770 ± 170 | 2220 ± 230 [+10,5] | 1670 ± 320 [+5,0] |
+
+- **La bajada de (1) se debe sobre todo a que nacen entre dos y tres veces más linajes**, casi todos muy
+  breves: el número de los que duran 30 días o más no cambia de forma clara.
+- **(2) baja entre 4 y 5 días**, en siete de las ocho semillas con cada umbral. Llegan más linajes a 10
+  cazadores, pero su mayor tamaño es el mismo (unos 20) y se acaban antes.
+- **De qué mueren** los de linajes que llegan a 10: comidos, del 30 ± 8 % al 49 ± 6 % con el umbral fijo
+  [+2,4] y al 37 ± 7 % con el heredable [+1,6]; de hambre, del 57 ± 7 % al 43 ± 5 % y al 51 ± 6 %. No se
+  ha registrado quién se los come. Con el umbral fijo no puede ser su familia cercana.
+- **Explicación posible, sin comprobar del todo:** quien ataca deja de perder a sus crías y el ataque se
+  extiende antes entre las plantas; de ellas nacen más cazadores, y también más organismos capaces de
+  comérselos. En tres semillas miradas después, las plantas con ataque eran a los 100 días el 80 % con
+  umbral fijo frente al 54 % sin él (semilla 3) y el 74 % frente al 53 % (semilla 8), pero en la 6 fue al
+  revés (73 % frente a 82 %).
+- **Límites:** una sola configuración (luz 4), y solo la época en que empieza a haber cazadores (100 días
+  desde que hay 100 vivos), no los años posteriores. A los que siguen vivos a los 60 días se les cuentan
+  60. El umbral se pone de golpe en un mundo que ha evolucionado sin él.
+
 
 ## Tercera parte: un biotopo que no es igual en todas partes
 
