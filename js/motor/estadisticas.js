@@ -76,6 +76,9 @@ export const ESCALARES = [
   // Tipos de ataque 3 y 4 leídos del cromosoma (experimento 8); sin ellos, sin dato:
   'ataque3Media', 'defensa3Media', 'ataque4Media', 'defensa4Media',
   'muertesTipo3', 'muertesTipo4', // comidos ese día por un ataque de ese tipo
+  // Longitud del cromosoma (experimento 19); sin cromosoma, sin dato:
+  'letrasMedia', 'letrasMinima', 'letrasMaxima',
+  'gastoCromosoma',        // lo que cuestan las letras, por organismo y ciclo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -281,7 +284,7 @@ export class Registro {
     esc[IDX.ingreso] = porPaso('ingreso');
     esc[IDX.desperdicio] = porPaso('desperdicio');
     esc[IDX.gastoCapacidad] = porPaso('gastoCapacidad');
-    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad)) / pasos : NaN;
+    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad) - (c.gastoCromosoma - a.gastoCromosoma)) / pasos : NaN;
     esc[IDX.movimiento] = porPaso('movimiento');
     esc[IDX.reproduccion] = porPaso('reproduccion');
     esc[IDX.recorteCria] = porPaso('recorteCria');
@@ -321,6 +324,20 @@ export class Registro {
       esc[IDX[`defensa${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.defensas[tipo - 1], N) : NaN;
       esc[IDX[`muertesTipo${tipo}`]] = existe ? c[`muertesTipo${tipo}`] - a[`muertesTipo${tipo}`] : NaN;
     }
+    let sumaLetras = 0, pocas = Infinity, muchas = -Infinity;
+    if (mundo.letras !== null) {
+      for (let i = 0; i < N; i++) {
+        const L = mundo.letras[i];
+        sumaLetras += L;
+        if (L < pocas) pocas = L;
+        if (L > muchas) muchas = L;
+      }
+    }
+    const hayLetras = mundo.letras !== null && N > 0;
+    esc[IDX.letrasMedia] = hayLetras ? sumaLetras / N : NaN;
+    esc[IDX.letrasMinima] = hayLetras ? pocas : NaN;
+    esc[IDX.letrasMaxima] = hayLetras ? muchas : NaN;
+    esc[IDX.gastoCromosoma] = porPaso('gastoCromosoma');
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 

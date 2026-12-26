@@ -5,7 +5,7 @@ import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
-import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS } from './cromosoma.js';
+import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -135,6 +135,7 @@ export function contabilidadVacia() {
     muertesTipo4: 0,
     // Experimento 8 (cromosoma circular):
     clonados: 0,           // clones de organismos vivos añadidos por la reposición del arranque
+    gastoCromosoma: 0,     // la parte del gasto fijo que cuestan las letras del cromosoma (costeLetra)
     gastoToxicos: 0,       // la parte del gasto fijo que se debe a los tóxicos
     ingresoNutrientes: 0,  // la parte del ingreso que viene de los nutrientes
   };
@@ -180,6 +181,8 @@ export function crearMundo(parametros, semilla = 1) {
     cromosoma: null,
     fundador: null,
     largoCromosoma: 0,
+    letras: null,          // cuántas letras tiene cada organismo
+    cambiaLongitud: false, // si se insertan y borran letras (experimento 19)
     nFundadores: 0,
     tablaCodigo: null,
     // Capacidades del cromosoma que se encienden por separado (ver cromosoma.js).
@@ -217,6 +220,7 @@ export function derivar(mundo, i) {
   const mant = nivel === HERBIVORO ? p.mantenimientoHerbivoro : nivel === CARNIVORO ? p.mantenimientoCarnivoro : p.mantenimiento;
   const base = nivel === HERBIVORO ? p.pesoBaseHerbivoro : nivel === CARNIVORO ? p.pesoBaseCarnivoro : p.pesoBase;
   mundo.gastoFijo[i] = mant + p.costeCapacidad * mundo.cap[i];
+  if (mundo.letras !== null && p.costeLetra > 0) mundo.gastoFijo[i] += p.costeLetra * mundo.letras[i];
   // Con α = 3 se multiplica a mano: Math.pow podría diferir en el último bit.
   mundo.kv3[i] = p.costeMovimiento * (p.expVelocidad === 3 ? v * v * v : Math.pow(v, p.expVelocidad));
   mundo.pesoFijo[i] = p.pesoCapacidad * mundo.cap[i] + base + (nivel === CARNIVORO ? p.pesoMusculo * mundo.fuerza[i] : 0);
@@ -790,7 +794,9 @@ export function comprobarInvariantes(mundo) {
     if (mundo.cromosoma !== null) {
       // Con cromosoma, las cifras son las que se leen de él (no suman 100).
       const L = mundo.largoCromosoma;
-      for (let k = 0; k < L; k++) {
+      const largo = mundo.letras[i];
+      if (mundo.cambiaLongitud ? largo < LARGO_MINIMO || largo > L : largo !== L) fallos.push(`organismo ${i}: cromosoma de ${largo} letras`);
+      for (let k = 0; k < largo; k++) {
         if (mundo.cromosoma[i * L + k] >= LETRAS) { fallos.push(`organismo ${i}: letra ${mundo.cromosoma[i * L + k]} en su cromosoma`); break; }
       }
       for (const fallo of fallosDeCromosoma(mundo, i)) fallos.push(fallo);

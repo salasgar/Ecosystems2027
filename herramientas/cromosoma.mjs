@@ -71,7 +71,7 @@ function medir(mundo, azar) {
     sumaF += nf;
     if (nf > maxF) maxF = nf;
     if (nf > 0) conF++;
-    if (nf > nivelViable(mundo.p, mundo.cap[i])) viables++;
+    if (nf > nivelViable(mundo.p, mundo.cap[i], mundo.letras[i])) viables++;
     sumaNe += nn;
     if (nn > maxNe) maxNe = nn;
     if (nn > 0) conNe++;
@@ -118,20 +118,21 @@ function genFinal(mundo) {
   let mejor = -1;
   for (let i = 0; i < mundo.N; i++) {
     if (mejor < 0 || mundo.fotosintesis[i] > mundo.fotosintesis[mejor]) mejor = i;
-    const pos = posicionDe(mundo.cromosoma, i * L, L, sec);
+    const n = mundo.letras[i];
+    const pos = posicionDe(mundo.cromosoma, i * L, n, sec);
     if (pos < 0) continue;
     conCodigo++;
     for (let k = LARGO_CODIGO; k < total; k++) {
-      if (mundo.cromosoma[i * L + ((pos + k) % L)] === sec[k]) aciertos[k - LARGO_CODIGO]++;
+      if (mundo.cromosoma[i * L + ((pos + k) % n)] === sec[k]) aciertos[k - LARGO_CODIGO]++;
     }
   }
   let letras = null;
   let posicion = -1;
   if (mejor >= 0) {
-    posicion = posicionDe(mundo.cromosoma, mejor * L, L, sec);
+    posicion = posicionDe(mundo.cromosoma, mejor * L, mundo.letras[mejor], sec);
     if (posicion >= 0) {
       const v = new Uint8Array(total);
-      for (let k = 0; k < total; k++) v[k] = mundo.cromosoma[mejor * L + ((posicion + k) % L)];
+      for (let k = 0; k < total; k++) v[k] = mundo.cromosoma[mejor * L + ((posicion + k) % mundo.letras[mejor])];
       letras = textoDeLetras(v);
     }
   }

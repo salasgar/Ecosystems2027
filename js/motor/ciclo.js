@@ -144,6 +144,10 @@ export function avanzar(mundo, nCiclos) {
   const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
   const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
   let cToxicos = 0, cNutrientes = 0;
+  // Lo que cuesta cada letra del cromosoma (experimento 19); 0 = nada, y no se toca ninguna cuenta.
+  const cLetra = conCromosoma ? p.costeLetra : 0;
+  const letras = mundo.letras;
+  let cGastoCrom = 0;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -301,7 +305,13 @@ export function avanzar(mundo, nCiclos) {
       E -= gf + gt;
       cGastoFijo += gf;
       cTestigos += gt;
-      cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
+      if (cLetra > 0) {
+        const gl = cLetra * letras[i];
+        cGastoCrom += gl;
+        cGastoCap += bCap * C;
+      } else {
+        cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
+      }
       if (gr > 0) {
         E -= gr;
         cGastoFijo += gr;
@@ -765,6 +775,7 @@ export function avanzar(mundo, nCiclos) {
                   gastoFijo[j] = mantC + bCap * hC;
                   pesoFijo[j] = aPeso * hC + baseC + pesoMus * hFuerza;
                 }
+                if (cLetra > 0) gastoFijo[j] += cLetra * letras[j];
                 kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
@@ -859,6 +870,7 @@ export function avanzar(mundo, nCiclos) {
   cont.nacimientos += cNacimientos;
   cont.muertesInanicion += cInanicion;
   cont.muertesAzar += cAzar;
+  cont.gastoCromosoma += cGastoCrom;
   cont.gastoToxicos += cToxicos;
   cont.ingresoNutrientes += cNutrientes;
   cont.saltos += cSaltos;

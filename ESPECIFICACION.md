@@ -316,6 +316,14 @@ decisiones y quién las tomó, está en la
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
   probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
   `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
+- **Longitud que cambia** (`mutacionLongitud`, por defecto 0; experimento 19). En cada nacimiento y en
+  cada clon, después de las mutaciones de letra, cada letra tiene esa probabilidad de provocar un
+  cambio: la mitad de las veces se borra y la otra mitad se inserta delante de ella una letra al azar.
+  Las dos cosas son igual de probables, así que la mutación sola no alarga ni acorta de media. Los
+  organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`.
+  Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Coste por letra** (`costeLetra`, por defecto 0). El gasto fijo de cada ciclo sube en `costeLetra` por
+  cada letra del cromosoma, haga algo o no. Vale también con la longitud fija.
 - **Reposición con clones** (`clonesArranque = si`, sobre la fase de arranque): cada día, si
   faltan `n` organismos, además de `n` al azar entran `n` clones de organismos vivos elegidos al
   azar, con sus mutaciones. Con cromosoma, el arranque no acaba mientras no haya nacido alguien

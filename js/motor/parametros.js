@@ -145,10 +145,16 @@ export const DEFINICIONES = [
   { clave: 'cromosoma', grupo: 'cromosoma', nombre: 'Cromosoma circular', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No'], ['si', 'Sí: las capacidades se leen de un cromosoma de letras']],
     ayuda: 'Cada organismo lleva un cromosoma circular de letras (0 a 4; el 0 sale el 40 % de las veces, el 1 el 30 %, el 2 el 20 %, el 3 el 9 % y el 4 el 1 %). Tiene una capacidad si en su cromosoma aparece el código de 4 letras de esa capacidad, y con más nivel cuantas más de las 13 letras siguientes coincidan (de 1 a 14). Siempre hay dos capacidades: la fotosíntesis (de la luz recibe nivel/14; sin el código, nada) y una sin efecto, que sirve de vara de medir. Más abajo se pueden encender el ataque y la defensa (hasta cuatro tipos), la movilidad y la reproducción. Lo que se hereda y muta son las letras. Con «Sí», el reparto de arriba pasa a «las cifras valen tal cual» con la característica sin efecto.' },
-  { clave: 'longitudCromosoma', grupo: 'cromosoma', nombre: 'Letras del cromosoma', defecto: 150, min: 20, max: 2000, entero: true, cambio: 'reiniciar',
+  { clave: 'longitudCromosoma', grupo: 'cromosoma', nombre: 'Letras del cromosoma (al empezar, si la longitud cambia)', defecto: 150, min: 20, max: 2000, entero: true, cambio: 'reiniciar',
     ayuda: 'Con más letras hay más sitios donde puede aparecer un código por azar. Cada capacidad completa ocupa 17: con pocas letras no caben todas enteras y tienen que competir por el sitio.' },
   { clave: 'mutacionLetra', grupo: 'cromosoma', nombre: 'Mutación: probabilidad por letra', defecto: 0.002, min: 0, max: 1, cambio: 'nada',
     ayuda: 'En cada nacimiento (y en cada clon), cada letra del cromosoma cambia con esta probabilidad. La letra nueva se sortea con las frecuencias de las letras, así que puede salir la misma.' },
+  { clave: 'mutacionLongitud', grupo: 'cromosoma', nombre: 'Mutación: insertar o borrar una letra, probabilidad por letra', defecto: 0, min: 0, max: 0.5, cambio: 'reiniciar',
+    ayuda: 'Con 0, todos los cromosomas tienen siempre las mismas letras. Con otro valor, en cada nacimiento (y en cada clon) cada letra tiene esta probabilidad de provocar un cambio de longitud: la mitad de las veces se borra y la otra mitad se inserta delante de ella una letra nueva al azar. Así la longitud se hereda y evoluciona.' },
+  { clave: 'costeLetra', grupo: 'cromosoma', nombre: 'Gasto por letra del cromosoma', defecto: 0, min: 0, max: 10, cambio: 'derivados',
+    ayuda: 'Energía que cuesta en cada ciclo cada letra del cromosoma, haga algo o no. Con 0,001, un cromosoma de 150 letras cuesta 0,15 por ciclo, además del gasto por seguir vivo.' },
+  { clave: 'longitudMaxima', grupo: 'cromosoma', nombre: 'Letras como máximo, si la longitud cambia', defecto: 1000, min: 20, max: 5000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Solo si se insertan y borran letras. Es el sitio que se reserva en memoria para cada cromosoma: al que ha llegado a este tope no se le insertan más. Si es menor que las letras al empezar, se sube hasta ellas.' },
   { clave: 'herenciaCromosoma', grupo: 'cromosoma', nombre: 'Herencia del cromosoma', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: la cría lleva el del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva uno nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
@@ -330,6 +336,7 @@ export function validar(entrada = {}) {
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
   }
+  if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
   // Lo mismo entre los animales: ceden las últimas.

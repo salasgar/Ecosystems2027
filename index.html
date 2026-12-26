@@ -72,6 +72,7 @@
               <option value="cadena">Cadena trófica (nivel y modalidad)</option>
               <option value="rgb">Ataque, fotosíntesis y defensa (RGB)</option>
               <option value="resistencias" data-toxicos="si">Resistencia a los tóxicos</option>
+              <option value="letras" data-longitud="si">Letras del cromosoma</option>
               <option value="tipoAtaque" data-tipos-ataque="si">Ataque de más nivel (tipo)</option>
               <option value="tipoDefensa" data-tipos-ataque="si">Defensa de más nivel (tipo)</option>
               <option value="ataque">Ataque</option>
@@ -173,6 +174,7 @@
         <div class="hoja" data-hoja="capacidades" hidden>
           <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
           <canvas class="grafica" id="g-cap-medias"></canvas>
+          <canvas class="grafica" id="g-cap-letras" hidden></canvas>
           <canvas class="grafica" id="g-cap-muertes"></canvas>
           <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
           <canvas class="grafica" id="g-cap-parentesco"></canvas>

@@ -507,6 +507,7 @@ function dibujarPestana() {
       series: [
         { nombre: 'Seguir vivo', y: e('gastoBase') },
         { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
+        ...(enMundo && enMundo.cromosoma === 'si' && enMundo.costeLetra > 0 ? [{ nombre: 'Letras del cromosoma', y: e('gastoCromosoma') }] : []),
         { nombre: 'Moverse', y: e('movimiento') },
         { nombre: 'Reproducirse', y: e('reproduccion') },
         ...(enMundo && enMundo.testigos === 'cinco' ? [{ nombre: 'Genes testigo', y: e('gastoTestigos') }] : []),
@@ -597,6 +598,7 @@ function actualizarPanel() {
   const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
   for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
   for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
+  for (const op of $('s-color').querySelectorAll('[data-longitud="si"]')) op.hidden = !conLongitud(enMundo);
   for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
   const lista = $('avisos');
   const textos = avisos(parametros);
@@ -689,12 +691,16 @@ async function mostrarDescripcion(carpeta) {
 /** ¿Hay tóxicos repartidos por el tablero (experimento 8, tercera parte)? */
 const conToxicos = (p) => Boolean(p) && p.cromosoma === 'si' && p.toxicos > 0;
 
+/** ¿Puede cambiar la longitud del cromosoma (experimento 19)? */
+const conLongitud = (p) => Boolean(p) && p.cromosoma === 'si' && p.mutacionLongitud > 0;
+
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {
   try {
     experimento = await leerFicha(carpeta);
-    // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias.
-    const colorCapacidades = conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
+    // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
+    // longitud del cromosoma cambia, las letras.
+    const colorCapacidades = conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
     if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
       $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
@@ -715,6 +721,7 @@ async function cargarExperimento(carpeta) {
     const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
+      || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
       || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')

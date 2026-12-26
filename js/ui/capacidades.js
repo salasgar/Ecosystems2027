@@ -270,7 +270,7 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
   const conParentesco = !apagado && enMundo.parentesco === 'si';
   const visibles = apagado ? [] : conParentesco ? IDS : IDS.slice(0, 3);
   for (const id of IDS) $(id).hidden = !visibles.includes(id);
-  if (apagado) return;
+  if (apagado) { $('g-cap-letras').hidden = true; return; }
 
   const medias = [
     { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
@@ -292,6 +292,20 @@ export function dibujarCapacidades({ s, x, e, enMundo, X }) {
     series: medias,
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
+  // Longitud del cromosoma, si puede cambiar (experimento 19).
+  const conLongitud = enMundo.cromosoma === 'si' && enMundo.mutacionLongitud > 0;
+  $('g-cap-letras').hidden = !conLongitud;
+  if (conLongitud) {
+    dibujarLineas($('g-cap-letras'), {
+      x,
+      series: [
+        { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
+        { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
+        { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
+      ],
+      etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
+    });
+  }
   dibujarLineas($('g-cap-muertes'), {
     x,
     series: [
@@ -400,7 +414,7 @@ export function detalleCapacidades(datos, enMundo) {
       texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
       if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
     }
-    return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma ${datos.cromosoma}`;
+    return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma de ${datos.cromosoma.length} letras: ${datos.cromosoma}`;
   }
   let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
   if (enMundo.tiposAtaque === 'dos') {
