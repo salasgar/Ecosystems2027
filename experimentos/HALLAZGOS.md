@@ -134,41 +134,56 @@ cosa, 6 semillas y 40 años. Los hallazgos 6.1-6.8 que había aquí hasta el 202
 base anterior, con día y noche; están en el apéndice de la ficha, y la comparación de las dos
 bases, en su apartado «La base anterior, con día y noche». Van numerados aparte (6.1, 6.2…).
 
-- **6.1. Con la luz fija, ni ciclos ni autodestrucción.** En 130 ejecuciones no hay ninguna
-  extinción ni ningún ciclo.
+- **6.1. Con la luz fija, ni ciclos ni autodestrucción.** En 130 ejecuciones de 40 años no hay
+  ninguna extinción ni ningún ciclo que el análisis detecte (120 en «equilibrio» y 10 con
+  «oscilación irregular»). Se le escaparían ciclos de varios años o de poca amplitud, por debajo
+  de una unidad y media de ataque.
 - **6.2. Paz armada: se selecciona la defensa, no el ataque.** Con el combate determinista el
-  tablero se llena y casi nadie puede comerse a su vecino (menos del 0,03 % de las parejas con
-  luz 3 o más). Con luz 3 y 4 el ataque queda al nivel de una cifra que no sirve para nada
-  (diferencia 0,15 ± 0,17 con luz 4) y la defensa muy por encima (27,1 frente a 5,0): el ataque
-  que queda lo repone la mutación.
-- **6.3. Con mucha luz el ataque sí queda por encima de esa cifra** (1,34 ± 0,33 con luz 10;
-  5,64 ± 1,3 con luz 20). Sin saber aún si es selección de ahora o un resto de los primeros años.
+  tablero se llena y casi nadie puede comerse a su vecino (menos del 0,03 % de las parejas con luz
+  3 o más). Con luz 3 y 4 el ataque queda al nivel de una cifra que no sirve para nada (diferencia
+  0,15 ± 0,19 con luz 4; intervalo del 95 %, de −0,33 a 0,64) y la defensa muy por encima (27,1
+  frente a 5,0): el ataque que queda lo repone la mutación.
+- **6.3. Con mucha luz el ataque sí queda por encima de esa cifra** (1,34 ± 0,36 con luz 10;
+  5,64 ± 1,4 con luz 20). Sin saber aún si es selección de ahora o un resto de los primeros años.
 - **6.4. Con más luz, menos fotosíntesis y más defensa.** De luz 3 a luz 20 la fotosíntesis
   media baja de 75,6 a 32,8 y la defensa sube de 20,0 a 54,8.
-- **6.5. Arrancar exige más luz que mantenerse.** Con luz 2,4 no arranca desde el azar; con la
-  luz bajando, una población ya formada sigue llena a 2,43 y se extingue a 2,00-2,03, cuando ni
-  un organismo con toda la fotosíntesis cubre ya sus gastos.
-- **6.6. El reparto va por detrás de la luz y depende de la historia.** Al subir la luz de 3 a
-  20, el reparto cambia a saltos, con brotes de depredación, y se queda atrás: diez años
-  después de llegar a 20, fotosíntesis 43,8, frente a 32,8 con luz 20 desde el principio.
+- **6.5. Arrancar exige más luz que mantenerse.** Con luz 2,4 no arranca desde el azar en 40 años;
+  con la luz bajando, una población ya formada sigue llena cuando la luz pasa por 2,43 (no se ha
+  dejado quieta ahí) y se extingue a 2,00-2,03, cuando ni un organismo con toda la fotosíntesis
+  cubre ya sus gastos.
+- **6.6. El reparto va por detrás de la luz y depende de la historia.** Al subir la luz de 3 a 20,
+  el reparto cambia a saltos, con brotes de depredación, y se queda atrás: en los diez años
+  siguientes a llegar a 20, fotosíntesis 43,8 de media, frente a 32,8 con luz 20 desde el
+  principio. No se sabe si acabaría alcanzándola.
 - **6.7. Con el combate al azar no hay paz, pero sí equilibrio, y el ataque se selecciona**
-  (1,18 ± 0,013 por encima de la cifra sin efecto), aunque queda más bajo que con el combate
-  determinista: la selección, mucho más fuerte, baja todas las cifras inútiles.
-- **6.8. Con dos tipos de ataque, las dos defensas quedan iguales** aunque un ataque se use el
-  doble que el otro, y defenderse de dos cuesta fotosíntesis (de 63,8 a 57,1 con luz 4).
-- **6.9. Sin día y noche, la paz no depende del tamaño ni del recambio.** En el tablero de
-  128 × 64 la depredación se apaga en 3-5 años; con diez veces más muerte al azar crece en
-  proporción, pero sigue siendo poca. Con día y noche duraba mucho más en los dos casos.
+  (1,18 ± 0,015 por encima de la cifra sin efecto), aunque queda más bajo que con el combate
+  determinista, probablemente porque la selección es mucho más fuerte y baja todas las cifras
+  inútiles (sin comprobar).
+- **6.8. Con dos tipos de ataque, las dos defensas no se distinguen** aunque un ataque se use el
+  doble que el otro (la diferencia es menor de 1,4 unidades con luz 4 y de 3,1 con luz 10), y
+  defenderse de dos cuesta fotosíntesis (de 63,8 a 57,1 con luz 4).
+- **6.9. Sin día y noche, también hay paz en el tablero grande y con más recambio.** En el de
+  128 × 64 (4 semillas) la depredación cae a unos cientos de muertes al año en 3-5 años, pero en
+  dos de las cuatro semillas rebrota entre los años 28 y 35, hasta 6 059 muertes en un año (0,74
+  por organismo). Con cuatro semillas no se puede decir si depende del tamaño: por organismo hay
+  1,3 veces la del tablero pequeño, con un intervalo de 0,35 a 4,9. Con diez veces más muerte al
+  azar es nueve veces mayor, y sigue siendo poca (0,36 por organismo y año). Con día y noche
+  duraba mucho más en los dos casos.
 - **6.10. Si las capacidades son proporcionales a la reserva, hay una carrera de tamaño sin
-  techo.** La reserva media llega a entre 6 · 10⁹ y 1,4 · 10¹² en cinco años; sin ataques, a
-  unos cientos. Con un gasto que crece como el cuadrado de la reserva sí hay techo: la reserva
-  media se queda entre 2 380 y 2 590 durante 40 años, muy cerca de lo máximo que se puede
-  mantener, y acaba en otra paz armada. Sin ataques nadie se acerca a ese techo. El tamaño y el
+  techo.** La reserva media llega a entre 6 · 10⁹ y 1,4 · 10¹² en cinco años (no se ha simulado
+  más); sin ataques, entre 500 y 1 500. Con un gasto que crece como el cuadrado de la reserva sí
+  hay techo: la reserva media se queda entre 2 380 y 2 590 durante 40 años, muy cerca de lo máximo
+  que se puede mantener, y acaba en otra paz armada. Sin ataques, la reserva media no pasa del
+  39 % de ese techo en 40 años, aunque en cuatro de las seis semillas aún crecía. El tamaño y el
   reparto dependen de lo fuerte que sea el freno.
-- **6.11. El umbral de parentesco no llega a un grado concreto, y parte de la paz es porque no
-  se quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4,
-  frente a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por
-  parentesco. El umbral medio no es robusto: con día y noche salía al revés según la luz.
+- **6.11. El umbral de parentesco no llega a un grado concreto, y parte de la paz es porque no se
+  quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4, frente
+  a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por parentesco. El
+  umbral medio no es robusto: con día y noche salía al revés según la luz. *En revisión: con luz 4
+  el umbral medio (15,2; intervalo de 10,2 a 20,2) no se distingue del que daría el azar (16,5), y
+  falta el control sin ataques. Y el 30-75 % de encuentros no mide la paz, porque el parentesco se
+  mira antes que las cifras; la mide mejor que con el gen haya entre un 0,4 % y un 3,3 % de
+  parejas comestibles con luz 4, frente a menos del 0,01 % sin él.*
 
 ## Experimento 8: cromosoma circular
 
