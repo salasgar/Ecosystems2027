@@ -152,7 +152,7 @@ bash cola.sh compC-2 120 -- bash experimentos/comprobaciones-8/lanza.sh 6 112
 La orden de cada simulación (`lista` y `una`, en `lanza.sh`), con `T` 1 o 2 y `S` de 201 a 208:
 
 ```
-node herramientas/cromosoma-capacidades.mjs --parametros experimentos/08-cromosoma-circular/parametros.json --hilos 1 --semillas S --anios 100 --cadaCsv 10
+node herramientas/cromosoma-capacidades.mjs --parametros experimentos/08-cromosoma-circular/parametros.json --hilos 1 --semillas S --anios 100 --cadaCsv 10 --detalle si
   --salida …/sustancias-tablaT-LN-sS.csv columnas=64 filas=32 poblacionArranque=125 ataqueCromosoma=si movilidadCromosoma=si reproduccionCromosoma=si
   mortalidad=3.5e-5 mutacionLetra=0.005 toxicos=2 costeToxico=1 longitudCromosoma=N semillaCodigo=T
 ```
