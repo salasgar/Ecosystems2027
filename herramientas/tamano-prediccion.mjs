@@ -130,13 +130,19 @@ export function conMutacion(p, inicio, ciclos, paso = 4) {
   return medias;
 }
 
-/** Predicción de una serie. */
+/** Lo que sale con lápiz y papel: el óptimo (mínimo de T) y el de máximo sobrante. NaN si no hay óptimo interior. */
+export function optimo(serie) {
+  const q = cuenta({ ...BASE, ...serie.cambios });
+  return { s: maximo((z) => 1 / q.T(z)), sobrante: maximo(q.P) };
+}
+
+/** Predicción de una serie, con las dos correcciones. */
 export function predecir(serie, ciclos = 213600) {
   const p = { ...BASE, ...serie.cambios };
   const q = cuenta(p);
-  const s = maximo((z) => 1 / q.T(z));
+  const { s, sobrante } = optimo(serie);
   const primera = conPrimeraCria(p);
-  const salida = { nombre: serie.nombre, s, sobrante: maximo(q.P), limite: q.b > q.a ? (q.L / q.M) ** (1 / (q.b - q.a)) : Infinity, T: q.T(s), sPrimera: primera.s, ocup: primera.ocup };
+  const salida = { nombre: serie.nombre, s, sobrante, limite: q.b > q.a ? (q.L / q.M) ** (1 / (q.b - q.a)) : Infinity, T: q.T(s), sPrimera: primera.s, ocup: primera.ocup };
   for (const ar of ['p', 'g']) {
     const m = conMutacion(p, serie[ar], ciclos);
     const fin = m[m.length - 1][1];

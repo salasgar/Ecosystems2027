@@ -38,6 +38,7 @@
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
+import { conTamano, nacerConTamano, ponerCuerpo } from './tamano.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
@@ -161,6 +162,9 @@ export function avanzar(mundo, nCiclos) {
   const cLetra = conCromosoma ? p.costeLetra : 0;
   const letras = mundo.letras;
   let cGastoCrom = 0;
+  // Tamaño del cuerpo (experimento 31): apagado, ninguna rama `conCuerpo` se ejecuta ni se gasta azar.
+  const conCuerpo = conTamano(p);
+  const { tamano, testigoTamano, captacion, fuerzaCuerpo } = mundo;
   const p8 = 8 * p.mortalidad;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -295,6 +299,7 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      if (conCuerpo) gan *= captacion[i]; // la luz, según la superficie del cuerpo
       // Nutrientes de la casilla: se suman a la luz, según lo que el organismo absorba.
       let nut = 0;
       if (campoNutriente1 !== null) {
@@ -325,6 +330,8 @@ export function avanzar(mundo, nCiclos) {
       if (cLetra > 0) {
         const gl = cLetra * letras[i];
         cGastoCrom += gl;
+        cGastoCap += bCap * C;
+      } else if (conCuerpo) {
         cGastoCap += bCap * C;
       } else {
         cGastoCap += gf - (nv === PLANTA ? mant : nv === HERBIVORO ? mantH : mantC);
@@ -762,6 +769,7 @@ export function avanzar(mundo, nCiclos) {
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 if (conRutas) nacerConRutas(mundo, i, j, est);
+                if (conCuerpo) nacerConTamano(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -796,6 +804,7 @@ export function avanzar(mundo, nCiclos) {
                 if (cLetra > 0) gastoFijo[j] += cLetra * letras[j];
                 if (conRutas) gastoFijo[j] += mundo.costeRutas[j]; // lo que cuestan sus rutas
                 kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
+                if (conCuerpo) cRecorte += ponerCuerpo(mundo, j); // capacidad, umbral, reserva y gasto, según su tamaño
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
@@ -862,6 +871,10 @@ export function avanzar(mundo, nCiclos) {
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
+        if (conCuerpo) {
+          tamano[hueco] = tamano[u]; testigoTamano[hueco] = testigoTamano[u];
+          captacion[hueco] = captacion[u]; fuerzaCuerpo[hueco] = fuerzaCuerpo[u];
+        }
         if (conRutas) moverRutas(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;

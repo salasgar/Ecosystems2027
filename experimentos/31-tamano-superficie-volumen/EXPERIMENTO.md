@@ -138,7 +138,7 @@ de 2 en los dos arranques. «No» si en alguno queda entero por debajo de 2 y ad
 **(c) ¿Acierta la cuenta?** En `base` y las seis de la gradación, con los dos arranques juntos: «acierta» si el
 intervalo de G/s\* cabe entero en 0,90-1,10; «falla» si queda entero fuera; si no, «no concluyente». En conjunto,
 **la cuenta vale** si aciertan al menos 6 de las 7 y no falla ninguna, y además el intervalo de la pendiente de
-ln G frente a ln s\* cabe en 0,9-1,1. **No vale** si fallan 3 o más. En los demás casos, vale en parte y se dice
+ln G frente a ln s\* (una recta con un punto por serie) cabe en 0,9-1,1. **No vale** si fallan 3 o más. En los demás casos, vale en parte y se dice
 dónde. Aparte: la cuenta rival, el máximo sobrante, queda **descartada** si en `base` y en `gasto-0.125` el
 intervalo de G queda entero más de un 10 % por debajo de lo que ella dice (1,33 y 5,33).
 
