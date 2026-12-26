@@ -3,3 +3,4 @@ node_modules/
 .claude/sesiones/
 experimentos/19-longitud-del-cromosoma/resultados/*.log
 experimentos/19-longitud-del-cromosoma/resultados/*.parcial
+experimentos/20-automatas-presa-depredador/resultados/.hechas-*
