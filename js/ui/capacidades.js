@@ -2,7 +2,6 @@
 // leyenda en triángulo, pestaña «Capacidades», inspector y aviso del arranque.
 
 import { color } from './paletas.js';
-import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
 import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
 import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
@@ -178,8 +177,6 @@ export function leyendaRgb(escala, enMundo, colores) {
 
 // ---------------------------------------------------------------- Pestaña «Capacidades»
 
-const IDS = ['g-cap-medias', 'g-cap-muertes', 'g-cap-triangulo', 'g-cap-parentesco', 'g-cap-perdonados'];
-
 function dibujarTriangulo(canvas, tri) {
   const { ctx, w, h } = prepararCanvas(canvas);
   const tema = leerTema(canvas);
@@ -287,72 +284,64 @@ function dibujarTriangulo(canvas, tri) {
 
 /**
  * Dibuja la pestaña. `ctx`: { s (series recibidas), x (tiempos), e (canal de los
- * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X) }.
+ * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X),
+ * lineasDe (dibuja una gráfica de líneas si está a la vista, con las que enseñan algo) }.
+ * Qué se ve y qué no lo deciden las reglas de visibles-graficas.js.
  */
-export function dibujarCapacidades({ s, x, e, enMundo, X }) {
-  const apagado = !enMundo || enMundo.capacidades === 'no';
-  $('cap-apagado').hidden = !apagado;
-  const conParentesco = !apagado && enMundo.parentesco === 'si';
-  const visibles = apagado ? [] : conParentesco ? IDS : IDS.slice(0, 3);
-  for (const id of IDS) $(id).hidden = !visibles.includes(id);
-  if (apagado) { $('g-cap-letras').hidden = true; return; }
-
+export function dibujarCapacidades({ s, x, e, enMundo, X, lineasDe }) {
   const medias = [
-    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
+    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE, canal: 'ataqueMedia' },
     { nombre: 'Fotosíntesis', y: e('fotosintesisMedia'), color: COLOR_FOTOSINTESIS },
-    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA },
+    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA, canal: 'defensaMedia' },
   ];
-  if (enMundo.tiposAtaque === 'dos') {
-    medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
-    if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
+  if (tiposEnCromosoma(enMundo) === 0) {
+    medias.push(
+      { nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a', canal: 'ataque2Media' },
+      { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8', canal: 'defensa2Media' },
+      { nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0', canal: 'preferenciaAtaque1Media' },
+    );
   }
   const COLORES_MAS_TIPOS = [['#e8913a', '#27a4b8'], ['#b0487e', '#6f86c9'], ['#8c5a2b', '#5a4fb0']];
   for (let k = 2; k <= tiposEnCromosoma(enMundo); k++) {
     const [deAtaque, deDefensa] = COLORES_MAS_TIPOS[k - 2];
     medias.push({ nombre: `Ataque ${k}`, y: e(`ataque${k}Media`), color: deAtaque }, { nombre: `Defensa ${k}`, y: e(`defensa${k}Media`), color: deDefensa });
   }
-  if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
-  dibujarLineas($('g-cap-medias'), {
+  medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98', canal: 'neutraMedia' });
+  lineasDe('g-cap-medias', {
     x,
     series: medias,
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
   // Longitud del cromosoma, si puede cambiar (experimento 19).
-  const conLongitud = enMundo.cromosoma === 'si' && enMundo.mutacionLongitud > 0;
-  $('g-cap-letras').hidden = !conLongitud;
-  if (conLongitud) {
-    dibujarLineas($('g-cap-letras'), {
-      x,
-      series: [
-        { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
-        { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
-        { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
-      ],
-      etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
-    });
-  }
-  dibujarLineas($('g-cap-muertes'), {
+  lineasDe('g-cap-letras', {
+    x,
+    series: [
+      { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
+      { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
+      { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
+    ],
+    etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
+  });
+  lineasDe('g-cap-muertes', {
     x,
     series: [
       { nombre: 'Inanición', y: e('muertesInanicion'), color: '#d28e05' },
-      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98' },
+      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98', canal: 'muertesAzar' },
       { nombre: 'Depredación', y: e('muertesDepredacion'), color: COLOR_ATAQUE },
     ],
     etiquetaX: X, etiquetaY: 'Por día', titulo: 'Muertes por día según la causa',
   });
-  dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
-  if (conParentesco) {
-    dibujarLineas($('g-cap-parentesco'), {
-      x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
-      etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
-      titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
-    });
-    dibujarLineas($('g-cap-perdonados'), {
-      x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
-      etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
-      titulo: 'Encuentros en que no se ataca por parentesco',
-    });
-  }
+  if (!$('g-cap-triangulo').hidden) dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
+  lineasDe('g-cap-parentesco', {
+    x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
+    etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
+    titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
+  });
+  lineasDe('g-cap-perdonados', {
+    x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
+    etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
+    titulo: 'Encuentros en que no se ataca por parentesco',
+  });
 }
 
 // ---------------------------------------------------------------- Sustancias en el mapa

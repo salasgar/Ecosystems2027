@@ -121,7 +121,7 @@
         </div>
 
         <div class="hoja" data-hoja="genes" hidden>
-          <p class="nota">Cada columna es el reparto de la población en ese momento. Debajo de cada gen va su testigo, que muta igual que él pero no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con un solo testigo (por defecto) solo está el de la velocidad, y es gratis. Con uno por gen, cada testigo paga lo mismo que su gen (salvo que se pongan gratis): lo que el gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. El umbral no cuesta nada, así que su testigo solo deriva.</p>
+          <p class="nota">Cada columna es el reparto de la población en ese momento. <span data-explica="g-gen-testigoVel g-gen-testigoCap g-gen-testigoUmbral g-gen-testigoReserva">Debajo de cada gen va su testigo, que muta igual que él pero no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con un solo testigo (por defecto) solo está el de la velocidad, y es gratis. Con uno por gen, cada testigo paga lo mismo que su gen (salvo que se pongan gratis): lo que el gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. El umbral no cuesta nada, así que su testigo solo deriva.</span></p>
           <canvas class="grafica" id="g-gen-vel"></canvas>
           <canvas class="grafica" id="g-gen-testigoVel"></canvas>
           <canvas class="grafica" id="g-gen-cap"></canvas>
@@ -149,7 +149,7 @@
         </div>
 
         <div class="hoja" data-hoja="migracion" hidden>
-          <p class="nota">Con el salto a ciegas nadie puede seguir al sol a propósito. Lo que se mide es cuánto se ha desplazado cada linaje desde el último solsticio, y cuánto de eso se debe a saltos y no a dónde nacen las crías.</p>
+          <p class="nota" data-explica="g-mig-linaje">Con el salto a ciegas nadie puede seguir al sol a propósito. Lo que se mide es cuánto se ha desplazado cada linaje desde el último solsticio, y cuánto de eso se debe a saltos y no a dónde nacen las crías.</p>
           <canvas class="grafica" id="g-mig-latitud"></canvas>
           <canvas class="grafica" id="g-mig-linaje"></canvas>
           <canvas class="grafica" id="g-mig-velocidad"></canvas>
@@ -177,9 +177,8 @@
         </div>
 
         <div class="hoja" data-hoja="capacidades" hidden>
-          <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
           <canvas class="grafica" id="g-cap-medias"></canvas>
-          <canvas class="grafica" id="g-cap-letras" hidden></canvas>
+          <canvas class="grafica" id="g-cap-letras"></canvas>
           <canvas class="grafica" id="g-cap-muertes"></canvas>
           <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
           <canvas class="grafica" id="g-cap-parentesco"></canvas>
