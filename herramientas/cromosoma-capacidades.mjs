@@ -397,18 +397,25 @@ export function calcularTasas(lista, haySustancias) {
     const a = k > 0 ? lista[k - 1] : null;
     const d = (campo) => (a ? m[campo] - a[campo] : NaN);
     const muertes = d('depredacion') + d('inanicion') + d('azar');
+    const tramo = { muertes, depredacion: d('depredacion'), ingresoPresas: d('ingresoPresas'), encuentros: d('encuentros'), perdonados: d('perdonados'), peleas: d('peleas') };
+    m.tramo = tramo;
     m.fraccionDepredacion = muertes > 0 ? d('depredacion') / muertes : NaN;
     m.brote = Number.isFinite(m.fraccionDepredacion) ? (m.fraccionDepredacion >= BROTE ? 1 : 0) : NaN;
     const ingresos = d('ingreso') + d('ingresoPresas');
+    tramo.ingresos = ingresos;
     m.fraccionPresas = ingresos > 0 ? d('ingresoPresas') / ingresos : NaN;
     m.fraccionPerdonados = d('encuentros') > 0 ? d('perdonados') / d('encuentros') : NaN;
     // Parte de las peleas y de los comidos que corresponde a cada tipo de ataque (la del primero es el resto).
     for (const [nombre, total] of [['peleas', d('peleas')], ['muertes', d('depredacion')]]) {
       const otros = [2, 3, 4].map((k) => d(`${nombre}${k}`));
-      [total - otros[0] - otros[1] - otros[2], ...otros].forEach((v, k) => { m[`${nombre}DeTipo${k + 1}`] = total > 0 ? v / total : NaN; });
+      [total - otros[0] - otros[1] - otros[2], ...otros].forEach((v, k) => {
+        m[`${nombre}DeTipo${k + 1}`] = total > 0 ? v / total : NaN;
+        tramo[`${nombre}DeTipo${k + 1}`] = v;
+      });
     }
     m.nacimientosPorDia = a ? d('nacimientos') / (m.dia - a.dia) : NaN;
     if (haySustancias) {
+      Object.assign(tramo, { ingresoNutrientes: d('ingresoNutrientes'), gastoToxicos: d('gastoToxicos'), pasos: d('pasos') });
       m.fraccionNutrientes = ingresos > 0 ? d('ingresoNutrientes') / ingresos : NaN;
       m.toxicoPorCiclo = d('pasos') > 0 ? d('gastoToxicos') / d('pasos') : NaN;
       m.razonDistancias = m.distanciaDentro > 0 ? m.distanciaEntre / m.distanciaDentro : NaN;
@@ -419,6 +426,7 @@ export function calcularTasas(lista, haySustancias) {
 /** Lo que se resume de cada semilla: parejas [nombre, cómo se saca de una muestra]. */
 export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, zonas }) {
   const numerosDeTipo = Array.from({ length: tiposAtaque }, (_, k) => k + 1);
+  const del = (campo) => (m) => m.tramo?.[campo];
   return [
     ['N', (m) => m.N],
     ['tiposPresentes', (m) => m.tiposPresentes],
@@ -427,17 +435,20 @@ export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, 
     ['plantas', (m) => m.plantas],
     ['mixtos', (m) => m.mixtos],
     ['cazadores', (m) => m.cazadores],
-    ['fraccionDepredacion', (m) => m.fraccionDepredacion],
+    ['fraccionDepredacion', del('depredacion'), del('muertes')],
     ['brote', (m) => m.brote],
-    ['fraccionPresas', (m) => m.fraccionPresas],
+    ['fraccionPresas', del('ingresoPresas'), del('ingresos')],
     ['sumaNiveles', (m) => m.sumaNiveles],
     ['umbralParentesco', (m) => m.umbralParentesco],
-    ['fraccionPerdonados', (m) => m.fraccionPerdonados],
+    ['fraccionPerdonados', del('perdonados'), del('encuentros')],
     ...(tiposAtaque > 1 ? [
       ['ataquesQueLleva', (m) => m.ataquesQueLleva],
       ['defensasQueLleva', (m) => m.defensasQueLleva],
       ['todasLasDefensas', (m) => m.todasLasDefensas],
-      ...numerosDeTipo.flatMap((k) => ['peleas', 'muertes'].map((q) => [`${q}DeTipo${k}`, (m) => m[`${q}DeTipo${k}`]])),
+      ...numerosDeTipo.flatMap((k) => [
+        [`peleasDeTipo${k}`, del(`peleasDeTipo${k}`), del('peleas')],
+        [`muertesDeTipo${k}`, del(`muertesDeTipo${k}`), del('depredacion')],
+      ]),
     ] : []),
     ...(conArmas ? [
       ['comibles', (m) => m.armas.comibles],
@@ -462,8 +473,8 @@ export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, 
       ['distanciaDentro', (m) => m.distanciaDentro],
       ['distanciaEntre', (m) => m.distanciaEntre],
       ['razonDistancias', (m) => m.razonDistancias],
-      ['fraccionNutrientes', (m) => m.fraccionNutrientes],
-      ['toxicoPorCiclo', (m) => m.toxicoPorCiclo],
+      ['fraccionNutrientes', del('ingresoNutrientes'), del('ingresos')],
+      ['toxicoPorCiclo', del('gastoToxicos'), del('pasos')],
       ...zonas.flatMap((zona, z) => [
         [`zona${z}.ocupacion`, (m) => m.zonas[z].n / zona.casillas],
         ...caps.map((c) => [`zona${z}.nivel.${c}`, (m) => m.zonas[z].nivel[c]]),
@@ -472,10 +483,27 @@ export function medidasDelResumen({ caps, tiposAtaque, haySustancias, conArmas, 
   ];
 }
 
-/** Medias de las muestras con organismos entre los años `a` (sin incluir) y `b`. `A`: días por año. */
+/** Suma de los numeradores entre suma de los denominadores, en los tramos que tienen los dos. */
+export function cocienteDeTotales(muestras, numerador, denominador) {
+  let num = 0, den = 0;
+  for (const m of muestras) {
+    const [a, b] = [numerador(m), denominador(m)];
+    if (Number.isFinite(a) && Number.isFinite(b)) { num += a; den += b; }
+  }
+  return den > 0 ? num / den : NaN;
+}
+
+/**
+ * Resumen de las muestras entre los años `a` (sin incluir) y `b`. Las medidas [nombre, valor]
+ * son medias de las muestras con organismos. Las [nombre, numerador, denominador] son un
+ * cociente de totales del periodo, para que un tramo con pocas muertes no pese como uno con
+ * muchas; cuentan todos los tramos, también el de la extinción.
+ */
 export function resumirMuestras(lista, a, b, A, medidas) {
-  const dentro = lista.filter((m) => m.dia > a * A && m.dia <= b * A && m.N > 0);
-  return Object.fromEntries(medidas.map(([nombre, de]) => [nombre, media(dentro.map(de))]));
+  const periodo = lista.filter((m) => m.dia > a * A && m.dia <= b * A);
+  const dentro = periodo.filter((m) => m.N > 0);
+  return Object.fromEntries(medidas.map(([nombre, de, entre]) => [nombre,
+    entre ? cocienteDeTotales(periodo, de, entre) : media(dentro.map(de))]));
 }
 
 // ---------------------------------------------------------------------------
@@ -603,6 +631,7 @@ export async function programa(argumentos) {
   lineas.push(`«tipos»: los que son al menos el ${100 * TIPO_PRESENTE} % de la población. «n.º ef.»: 1 / Σ fracción². «conviven»: parte de las muestras`
     + ` con dos tipos o más de al menos el ${100 * TIPO_CONVIVE} % cada uno.`);
   lineas.push('«cazadores»: organismos con ataque a los que la luz no les cubre gastos. «mixtos»: con ataque y con luz bastante. «plantas»: con luz bastante y sin ataque.');
+  lineas.push('Las partes de muertes, de energía, de peleas y el tóxico por ciclo de un periodo son totales del periodo entre totales, no medias de las muestras.');
   lineas.push(`«muertes dep.»: parte de las muertes que son por depredación. «brotes»: parte de las muestras en que pasan del ${100 * BROTE} %. «energía presas»: parte de la energía ingresada que viene de comerse a otro.`);
   lineas.push('');
 

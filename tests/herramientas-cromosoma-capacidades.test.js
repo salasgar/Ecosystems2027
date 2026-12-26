@@ -110,7 +110,7 @@ test('CSV: tantas columnas en cada fila como nombres en la cabecera (con sustanc
   assert.equal(new Set(cabecera).size, cabecera.length, 'sin nombres repetidos');
 });
 
-test('resumen: muertes por depredación y energía de presas del periodo, totales entre totales', { todo: 'auditoría 2: se promedian los cocientes de cada muestra' }, () => {
+test('resumen: muertes por depredación y energía de presas del periodo, totales entre totales', () => {
   // Primer tramo: 10 muertes, 1 comido. Segundo: 100 muertes, 90 comidos.
   const lista = [muestra(0), muestra(20, { depredacion: 1, azar: 9, ingreso: 9, ingresoPresas: 1 }),
     muestra(40, { depredacion: 91, azar: 19, ingreso: 19, ingresoPresas: 91 })];
@@ -121,7 +121,7 @@ test('resumen: muertes por depredación y energía de presas del periodo, totale
   cerca(r.fraccionPresas, 91 / 110);
 });
 
-test('resumen: las muertes del tramo en que se extingue la población también cuentan', { todo: 'auditoría 2: el cociente es de todo el periodo' }, () => {
+test('resumen: las muertes del tramo en que se extingue la población también cuentan', () => {
   const lista = [muestra(0), muestra(20, { azar: 10 }), muestra(40, { azar: 10, depredacion: 10, N: 0 })];
   calcularTasas(lista, false);
   const medidas = medidasDelResumen({ caps: [], tiposAtaque: 0, haySustancias: false, conArmas: false, zonas: [] });
