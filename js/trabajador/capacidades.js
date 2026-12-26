@@ -7,11 +7,20 @@ import { campo } from '../motor/mundo.js';
 export const LADO_TRIANGULO = 40;
 
 /**
- * Como `campo`, pero admite el modo 'rgb': cada casilla ocupada lleva un solo número
+ * Como `campo`, pero admite los modos 'resistencias' (experimento 8, tercera parte) y 'rgb': cada casilla ocupada lleva un solo número
  * con los tres colores empaquetados, rojo·65536 + verde·256 + azul (cabe exacto en un
  * Float32). Rojo = ataque (los dos tipos, sumados), verde = fotosíntesis, azul = defensa (ídem), de 0 a 100 → 0 a 255.
  */
 export function campoConRgb(mundo, modo, salida) {
+  if (modo === 'resistencias') {
+    // Qué resistencias a los tóxicos tiene (nivel mayor que 0): 1 por la primera más 2 por la segunda.
+    const { sinResistencia1, sinResistencia2 } = mundo;
+    salida.fill(NaN);
+    for (let i = 0; i < mundo.N; i++) {
+      salida[mundo.celda[i]] = sinResistencia1 === null ? 0 : (sinResistencia1[i] < 1 ? 1 : 0) + (sinResistencia2[i] < 1 ? 2 : 0);
+    }
+    return salida;
+  }
   if (modo !== 'rgb') return campo(mundo, modo, salida);
   const { N, celda, ataque, fotosintesis, defensa, ataque2, defensa2 } = mundo;
   salida.fill(NaN);

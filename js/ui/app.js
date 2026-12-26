@@ -596,6 +596,7 @@ function actualizarPanel() {
   for (const op of $('s-color').querySelectorAll('[data-testigos="cinco"]')) op.hidden = !cinco;
   const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
   for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
+  for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
   const lista = $('avisos');
   const textos = avisos(parametros);
   if (avisoImportacion) textos.unshift(avisoImportacion);
@@ -684,13 +685,17 @@ async function mostrarDescripcion(carpeta) {
   actualizarExperimento();
 }
 
+/** ¿Hay tóxicos repartidos por el tablero (experimento 8, tercera parte)? */
+const conToxicos = (p) => Boolean(p) && p.cromosoma === 'si' && p.toxicos > 0;
+
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {
   try {
     experimento = await leerFicha(carpeta);
-    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== 'rgb') {
-      // El mapa en color RGB es lo que enseña el experimento 6.
-      $('s-color').value = 'rgb';
+    // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias.
+    const colorCapacidades = conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
+    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
+      $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
     }
     guardar('experimento', experimento);
@@ -709,6 +714,7 @@ async function cargarExperimento(carpeta) {
     const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
+      || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')
       || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(experimento.parametros))) {
       $('s-color').value = 'vel';

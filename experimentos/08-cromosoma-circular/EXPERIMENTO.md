@@ -928,11 +928,9 @@ Pedida por Juan Luis el 2026-12-26, para que los cazadores no se coman a su prop
 
 **Características:** 1, biodiversidad, y 3, el medio físico ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-26): a medias.** Hechos el motor, los tests, la herramienta de medida y los
-pilotos. Fijadas las medidas, el criterio y, tras los pilotos, los años, la longitud de base y la
-mutación (ver «Lo que se decidió tras los pilotos»). Faltan las corridas, las gráficas, los
-resultados y la descripción de la app. Con las sustancias apagadas, que es como
-están por defecto, la primera y la segunda parte dan lo mismo número a número.
+**Estado (2026-12-26): hechos los tóxicos; los nutrientes, solo en pilotos.** Con las sustancias
+apagadas, que es como están por defecto, la primera y la segunda parte dan lo mismo número a número.
+Los hallazgos (8.19 a 8.25) están sin revisar por Juan Luis.
 
 Encargo de Juan Luis del 2026-12-25, en el mismo mensaje que la segunda parte:
 
@@ -1013,7 +1011,9 @@ pasaba en la segunda parte. Todas las corridas usan la tabla 0.)
 
 **En la app:** la ficha del organismo da sus niveles de resistencia y de absorción, y las casillas
 vacías se tiñen según sus sustancias (malva y naranja los tóxicos, rojizo donde están los dos;
-verde y azul los nutrientes). Falta la entrada propia en el selector, con su descripción.
+verde y azul los nutrientes), con su leyenda debajo. El color «Resistencia a los tóxicos» pinta cada
+organismo según las resistencias que tiene. Entrada propia en el selector: «8 · Tercera parte: tóxicos
+en medio tablero», que carga `sustancias/parametros.json` (75 letras, semilla 3).
 
 **Decisiones**
 
@@ -1152,12 +1152,127 @@ COMUN="--parametros $P --hilos 6 --semillas 1,2,3,4,5,6 --anios 100"
 | 16 | Control: los mismos tóxicos por igual en todo el tablero | la 15 con `repartoSustancias=uniforme` al final y `sustancias-uniforme-LN.csv` en `--salida`, con N = 75 y 150 | `sustancias-uniforme-LN.txt` y `.csv` |
 | 17 | Control: sin ataque ni defensa | la 15 con `ataqueCromosoma=no` al final y `sustancias-sin-ataque-LN.csv` en `--salida`, con N = 75 y 150 | `sustancias-sin-ataque-LN.txt` y `.csv` |
 
+Las gráficas salen de `node herramientas/graficas-cromosoma-sustancias.mjs`. Los `.csv` guardados
+llevan una muestra de cada veinte, una cada 400 días (con todas ocupan 61 MB): se sacan con `--cadaCsv 20`. Los informes `.txt`
+están calculados con todas las muestras.
+
 Los nutrientes, solos y junto con los tóxicos, quedan para después de ver estas: en los pilotos se
 usaban poco. El control sin sustancias es la serie de la segunda parte (`capacidades-LN`), con la
 salvedad de que allí son 40 años y mutación de 0,002.
 
-**Tests:** `tests/cromosoma-sustancias.test.js` (31). `npm test`: 379 de 379, con `main` ya
-fusionado en la rama.
+### Resultados de la tercera parte
+
+Medias de los años 50 a 100, seis semillas, ± error típico. «Conviven»: semillas en las que dos nichos
+o más pasan del 10 % en más de la mitad de las muestras (el criterio fijado). «No anidados»: semillas
+en las que, además, dos de esos nichos no son uno parte del otro en más de la mitad de las muestras
+(solo se guardan los tres nichos más frecuentes, así que es una cota inferior).
+
+| Letras | N.º efectivo de nichos | Conviven | No anidados | Zonas por nicho | Generalistas | Ocupación: sin tóxico / T1 / T2 / T1+T2 |
+|---|---|---|---|---|---|---|
+| 34 | 1,02 ± 0,01 | 0 de 6 | 0 | 0,99 ± 0,00 | 0,0 % | 97 % / 3 % / 3 % / 0,0 % |
+| 51 | 1,53 ± 0,33 | 2 de 6 | 1 | 1,20 ± 0,13 | 2,4 ± 1,9 % | 100 % / 21 % / 29 % / 0,6 % |
+| 75 | 2,29 ± 0,28 | 5 de 6 | 3 | 1,49 ± 0,11 | 1,9 ± 0,9 % | 94 % / 71 % / 57 % / 1,5 % |
+| 102 | 2,23 ± 0,34 | 5 de 6 | 3 | 1,50 ± 0,12 | 8,6 ± 3,5 % | 100 % / 43 % / 77 % / 1,7 % |
+| 150 | 2,68 ± 0,22 | 5 de 6 | 4 | 1,66 ± 0,09 | 3,4 ± 1,2 % | 96 % / 76 % / 89 % / 2,8 % |
+| 300 | 3,42 ± 0,28 | 6 de 6 | 5 | 2,06 ± 0,15 | 23 ± 8 % | 100 % / 100 % / 97 % / 33 % |
+| 75, tóxicos por igual | 1,04 ± 0,00 | 0 de 6 | 0 | 3,56 ± 0,36 | 21 ± 9 % | 90 % en las cuatro |
+| 150, tóxicos por igual | 1,03 ± 0,00 | 0 de 6 | 0 | 3,94 ± 0,00 | 29 ± 9 % | 100 % en las cuatro |
+| 75, sin ataque | 2,34 ± 0,34 | 5 de 6 | 3 | 1,57 ± 0,13 | 1,3 ± 0,7 % | 100 % / 59 % / 80 % / 2,3 % |
+| 150, sin ataque | 2,84 ± 0,15 | 6 de 6 | 5 | 1,72 ± 0,05 | 2,6 ± 1,1 % | 100 % / 95 % / 92 % / 3,5 % |
+
+**Quién vive en cada zona.** Donde una zona con un tóxico está poblada, sus habitantes llevan de
+media un nivel de 2 a 6 en la resistencia de su zona y casi nada en la otra (de 0,0 a 0,2 en la
+mayoría de los casos; 1,7 como mucho), y una fotosíntesis de 13 a 14. En el noroeste la
+fotosíntesis se queda entre 10 y 12. Es lo que dice la cuenta: con fotosíntesis 13,5 basta un nivel de resistencia
+mayor que 1,1. O sea, que vivir con un tóxico no pide las 17 letras de la resistencia, sino una
+fotosíntesis casi entera y poco más que el código.
+
+**Cuándo se pueblan** (una zona con un tóxico pasa del 50 % de ocupación):
+
+| Letras | Zonas pobladas alguna vez (de 12) | Año en que se puebla la primera, por semilla | Zonas que después se vacían (menos del 10 %) |
+|---|---|---|---|
+| 34 | 0 | — | — |
+| 51 | 4 | 21, 39 | 3 (2 semillas) |
+| 75 | 10 | 15, 24, 28, 41, 68 | 4 (2 semillas) |
+| 102 | 9 | 14, 22, 46, 48, 69 | 5 (3 semillas) |
+| 150 | 12 | 6, 17, 23, 24, 38, 79 | 1 |
+| 300 | 12 | 7, 11, 15, 18, 33, 49 | 0 |
+| 75, sin ataque | 10 | 23, 24, 31, 31, 64, 99 | 0 |
+| 150, sin ataque | 12 | 15, 33, 33, 34, 38, 67 | 0 |
+
+**El código aparece en todos los casos, pero con el cromosoma corto no prospera.** Con 34 letras,
+las seis semillas llegan a tener alguna de las dos resistencias en el 5 % de la población
+(por primera vez entre los años 1 y 51) y ninguna puebla una zona con tóxico. En el noroeste, donde aparece, la
+resistencia no sirve de nada; para cruzar hace falta a la vez una fotosíntesis alta, que allí
+tampoco es necesaria.
+
+**Las zonas se vacían cuando vuelve la depredación.** En la semilla 3 con 75 letras, los especialistas de las dos
+zonas conviven desde el año 27 hasta que, pasado el 75, la depredación sube del 2 % de las muertes a más del
+50 %; el ataque y la defensa suben y las dos zonas bajan del 10 % hacia el año 90 (la del tóxico 1 se
+repuebla después a medias). En las 12
+simulaciones sin ataque no se vacía ninguna de las 22 zonas pobladas.
+
+![Número efectivo de nichos según la longitud](imagenes/sustancias-nichos.svg)
+
+![Ocupación de cada zona según la longitud](imagenes/sustancias-ocupacion.svg)
+
+![La semilla 3 con 75 letras](imagenes/sustancias-historia-75.svg)
+
+### Hallazgos de la tercera parte
+
+- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas y
+  75 letras o más, en 5 o 6 semillas de 6 conviven dos nichos o más: especialistas del tóxico 1 y
+  especialistas del tóxico 2, cada uno en su zona, con la resistencia de esa zona y casi sin la otra. Se
+  cumple el criterio de biodiversidad fijado de antemano. Es la primera vez en el experimento 8.
+- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
+  tóxicos repartidos por igual hay un solo nicho (número efectivo 1,03 y 1,04) en las 12
+  simulaciones: con la fotosíntesis en 14 y un poco de cualquiera de las dos resistencias se vive en
+  todas partes, y ahí acaban todos.
+- **8.21. La falta de sitio no la favorece: es al revés.** El número efectivo de nichos sube de 1,02
+  con 34 letras a 3,42 con 300. Con 34 nadie sale de la zona sin tóxicos; con 51, en 2 semillas de 6.
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras caben 17 capacidades enteras y solo
+  hay 7 útiles, y aun así los que resisten a los dos tóxicos son el 23 ± 8 %. La especialización no
+  sale de que el sitio obligue a elegir, sino de que en cada zona solo se selecciona lo que allí
+  sirve y lo demás se pierde por mutación.
+- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo.** Con 300 letras,
+  en 2 semillas de 6 (89 % y 96 % de ocupación), y allí conviven generalistas con especialistas de las
+  otras zonas. Con 150 o menos no pasa del 4 %.
+- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
+  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna. Sin ataque salen los mismos
+  nichos (2,34 frente a 2,29 con 75 letras; 2,84 frente a 2,68 con 150).
+- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99; en los
+  pilotos de 20 años apenas se veía. Con cromosomas cortos la serie sigue cambiando a los 100 años.
+
+**Las predicciones.** Con 34 letras solo se puebla el noroeste: sí, en las seis. Con 51 y 75 se puebla
+al menos una zona con tóxico en la mayoría: con 75 sí, con 51 no. El cuarto con los dos tóxicos,
+vacío: sí. Con 150 y 300 las zonas se pueblan antes: sí. Con 150 y 300 ganan los generalistas y hay
+menos nichos que con 75: **no**, hay más. En el control uniforme, un solo nicho: sí.
+
+**La respuesta a las preguntas.** 1: sí, salen formas de vida distintas, cada una en su sitio. 2: no
+dependen de que falte sitio; con poco sitio no llegan a salir. 3: todo lo que sale se debe a que el
+tablero es desigual.
+
+### Notas y límites de la tercera parte
+
+- **No está separado por qué fallan los cromosomas cortos.** Para vivir con un tóxico bastan unas 22
+  letras (la fotosíntesis entera y poco más que el código de la resistencia), así que en 34 cabe un especialista. Lo más probable es
+  que falten letras libres donde pueda aparecer el código nuevo: con 34, dos capacidades
+  enteras (la fotosíntesis y la reproducción, por ejemplo) ya no dejan ninguna. Sería otra manera de que el sitio cuente, en contra de la diversidad
+  y no a favor. No está medido.
+- **Los años importan.** Parte de la diferencia entre longitudes puede ser retraso: con más de 100
+  años, los cromosomas de 51 letras quizá poblaran más zonas.
+- **«No anidados» no estaba definido con esa precisión** antes de mirar: el criterio decía que los
+  nichos no fueran uno parte del otro «en todos los casos». Con la lectura estricta de la tabla lo
+  cumplen en más de la mitad de las muestras 3 semillas de 6 con 75 y 102 letras, 4 con 150 y 5 con
+  300. La causa principal de que no sean más es que la segunda zona se puebla tarde.
+- **La tabla de zonas que se vacían** y la de los años en que se pueblan se pensaron después de ver los
+  resultados.
+- **Un solo valor de casi todo:** coste del tóxico 1, luz 4, mutación 0,005, tablero de 64 × 32, una
+  sola tabla del código y zonas fijas. Tablero grande, sin probar.
+- **Los nutrientes** solo se han visto en pilotos de 20 años.
+
+**Tests:** `tests/cromosoma-sustancias.test.js`. Comprobado el 2026-12-26: `npm test` en verde, y los
+experimentos anteriores, iguales a los de `main`.
 
 ## Lo que queda para después
 

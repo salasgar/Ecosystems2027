@@ -27,6 +27,17 @@ export const ESCALAS_CAPACIDADES = {
   neutra: { nombre: 'Característica sin efecto', min: 0, max: 100, log: false, paleta: 'secuencial' },
   preferenciaAtaque1: { nombre: 'Preferencia por el ataque 1', min: 0, max: 1, log: false, paleta: 'secuencial' },
   umbralParentesco: { nombre: 'Umbral de parentesco', min: 0, max: 33, log: false, paleta: 'secuencial' },
+  // Categórica (experimento 8, tercera parte): qué resistencias a los tóxicos tiene cada organismo.
+  // El valor lo calcula trabajador/capacidades.js: 1 por la resistencia 1 más 2 por la resistencia 2.
+  resistencias: {
+    nombre: 'Resistencia a los tóxicos',
+    categorias: [
+      { nombre: 'Ninguna', color: '#3f4650' },
+      { nombre: 'Solo al 1', color: '#6a4ce2' },
+      { nombre: 'Solo al 2', color: '#f47230' },
+      { nombre: 'A los dos', color: '#00b894' },
+    ],
+  },
 };
 
 // ---------------------------------------------------------------- Triángulo

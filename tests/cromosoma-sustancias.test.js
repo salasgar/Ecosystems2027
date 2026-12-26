@@ -3,7 +3,7 @@
 // los absorben. Lo esperado sale de las reglas, no de la implementación.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   CAPACIDADES_CROMOSOMA, MAX_SUSTANCIAS, NIVEL_MAXIMO, activas, sustanciasEn, balanceEn, nivelesDe,
   fallosDeCromosoma, leerCromosoma, tablaDeCodigo, textoDeLetras, nivelDe, letrasDeTexto,
@@ -11,7 +11,9 @@ import {
 import { crearMundo, sembrar, comprobarInvariantes, organismoEn, recalcularDerivados } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
-import { DEFINICIONES, porDefecto } from '../js/motor/parametros.js';
+import { DEFINICIONES, porDefecto, validar } from '../js/motor/parametros.js';
+import { campoConRgb } from '../js/trabajador/capacidades.js';
+import { ESCALAS_CAPACIDADES, fondoSustancias } from '../js/ui/capacidades.js';
 import { mundoMudo, genes, verificarEstado, instantanea, contCercana, colocar, energiaTotal } from './ayudas.js';
 
 const BASE8 = JSON.parse(readFileSync(new URL('../experimentos/08-cromosoma-circular/capacidades/parametros.json', import.meta.url))).parametros;
@@ -593,4 +595,58 @@ test('apagado: leer las sustancias no gasta azar (encendidas sin coste ni gananc
   };
   assert.deepEqual(comun(b), comun(a));
   contCercana(b.cont, a.cont);
+});
+
+// --- La app: color por resistencias y entrada propia en el selector ------------
+
+test('mapa: el color «resistencias» dice cuáles tiene cada organismo, y sin tóxicos no falla', () => {
+  const m = vivo({ toxicos: 2 });
+  const valores = new Float32Array(m.n * m.m);
+  const de = (r1, r2) => {
+    m.sinResistencia1[0] = 1 - r1 / 14;
+    m.sinResistencia2[0] = 1 - r2 / 14;
+    campoConRgb(m, 'resistencias', valores);
+    return valores[m.celda[0]];
+  };
+  assert.deepEqual([de(0, 0), de(1, 0), de(0, 1), de(14, 5)], [0, 1, 2, 3]);
+  assert.equal(ESCALAS_CAPACIDADES.resistencias.categorias.length, 4);
+  const ocupadas = new Set(m.celda.slice(0, m.N));
+  for (let c = 0; c < valores.length; c++) assert.equal(Number.isNaN(valores[c]), !ocupadas.has(c), `casilla ${c}`);
+  const sin = vivo({ toxicos: 0, nutrientes: 0 });
+  campoConRgb(sin, 'resistencias', valores);
+  assert.equal(valores[sin.celda[0]], 0);
+});
+
+test('mapa: el fondo teñido distingue las cuatro zonas y no existe sin sustancias', () => {
+  const p = { ...BASE8, toxicos: 2, nutrientes: 0, repartoSustancias: 'zonas' };
+  const fondo = fondoSustancias(p, 2, 2);
+  const colores = [0, 1, 2, 3].map((k) => [...fondo.slice(3 * k, 3 * k + 3)].join());
+  assert.equal(new Set(colores).size, 4);
+  assert.equal(new Set([0, 1, 2, 3].map((k) => [...fondoSustancias({ ...p, repartoSustancias: 'uniforme' }, 2, 2).slice(3 * k, 3 * k + 3)].join())).size, 1);
+  assert.equal(fondoSustancias({ ...p, toxicos: 0 }, 2, 2), null);
+});
+
+const VARIANTE = '08-cromosoma-circular/sustancias';
+const EXPERIMENTOS = new URL('../experimentos/', import.meta.url);
+
+test('selector: la tercera parte tiene su opción y sus parámetros solo cambian lo previsto', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const opcion = html.match(new RegExp(`<option value="${VARIANTE}"[^>]*>`));
+  assert.ok(opcion, 'la opción está en index.html');
+  assert.ok(existsSync(new URL(opcion[0].match(/data-ficha="([^"#]+)#/)[1], EXPERIMENTOS)));
+  const { semilla, parametros } = JSON.parse(readFileSync(new URL(`${VARIANTE}/parametros.json`, EXPERIMENTOS), 'utf8'));
+  assert.equal(semilla, 3);
+  assert.deepEqual(Object.keys(parametros).sort(), DEFINICIONES.map((d) => d.clave).sort());
+  assert.deepEqual(validar(parametros), parametros);
+  const distintos = Object.keys(BASE8).filter((k) => BASE8[k] !== parametros[k]).sort();
+  assert.deepEqual(distintos, ['longitudCromosoma', 'mutacionLetra', 'toxicos']);
+});
+
+test('selector: la descripción de la tercera parte no cita archivos que falten', () => {
+  const html = readFileSync(new URL(`${VARIANTE}/descripcion.html`, EXPERIMENTOS), 'utf8');
+  assert.match(html, /<h3>/);
+  assert.match(html, /class="resumen"/);
+  const citados = [...html.matchAll(/\b(?:src|href)="([^"#][^"]*)"/g)].map((m) => m[1]).filter((r) => !/^[a-z]+:/i.test(r));
+  assert.ok(citados.length >= 5, 'cita sus imágenes');
+  for (const r of citados) assert.ok(existsSync(new URL(`${VARIANTE}/${r}`, EXPERIMENTOS)), r);
 });

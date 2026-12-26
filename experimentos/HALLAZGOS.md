@@ -215,6 +215,28 @@ a 40 ± error típico.
   fotosíntesis justo por debajo de lo que hace falta para vivir se come a toda la población y
   muere de hambre. En el experimento 6 no hubo ninguna extinción en 130 ejecuciones.
 
+**Tercera parte** (hallazgos sin revisar por Juan Luis). Dos tóxicos repartidos por mitades cruzadas del
+tablero (el 1 al este y el 2 al sur), y dos capacidades más en el cromosoma: resistir a cada uno. Sin
+resistencia, estar en una casilla con un tóxico cuesta 1 de energía por ciclo, lo mismo que seguir
+vivo. Cromosomas de 34 a 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los
+años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin cazar.
+
+- **8.19. Un tablero desigual da formas de vida distintas.** Con 75 letras o más, en 5 o 6 semillas
+  de 6 conviven dos nichos o más: especialistas del tóxico 1 y especialistas del tóxico 2, cada uno en
+  su zona y casi sin la otra resistencia.
+- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
+  tóxicos repartidos por igual hay un solo nicho en las 12 simulaciones.
+- **8.21. La falta de sitio en el cromosoma no la favorece: es al revés.** El número efectivo de
+  nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300. Con 34 letras nadie sale de la zona
+  sin tóxicos.
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras, solo el 23 ± 8 % resiste a los dos
+  tóxicos: en cada zona se selecciona lo que allí sirve y lo demás se pierde por mutación.
+- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo:** en 2 semillas de
+  6 con 300 letras. Con 150 o menos no pasa del 4 %.
+- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
+  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
+- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
@@ -259,7 +281,9 @@ a 40 ± error típico.
   ataque y a los que no?** No es solo deriva (lo lleva del 20 % al 52 %, y el de la capacidad sin
   efecto, del 1 % al 12 %). Lo más probable es que vivan en parte de los que pierden la defensa
   por mutación; no está medido.
-- **¿Daría formas de vida distintas la competencia por el sitio del cromosoma en un mundo que no
-  sea igual en todas partes?** Con todas las casillas iguales, todos reparten el cromosoma igual
-  (hallazgos 8.11 y 8.12). Falta probar con sustancias tóxicas o nutrientes repartidos de forma
-  desigual.
+- **¿Por qué, en la tercera parte del experimento 8, los cromosomas cortos no pueblan las zonas con
+  tóxico?** Un especialista cabe en unas 22 letras y el código de la resistencia aparece también con 34.
+  Quizá falten letras libres donde ensayar un código nuevo, o quizá solo tarden más de 100 años. No
+  está medido.
+- **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
+  que se usaban poco.

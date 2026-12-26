@@ -27,7 +27,8 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
 8. **Cromosoma circular.** Cada organismo lleva un cromosoma de letras y su fotosíntesis se lee de
    él. Si se siembran cromosomas al azar, ¿se enciende la vida sola? En su segunda parte se leen
    del cromosoma también el ataque, la defensa, la movilidad y la reproducción: si compiten por
-   el sitio, ¿salen formas de vida distintas?
+   el sitio, ¿salen formas de vida distintas? En la tercera hay tóxicos en unas zonas del tablero
+   y no en otras, y resistirlos es una capacidad más.
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -296,6 +297,14 @@ decisiones y quién las tomó, está en la
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
   apagan los dos tipos de ataque y la cadena trófica. `parentesco` se apaga salvo con
   `ataqueCromosoma = si`.
+- **Tóxicos y nutrientes** (`toxicos` y `nutrientes`, de 0 a 2; por defecto 0). El tóxico 1 está en la
+  mitad este, el 2 en la mitad sur, el nutriente 1 en la mitad oeste y el 2 en la mitad norte (con
+  `repartoSustancias = uniforme`, la mitad de cada uno en todas las casillas). Resistir cada tóxico
+  (`1042 0320030101121` y `0412 1001200230113`) y absorber cada nutriente (`4021 0230123010110` y
+  `2014 2331111200000`) son capacidades del cromosoma. En cada ciclo, un tóxico quita
+  `costeToxico · (1 − nivel / 14)` y un nutriente da `gananciaNutriente · nivel / 14`, que se suma a la
+  luz y tiene el mismo tope. Contabilidad: `gastoToxicos` (parte del gasto fijo) e
+  `ingresoNutrientes` (parte del ingreso).
 - **Gen de parentesco con cromosoma** (`parentesco = si` y `ataqueCromosoma = si`): la regla del
   experimento 6. La cadena y el umbral se sortean al sembrar y se heredan con su mutación aparte
   del cromosoma, sin ocupar letras. El clon del arranque lleva la cadena de su original con un bit
