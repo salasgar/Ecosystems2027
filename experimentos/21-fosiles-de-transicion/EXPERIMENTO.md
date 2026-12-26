@@ -49,9 +49,9 @@ probabilidad, los fósiles son esas muertes multiplicadas por ella, y ninguna de
 Semillas 101 a 104, tableros de 512 y 1 024 casillas, entre 18 y 32 años. No cuentan como resultado. Enseñaron que:
 
 - **De golpe** (C = 1,5), la población se hunde en 10 o 20 días y, si no se extingue, se recupera en menos de un año. No da
-  tiempo a que aparezca nada nuevo: quedan los que **ya** tenían mucha fotosíntesis. Con C = 2 se extinguieron las tres.
+  tiempo a que aparezca nada nuevo: quedan los que **ya** tenían mucha fotosíntesis. Con C = 1,5 se extinguieron tres de cinco; con C = 2, las tres.
 - **Poco a poco**, la fotosíntesis media sube al paso que pide el tóxico y la población casi no baja, hasta que con f = 14
-  no basta. Ahí la población se hunde; se extinguió en cuatro de cinco casos, y en el otro la rehízo un linaje con resistencia.
+  no basta. Ahí la población se hunde; se extinguió en cinco de siete casos, y en los otros dos la rehízo un linaje con resistencia.
 
 Por eso la tanda compara tres maneras de llegar. El diseño de partida solo tenía la primera.
 
