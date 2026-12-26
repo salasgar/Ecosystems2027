@@ -28,12 +28,19 @@ for amb in estable cambia; do
   [ $amb = cambia ] && A="$CAMBIA" || A="aniosAmbiente=0"
   serie comp-$amb-nulo $COMP sexo=no $A
   serie comp-$amb-cualquiera-0 $COMP $A
-  for c in 0 10 25 50; do serie comp-$amb-dispuesta-$c $COMP parejaSexo=dispuesta costeSexo=$c $A; done
+  for c in 0 50 100 200; do serie comp-$amb-dispuesta-$c $COMP parejaSexo=dispuesta costeSexo=$c $A; done
 done
-# 3. La misma población adaptada, con sexo y sin él, en un ambiente que cambia y en uno que no.
+# 3. La misma población adaptada, con sexo y sin él, en un ambiente que cambia y en uno que no; y el
+#    control sin mezcla (la cría lleva el cromosoma entero de uno de los dos).
 for s in no siempre; do
   serie sigue-cambia-$s --siembra seguir --origen origen-no --anios 20 sexo=$s $CAMBIA
   serie sigue-estable-$s --siembra seguir --origen origen-no --anios 10 sexo=$s
+done
+serie sigue-cambia-entero --siembra seguir --origen origen-no --anios 20 sexo=siempre mezclaSexo=entero $CAMBIA
+serie origen-entero --anios 40 sexo=siempre mezclaSexo=entero
+for amb in estable cambia; do
+  [ $amb = cambia ] && A="$CAMBIA" || A="aniosAmbiente=0"
+  serie comp-$amb-entero-0 $COMP parejaSexo=dispuesta mezclaSexo=entero $A
 done
 # 4. Dos mitades del tablero en contacto: con los genes en los mismos sitios y en otros.
 serie contacto-mismos --siembra contacto --origen origen-no --anios 8 sexo=siempre
@@ -46,5 +53,5 @@ serie cero-dispuesta --anios 20 sexo=gen parejaSexo=dispuesta
 R="aniosAmbiente=0.5"
 serie comp-rapido-nulo $COMP sexo=no $R
 serie comp-rapido-dispuesta-0 $COMP parejaSexo=dispuesta $R
-serie comp-rapido-dispuesta-25 $COMP parejaSexo=dispuesta costeSexo=25 $R
+serie comp-rapido-dispuesta-100 $COMP parejaSexo=dispuesta costeSexo=100 $R
 for s in no siempre; do serie sigue-rapido-$s --siembra seguir --origen origen-no --anios 10 sexo=$s $R; done

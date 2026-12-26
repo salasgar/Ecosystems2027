@@ -64,6 +64,7 @@
     "parejaSexo": "cualquiera",
     "radioPareja": 1,
     "costeSexo": 0,
+    "mezclaSexo": "arco",
     "aniosAmbiente": 0,
     "letrasAmbiente": 1,
     "ataqueCromosoma": "si",

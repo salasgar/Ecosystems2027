@@ -117,9 +117,10 @@ function simular(tarea) {
   const contacto = siembra.startsWith('contacto');
 
   // --- Cruces: qué sale antes de mutar, según la distancia entre los progenitores y según si
-  // los dos tienen la fotosíntesis y la reproducción en los mismos sitios.
+  // los dos tienen los genes en los mismos sitios, solo cambia de sitio el de la reproducción, o cambia el
+  // de la fotosíntesis (el único que puede dejar inviable a la cría).
   const casilla = () => ({ n: 0, inviables: 0, peores: 0, mejores: 0, cambio: 0 });
-  const nuevaTabla = () => ({ mismos: TRAMOS.slice(1).map(casilla), distintos: TRAMOS.slice(1).map(casilla), noViables: casilla() });
+  const nuevaTabla = () => ({ mismos: TRAMOS.slice(1).map(casilla), otraR: TRAMOS.slice(1).map(casilla), otraF: TRAMOS.slice(1).map(casilla), noViables: casilla() });
   const cruces = { arranque: nuevaTabla(), despues: nuevaTabla() };
   const donde = (i, nombre) => posicionDe(mundo.cromosoma, i * L, L, mundo.tablaCodigo[nombre]);
   mundo.alCruzar = (i, k, j) => {
@@ -132,8 +133,9 @@ function simular(tarea) {
       const d = distanciaGenetica(mundo, i, k);
       let q = 0;
       while (q < TRAMOS.length - 2 && d >= TRAMOS[q + 1]) q++;
-      const mismos = donde(i, 'fotosintesis') === donde(k, 'fotosintesis') && donde(i, 'reproduccion') === donde(k, 'reproduccion');
-      c = t[mismos ? 'mismos' : 'distintos'][q];
+      const F = donde(i, 'fotosintesis') === donde(k, 'fotosintesis');
+      const R = donde(i, 'reproduccion') === donde(k, 'reproduccion');
+      c = t[!F ? 'otraF' : !R ? 'otraR' : 'mismos'][q];
     } else c = t.noViables; // alguno de los dos ya era inviable
     c.n++;
     if (Fj < viable) c.inviables++;
@@ -152,18 +154,16 @@ function simular(tarea) {
     for (let k = 0; k < largo; k++) if (mundo.cromosoma[i * L + ((desde + k) % L)] === secuencia[k]) iguales++;
     return iguales;
   } : null;
-  // De qué lado viene la ventana, aunque haya mutado: 1 (este, S), 0 (oeste, N) o −1 (no se sabe:
-  // menos de 10 letras de 17 de cualquiera de las dos, o empate).
-  const marca = (i) => {
-    const sitios = info.giro ? [info.ventana, info.ventana + info.giro] : [info.ventana];
-    const s = Math.max(...sitios.map((w) => enVentana(i, w, seqS, LARGO)));
-    const n = Math.max(...sitios.map((w) => enVentana(i, w, cN, LARGO)));
-    return Math.max(s, n) < 10 || s === n ? -1 : s > n ? 1 : 0;
-  };
+  // En el contacto, si lleva la marca de cada lado, aunque haya mutado: al menos 10 de sus 17 letras en el
+  // sitio en que se escribió (la del este, girada si los de ese lado lo están). Puede llevar las dos o ninguna.
+  const marcas = (i) => ({
+    delEste: enVentana(i, info.ventana + info.giro, seqS, LARGO) >= 10,
+    delOeste: enVentana(i, info.ventana, cN, LARGO) >= 10,
+  });
 
   const medir = () => {
     const N = mundo.N;
-    const s = { F: 0, R: 0, nada: 0, sexo: 0, conS: 0, conN: 0, viables: 0, este: 0, cambiados: 0, marcados: 0, vS: 0, vN: 0 };
+    const s = { F: 0, R: 0, nada: 0, sexo: 0, conS: 0, conN: 0, viables: 0, este: 0, flujo: 0, soloEste: 0, soloOeste: 0, ambas: 0, ninguna: 0, vS: 0, vN: 0 };
     const codigos = { F: 0, R: 0 };
     for (let i = 0; i < N; i++) {
       const F = mundo.fotosintesis[i] / CIFRA_POR_NIVEL;
@@ -182,8 +182,9 @@ function simular(tarea) {
       }
       if (contacto) {
         if (mundo.fundador[i] === 1) s.este++;
-        const de = marca(i);
-        if (de >= 0) { s.marcados++; if (de !== mundo.fundador[i]) s.cambiados++; }
+        const { delEste, delOeste } = marcas(i);
+        s[delEste && delOeste ? 'ambas' : delEste ? 'soloEste' : delOeste ? 'soloOeste' : 'ninguna']++;
+        if (mundo.fundador[i] === 1 ? delOeste : delEste) s.flujo++; // lleva la marca del otro lado
       }
     }
     for (const c of Object.keys(s)) s[c] = N ? s[c] / N : null;

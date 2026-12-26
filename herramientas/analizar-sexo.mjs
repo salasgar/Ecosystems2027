@@ -36,15 +36,28 @@ const de = (serie, g) => semillas.map((s) => { const d = series.get(serie)?.get(
 const enDia = (d, dia) => d.muestras.reduce((a, b) => (Math.abs(b.dia - dia) < Math.abs(a.dia - dia) ? b : a));
 const entre = (d, a, b, g) => media(d.muestras.filter((m) => m.dia > a * 356 && m.dia <= b * 356 && m.N > 0).map(g));
 
-/** Diferencia por parejas y si cumple el criterio: más de 2 errores típicos y el mismo signo en 3 de cada 4. */
-function comparar(a, b) {
+/** Diferencia por parejas y si cumple el criterio: más de `errores` errores típicos y el mismo signo en 3 de cada 4. */
+function comparar(a, b, errores = 2) {
   const d = a.map((x, k) => x - b[k]);
   const w = buenos(d);
   const m = media(w), e = error(w);
   const pos = w.filter((x) => x > 0).length, neg = w.filter((x) => x < 0).length;
   const hacen = Math.ceil(0.75 * w.length);
-  const signo = w.length > 2 && m > 2 * e && pos >= hacen ? 1 : w.length > 2 && m < -2 * e && neg >= hacen ? -1 : 0;
+  const signo = w.length > 2 && m > errores * e && pos >= hacen ? 1 : w.length > 2 && m < -errores * e && neg >= hacen ? -1 : 0;
   return { media: m, error: e, positivas: pos, negativas: neg, n: w.length, signo };
+}
+/**
+ * Veredicto de la competencia: la diferencia media con la nula pasa de 2 errores típicos y la parte del
+ * sexo queda por encima (o por debajo) de 0,5 en 3 de cada 4 semillas. El signo no se cuenta contra la nula
+ * porque en ella un barrido puede llevar la marca hasta 0 o 1, y entonces ya no hay a quién ganar.
+ */
+function competir(a, nula) {
+  const c = comparar(a, nula);
+  const hacen = Math.ceil(0.75 * semillas.length);
+  c.encima = a.filter((x) => x > 0.5).length;
+  c.debajo = a.filter((x) => x < 0.5).length;
+  c.signo = c.n > 2 && c.media > 2 * c.error && c.encima >= hacen ? 1 : c.n > 2 && c.media < -2 * c.error && c.debajo >= hacen ? -1 : 0;
+  return c;
 }
 const dif = (c, n = 3) => `${c.media > 0 ? '+' : ''}${f(c.media, n)} ± ${f(c.error, 2)} (${c.positivas} de ${c.n} positivas, ${c.negativas} negativas)`;
 
@@ -59,26 +72,30 @@ di(`# Extinciones: ${extintas.length ? extintas.join(', ') : 'ninguna'}`);
 
 // --- 1 y 2. Competencia.
 di('\n## 1 y 2. Competencia: parte del sexo (código del sexo / código del sexo o del que no hace nada, en la ventana)');
-di('serie | al año | a los 2 | a los 4 | a los 8 | a los 4, menos la nula | veredicto | nivel del gen a los 4 | crías sexuales, años 3-4 | F+R a los 8');
+di('serie | al año | a los 2 | a los 4 | a los 8 | a los 4, menos la nula | semillas > 0,5 y < 0,5 a los 4 | semillas < 0,1 y > 0,9 a los 4 | veredicto | nivel del gen a los 4 | crías sexuales, años 3-4 | F+R a los 8');
 const parte = (d, anio) => { const m = enDia(d, anio * 356); return m.vS + m.vN > 0 ? m.vS / (m.vS + m.vN) : NaN; };
 const PALABRA = { 1: 'se selecciona', 0: 'no se distingue', '-1': 'se pierde' };
 for (const amb of ['estable', 'cambia', 'rapido']) {
-  for (const cual of ['nulo', 'cualquiera-0', 'dispuesta-0', 'dispuesta-10', 'dispuesta-25', 'dispuesta-50']) {
+  for (const cual of ['nulo', 'cualquiera-0', 'dispuesta-0', 'dispuesta-50', 'dispuesta-100', 'dispuesta-200', 'entero-0']) {
     const s = `comp-${amb}-${cual}`;
     if (!series.has(s)) continue;
-    const c = comparar(de(s, (d) => parte(d, 4)), de(`comp-${amb}-nulo`, (d) => parte(d, 4)));
+    const a4 = de(s, (d) => parte(d, 4));
+    const c = competir(a4, de(`comp-${amb}-nulo`, (d) => parte(d, 4)));
     const sexuales = de(s, (d) => { const a = enDia(d, 712), b = enDia(d, 1424); return (b.sexuales - a.sexuales) / (b.nacimientos - a.nacimientos); });
     json.competencia[s] = { parte4: de(s, (d) => parte(d, 4)), ...c };
-    di([s, ...[1, 2, 4, 8].map((a) => mas(de(s, (d) => parte(d, a)))), cual === 'nulo' ? '—' : dif(c), cual === 'nulo' ? '—' : PALABRA[c.signo],
+    di([s, ...[1, 2, 4, 8].map((a) => mas(de(s, (d) => parte(d, a)))), cual === 'nulo' ? '—' : `${c.media > 0 ? '+' : ''}${f(c.media)} ± ${f(c.error, 2)}`,
+      `${c.encima} y ${c.debajo}`, `${a4.filter((x) => x < 0.1).length} y ${a4.filter((x) => x > 0.9).length}`, cual === 'nulo' ? '—' : PALABRA[c.signo],
       mas(de(s, (d) => enDia(d, 1424).sexo)), mas(sexuales, 2), mas(de(s, (d) => { const m = enDia(d, 8 * 356); return m.F + m.R; }))].join(' | '));
   }
 }
-di('\nAmbiente que cambia menos estable, con el mismo coste (parte del sexo a los 4 años, cada una menos su nula):');
-for (const amb of ['cambia', 'rapido']) for (const cual of ['cualquiera-0', 'dispuesta-0', 'dispuesta-10', 'dispuesta-25', 'dispuesta-50']) {
+di('\nAmbiente que cambia menos estable, con el mismo coste (parte del sexo a los 4 años, cada una menos su nula).');
+di('Contraste principal: cambia, dispuesta-0. Los demás son exploratorios y piden 3 errores típicos.');
+for (const amb of ['cambia', 'rapido']) for (const cual of ['dispuesta-0', 'cualquiera-0', 'dispuesta-50', 'dispuesta-100', 'dispuesta-200', 'entero-0']) {
   if (!series.has(`comp-${amb}-${cual}`)) continue;
   const neta = (a) => { const x = de(`comp-${a}-${cual}`, (d) => parte(d, 4)), y = de(`comp-${a}-nulo`, (d) => parte(d, 4)); return x.map((v, k) => v - y[k]); };
-  const c = comparar(neta(amb), neta('estable'));
-  di(`${amb} ${cual}: ${dif(c)}${Math.abs(c.media) > 2 * c.error ? ' · depende' : ''}`);
+  const principal = amb === 'cambia' && cual === 'dispuesta-0';
+  const c = comparar(neta(amb), neta('estable'), principal ? 2 : 3);
+  di(`${principal ? 'PRINCIPAL ' : ''}${amb} ${cual}: ${dif(c)}${c.signo ? ' · DEPENDE' : ''}`);
 }
 
 // --- Desde cero.
@@ -92,7 +109,7 @@ for (const s of ['cero-cualquiera', 'cero-dispuesta']) if (series.has(s)) {
 di('\n## 3. ¿Acelera la adaptación?');
 const suma = (m) => m.F + m.R;
 const llega = (nivel) => (d) => { const m = d.muestras.find((x) => !x.arranque && x.N > 0 && suma(x) >= nivel); return m ? m.dia / 356 : 40; };
-const enPareja = (nombre, a, b, g, n) => { const x = de(a, g), y = de(b, g); if (!buenos(x).length || !buenos(y).length) return; const c = comparar(x, y); di(`${nombre}: con sexo ${mas(x, n)} (mediana ${f(mediana(x))}) · sin sexo ${mas(y, n)} (mediana ${f(mediana(y))}) · diferencia ${dif(c)}${c.signo ? ' · CUMPLE EL CRITERIO' : ''}`); };
+const enPareja = (nombre, a, b, g, n, [na, nb] = ['con sexo', 'sin sexo']) => { const x = de(a, g), y = de(b, g); if (!buenos(x).length || !buenos(y).length) return; const c = comparar(x, y); di(`${nombre}: ${na} ${mas(x, n)} (mediana ${f(mediana(x))}) · ${nb} ${mas(y, n)} (mediana ${f(mediana(y))}) · diferencia ${dif(c)}${c.signo ? ' · CUMPLE EL CRITERIO' : ''}`); };
 if (series.has('origen-siempre')) {
   di('Desde cero, ambiente estable:');
   enPareja('día en que acaba el arranque', 'origen-siempre', 'origen-no', (d) => d.finArranque);
@@ -105,6 +122,7 @@ if (series.has('origen-siempre')) {
 /** Días que tarda F+R en volver al valor que tenía justo antes de cada cambio de ambiente (el periodo, si no vuelve). */
 const recuperar = (d) => {
   const P = d.parametros.aniosAmbiente * 356;
+  if (!(P > 0)) return NaN;
   const v = [];
   for (let c = P; c + P <= d.anios * 356 + 1; c += P) {
     const antes = d.muestras.filter((m) => m.dia <= c).at(-1);
@@ -124,13 +142,29 @@ for (const [amb, desde, hasta] of [['estable', 0, 10], ['cambia', 5, 20], ['rapi
   if (amb !== 'estable') enPareja('días en recuperarse de un cambio', a, b, recuperar);
 }
 
+// El control sin mezcla separa la recombinación de lo demás que trae tener pareja.
+const ENTERO = ['con sexo', 'sin mezcla (entero)'];
+const SIN = ['sin mezcla (entero)', 'sin sexo'];
+if (series.has('sigue-cambia-entero')) {
+  di('Lo que se debe a la recombinación (con sexo frente a la cría que lleva entero el cromosoma de uno de los dos):');
+  const g = (d) => entre(d, 5, 20, suma);
+  enPareja('F+R, ambiente que cambia, años 5 a 20', 'sigue-cambia-siempre', 'sigue-cambia-entero', g, 3, ENTERO);
+  enPareja('F+R, ambiente que cambia, años 5 a 20', 'sigue-cambia-entero', 'sigue-cambia-no', g, 3, SIN);
+}
+if (series.has('origen-entero')) {
+  for (const [nombre, g] of [['F+R desde cero, años 30 a 40', (d) => entre(d, 30, 40, suma)], ['año en que F+R llega a 15 (40 si no llega)', llega(15)]]) {
+    enPareja(nombre, 'origen-siempre', 'origen-entero', g, 3, ENTERO);
+    enPareja(nombre, 'origen-entero', 'origen-no', g, 3, SIN);
+  }
+}
+
 // --- 4. Cruces y contacto.
 di('\n## 4. Cruces entre progenitores viables, antes de mutar (después del arranque; todas las semillas juntas)');
 di('serie | genes | distancia entre los progenitores | cruces | inviables | peores que los dos | mejores que los dos');
 const pct = (a, n) => (n ? `${f((100 * a) / n, 3)} %` : '—');
 for (const s of ['origen-siempre', 'sigue-cambia-siempre', 'contacto-mismos', 'contacto-girado']) if (series.has(s)) {
   json.cruces[s] = {};
-  for (const g of ['mismos', 'distintos']) {
+  for (const [g, nombre] of [['mismos', 'los dos en los mismos sitios'], ['otraR', 'solo la reproducción en otro sitio'], ['otraF', 'la fotosíntesis en otro sitio']]) {
     const filas = TRAMOS.map((_, q) => {
       const t = { n: 0, inviables: 0, peores: 0, mejores: 0 };
       for (const d of series.get(s).values()) for (const k of Object.keys(t)) t[k] += d.cruces.despues[g][q][k];
@@ -138,16 +172,17 @@ for (const s of ['origen-siempre', 'sigue-cambia-siempre', 'contacto-mismos', 'c
     });
     json.cruces[s][g] = filas;
     const todo = filas.reduce((a, b) => ({ n: a.n + b.n, inviables: a.inviables + b.inviables, peores: a.peores + b.peores, mejores: a.mejores + b.mejores }));
-    [...filas, todo].forEach((t, q) => { if (t.n) di([s, g === 'mismos' ? 'en los mismos sitios' : 'en otros sitios', TRAMOS[q] ?? 'todas', t.n, pct(t.inviables, t.n), pct(t.peores, t.n), pct(t.mejores, t.n)].join(' | ')); });
+    [...filas, todo].forEach((t, q) => { if (t.n) di([s, nombre, TRAMOS[q] ?? 'todas', t.n, pct(t.inviables, t.n), pct(t.peores, t.n), pct(t.mejores, t.n)].join(' | ')); });
   }
 }
 if (series.has('contacto-girado')) {
-  di('\nContacto de dos mitades: flujo (la ventana viene de un lado y la línea de progenitores, del otro)');
-  di('serie | flujo al año | a los 2 | a los 4 | a los 8 | línea del este a los 8, de mínimo a máximo | organismos a los 8');
-  const flujo = (d, a) => { const m = enDia(d, a * 356); return m.marcados > 0 ? m.cambiados / m.marcados : NaN; };
+  di('\nContacto de dos mitades: flujo (organismos que llevan la marca del lado contrario al de su línea de progenitores, lleven o no la suya)');
+  di('serie | flujo al año | a los 2 | a los 4 | a los 8 | línea del este a los 8, de mínimo a máximo | marcas a los 8: solo este / solo oeste / ambas / ninguna | organismos a los 8');
+  const flujo = (d, a) => enDia(d, a * 356).flujo;
   for (const s of ['contacto-mismos', 'contacto-girado', 'contacto-girado-sin-sexo']) if (series.has(s)) {
     const este = buenos(de(s, (d) => enDia(d, 8 * 356).este));
-    di([s, ...[1, 2, 4, 8].map((a) => mas(de(s, (d) => flujo(d, a)))), `${f(Math.min(...este), 2)} a ${f(Math.max(...este), 2)}`, mas(de(s, (d) => enDia(d, 8 * 356).N), 4)].join(' | '));
+    di([s, ...[1, 2, 4, 8].map((a) => mas(de(s, (d) => flujo(d, a)))), `${f(Math.min(...este), 2)} a ${f(Math.max(...este), 2)}`,
+      ['soloEste', 'soloOeste', 'ambas', 'ninguna'].map((k) => f(media(de(s, (d) => enDia(d, 8 * 356)[k])), 2)).join(' / '), mas(de(s, (d) => enDia(d, 8 * 356).N), 4)].join(' | '));
     json.contacto[s] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((a) => de(s, (d) => flujo(d, a)));
   }
   const a = de('contacto-girado', (d) => flujo(d, 8)), b = de('contacto-mismos', (d) => flujo(d, 8));
@@ -173,7 +208,7 @@ for (const [s, porSemilla] of series) {
 mkdirSync(o.salida, { recursive: true });
 writeFileSync(join(o.salida, 'resumen.txt'), `${lineas.join('\n')}\n`);
 writeFileSync(join(o.salida, 'resumen.json'), `${JSON.stringify(json, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v))}\n`);
-const COLS = ['N', 'F', 'R', 'nada', 'sexo', 'conS', 'conN', 'vS', 'vN', 'distancia', 'nacimientos', 'sexuales', 'hambre', 'azar', 'este', 'cambiados', 'marcados', 'arranque'];
+const COLS = ['N', 'F', 'R', 'nada', 'sexo', 'conS', 'conN', 'vS', 'vN', 'distancia', 'nacimientos', 'sexuales', 'hambre', 'azar', 'este', 'flujo', 'soloEste', 'soloOeste', 'ambas', 'ninguna', 'arranque'];
 const csv = [['serie', 'semilla', 'dia', ...COLS].join(';')];
 for (const s of [...series.keys()].sort()) for (const [semilla, d] of [...series.get(s)].sort((a, b) => a[0] - b[0])) {
   d.muestras.forEach((m, q) => { if (q % 5 === 0 || q === d.muestras.length - 1) csv.push([s, semilla, m.dia, ...COLS.map((c) => numeroCsv(m[c] ?? NaN))].join(';')); });

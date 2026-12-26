@@ -14,10 +14,12 @@
 //      además tiene que querer, con la probabilidad que le dé su propio nivel; con
 //      «cualquiera» (por defecto) no se le pregunta.
 //   3. Coste: `costeSexo`, que paga quien se reproduce, además del de criar. Si no le
-//      llega, no cría en ese ciclo. La pareja no pone energía: solo genes.
+//      llega, no cría en ese ciclo (se mira antes de preguntar a la pareja si quiere).
+//      La pareja no pone energía: solo genes.
 //   4. Recombinación: dos cortes al azar en el cromosoma. La cría lleva de la pareja
 //      el arco que hay entre los dos y del progenitor, el resto. Después, las
-//      mutaciones de siempre.
+//      mutaciones de siempre. Con `mezclaSexo` = «entero» (un control) no se mezcla nada: la
+//      cría lleva entero el cromosoma de uno de los dos, a cara o cruz.
 //
 // Enganches: `elegirPareja` en ciclo.js, justo antes del nacimiento, y `cruzar` en
 // `nacerConCromosoma` (cromosoma.js), después de copiar el cromosoma del progenitor.
@@ -149,8 +151,10 @@ export function elegirPareja(mundo, i, f, c, libre, est) {
     }
   }
   if (mundo.letras[elegido] !== mundo.letras[i]) return 0; // sin las mismas letras no hay cortes que casen
-  if (probSexo !== null && p.parejaSexo === 'dispuesta' && !sale(probSexo[elegido], est)) return 0;
+  // Primero la energía y después la pareja: si fuera al revés, quien no puede pagar reintentaría
+  // hasta dar con un vecino que no quiere, y criaría gratis sin sexo.
   if (libre < p.costeSexo) return -1;
+  if (probSexo !== null && p.parejaSexo === 'dispuesta' && !sale(probSexo[elegido], est)) return 0;
   mundo.pareja = elegido;
   return p.costeSexo;
 }
@@ -178,6 +182,20 @@ export function recombinar(letras, aqui, alla, n, est) {
 }
 
 /**
+ * El control sin mezcla: a cara o cruz, el cromosoma que empieza en `aqui` se queda como está
+ * o pasa a ser el que empieza en `alla`, entero. Cada progenitor pone, de media, lo mismo que
+ * con `recombinar`, pero no sale ninguna combinación nueva. Devuelve cuántas letras cambian.
+ */
+export function copiarEntero(letras, aqui, alla, n, est) {
+  if (entero32(est) >= DOS32 / 2) return 0;
+  let cambios = 0;
+  for (let k = 0; k < n; k++) {
+    if (letras[aqui + k] !== letras[alla + k]) { letras[aqui + k] = letras[alla + k]; cambios++; }
+  }
+  return cambios;
+}
+
+/**
  * Si hay pareja elegida, cruza con ella el cromosoma de la cría `j` del organismo `i`,
  * que ya es copia del de `i`. Devuelve cuántas letras han cambiado.
  */
@@ -186,7 +204,9 @@ export function cruzar(mundo, i, j, est) {
   if (k < 0) return 0;
   mundo.pareja = -1;
   const L = mundo.largoCromosoma;
-  const cambios = recombinar(mundo.cromosoma, j * L, k * L, mundo.letras[i], est);
+  const n = mundo.letras[i];
+  const cambios = mundo.p.mezclaSexo === 'entero'
+    ? copiarEntero(mundo.cromosoma, j * L, k * L, n, est) : recombinar(mundo.cromosoma, j * L, k * L, n, est);
   mundo.cont.nacimientosSexuales++;
   mundo.cont.gastoSexo += mundo.p.costeSexo;
   if (mundo.alCruzar !== null) mundo.alCruzar(i, k, j); // para las herramientas: antes de mutar

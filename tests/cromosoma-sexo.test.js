@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { crearAzar } from '../js/motor/azar.js';
-import { recombinar } from '../js/motor/sexo.js';
+import { recombinar, copiarEntero } from '../js/motor/sexo.js';
 import { cambiosDeAmbiente } from '../js/motor/ambiente.js';
 import { activas, nivelesDe, cromosomaDe, tablaDeCodigo, textoDeLetras } from '../js/motor/cromosoma.js';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
@@ -130,6 +130,35 @@ test('coste del sexo: si no le llega, no cría en ese ciclo ni gasta nada', () =
   assert.equal(m.cont.nacimientosSexuales, 0);
 });
 
+test('coste del sexo: quien no puede pagarlo tampoco cría gratis con un vecino que no quiere', () => {
+  const m = mudo({ sexo: 'gen', parejaSexo: 'dispuesta', costeSexo: 100 });
+  colocar(m, 4, 5, fertil(conGen(m)), 150);
+  colocar(m, 4, 6, esteril('0'.repeat(L)), 80); // sin el gen: nunca acepta
+  avanzar(m, 200);
+  assert.equal(m.N, 2);
+  const rico = mudo({ sexo: 'gen', parejaSexo: 'dispuesta', costeSexo: 100 });
+  colocar(rico, 4, 5, fertil(conGen(rico)), 165); // le llega: el vecino no quiere y la cría es asexual y gratis
+  colocar(rico, 4, 6, esteril('0'.repeat(L)), 80);
+  avanzar(rico, 60);
+  assert.equal(rico.N, 3);
+  assert.equal(rico.energia[0], 165 - 60);
+  assert.equal(rico.cont.nacimientosSexuales, 0);
+});
+
+test('mezcla entera (control): la cría es igual a uno de los dos, la mitad de las veces a cada uno', () => {
+  const est = crearAzar(9);
+  let dePareja = 0;
+  for (let v = 0; v < 4000; v++) {
+    const letras = Uint8Array.from([...UNOS, ...DOSES], Number);
+    const cambios = copiarEntero(letras, 0, L, L, est);
+    const cria = textoDeLetras(letras, 0, L);
+    assert.ok(cria === UNOS || cria === DOSES);
+    assert.equal(cambios, cria === DOSES ? L : 0);
+    if (cria === DOSES) dePareja++;
+  }
+  assert.ok(Math.abs(dePareja / 4000 - 0.5) < 0.03);
+});
+
 test('longitudes distintas: no se recombina, la cría es asexual y no paga', () => {
   const m = mudo({ costeSexo: 7, mutacionLongitud: 1e-9, longitudMaxima: 60 });
   colocar(m, 4, 5, fertil(UNOS), 150);
@@ -214,7 +243,7 @@ test('con sexo = no, los demás parámetros del sexo no cambian nada', () => {
 
 test('mundos enteros con sexo: invariantes, y guardar y cargar sigue igual', () => {
   for (const extra of [
-    { sexo: 'siempre' }, { sexo: 'siempre', costeSexo: 25, radioPareja: 2 }, { sexo: 'gen' },
+    { sexo: 'siempre' }, { sexo: 'siempre', mezclaSexo: 'entero' }, { sexo: 'siempre', costeSexo: 25, radioPareja: 2 }, { sexo: 'gen' },
     { sexo: 'gen', parejaSexo: 'dispuesta', aniosAmbiente: 0.1, letrasAmbiente: 2 }, { aniosAmbiente: 0.1 },
   ]) {
     const m = correr(extra);
