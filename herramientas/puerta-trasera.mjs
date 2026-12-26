@@ -5,10 +5,12 @@
 //   caza         sin tocar nada
 //   tapiada      igual, pero se mata a quien abre viniendo de la caza (cada 10 días, en cuanto se le ve):
 //                cazadores y presión siguen; la puerta trasera, no
-//   sinataque    frecuenciaAtaque = 0: nadie ataca a nadie
+//   sinataque    frecuenciaAtaque = 0: nadie ataca a nadie (solo en las semillas hasta --sinAtaqueHasta)
+// Hasta que alguien abre viniendo de la caza, `tapiada` es `caza` número a número: no se repite, se copia y sigue desde ahí.
 //
 //   node herramientas/puerta-trasera.mjs --parametros archivo.json --semillas 101,102 --salida carpeta
-//        [--estados carpeta] [--hilos 6] [--anioMax 12] [--horizonte 10] [--minutosSemillas 0] [clave=valor ...]
+//        [--estados carpeta] [--hilos 6] [--anioMax 12] [--horizonte 10] [--minutosSemillas 0]
+//        [--sinAtaqueHasta 1e9] [clave=valor ...]
 //
 // --minutosSemillas M: pasados M minutos no empieza semillas nuevas (0: sin límite); acaba los brazos pendientes.
 // Es reanudable: lo que ya está en la carpeta de salida (sNNN-raiz.json, sNNN-BRAZO.json) no se repite.
@@ -82,50 +84,80 @@ function raiz({ parametros, semilla, anioMax, estados }) {
   return r;
 }
 
+const leerEstado = (archivo) => { const b = readFileSync(archivo); return desempaquetar(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)); };
+/** Mata a esos organismos: caen en el ciclo siguiente, sin dar de comer a nadie. */
+const matar = (mundo, lista) => { for (const i of lista) { mundo.energia[i] = 0; mundo.gastoFijo[i] = 1e6; } return lista.length; };
+
 function brazo({ semilla, nombre, horizonte, estados }) {
-  const b = readFileSync(join(estados, `s${semilla}.eco`));
-  const e = desempaquetar(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+  const primera = join(estados, `s${semilla}-primera.eco`); // el brazo `caza` justo cuando alguien abre por primera vez viniendo de la caza
+  const sigue = nombre === 'tapiada';
+  const e = leerEstado(sigue ? primera : join(estados, `s${semilla}.eco`));
   const mundo = mundoDeEstado(e.mundo), p = mundo.p;
   if (nombre === 'sinataque') p.frecuenciaAtaque = 0; // se lee en cada tramo: no hay nada que recalcular
   mundo.rastroLargo = 1;
   mundo.rastro = new Int32Array(mundo.capacidad).fill(-1);
   for (let i = 0; i < mundo.N; i++) mundo.rastro[i] = i;
-  const seg = crearSeguidor(p, e.seg), antes = { ...mundo.cont }, serie = [];
-  const fin = e.dia + horizonte * p.diasPorAnio;
-  const logro = {}; // día en que las escapadas llegan al 5 %: en total y por cada camino
-  let mejor = { total: 0, reales: null, dia: null }, matados = 0, para = Infinity, n = 0;
-  const abiertas = { max: 0, reparto: null };
-  for (let dia = e.dia + MUESTRA; dia <= fin && dia <= para && mundo.N > 0; dia += MUESTRA) {
+  const seg = crearSeguidor(p, e.seg), fin = e.dia + horizonte * p.diasPorAnio;
+  // La cuenta del brazo. logro: día en que las escapadas llegan al 5 %, en total y por cada camino.
+  const q = sigue ? e.cuenta : { antes: { ...mundo.cont }, serie: [], logro: {}, mejor: { total: 0, reales: null, dia: null }, abiertas: { max: 0, reparto: null }, matados: 0, para: null, n: 0, dia: e.dia };
+  if (sigue) q.matados += matar(mundo, e.nuevas);
+  let guardada = false;
+  for (let dia = q.dia + MUESTRA; dia <= fin && (q.para === null || dia <= q.para) && mundo.N > 0; dia += MUESTRA) {
     const c = paso(mundo, seg, dia);
-    if (nombre === 'tapiada') for (const i of c.nuevas) { mundo.energia[i] = 0; mundo.gastoFijo[i] = 1e6; matados++; } // muere en el ciclo siguiente sin dar de comer a nadie
+    q.dia = dia;
     const total = suma(c.reales) / c.N, ab = suma(c.abiertas) / c.N;
-    if (total > mejor.total) mejor = { total: r4(total), reales: CAMINOS.map((k) => r4(c.reales[k] / c.N)), dia };
-    if (ab > abiertas.max) { abiertas.max = r4(ab); abiertas.reparto = CAMINOS.map((k) => r4(c.abiertas[k] / c.N)); }
-    if (total >= EXITO && logro.total === undefined) { logro.total = dia; para = dia + ANIOS_TRAS_EXITO * p.diasPorAnio; }
-    for (const k of CAMINOS) if (c.reales[k] / c.N >= EXITO) logro[k] ??= dia;
-    if (++n % CADA === 0) serie.push(fila(dia, c, mundo, antes, matados));
+    if (total > q.mejor.total) q.mejor = { total: r4(total), reales: CAMINOS.map((k) => r4(c.reales[k] / c.N)), dia };
+    if (ab > q.abiertas.max) q.abiertas = { max: r4(ab), reparto: CAMINOS.map((k) => r4(c.abiertas[k] / c.N)) };
+    if (total >= EXITO && q.logro.total === undefined) { q.logro.total = dia; q.para = dia + ANIOS_TRAS_EXITO * p.diasPorAnio; }
+    for (const k of CAMINOS) if (c.reales[k] / c.N >= EXITO) q.logro[k] ??= dia;
+    if (++q.n % CADA === 0) q.serie.push(fila(dia, c, mundo, q.antes, q.matados));
+    if (c.nuevas.length) {
+      if (nombre === 'tapiada') q.matados += matar(mundo, c.nuevas);
+      else if (nombre === 'caza' && !guardada) {
+        writeFileSync(primera, Buffer.from(empaquetar({ mundo: estadoDeMundo(mundo), seg: seg.guardar(), dia: e.dia, cuenta: q, nuevas: Int32Array.from(c.nuevas) })));
+        guardada = true;
+      }
+    }
   }
   const anios = (d) => (d === undefined || d === null ? null : +((d - e.dia) / p.diasPorAnio).toFixed(2));
-  return { semilla, brazo: nombre, anioBifurca: e.dia / p.diasPorAnio, escapa: logro.total !== undefined, aniosHastaEscape: anios(logro.total), logroPorCamino: Object.fromEntries(CAMINOS.map((k) => [k, anios(logro[k])])),
-    mejor: { ...mejor, dia: undefined, anios: anios(mejor.dia) }, abiertas, matados, N: mundo.N, ...eventos(seg), serie };
+  return { semilla, brazo: nombre, anioBifurca: e.dia / p.diasPorAnio, escapa: q.logro.total !== undefined, aniosHastaEscape: anios(q.logro.total), logroPorCamino: Object.fromEntries(CAMINOS.map((k) => [k, anios(q.logro[k])])),
+    mejor: { total: q.mejor.total, reales: q.mejor.reales, anios: anios(q.mejor.dia) }, abiertas: q.abiertas, matados: q.matados, N: mundo.N, hayPrimera: guardada, ...eventos(seg), serie: q.serie };
 }
 
 if (!isMainThread) {
   parentPort.on('message', (tarea) => { parentPort.postMessage({ tarea, r: (tarea.nombre ? brazo : raiz)({ ...workerData, ...tarea }) }); });
 } else if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera.mjs')) {
-  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), { semillas: [101], salida: null, estados: '/tmp/eco-cola/exp8pt', hilos: 6, anioMax: 12, horizonte: 10, minutosSemillas: 0 });
+  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), { semillas: [101], salida: null, estados: '/tmp/eco-cola/exp8pt', hilos: 6, anioMax: 12, horizonte: 10, minutosSemillas: 0, sinAtaqueHasta: 1e9 });
   if (!o.salida) { console.error('Falta --salida carpeta'); process.exit(1); }
   mkdirSync(o.salida, { recursive: true }); mkdirSync(o.estados, { recursive: true });
   const t0 = Date.now(), min = () => ((Date.now() - t0) / 60000).toFixed(1);
   const ruta = (s, que) => join(o.salida, `s${s}-${que}.json`), estado = (s) => join(o.estados, `s${s}.eco`);
   const leer = (s, que) => JSON.parse(readFileSync(ruta(s, que), 'utf8'));
+  const primera = (s) => join(o.estados, `s${s}-primera.eco`);
   const brazos = [], semillas = [];
-  const faltan = (s) => BRAZOS.filter((b) => !existsSync(ruta(s, b)));
-  for (const s of o.semillas) {
-    if (!existsSync(ruta(s, 'raiz'))) semillas.push(s);
-    else if (leer(s, 'raiz').bifurca !== null && faltan(s).length) {
-      if (existsSync(estado(s))) for (const b of faltan(s)) brazos.push({ semilla: s, nombre: b }); else semillas.push(s); // sin el estado hay que rehacer la raíz
+  const hecho = (s, b) => existsSync(ruta(s, b));
+  const faltan = (s) => BRAZOS.filter((b) => !hecho(s, b) && (b !== 'sinataque' || s <= o.sinAtaqueHasta));
+  const guardar = (s, que, r) => { writeFileSync(`${ruta(s, que)}.tmp`, JSON.stringify(r)); renameSync(`${ruta(s, que)}.tmp`, ruta(s, que)); };
+  /** Pone en la lista lo que ya se puede hacer de una semilla bifurcada; `tapiada` espera a `caza`. */
+  const poner = (s, delante = false) => {
+    if (hecho(s, 'caza') && !hecho(s, 'tapiada')) {
+      const c = leer(s, 'caza');
+      if (!c.hayPrimera) guardar(s, 'tapiada', { ...c, brazo: 'tapiada', copiadaDeCaza: true });
     }
+    const lista = faltan(s).filter((b) => (b === 'tapiada' ? hecho(s, 'caza') : true)).map((b) => ({ semilla: s, nombre: b })).filter((t) => !pedidos.has(`${t.semilla}${t.nombre}`));
+    for (const t of lista) pedidos.add(`${t.semilla}${t.nombre}`);
+    if (delante) brazos.unshift(...lista); else brazos.push(...lista);
+    if (faltan(s).length === 0) { rmSync(estado(s), { force: true }); rmSync(primera(s), { force: true }); }
+  };
+  const pedidos = new Set();
+  for (const s of o.semillas) {
+    if (!hecho(s, 'raiz')) { semillas.push(s); continue; }
+    if (leer(s, 'raiz').bifurca === null || faltan(s).length === 0) continue;
+    const c = hecho(s, 'caza') ? leer(s, 'caza') : null;
+    const sirve = faltan(s).every((b) => (b === 'tapiada' && c ? !c.hayPrimera || existsSync(primera(s)) : existsSync(estado(s))));
+    if (sirve) { poner(s); continue; }
+    for (const b of BRAZOS) rmSync(ruta(s, b), { force: true }); // sin los estados hay que rehacerla desde la raíz
+    semillas.push(s);
   }
   const sinTiempo = () => o.minutosSemillas > 0 && Date.now() - t0 > o.minutosSemillas * 60000;
   const siguiente = () => brazos.shift() ?? (sinTiempo() ? undefined : semillas.length ? { semilla: semillas.shift() } : undefined);
@@ -139,14 +171,14 @@ if (!isMainThread) {
     const w = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, anioMax: o.anioMax, horizonte: o.horizonte, estados: o.estados } });
     w.on('error', (e) => { console.error(e); process.exit(1); });
     w.on('message', ({ tarea, r }) => {
-      const que = tarea.nombre ?? 'raiz', destino = ruta(tarea.semilla, que);
-      writeFileSync(`${destino}.tmp`, JSON.stringify(r)); renameSync(`${destino}.tmp`, destino);
+      const que = tarea.nombre ?? 'raiz';
+      guardar(tarea.semilla, que, r);
       if (que === 'raiz') {
         console.error(`${min()} min · s${tarea.semilla}: ${r.bifurca === null ? `sin bifurcar (topadas, máximo ${(100 * r.maxTopadas).toFixed(0)} %)` : `bifurca en el año ${r.anioBifurca.toFixed(1)}`}`);
-        if (r.bifurca !== null) for (const b of faltan(tarea.semilla)) brazos.push({ semilla: tarea.semilla, nombre: b });
+        if (r.bifurca !== null) poner(tarea.semilla);
       } else {
         console.error(`${min()} min · s${tarea.semilla} ${que}: ${r.escapa ? `escapa a los ${r.aniosHastaEscape} años` : 'no escapa'} · escapadas, máximo ${(100 * r.mejor.total).toFixed(1)} % (${CAMINOS.map((k, i) => `${k} ${(100 * (r.mejor.reales?.[i] ?? 0)).toFixed(1)}`).join(', ')})`);
-        if (faltan(tarea.semilla).length === 0) rmSync(estado(tarea.semilla), { force: true });
+        poner(tarea.semilla, true);
       }
       enMarcha--; libres.push(w); repartir();
     });

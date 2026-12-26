@@ -56,7 +56,7 @@ El tope de 7 y el margen de 1 se han elegido viendo los mundos del artículo. Lo
   [`parametros.json`](parametros.json) está completo, con los parámetros posteriores en su valor por defecto. Con la semilla 1, el motor de hoy
   da la misma población que el artículo, muestra a muestra, en los tres primeros años (lo comprobado).
 - **Semillas:** de la 1001 a la 1080, por orden. Ninguna se ha usado en el artículo ni en la ficha del 8. No se empiezan
-  semillas nuevas pasados 75 minutos; las empezadas se acaban. El corte es por reloj, no por lo que vaya saliendo.
+  semillas nuevas pasados 80 minutos; las empezadas se acaban. El corte es por reloj, no por lo que vaya saliendo.
 - **Raíz.** Cada semilla se simula tal cual hasta la primera muestra con 20 000 organismos o más en la que **la mitad de la
   población son plantas topadas**, con un máximo de 12 años. Si no llega, no sirve para la pregunta y se para (se cuenta).
   Si al llegar ya hay un 1 % de escapadas, se descarta (se cuenta).
@@ -66,7 +66,11 @@ El tope de 7 y el margen de 1 se han elegido viendo los mundos del artículo. Lo
 |---|---|---|
 | `caza` | Nada: es el mundo del artículo | Preguntas 1 y 2 |
 | `tapiada` | Cada 10 días se mata a quien acaba de abrir **viniendo de la caza** (o por el camino débil) | Pregunta 3 |
-| `sinataque` | `frecuenciaAtaque` = 0: los genes de ataque y defensa siguen ahí, pero nadie ataca | El control pedido |
+| `sinataque` | `frecuenciaAtaque` = 0: los genes de ataque y defensa siguen ahí, pero nadie ataca. Solo en las semillas 1001 a 1024 | El control pedido |
+
+`tapiada` es `caza`, número a número, hasta la primera vez que alguien abre viniendo de la caza. Por eso no se repite ese trozo: se
+continúa desde ahí, y si no pasa nunca se copia el resultado. El brazo sin ataque cuesta lo mismo que el de `caza` y no decide el
+veredicto (abajo se dice por qué), así que va solo en las primeras semillas y lo ahorrado se gasta en más mundos.
 
 **Por qué hacen falta los dos controles.** Apagar el ataque quita dos cosas a la vez: la puerta (no se puede vivir de la caza)
 y el **motivo** para salir (sin ataques, defenderse no sirve). Si sin ataque nadie escapa, no se sabe por cuál de las dos. El
@@ -83,7 +87,7 @@ general de mover genes, que a veces saca de uno.
 
 ## Criterios
 
-La unidad es el **mundo** (una semilla con los tres brazos acabados), no el organismo. Las pruebas son de signos, exactas, de una cola, al 5 %.
+La unidad es el **mundo** (una semilla con los brazos `caza` y `tapiada` acabados), no el organismo. Las pruebas son de signos, exactas, de una cola, al 5 %.
 
 - **C1, existe.** En más de 1 de cada 10 mundos topados del brazo `caza`, las escapadas **por la caza** llegan al 5 % de la población.
 - **C2, es el camino habitual.** De los mundos con escape logrado, los que lo logran con mayoría de escapadas por la caza son
@@ -93,7 +97,7 @@ La unidad es el **mundo** (una semilla con los tres brazos acabados), no el orga
 
 | Veredicto | Cuándo |
 |---|---|
-| **No concluyente** | Menos de 12 mundos con los tres brazos |
+| **No concluyente** | Menos de 12 mundos |
 | **No se confirma: anécdota** | No se cumple C1 |
 | **Se confirma, y es el camino habitual** | C1, C3 y C2 |
 | **Se confirma, pero no como camino único ni claramente mayoritario** | C1 y C3, sin C2 |
@@ -116,6 +120,12 @@ vida de planta topada o de cazadora, y qué pasa en los mundos que no escapan.
 4. En `tapiada` escapan bastantes menos. C3 se cumple, con dudas.
 5. En `sinataque` casi nadie logra el escape (menos del 10 %), pero hay aperturas por azar.
 6. Por la caza nacen muchas más aperturas por año de vida que por el camino directo.
+
+## Pilotos (con semillas del artículo, que no cuentan)
+
+- `tapiada` hace lo que dice: desde el año 8,3 del mundo de las 02:23, semilla 1, en 1,2 años las escapadas por la caza llegan al
+  1,8 % en `caza` y se quedan en el 0,1 % en `tapiada` (las nacidas desde la última muestra), con parecidos cazadores.
+- Un año con el tablero lleno tarda unos 45 s en un hilo. Con 6 hilos y 120 minutos se esperan entre 15 y 25 mundos topados.
 
 ## Límites conocidos de antemano
 

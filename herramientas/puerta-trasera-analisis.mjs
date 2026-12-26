@@ -32,12 +32,12 @@ export function caminoDelMundo(b) {
   return k < 0 ? 'mixto' : CAMINOS[k];
 }
 
-/** El veredicto, con las reglas de la ficha. `mundos`: [{ caza, tapiada, sinataque }] con los tres brazos acabados. */
+/** El veredicto, con las reglas de la ficha. `mundos`: [{ caza, tapiada, sinataque }]; el tercero puede faltar (no decide). */
 export function veredicto(mundos) {
   const n = mundos.length, c = (f) => mundos.filter(f).length;
   const porCaza = c((m) => m.caza.logroPorCamino.caza !== null);
   const escapan = mundos.filter((m) => m.caza.escapa), via = escapan.filter((m) => caminoDelMundo(m.caza) === 'caza').length;
-  const par = (b) => { const si = c((m) => m.caza.escapa && !m[b].escapa), no = c((m) => !m.caza.escapa && m[b].escapa); return { si, no, p: colaBinomial(si, si + no), diferencia: (si - no) / n }; };
+  const par = (b) => { const w = mundos.filter((m) => m[b]), si = w.filter((m) => m.caza.escapa && !m[b].escapa).length, no = w.filter((m) => !m.caza.escapa && m[b].escapa).length; return { n: w.length, si, no, p: colaBinomial(si, si + no), diferencia: (si - no) / w.length }; };
   const tapiada = par('tapiada'), sinataque = par('sinataque');
   const c1 = porCaza / n > ANECDOTA, c2 = escapan.length > 0 && colaBinomial(via, escapan.length) <= ALFA, c3 = tapiada.p <= ALFA, c4 = sinataque.p <= ALFA;
   let v;
@@ -60,26 +60,26 @@ if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera-analisis.mjs') 
   const semillas = Object.keys(R).map(Number).sort((a, b) => a - b);
   const con = semillas.filter((s) => R[s].raiz?.bifurca != null);
   const previas = con.filter((s) => R[s].raiz.realesAntes >= PREVIAS_MAX);
-  const enteros = con.filter((s) => !previas.includes(s) && ['caza', 'tapiada', 'sinataque'].every((b) => R[s][b]));
+  const enteros = con.filter((s) => !previas.includes(s) && ['caza', 'tapiada'].every((b) => R[s][b]));
   const mundos = enteros.map((s) => R[s]), L = [];
-  L.push(`Semillas simuladas: ${semillas.length} (${semillas[0]} a ${semillas.at(-1)}). Llegan a tener la mitad de la población topada: ${con.length}. Descartadas por tener ya escapadas al bifurcar: ${previas.length}${previas.length ? ` (${previas.join(', ')})` : ''}. Con los tres brazos acabados: ${enteros.length}.`, '');
+  L.push(`Semillas simuladas: ${semillas.length} (${semillas[0]} a ${semillas.at(-1)}). Llegan a tener la mitad de la población topada: ${con.length}. Descartadas por tener ya escapadas al bifurcar: ${previas.length}${previas.length ? ` (${previas.join(', ')})` : ''}. Con los brazos «caza» y «tapiada» acabados: ${enteros.length}; de ellos, con el brazo sin ataque, ${enteros.filter((s) => R[s].sinataque).length}.`, '');
   const v = veredicto(mundos);
   L.push(`VEREDICTO: ${v.veredicto}`, '');
   const ic = (k, n) => `${k} de ${n} (${pct(k / n)}; IC 95 %: ${wilson(k, n).map((x) => pct(x)).join(' a ')})`;
   L.push(`C1. Mundos en que las escapadas por la caza llegan al 5 %: ${ic(v.porCaza, v.n)} → ${v.c1 ? 'no es una anécdota' : 'anécdota'}`);
   L.push(`C2. De los mundos que escapan, por la caza: ${ic(v.via, v.escapan)}; p = ${num(v.pVia)} → ${v.c2 ? 'cumplido' : 'no cumplido'}`);
-  for (const [c, b, t] of [['C3', 'tapiada', 'puerta tapiada'], ['C4', 'sinataque', 'sin ataque']]) L.push(`${c}. Escapan con caza y no con ${t}: ${v[b].si}; al revés: ${v[b].no}; p = ${num(v[b].p)} → ${v[c.toLowerCase()] ? 'cumplido' : 'no cumplido'}`);
+  for (const [c, b, t] of [['C3', 'tapiada', 'puerta tapiada'], ['C4', 'sinataque', 'sin ataque']]) L.push(`${c}. En ${v[b].n} mundos, escapan con caza y no con ${t}: ${v[b].si}; al revés: ${v[b].no}; p = ${num(v[b].p)} → ${v[c.toLowerCase()] ? 'cumplido' : 'no cumplido'}`);
   L.push('', 'Brazo      | escapan | por caza / débil / sin defensa / directo / mixto | años hasta el escape, mediana | abiertas (5 % o más) | defensa media al final | comidos, parte de las muertes | muertos por tapiar, mediana');
   for (const b of ['caza', 'tapiada', 'sinataque']) {
-    const w = mundos.map((m) => m[b]), cu = (k) => w.filter((x) => caminoDelMundo(x) === k).length;
+    const w = mundos.map((m) => m[b]).filter(Boolean), cu = (k) => w.filter((x) => caminoDelMundo(x) === k).length;
     const comidos = (x) => x.serie.reduce((s, f) => s + f.comidos, 0) / x.serie.reduce((s, f) => s + f.muertes, 0);
     L.push(`${b.padEnd(10)} | ${w.filter((x) => x.escapa).length} de ${w.length} | ${[...CAMINOS, 'mixto'].map(cu).join(' / ')} | ${num(mediana(w.map((x) => x.aniosHastaEscape ?? NaN)), 1)} | ${w.filter((x) => x.abiertas.max >= 0.05).length} | ${num(mediana(w.map((x) => x.serie.at(-1)?.defensa)), 1)} | ${pct(mediana(w.map(comidos)), 1)} | ${mediana(w.map((x) => x.matados))}`);
   }
   // Tasas de aparición y de éxito, por camino.
   L.push('', 'Aperturas independientes por camino, sumando mundos: nacen / llegan al 0,1 % / 1 % / 5 % de la población (escapadas)');
   for (const b of ['caza', 'tapiada', 'sinataque']) {
-    const s = CAMINOS.map((k) => [0, 1, 2, 3].map((j) => mundos.reduce((x, m) => x + m[b].aperturas.reales[k][j], 0)));
-    const ex = ['topadas', 'cazadoras'].map((k) => mundos.reduce((x, m) => x + m[b].expuesto[k], 0) * 10 / 356);
+    const s = CAMINOS.map((k) => [0, 1, 2, 3].map((j) => mundos.reduce((x, m) => x + (m[b]?.aperturas.reales[k][j] ?? 0), 0)));
+    const ex = ['topadas', 'cazadoras'].map((k) => mundos.reduce((x, m) => x + (m[b]?.expuesto[k] ?? 0), 0) * 10 / 356);
     L.push(`${b.padEnd(10)} | ${CAMINOS.map((k, i) => `${k} ${s[i].join('/')}`).join(' · ')} | por millón de años de planta topada, ${num(1e6 * (s[2][0] + s[3][0]) / ex[0], 1)} sin dejar de ser planta; por millón de años de cazadora de linaje topado, ${num(1e6 * s[0][0] / ex[1], 1)} por la caza`);
   }
   // Control: cambios de sitio de los genes en linajes sin tope, en las raíces de todas las semillas.
@@ -90,8 +90,8 @@ if (process.argv[1] && import.meta.url.endsWith('/puerta-trasera-analisis.mjs') 
   const filas = [];
   for (const s of enteros) {
     const celda = (b) => { const x = R[s][b], f = x.serie.at(-1); return x.escapa ? `${pct(x.mejor.total)} (${caminoDelMundo(x)}; ${num(x.aniosHastaEscape, 1)})` : `no (${pct(x.mejor.total, 1)}) topadas ${pct(f.topadas)}, libres ${pct(f.libres)}, sin defensa ${pct(f.sinDefensa)}`; };
-    L.push(`s${s} | ${num(R[s].raiz.anioBifurca, 1)} | ${['caza', 'tapiada', 'sinataque'].map((b) => `${b}: ${celda(b)}`).join(' | ')}`);
-    for (const b of ['caza', 'tapiada', 'sinataque']) { const x = R[s][b]; filas.push([s, b, numeroCsv(x.anioBifurca), x.escapa ? 1 : 0, caminoDelMundo(x) ?? '', numeroCsv(x.aniosHastaEscape ?? NaN), numeroCsv(x.mejor.total), ...CAMINOS.map((k, i) => numeroCsv(x.mejor.reales?.[i] ?? 0)), numeroCsv(x.abiertas.max), x.matados].join(';')); }
+    L.push(`s${s} | ${num(R[s].raiz.anioBifurca, 1)} | ${['caza', 'tapiada', 'sinataque'].filter((b) => R[s][b]).map((b) => `${b}: ${celda(b)}`).join(' | ')}`);
+    for (const b of ['caza', 'tapiada', 'sinataque'].filter((y) => R[s][y])) { const x = R[s][b]; filas.push([s, b, numeroCsv(x.anioBifurca), x.escapa ? 1 : 0, caminoDelMundo(x) ?? '', numeroCsv(x.aniosHastaEscape ?? NaN), numeroCsv(x.mejor.total), ...CAMINOS.map((k, i) => numeroCsv(x.mejor.reales?.[i] ?? 0)), numeroCsv(x.abiertas.max), x.matados].join(';')); }
   }
   console.log(L.join('\n'));
   if (o.csv) writeFileSync(o.csv, `semilla;brazo;anio_bifurca;escapa;camino;anios_hasta_escape;max_escapadas;${CAMINOS.map((k) => `max_${k}`).join(';')};max_abiertas;matados\n${filas.join('\n')}\n`);
