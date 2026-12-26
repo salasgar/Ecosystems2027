@@ -9,6 +9,7 @@ import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 import { derivarRutas } from './rutas.js';
+import { CAMPOS_LUZ, derivarLuz } from './luz.js';
 
 const TIPOS = {
   Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
@@ -45,6 +46,11 @@ export function estadoDeMundo(mundo) {
     e.sustancias = mundo.sustancias.slice(0, mundo.N * mundo.intermedias);
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
+  }
+  if (mundo.luz !== null) {
+    // Luz por zonas (experimento 27): los genes, sus testigos y el número del sorteo.
+    e.luz = {};
+    for (const c of CAMPOS_LUZ) e.luz[c] = mundo[c].slice(0, mundo.N);
   }
   return e;
 }
@@ -84,6 +90,10 @@ export function mundoDeEstado(e) {
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
     for (let i = 0; i < mundo.N; i++) derivarRutas(mundo, i);
+  }
+  if (mundo.luz !== null && e.luz) {
+    for (const c of CAMPOS_LUZ) mundo[c].set(e.luz[c]);
+    for (let i = 0; i < mundo.N; i++) derivarLuz(mundo, i);
   }
   return mundo;
 }

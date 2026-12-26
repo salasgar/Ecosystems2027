@@ -7,6 +7,7 @@ import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararRutas, ponerRutas, derivarRutas, rutasDeClon, cuantasRutas, mascaraDe } from './rutas.js';
+import { prepararLuz, ponerLuz, derivarLuz, fallosDeLuz } from './luz.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -142,6 +143,11 @@ export function contabilidadVacia() {
     // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
     gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
     quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
+    // Experimento 27 (luz por zonas). Las tres primeras, antes de mirar si cabe en la reserva.
+    luzLlega: 0,           // luz que ha llegado a las zonas, haya o no quien la tome
+    luzCapturada: 0,       // la que se ha quitado a los de detrás (sin el exceso, si vuelve a la zona)
+    luzAprovechada: 0,     // la que le ha servido a quien la capturó
+    gastoLuz: 0,           // la parte del gasto fijo debida a los genes de la captura y de la altura
   };
 }
 
@@ -219,6 +225,15 @@ export function crearMundo(parametros, semilla = 1) {
     intermedias: 0,
     bitsRutas: 0,
     mascaraRutas: 0,
+    // Luz por zonas (experimento 27; ver luz.js). Sin ellas, null.
+    luz: null,
+    captura: null,
+    altura: null,
+    testigoCaptura: null,
+    testigoAltura: null,
+    sorteoLuz: null,
+    gastoLuz: null,
+    luzDe: null,
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
@@ -231,6 +246,7 @@ export function crearMundo(parametros, semilla = 1) {
     prepararRutas(mundo);
     mundo.arranque.nacimientosAlReponer = 0; // como con cromosoma
   }
+  if (p.zonasLuz === 'si') prepararLuz(mundo);
   return mundo;
 }
 
@@ -264,6 +280,7 @@ export function derivar(mundo, i) {
     derivarRutas(mundo, i);
     mundo.gastoFijo[i] += mundo.costeRutas[i];
   }
+  if (mundo.luz !== null) derivarLuz(mundo, i);
 }
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
@@ -379,6 +396,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
   // Con rutas metabólicas, lo mismo con su genoma: el de `genes.rutas` o uno al azar.
   if (mundo.rutasDe !== null) ponerRutas(mundo, i, genes.rutas, genes.fundador);
+  if (mundo.luz !== null) ponerLuz(mundo, i, genes);
   derivar(mundo, i);
   return i;
 }
@@ -486,6 +504,12 @@ export function genesAlAzar(mundo) {
     genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
   }
   sortearTestigos(mundo, genes, false);
+  if (p.zonasLuz === 'si') {
+    genes.captura = entre(p.capturaInicialMin, p.capturaInicialMax);
+    genes.testigoCaptura = entre(p.capturaInicialMin, p.capturaInicialMax);
+    genes.altura = entre(p.alturaInicialMin, p.alturaInicialMax);
+    genes.testigoAltura = entre(p.alturaInicialMin, p.alturaInicialMax);
+  }
   return genes;
 }
 
@@ -571,6 +595,7 @@ function clonarVivos(mundo, cuantos, vivos) {
       ...parentescoDeClon(mundo, o),
     };
     if (mundo.rutasDe !== null) genes.rutas = rutasDeClon(mundo, o);
+    if (mundo.luz !== null) for (const c of ['captura', 'altura', 'testigoCaptura', 'testigoAltura']) genes[c] = mundo[c][o];
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;
     mundo.cont.energiaRepuestos += mundo.energia[i];
@@ -867,6 +892,7 @@ export function comprobarInvariantes(mundo) {
     }
     if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
+  if (mundo.luz !== null) fallos.push(...fallosDeLuz(mundo));
   return fallos;
 }
 
@@ -1000,5 +1026,6 @@ export function organismoEn(mundo, celda, capa = 'animales') {
       rutas: mundo.rutasDe[i], fundador: mundo.fundador[i], costeRutas: mundo.costeRutas[i],
       sustancias: Array.from(mundo.sustancias.subarray(i * mundo.intermedias, (i + 1) * mundo.intermedias)),
     } : {}),
+    ...(mundo.luz !== null ? { captura: mundo.captura[i], altura: mundo.altura[i], testigoCaptura: mundo.testigoCaptura[i], testigoAltura: mundo.testigoAltura[i], luzDe: mundo.luzDe[i] } : {}),
   };
 }

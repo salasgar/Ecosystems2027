@@ -14,6 +14,7 @@ export const GRUPOS = [
   { clave: 'movimiento', nombre: 'Desplazamiento' },
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
+  { clave: 'luz', nombre: 'Competencia por la luz (experimento 27)' },
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
@@ -97,6 +98,37 @@ export const DEFINICIONES = [
   // --- Mortalidad
   { clave: 'mortalidad', grupo: 'mortalidad', nombre: 'Muerte al azar por vecino (μ)', defecto: 3.5e-6, min: 0, max: 0.1, cambio: 'mortalidad',
     ayuda: 'Probabilidad de morir en cada ciclo = μ · número de casillas ocupadas de las 8 de alrededor. Aislado, no muere por azar.' },
+
+  // --- Competencia por la luz (experimento 27). Con «No», nada de este grupo interviene.
+  { clave: 'zonasLuz', grupo: 'luz', nombre: 'La luz se reparte por zonas', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: cada casilla recibe la suya'], ['si', 'Sí: los de la misma zona se la quitan unos a otros']],
+    ayuda: 'El tablero se parte en zonas cuadradas. A cada zona llega la luz de todas sus casillas, y los que viven en ella la toman por orden: cada uno captura una fracción de la que han dejado los anteriores. Esa fracción (la captura) y la altura son dos genes. No funciona con las rutas metabólicas; en la cadena trófica solo cuenta para las plantas.' },
+  { clave: 'ladoZona', grupo: 'luz', nombre: 'Lado de la zona (casillas)', defecto: 4, min: 1, max: 64, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 4, zonas de 4 × 4 = 16 casillas. Con 1, cada organismo está solo en su zona y no compite con nadie por la luz. Si el lado no divide al del tablero, las últimas zonas son más pequeñas.' },
+  { clave: 'ordenLuz', grupo: 'luz', nombre: 'Quién toma la luz primero', defecto: 'altura', cambio: 'nada',
+    opciones: [['altura', 'El más alto'], ['edad', 'El más viejo'], ['sorteo', 'Lo decide un sorteo al nacer, para toda la vida']],
+    ayuda: 'Solo la altura se hereda. Con los otros dos órdenes el gen de la altura no hace nada (pero sigue costando lo que diga su coste).' },
+  { clave: 'suerteAltura', grupo: 'luz', nombre: 'Suerte en el orden (unidades de altura)', defecto: 0, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Solo si va primero el más alto. Con 0, el más alto va siempre delante. Con otro valor, a la altura de cada uno se le suma esta cantidad multiplicada por un número entre 0 y 1 que se saca al nacer y dura toda la vida, como si unos nacieran en mejor sitio que otros: cuanto mayor, menos vale ganar altura.' },
+  { clave: 'aprovechamientoLuz', grupo: 'luz', nombre: 'Luz que se aprovecha como mucho por ciclo', defecto: 4, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades de energía por ciclo y organismo. Lo que se captura de más no le sirve a quien lo captura.' },
+  { clave: 'excesoLuz', grupo: 'luz', nombre: 'Qué pasa con la luz capturada de más', defecto: 'pierde', cambio: 'nada',
+    opciones: [['pierde', 'Se pierde: es sombra para los de detrás'], ['vuelve', 'Vuelve a la zona, para los siguientes (control)']],
+    ayuda: 'Para saber si se captura de más por hacer sombra: si la captura es la misma cuando el exceso vuelve, quitarles la luz a los demás no tenía nada que ver.' },
+  { clave: 'costeAltura', grupo: 'luz', nombre: 'Coste de la altura por ciclo', defecto: 0.1, min: 0, max: 1000, cambio: 'derivados',
+    ayuda: 'Energía por ciclo y por unidad de altura.' },
+  { clave: 'costeCaptura', grupo: 'luz', nombre: 'Coste de la captura por ciclo', defecto: 0, min: 0, max: 1000, cambio: 'derivados',
+    ayuda: 'Energía por ciclo de quien captura toda la luz que le llega; con menos captura, en proporción.' },
+  { clave: 'capturaFija', grupo: 'luz', nombre: 'Captura igual para todos (0 = la del gen)', defecto: 0, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Con 0, cada uno captura lo que diga su gen. Con otro valor, todos capturan esa fracción y el gen no hace nada (pero sigue costando lo que diga su coste).' },
+  { clave: 'sigmaCaptura', grupo: 'luz', nombre: 'Mutación de la captura (σ)', defecto: 0.05, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro. Su testigo muta igual, no hace nada y es gratis.' },
+  { clave: 'sigmaAltura', grupo: 'luz', nombre: 'Mutación de la altura (σ)', defecto: 0.1, min: 0, max: 1000, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; si sale negativa, se le cambia el signo. Su testigo muta igual, no hace nada y es gratis.' },
+  { clave: 'capturaInicialMin', grupo: 'luz', nombre: 'Captura al empezar: mínimo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
+  { clave: 'capturaInicialMax', grupo: 'luz', nombre: 'Captura al empezar: máximo', defecto: 1, min: 0, max: 1, cambio: 'reiniciar' },
+  { clave: 'alturaInicialMin', grupo: 'luz', nombre: 'Altura al empezar: mínimo', defecto: 0, min: 0, max: 1e6, cambio: 'reiniciar' },
+  { clave: 'alturaInicialMax', grupo: 'luz', nombre: 'Altura al empezar: máximo', defecto: 0, min: 0, max: 1e6, cambio: 'reiniciar' },
 
   // --- Ataque, fotosíntesis y defensa (experimento 6). Con «No», nada de este grupo interviene.
   { clave: 'capacidades', grupo: 'capacidades', nombre: 'Reparto en ataque, fotosíntesis y defensa', defecto: 'no', cambio: 'reiniciar',
@@ -358,6 +390,13 @@ export function validar(entrada = {}) {
     p.tiposAtaque = 'uno';
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
+  }
+  // Luz por zonas (experimento 27): con rutas metabólicas la luz la reparte el metabolismo.
+  if (p.rutas === 'si') p.zonasLuz = 'no';
+  for (const gen of ['captura', 'altura']) {
+    const a = `${gen}InicialMin`;
+    const b = `${gen}InicialMax`;
+    if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
   }
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;

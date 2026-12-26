@@ -370,6 +370,23 @@ y quién las tomó, está en la
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
 
+## Competencia por la luz (experimento 27)
+
+Se enciende con `zonasLuz = si`; apagada (por defecto) no gasta azar ni cambia nada. Con rutas metabólicas se apaga; en la cadena trófica solo
+cuenta para las plantas. El código está en `js/motor/luz.js`.
+
+- El tablero se parte en zonas de `ladoZona` × `ladoZona` casillas. En cada ciclo, antes de los turnos, llega a cada zona la suma de la luz de todas
+  sus casillas, ocupadas o no, y se reparte por orden: cada uno captura su fracción (el gen `captura`, o `capturaFija` si es mayor que 0) de la que queda.
+- De lo capturado aprovecha como mucho `aprovechamientoLuz`. El exceso se pierde (`excesoLuz = pierde`) o queda para los siguientes (`vuelve`).
+- El orden (`ordenLuz`): de más a menos `altura + suerteAltura · s`; por edad, el más viejo primero; o por sorteo, de más a menos `s`. `s` es un número entre 0 y 1 que
+  se saca al nacer y no se hereda; también deshace los empates.
+- Los dos genes cuestan por ciclo `costeCaptura · captura + costeAltura · altura` (partida `gastoLuz`, dentro de `gastoFijo`).
+- La captura muta con una normal de desviación `sigmaCaptura` y rebota en 0 y en 1; la altura, con `sigmaAltura`, y rebota en 0. Cada una lleva un testigo gratis
+  que muta igual. Los rangos de la siembra son `capturaInicialMin/Max` y `alturaInicialMin/Max`.
+- Con capacidades, lo aprovechado se multiplica después por la fotosíntesis, como la luz de siempre.
+
+Contadores: `luzLlega`, `luzCapturada`, `luzAprovechada` y `gastoLuz`.
+
 ## Detalles de implementación que afectan a los resultados
 
 - **Sin coste no hay salto.** El salto solo se da si su coste es mayor que 0. Con

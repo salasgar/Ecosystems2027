@@ -9,6 +9,9 @@
 //      organismo transforman la luz que le toca (rutas.js, metabolizarTodos), y
 //      en el turno no recibe nada más. En 2 paga además por cada ruta que tiene
 //      (va dentro de su gasto fijo).
+//      Con zonas de luz (experimento 27), lo que recibe es lo que le ha tocado en el reparto de
+//      su zona, hecho también antes de los turnos (luz.js, repartirLuz). En 2 paga además por sus
+//      genes de captura y de altura.
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -38,6 +41,7 @@
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
+import { repartirLuz, anotarLuz, nacerConLuz, moverLuz } from './luz.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
@@ -118,6 +122,10 @@ export function avanzar(mundo, nCiclos) {
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
+  // Luz por zonas (experimento 27). Sin ellas, las dos valen `null`.
+  const luzDe = mundo.luz === null ? null : mundo.luzDe;
+  const { gastoLuz } = mundo;
+  let cGenesLuz = 0;
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -262,6 +270,8 @@ export function avanzar(mundo, nCiclos) {
     let nMuertos = 0;
     // Metabolismo de todos, antes de los turnos (no gasta azar).
     if (conRutas) metabolizarTodos(mundo, N0, gRutas);
+    // Reparto de la luz de cada zona, también antes de los turnos y sin azar.
+    if (luzDe !== null) repartirLuz(mundo, g);
 
     for (let q = 0; q < N0; q++) {
       if (celda[i] === -1) {
@@ -285,6 +295,8 @@ export function avanzar(mundo, nCiclos) {
       let gan = 0;
       if (nv !== PLANTA) {
         // Los animales no reciben luz.
+      } else if (luzDe !== null) {
+        gan = luzDe[i];
       } else if (luzUniforme) {
         gan = gMitad;
       } else if (porElevacion) {
@@ -333,6 +345,13 @@ export function avanzar(mundo, nCiclos) {
         E -= gr;
         cGastoFijo += gr;
         cGastoReserva += gr;
+      }
+      // Lo que cuestan los genes de la captura y de la altura.
+      if (luzDe !== null && nv === PLANTA) {
+        const gl = gastoLuz[i];
+        E -= gl;
+        cGastoFijo += gl;
+        cGenesLuz += gl;
       }
       // Tóxicos de la casilla: cuestan según lo que al organismo le falte de resistencia.
       if (campoToxico1 !== null) {
@@ -762,6 +781,7 @@ export function avanzar(mundo, nCiclos) {
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
                 if (conRutas) nacerConRutas(mundo, i, j, est);
+                if (luzDe !== null) nacerConLuz(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -863,6 +883,7 @@ export function avanzar(mundo, nCiclos) {
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conRutas) moverRutas(mundo, hueco, u);
+        if (luzDe !== null) moverLuz(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }
@@ -903,6 +924,10 @@ export function avanzar(mundo, nCiclos) {
   cont.ataques += cAtaques;
   cont.cazas += cCazas;
   cont.semillas += cSemillas;
+  if (luzDe !== null) {
+    cont.gastoLuz += cGenesLuz;
+    anotarLuz(mundo);
+  }
   if (conRutas) {
     // Lo que ha sumado el metabolismo. El coste de las rutas ha ido dentro del gasto
     // fijo de cada uno, y de ahí a `gastoCapacidad`: se pasa a su partida.
