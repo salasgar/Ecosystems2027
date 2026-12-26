@@ -23,8 +23,6 @@
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
 //      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad
-//      Con trueque (experimento 26) hacen falta además dos minerales, que se recogen y se
-//      cambian antes de los turnos (trueque.js, comerciarTodos).
 //
 // Con la cadena trófica y días de arranque, al empezar cada día del arranque se
 // reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
@@ -36,6 +34,9 @@
 // y en un sentido al azar. Para cualquier par, cada uno actúa antes que el otro
 // la mitad de las veces. Las crías se añaden al final y no actúan en el ciclo
 // en que nacen.
+//
+// Con trueque (experimento 26), para criar hacen falta además dos minerales, que se
+// recogen y se cambian antes de los turnos (trueque.js, comerciarTodos).
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
