@@ -33,6 +33,7 @@ const arb = arbol(s1, { alto: 520 });
 const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Callejones con puerta trasera</title>
+<meta name="author" content="Juan Luis Salas García">
 <meta name="claude:search" content="Artículo de divulgación sobre vida artificial, en español. Comprueba si en el simulador Ecosystems2027 hay callejones evolutivos: linajes de cazadores que siguen siendo cazadores y plantas con un tope de defensa por el orden de sus genes. Incluye un árbol genealógico, gráficas, tablas, límites y cómo repetirlo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -70,7 +71,7 @@ footer{padding:0 0 60px}
 <header><div class="ancho">
 <h1>Callejones con puerta trasera</h1>
 <p>En un mundo artificial, algunos linajes de cazadores cambian durante años sin dejar de cazar, y algunas plantas tienen un tope de defensa por el orden de sus genes. A veces, la salida pasa por dejar de ser planta durante un tiempo.</p>
-<p class="firma">Un análisis de 18 mundos simulados con Ecosystems2027 · 26 de diciembre de 2026 · Simulador e hipótesis: el autor de Ecosystems2027 · Análisis y redacción: Claude · Segunda versión, <a href="#cambios">corregida tras una revisión</a></p>
+<p class="firma">Un análisis de 18 mundos simulados con Ecosystems2027 · 26 de diciembre de 2026 · Simulador e hipótesis: Juan Luis Salas García · Análisis y redacción: Claude · Segunda versión, <a href="#cambios">corregida tras una revisión</a></p>
 <div class="clave"><span style="--c:var(--ori)">planta, con el gen de la fotosíntesis en su sitio original</span><span style="--c:var(--caz)">cazador</span><span style="--c:var(--nue)">planta, con el gen en un sitio nuevo</span></div>
 <div class="scroll arbol">${arb.svg('', 'Árbol genealógico de 90 organismos vivos al final de un mundo: las plantas originales dan cazadores, y de los cazadores salen plantas con el gen de la fotosíntesis en otro sitio')}</div>
 <p class="firma">Antepasados de 90 organismos elegidos al azar entre los vivos en el año 20 (archivo de las 02:57, semilla 1). Cada línea es un linaje; el tiempo va hacia la derecha.</p>
