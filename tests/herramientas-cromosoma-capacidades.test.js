@@ -127,3 +127,9 @@ test('resumen: las muertes del tramo en que se extingue la población también c
   const medidas = medidasDelResumen({ caps: [], tiposAtaque: 0, haySustancias: false, conArmas: false, zonas: [] });
   cerca(resumirMuestras(lista, 0, 1, 40, medidas).fraccionDepredacion, 0.5);
 });
+
+test('medir: quien ni cubre gastos ni ataca se cuenta aparte, y las cuatro clases suman 1', { todo: 'auditoría 1 (8.12): la clase que falta no se escribe' }, () => {
+  const m = medirMundo(mundoCon([PLANTA, PLANTA, MIXTO, CAZADOR, DEBIL, VACIO]));
+  cerca(m.nada, 2 / 6);
+  cerca(m.plantas + m.mixtos + m.cazadores + m.nada, 1);
+});
