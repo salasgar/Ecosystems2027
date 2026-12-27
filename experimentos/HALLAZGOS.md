@@ -237,6 +237,20 @@ años 50 a 100. *Nicho*: las zonas en las que un organismo ganaría energía sin
   con ataque, 13 se vacían después; de las 22 sin ataque, ninguna.
 - **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99.
 
+**Varios tipos de ataque, cada uno con su defensa** (hallazgos sin revisar por Juan Luis). De 1 a 4 tipos, con
+cromosomas de 150 y de 300 letras, mutación de 0,005 por letra, 100 años, 6 semillas; medias de los años 50
+a 100. *Arma*: un ataque que supera la defensa de al menos el 10 % de la población.
+
+- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con un tipo
+  al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Todos siguen viviendo de la luz.
+- **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con armas distintas
+  en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio pedía más de la mitad.
+- **8.28. Se llevan todas las defensas, pero flojas.** Con cuatro tipos, del 71 % al 84 % tienen el código de
+  las cuatro, pero su nivel medio baja de 11 a 5 y 6 sobre 14.
+- **8.29. No es solo por falta de sitio.** Con 300 letras cabe todo y las defensas también se aflojan.
+- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18: 1 de las 10
+  simulaciones con cuatro tipos que superan el arranque.
+
 ## Experimento 17: rutas metabólicas al azar
 
 Ficha: [17-rutas-metabolicas](17-rutas-metabolicas/EXPERIMENTO.md). Tablero de 64 × 32, cuatro tablas de rutas
@@ -270,15 +284,16 @@ simular.
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
 ecosistema. Sin revisar por Juan Luis.
 
-- **19.1. No aparece una longitud óptima en 40 años.** Con cinco capacidades, desde 20, 40 y 80 letras se llega a
-  38, 65 y 72. Dos de las tres series seguían creciendo.
+- **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
+  llega a 57, 71 y 84. La diferencia está sobre todo en las letras de más: la longitud de partida deja huella.
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** 43, 32 y 23 letras con
   gastos de 0, 0,01 y 0,02.
 - **19.3. Con cinco capacidades, el cromosoma se alarga aunque las letras cuesten.** Los organismos
   se quedan con tres genes y compensan el gasto con más fotosíntesis (del nivel 8,4 al 12,2). Solo con el gasto
   más alto crece menos.
-- **19.4. Siempre sobran letras.** Ni con un solo gen y el gasto más alto se llega a 17: quedan unas 6 de más, y
-  bajando.
+- **19.4. Con un solo gen que sirva, el cromosoma puede acabar más corto que el gen.** A los 120 años la media es de
+  unas 18 letras y sigue bajando; una semilla está en 15. Se lee dando más de una vuelta. (A los 40 años parecía
+  que siempre sobraban letras.)
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
   casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
 
@@ -334,3 +349,22 @@ ecosistema. Sin revisar por Juan Luis.
   que se usaban poco.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+
+## Experimento 22: crías baratas o caras según la latitud
+
+Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Mundo del experimento 1 en un tablero de 64 × 64, 6 semillas y 120 años; cifras de los años 91-120.
+
+- **22.1. Con noches cortas, la reserva que se da a cada cría es tres veces mayor en el ecuador que en el polo** (127
+  frente a 41), y sin estaciones no hay diferencia. No se sabe la causa: puede ser un efecto de repartir la luz en días
+  de solo 10 ciclos, que dejan columnas sin luz bastante (detectado en la revisión, después de los datos). Con noches
+  normales (95 frente a 71) no se cumple el criterio fijado: descontado el gen testigo, la diferencia no se distingue de
+  la que hay sin estaciones.
+- **22.2. Sin estaciones, la reserva es de 93-98 con noches de 50 ciclos y de 33-39 con noches de 5;** en el segundo
+  caso hay dos columnas estériles que pueden influir.
+- **22.3. Con noches de 50 ciclos no conviven dos estrategias** de cría en ninguna franja de latitud. Con noches cortas
+  no se puede decir: el testigo tiene dos jorobas aún más a menudo que el gen y el criterio no distinguía ese caso.
+- **22.4. Donde la tierra se vacía cada año quedan muchos menos linajes** (8 frente a 50 en 100 organismos, nueve años
+  después de marcarlos; sin estaciones, el polo conserva 46; es descriptivo), pero la variedad de los genes neutros baja poco y no pasa el criterio (ecuador/polo 1,21, en 3
+  de 6 semillas).
+

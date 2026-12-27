@@ -49,7 +49,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
 
-**9. Ciclo vital.** Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases.
+**9. Ciclo vital.** La muerte al azar no depende de la edad ni de los genes, y no hay fases. El [experimento 22](22-crias-baratas-o-caras/EXPERIMENTO.md) mide la reserva que se da a cada cría según la latitud; con noches normales no pasa el criterio fijado, y con noches cortas la causa no está clara (hallazgos 22.1-22.4, sin revisar por Juan Luis).
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
@@ -711,6 +711,15 @@ El mecanismo, según la nota de 2011:
 🔗 Es el mismo experimento que el de [Código genético multifunción](#-código-genético-multifunción),
 con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
 [Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
+
+**Sustancias que entran solas y sustancias que no** (Juan Luis, 2026-12-26). En el
+[experimento 32](32-nutrientes-y-toxicos/EXPERIMENTO.md) todas las sustancias del medio entran solas en
+el organismo. Más adelante, como opción, cada una tendría su manera de entrar:
+
+- unas entran de forma natural, y para bloquearlas hace falta un gen;
+- con otras pasa lo contrario: hace falta un gen para que entren.
+
+Sin programar. Es la «absorción» de la nota de 2011, con el punto de partida distinto en cada sustancia.
 
 #### Escasez de fósiles de formas transicionales
 

@@ -27,10 +27,11 @@ cambia: es el de su carpeta, y va por orden de creación.
 | | 8, segunda parte (es de la característica 1, biodiversidad) | [Varias capacidades en el cromosoma](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) | Si las capacidades compiten por el sitio del cromosoma, ¿salen formas de vida distintas? | sin etiqueta; está en `main` |
 | | 8, tercera parte (es de la característica 1, biodiversidad) | [Tóxicos en medio tablero](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) | Si cada parte del tablero pide una capacidad distinta, ¿sale una forma de vida para cada sitio? | sin etiqueta; está en `main` |
 |  | 17 | [Rutas metabólicas al azar](17-rutas-metabolicas/EXPERIMENTO.md) | Con una química sorteada al azar, ¿se quedan los organismos con las rutas que los hacen viables? | — |
+|  | 32 | [Rutas metabólicas con nutrientes y tóxicos](32-nutrientes-y-toxicos/EXPERIMENTO.md) | Si el medio da sustancias distintas según el sitio, ¿aparece un metabolismo propio de cada zona? | — |
 | **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
 | **7. Reproducción sexual** | | *ninguno todavía* | | |
 | **8. Ritmo de la evolución** | 19 | [La longitud del cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md) | Si se insertan y borran letras y cada una cuesta, ¿qué longitud es la óptima en cada ecosistema? | sin etiqueta; está en `main` |
-| **9. Ciclo vital** | | *ninguno todavía* | | |
+| **9. Ciclo vital** | 22 | [Crías baratas o caras según la latitud](22-crias-baratas-o-caras/EXPERIMENTO.md) | ¿Se dan crías más baratas donde la tierra se vacía y se repuebla cada año? | — |
 | **10. Dispersión y migración** | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |

@@ -4,7 +4,7 @@
 #   bash herramientas/series-longitud.sh [hilos]          (6 por defecto: una semilla en cada uno)
 #
 # Va de una en una y salta las terminadas: se puede cortar y volver a lanzar. Cada serie tiene un
-# tope de 40 minutos. Prueba en miniatura: ANIOS=1 SALIDA=/ruta/de/prueba bash …
+# tope de 40 minutos (TOPE, en segundos). SOLAS="base solo-luz" lanza solo esas. Prueba en miniatura: ANIOS=1 SALIDA=/ruta/de/prueba bash …
 set -u
 cd "$(dirname "$0")/.." || exit 1
 export PATH="/opt/homebrew/bin:$PATH"
@@ -12,13 +12,16 @@ HILOS="${1:-6}"
 E=experimentos/19-longitud-del-cromosoma
 R="${SALIDA:-$E/resultados}"
 ANIOS="${ANIOS:-40}"
+TOPE="${TOPE:-2400}"
+SOLAS="${SOLAS:-}"
 mkdir -p "$R"
 SOLO="ataqueCromosoma=no movilidadCromosoma=no reproduccionCromosoma=no"
 
 serie() {
   local n="$1"; shift
+  if [ -n "$SOLAS" ] && [[ " $SOLAS " != *" $n "* ]]; then return; fi
   if [ -s "$R/$n.json" ]; then echo "$n: ya estaba"; return; fi
-  if nice -n 5 perl -e 'alarm shift; exec @ARGV' 2400 node herramientas/longitud-cromosoma.mjs --parametros "$E/parametros.json" \
+  if nice -n 5 perl -e 'alarm shift; exec @ARGV' "$TOPE" node herramientas/longitud-cromosoma.mjs --parametros "$E/parametros.json" \
       --hilos "$HILOS" --semillas 1,2,3,4,5,6 --anios "$ANIOS" --salida "$R/$n.csv" --resumenes "$R/$n.json.parcial" "$@" \
       > "$R/$n.txt" 2> "$R/$n.log"; then
     mv "$R/$n.json.parcial" "$R/$n.json"   # el .json va el último: dice que la serie está entera
