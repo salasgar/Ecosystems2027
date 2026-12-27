@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { corteDeRoca, clase, primeraVez, gruposDe, medir, media, razon, velocidad, avance, veredictoOrden, veredictoPareja, veredictoSuelo, veredictoCuenta } from '../herramientas/sucesion-analisis.mjs';
-import { lava, simular } from '../herramientas/sucesion.mjs';
+import { corteDeRoca, clase, primeraVez, gruposDe, medir, media, razon, velocidad, avance, veredictoOrden, veredictoPareja, veredictoSuelo, veredictoCuenta, seInstalan, veredictoColonos, veredictoBorrada } from '../herramientas/sucesion-analisis.mjs';
+import { lava, simular, mundoConColonos } from '../herramientas/sucesion.mjs';
 import { crearMundo, sembrar, comprobarInvariantes } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { readFileSync } from 'node:fs';
@@ -123,4 +123,40 @@ test('sucesión: la lava vacía la tierra nueva y no toca la vieja; simular no s
     assert.equal(f.cajas[1] + f.cajas[9], f.n);
     assert.equal(f.cajasTestigo.reduce((a, b) => a + b, 0), f.n);
   }
+});
+
+test('sucesión: colonos en roca pelada, pocos, muchos y donde ya hubo otros', () => {
+  const p = { ...FICHA, columnas: 32, filas: 20, mortalidad: 0.0005, sigmaPedir: 0, densidadInicial: 0, sueloInicial: 0 };
+  const cuantosPiden = (m, q) => { let s = 0; for (let i = 0; i < m.N; i++) if (m.suelo.pide[i] === q) s++; return s; };
+  const pocos = mundoConColonos(p, 1, { cuantos: 12, piden: 1.1 });
+  assert.deepEqual([pocos.N, cuantosPiden(pocos, 1.1)], [12, 12]);
+  assert.ok(Math.abs(pocos.energia[0] - 60) < 1e-9);
+  assert.ok(Math.abs(mundoConColonos(p, 1, { densidad: 0.5, piden: 1.1 }).N - 320) < 60);
+  const tras = mundoConColonos(p, 1, { primeros: 0.1, antes: 2000, cuantos: 12, piden: 1.1 });
+  assert.equal(cuantosPiden(tras, 1.1), 12);
+  assert.ok(tras.N > 500);
+  assert.deepEqual(comprobarInvariantes(tras), []);
+  assert.throws(() => mundoConColonos({ ...p, sueloInicial: 5 }, 1, { cuantos: 1, piden: 1 }));
+  // En la roca gastan más de lo que ganan: no queda ninguno, sean pocos o muchos.
+  for (const colonos of [{ cuantos: 12, piden: 1.1 }, { densidad: 0.5, piden: 0.7 }]) {
+    const { fin } = simular({ serie: 'x', parametros: p, semilla: 1, ciclos: 4000, lava: 0, siembra: null, colonos });
+    assert.equal(fin.muestras.at(-1).N, 0);
+    assert.equal(seInstalan(fin), false);
+  }
+});
+
+test('sucesión: borrar la tierra vieja conserva el rastro; veredictos de colonos y de tierra borrada', () => {
+  const p = { ...FICHA, columnas: 32, filas: 20, mortalidad: 0.0005, sigmaPedir: 0 };
+  const { fin } = simular({ serie: 'x', parametros: p, semilla: 1, ciclos: 6000, lava: 0, siembra: [0.1], borrarVieja: 5000 });
+  assert.equal(fin.muestras[5].franjas[0].n, 0);
+  assert.equal(fin.muestras[5].franjas[0].suelo, 0);
+  assert.ok(fin.muestras[5].franjas[1].n > 0);
+  const colonos = (n) => ({ colonos: { cuantos: 12 }, muestras: [{ franjas: [{ clases: [0, 0, 5] }, { clases: [0, 0, n] }] }] });
+  assert.equal(veredictoColonos(Array.from({ length: 8 }, () => colonos(115))), 'SÍ');
+  assert.equal(veredictoColonos(Array.from({ length: 8 }, () => colonos(114))), 'NO');
+  assert.equal(veredictoColonos([colonos(500)]), 'sin datos suficientes');
+  const avanza = { ...inventada(2), borrarVieja: 5000 };
+  assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => avanza)), 'siguen avanzando solos');
+  const cae = { ...avanza, muestras: avanza.muestras.slice(0, 6).concat(avanza.muestras.slice(0, 1)) };
+  assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => cae)), 'pierden terreno');
 });

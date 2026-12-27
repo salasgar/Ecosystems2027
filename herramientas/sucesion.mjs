@@ -13,6 +13,12 @@
 //            entonces la lava borra a los organismos y el suelo de la tierra nueva, y se mide desde ahí.
 //   --siembra (campo `siembra` en el plan) lista de valores: cada organismo sembrado pide uno de ellos, al
 //            azar, en vez de lo que le tocó. Con mutación 0, solo existen esos.
+//   Solo en el plan:
+//   `borrarVieja`: ciclo en que se borran los organismos y el suelo de la tierra vieja.
+//   `colonos`: { primeros, antes, cuantos | densidad, piden }. No hay tierra vieja: todo empieza en roca pelada. Si hay
+//            `primeros`, se siembran por medio tablero organismos que piden eso y viven solos `antes` ciclos.
+//            Entonces llegan los que piden `piden`: `cuantos` sueltos en sitios al azar (si el sitio está ocupado, ocupan el
+//            puesto) o sembrados con `densidad` por todo el tablero. Se mide desde ahí.
 //   --hilos 0  una simulación detrás de otra, sin hilos aparte, y una línea por muestra (pruebas).
 //
 // La simulación que ya tenga su JSON no se repite: se puede cortar y volver a lanzar. Junto al JSON
@@ -32,7 +38,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-import { crearMundo, sembrar, activarRastro, recalcularDerivados } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, colocar, genesAlAzar, activarRastro, recalcularDerivados } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { crearAzar, entero32 } from '../js/motor/azar.js';
 import { cuentaDelSuelo } from '../js/motor/suelo.js';
@@ -49,29 +55,60 @@ const cajaDe = (v) => Math.min(CAJAS - 1, Math.floor(v / CAJA + 1e-9)); // 0,7/0
 
 const red = (v, n = 4) => (Number.isFinite(v) ? Number(v.toPrecision(n)) : null);
 
-/** Mundo igual a `m`, pero sin organismos ni suelo en la tierra nueva (la lava). */
-export function lava(m) {
+/** Mundo igual a `m`, pero sin organismos ni suelo en la tierra nueva (la lava) o, con `vieja`, en la vieja. */
+export function lava(m, vieja = false) {
   const e = estadoDeMundo(m);
   const { frontera } = m.suelo;
+  const seBorra = (c) => (c >= frontera) !== vieja;
   const quedan = [];
-  for (let i = 0; i < m.N; i++) if (m.col[i] < frontera) quedan.push(i);
+  for (let i = 0; i < m.N; i++) if (!seBorra(m.col[i])) quedan.push(i);
   const elegir = (v) => v.constructor.from(quedan, (i) => v[i]);
   for (const c of Object.keys(e.campos)) e.campos[c] = elegir(e.campos[c]);
   for (const c of ['pide', 'testigo', 'cuerpo', 'origen', 'linaje']) e.suelo[c] = elegir(e.suelo[c]);
   e.N = quedan.length;
-  for (let c = 0; c < e.suelo.cantidad.length; c++) if (c % m.n >= frontera) e.suelo.cantidad[c] = 0;
+  for (let c = 0; c < e.suelo.cantidad.length; c++) if (seBorra(c % m.n)) e.suelo.cantidad[c] = 0;
   const w = mundoDeEstado(e);
   // La cuenta del suelo empieza de nuevo con lo que ha quedado.
   const k = cuentaDelSuelo(w);
   w.suelo.sumas.fill(0);
   w.suelo.sumas[5] = k.enSuelo + k.enCuerpos;
+  if (m.rastro) {
+    // El rastro no va en el estado guardado.
+    const L = m.rastroLargo;
+    activarRastro(w, L);
+    quedan.forEach((i, j) => w.rastro.set(m.rastro.subarray(i * L, (i + 1) * L), j * L));
+  }
   return w;
 }
 
-export function simular({ serie, parametros, semilla, ciclos, lava: cicloLava, siembra }, alMedir = null) {
+/** Tablero de roca pelada al que llegan colonos (ver `colonos` arriba). Los sorteos, con un generador aparte. */
+export function mundoConColonos(parametros, semilla, { primeros = null, antes = 0, cuantos = 0, densidad = 0, piden }) {
+  const m = crearMundo(parametros, semilla);
+  if (m.p.densidadInicial !== 0 || m.p.sueloInicial !== 0) throw new Error('Con colonos, densidadInicial y sueloInicial tienen que ser 0.');
+  const azar = crearAzar((semilla * 7919 + 1) >>> 0);
+  const u = () => entero32(azar) / 4294967296;
+  const poner = (f, c, pide) => { const g = genesAlAzar(m); return colocar(m, f, c, { ...g, pide, origen: pide }, g.reserva); }; // con la energía de una cría
+  const porTodas = (d, pide) => { for (let f = 0; f < m.m; f++) for (let c = 0; c < m.n; c++) if (u() < d) poner(f, c, pide); };
+  if (primeros !== null) { porTodas(0.5, primeros); avanzar(m, antes); }
+  if (densidad > 0) porTodas(densidad, piden);
+  for (let k = 0; k < cuantos;) {
+    const f = MARGEN + Math.floor(u() * (m.m - 2 * MARGEN));
+    const c = Math.floor(u() * m.n);
+    let i = m.rejilla[f * m.n + c];
+    if (i >= 0 && m.suelo.pide[i] === piden) continue; // ya le ha tocado a otro colono
+    if (i < 0) i = poner(f, c, piden);
+    m.suelo.pide[i] = m.suelo.origen[i] = piden;
+    m.energia[i] = m.reserva[i];
+    k++;
+  }
+  recalcularDerivados(m);
+  return m;
+}
+
+export function simular({ serie, parametros, semilla, ciclos, lava: cicloLava, siembra, borrarVieja = 0, colonos = null }, alMedir = null) {
   const inicio = Date.now();
-  let m = crearMundo(parametros, semilla);
-  sembrar(m);
+  let m = colonos ? mundoConColonos(parametros, semilla, colonos) : crearMundo(parametros, semilla);
+  if (!colonos) sembrar(m);
   if (siembra) {
     const azar = crearAzar((semilla * 7919 + 1) >>> 0); // aparte del generador del mundo
     for (let i = 0; i < m.N; i++) m.suelo.pide[i] = m.suelo.origen[i] = siembra[Math.floor((entero32(azar) / 4294967296) * siembra.length)];
@@ -136,10 +173,15 @@ export function simular({ serie, parametros, semilla, ciclos, lava: cicloLava, s
     if (alMedir !== null) alMedir(muestras.at(-1));
   };
   medir(0);
-  for (let c = CADA; c <= ciclos; c += CADA) { avanzar(m, CADA); medir(c); if (m.N === 0) break; }
+  for (let c = CADA; c <= ciclos; c += CADA) {
+    avanzar(m, CADA);
+    if (c === borrarVieja) m = lava(m, true);
+    medir(c);
+    if (m.N === 0) break;
+  }
   return {
     mundo: guardarSimulacion(m, null),
-    fin: { serie, semilla, ciclos, lava: cicloLava, siembra: siembra ?? null, corte, ocupada, relevo, casillas, cada: CADA, ancho: ANCHO, margen: MARGEN, parametros: p, cuenta: cuentaDelSuelo(m), segundos: Math.round((Date.now() - inicio) / 1000), muestras },
+    fin: { serie, semilla, ciclos, lava: cicloLava, siembra: siembra ?? null, borrarVieja, colonos, corte, ocupada, relevo, casillas, cada: CADA, ancho: ANCHO, margen: MARGEN, parametros: p, cuenta: cuentaDelSuelo(m), segundos: Math.round((Date.now() - inicio) / 1000), muestras },
   };
 }
 
@@ -160,7 +202,7 @@ if (!isMainThread) {
     for (const clave of Object.keys(cambios)) if (!definicion(clave)) throw new Error(`${s.serie}: parámetro desconocido ${clave}`);
     const suyos = validar({ ...parametros, ...cambios });
     if (suyos.suelo !== 'si') throw new Error('Hace falta suelo = si.');
-    for (const semilla of s.semillas) tareas.push({ serie: s.serie, semilla, ciclos: s.ciclos ?? o.ciclos, lava: s.lava ?? o.lava, siembra: s.siembra ?? (o.siembra.length > 0 ? o.siembra : null), parametros: suyos });
+    for (const semilla of s.semillas) tareas.push({ serie: s.serie, semilla, ciclos: s.ciclos ?? o.ciclos, lava: s.lava ?? o.lava, siembra: s.siembra ?? (o.siembra.length > 0 ? o.siembra : null), borrarVieja: s.borrarVieja, colonos: s.colonos, parametros: suyos });
   }
   const cola = tareas.filter((t) => !existsSync(archivo(t)));
   console.log(`${series.length} series, ${tareas.length} simulaciones; quedan ${cola.length}`);

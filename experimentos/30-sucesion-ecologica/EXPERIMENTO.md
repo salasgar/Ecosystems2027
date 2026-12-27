@@ -67,7 +67,7 @@ la misma definición de relevo, con el corte en la mitad de lo sembrado y en cua
 
 ### Las series
 
-Están en [`series.json`](series.json), con las que deciden lo principal delante. Son 21 series y 180 simulaciones. La unidad es la semilla. Las series se
+Están en [`series.json`](series.json), con las que deciden lo principal delante. Son 33 series y 276 simulaciones. La unidad es la semilla. Las series se
 comparan como muestras independientes, aunque usen los mismos números de semilla.
 
 | serie | qué cambia | semillas | ciclos |
@@ -80,6 +80,10 @@ comparan como muestras independientes, aunque usen los mismos números de semill
 | `mudos-X`, X = 0,7 y 1,1 | como `con-X`, pero los que piden 0,1 no dejan suelo al morir: solo ocupan el sitio | 8 cada una | 90 000 |
 | `restos-0.5`, `-0.7`, `-0.8`, `-0.95` | la parte que dejan los muertos en la tierra nueva | 8 cada una | 80 000 a 150 000 |
 | `no-sirve` | pedir cuesta igual, pero no deja aprovechar más luz | 8 | 80 000 |
+| `pocos-X`, X = 0,7 y 1,1 | no hay tierra vieja: 12 colonos sueltos que piden X en un tablero entero de roca pelada | 8 cada una | 30 000 |
+| `muchos-X`, los mismos X | lo mismo, con medio tablero sembrado | 8 cada una | 30 000 |
+| `tras-T-X`, T = 2500, 5000, 10 000 y 20 000 con X = 1,1; 5000 y 20 000 con X = 0,7 | los que piden 0,1 viven solos T ciclos en ese tablero, sin tierra vieja, y entonces 12 colonos que piden X ocupan sitios al azar | 8 cada una | 30 000 desde que llegan |
+| `borrada-X`, X = 0,7 y 1,1 | como `solos-X`, y en el ciclo 20 000 o 30 000 se borran los organismos y el suelo de la tierra vieja | 8 cada una | 90 000 y 110 000 |
 | `lava` | el tablero entero se puebla 60 000 ciclos; entonces la lava borra a los organismos y el suelo de la tierra nueva | 8 | 80 000 desde la lava |
 
 **La regla apagada no puede ser una serie:** sin ella no hay tierra nueva ni nada que pedir. El control del azar es el gen testigo de `base`, que deriva y viaja
@@ -117,6 +121,11 @@ Estos criterios son **anteriores a la tanda, pero no todos a los pilotos**, y va
   La conclusión se da para cada X. Aquí no hay mutación, así que esto no describe todo lo que pasa en `base`, donde parte de los que piden mucho descienden de los primeros.
 - **B5. ¿Es el suelo de los primeros lo que ayuda?** `con-X` y `mudos-X` tienen los mismos primeros ocupando el sitio, y solo cambia si dejan suelo. SÍ: con suelo llegan más de
   1,25 veces antes a la franja 5 (intervalo entero). NO: entre 0,8 y 1,25. Lo demás, no concluyente.
+- **B6. ¿Pueden entrar sin una tierra vieja que los mande?** Una semilla se *instala* si al final los que piden X tienen al menos diez veces las casillas con que llegaron (120 o más); en `muchos-X`, si
+  queda alguno. SÍ: casi todas las semillas; NO: casi ninguna. Que *los primeros abren la puerta a los que llegan siendo pocos* exige NO en `pocos-X` y SÍ en `tras-20000-X`. El tiempo que hace
+  falta se da como el hueco entre la última T con NO y la primera con SÍ.
+- **B7. Una vez dentro, ¿siguen necesitando la tierra vieja?** En `borrada-X`. *Siguen avanzando solos*: casi todas las semillas llegan a la franja 5. *Pierden terreno*: casi todas acaban con menos
+  casillas de la tierra nueva que al borrar la vieja. Lo demás, no concluyente.
 - **C. Gradación.** Es, con B4 y B5, lo más informativo. Para cada parte f que dejan los muertos: ¿lo pedido al final está a menos de un 20 % de r/(1 − f)? Sí o no, con el
   intervalo entero dentro o fuera. Si aún cambia más de un 5 %, «sin estabilizar». Y si los que piden mucho son mayoría (intervalo entero por encima o por debajo de la
   mitad). El umbral se da como el hueco entre el último valor con «no» y el primero con «sí».
@@ -139,6 +148,19 @@ El informe está en `notas/jornada-2026-12-26/revisiones/diseno-30.md`. Lo que h
 
 **Predicción para `mudos`, escrita antes de ningún piloto suyo:** sin el suelo de los primeros, los que piden mucho avanzan más despacio que con él y también más despacio que solos, con
 los dos X. Espero B5 = SÍ con 1,1 y con 0,7.
+
+## Ampliación por la bibliografía (27-12, antes de la tanda)
+
+En el modelo de Koffel y otros (2018, *Ecology Letters* 21, 1010-1021) hay especies tardías que no entran en la roca si son pocas y se mantienen si son muchas, porque se hacen su propio suelo. En mis pilotos
+«los que piden mucho entran solos», pero tenían al lado una franja vieja que les mandaba crías sin parar. B6 y B7 separan las dos cosas. Predicciones, **escritas antes de simular ninguna de estas series**:
+
+- **`pocos` y `muchos`: no queda nadie, con ningún X.** Es una cuenta, no un descubrimiento: en la roca pierden 0,15 (X = 0,7) o 0,35 (X = 1,1) por ciclo, nacen con 60 de energía y necesitan 100 para criar. Mueren
+  en 400 o 171 ciclos sin haber criado, sean cuantos sean. Así que en este modelo no basta con ser muchos: hace falta suelo de partida o alguien de fuera que siga mandando crías.
+- **`tras-20000`: se instalan en casi todas las semillas**, con los dos X. **`tras-2500`: en casi ninguna.** El cambio, entre 5000 y 10 000 ciclos con X = 1,1. Los que piden 0,1 dejan unas 0,09 unidades por
+  ciclo; con menos de 500, un colono gasta el suelo antes de que se quede libre un sitio al lado.
+- **`borrada`: siguen avanzando solos**, con los dos X, porque ya tienen suelo hecho.
+
+Si sale así, la frase correcta no es «entran solos», sino «entran sin los primeros si una población con suelo los empuja desde al lado».
 
 ## Predicciones escritas antes de simular nada (2026-12-26, commit d767cb8)
 
@@ -202,6 +224,7 @@ Todas de Claude, 2026-12-26, sin revisar por Juan Luis.
 | Beneficio proporcional a lo cogido, con el tope de la luz | un beneficio que crezca cada vez menos |
 | Tierra vieja sembrada con todos los valores por igual | solo con una población asentada: es la serie `lava` |
 | Velocidad y llegada juntas para decidir si los primeros abren la puerta | solo una de las dos |
+| Colonos sueltos en un tablero de roca sin tierra vieja, solos o donde ya hubo otros | sembrarlos en el centro de la tierra nueva, con la vieja al lado mandando crías |
 | Quitar el suelo de los primeros sin quitarlos a ellos (`mudos-X`, parámetro `restosDesde`) | conformarse con tenerlos o no tenerlos |
 | Todos los demás genes iguales y sin mutación | dejarlos evolucionar |
 | Que los muertos no dejen nada solo en la tierra nueva | en todo el tablero |

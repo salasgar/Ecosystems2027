@@ -263,6 +263,31 @@ export function veredictoSuelo(con, mudos, K = FRANJA) {
   return { texto, ...c };
 }
 
+/** Casillas (de las que se miden) de los que piden mucho en la muestra `k`, en la tierra nueva o, con `todo`, en todo el tablero. */
+export function casillasDeMucho(d, k, todo = false) {
+  return d.muestras[k].franjas.slice(todo ? 0 : 1).reduce((a, f) => a + f.clases[2], 0);
+}
+
+/** Los colonos se instalan si al final tienen al menos diez veces las casillas con que llegaron (con `muchos`, si queda alguno). */
+export function seInstalan(d) {
+  const fin = casillasDeMucho(d, d.muestras.length - 1, true);
+  return d.colonos.cuantos ? fin >= 10 * d.colonos.cuantos : fin > 0;
+}
+
+export function veredictoColonos(sims) {
+  if (sims.length < MINIMO) return 'sin datos suficientes';
+  const k = cuantos(sims, seInstalan);
+  return casiTodas(k, sims.length) ? 'SÍ' : casiNinguna(k, sims.length) ? 'NO' : 'no concluyente';
+}
+
+/** Al borrar la tierra vieja, los que ya habían entrado ¿siguen hasta la franja K o pierden terreno? */
+export function veredictoBorrada(sims, K = FRANJA) {
+  if (sims.length < MINIMO) return 'sin datos suficientes';
+  const llegan = cuantos(sims, (d) => medir(d).franjas[K - 1].kE >= 0);
+  const pierden = cuantos(sims, (d) => casillasDeMucho(d, d.muestras.length - 1) < casillasDeMucho(d, d.borrarVieja / d.cada));
+  return casiTodas(llegan, sims.length) ? 'siguen avanzando solos' : casiTodas(pierden, sims.length) ? 'pierden terreno' : 'no concluyente';
+}
+
 /** Lo pedido al final frente a lo que predice la cuenta r/(1 − f), con un 20 % de margen. */
 export function veredictoCuenta(v, prediccion) {
   if (v.length < MINIMO) return 'pocas semillas';
@@ -311,7 +336,7 @@ export function informar(crudos, salida, plan) {
   L.push('## Todas las series', '', '| serie | qué es | semillas | relevo | relevo en el testigo | pedido por los primeros | pedido al final | parte de casillas con los que piden mucho, al final | retraso del relevo (miles de ciclos) | franjas sin relevo | suelo al final | descienden de los primeros |', '|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const s of por.values()) {
     const v = s.medidas;
-    if (!v.length) continue;
+    if (!v.length || s.sims[0].colonos) continue; // los colonos, en su apartado
     const n = cuantos(v, (x) => x.conDatos);
     L.push(`| ${s.serie} | ${s.que ?? ''} | ${v.length} | ${cuantos(v, (x) => x.conDatos && x.relevo)} de ${n} | ${cuantos(v, (x) => x.conDatos && x.relevoTestigo)} de ${n} | ${conIC(media(v.map((x) => x.primeros)))} | ${conIC(media(v.map((x) => x.pedidoFinal)))} | ${conIC(media(v.map((x) => x.parteFinal)))} | ${conIC(media(v.map((x) => x.retraso / 1000)), 1)} | ${v.reduce((a, x) => a + x.sinRelevo, 0)} | ${conIC(media(v.map((x) => x.sueloFinal)), 0)} | ${conIC(media(v.map((x) => x.deDentro)))} |`);
   }
@@ -342,6 +367,20 @@ export function informar(crudos, salida, plan) {
   for (const X of ['0.7', '1.1']) {
     const r = veredictoSuelo(de(`con-${X}`), de(`mudos-${X}`));
     L.push(r.rt ? `| ${X.replace('.', ',')} | ${fila(r)} | ${r.texto} |` : `| ${X.replace('.', ',')} |${' — |'.repeat(7)} ${r.texto} |`);
+  }
+  L.push('', '### B6. Sin la tierra vieja al lado: colonos en un tablero de roca', '', 'Se instalan si al final tienen al menos diez veces las casillas con que llegaron.', '',
+    '| serie | qué es | semillas en que se instalan | casillas al final | suelo por casilla al llegar | ¿se instalan? |', '|---|---|---|---|---|---|');
+  for (const x of por.values()) {
+    if (!x.medidas.length || !x.sims[0].colonos) continue;
+    const suelo = (d) => d.muestras[0].franjas.reduce((a, f, b) => a + f.suelo * d.casillas[b], 0) / d.casillas.reduce((a, c) => a + c, 0);
+    L.push(`| ${x.serie} | ${x.que} | ${cuantos(x.sims, seInstalan)} de ${x.sims.length} | ${conIC(media(x.sims.map((d) => casillasDeMucho(d, d.muestras.length - 1, true))), 0)} | ${conIC(media(x.sims.map(suelo)), 0)} | ${veredictoColonos(x.sims)} |`);
+  }
+  L.push('', '### B7. Si se borra la tierra vieja cuando ya han entrado', '', '| X | casillas al borrarla | casillas al final | simulaciones que llegan a la franja 5 | veces antes que sin borrarla | veredicto |', '|---|---|---|---|---|---|');
+  for (const X of ['0.7', '1.1']) {
+    const x = por.get(`borrada-${X}`);
+    if (!x?.medidas.length) continue;
+    const r = de(`solos-${X}`).length ? comparar(x.medidas, de(`solos-${X}`)) : null;
+    L.push(`| ${X.replace('.', ',')} | ${conIC(media(x.sims.map((d) => casillasDeMucho(d, d.borrarVieja / d.cada))), 0)} | ${conIC(media(x.sims.map((d) => casillasDeMucho(d, d.muestras.length - 1))), 0)} | ${cuantos(x.medidas, (m) => m.franjas[FRANJA - 1].kE >= 0)} de ${x.sims.length} | ${r ? conIC(r.rt) : '—'} | ${veredictoBorrada(x.sims)} |`);
   }
   L.push('', '### C. Gradación de lo que dejan los muertos', '', '| parte que queda | r/(1 − f), con el tope de luz | pedido al final | cambio en las últimas muestras | ¿sigue la cuenta? (±20 %) | parte de casillas con los que piden mucho | ¿mayoría? |', '|---|---|---|---|---|---|---|');
   for (const [serie, f] of [['restos-0', 0], ['restos-0.5', 0.5], ['restos-0.7', 0.7], ['restos-0.8', 0.8], ['base', 0.9], ['restos-0.95', 0.95]]) {
