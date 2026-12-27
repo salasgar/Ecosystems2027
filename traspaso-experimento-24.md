@@ -1,7 +1,7 @@
 # Traspaso: experimento 24 (parásitos con un hospedador modelo)
 
-**Estado (27-12-2026):** tanda hecha y analizada, con la ficha y los hallazgos escritos, en la rama `experimento-24`. La revisión independiente de las
-conclusiones ha hecho su primera pasada y está corregido lo que pidió; faltan la segunda y fusionar en `main`. Sin revisar por Juan Luis.
+**Estado (27-12-2026):** terminado, revisado (dos pasadas de un revisor independiente sobre las conclusiones) y **fusionado en `main`** (`8691bb2`), con 716 tests en
+verde. Con los parásitos apagados, los 15 juegos de parámetros de `main` dan lo mismo número a número (2 años, 32 × 16, semilla 7). Sin revisar por Juan Luis.
 
 - Ficha, criterios, resultados y hallazgos: `experimentos/24-parasitos/EXPERIMENTO.md`. Los criterios se fijaron en `c251da3`, antes de la tanda.
 - Motor: `js/motor/parasitos.js`, con enganches en `ciclo.js`, `mundo.js` y `serializar.js`. Apagado por defecto y sin gastar azar. `vecinasMinimas` está en `ciclo.js`.
