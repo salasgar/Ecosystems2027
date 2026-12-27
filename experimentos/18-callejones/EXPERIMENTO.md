@@ -44,7 +44,8 @@ mucho ruido (hallazgos 8.14 y 8.16) y aquí no hace falta.
     seguidas (16 letras) sumaría 16,5, más que el gen entero, que son 14 con 17 letras.
   - **Tope de 14** en la fotosíntesis (es la parte de la luz que se aprovecha), en la reproducción
     (es una probabilidad) y en la que no hace nada, que es su vara de medir. El ataque, la defensa y
-    la movilidad sí pueden pasar, aunque en este experimento no intervienen.
+    la movilidad sí pueden pasar, aunque en este experimento no intervienen. También tienen tope las que
+    van de un valor a otro (almacén, umbral, energía para la cría, distancia y longevidad), que se añadieron después.
 
 **Por qué debería abrir la salida.** Con `mejor`, una segunda copia no sirve de nada hasta que supera
 a la primera, así que tiene que mejorar a ciegas, letra a letra. Con `suma` ayuda desde que tiene las

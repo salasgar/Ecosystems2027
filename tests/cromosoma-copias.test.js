@@ -11,7 +11,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { DEFINICIONES, porDefecto } from '../js/motor/parametros.js';
 import { cromosomasDePartida } from '../herramientas/callejones.mjs';
-import { colocar } from './ayudas.js';
+import { colocar, genes } from './ayudas.js';
 
 const BASE = JSON.parse(readFileSync(new URL('../experimentos/18-callejones/parametros.json', import.meta.url))).parametros;
 const TABLA = tablaDeCodigo(0);
@@ -145,3 +145,42 @@ test('cromosomas de partida: mismos niveles, el gen pegado a la distancia pedida
     }
   }
 });
+
+// Genes que se leen del cromosoma con su propia opción (almacenamiento, umbral, dote,
+// distancia y longevidad): también siguen la regla de copias, y también se paran en el nivel 14.
+const LEIDOS = {
+  almacen: ['almacenCromosoma', 'cap'], umbral: ['umbralCromosoma', 'umbral'], reserva: ['reservaCromosoma', 'reserva'],
+  distancia: ['distanciaCromosoma', 'distCria'], longevidad: ['longevidadCromosoma', 'riesgo'],
+};
+for (const [gen, [opcion, campo]] of Object.entries(LEIDOS)) {
+  test(`${gen} leído del cromosoma: sus copias también se suman, y su valor no pasa del que da el nivel 14`, () => {
+    const s = textoDeLetras(TABLA[gen]);
+    // Relleno que no está en el código: no hace copias por su cuenta.
+    const relleno = s.slice(0, 4).includes('4') ? '3' : '4';
+    const v = (...cuantas) => {
+      const letras = Array(150).fill(relleno);
+      cuantas.forEach((n, k) => { for (let q = 0; q < n; q++) letras[10 + 50 * k + q] = s[q]; });
+      return letrasDeTexto(letras.join(''));
+    };
+    const valor = (copiasGen, letras) => {
+      const m = crearMundo({ ...BASE, longitudCromosoma: 150, copiasGen, [opcion]: 'si' }, 1);
+      const i = colocar(m, 5, 5, genes({ cromosoma: letras }), 50);
+      assert.deepEqual(comprobarInvariantes(m), []);
+      return m[campo][i];
+    };
+    const una = v(9), dos = v(9, 9), muchas = v(16, 16);
+    const niveles = copiasDe(dos, 0, 150, TABLA[gen]).map((c) => c.nivel);
+    assert.equal(niveles.length, 2);
+    assert.ok(niveles[0] + niveles[1] <= 14);
+    assert.ok(copiasDe(muchas, 0, 150, TABLA[gen]).reduce((x, c) => x + c.nivel, 0) > 14);
+    const nada = valor('mejor', v()), tope = valor('mejor', v(17));
+    // En línea recta del valor sin el código al del nivel 14.
+    const recta = (nivel) => nada + ((tope - nada) * nivel) / 14;
+    const cerca = (a, b) => assert.ok(Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
+    assert.notEqual(nada, tope);
+    cerca(valor('suma', una), recta(niveles[0]));
+    cerca(valor('mejor', dos), recta(Math.max(...niveles)));
+    cerca(valor('suma', dos), recta(niveles[0] + niveles[1]));
+    cerca(valor('suma', muchas), tope);
+  });
+}
