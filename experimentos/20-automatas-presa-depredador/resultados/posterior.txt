@@ -68,6 +68,7 @@ F. Las naves mixtas del censo de las 28 reglas miradas a fondo
 G. ¿Se copia alguna figura mixta de las que aparecen solas? (28 reglas, 1 sopa de 256 × 256, pasos 2 000, 3 000, 4 000 y 5 000)
   Formas mixtas distintas de cada regla puestas solas en un tablero vacío, 256 pasos como mucho: 3025; sin mirar, por ser las menos frecuentes de su regla: 0.
   En algún paso solo quedan dos o más copias exactas y separadas: 0. Qué hacen: crece, 1073; nave, 1040; muere, 750; fija, 151; oscilador, 11.
+  Las que crecen se dejan de seguir al llegar al borde de un tablero de 64 × 64: entre los pasos 17 y 144, mediana 27. Reglas sin ninguna forma mixta suelta: 6 de 28.
 
 H. Cuánto dicen 12 reglas elegidas al azar
   Caos en 11 de 12: intervalo del 95 % (Clopper y Pearson), de 61,5 % a 99,8 %.

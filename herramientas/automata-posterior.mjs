@@ -136,7 +136,7 @@ di(`  Las 12 al azar: ${contar(azar, inicio).map(([k, n]) => `B desde ${k}, ${n}
 // ---- G. ¿Se copia alguna figura mixta de las que aparecen solas? El censo de la tanda no lo guardaba.
 {
   const MAXIMO = 600;
-  let miradas = 0, sinMirar = 0; const copias = [], clases = new Map();
+  let miradas = 0, sinMirar = 0, vacias = 0; const copias = [], clases = new Map(), borde = [];
   for (const { regla } of leer('seleccion')) {
     const r = leerRegla(regla), t = sembrarSopa(crearTablero(r, 256, 256), 1, 0.3, 0.05), veces = new Map();
     for (const fecha of [2000, 3000, 4000, 5000]) {
@@ -145,15 +145,19 @@ di(`  Las 12 al azar: ${contar(azar, inicio).map(([k, n]) => `B desde ${k}, ${n}
     }
     const orden = [...veces].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
     sinMirar += Math.max(0, orden.length - MAXIMO);
+    if (!orden.length) vacias++;
     for (const [p] of orden.slice(0, MAXIMO)) {
       const f = clasificarFigura(r, p, { tope: 256, lado: 64 });
       miradas++; clases.set(f.clase, (clases.get(f.clase) ?? 0) + 1);
+      if (f.clase === 'crece') borde.push(f.paso);
       if (f.copia) copias.push(`${regla} ${p} (paso ${f.copia})`);
     }
   }
   di(); di('G. ¿Se copia alguna figura mixta de las que aparecen solas? (28 reglas, 1 sopa de 256 × 256, pasos 2 000, 3 000, 4 000 y 5 000)');
   di(`  Formas mixtas distintas de cada regla puestas solas en un tablero vacío, 256 pasos como mucho: ${miradas}; sin mirar, por ser las menos frecuentes de su regla: ${sinMirar}.`);
   di(`  En algún paso solo quedan dos o más copias exactas y separadas: ${copias.length}${copias.length ? ` (${copias.slice(0, 5).join('; ')})` : ''}. Qué hacen: ${[...clases].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}, ${n}`).join('; ')}.`);
+  borde.sort((a, b) => a - b);
+  di(`  Las que crecen se dejan de seguir al llegar al borde de un tablero de 64 × 64: entre los pasos ${borde[0]} y ${borde.at(-1)}, mediana ${borde[borde.length >> 1]}. Reglas sin ninguna forma mixta suelta: ${vacias} de 28.`);
 }
 
 // ---- H. Cuánto dicen 12 reglas

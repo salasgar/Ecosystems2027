@@ -251,7 +251,8 @@ nadie se mueve de su casilla, toda nave dura por fuerza más que sus organismos:
   *Posterior:* a esa velocidad van 536 de las 552, y 490 ni siquiera cambian de forma. Las 16 más lentas son de `B34/S1234/a2/b1/h1` (14) y de `B3/S0123456/a3/b1/h0` (2).
 - Osciladores mixtos aparecen en dos reglas, uno en cada una. Se pueden construir en más.
 - **Entre las figuras construidas, ninguna mixta se copia**: ni las de 3 × 2 en las 11 340 reglas (seguidas 48 pasos) ni las de 4 × 3 en 28 (64 pasos). En las que aparecen solas, la tanda no lo guardó.
-  *Posterior:* se han puesto solas en un tablero vacío las 3 025 formas mixtas sueltas de 60 casillas como mucho que salen en una sopa de cada una de las 28 reglas, y en 256 pasos tampoco se copia ninguna. Solo se cuenta como copia
+  *Posterior:* se han puesto solas en un tablero vacío las 3 025 formas mixtas sueltas de 60 casillas como mucho que salen en una sopa de cada una de las 28 reglas (en 6 no sale ninguna), y no se copia ninguna.
+  Se siguen 256 pasos como mucho; 1 073 crecen hasta el borde del tablero de 64 × 64 y se dejan de seguir antes, la mitad antes del paso 28. El revisor siguió esas 1 073 en un tablero de 160 × 160, hasta 100 pasos, y tampoco vio copiarse ninguna. Solo se cuenta como copia
   si en algún paso no hay más que copias exactas y separadas. No demuestra que no las haya mayores, más lentas o que dejen restos.
 
 *Posterior: por qué existe esta nave.* Dos presas en columna, con los depredadores detrás, avanzan para siempre **siempre que `B` empiece en 2 y `a` sea 1 o 2**, valgan lo que valgan `S`, `b` y `h`.
@@ -297,7 +298,7 @@ Tres matices, los tres posteriores:
 | 3 | En la mayoría de las al azar el depredador va detrás, pero la oscilación global no llega al 5 % | **Acertada**: detrás en 10 de 12; menos del 5 % en 11 de 12 |
 | 4 | α cercano a 1 en casi todas | **Acertada**: entre 0,87 y 1,13 en las 28 |
 | 5 | Todas las ricas al azar son caóticas | **Fallada**: 11 de 12 |
-| 6 | Naves mixtas en más de una décima parte de las ricas; ninguna figura mixta que se copie aparece sola | La primera parte, **acertada** por poco: alguna aparece sola en el 10,8 % (425 de 3 919). La segunda **no la comprobó la tanda**; mirado después, ninguna de 3 025 formas se copia |
+| 6 | Naves mixtas en más de una décima parte de las ricas; ninguna figura mixta que se copie aparece sola | La primera parte, **acertada** por poco: alguna aparece sola en el 10,8 % (425 de 3 919). La segunda **no la comprobó la tanda**; mirado después, no se ha visto copiarse ninguna de 3 025 formas, pero 1 073 se dejaron de seguir al llegar al borde del tablero |
 | 7 | Espirales en alguna de las que oscilan, y no en la mayoría de las al azar | **Fallada** la primera parte: en ninguna. La segunda, acertada |
 
 La cifra de la 6 es posterior en un detalle: la predicción no decía cómo contar. Se ha contado con la definición de «aparece sola» de esta ficha, en las 2 sopas del barrido con censo. Si vale que salga una sola vez, son el 17,2 %; con la cuenta que ya llevaba el guion del informe (3 veces o más entre las dos sopas y el triple que barajando), el 13,5 %. Con las tres se pasa del 10 %.
