@@ -1,0 +1,40 @@
+<!-- Descripción del experimento 24 (parásitos con un hospedador modelo), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-parasitos.mjs -->
+<h3>24 · Parásitos con un hospedador modelo</h3>
+<p class="pregunta">Si cada parásito solo puede infectar a los organismos que se parecen a su modelo, ¿ser raro protege? ¿Sale de ahí la biodiversidad?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo es el del cromosoma circular</strong>, con la fotosíntesis como única capacidad útil, y con día y noche.</li>
+    <li><strong>El año 5 entran 100 parásitos.</strong> Cada uno vive dentro de un organismo, le roba energía y, cuando junta bastante, tiene una cría que busca un vecino en el que entrar.</li>
+    <li><strong>Solo puede entrar en quien se parezca a su modelo</strong>, una cadena de letras que se hereda y muta. El umbral es la parte de las letras en la que pueden diferenciarse.</li>
+    <li><strong>Con umbrales de hasta 0,2, los parásitos acaban extinguiéndose siempre:</strong> los hospedadores se salen del umbral y el modelo no los alcanza. Con 0,3 siguen a los 50 años en 4 mundos de 8.</li>
+    <li><strong>No se ha contestado si ser raro protege ni si da biodiversidad:</strong> hacía falta que los parásitos siguieran vivos al final. No se ha visto más diversidad que sin parásitos.</li>
+    <li><strong>Los que infectan a cualquiera se quedan,</strong> y todos acaban robando lo mismo: un 1,64 % de la energía en cada ciclo. Con un 1,8 % su hospedador ya no podría criar.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>El mapa enseña quién tiene parásitos y cuánto le roban. Hasta el año 5 no hay ninguno; después infectan a casi todos. En este mundo, entre los años 11 y 13 se extienden organismos sanos, que ya no se parecen a ningún modelo, y los últimos parásitos mueren el año 15. Es el mundo en el que antes pasa: en los otros once se extinguen entre los años 23 y 33 (cambia la semilla, de 2 a 13).</p>
+<p>Para ver parásitos que se quedan, pon «Diferencia máxima con el modelo para poder infectar» en 1 y reinicia. Al pulsar una casilla se ven el modelo del parásito, lo que se diferencia de su hospedador y lo que roba.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>De 5 a 12 semillas en cada caso (3 con el tablero grande), hasta 50 años.</p>
+<figure>
+  <img src="imagenes/duracion.svg" alt="Año en que se extinguen los parásitos en cada semilla. Con umbral 0,05, hacia el año 11; con 0,2, hacia el 28; con 0,3 siguen en 4 de 8; los que infectan a cualquiera siguen en las 12" width="680">
+  <figcaption>Cada punto es un mundo que se quedó sin parásitos. Cuanto más ancho es el umbral, más duran. En 3 de los 4 mundos con umbral 0,3 que llegan al final, los infectados iban a menos.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/tipos.svg" alt="Tipos efectivos de cromosoma con los años. Al final, unos 8 con umbral 0,2 y sin parásitos, y menos de 5 si infectan a cualquiera" width="680">
+  <figcaption>Cuántos tipos de cromosoma hay (media de 12 mundos). Con parásitos especializados no hay más que sin parásitos. Desde el año 33, en la línea azul ya no queda ninguno.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/raros.svg" alt="Descendencia de los raros menos la de los comunes. Con umbral 0,2, unos 0,4; en los dos controles, cerca de cero" width="680">
+  <figcaption>Mientras hay parásitos, los organismos raros dejan más descendencia que los comunes (11 mundos). Esto se miró <strong>después</strong> de ver los datos: es una pista, no una respuesta.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/robo.svg" alt="Parte de la energía que roban los parásitos. Baja del 1,62 al 1,47 % al subir la mortalidad, y del 1,64 al 1,35 % al llegar más lejos el contagio" width="680">
+  <figcaption>Parásitos que infectan a cualquiera. Se esperaba que robaran más con más mortalidad y con un contagio que llega más lejos, y roban menos. No se sabe por qué.</figcaption>
+</figure>
+<p>Resultados sin revisar por Juan Luis. La ficha tiene los criterios fijados antes de simular, todas las cifras y lo que no se puede decir. Todo vale para una sola tasa de mutación, elegida baja.</p>

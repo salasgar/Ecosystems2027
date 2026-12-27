@@ -464,13 +464,30 @@ Dos parámetros del cromosoma circular, a 0 por defecto (los tóxicos están des
 - **`aniosSubidaToxicos`.** Desde ese año, el coste sube en línea recta, de 0 al entero, durante esos años. Se recalcula al empezar cada día; con 0, llega de golpe.
 - No gastan azar. Valen a la vez para los dos tóxicos, y se multiplican por lo que cueste el tóxico en cada casilla y por lo que no se resista.
 
+## Parásitos con un hospedador modelo (experimento 24)
+
+Apagados por defecto (`parasitos = no`); solo con el cromosoma circular. El porqué está en la
+[ficha del experimento 24](experimentos/24-parasitos/EXPERIMENTO.md), y el código, en `js/motor/parasitos.js`.
+
+- **Un parásito no ocupa casilla:** vive dentro de un organismo y muere con él. Caben `parasitosPorHospedador`. Lleva un modelo (una cadena de letras tan larga como el cromosoma), el
+  gen del robo, un testigo del robo y una reserva.
+- **En cada ciclo, antes de los turnos de los organismos,** pasa a su reserva la parte de la energía de su hospedador que diga su gen (`tipoRobo = fraccion`) o esa cantidad
+  (`cantidad`), sin pasar de la que haya. Con `energiaCriaParasito` en la reserva, la gasta en una cría.
+- **La cría** muta el modelo (`mutacionModelo` por letra) y el robo (`sigmaRobo`). Entra en un organismo al azar, de los que haya a `radioContagio` casillas o menos con sitio y que se
+  diferencien de su modelo en menos de `umbralInfeccion` de las letras, posición a posición. Si no hay ninguno, se pierde, y la energía también.
+- **Aparecen** al empezar el año `anioParasitos`, o al acabar el arranque si es más tarde: `parasitosIniciales`, cada uno con el cromosoma de su hospedador de modelo.
+- **`transmisionVertical`.** Probabilidad de que cada parásito pase a la cría de su hospedador, sin gastar energía. Con 0, las crías nacen sanas.
+- **`vecinasMinimas`** (en «mortalidad», y vale sin parásitos): cuántas vecinas se cuentan como mínimo para la muerte al azar. Con 8, todos mueren con la misma probabilidad.
+- **Energía.** Lo robado (`robado`) se resta de la energía de los organismos. Se queda en las reservas de los parásitos, se gasta en sus crías (`gastoCriasParasitos`) o se pierde cuando
+  mueren (`energiaParasitosMuertos`).
+
 ## Contabilidad de energía
 
 `mundo.cont` acumula cada partida. Siempre se cumple:
 
 ```
 energía total = energía inicial + ingreso − gastoFijo − movimiento − testigos
-                − reproduccion − recorteCria − energiaMuertos
+                − reproduccion − recorteCria − energiaMuertos − robado
 ```
 
 - `ingreso`: luz realmente almacenada. `desperdicio`: luz que no cupo.

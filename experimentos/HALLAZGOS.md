@@ -471,3 +471,18 @@ código, un tablero de 64 × 32 y una mutación de 0,002.
 - **23.5. Dos poblaciones de origen distinto se cruzan mal, porque a cada una los genes le salieron en otro sitio.** El 23 % de sus crías es inviable y el 58 %,
   peor que sus dos progenitores. Puestas en contacto dos mitades iguales salvo en el sitio de los genes, el intercambio baja a la mitad o menos (0,48 del normal tal como se fijó la
   medida; 0,36 al quitarle un suelo falso que se vio después), sin cortarse: no son dos especies. No se ha probado si dos poblaciones que vienen de una misma llegan a eso.
+
+## Experimento 24: parásitos con un hospedador modelo
+
+Ficha: [24-parasitos/EXPERIMENTO.md](24-parasitos/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 150 letras con la fotosíntesis como única capacidad útil; los parásitos entran en el año 5. Todo vale para una tabla del código, 0,0005 mutaciones por
+letra, 64 × 32 casillas y 50 años como mucho.
+
+- **24.1. Los parásitos que solo infectan a los parecidos a su modelo acaban extinguiéndose con umbrales de hasta 0,2** (36 semillas de 36 con la mortalidad normal y contagio a una casilla: 8, 8, 8 y 12), y tanto
+  más tarde cuanto más ancho es el umbral. Con 0,3 siguen en 4 de 8 a los 50 años, y en 3 de esas 4 iban a menos. Los que infectan a cualquiera siguen en 12 de 12.
+- **24.2. No se sabe si ser raro protege, si da biodiversidad ni si hay carrera sin fin**: con el criterio fijado, sin contestar. Mirado después, mientras hay parásitos los raros
+  dejan más descendencia (+0,39 y +0,41 frente a los dos controles; 11 semillas de 12).
+- **24.3. No se ha visto más diversidad que sin parásitos.** Con umbral 0,2 y todas las semillas, 0,89 veces los tipos (0,80 a 0,98; 12 semillas). Si infectan a cualquiera, 0,64 veces (0,59 a 0,70; 12 semillas; exploratorio).
+- **24.4. El robo se queda en un valor intermedio:** 1,64 % de la energía por ciclo, el mismo en las 12 semillas y empezando de otra manera, justo por debajo del que no deja criar al hospedador (1,8 %).
+- **24.5. El robo baja con la mortalidad de los hospedadores (0,91 veces al multiplicarla por 16; 5 semillas) y con el alcance del contagio (0,82 veces con todo el tablero; 6 semillas).** Las dos cosas, al revés de lo previsto.
+- **24.6. Los parásitos pueden acabar con los hospedadores, y siempre ha sido en menos de un año:** en 7 corridas, con luz constante (2 de 6), contagio lejos (2 de 6 con radio 4; 2 de 6 con umbral 0,2 y radio 2) o robo inicial alto (1 de 6).

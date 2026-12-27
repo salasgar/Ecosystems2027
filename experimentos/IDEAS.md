@@ -19,7 +19,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
-- Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (ser raro protege).
+- Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md): los parásitos especializados se extinguen y queda sin contestar si ser raro protege; hallazgos 24.1-24.6, sin revisar por Juan Luis).
 
 **2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada.
 
@@ -39,7 +39,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
-- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
+- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
 **7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, a los 4 años no se distingue del azar gratis o con un coste de 50, y se pierde con 200 (con 100, claro en el ambiente estable y justo en el límite en el que cambia). Mezclar sirve, pero tener pareja al azar estorba casi lo mismo: no se ha visto que el sexo acelere la adaptación, y en el ambiente estable y en el rápido baja los niveles (hallazgos 23.1-23.5, sin revisar por Juan Luis). Sigue sin haber dos sexos, elección de pareja ni alelos.
 
@@ -222,6 +222,21 @@ Notas de Claude:
   a las crías del hospedador; y si se roba una cantidad fija o un porcentaje.
 - **Controles.** Parásitos con un umbral que deje infectar a todos (sin especialización) y el mismo
   mundo sin parásitos.
+
+**Hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md)** (sin revisar por Juan Luis). Con umbrales de hasta 0,2, los
+parásitos se extinguen siempre, así que no se ha podido contestar si ser raro protege ni si da biodiversidad. El robo sí se
+queda en un valor intermedio, y baja con más mortalidad, al revés de lo previsto. Si se reparten en grupos, cada uno con su hospedador, no se ha analizado.
+
+Ideas de Claude que salen de ahí (2026-12-27):
+
+- **Barrer la mutación**, con corridas de 100 años. Con poca mutación, Xue y Goldenfeld (2017) predicen extinción; con mucha, convivencia.
+- **Que el umbral sea un gen del parásito.** ¿Se vuelven todos generalistas, como en Avida (Zaman y otros, 2014)?
+- **Que esconderse cueste.** Ahora se escapa cambiando letras que no sirven para nada. Se puede comparar solo las letras de los genes, o
+  encender varias capacidades útiles; con eso, además, podrían salir formas de vida distintas y no solo cromosomas distintos.
+- **Quitar los parásitos, o apagar la mutación, a mitad de la corrida**, para separar «producir» diversidad de «mantenerla».
+- **Empezar con hospedadores ya diversos**, para ver si se llega al mismo sitio desde los dos lados.
+- **Por qué el robo baja con la mortalidad y con el alcance del contagio.** Probar con el tablero medio vacío, o con menos infectados.
+- **Parásitos y sexo** (con el [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md)). Según Vostinar y otros (2021), en Avida los parásitos nunca han bastado para que gane el sexo.
 
 🔗 La nota de 2009 de
 [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies)
