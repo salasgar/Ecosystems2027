@@ -42,8 +42,19 @@
 //   absorción del nutriente 1 y del 2 (`nutrientes`)   el nutriente 1 está en la
 //                 mitad oeste y el 2, en la mitad norte. Estar en una casilla con
 //                 un nutriente da `gananciaNutriente` · nivel / 14 por ciclo.
-// Todas tienen las mismas letras que la fotosíntesis en otro orden. Ninguna
-// cuesta energía por tenerla: lo que cuesta es el sitio que ocupa en el cromosoma.
+// Y otras cinco que ponen en el cromosoma lo que, sin ellas, es un gen aparte o igual
+// para todos (cada una con su opción, apagadas por defecto; ver GENES_LEIDOS). Van en
+// línea recta de un valor sin el código a otro con las 17 letras:
+//   almacenamiento (`almacenCromosoma`)    la reserva máxima, el gen `cap`.
+//   umbral (`umbralCromosoma`)             la energía a partir de la que cría, `umbral`.
+//   dote (`reservaCromosoma`)              la energía que da a cada cría, `reserva`.
+//   distancia (`distanciaCromosoma`)       a cuántas casillas nacen sus crías, `distCria`.
+//   longevidad (`longevidadCromosoma`)     por cuánto se multiplica su riesgo de morir
+//                 al azar: de 1 sin el código a `riesgoNivelMaximo`.
+// Todas tienen las mismas letras que la fotosíntesis en otro orden, salvo las tres
+// últimas, que no caben con las mismas cuatro en el código (ver `secuenciaDeGen`).
+// Ninguna cuesta energía por tenerla: lo que cuesta es el sitio que ocupa en el
+// cromosoma (y, si acaso, lo de siempre: una reserva mayor paga `costeCapacidad`).
 //
 // Con el ataque encendido se puede encender también el gen de parentesco del
 // experimento 6 (`parentesco`): nadie ataca a quien tenga un grado de parentesco
@@ -146,11 +157,25 @@ function contiene(secuencia, codigo) {
  */
 export const CAPACIDADES_CROMOSOMA = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'reproduccion',
   'toxico1', 'toxico2', 'nutriente1', 'nutriente2',
-  'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
+  'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4',
+  'almacen', 'umbral', 'reserva', 'distancia', 'longevidad'];
 // Las que se añaden a las dos de siempre. Su secuencia se sortea después de las otras
 // dos y con un generador propio de cada una, así que añadirlas no cambia las de antes.
 const EXTRAS = ['ataque', 'defensa', 'movilidad', 'reproduccion', 'toxico1', 'toxico2', 'nutriente1', 'nutriente2',
-  'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
+  'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4',
+  'almacen', 'umbral', 'reserva', 'distancia', 'longevidad'];
+/**
+ * Capacidades que dan valor a un gen: con la `opcion` encendida, el `campo` del
+ * organismo no se hereda como cifra, sino que va en línea recta del parámetro `sin`
+ * (sin el código) al parámetro `maximo` (nivel 14). `sin` puede ser un número fijo.
+ */
+export const GENES_LEIDOS = [
+  { nombre: 'almacen', opcion: 'almacenCromosoma', campo: 'cap', sin: 'almacenSinCodigo', maximo: 'almacenNivelMaximo' },
+  { nombre: 'umbral', opcion: 'umbralCromosoma', campo: 'umbral', sin: 'umbralSinCodigo', maximo: 'umbralNivelMaximo' },
+  { nombre: 'reserva', opcion: 'reservaCromosoma', campo: 'reserva', sin: 'reservaSinCodigo', maximo: 'reservaNivelMaximo' },
+  { nombre: 'distancia', opcion: 'distanciaCromosoma', campo: 'distCria', sin: 'distanciaSinCodigo', maximo: 'distanciaNivelMaximo' },
+  { nombre: 'longevidad', opcion: 'longevidadCromosoma', campo: 'riesgo', sin: 1, maximo: 'riesgoNivelMaximo' },
+];
 /** Nombre de la capacidad de ataque (y de la de defensa) de cada tipo, hasta cuatro; el primero no lleva número. */
 export const ATAQUES = ['ataque', 'ataque2', 'ataque3', 'ataque4'];
 export const DEFENSAS = ['defensa', 'defensa2', 'defensa3', 'defensa4'];
@@ -167,6 +192,7 @@ export function activas(p) {
   for (let k = 1; k <= p.toxicos; k++) lista.push(`toxico${k}`);
   for (let k = 1; k <= p.nutrientes; k++) lista.push(`nutriente${k}`);
   for (let k = 1; k < tiposDeAtaque(p); k++) lista.push(ATAQUES[k], DEFENSAS[k]);
+  for (const g of GENES_LEIDOS) if (p[g.opcion] === 'si') lista.push(g.nombre);
   return lista;
 }
 
@@ -291,6 +317,43 @@ function secuenciaExtra(clave, indice, foto, anteriores) {
   }
 }
 
+/**
+ * Secuencia de una de las capacidades de GENES_LEIDOS, la número `indice` de la tabla
+ * de extras. Con las cuatro letras del código de la nota ya no quedan sitios libres
+ * para todas: se prueban los códigos posibles empezando por los que tienen la
+ * probabilidad más parecida a la del de la fotosíntesis (los de sus mismas letras,
+ * los primeros), y detrás van las 13 letras de nivel de la fotosíntesis barajadas.
+ * Vale el primero que cumpla la regla al derecho con todas las anteriores.
+ */
+function secuenciaDeGen(clave, indice, foto, anteriores) {
+  const est = crearAzar((Math.imul(clave ^ 0x0c0d160, 0x9e3779b1) + 0x7f4a7c15 * (indice + 1)) >>> 0);
+  const barajar = (v, desde) => {
+    for (let i = v.length - 1; i > desde; i--) {
+      const j = desde + Math.floor((entero32(est) / DOS32) * (i - desde + 1));
+      const x = v[i]; v[i] = v[j]; v[j] = x;
+    }
+  };
+  // Lejanía de cada código: cuántas veces es más o menos probable que el de la fotosíntesis.
+  const codigos = [];
+  for (let c = 0; c < LETRAS ** LARGO_CODIGO; c++) {
+    const codigo = Uint8Array.from({ length: LARGO_CODIGO }, (_, k) => Math.floor(c / LETRAS ** k) % LETRAS);
+    const lejania = Math.abs(Math.log(probabilidadDelCodigo(codigo) / probabilidadDelCodigo(foto)));
+    codigos.push({ codigo, lejania: Math.round(lejania * 1e9) }); // redondeada: las mismas letras empatan siempre
+  }
+  barajar(codigos, 0); // los empates, al azar (la ordenación los respeta)
+  codigos.sort((a, b) => a.lejania - b.lejania);
+  const v = foto.slice();
+  for (const { codigo } of codigos) {
+    if (anteriores.some((otra) => contieneAlDerecho(otra, codigo))) continue;
+    v.set(codigo);
+    for (let intento = 0; intento < BARAJAS_EXTRA; intento++) {
+      barajar(v, LARGO_CODIGO);
+      if (anteriores.every((otra) => compatiblesAlDerecho(v, otra))) return v;
+    }
+  }
+  return secuenciaExtra(clave, indice, foto, anteriores);
+}
+
 const TABLAS = new Map();
 
 /**
@@ -338,7 +401,8 @@ export function tablaDeCodigo(semillaCodigo) {
   }
   const anteriores = [tabla.fotosintesis, tabla.neutra];
   EXTRAS.forEach((nombre, indice) => {
-    tabla[nombre] = secuenciaExtra(clave, indice, tabla.fotosintesis, anteriores);
+    const sortear = GENES_LEIDOS.some((g) => g.nombre === nombre) ? secuenciaDeGen : secuenciaExtra;
+    tabla[nombre] = sortear(clave, indice, tabla.fotosintesis, anteriores);
     anteriores.push(tabla[nombre]);
   });
   TABLAS.set(clave, tabla);
@@ -460,6 +524,12 @@ export function prepararCromosomas(mundo) {
     mundo.cria = new Float64Array(mundo.capacidad);       // cifra (0 a 100) de la capacidad de reproducirse
     mundo.umbralCria = new Float64Array(mundo.capacidad); // derivado: su probabilidad de intentarlo en un ciclo, por 2^32
   }
+  // Genes que se leen del cromosoma: dónde se guarda cada uno y entre qué valores va.
+  if (p.longevidadCromosoma === 'si') mundo.riesgo = new Float64Array(mundo.capacidad);
+  mundo.genesLeidos = GENES_LEIDOS.filter((g) => p[g.opcion] === 'si').map((g) => {
+    const sin = typeof g.sin === 'number' ? g.sin : p[g.sin];
+    return { nombre: g.nombre, secuencia: mundo.tablaCodigo[g.nombre], valores: mundo[g.campo], sin, salto: p[g.maximo] - sin };
+  });
   // Sustancias repartidas por el tablero. De cada clase que esté encendida se
   // reservan siempre los dos sitios: el de la sustancia que falte se queda a cero.
   const casillas = mundo.n * mundo.m;
@@ -487,6 +557,22 @@ export function prepararCromosomas(mundo) {
       }
     }
   }
+}
+
+/** Valor que da un gen leído del cromosoma (uno de `mundo.genesLeidos`) al organismo `i`. */
+function valorDeGen(mundo, i, gen) {
+  const nivel = nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
+  return gen.sin + (gen.salto * nivel) / NIVEL_MAXIMO;
+}
+
+/**
+ * Cifra (0 a 100) del nivel que tiene el organismo `i` en un gen leído del cromosoma (uno
+ * de `mundo.genesLeidos`). Se saca del valor del gen; si vale lo mismo con cualquier nivel,
+ * hay que volver a leer las letras.
+ */
+export function cifraDeGen(mundo, i, gen) {
+  if (gen.salto !== 0) return (100 * (gen.valores[i] - gen.sin)) / gen.salto;
+  return CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
 }
 
 /** Lee del cromosoma del organismo `i` el ataque y la defensa de los tipos desde el número `desde` (0 es el primero). */
@@ -600,13 +686,14 @@ export function leerCromosoma(mundo, i) {
     mundo.cria[i] = cifra;
     mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
   }
+  for (const gen of mundo.genesLeidos) gen.valores[i] = valorDeGen(mundo, i, gen);
   leerSustancias(mundo, i);
 }
 
 /**
  * Vuelve a calcular lo que se deriva del cromosoma y no se guarda con el estado
- * (la capacidad de reproducirse, las resistencias, las absorciones y los tipos de
- * ataque 3 y 4 con sus defensas). Se llama al reconstruir un mundo guardado.
+ * (la capacidad de reproducirse, las resistencias, las absorciones, el riesgo de
+ * morir al azar y los tipos de ataque 3 y 4 con sus defensas). Se llama al reconstruir un mundo guardado.
  */
 export function rederivarCromosomas(mundo) {
   if (mundo.cromosoma === null) return;
@@ -617,6 +704,7 @@ export function rederivarCromosomas(mundo) {
       mundo.cria[i] = cifra;
       mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
     }
+    for (const gen of mundo.genesLeidos) gen.valores[i] = valorDeGen(mundo, i, gen);
     leerSustancias(mundo, i);
     leerAtaques(mundo, i, 2);
   }
@@ -646,6 +734,7 @@ export function fallosDeCromosoma(mundo, i) {
       comparar(`defensa ${k + 1}`, mundo.defensas[k][i], cifra(DEFENSAS[k]));
     }
   }
+  for (const gen of mundo.genesLeidos) comparar(gen.nombre, gen.valores[i], valorDeGen(mundo, i, gen));
   if (mundo.cromMovilidad) comparar('velocidad', mundo.vel[i], velocidadDeMovilidad(mundo.p, cifra('movilidad')));
   if (mundo.cria !== null) {
     comparar('capacidad de reproducirse', mundo.cria[i], cifra('reproduccion'));
@@ -754,7 +843,8 @@ export function mutarLongitud(letras, desde, L, maximo, mu, est) {
  * letra y después las de longitud); con `herenciaCromosoma` = «no» (el control),
  * uno nuevo al azar, de `longitudCromosoma` letras. Desciende del
  * mismo fundador que su progenitor. Con la movilidad leída del cromosoma, deja
- * la velocidad de la cría en `mundo.vel[j]`: ciclo.js la recoge de ahí.
+ * la velocidad de la cría en `mundo.vel[j]`: ciclo.js la recoge de ahí. Lo mismo
+ * con los genes leídos del cromosoma, cada uno en su campo.
  */
 export function nacerConCromosoma(mundo, i, j, est) {
   const L = mundo.largoCromosoma;
@@ -793,6 +883,7 @@ export function nacerConCromosoma(mundo, i, j, est) {
       mundo.cria[j] = mundo.cria[i];
       mundo.umbralCria[j] = mundo.umbralCria[i];
     }
+    for (const gen of mundo.genesLeidos) gen.valores[j] = gen.valores[i];
     copiarSustancias(mundo, j, i);
   }
   // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades;
@@ -855,6 +946,7 @@ export function moverCromosoma(mundo, h, u) {
     mundo.cria[h] = mundo.cria[u];
     mundo.umbralCria[h] = mundo.umbralCria[u];
   }
+  if (mundo.riesgo !== null) mundo.riesgo[h] = mundo.riesgo[u]; // los demás genes leídos los copia ciclo.js
   copiarSustancias(mundo, h, u);
   copiarAtaques(mundo, h, u, 2); // los dos primeros tipos los copia ciclo.js con los demás campos
 }
@@ -897,6 +989,9 @@ export function nivelesDe(mundo, i) {
       niveles[ATAQUES[k]] = mundo.ataques[k][i] / CIFRA_POR_NIVEL;
       niveles[DEFENSAS[k]] = mundo.defensas[k][i] / CIFRA_POR_NIVEL;
     }
+  }
+  for (const gen of mundo.genesLeidos) {
+    niveles[gen.nombre] = nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
   }
   return niveles;
 }

@@ -712,6 +712,15 @@ El mecanismo, según la nota de 2011:
 con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
 [Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
 
+**Sustancias que entran solas y sustancias que no** (Juan Luis, 2026-12-26). En el
+[experimento 32](32-nutrientes-y-toxicos/EXPERIMENTO.md) todas las sustancias del medio entran solas en
+el organismo. Más adelante, como opción, cada una tendría su manera de entrar:
+
+- unas entran de forma natural, y para bloquearlas hace falta un gen;
+- con otras pasa lo contrario: hace falta un gen para que entren.
+
+Sin programar. Es la «absorción» de la nota de 2011, con el punto de partida distinto en cada sustancia.
+
 #### Escasez de fósiles de formas transicionales
 
 **Característica:** 8.

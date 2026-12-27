@@ -23,7 +23,9 @@ const TODAS = ['fotosintesis', 'neutra', 'ataque', 'defensa', 'movilidad', 'repr
 // Con las de las sustancias (tercera parte; sus tests están en cromosoma-sustancias.test.js).
 const CON_SUSTANCIAS = [...TODAS, 'toxico1', 'toxico2', 'nutriente1', 'nutriente2'];
 // Y con los tipos de ataque 2 a 4 (sus tests están en cromosoma-tipos-ataque.test.js).
-const TABLA_ENTERA = [...CON_SUSTANCIAS, 'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4'];
+// Y con los genes que se leen del cromosoma (sus tests están en cromosoma-genes.test.js).
+const TABLA_ENTERA = [...CON_SUSTANCIAS, 'ataque2', 'defensa2', 'ataque3', 'defensa3', 'ataque4', 'defensa4',
+  'almacen', 'umbral', 'reserva', 'distancia', 'longevidad'];
 const APAGADAS = { ataqueCromosoma: 'no', movilidadCromosoma: 'no', reproduccionCromosoma: 'no' };
 const ENCENDIDAS = { ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si' };
 
