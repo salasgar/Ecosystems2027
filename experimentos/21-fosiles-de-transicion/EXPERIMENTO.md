@@ -240,7 +240,7 @@ Las comprobaciones que no decidían, en `mediano`:
 | 5. En `golpe`, el antepasado tenía de 2 a 4 niveles más que la media | **Se cumple:** 3,08 |
 
 **La hipótesis no queda descartada con lo que se fijó antes, pero sale mucho más limitada.** Del primer efecto, hay menos población cuando la presión llega de golpe y casi igual cuando llega
-poco a poco, pero las muertes al año son casi las mismas en todos los casos (como mucho, un 5 % menos, en `limite`). Lo que hace escasos los fósiles es que el cambio dura poco, y eso **no va contra la hipótesis**: durar poco es lo mismo que ir deprisa, que es su segunda parte. Del
+poco a poco, pero las muertes al año son casi las mismas en las tres ramas (serie `mediano`: como mucho, un 5 % menos, en `limite`). Lo que hace escasos los fósiles es que el cambio dura poco, y eso **no va contra la hipótesis**: durar poco es lo mismo que ir deprisa, que es su segunda parte. Del
 segundo efecto, en las crisis sí se cambia más deprisa; pero la explicación que daba, que en una población pequeña los cambios llegan antes, no se apoya en estos datos: entre tableros,
 el pequeño se adapta peor. Ese contraste es de tableros llenos, no de poblaciones hundidas, así que no la desmiente del todo.
 
