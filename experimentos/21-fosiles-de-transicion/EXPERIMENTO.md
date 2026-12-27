@@ -264,7 +264,8 @@ Hechos después de ver los datos (`herramientas/posterior-fosiles.mjs`). No camb
    |---|---|---|---|---|---|---|---|---|---|
    | Factor de la población | 1,77 | 1,41 | 1,21 | 1,26 | 1,35 | 1,35 | 1,44 | 1,54 | 1,77 |
 
-   Con otra anchura, desde el tóxico: 1,30 (30 días), 1,74 (60), 1,69 (180) y 1,31 (360). Es mayor que 1 en más de dos errores típicos en todos los casos menos con 30 días, y en una de las nueve posiciones queda por debajo de 1,25. El intervalo del 95 % del propio 1,77 va
+   Con otra anchura, desde el tóxico: 1,30 (30 días), 1,74 (60), 1,69 (180) y 1,31 (360). El ×1,12 de las comprobaciones, con ventanas de casi un año, es distinto porque son
+   cuatro de las de 90 días seguidas, y esa rejilla no empieza el día del tóxico. En esta tabla y con estas anchuras, el factor es mayor que 1 en más de dos errores típicos en todos los casos menos con 30 días, y en una de las nueve posiciones queda por debajo de 1,25. El intervalo del 95 % del propio 1,77 va
    de 1,14 a 2,75. El veredicto fijado, «secundaria», se mantiene, porque la rejilla estaba escrita antes. En `limite` da igual dónde empiece (×1,04 siempre). Las muertes por año, en `golpe`, van de ×0,90 a ×1,13.
 
 ![El tóxico de golpe](imagenes/golpe.svg)
