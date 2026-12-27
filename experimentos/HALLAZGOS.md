@@ -372,3 +372,22 @@ ecosistema. Sin revisar por Juan Luis.
 - **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+
+## Experimento 22: crías baratas o caras según la latitud
+
+Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Mundo del experimento 1 en un tablero de 64 × 64, 6 semillas y 120 años; cifras de los años 91-120.
+
+- **22.1. Con noches cortas, la reserva que se da a cada cría es tres veces mayor en el ecuador que en el polo** (127
+  frente a 41), y sin estaciones no hay diferencia. No se sabe la causa: puede ser un efecto de repartir la luz en días
+  de solo 10 ciclos, que dejan columnas sin luz bastante (detectado en la revisión, después de los datos). Con noches
+  normales (95 frente a 71) no se cumple el criterio fijado: descontado el gen testigo, la diferencia no se distingue de
+  la que hay sin estaciones.
+- **22.2. Sin estaciones, la reserva es de 93-98 con noches de 50 ciclos y de 33-39 con noches de 5;** en el segundo
+  caso hay dos columnas estériles que pueden influir.
+- **22.3. Con noches de 50 ciclos no conviven dos estrategias** de cría en ninguna franja de latitud. Con noches cortas
+  no se puede decir: el testigo tiene dos jorobas aún más a menudo que el gen y el criterio no distinguía ese caso.
+- **22.4. Donde la tierra se vacía cada año quedan muchos menos linajes** (8 frente a 50 en 100 organismos, nueve años
+  después de marcarlos; sin estaciones, el polo conserva 46; es descriptivo), pero la variedad de los genes neutros baja poco y no pasa el criterio (ecuador/polo 1,21, en 3
+  de 6 semillas).
+
