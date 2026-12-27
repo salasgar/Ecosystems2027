@@ -413,7 +413,7 @@ Notas de Claude:
 Ideas que salen del experimento 23 (Claude, sin revisar por Juan Luis):
 
 - **Que la pareja no sea cualquiera.** En el 23, la pareja se elige sin mirar cómo le va, y heredar de ella quita casi todo lo
-  que da mezclar (que sea por eso es un razonamiento, sin medir). Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
+  que da mezclar (la pareja sale algo peor que quien cría, pero no se ha medido cuánto del freno viene de ahí). Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
   a la [atracción sexual](#atracción-sexual).
 - **¿Saca el sexo de los callejones?** Sin sexo, 3 semillas de 16 se quedaron con dos genes solapados y uno a medias; con sexo,
   ninguna. Son pocas para saberlo: habría que partir de genes ya solapados, como en el experimento 18.

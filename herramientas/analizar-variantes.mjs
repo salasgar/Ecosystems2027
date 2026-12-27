@@ -5,11 +5,13 @@
 //   node herramientas/analizar-variantes.mjs [--crudos /tmp/eco-cola/exp23-variantes]
 //        [--comprobar /tmp/eco-cola/exp23-crudos] [--salida CARPETA/resultados]
 //
+//   --crudos      la carpeta con los JSON o, para repetir la cuenta sin ellos, resultados/variantes-datos.json.gz
 //   --comprobar  compara, campo a campo, las muestras con las de la tanda principal (los mismos mundos)
 //
-// Escribe variantes.txt y variantes.json.
+// Escribe variantes.txt, variantes.json y, si lee los JSON, variantes-datos.json.gz con lo que usa de ellos.
 
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerArgumentos } from './argumentos.mjs';
@@ -26,7 +28,11 @@ const mas = (v) => `${f(media(v))} ± ${f(error(v))}`;
 
 const series = new Map();
 let muestras = 0, distintos = 0, sinPareja = 0;
-for (const nombre of readdirSync(o.crudos).filter((x) => x.endsWith('.json'))) {
+const guardados = o.crudos.endsWith('.gz') ? JSON.parse(gunzipSync(readFileSync(o.crudos))) : null;
+if (guardados) {
+  ({ muestras, distintos, sinPareja } = guardados.comprobacion);
+  for (const d of guardados.mundos) { if (!series.has(d.serie)) series.set(d.serie, []); series.get(d.serie).push(d); }
+} else for (const nombre of readdirSync(o.crudos).filter((x) => x.endsWith('.json'))) {
   const d = JSON.parse(readFileSync(join(o.crudos, nombre), 'utf8'));
   if (!series.has(d.serie)) series.set(d.serie, []);
   series.get(d.serie).push(d);
@@ -62,7 +68,7 @@ const di = (t = '') => lineas.push(t);
 const json = {};
 di('# Experimento 23: variantes buenas a la vez (medida añadida después de la tanda principal)');
 di(`# Mundos repetidos de la tanda: ${muestras} muestras comparadas, ${distintos} campos distintos${sinPareja ? `, ${sinPareja} sin pareja` : ''}`);
-di('# Una media por semilla; después, media de las semillas ± error típico. Sin las muestras del arranque ni las del primer año.');
+di('# Una media por semilla; después, media de las semillas ± error típico. Sin las muestras del arranque ni las del primer año, salvo las letras que se imponen y las parejas, que cuentan toda la simulación.');
 di('\nserie | semillas | letras buenas en juego (las tiene del 5 al 95 %) | parejas de letras buenas que compiten | muestras con alguna pareja que compite | variantes mejores que la media | letras que se imponen por año | días que tardan (mediana)');
 for (const [s, v] of [...series].filter(([k]) => !k.startsWith('comp'))) {
   const g = (h) => v.map((d) => media(d.muestras.filter((m) => m.dia > 356 && !m.arranque && m.letras).map(h)));
@@ -89,7 +95,7 @@ for (const base of ['sigue-cambia', 'origen']) for (const [a, b] of [['siempre',
     const hacen = Math.ceil(0.75 * d.length);
     const cumple = m > 2 * e && (!pareado || d.filter((v) => v > 0).length >= hacen) ? 1 : m < -2 * e && (!pareado || d.filter((v) => v < 0).length >= hacen) ? -1 : 0;
     const decide = pareado && a === 'siempre' && b === 'entero' && k === 'porAnio';
-    di(`${decide ? '2. CRITERIO ' : '   '}${base}, ${nombre}, ${a} menos ${b}: ${m > 0 ? '+' : ''}${f(m)} ± ${f(e)} (${pareado ? signos(d) : 'independientes'})${cumple ? ` · más de 2 errores típicos, ${cumple > 0 ? 'más' : 'menos'}` : ''}`);
+    di(`${decide ? '2. CRITERIO ' : '   '}${base}, ${nombre}, ${a} menos ${b}: ${m > 1e-9 ? '+' : ''}${f(Math.abs(m) < 1e-9 ? 0 : m)} ± ${f(e)} (${pareado ? signos(d.map((v) => (Math.abs(v) < 1e-9 ? 0 : v))) : 'independientes'})${cumple ? ` · más de 2 errores típicos, ${cumple > 0 ? 'más' : 'menos'}` : ''}`);
   }
 }
 if (series.has('sigue-cambia-siempre')) for (const s of ['sigue-cambia-siempre', 'sigue-cambia-entero', 'origen-siempre']) if (series.has(s)) {
@@ -107,4 +113,10 @@ for (const [s, v] of series) {
 mkdirSync(o.salida, { recursive: true });
 writeFileSync(join(o.salida, 'variantes.txt'), `${lineas.join('\n')}\n`);
 writeFileSync(join(o.salida, 'variantes.json'), `${JSON.stringify(json, (k, v) => (typeof v === 'number' ? Number(v.toPrecision(5)) : v))}\n`);
+if (!guardados) {
+  const mundos = [...series.values()].flat().map(({ serie, semilla, anios, donantes, muestras: v }) => ({
+    serie, semilla, anios, donantes, muestras: v.map(({ dia, arranque, letras, enJuego, compiten, mejores }) => ({ dia, arranque, letras, enJuego, compiten, mejores })),
+  }));
+  writeFileSync(join(o.salida, 'variantes-datos.json.gz'), gzipSync(JSON.stringify({ comprobacion: { muestras, distintos, sinPareja }, mundos }), { level: 9 }));
+}
 console.log(lineas.join('\n'));

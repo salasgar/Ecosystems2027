@@ -435,7 +435,8 @@ código, un tablero de 64 × 32 y una mutación de 0,002.
 - **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma de los niveles de los dos genes
   1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total,
   con ese ambiente no se ha visto que el sexo acelere la adaptación (−0,16 ± 0,15); en el estable y en el rápido, los niveles bajan (−0,74 ± 0,09 y −0,33 ± 0,11). Todo
-  esto es con una pareja tomada al azar entre los vecinos.
+  esto es con una pareja tomada al azar entre los vecinos, que sale algo peor que quien cría (−0,30 ± 0,01 de nivel; 16 de 16). No es que faltara qué juntar: sin sexo
+  hay letras buenas compitiendo en el 76 % de las muestras (medida añadida después). Mezclar las junta, pero no se ha visto que se impongan antes.
 - **23.5. Dos poblaciones de origen distinto se cruzan mal, porque a cada una los genes le salieron en otro sitio.** El 23 % de sus crías es inviable y el 58 %,
   peor que sus dos progenitores. Puestas en contacto dos mitades iguales salvo en el sitio de los genes, el intercambio baja a la mitad o menos (0,48 del normal tal como se fijó la
   medida; 0,36 al quitarle un suelo falso que se vio después), sin cortarse: no son dos especies. No se ha probado si dos poblaciones que vienen de una misma llegan a eso.

@@ -2,8 +2,7 @@
 
 **Estado (27-12-2026):** terminado, revisado (dos pasadas) y **fusionado en `main`**. Sin revisar por Juan Luis.
 
-**En marcha:** la tanda `exp23-variantes` (cola de la jornada; unos 16 minutos cuando le toque). Cuenta cuántas variantes buenas
-compiten a la vez. Corre desde `/tmp/exp23-variantes-codigo` y escribe en `/tmp/eco-cola/exp23-variantes`.
+**Añadido después de fusionar:** la cuenta de variantes buenas que compiten a la vez (`exp23-variantes`), analizada y en la ficha.
 
 - Ficha, criterios y resultados: `experimentos/23-sexo-en-el-cromosoma/EXPERIMENTO.md`. Órdenes, al final.
 - Motor: `js/motor/sexo.js` y `js/motor/ambiente.js`; enganches en `ciclo.js`, `cromosoma.js`, `mundo.js` y `serializar.js`.
@@ -16,5 +15,4 @@ compiten a la vez. Corre desde `/tmp/exp23-variantes-codigo` y escribe en `/tmp/
 **Sin arreglar, sin efecto hoy:** `genesLeidos[].secuencia` se queda con la secuencia vieja al cambiar el ambiente (nadie la lee), y la app no avisa de que
 `sexo = gen` y `umbralCromosoma` se estorban.
 
-**Siguiente paso:** al acabar `exp23-variantes`, `node herramientas/analizar-variantes.mjs`, que además comprueba que los mundos son los
-de la tanda, y pasar el resultado al apartado «Lo que falta por medir» de la ficha. Va en un commit aparte.
+**Siguiente paso:** ninguno pendiente. Las ideas para seguir están en «Lo que queda para después» de la ficha y en IDEAS (f).
