@@ -288,10 +288,11 @@ Notas de Claude, **en qué experimentos puede pasar:**
 
 **La puerta trasera, lo que sigue** *(ideas de Claude, del 2026-12-28, tras la [réplica](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md))*:
 
-- **Deshacer al nacer las mutaciones que bajan la cría,** desde los mundos topados, como Covert y otros (2013). Si aun así se escapa por la caza, no hacía falta cruzar un valle.
+- **¿Les costó algo a los linajes que cruzaron?** La réplica no lo sabe: midió a todos los que pierden la fotosíntesis, y casi todos los que cruzaron cazaban ya antes. Contar los vivos a los diez días separando a quienes ya comían lo que gastaban.
+- **Deshacer al nacer las mutaciones con las que se dejan menos vivos,** desde los mundos topados, como Covert y otros (2013). Ojo: las cazadoras crían más, pero mueren más; hay que mirar los vivos, no las crías. Si aun así se escapa por la caza, no hacía falta cruzar un valle.
 - **Varias copias de cada mundo entero, cambiando solo el azar** desde la bifurcación: da la probabilidad de escapar de cada mundo, y no solo cuántos escapan.
-- **¿Decide el camino la distancia entre los dos genes?** Apuntarla al bifurcar, con semillas nuevas y la predicción escrita antes: a 2 letras se escapa moviendo la defensa sin dejar de ser
-  planta; a 4 o más, moviendo la fotosíntesis y pasando por la caza.
+- **¿Influye en el camino la distancia entre los dos genes?** En los 15 escapes de la réplica, a 2 letras se salió moviendo la defensa sin dejar de ser planta, y a 4 o más, moviendo la fotosíntesis y pasando por la caza. Como regla ya falla: en la 1038, y en la 1025 y la 1047 tapiadas, se
+  abrió a 4 o 5 letras sin dejar de ser planta, y un mundo del artículo salió por la caza a 2. Quedaría ver, con semillas nuevas y apuntándola al bifurcar en todos los mundos, si cambia la frecuencia de cada camino.
 - **Con las copias que se suman** (`copiasGen = suma`), el camino directo debería ser más fácil y la puerta trasera, menos necesaria.
 
 ### Variantes del cromosoma circular

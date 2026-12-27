@@ -15,8 +15,8 @@ defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en
 zonas del tablero y no en otras) está hecha y en `main` desde el 2026-12-26, también con entrada propia.
 Faltan las corridas largas con nutrientes.
 
-**La [réplica de la «puerta trasera»](replica-puerta-trasera/REPLICA.md)** (característica 12) comprueba, con criterios escritos antes de simular y 25 mundos nuevos, lo
-que contó el artículo [«Callejones con puerta trasera»](../../articulos/callejones-evolutivos/index.html). Hecha el 2026-12-28 (hallazgos 8.P1 a 8.P5).
+**La [réplica de la «puerta trasera»](replica-puerta-trasera/REPLICA.md)** (característica 12) comprueba, con criterios escritos antes de simular y 25 mundos nuevos, la
+salida del tope que contó el artículo [«Callejones con puerta trasera»](../../articulos/callejones-evolutivos/index.html). No comprueba lo demás que cuenta: la convivencia de tres formas de vida y los linajes duraderos de cazadores. Hecha el 2026-12-28 (hallazgos 8.P1 a 8.P5).
 
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en

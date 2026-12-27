@@ -9,8 +9,14 @@ semillas (último cambio, `010efb0`, el 26-12 a las 20:52; la primera tanda empe
 
 **En resumen.** La puerta trasera **existe en mundos nuevos**: en 10 de 25 mundos topados, las plantas que escaparon del tope descendían de cazadoras que
 habían perdido la fotosíntesis. Con ella abierta escapan 15 de 25 en diez años; tapiada, 7 de 25. **No se ha demostrado que sea el camino
-habitual** (10 de los 15 escapes; los otros 5, sin dejar de ser plantas) **ni que haga falta.** Y la etapa sin fotosíntesis deja menos
-descendencia que quedarse topada: con lo escrito de antemano, **es cruzar un valle**, algo ya descrito, aunque aquí se cruce cambiando de oficio.
+habitual** (10 de los 15 escapes; los otros 5, sin dejar de ser plantas) **ni que haga falta.** La diferencia entre abierta y tapiada depende de qué se cuente como escape: con el 5 % de la
+población, que era lo fijado, es significativa; con el 10 o el 20 %, no (visto después).
+
+**¿Es cruzar un valle?** Con la regla escrita de antemano cuenta como valle: entre todos los que pierden la fotosíntesis, la etapa deja menos organismos vivos a los diez días que quedarse
+topada (24 de 25 mundos; mediana, 0,91). Pero es poco hondo donde se escapa por ella (0,98), esas cazadoras crían más y mueren más, y **no se ha medido si a los linajes que cruzaron les costó algo**: casi todos cazaban ya antes de
+perder la fotosíntesis.
+
+**Del artículo solo se comprueba la salida del tope,** con los parámetros de las 02:57. No se han comprobado la convivencia de tres formas de vida, los linajes duraderos de cazadores ni la salida con los parámetros de las 02:23.
 
 ## Qué se pone a prueba
 
@@ -232,8 +238,7 @@ no se prohíbe perder la fotosíntesis, sino volver a ella con más techo.
 - La muestra es cada 10 días. Una etapa de caza de menos de 20 días cuenta como camino débil, no como caza.
 
 - **De dónde parten las copias.** Los brazos salen de una copia del mundo entero (toda la población, con su sitio, su energía y el estado del azar), no
-  de un genotipo escogido. Es lo que aconseja el trabajo de Escondo y Ferguson (2026; solo he leído lo que cuenta de su resumen
-  `notas/jornada-2026-12-26/estado-del-arte-vida-artificial.md`): empezar con copias del genotipo más abundante subestima lo que la población podía dar, y
+  de un genotipo escogido. Es lo que aconseja el trabajo de Escondo y Ferguson (2026; solo se ha leído el resumen): empezar con copias del genotipo más abundante subestima lo que la población podía dar, y
   seguir el linaje ganador lo sobrestima. Lo que falta aquí es **repetir**: de cada mundo hay una sola copia por brazo, así que no se sabe
   con qué probabilidad escaparía cada mundo, solo cuántos escapan. *(Añadido el 28-12.)*
 
@@ -261,7 +266,11 @@ ningún resultado mientras falte algo.
 falta. Que C2 no se cumpla tampoco demuestra que los dos caminos sean igual de frecuentes: ya se sabía que con 15 escapes pedía 12.
 
 Qué mide C3: tapiada, nadie puede escapar por la caza, porque se le mata. Lo que enseña es que los demás caminos **no la sustituyen** en diez
-años: de los 10 mundos que escapan por la caza, tapiados solo escapan 2. Los 5 que escapan directamente lo hacen también tapiados.
+años: de los 10 mundos que escapan por la caza, tapiados solo escapan 2. En tres de los otros ocho quedaban pocas topadas con las que probar otro camino (de media en los dos últimos años,
+el 8 % de la población en la 1006, el 2 % en la 1039 y el 3 % en la 1046).
+
+Los 5 mundos que escapan directamente escapan también tapiados, pero tres de ellos (1001, 1016 y 1056) son la misma simulación: nadie había abierto por la caza y el brazo se copió, como estaba previsto. La
+prueba propia son dos, 1003 y 1030. En total son copia 7 de los 25 mundos; no pueden contar ni a favor ni en contra en C3.
 
 ### Las predicciones
 
@@ -274,26 +283,36 @@ años: de los 10 mundos que escapan por la caza, tapiados solo escapan 2. Los 5 
 | 5. Sin ataque escapa menos del 10 %, pero hay aperturas por azar | Acertada: 0 de 8 mundos, y 174 aperturas que no prosperan (nunca pasan del 0,2 % de la población) |
 | 6. Por la caza nacen muchas más aperturas por año de vida | Acertada: 7 806 por millón de años de cazadora de linaje topado y 296 por millón de años de planta topada |
 
-### ¿Otro oficio o un valle?: un valle
+### ¿Otro oficio o un valle?: con la regla escrita, un valle; con tres salvedades
 
-Descendientes vivos a los diez días, por cada uno que deja una planta topada del mismo mundo en los mismos días (brazo `caza`):
+Organismos vivos a los diez días por cada uno que deja una planta topada del mismo mundo en los mismos días (brazo `caza`). **El propio organismo cuenta si sigue vivo**: no son solo crías, sino si el
+grupo crece o mengua. La última columna cuenta solo a los nacidos en esos diez días.
 
-| Quién | Mediana de los mundos (extremos) | Mundos en que deja menos / más |
-|---|---|---|
-| Acaba de perder el gen de la fotosíntesis (menos de 3 muestras) | **0,23** (0,01 a 0,81) | 25 / 0 |
-| Cazadora asentada (3 muestras o más sin él) | **0,99** (0,86 a 1,02) | 17 / 6 (p = 0,017) |
-| **Toda la etapa sin el gen (la que decide)** | **0,91** (0,01 a 1,00) | **24 / 1** (p < 0,001) |
-| Escapada | 1,04 (1,00 a 1,13) | 1 / 16 |
+| Quién | Vivos: mediana de los mundos (extremos) | Vivos: mundos con menos / más | Solo nacidos: mediana; mundos con menos / más |
+|---|---|---|---|
+| Acaba de perder el gen de la fotosíntesis (menos de 3 muestras) | **0,23** (0,01 a 0,81) | 25 / 0 | 0,29; 24 / 1 |
+| Cazadora asentada (3 muestras o más sin él) | **0,99** (0,86 a 1,02) | 17 / 6 (p = 0,017) | **1,35**; 1 / 22 |
+| **Toda la etapa sin el gen (la que decide)** | **0,91** (0,01 a 1,00) | **24 / 1** (p < 0,001) | **1,22**; 6 / 19 |
+| Escapada | 1,04 (1,00 a 1,13) | 1 / 16 | 0,90; 14 / 3 |
 
-Lo escrito de antemano era: si toda la etapa deja menos en significativamente más de la mitad de los mundos, **es un valle**. Lo es, y hay que contarlo así. Lo caro es la entrada:
-quien acaba de perder la fotosíntesis deja unas cuatro veces menos descendientes; quien se asienta como cazadora deja casi tantos descendientes como una
-topada.
+Lo escrito de antemano era: si toda la etapa deja menos en significativamente más de la mitad de los mundos, **es un valle**. Se cumple, y el
+veredicto se queda así. Lo caro es la entrada. Pero hay tres cosas que impiden leerlo como «los que escaparon pagaron un precio» (las cuentas de las dos últimas son posteriores a los datos; `posterior.txt`, K y L):
+
+1. **La cazadora no cría menos: cría más y muere más.** Contando solo los nacidos, el signo se da la vuelta: toda la etapa deja 1,22 veces los de una topada, y más en 19 mundos de 25. Para saber si un grupo crece o mengua vale la
+   cuenta de vivos, que es la que se fijó.
+2. **Se cuenta a todos los que pierden el gen, no a los linajes que cruzaron.** Y estos no eran como los demás: de las 68 aperturas por la caza que llegaron al 0,5 % de la población, 61 venían de topadas que, según la dieta, ya sacaban de presas al menos lo que
+   gastaban (mediana, 2,9 veces), y 60 de topadas con un ataque de 2 o más. En esos 10 mundos, la dieta de las topadas en general es 0,16 (mediana). La dieta está inflada (abajo se explica), pero el ataque no. A quien ya vive de cazar, perder la fotosíntesis
+   puede costarle poco o nada. No se puede saber, porque no se guardó la descendencia separada por dieta. No vale para todos: en la semilla 1035, la apertura que más creció venía de una topada que apenas comía (0,04).
+3. **Donde se cruzó es poco hondo.** En los 10 mundos que escapan por la caza, toda la etapa da 0,98 de mediana (menos en 9, más en 1) y la cazadora asentada, 1,00. El 0,91 lo bajan los otros 15 (0,80). Y que un grupo asentado dé
+   cerca de 1 dice poco: es lo que da cualquiera que ni crece ni mengua.
 
 ### Lo demás que se dijo que se daría
 
-- **¿Comían los que escapan sin dejar de ser plantas? Casi todos, sí.** De las 21 aperturas directas que llegaron al 0,5 %, ponderadas por su tamaño, solo el 6 %
-  abrió sin comer (dieta menor del 5 %). «Directo» quiere decir «sin dejar de ser planta», no «sin cazar». La dieta es la de la línea de antepasados: lo que uno comió
+- **¿Comían los que escapan sin dejar de ser plantas? En el brazo `caza`, casi todos.** De sus 21 aperturas directas que llegaron al 0,5 %, ponderadas por su tamaño, solo el 6 %
+  abrió sin comer (dieta menor del 5 %). En `tapiada` es el 20 %, y los dos mundos que solo allí escapan sin pasar por la caza (1025 y 1047) lo hacen con dieta 0. «Directo» quiere decir «sin dejar de ser planta», no «sin cazar». La dieta es la de la línea de antepasados: lo que uno comió
   se apunta entero a cada descendiente, así que sirve para comparar y no como balance de energía.
+- **Qué pasa en los 10 mundos que no escapan.** En siete, al final las topadas siguen siendo del 32 al 93 % de la población (1010, 1021, 1029, 1042, 1049, 1054 y 1068). En dos ganan plantas que nunca tuvieron
+  tope (1058, con el 85 %, y 1067, con el 71 %). En la 1038 llega a abrir el 45 % de la población, sin dejar de ser planta, pero casi ninguna se defiende más de lo que permitía el tope (1,0 %).
 - **Solo mundos con menos del 10 % de plantas sin tope al bifurcar (17):** por la caza, 7; solo con la puerta abierta 5, solo tapiada 0; p = 0,031.
 - **Solo escapadas que partían de un techo de 5 o menos:** con caza, 5 mundos por la caza y 5 directos; tapiada, 7 directos.
 - **Tapiar mata a muy pocos:** 158 245 en total y, en los mundos que solo escapan con la puerta abierta, entre el 0,002 y el 0,22 % de las muertes. De todos ellos, 24 venían del
@@ -310,30 +329,36 @@ topada.
 Cuentas en [`posterior.txt`](resultados/posterior.txt), con [`posterior.mjs`](posterior.mjs).
 
 - **C3 depende del listón.** Con el 1, el 2 o el 5 % de la población (el 5 % era el fijado) la diferencia es significativa. Con el 10 % (6 mundos frente a 1; p = 0,063) y con el 20 % (4 frente a 1; p = 0,19), no;
-  con el 40 % vuelve a serlo (5 frente a 0; p = 0,031). La mitad de los escapes por la caza son pequeños (del 6 al 13 % de la población) cuando se dejan de seguir, dos años después o al acabar los 10.
+  con el 40 % vuelve a serlo (5 frente a 0; p = 0,031). Los listones altos miden peor: cada brazo se corta dos
+  años después de llegar al 5 %, y los escapes por la caza llegan tarde. La mitad de ellos son pequeños: su máximo va del 6 al 13 % de la población, y al dejar de seguirlos están entre el 5,3 y el 11,6 %. La 1046 llega al 5 % en el año 9,9, así que apenas se siguió.
 - **Un escape no siempre se queda:** de los 15 con la puerta abierta, 13 seguían en el 5 % o más al final, y 8 en el 20 %.
 - **Por la caza se tarda más:** 7,4 años de mediana hasta el 5 % (de 3,1 a 9,9), frente a 2,2 en los directos (de 1,5 a 2,6). Como un mundo se deja de seguir dos años después de
   escapar, en los que escapan pronto no se sabe si habrían escapado después por la caza. Y con más de 10 años podrían salir más por ella.
-- **Cada camino mueve un gen distinto.** Los 10 escapes por la caza mueven el de la fotosíntesis; los 5 directos, el de la defensa.
+- **En los 15 escapes del brazo `caza`, cada camino mueve un gen distinto.** Los 10 por la caza mueven el de la fotosíntesis; los 5 directos, el de la defensa. Fuera de ahí no siempre es así: tapiada, la 1025 escapa directamente moviendo el de la fotosíntesis.
 - **La disposición de partida quizá influya en el camino, pero no lo decide.** En los 5 mundos que escapan directamente, los dos genes empezaban a 2 letras uno de otro; en los 10 que escapan por la caza, a entre 4 y
-  9. La semilla 8 del artículo (genes en 3 y 1) lo cumple; la 4, con los genes en los mismos sitios, **no**: escapó por la caza. Y en la 1068 las pocas aperturas guardadas parten también de una separación de 2, y no escapó. De la mayoría de los
-  mundos que no escapan no se guardó la disposición. Es una pista, no un resultado.
-- **Una salida tapiada lo es por la rendija prevista** en los límites, o lo parece: en la semilla 1025, el gen de la fotosíntesis acaba en el mismo sitio (de 5 a 17) por la caza y, tapiada, sin dejar de ser planta.
+  9. La semilla 8 del artículo (genes en 3 y 1) lo cumple; la 4, con los genes en los mismos sitios, **no**: escapó por la caza.
+  En estos mismos datos hay más casos en contra (`posterior.txt`, M). A 4 o 5 letras se abre también sin dejar de ser planta: en la 1038 (el 45 % de la población, sin llegar a escapar) y, tapiadas, en la 1025 y la 1047, que escapan así. Y a 2 letras
+  se abre también por la caza: en la 1003 (6 %) y la 1068 (15 %), sin que esas lleguen a defenderse más. De la mayoría de los mundos que no escapan no se guardó la disposición. Es una pista floja, no un resultado.
+- **La salida de la 1025 tapiada no es la rendija prevista en los límites.** La misma apertura directa, de un linaje sin ataque que no comía, está en los dos brazos. Con la puerta abierta se queda en el 14 % de la población y ganan las que vienen de la caza; tapiada, llega al 46 %.
 - **Son etapas largas:** los linajes que abren por la caza en esos 10 mundos llevaban entre 1 mes y 4,5 años seguidos sin el gen; la mediana, 1,4 años.
-- **Donde se escapa por la caza, las cazadoras asentadas dejan tantos descendientes como las topadas** (de 0,99 a 1,02 en los 10 mundos; en los demás, de 0,86 a 1,00). Puede ser la causa de que la puerta funcione allí, o consecuencia de otra cosa.
+- **Donde se escapa por la caza, las cazadoras asentadas dejan tantos vivos como las topadas** (de 0,99 a 1,02 en los 10 mundos; en los demás, de 0,86 a 1,00). Puede ser la causa de que la puerta funcione allí, o consecuencia de otra cosa.
 
 ## Qué se puede decir y qué no
 
 - **Sí:** en este juego de parámetros, un linaje atascado por el solape de dos genes sale a veces pasando por otra forma de vida, sin que nadie cambie el
   ambiente; y si se impide, los demás caminos no lo compensan en diez años.
-- **No:** que sea la única salida, la habitual o la necesaria; que no haya coste en el paso; ni que valga con otras tablas de código, otras longitudes u otra luz.
-- **Frente a lo ya publicado** (cotejo en `bibliografia-a-fondo.md` y `bibliografia-pendientes.md`). Pasar por algo peor para llegar a algo mejor está en
+- **No:** que sea la única salida, la habitual o la necesaria; que a los linajes que cruzaron les costara algo, ni que no les costara; ni que valga con otras tablas de código, otras longitudes u otra luz.
+- **Del artículo se replica** una cosa: se sale del tope pasando por la caza, con los parámetros de las 02:57 y en mundos nuevos.
+- **No se confirma** que sea el camino habitual (3 de 4 salidas en el artículo, que tampoco lo daba por demostrado; 10 de 15 aquí, p = 0,15) ni que haga falta (esto el artículo no lo decía).
+- **No se ha comprobado** la convivencia de las tres formas de vida, ni los linajes duraderos de cazadores, ni la salida con los parámetros de las 02:23, que es uno de los tres mundos del artículo en que se salió por la caza.
+- **Frente a lo ya publicado** (referencias al final; el cotejo está en notas de trabajo que no se suben al repositorio). Pasar por algo peor para llegar a algo mejor está en
   Lenski y otros (2003), y que cambiar lo que se selecciona saque de un atasco, en Steinberg y Ostermeier (2016) y de Vos y otros (2015), que cambiaban el ambiente desde fuera. Lo que aquí se añade es que lo hace el propio linaje al
   cambiar de oficio. No haber encontrado nada igual no prueba que no exista.
 
 ## Lo que queda para después
 
-- **La prueba que separa del todo «otro oficio» y «valle»,** al estilo de Covert y otros (2013): repetir desde los mundos topados deshaciendo al nacer las mutaciones que bajan la cría.
+- **Medir el coste en los linajes que cruzan:** guardar los vivos a los diez días separando a quienes, antes de perder la fotosíntesis, ya comían lo que gastaban.
+- **La prueba que separa del todo «otro oficio» y «valle»,** al estilo de Covert y otros (2013): repetir desde los mundos topados deshaciendo al nacer las mutaciones con las que se dejan menos vivos.
 - **Varias copias de cada mundo por brazo,** cambiando solo el azar desde la bifurcación, para saber con qué probabilidad escapa cada uno.
 - **La disposición de los genes:** apuntarla al bifurcar en todos los mundos y ver, con semillas nuevas, si la separación predice el camino.
 - **Otra tabla de código y cromosomas más largos.**
@@ -371,3 +396,11 @@ Todas de Claude (Opus 5.6), 2026-12-26, sin revisar por Juan Luis.
 | **Pendiente de Juan Luis:** el techo se calcula con el umbral de la fila con más luz | Con el de la fila de cada uno: el techo cambiaría al mudarse de latitud, y podría abrirse o cerrarse sin mover ningún gen |
 
 Otra decisión pendiente, que no afecta a esta réplica porque no usa cadena trófica: si `poblacionArranque`, con ella, cuenta todos los organismos (como ahora) o solo las plantas.
+
+## Referencias
+
+- Covert, A. W. y otros (2013). *PNAS* 110, E3171-E3178. [doi](https://doi.org/10.1073/pnas.1313424110). Leído solo el resumen.
+- de Vos, M. G. J. y otros (2015). Breaking evolutionary constraint with a tradeoff ratchet. *PNAS* 112, 14906-14911. [doi](https://doi.org/10.1073/pnas.1510282112). Leída la prepublicación.
+- Escondo, N. y Ferguson, A. J. (2026). Summarizing Populations: Characterizing the Effects of Sampling in Computational Evolutionary Replay Experiments. *ALIFE 2026*. [doi](https://doi.org/10.1162/isal.a.1014). Leído solo el resumen.
+- Lenski, R. E. y otros (2003). The evolutionary origin of complex features. *Nature* 423, 139-144.
+- Steinberg, B. y Ostermeier, M. (2016). Environmental changes bridge evolutionary valleys. *Science Advances* 2, e1500921.

@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CAMINOS } from '../../../herramientas/puerta-trasera-medida.mjs';
-import { caminoDelMundo, colaBinomial, descendenciaRelativa } from '../../../herramientas/puerta-trasera-analisis.mjs';
+import { caminoDelMundo, colaBinomial, descendenciaRelativa, wilson } from '../../../herramientas/puerta-trasera-analisis.mjs';
 
 const E = process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), 'resultados/mundos'), R = {};
 for (const f of readdirSync(E)) { const m = /^s(\d+)-(\w+)\.json$/.exec(f); if (m) (R[m[1]] ??= {})[m[2]] = JSON.parse(readFileSync(join(E, f), 'utf8')); }
@@ -49,3 +49,30 @@ for (const k of [0, 3]) { const t = [0, 1, 2, 3].map((j) => suma(M.map((m) => m.
 titulo('J. Predicciones: raíces');
 { const r = Object.values(R).map((x) => x.raiz); console.log(`llegan a la mitad topada ${r.filter((x) => x.bifurca !== null).length} de ${r.length} (${pct(r.filter((x) => x.bifurca !== null).length / r.length)})`); }
 { const w = S.filter((s) => R[s].sinataque); console.log(`sin ataque (${w.length}): máximo de abiertas ${pct(Math.max(...w.map((s) => R[s].sinataque.abiertas.max)), 2)}, de escapadas ${pct(Math.max(...w.map((s) => R[s].sinataque.mejor.total)), 2)}; aperturas que llegan al 1 %, contando las que no se defienden: ${suma(w.map((s) => suma(CAMINOS.map((k) => R[s].sinataque.aperturas.abiertas[k][2]))))}`); }
+
+console.log('\nAÑADIDO tras la primera pasada de la revisión independiente (28-12-2026).');
+titulo('K. La etapa sin el gen, contando también al propio organismo si sigue vivo (lo que decide) y solo a los nacidos en esos diez días');
+for (const [t, w] of [['los 25 mundos', S], ['los que escapan por la caza', porCaza], ['los demás', S.filter((s) => !porCaza.includes(s))]]) for (const [g, l] of [['recien', ['recien']], ['cazadoras', ['cazadoras']], ['toda la etapa', ['recien', 'cazadoras']], ['escapadas', ['escapadas']]]) {
+  const b = w.map((s) => R[s].caza), v = descendenciaRelativa(b, l), h = descendenciaRelativa(b, l, 2), x = (d) => `${n(med(d.v))} (menos en ${d.menos}, más en ${d.mas}; p de menos ${n(d.pMenos, 3)}, de más ${n(d.pMas, 3)})`;
+  console.log(`${t} · ${g}: vivos ${x(v)} · nacidos ${x(h)}`);
+}
+{ const v = M.map((m) => m.caza.descendencia.topadas).map((d) => d[1] / d[0]); console.log(`las topadas dejan por organismo entre ${n(Math.min(...v))} y ${n(Math.max(...v))} vivos a los diez días, contándose ellas`); }
+titulo('L. De dónde venían las aperturas por la caza del 0,5 % o más (brazo «caza»): cómo era su última antepasada topada');
+{ const a = M.flatMap((m) => m.caza.aperturasMayores.filter((x) => x.camino === 'caza').map((x) => ({ s: m.raiz.semilla, ...x }))), c = (f) => a.filter(f).length;
+  console.log(`${a.length} aperturas, en ${new Set(a.map((x) => x.s)).size} mundos: dieta de topada de 1 o más, ${c((x) => x.dietaTopada >= 1)}; mediana ${n(med(a.map((x) => x.dietaTopada)))}; ataque de topada de 2 o más, ${c((x) => x.ataqueTopada >= 2)}; mediana ${n(med(a.map((x) => x.ataqueTopada)))}`);
+  for (const s of porCaza) { const x = R[s].caza.aperturasMayores.filter((y) => y.camino === 'caza')[0]; console.log(`s${s}, la que más creció: dieta de topada ${n(x.dietaTopada)}, ataque de topada ${n(x.ataqueTopada, 1)}`); } }
+titulo('M. Separación entre los genes: los casos que no encajan en «a 2 letras, directo; a 4 o más, por la caza»');
+for (const b of ['caza', 'tapiada']) for (const s of S.filter((x) => !(b === 'tapiada' && R[x][b].copiadaDeCaza))) {
+  const g = new Map();
+  for (const a of R[s][b].aperturasMayores) { const d = ((a.de[0] - a.de[1]) % 30 + 30) % 30, porLaCaza = a.camino === 'caza' || a.camino === 'debil'; if ((d === 2) === porLaCaza) { const k = `${a.camino}, a ${d} letras, mueve ${a.mueve}`, q = g.get(k) ?? [0, 0, 0]; g.set(k, [q[0] + 1, Math.max(q[1], a.max), Math.max(q[2], a.maxReal)]); } }
+  for (const [k, [c, m, r]] of g) console.log(`${b.padEnd(7)} s${s}: ${k}: ${c} aperturas; la mayor llega al ${pct(m, 1)} (escapadas, ${pct(r, 1)})${R[s][b].escapa ? ' · el mundo escapa' : ' · el mundo no escapa'}`);
+}
+{ const x = R[1038].caza; console.log(`s1038, brazo caza: máximo de abiertas ${pct(x.abiertas.max, 1)} (${CAMINOS.map((k, i) => `${k} ${pct(x.abiertas.reparto[i], 1)}`).join(', ')}); de escapadas ${pct(x.mejor.total, 1)}`); }
+titulo('N. Otras comprobaciones');
+console.log(`mundos en que «tapiada» es copia de «caza» porque nadie abrió por la caza: ${S.filter((s) => R[s].tapiada.copiadaDeCaza).join(', ')}`);
+for (const s of S.filter((x) => R[x].caza.escapa && !R[x].tapiada.escapa)) { const f = R[s].tapiada.serie.slice(-18), c = (k) => pct(suma(f.map((x) => x[k])) / f.length); console.log(`s${s} tapiada, media de los dos últimos años: topadas ${c('topadas')}, sin defensa ${c('sinDefensa')}, cazadoras ${c('cazadoras')}, libres ${c('libres')}`); }
+console.log(`escapes por la caza de menos del 20 %: ${porCaza.filter((s) => R[s].caza.mejor.total < 0.2).map((s) => `s${s} máximo ${pct(R[s].caza.mejor.total, 1)}, al final ${pct(total(R[s].caza.serie.at(-1)), 1)}`).join(' · ')}`);
+for (const b of ['caza', 'tapiada']) { const a = M.flatMap((m) => m[b].aperturasMayores.filter((x) => x.camino === 'directo')), t = suma(a.map((x) => x.max)); console.log(`${b}: ${a.length} aperturas directas del 0,5 % o más; abren sin comer (dieta menor del 5 %), ponderadas por su tamaño, ${pct(suma(a.filter((x) => x.dietaAbrir < 0.05).map((x) => x.max)) / t)}`); }
+for (const s of [1025, 1047]) { const x = R[s].tapiada.aperturasMayores.filter((y) => y.camino === 'directo')[0]; console.log(`s${s} tapiada, la apertura directa mayor: dieta ${n(x.dietaTopada)} de topada y ${n(x.dietaAbrir)} al abrir`); }
+console.log(`0 de 8: intervalo del 95 %, de ${wilson(0, 8).map((x) => pct(x)).join(' a ')}`);
+for (const s of S.filter((x) => !R[x].caza.escapa)) { const f = R[s].caza.serie.at(-1); console.log(`no escapa s${s}: al final topadas ${pct(f.topadas)}, libres ${pct(f.libres)}, sin defensa ${pct(f.sinDefensa)}, cazadoras ${pct(f.cazadoras)}, abiertas ${pct(suma(f.abiertas))}; máximo de abiertas ${pct(R[s].caza.abiertas.max, 1)}`); }

@@ -283,16 +283,19 @@ simular.
 [REPLICA.md](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md). El artículo «Callejones con puerta trasera» vio, después de mirar los datos,
 que algunas plantas salían del tope que les pone el solape de dos genes descendiendo de cazadoras que habían perdido la fotosíntesis. Aquí los criterios se
 escribieron antes: 25 mundos nuevos con la mitad de la población topada, seguidos 10 años (o hasta dos años después de escapar). *Escapar*: que el 5 % de la población
-tenga más defensa de la que permitía el tope de sus antepasadas. Un solo juego de parámetros y una tabla de código, cromosomas de 30 letras.
+tenga más defensa de la que permitía el tope de sus antepasadas. Un solo juego de parámetros y una tabla de código, cromosomas de 30 letras. Del artículo solo se comprueba esa salida, con los parámetros de las 02:57: ni la convivencia de
+tres formas de vida, ni los linajes duraderos de cazadores, ni los parámetros de las 02:23.
 
 - **8.P1. La puerta trasera existe en mundos nuevos.** En 10 de 25 (del 23 al 59 %) se escapa pasando por la caza.
 - **8.P2. Tapiarla reduce los escapes.** Matando a quien vuelve de la caza a ser planta con más techo, escapan 7 de 25 en vez de 15. En 8 mundos solo se escapa con la
-  puerta abierta, y en ninguno solo tapiada (p = 0,004). Con otros listones distintos del 5 % fijado, la diferencia no siempre es significativa (posterior).
+  puerta abierta, y en ninguno solo tapiada (p = 0,004). Lo que enseña es que los otros caminos no la sustituyen en diez años. Depende del listón: era el 5 % de la población; con el 10 % (6 mundos frente a 1; p = 0,06) y el
+  20 % (4 frente a 1; p = 0,19) la diferencia no es significativa (visto después de mirar los datos).
 - **8.P3. No se ha demostrado que sea el camino habitual ni que haga falta.** Son 10 de los 15 escapes (p = 0,15); los otros 5 lo hacen sin dejar de ser plantas, y tapiada
   sigue escapando el 28 %.
-- **8.P4. Es cruzar un valle.** Toda la etapa sin fotosíntesis deja menos descendientes que quedarse topada en 24 de 25 mundos (mediana, 0,91 a los diez días). Lo caro es la entrada (0,23); la
-  cazadora asentada deja casi los mismos (0,99).
-- **8.P5. Sin ataques no escapa nadie:** 0 de 8 mundos, frente a 6 de esos 8 con ataques. No dice por cuál de las dos cosas: sin ataques no hay puerta, pero tampoco motivo para defenderse.
+- **8.P4. Con la regla escrita antes cuenta como cruzar un valle, pero no se sabe si a los linajes que cruzaron les costó algo.** Contando a todos los que pierden la fotosíntesis, la etapa deja menos organismos vivos a los diez días (ellos incluidos) que quedarse topada: en 24 de 25
+  mundos; mediana, 0,91. Lo caro es la entrada (0,23). Tres salvedades: contando solo los nacidos es al revés (1,22; más en 19 mundos de 25), porque las cazadoras crían más y mueren más; en los 10 mundos en que se escapa por ella la mediana es 0,98 (posterior); y casi todos los linajes que cruzaron
+  cazaban ya antes de perderla: 60 de 68 aperturas venían de topadas con un ataque de 2 o más (posterior).
+- **8.P5. Sin ataques no escapó nadie:** 0 de 8 mundos (el intervalo del 95 % llega al 32 %), frente a 6 de esos 8 con ataques. No dice por cuál de las dos cosas: sin ataques no hay puerta, pero tampoco motivo para defenderse.
 
 ## Experimento 18: callejones evolutivos en el cromosoma
 
@@ -401,7 +404,8 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
   que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
 - **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
 - **En la réplica de la puerta trasera (8.P1 a 8.P5), ¿qué decide si un mundo escapa por la caza, sin dejar de ser planta, o no escapa?** Los 5 que escaparon directamente tenían los dos
-  genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9; pero un mundo del artículo no lo cumple. Harían falta semillas nuevas y apuntar la disposición de todos.
+  genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9. Es una pista floja: no la cumplen un mundo del artículo
+  ni varios casos de estos mismos datos (1038; 1025 y 1047 tapiadas; aperturas de la 1003 y la 1068). Harían falta semillas nuevas y apuntar la disposición de todos.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
 - **En el experimento 23, ¿ganaría el sexo si la pareja no fuera cualquiera?** Mezclar sube los niveles y heredar de un vecino al
