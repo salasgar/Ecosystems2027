@@ -17,14 +17,16 @@
 //      en 2, 3 y 7 cada testigo paga lo que pagaría su gen con ese valor, sin
 //      hacer nada a cambio; va a la partida `testigos`.
 //   4. muere si la reserva queda por debajo de 0
-//   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa)
+//   5. muerte al azar: probabilidad μ·(vecinas ocupadas de su misma capa); con la
+//      longevidad leída del cromosoma, por el riesgo que le deje su nivel
 //   6. salto: a ciegas los errantes, en línea recta los que tienen rumbo
 //   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
 //       ver capacidades.js
 //   6b. (cadena trófica) el herbívoro se come la planta de su casilla; el
 //       carnívoro intenta cazar a un herbívoro de una casilla vecina
 //   7. reproducción (las plantas de la cadena trófica lanzan una semilla); con la
-//      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad
+//      capacidad de reproducirse leída del cromosoma, solo con cierta probabilidad.
+//      Con reproducción sexual (experimento 23), antes de nacer se elige pareja (sexo.js)
 //
 // Con la cadena trófica y días de arranque, al empezar cada día del arranque se
 // reponen las especies de animales que hayan bajado del mínimo (mundo.js, reponer).
@@ -38,7 +40,9 @@
 // en que nacen.
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
-import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
+import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque, parteDeToxicos } from './cromosoma.js';
+import { elegirPareja } from './sexo.js';
+import { ambienteAlDia } from './ambiente.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
 import { vivirParasitos, nacerConParasitos, enterrarParasitos, moverParasitos } from './parasitos.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
@@ -155,10 +159,18 @@ export function avanzar(mundo, nCiclos) {
   // Cromosoma circular (experimento 8): las cifras del reparto se leen del cromosoma.
   const conCromosoma = mundo.cromosoma !== null;
   // Capacidades que el cromosoma puede dar además (apagadas: `false` y `null`).
+  const conGenesLeidos = mundo.genesLeidos.length > 0; // capacidad, umbral, reserva, distancia o riesgo
+  const riesgo = mundo.riesgo; // con longevidad leída del cromosoma; si no, null
   const movilidadCromosoma = mundo.cromMovilidad;
   const umbralCria = mundo.umbralCria;
+  const conSexo = mundo.conSexo; // reproducción sexual (experimento 23)
   // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
   const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
+  // Ciclo en que aparecen los tóxicos (experimento 21); 0 = desde el principio.
+  const desdeToxicos = p.inicioToxicos * p.diasPorAnio * D;
+  // Con subida, la parte de su coste que tienen ya: se calcula al empezar cada día.
+  const subenToxicos = campoToxico1 !== null && p.aniosSubidaToxicos > 0;
+  let parteToxicos = subenToxicos ? parteDeToxicos(p, Math.floor(mundo.t / D)) : 1;
   const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
   let cToxicos = 0, cNutrientes = 0;
   // Lo que cuesta cada letra del cromosoma (experimento 19); 0 = nada, y no se toca ninguna cuenta.
@@ -213,6 +225,8 @@ export function avanzar(mundo, nCiclos) {
     const dia = Math.floor(t / D);
     if (dia !== mundo.diaVisto) {
       alEmpezarDia(mundo, dia);
+      if (mundo.cambiosAmbiente !== null) ambienteAlDia(mundo, dia);
+      if (subenToxicos) parteToxicos = parteDeToxicos(p, dia);
       if (luzCambia) {
         g = gananciaEnDia(p, dia);
         gMitad = g / 2;
@@ -341,9 +355,9 @@ export function avanzar(mundo, nCiclos) {
         cGastoReserva += gr;
       }
       // Tóxicos de la casilla: cuestan según lo que al organismo le falte de resistencia.
-      if (campoToxico1 !== null) {
+      if (campoToxico1 !== null && t >= desdeToxicos) {
         const cc = f * n + cl;
-        const tx = campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i];
+        const tx = parteToxicos * (campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i]);
         if (tx > 0) {
           E -= tx;
           cGastoFijo += tx;
@@ -399,7 +413,8 @@ export function avanzar(mundo, nCiclos) {
         }
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
         if (k < kMinimo) k = kMinimo; // como si tuviera al menos esas vecinas (0: nada cambia)
-        if (entero32(est) < k * 536870912) { // k/8 de 2^32
+        // k/8 de 2^32; con longevidad, por el riesgo que le deje la suya.
+        if (entero32(est) < (riesgo === null ? k * 536870912 : k * 536870912 * riesgo[i])) {
           vivo = false;
           cAzar++;
         } else {
@@ -674,6 +689,14 @@ export function avanzar(mundo, nCiclos) {
               if (rej[de] < 0) destino = de;
             }
           }
+          // Reproducción sexual (experimento 23): con quién se cruza, si se cruza, y lo que cuesta.
+          let costeSexo = 0;
+          if (conSexo && destino >= 0) {
+            est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+            costeSexo = elegirPareja(mundo, i, ff, cc, E - (dada + coste + costeT), est);
+            ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            if (costeSexo < 0) destino = -1; // no le llega para pagarlo: en este ciclo no cría
+          }
           if (destino >= 0) {
               {
                 const j = N++;
@@ -681,10 +704,10 @@ export function avanzar(mundo, nCiclos) {
                 dosNormales(est);
                 let hv = vel[i] + sigmaV * Z[0];
                 if (hv < 0 || semilla) hv = 0; // las plantas no se mueven
-                const hC = C * Math.exp(sigmaLog * Z[1]);
+                let hC = C * Math.exp(sigmaLog * Z[1]);
                 dosNormales(est);
-                const hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
-                const hReserva = dada * Math.exp(sigmaLog * Z[1]);
+                let hUmbral = umbral[i] * Math.exp(sigmaLog * Z[0]);
+                let hReserva = dada * Math.exp(sigmaLog * Z[1]);
                 dosNormales(est);
                 let hTestigo = testigoVel[i] + sigmaV * Z[0];
                 if (hTestigo < 0) hTestigo = 0;
@@ -736,7 +759,7 @@ export function avanzar(mundo, nCiclos) {
                   hTDistCria = testigoDistCria[i] * Math.exp(sigmaLog * Z[1]);
                   if (hTDistCria < 1) hTDistCria = 1 / hTDistCria;
                 }
-                const hE = dada > hC ? hC : dada;
+                let hE = dada > hC ? hC : dada;
                 // Con distancia (semilla o gen), nace en el punto al que se ha lanzado.
                 const lanzada = semilla || distHeredable;
                 const hx = lanzada ? sx : hc + entero32(est) / DOS32 - 0.5;
@@ -760,6 +783,13 @@ export function avanzar(mundo, nCiclos) {
                 if (conCromosoma) {
                   nacerConCromosoma(mundo, i, j, est);
                   if (movilidadCromosoma) hv = vel[j]; // la velocidad sale del cromosoma de la cría
+                  if (conGenesLeidos) {
+                    // Los genes que se lean del cromosoma, también; los demás son los de arriba.
+                    if (p.almacenCromosoma === 'si') { hC = cap[j]; hE = dada > hC ? hC : dada; }
+                    if (p.umbralCromosoma === 'si') hUmbral = umbral[j];
+                    if (p.reservaCromosoma === 'si') hReserva = reserva[j];
+                    if (p.distanciaCromosoma === 'si') hDistCria = distCria[j];
+                  }
                 } else if (hayCap) {
                   nacerConCapacidades(mundo, i, j, est);
                 } else {
@@ -825,8 +855,8 @@ export function avanzar(mundo, nCiclos) {
                 if (vida !== null) vida.fill(0, 4 * j, 4 * j + 4);
 
                 if (!semilla) {
-                  E -= dada + coste + costeT;
-                  cReproduccion += coste;
+                  E -= dada + coste + costeT + costeSexo;
+                  cReproduccion += coste + costeSexo;
                   cTestigos += costeT;
                 }
                 cRecorte += dada - hE;
@@ -922,6 +952,7 @@ export function avanzar(mundo, nCiclos) {
     cont.quemaRutas += sumas[2];
     cont.gastoRutas += sumas[3];
     cont.gastoCapacidad -= sumas[3];
+    cont.danoToxico += sumas[4];
     sumas.fill(0);
   }
   return mundo;

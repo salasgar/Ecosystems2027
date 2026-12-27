@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027, experimento 19 (longitud del cromosoma)
 
-Actualizado: 2026-12-26 · Sesiones previas en este experimento: 1
+Actualizado: 2026-12-26 · Sesiones previas en este experimento: 2
 
 El traspaso general del proyecto es `traspaso-ecosystems2027.md`. Este archivo lleva solo el experimento 19,
 que se trabaja en el worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-19`
@@ -13,27 +13,20 @@ energía, ¿cuál es la longitud óptima en cada ecosistema?
 
 ## Estado actual
 
-- **Hecho y publicado en `main`:** motor, app (mapa, gráfica y entrada en el selector), tests, 13 series de 40
-  años con 6 semillas, ficha, descripción y hallazgos 19.1 a 19.5.
-- **La pregunta queda a medias:** con cinco capacidades no aparece un óptimo único. Desde 20, 40 y 80 letras se
-  llega a 38, 65 y 72, y las dos primeras seguían creciendo. Con solo fotosíntesis, la longitud seguía bajando.
+- **Hecho:** motor, app, tests, 13 series de 40 años y 4 de 120 (`base`, `desde-20`, `desde-80`, `solo-luz`),
+  ficha, descripción y hallazgos 19.1 a 19.5, ya corregidos con las corridas largas.
+- **Respuesta:** ni a 120 años hay un óptimo único (57, 71 y 84 letras desde 20, 40 y 80). La diferencia está
+  en las letras de más. Con solo fotosíntesis la longitud sigue bajando, ya por debajo de los 17 de un gen.
 - Los hallazgos están **sin revisar por Juan Luis**.
 - No queda ninguna simulación de este experimento en marcha.
 
 ## Siguiente paso
 
-Propuesto a Juan Luis, sin respuesta todavía: **corridas de 120 años de `base`, `desde-20`, `desde-80` y
-`solo-luz`**, para ver si se juntan. Si dice que sí:
+Nada comprometido. Ideas, sin proponer todavía fecha (ficha, «Lo que queda»): ver por qué las tres series no se
+juntan; `gratis` con más semillas; otra tasa de `mutacionLongitud`.
 
-1. Añadir a `herramientas/series-longitud.sh` una forma de elegir series (hoy lanza las trece).
-2. Lanzarlas con `ANIOS=120` y `SALIDA` en otra carpeta; si no, las salta porque ya existen los `.json`. A 40 años
-   tardaron de 4 a 7 minutos cada una con 6 hilos: las cuatro, algo más de una hora. El tope por serie es de 40 minutos.
-3. Juzgar con el mismo criterio de óptimo de la ficha, sin cambiarlo. `herramientas/comparar-longitud.mjs` acepta
-   otra carpeta de resultados y otra de imágenes; el título de las barras dice «años 20 a 40» y habría que ajustarlo.
-
-Después, por orden: `gratis` con más semillas y otra tasa de `mutacionLongitud` (ficha, «Lo que queda»).
-
-Banda de modelo para retomar: MEDIO (Sonnet 5.6, esfuerzo Medio) — las corridas y el criterio ya están definidos.
+Banda de modelo: MEDIO (Sonnet 5.6, esfuerzo Medio) para las corridas; ALTO si se trata de diseñar una prueba de
+por qué no se juntan.
 
 ## Decisiones tomadas
 

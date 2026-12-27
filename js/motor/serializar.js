@@ -10,6 +10,7 @@ import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js
 import { Registro } from './estadisticas.js';
 import { derivarRutas } from './rutas.js';
 import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
+import { ponerAmbiente, cambiosDeAmbiente } from './ambiente.js';
 
 const TIPOS = {
   Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
@@ -77,6 +78,7 @@ export function mundoDeEstado(e) {
     else mundo.letras.fill(mundo.p.longitudCromosoma, 0, mundo.N);
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
+    if (mundo.cambiosAmbiente !== null) ponerAmbiente(mundo, cambiosDeAmbiente(mundo.p, mundo.diaVisto));
     rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
   }
   // Rutas metabólicas (experimento 17). El coste de las rutas es un derivado: se recalcula.

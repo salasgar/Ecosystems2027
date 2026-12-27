@@ -8,6 +8,8 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { validar } from '../js/motor/parametros.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { infectar, distanciaAlModelo, energiaDeParasitos, infectados, parasitosDe } from '../js/motor/parasitos.js';
+import { MODOS_PARASITOS, campoDeParasitos } from '../js/trabajador/parasitos.js';
+import { ESCALAS_PARASITOS, detalleParasitos } from '../js/ui/parasitos.js';
 import { mundoMudo, genes, instantanea, contCercana, colocar, energiaTotal, verificarEstado } from './ayudas.js';
 
 const BASE24 = JSON.parse(readFileSync(new URL('../experimentos/24-parasitos/parametros.json', import.meta.url))).parametros;
@@ -344,4 +346,25 @@ test('vecinas mínimas: con 0, un organismo aislado no muere por azar; con 8, mu
   assert.ok(Math.abs(n8 / antes - 0.992 ** 100) < 0.05, `${n8} de ${antes}`);
   const [n4] = vivos(4);
   assert.ok(Math.abs(n4 / antes - 0.996 ** 100) < 0.05, `${n4} de ${antes}`);
+});
+
+test('el Worker, las escalas y el selector ofrecen el mismo color de parásitos, y enseña quién está infectado', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.deepEqual(Object.keys(ESCALAS_PARASITOS), MODOS_PARASITOS);
+  for (const modo of MODOS_PARASITOS) assert.ok(html.includes(`<option value="${modo}">`), modo);
+  const p = JSON.parse(readFileSync(new URL('../experimentos/24-parasitos/parametros.json', import.meta.url))).parametros;
+  const m = crearMundo({ ...p, columnas: 32, filas: 16, poblacionArranque: 0, densidadInicial: 0.5, umbralInfeccion: 1, anioParasitos: 0, parasitosIniciales: 60 }, 5);
+  sembrar(m);
+  avanzar(m, 1);
+  assert.ok(m.parasitos.vivos > 0);
+  const antes = Array.from(m.azar);
+  const campo = campoDeParasitos(m, new Float32Array(32 * 16));
+  assert.deepEqual(Array.from(m.azar), antes);
+  const cuenta = (f) => Array.from(campo).filter(f).length;
+  assert.equal(cuenta((v) => v > 0), infectados(m));
+  assert.equal(cuenta((v) => v === 0), m.N - infectados(m));
+  assert.ok(cuenta((v) => v > 0) > 0 && Math.max(...Array.from(campo).filter((v) => v >= 0)) < ESCALAS_PARASITOS.parasitos.categorias.length);
+  const enfermo = campo.findIndex((v) => v > 0);
+  assert.match(detalleParasitos(organismoEn(m, enfermo), m.p), /un parásito: le roba el .* % de la energía en cada ciclo/);
+  assert.match(detalleParasitos(organismoEn(m, campo.findIndex((v) => v === 0)), m.p), /sin parásitos/);
 });

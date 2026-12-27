@@ -17,6 +17,7 @@ export function construirFormulario(formulario, valores, alCambiar) {
   formulario.textContent = '';
   for (const grupo of GRUPOS) {
     const detalles = document.createElement('details');
+    detalles.dataset.grupo = grupo.clave;
     detalles.open = ABIERTOS.has(grupo.clave);
     const resumen = document.createElement('summary');
     resumen.textContent = grupo.nombre;
@@ -72,11 +73,29 @@ export function construirFormulario(formulario, valores, alCambiar) {
   }
 }
 
+/** Despliega un grupo de parámetros. */
+export function abrirGrupo(formulario, grupo) {
+  const detalles = formulario.querySelector(`details[data-grupo="${grupo}"]`);
+  if (detalles) detalles.open = true;
+}
+
 /** Vuelca unos valores en el formulario ya construido. */
 export function rellenarFormulario(formulario, valores) {
   for (const d of DEFINICIONES) {
     const entrada = formulario.elements[d.clave];
     if (entrada) entrada.value = d.opciones ? valores[d.clave] : textoDe(valores[d.clave]);
+  }
+}
+
+/** Enseña solo los parámetros de `visibles` (un Set de claves) y los grupos en los que queda alguno. */
+export function mostrarParametros(formulario, visibles) {
+  for (const detalles of formulario.querySelectorAll('details')) {
+    let alguno = false;
+    for (const campo of detalles.querySelectorAll('.campo')) {
+      campo.hidden = !visibles.has(campo.dataset.clave);
+      if (!campo.hidden) alguno = true;
+    }
+    detalles.hidden = !alguno;
   }
 }
 
