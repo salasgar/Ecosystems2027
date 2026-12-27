@@ -244,8 +244,8 @@ Informe completo, tal como lo da el programa de los criterios: [`informe.txt`](r
 
 **La tanda está completa.** Se simularon 79 semillas (1001 a 1079); 26 llegaron a tener la mitad de la población topada. Una se descartó, como estaba
 previsto, porque ya había abierto antes de bifurcar (1023), y quedan los **25 mundos** que se pedían, todos con sus brazos `caza` y `tapiada`. La semilla 1080 no se llegó a empezar
-porque ya estaban los 25: esa regla no mira si escapan. El brazo `sinataque` se hizo en los 8 mundos que valen de las semillas 1001 a 1024. Hicieron falta dos tandas (103 y 99 minutos); entre una y otra no
-se miró nada.
+porque ya estaban los 25: esa regla no mira si escapan. El brazo `sinataque` se hizo en los 8 mundos que valen de las semillas 1001 a 1024. Hicieron falta dos tandas (103 y 99 minutos); entre una y otra el programa no da
+ningún resultado mientras falte algo.
 
 ### Los criterios
 
@@ -301,7 +301,7 @@ topada.
   de cazadoras que sigue produciéndolas; no está medido.
 - **Los polos no son el refugio del que se escapa.** Las cazadoras abundan más cerca de los polos (el 17 % por encima de 75°, frente al 6 % de la
   población), pero las escapadas por la caza están sobre todo cerca del ecuador (el 61 % por debajo de 30°, frente al 39 %), y ninguna en las filas del borde.
-- **El umbral por fila importaba:** el 2,6 % de la población no cubre gastos en su fila aunque los cubriría en el ecuador, y son el 37 % de las cazadoras.
+- **El umbral por fila importaba:** el 2,6 % de la población no cubre gastos en su fila aunque los cubriría en el ecuador; quienes de esos atacan son el 37 % de las cazadoras.
 - **Los linajes sin tope también cambian genes de sitio pasando por la caza** (1 125 cambios, 5 de los cuales llegan al 5 %; desde linajes
   topados, 3 077 y 21). La caza es una manera general de mover genes que, a veces, saca de un tope.
 
