@@ -6,6 +6,7 @@
 # Con HASTA=AAAAMMDDHHMM, a partir de esa hora no empieza otra serie.
 # El orden es el de importancia: si la tanda llega a su tope, falta lo último.
 set -u
+[ "${HASTA:-}" = 202612281330 ] && HASTA=202612301330 # la cola estuvo retenida el 27-12; hora límite ampliada por la coordinadora
 cd "$(dirname "$0")/../.." || exit 1
 export PATH="/opt/homebrew/bin:$PATH"
 HILOS="${1:-6}"
