@@ -279,6 +279,21 @@ simular.
   población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
   Juan Luis decidió el 2026-12-26 dejar la regla como está.
 
+**Réplica de la «puerta trasera»** (hallazgos sin revisar por Juan Luis). Ficha:
+[REPLICA.md](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md). El artículo «Callejones con puerta trasera» vio, después de mirar los datos,
+que algunas plantas salían del tope que les pone el solape de dos genes descendiendo de cazadoras que habían perdido la fotosíntesis. Aquí los criterios se
+escribieron antes: 25 mundos nuevos con la mitad de la población topada, seguidos 10 años (o hasta dos años después de escapar). *Escapar*: que el 5 % de la población
+tenga más defensa de la que permitía el tope de sus antepasadas. Un solo juego de parámetros y una tabla de código, cromosomas de 30 letras.
+
+- **8.P1. La puerta trasera existe en mundos nuevos.** En 10 de 25 (del 23 al 59 %) se escapa pasando por la caza.
+- **8.P2. Tapiarla reduce los escapes.** Matando a quien vuelve de la caza a ser planta con más techo, escapan 7 de 25 en vez de 15. En 8 mundos solo se escapa con la
+  puerta abierta, y en ninguno solo tapiada (p = 0,004). Con otros listones distintos del 5 % fijado, la diferencia no siempre es significativa (posterior).
+- **8.P3. No se ha demostrado que sea el camino habitual ni que haga falta.** Son 10 de los 15 escapes (p = 0,15); los otros 5 lo hacen sin dejar de ser plantas, y tapiada
+  sigue escapando el 28 %.
+- **8.P4. Es cruzar un valle.** Toda la etapa sin fotosíntesis deja menos descendientes que quedarse topada en 24 de 25 mundos (mediana, 0,91 a los diez días). Lo caro es la entrada (0,23); la
+  cazadora asentada deja casi los mismos (0,99).
+- **8.P5. Sin ataques no escapa nadie:** 0 de 8 mundos, frente a 6 de esos 8 con ataques. No dice por cuál de las dos cosas: sin ataques no hay puerta, pero tampoco motivo para defenderse.
+
 ## Experimento 18: callejones evolutivos en el cromosoma
 
 Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
@@ -385,6 +400,8 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
   1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar, a lo difícil
   que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
 - **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
+- **En la réplica de la puerta trasera (8.P1 a 8.P5), ¿qué decide si un mundo escapa por la caza, sin dejar de ser planta, o no escapa?** Los 5 que escaparon directamente tenían los dos
+  genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9; pero un mundo del artículo no lo cumple. Harían falta semillas nuevas y apuntar la disposición de todos.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
 - **En el experimento 23, ¿ganaría el sexo si la pareja no fuera cualquiera?** Mezclar sube los niveles y heredar de un vecino al

@@ -61,7 +61,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (hecho en el experimento 20; lo que queda está allí) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7).
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7). La [réplica de la «puerta trasera»](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) del artículo del 8, hecha: pasar por cazadora saca de un callejón en 10 de 25 mundos, sin que se haya demostrado que sea la salida habitual ni que haga falta (hallazgos 8.P1 a 8.P5, sin revisar por Juan Luis).
 
 - Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
@@ -285,6 +285,14 @@ Notas de Claude, **en qué experimentos puede pasar:**
    historia? ¿Se acercan con el tiempo?
 3. Lo mismo con cada salida: solo cuenta la mejor copia (como hoy), las copias se suman, se copian
    trozos y hay recombinación. Las que de verdad sean salidas tienen que reducir las diferencias.
+
+**La puerta trasera, lo que sigue** *(ideas de Claude, del 2026-12-28, tras la [réplica](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md))*:
+
+- **Deshacer al nacer las mutaciones que bajan la cría,** desde los mundos topados, como Covert y otros (2013). Si aun así se escapa por la caza, no hacía falta cruzar un valle.
+- **Varias copias de cada mundo entero, cambiando solo el azar** desde la bifurcación: da la probabilidad de escapar de cada mundo, y no solo cuántos escapan.
+- **¿Decide el camino la distancia entre los dos genes?** Apuntarla al bifurcar, con semillas nuevas y la predicción escrita antes: a 2 letras se escapa moviendo la defensa sin dejar de ser
+  planta; a 4 o más, moviendo la fotosíntesis y pasando por la caza.
+- **Con las copias que se suman** (`copiasGen = suma`), el camino directo debería ser más fácil y la puerta trasera, menos necesaria.
 
 ### Variantes del cromosoma circular
 

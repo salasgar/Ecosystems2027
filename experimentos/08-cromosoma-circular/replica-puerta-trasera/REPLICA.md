@@ -4,7 +4,13 @@
 [«Callejones con puerta trasera»](../../../articulos/callejones-evolutivos/index.html), hecho con el
 [experimento 8](../EXPERIMENTO.md); no es un experimento nuevo y no añade ninguna regla al motor.
 
-**Estado (2026-12-26):** plan escrito y comiteado antes de simular ninguna de sus semillas. Sin resultados.
+**Estado (2026-12-28):** hecha, con 25 mundos. El plan, los criterios y las predicciones se comitearon antes de simular ninguna de sus
+semillas (último cambio, `010efb0`, el 26-12 a las 20:52; la primera tanda empezó el 27-12 a las 8:49). Sin revisar por Juan Luis.
+
+**En resumen.** La puerta trasera **existe en mundos nuevos**: en 10 de 25 mundos topados, las plantas que escaparon del tope descendían de cazadoras que
+habían perdido la fotosíntesis. Con ella abierta escapan 15 de 25 en diez años; tapiada, 7 de 25. **No se ha demostrado que sea el camino
+habitual** (10 de los 15 escapes; los otros 5, sin dejar de ser plantas) **ni que haga falta.** Y la etapa sin fotosíntesis deja menos
+descendencia que quedarse topada: con lo escrito de antemano, **es cruzar un valle**, algo ya descrito, aunque aquí se cruce cambiando de oficio.
 
 ## Qué se pone a prueba
 
@@ -30,6 +36,8 @@ dejar de vivir de la luz. Al pasar la medida nueva por los 18 mundos ya simulado
   Tenían algo de ataque (1,1 a 1,8 de 14), así que alguna presa pudieron comer; esas corridas no guardaron cuánto.
 
 La cuenta de partida no es 3 de 3, sino 3 de 4. Por eso la medida de abajo mira los dos genes.
+
+*(Añadido el 28-12: esto se escribió con la primera versión del artículo. La segunda, del mismo 26-12, ya cuenta 3 de 4 y habla de la luz por latitud.)*
 
 ## Definiciones
 
@@ -223,13 +231,129 @@ no se prohíbe perder la fotosíntesis, sino volver a ella con más techo.
 - El umbral de cada fila es el de la luz media del año. En invierno hace falta algo más y en verano algo menos.
 - La muestra es cada 10 días. Una etapa de caza de menos de 20 días cuenta como camino débil, no como caza.
 
+- **De dónde parten las copias.** Los brazos salen de una copia del mundo entero (toda la población, con su sitio, su energía y el estado del azar), no
+  de un genotipo escogido. Es lo que aconseja el trabajo de Escondo y Ferguson (2026; solo he leído lo que cuenta de su resumen
+  `notas/jornada-2026-12-26/estado-del-arte-vida-artificial.md`): empezar con copias del genotipo más abundante subestima lo que la población podía dar, y
+  seguir el linaje ganador lo sobrestima. Lo que falta aquí es **repetir**: de cada mundo hay una sola copia por brazo, así que no se sabe
+  con qué probabilidad escaparía cada mundo, solo cuántos escapan. *(Añadido el 28-12.)*
+
+## Resultados
+
+Informe completo, tal como lo da el programa de los criterios: [`informe.txt`](resultados/informe.txt). Los brazos, uno por línea:
+[`mundos.csv`](resultados/mundos.csv). Los datos de cada mundo: `resultados/mundos.tar.gz`.
+
+**La tanda está completa.** Se simularon 79 semillas (1001 a 1079); 26 llegaron a tener la mitad de la población topada. Una se descartó, como estaba
+previsto, porque ya había abierto antes de bifurcar (1023), y quedan los **25 mundos** que se pedían, todos con sus brazos `caza` y `tapiada`. La semilla 1080 no se llegó a empezar
+porque ya estaban los 25: esa regla no mira si escapan. El brazo `sinataque` se hizo en los 8 mundos que valen de las semillas 1001 a 1024. Hicieron falta dos tandas (103 y 99 minutos); entre una y otra no
+se miró nada.
+
+### Los criterios
+
+| Criterio | Resultado | ¿Se cumple? |
+|---|---|---|
+| **C1, existe** | Las escapadas por la caza llegan al 5 % en **10 de 25** mundos (40 %; intervalo del 95 %, de 23 a 59 %) | **Sí** |
+| **C2, es el camino habitual** | De los 15 mundos que escapan, 10 lo hacen por la caza (67 %; de 42 a 85 %); p = 0,15 | **No** |
+| **C3, cambia algo** | Escapan 15 de 25 con la puerta abierta y 7 de 25 tapiada. Solo con ella abierta, 8; solo tapiada, 0; p = 0,004. Diferencia, 32 puntos (de 11 a 48) | **Sí** |
+| **Hace falta** | Con la puerta tapiada escapa el 28 % (de 14 a 48 %); el límite tenía que quedar por debajo del 33 % | **No** |
+| C4, sin ataque (no decide) | De 8 mundos, escapan 6 con caza y 0 sin ataque; p = 0,016 | Sí |
+
+**Veredicto, con la tabla escrita de antemano: se confirma.** Con la puerta abierta se escapa más en 10 años. No se ha demostrado que sea el camino habitual, ni que haga
+falta. Que C2 no se cumpla tampoco demuestra que los dos caminos sean igual de frecuentes: ya se sabía que con 15 escapes pedía 12.
+
+Qué mide C3: tapiada, nadie puede escapar por la caza, porque se le mata. Lo que enseña es que los demás caminos **no la sustituyen** en diez
+años: de los 10 mundos que escapan por la caza, tapiados solo escapan 2. Los 5 que escapan directamente lo hacen también tapiados.
+
+### Las predicciones
+
+| Predicción | Qué ha pasado |
+|---|---|
+| 1. Se topan alrededor de la mitad de las semillas | **Fallada:** 26 de 79 (33 %) |
+| 2. Escapan del 50 al 75 %, y por la caza del 25 al 50 % | Acertada: 60 % y 40 % |
+| 3. C2 no se cumple; los escapes directos mueven casi siempre el gen de la defensa | Acertada: los 5 lo mueven |
+| 4. Tapiada escapan bastantes menos; C3, con dudas | Acertada |
+| 5. Sin ataque escapa menos del 10 %, pero hay aperturas por azar | Acertada: 0 de 8 mundos, y 174 aperturas que no prosperan (nunca pasan del 0,2 % de la población) |
+| 6. Por la caza nacen muchas más aperturas por año de vida | Acertada: 7 806 por millón de años de cazadora de linaje topado y 296 por millón de años de planta topada |
+
+### ¿Otro oficio o un valle?: un valle
+
+Descendientes vivos a los diez días, por cada uno que deja una planta topada del mismo mundo en los mismos días (brazo `caza`):
+
+| Quién | Mediana de los mundos (extremos) | Mundos en que deja menos / más |
+|---|---|---|
+| Acaba de perder el gen de la fotosíntesis (menos de 3 muestras) | **0,23** (0,01 a 0,81) | 25 / 0 |
+| Cazadora asentada (3 muestras o más sin él) | **0,99** (0,86 a 1,02) | 17 / 6 (p = 0,017) |
+| **Toda la etapa sin el gen (la que decide)** | **0,91** (0,01 a 1,00) | **24 / 1** (p < 0,001) |
+| Escapada | 1,04 (1,00 a 1,13) | 1 / 16 |
+
+Lo escrito de antemano era: si toda la etapa deja menos en significativamente más de la mitad de los mundos, **es un valle**. Lo es, y hay que contarlo así. Lo caro es la entrada:
+quien acaba de perder la fotosíntesis deja unas cuatro veces menos descendientes; quien se asienta como cazadora deja casi tantos descendientes como una
+topada.
+
+### Lo demás que se dijo que se daría
+
+- **¿Comían los que escapan sin dejar de ser plantas? Casi todos, sí.** De las 21 aperturas directas que llegaron al 0,5 %, ponderadas por su tamaño, solo el 6 %
+  abrió sin comer (dieta menor del 5 %). «Directo» quiere decir «sin dejar de ser planta», no «sin cazar». La dieta es la de la línea de antepasados: lo que uno comió
+  se apunta entero a cada descendiente, así que sirve para comparar y no como balance de energía.
+- **Solo mundos con menos del 10 % de plantas sin tope al bifurcar (17):** por la caza, 7; solo con la puerta abierta 5, solo tapiada 0; p = 0,031.
+- **Solo escapadas que partían de un techo de 5 o menos:** con caza, 5 mundos por la caza y 5 directos; tapiada, 7 directos.
+- **Tapiar mata a muy pocos:** 158 245 en total y, en los mundos que solo escapan con la puerta abierta, entre el 0,002 y el 0,22 % de las muertes. De todos ellos, 24 venían del
+  camino débil. Nacen muchas más aperturas tapiada (71 868) que sin tapiar (2 530). Quizá porque, matando cada diez días a las que vuelven a ser plantas, queda una población
+  de cazadoras que sigue produciéndolas; no está medido.
+- **Los polos no son el refugio del que se escapa.** Las cazadoras abundan más cerca de los polos (el 17 % por encima de 75°, frente al 6 % de la
+  población), pero las escapadas por la caza están sobre todo cerca del ecuador (el 61 % por debajo de 30°, frente al 39 %), y ninguna en las filas del borde.
+- **El umbral por fila importaba:** el 2,6 % de la población no cubre gastos en su fila aunque los cubriría en el ecuador, y son el 37 % de las cazadoras.
+- **Los linajes sin tope también cambian genes de sitio pasando por la caza** (1 125 cambios, 5 de los cuales llegan al 5 %; desde linajes
+  topados, 3 077 y 21). La caza es una manera general de mover genes que, a veces, saca de un tope.
+
+### Mirado después de ver los datos (posterior; no decide nada)
+
+Cuentas en [`posterior.txt`](resultados/posterior.txt), con [`posterior.mjs`](posterior.mjs).
+
+- **C3 depende del listón.** Con el 1, el 2 o el 5 % de la población (el 5 % era el fijado) la diferencia es significativa. Con el 10 % (6 mundos frente a 1; p = 0,063) y con el 20 % (4 frente a 1; p = 0,19), no;
+  con el 40 % vuelve a serlo (5 frente a 0; p = 0,031). La mitad de los escapes por la caza son pequeños (del 6 al 13 % de la población) cuando se dejan de seguir, dos años después o al acabar los 10.
+- **Un escape no siempre se queda:** de los 15 con la puerta abierta, 13 seguían en el 5 % o más al final, y 8 en el 20 %.
+- **Por la caza se tarda más:** 7,4 años de mediana hasta el 5 % (de 3,1 a 9,9), frente a 2,2 en los directos (de 1,5 a 2,6). Como un mundo se deja de seguir dos años después de
+  escapar, en los que escapan pronto no se sabe si habrían escapado después por la caza. Y con más de 10 años podrían salir más por ella.
+- **Cada camino mueve un gen distinto.** Los 10 escapes por la caza mueven el de la fotosíntesis; los 5 directos, el de la defensa.
+- **La disposición de partida quizá influya en el camino, pero no lo decide.** En los 5 mundos que escapan directamente, los dos genes empezaban a 2 letras uno de otro; en los 10 que escapan por la caza, a entre 4 y
+  9. La semilla 8 del artículo (genes en 3 y 1) lo cumple; la 4, con los genes en los mismos sitios, **no**: escapó por la caza. Y en la 1068 las pocas aperturas guardadas parten también de una separación de 2, y no escapó. De la mayoría de los
+  mundos que no escapan no se guardó la disposición. Es una pista, no un resultado.
+- **Una salida tapiada lo es por la rendija prevista** en los límites, o lo parece: en la semilla 1025, el gen de la fotosíntesis acaba en el mismo sitio (de 5 a 17) por la caza y, tapiada, sin dejar de ser planta.
+- **Son etapas largas:** los linajes que abren por la caza en esos 10 mundos llevaban entre 1 mes y 4,5 años seguidos sin el gen; la mediana, 1,4 años.
+- **Donde se escapa por la caza, las cazadoras asentadas dejan tantos descendientes como las topadas** (de 0,99 a 1,02 en los 10 mundos; en los demás, de 0,86 a 1,00). Puede ser la causa de que la puerta funcione allí, o consecuencia de otra cosa.
+
+## Qué se puede decir y qué no
+
+- **Sí:** en este juego de parámetros, un linaje atascado por el solape de dos genes sale a veces pasando por otra forma de vida, sin que nadie cambie el
+  ambiente; y si se impide, los demás caminos no lo compensan en diez años.
+- **No:** que sea la única salida, la habitual o la necesaria; que no haya coste en el paso; ni que valga con otras tablas de código, otras longitudes u otra luz.
+- **Frente a lo ya publicado** (cotejo en `bibliografia-a-fondo.md` y `bibliografia-pendientes.md`). Pasar por algo peor para llegar a algo mejor está en
+  Lenski y otros (2003), y que cambiar lo que se selecciona saque de un atasco, en Steinberg y Ostermeier (2016) y de Vos y otros (2015), que cambiaban el ambiente desde fuera. Lo que aquí se añade es que lo hace el propio linaje al
+  cambiar de oficio. No haber encontrado nada igual no prueba que no exista.
+
+## Lo que queda para después
+
+- **La prueba que separa del todo «otro oficio» y «valle»,** al estilo de Covert y otros (2013): repetir desde los mundos topados deshaciendo al nacer las mutaciones que bajan la cría.
+- **Varias copias de cada mundo por brazo,** cambiando solo el azar desde la bifurcación, para saber con qué probabilidad escapa cada uno.
+- **La disposición de los genes:** apuntarla al bifurcar en todos los mundos y ver, con semillas nuevas, si la separación predice el camino.
+- **Otra tabla de código y cromosomas más largos.**
+
 ## Cómo repetirlo
 
 ```
 bash experimentos/08-cromosoma-circular/replica-puerta-trasera/lanza.sh 6
 ```
 
-Escribe un archivo por mundo y brazo en `resultados/mundos/` y el informe con los criterios en `resultados/informe.txt`. La
+Escribe un archivo por mundo y brazo en `resultados/mundos/` y el informe con los criterios en `resultados/informe.txt`; se repite la orden hasta que
+no diga «TANDA INCOMPLETA». Los mundos ya hechos están en `resultados/mundos.tar.gz`. Para rehacer las cifras sin simular:
+
+```
+tar -xzf experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados/mundos.tar.gz -C experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados
+node herramientas/puerta-trasera-analisis.mjs --entrada experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados/mundos
+node experimentos/08-cromosoma-circular/replica-puerta-trasera/posterior.mjs
+```
+
+Se simuló con el motor de la rama en `010efb0`. Tras juntar `main` (`505e031`), dos semillas repetidas (1047 hasta el día 400 y 1067 hasta el 840) dan lo mismo, cifra a cifra. La
 medida sobre mundos ya guardados con `genealogia-cromosoma.mjs` se hace con `herramientas/puerta-trasera-genealogia.mjs carpeta …`.
 
 ## Decisiones tomadas
@@ -244,3 +368,6 @@ Todas de Claude (Opus 5.6), 2026-12-26, sin revisar por Juan Luis.
 | Exigir la defensa de verdad y no solo la posibilidad de tenerla | Contar las «abiertas» (se dan también) |
 | Apagar el ataque con `frecuenciaAtaque` = 0 | `ataqueCromosoma` = no, que quita también el gen de la defensa y con él el tope |
 | Un solo juego de parámetros y más semillas | Repartir entre los archivos de las 02:57 y las 02:23 |
+| **Pendiente de Juan Luis:** el techo se calcula con el umbral de la fila con más luz | Con el de la fila de cada uno: el techo cambiaría al mudarse de latitud, y podría abrirse o cerrarse sin mover ningún gen |
+
+Otra decisión pendiente, que no afecta a esta réplica porque no usa cadena trófica: si `poblacionArranque`, con ella, cuenta todos los organismos (como ahora) o solo las plantas.
