@@ -11,9 +11,9 @@ NODE="${NODE:-node}" # NODE=echo enseña las órdenes sin ejecutarlas
 E=experimentos/27-competencia-por-la-luz
 CRUDOS="${CRUDOS:-/tmp/eco-cola/exp27-crudos}"
 CORTE="${CORTE:-5400}" # segundos: pasados 90 minutos no se empieza otra serie (el tope de la cola son 110)
-# Hora a partir de la cual tampoco se empieza ninguna (el Mac deja de estar despierto el lunes 28 a las 14:00).
+# Hora a partir de la cual tampoco se empieza ninguna (la cola estuvo retenida el 27-12; hora límite ampliada por la coordinadora).
 # LIMITE=0 lo quita.
-LIMITE="${LIMITE:-$(date -j -f "%Y-%m-%d %H:%M" "2026-12-28 13:30" +%s)}"
+LIMITE="${LIMITE:-$(date -j -f "%Y-%m-%d %H:%M" "2026-12-30 13:30" +%s)}"
 mkdir -p "$CRUDOS"; : > "$CRUDOS/previstas.txt"
 trap 'echo Cortado; exit 130' INT TERM
 
