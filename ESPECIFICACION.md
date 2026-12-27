@@ -34,6 +34,8 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    rutas al azar, ¿se quedan con las que los hacen viables?
 19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
    cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
+32. **Rutas metabólicas con nutrientes y tóxicos.** Como el 17, pero el medio da sustancias distintas
+   según el sitio y una de ellas es tóxica si se acumula. ¿Aparece un metabolismo propio de cada zona?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -284,6 +286,9 @@ decisiones y quién las tomó, está en la
   1 más la prima por cada letra de nivel que coincide; la prima empieza en 1 y se reduce a la
   mitad con cada letra que no coincide, y se deja de contar cuando baja de 0,01. Sin el código,
   0; con las 17 letras, 14; con varias copias, la mejor.
+- **Copias que se suman** (`copiasGen = suma`, experimento 18; por defecto, `mejor`): el nivel es la
+  mayor suma de copias que no comparten letras (cada una ocupa 17). No pasa de 14,
+  salvo en el ataque, la defensa y la movilidad.
 - **Dos capacidades:** la fotosíntesis (`1024 1023100201103`), cuya cifra `fotosintesis` vale
   `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
   (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa
@@ -303,6 +308,23 @@ decisiones y quién las tomó, está en la
   - `reproduccionCromosoma = si`: en el paso 7 del turno, quien pasa de su umbral solo intenta
     criar con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14`
     (`1240 3101001213020`); gasta un número al azar por organismo y ciclo en que pasa del umbral.
+- **Cinco genes que se pueden leer del cromosoma**, cada uno con su opción (apagadas, todo va igual,
+  número a número). El valor va en línea recta del de «sin el código» al del nivel 14 y sustituye al
+  gen de siempre, que deja de heredarse como cifra y de mutar con `sigmaLog`:
+
+  | Opción | Qué pone el nivel | Sin el código → nivel 14 (por defecto) | Secuencia |
+  |---|---|---|---|
+  | `almacenCromosoma` | la capacidad `cap` (reserva máxima) | `almacenSinCodigo` 500 → `almacenNivelMaximo` 3000 | `0124 3322000100111` |
+  | `umbralCromosoma` | el umbral de reproducción | `umbralSinCodigo` 400 → `umbralNivelMaximo` 110 | `2104 0302210001311` |
+  | `reservaCromosoma` | la energía que recibe la cría | `reservaSinCodigo` 30 → `reservaNivelMaximo` 150 | `3133 2020011030113` |
+  | `distanciaCromosoma` | la distancia de nacimiento (la regla de `distanciaHeredable`) | `distanciaSinCodigo` 1 → `distanciaNivelMaximo` 8 | `1333 2030110231001` |
+  | `longevidadCromosoma` | por cuánto se multiplica la probabilidad `k/8` del paso 5 | 1 → `riesgoNivelMaximo` 0,1 | `3331 0110003311220` |
+
+  Con las cuatro letras del código de la nota solo cabían dos códigos más. Los demás usan otras
+  letras: se toman los de probabilidad más parecida a la del de la fotosíntesis (con
+  `semillaCodigo = 0`, 0,91 veces la suya). Los organismos al azar siguen entrando con la energía
+  sorteada en el rango inicial del umbral, sin pasar de su capacidad. La longevidad no protege del
+  hambre ni de los ataques.
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
   apagan los dos tipos de ataque y la cadena trófica. `parentesco` se apaga salvo con
   `ataqueCromosoma = si`.
@@ -335,6 +357,11 @@ decisiones y quién las tomó, está en la
   desde la última reposición.
 - Contabilidad: se añade `clonados`; cada organismo lleva `fundador`, el organismo al azar del
   que desciende.
+- **Reparto del genoma** (solo se mide si la longitud cambia; `js/motor/genoma.js`). Una letra codifica una
+  capacidad si está en las 17 de la copia que cuenta, la de más nivel, aunque no coincida con la secuencia.
+  Los genes pueden solaparse, así que puede codificar varias. Es **ADN basura** la que no codifica ninguna:
+  también las copias peores de un gen repetido y el gen de la capacidad sin efecto. Se da la fracción del
+  cromosoma que codifica 0, 1, 2 y 3 capacidades o más, de media entre los organismos.
 
 ## Rutas metabólicas al azar (experimento 17)
 
@@ -350,7 +377,7 @@ y quién las tomó, está en la
   de cada una, el reactivo, el producto (otra sustancia) y el rendimiento, uniforme entre 0 y 1.
   Hay además `rutasTestigo` rutas que cuestan lo mismo y no hacen nada.
 - **El genoma** es qué rutas y testigos tiene el organismo (una máscara de hasta 32 bits). Al
-  sembrar, cada una entra con probabilidad 1/2.
+  sembrar, cada una entra con probabilidad `probRutaInicial` (1/2 por defecto).
 - **Metabolismo.** Al principio de cada ciclo, antes de los turnos, cada ruta de cada organismo
   transforma hasta `capacidadRuta` unidades de su reactivo en `rendimiento` veces esa cantidad de
   su producto; si varias piden la misma sustancia y no hay para todas, se la reparten a partes
@@ -369,6 +396,20 @@ y quién las tomó, está en la
   `quemaRutas` (lo que gastan de la reserva las rutas que la tienen de reactivo, que se resta en
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
+
+### Sustancias en el medio (experimento 32)
+
+Con `medio = no` (por defecto) nada de esto interviene. No gasta azar en ningún caso. La
+[ficha del experimento 32](experimentos/32-nutrientes-y-toxicos/EXPERIMENTO.md) da las razones.
+
+- **Qué hay en cada casilla.** Con `medio = zonas`, A en la mitad oeste, B en la este y, además, C en
+  la mitad sur. Con `uniforme`, la mitad de cada una en todas las casillas: en total, lo mismo.
+- **Entran solas.** Al final del metabolismo de cada ciclo, cada organismo recibe en sus reservas
+  `aporteNutriente` unidades de A o de B y `aporteToxico` de C, según su casilla, tenga o no rutas que
+  las gasten. Las usa en el ciclo siguiente. Lo que pasa de su capacidad se pierde. El medio no se agota.
+- **El tóxico.** En cada ciclo se pierde `toxicidad` × la C que se llevaba al empezarlo, venga del medio
+  o de las propias rutas, y como mucho toda la energía que quede. Se anota en `danoToxico`, aparte del gasto fijo.
+- Hacen falta al menos 5 sustancias; si se piden menos, se ponen 5.
 
 ## Detalles de implementación que afectan a los resultados
 

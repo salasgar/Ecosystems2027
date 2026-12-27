@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { crearAzar } from '../js/motor/azar.js';
 import { recombinar, copiarEntero } from '../js/motor/sexo.js';
-import { cambiosDeAmbiente } from '../js/motor/ambiente.js';
-import { activas, nivelesDe, cromosomaDe, tablaDeCodigo, textoDeLetras } from '../js/motor/cromosoma.js';
-import { crearMundo, sembrar } from '../js/motor/mundo.js';
+import { ambienteAlDia, cambiosDeAmbiente } from '../js/motor/ambiente.js';
+import { GENES_LEIDOS, activas, nivelesDe, cromosomaDe, tablaDeCodigo, textoDeLetras } from '../js/motor/cromosoma.js';
+import { crearMundo, derivar, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { mundoMudo, genes, verificarEstado, instantanea, colocar, contCercana } from './ayudas.js';
@@ -182,7 +182,9 @@ test('el gen del sexo: mismas letras que la capacidad sin efecto, y no se estorb
   const neutra = textoDeLetras(tabla.neutra);
   assert.equal(orden(sexo.slice(0, 4)), orden(neutra.slice(0, 4)));
   assert.equal(orden(sexo.slice(4)), orden(neutra.slice(4)));
+  assert.equal(sexo, '21040013310121002'); // la de siempre: los resultados del experimento dependen de ella
   for (const [nombre, letras] of Object.entries(tabla)) {
+    if (GENES_LEIDOS.some((g) => g.nombre === nombre)) continue; // con esas cinco no se puede
     const otra = textoDeLetras(letras);
     assert.ok(!otra.includes(sexo.slice(0, 4)) && !sexo.includes(otra.slice(0, 4)), nombre);
   }
@@ -287,4 +289,32 @@ test('ambiente: cuántos cambios ha habido cada día', () => {
   const p = { aniosAmbiente: 2, diasPorAnio: 356 };
   assert.deepEqual([-1, 0, 711, 712, 1423, 1424].map((d) => cambiosDeAmbiente(p, d)), [0, 0, 0, 1, 1, 2]);
   assert.equal(cambiosDeAmbiente({ aniosAmbiente: 0, diasPorAnio: 356 }, 9999), 0);
+});
+
+test('ambiente: si la capacidad de almacenar sale del cromosoma, al cambiar se recorta la energía que ya no cabe', () => {
+  const m = mudo({ almacenCromosoma: 'si', aniosAmbiente: 1, letrasAmbiente: 4, longitudCromosoma: 60 });
+  colocar(m, 4, 5, esteril(textoDeLetras(m.tablaCodigo.almacen).padEnd(60, '0')), 50);
+  const cap = m.cap[0];
+  m.energia[0] = cap; // lleno
+  const recorte = m.cont.recorteCria;
+  ambienteAlDia(m, 356);
+  assert.equal(m.cambiosAmbiente, 1);
+  assert.ok(m.cap[0] < cap, `la capacidad baja: ${cap} → ${m.cap[0]}`);
+  assert.equal(m.energia[0], m.cap[0]);
+  assert.ok(Math.abs(m.cont.recorteCria - recorte - (cap - m.cap[0])) < 1e-9, 'lo que se pierde se apunta');
+  const copia = { gasto: m.gastoFijo?.[0] };
+  derivar(m, 0);
+  if (copia.gasto !== undefined) assert.equal(m.gastoFijo[0], copia.gasto, 'el gasto ya es el de la capacidad nueva');
+});
+
+test('el gen del sexo sigue la regla de las copias del mundo (copiasGen)', () => {
+  const nivel = (copiasGen) => {
+    const m = mudo({ sexo: 'gen', copiasGen, longitudCromosoma: 60 });
+    const gen = textoDeLetras(m.tablaCodigo.sexo).slice(0, 7); // código y tres letras buenas
+    colocar(m, 4, 5, fertil(`${gen}${'0'.repeat(20)}${gen}`.padEnd(60, '0')), 150);
+    return m.probSexo[0] * 14;
+  };
+  const una = nivel('mejor');
+  assert.ok(una >= 4 && una < 7, `una copia: ${una}`);
+  assert.ok(Math.abs(nivel('suma') - 2 * una) < 1e-9);
 });

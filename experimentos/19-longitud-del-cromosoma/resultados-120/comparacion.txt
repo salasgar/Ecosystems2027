@@ -1,0 +1,17 @@
+serie | semillas vivas | letras | útiles | de más | deriva | capacidades que se tienen | muertes por depredación | ocupación
+Solo fotosíntesis | 6 de 6 | 21,8 ± 1,2 | 16,2 ± 0,24 | 5,63 ± 1 | -4,7 ± 1,1 | 0,999 ± 0,000016 | 0 ± 0 | 1 ± 0,0000055
+Cinco capacidades (base) | 6 de 6 | 72,7 ± 3,6 | 50,7 ± 0,85 | 22 ± 3 | -2,9 ± 2,1 | 3,2 ± 0,026 | 0,11 ± 0,0036 | 1 ± 0,00018
+Empezando en 20 letras | 6 de 6 | 53,8 ± 4,3 | 44,2 ± 2 | 9,63 ± 2,5 | 6,6 ± 2,1 | 3,14 ± 0,012 | 0,15 ± 0,047 | 0,99 ± 0,012
+Empezando en 80 letras | 6 de 6 | 83,1 ± 3,8 | 52 ± 0,31 | 31,1 ± 3,9 | 0,84 ± 3 | 3,2 ± 0,0091 | 0,11 ± 0,0015 | 1 ± 0,00014
+
+Por semilla, letras en el último cuarto:
+Solo fotosíntesis: 15.5, 17.6, 21.3, 18.6, 23.3, 20.5
+Cinco capacidades (base): 80.6, 57.3, 79.1, 65.3, 74.7, 70.7
+Empezando en 20 letras: 62.2, 48.6, 58.1, 56.1, 71.3, 46.2
+Empezando en 80 letras: 79.8, 85.3, 83.2, 78.6, 99.1, 74.9
+
+¿Se llega a lo mismo partiendo de 20, 40 y 80 letras? (último cuarto)
+desde 20: 57,1 ± 3,7 · desde 40: 71,3 ± 3,6 · diferencia 14.2 (2.7 errores típicos, 22 %): NO coinciden
+desde 20: 57,1 ± 3,7 · desde 80: 83,5 ± 3,5 · diferencia 26.4 (5.2 errores típicos, 38 %): NO coinciden
+desde 40: 71,3 ± 3,6 · desde 80: 83,5 ± 3,5 · diferencia 12.2 (2.4 errores típicos, 16 %): NO coinciden
+Veredicto: con el criterio de la ficha NO se ha encontrado un óptimo único.

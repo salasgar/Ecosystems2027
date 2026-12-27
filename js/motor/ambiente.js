@@ -16,6 +16,7 @@
 
 import { crearAzar, entero32 } from './azar.js';
 import { LARGO_CODIGO, LARGO_NIVEL, activas, leerCromosoma, letraAlAzar } from './cromosoma.js';
+import { derivar } from './mundo.js';
 import { seEstorban } from './sexo.js';
 
 const DOS32 = 4294967296;
@@ -79,4 +80,13 @@ export function ambienteAlDia(mundo, dia) {
   if (cuantos === mundo.cambiosAmbiente) return;
   ponerAmbiente(mundo, cuantos);
   for (let i = 0; i < mundo.N; i++) leerCromosoma(mundo, i);
+  // Si del cromosoma salen también la capacidad y otros genes (GENES_LEIDOS), con ellos
+  // cambian el gasto y lo que cabe: lo que ya no cabe se pierde, como al nacer.
+  if (mundo.genesLeidos.length === 0) return;
+  for (let i = 0; i < mundo.N; i++) {
+    const antes = mundo.energia[i];
+    mundo.energia[i] = Math.min(antes, mundo.cap[i]);
+    mundo.cont.recorteCria += antes - mundo.energia[i];
+    derivar(mundo, i);
+  }
 }

@@ -25,7 +25,7 @@
 // `nacerConCromosoma` (cromosoma.js), después de copiar el cromosoma del progenitor.
 
 import { crearAzar, entero32 } from './azar.js';
-import { LARGO_CODIGO, LARGO_NIVEL, NIVEL_MAXIMO, nivelDe } from './cromosoma.js';
+import { LARGO_CODIGO, LARGO_NIVEL, NIVEL_MAXIMO, GENES_LEIDOS, nivelLeido } from './cromosoma.js';
 
 const DOS32 = 4294967296;
 
@@ -53,10 +53,10 @@ export function seEstorban(una, otra) {
 /**
  * Secuencia del sexo para una tabla del código: las letras de la fotosíntesis en otro
  * orden (como la capacidad sin efecto: las dos son igual de probables por azar), de
- * modo que no se estorbe con ninguna otra de la tabla. Usa un generador propio, así que
- * no cambia las demás secuencias. En las tablas en las que no salga (códigos con letras
- * repetidas, que tienen pocas ordenaciones), basta con que no se estorbe con la
- * fotosíntesis y la capacidad sin efecto.
+ * modo que no se estorbe con ninguna otra de la tabla, salvo las cinco de GENES_LEIDOS.
+ * Usa un generador propio, así que no cambia las demás secuencias. En las tablas en las
+ * que no salga (códigos con letras repetidas, que tienen pocas ordenaciones), basta con
+ * que no se estorbe con la fotosíntesis y la capacidad sin efecto.
  */
 export function secuenciaDelSexo(tabla, semillaCodigo) {
   const est = crearAzar((Math.imul(semillaCodigo ^ 0x5e0c0de, 0x9e3779b1) + 0x23) >>> 0);
@@ -67,7 +67,10 @@ export function secuenciaDelSexo(tabla, semillaCodigo) {
       const x = v[i]; v[i] = v[j]; v[j] = x;
     }
   };
-  const todas = Object.values(tabla);
+  // Las cinco de GENES_LEIDOS no cuentan: no quedan códigos libres para esquivarlas a todas, y
+  // así la secuencia es la misma que antes de que existieran.
+  const nuevas = new Set(GENES_LEIDOS.map((g) => g.nombre));
+  const todas = Object.keys(tabla).filter((nombre) => !nuevas.has(nombre)).map((nombre) => tabla[nombre]);
   for (const otras of [todas, [tabla.fotosintesis, tabla.neutra]]) {
     for (let intento = 0; intento < 5000; intento++) {
       const v = tabla.fotosintesis.slice();
@@ -99,7 +102,7 @@ export function prepararSexo(mundo) {
 
 /** Probabilidad de intentar cruzarse que da el cromosoma del organismo `i`: nivel / 14. */
 export function probSexoLeida(mundo, i) {
-  return nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], mundo.tablaCodigo.sexo) / NIVEL_MAXIMO;
+  return nivelLeido(mundo, i, 'sexo') / NIVEL_MAXIMO;
 }
 
 /** Vuelve a leer del cromosoma del organismo `i` su capacidad de reproducirse con sexo, si es un gen. */

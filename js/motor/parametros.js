@@ -145,8 +145,8 @@ export const DEFINICIONES = [
   // --- Cromosoma circular (experimento 8). Con «No», nada de este grupo interviene.
   { clave: 'cromosoma', grupo: 'cromosoma', nombre: 'Cromosoma circular', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No'], ['si', 'Sí: las capacidades se leen de un cromosoma de letras']],
-    ayuda: 'Cada organismo lleva un cromosoma circular de letras (0 a 4; el 0 sale el 40 % de las veces, el 1 el 30 %, el 2 el 20 %, el 3 el 9 % y el 4 el 1 %). Tiene una capacidad si en su cromosoma aparece el código de 4 letras de esa capacidad, y con más nivel cuantas más de las 13 letras siguientes coincidan (de 1 a 14). Siempre hay dos capacidades: la fotosíntesis (de la luz recibe nivel/14; sin el código, nada) y una sin efecto, que sirve de vara de medir. Más abajo se pueden encender el ataque y la defensa (hasta cuatro tipos), la movilidad y la reproducción. Lo que se hereda y muta son las letras. Con «Sí», el reparto de arriba pasa a «las cifras valen tal cual» con la característica sin efecto.' },
-  { clave: 'longitudCromosoma', grupo: 'cromosoma', nombre: 'Letras del cromosoma (al empezar, si la longitud cambia)', defecto: 150, min: 20, max: 2000, entero: true, cambio: 'reiniciar',
+    ayuda: 'Cada organismo lleva un cromosoma circular de letras (0 a 4; el 0 sale el 40 % de las veces, el 1 el 30 %, el 2 el 20 %, el 3 el 9 % y el 4 el 1 %). Tiene una capacidad si en su cromosoma aparece el código de 4 letras de esa capacidad, y con más nivel cuantas más de las 13 letras siguientes coincidan (de 1 a 14). Siempre hay dos capacidades: la fotosíntesis (de la luz recibe nivel/14; sin el código, nada) y una sin efecto, que sirve de vara de medir. Más abajo se pueden encender el ataque y la defensa (hasta cuatro tipos), la movilidad, la reproducción, el almacenamiento, el umbral de reproducción, la energía que se da a la cría, la distancia de nacimiento y la longevidad. Lo que se hereda y muta son las letras. Con «Sí», el reparto de arriba pasa a «las cifras valen tal cual» con la característica sin efecto.' },
+  { clave: 'longitudCromosoma', grupo: 'cromosoma', nombre: 'Letras del cromosoma (al empezar, si la longitud cambia)', defecto: 150, min: 5, max: 2000, entero: true, cambio: 'reiniciar',
     ayuda: 'Con más letras hay más sitios donde puede aparecer un código por azar. Cada capacidad completa ocupa 17: con pocas letras no caben todas enteras y tienen que competir por el sitio.' },
   { clave: 'mutacionLetra', grupo: 'cromosoma', nombre: 'Mutación: probabilidad por letra', defecto: 0.002, min: 0, max: 1, cambio: 'nada',
     ayuda: 'En cada nacimiento (y en cada clon), cada letra del cromosoma cambia con esta probabilidad. La letra nueva se sortea con las frecuencias de las letras, así que puede salir la misma.' },
@@ -159,9 +159,6 @@ export const DEFINICIONES = [
   { clave: 'herenciaCromosoma', grupo: 'cromosoma', nombre: 'Herencia del cromosoma', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: la cría lleva el del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva uno nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
-  { clave: 'clonesArranque', grupo: 'cromosoma', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
-    opciones: [['si', 'Sí: por cada organismo al azar, un clon de uno vivo'], ['no', 'No: solo organismos al azar']],
-    ayuda: 'Solo con cromosoma o con rutas metabólicas, y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
   { clave: 'semillaCodigo', grupo: 'cromosoma', nombre: 'Tabla del código (0 = la de la nota)', defecto: 0, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
     ayuda: 'Con 0, la fotosíntesis es la secuencia 1024 1023100201103 de la nota. Con otro número, las secuencias se sortean con él: sirve para comprobar que el resultado no depende de una secuencia concreta.' },
   // Reproducción sexual y ambiente que cambia (experimento 23; ver sexo.js y ambiente.js).
@@ -196,11 +193,42 @@ export const DEFINICIONES = [
     ayuda: 'La velocidad de cada organismo es la de abajo multiplicada por nivel/14. Sin el código, no se mueve. Moverse cuesta lo de siempre (grupo «Desplazamiento»).' },
   { clave: 'velocidadCromosoma', grupo: 'cromosoma', nombre: 'Movilidad: velocidad con el nivel máximo', defecto: 0.5, min: 0, max: 100, cambio: 'reiniciar',
     ayuda: 'Velocidad (casillas por ciclo, en cada eje) de un organismo con las 17 letras de la movilidad. Con menos nivel, en proporción.' },
+  // Genes que pasan a leerse del cromosoma (cromosoma.js, GENES_LEIDOS). Apagados, son los de siempre.
+  { clave: 'almacenCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: almacenamiento', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: la capacidad es el gen de siempre'], ['si', 'Sí: la capacidad se lee del cromosoma']],
+    ayuda: 'La capacidad es la energía que un organismo puede guardar como mucho. Va en línea recta de la primera cifra de abajo, sin el código, a la segunda, con las 17 letras. Tener más cuesta lo de siempre: «Gasto por unidad de capacidad» y, si se mueve, más peso.' },
+  { clave: 'almacenSinCodigo', grupo: 'cromosoma', nombre: 'Almacenamiento: capacidad sin el código', defecto: 500, min: 1e-3, max: 1e9, cambio: 'reiniciar',
+    ayuda: 'Si es menor que el umbral de reproducción, quien no tenga el código no puede criar nunca.' },
+  { clave: 'almacenNivelMaximo', grupo: 'cromosoma', nombre: 'Almacenamiento: capacidad con el nivel máximo', defecto: 3000, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'umbralCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: umbral de reproducción', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: el umbral es el gen de siempre'], ['si', 'Sí: el umbral se lee del cromosoma']],
+    ayuda: 'El umbral es la energía que hay que juntar para criar. Va en línea recta de la primera cifra de abajo, sin el código, a la segunda, con las 17 letras: con las cifras por defecto, quien tiene más nivel cría antes. No es lo mismo que «Capacidades: reproducción», que es la probabilidad de intentarlo una vez pasado el umbral.' },
+  { clave: 'umbralSinCodigo', grupo: 'cromosoma', nombre: 'Umbral: energía sin el código', defecto: 400, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'umbralNivelMaximo', grupo: 'cromosoma', nombre: 'Umbral: energía con el nivel máximo', defecto: 110, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'reservaCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: energía que se da a la cría', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: la reserva al nacer es el gen de siempre'], ['si', 'Sí: se lee del cromosoma']],
+    ayuda: 'Energía con la que nace cada cría, que pone su progenitor. Va en línea recta de la primera cifra de abajo, sin el código, a la segunda, con las 17 letras. Más energía para la cría es más coste para el progenitor.' },
+  { clave: 'reservaSinCodigo', grupo: 'cromosoma', nombre: 'Energía para la cría: sin el código', defecto: 30, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'reservaNivelMaximo', grupo: 'cromosoma', nombre: 'Energía para la cría: con el nivel máximo', defecto: 150, min: 1e-3, max: 1e9, cambio: 'reiniciar' },
+  { clave: 'distanciaCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: distancia de nacimiento', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: se lee del cromosoma']],
+    ayuda: 'A cuántas casillas de su progenitor nace cada cría, en una dirección al azar; si esa casilla está ocupada o cae fuera por un polo, no nace. Va en línea recta de la primera cifra de abajo, sin el código, a la segunda, con las 17 letras. Sustituye al radio de nacimiento y a la «Distancia de nacimiento como gen» (grupo «Reproducción y mutación»). No cuesta energía.' },
+  { clave: 'distanciaSinCodigo', grupo: 'cromosoma', nombre: 'Distancia de nacimiento: casillas sin el código', defecto: 1, min: 1, max: 1000, cambio: 'reiniciar' },
+  { clave: 'distanciaNivelMaximo', grupo: 'cromosoma', nombre: 'Distancia de nacimiento: casillas con el nivel máximo', defecto: 8, min: 1, max: 1000, cambio: 'reiniciar' },
+  { clave: 'longevidadCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: longevidad', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: el mismo riesgo para todos'], ['si', 'Sí: el riesgo de morir al azar se lee del cromosoma']],
+    ayuda: 'La probabilidad de morir al azar (grupo «Mortalidad») se multiplica por un número que va en línea recta de 1, sin el código, al de abajo, con las 17 letras. No protege del hambre ni de los ataques.' },
+  { clave: 'riesgoNivelMaximo', grupo: 'cromosoma', nombre: 'Longevidad: riesgo con el nivel máximo', defecto: 0.1, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Parte del riesgo de morir al azar que le queda a quien tiene las 17 letras. Con 0,1, la décima parte; con 0, no muere nunca al azar.' },
   { clave: 'reproduccionCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: reproducción', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: cría quien junta energía, como siempre'], ['si', 'Sí: la probabilidad de criar se lee del cromosoma']],
     ayuda: 'Un organismo que pasa de su umbral de reproducción no lo intenta en todos los ciclos, sino con una probabilidad que crece con el nivel de esta capacidad: la de abajo sin el código y 1 con las 17 letras, en línea recta.' },
   { clave: 'probCriaSinCodigo', grupo: 'cromosoma', nombre: 'Reproducción: probabilidad por ciclo sin el código', defecto: 0.002, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Probabilidad de intentar criar en un ciclo, pasado el umbral, para quien no tiene el código de la reproducción. Con 0, sin el código no se cría nunca: quien haga la fotosíntesis y no críe no muere ni deja descendencia, y puede bloquear el arranque.' },
+  // Qué pasa si un gen está repetido (experimento 18).
+  { clave: 'copiasGen', grupo: 'cromosoma', nombre: 'Copias repetidas de un gen', defecto: 'mejor', cambio: 'reiniciar',
+    opciones: [['mejor', 'Cuenta solo la mejor'], ['suma', 'Se suman']],
+    ayuda: 'Qué nivel tiene una capacidad cuyo código aparece en varios sitios del cromosoma. Con «se suman», una segunda copia ayuda desde que tiene el código, aunque sea peor que la primera; dos copias de la misma capacidad no pueden compartir letras. No pasan de 14, salvo el ataque, la defensa y la movilidad.' },
   // Un tablero que no es igual en todas partes: sustancias que solo están en media parte. Con 0 y 0, no hay.
   { clave: 'toxicos', grupo: 'cromosoma', nombre: 'Sustancias tóxicas', defecto: 0, min: 0, max: 2, entero: true, cambio: 'reiniciar',
     ayuda: 'El tóxico 1 está en la mitad este del tablero y el 2, en la mitad sur: con los dos, el tablero queda en cuatro cuartos (sin tóxico, con el 1, con el 2 y con los dos). Resistir cada uno es una capacidad más del cromosoma, con su secuencia de 17 letras y su nivel de 0 a 14.' },
@@ -235,6 +263,18 @@ export const DEFINICIONES = [
   { clave: 'herenciaRutas', grupo: 'rutas', nombre: 'Herencia de las rutas', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
+  { clave: 'probRutaInicial', grupo: 'rutas', nombre: 'Al sembrar, probabilidad de tener cada ruta', defecto: 0.5, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Vale para cada ruta y cada testigo de un organismo al azar. Con 0,5, todos los subconjuntos son igual de probables, pero un organismo lleva la mitad de las rutas de la tabla: si cada una cuesta mucho, casi ninguno pasa del primer día.' },
+  // Sustancias en el medio (experimento 32). Con «No», del medio solo se toma luz.
+  { clave: 'medio', grupo: 'rutas', nombre: 'Sustancias en el medio', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: solo llega luz'], ['zonas', 'Por zonas: A al oeste, B al este y, además, C en la mitad sur'], ['uniforme', 'Por igual (control): en todas las casillas, la mitad de cada una']],
+    ayuda: 'En cada ciclo entran en el organismo las sustancias que haya en su casilla, quiera o no: se traga lo que hay. Lo que no le cabe se pierde. A y B son nutrientes; C es tóxica si se acumula, pero alimenta a quien tenga rutas que la lleven hasta la energía. Con «por igual», en el tablero entero hay lo mismo que por zonas, pero ningún sitio es distinto de otro.' },
+  { clave: 'aporteNutriente', grupo: 'rutas', nombre: 'Nutrientes A y B: lo que entra por ciclo', defecto: 2, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades por ciclo de A en el oeste y de B en el este (o la mitad de cada una en todas partes).' },
+  { clave: 'aporteToxico', grupo: 'rutas', nombre: 'Tóxico C: lo que entra por ciclo', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades por ciclo de C en la mitad sur (o la mitad en todas partes).' },
+  { clave: 'toxicidad', grupo: 'rutas', nombre: 'Tóxico C: daño por unidad acumulada', defecto: 0.02, min: 0, max: 1000, cambio: 'nada',
+    ayuda: 'Energía que cuesta en cada ciclo cada unidad de C que se lleva dentro, venga del medio o de las propias rutas. Con 0,02 y una unidad de C por ciclo, quien no la gasta paga a los 50 ciclos tanto como por seguir vivo; quien tiene una ruta que la gasta casi no lo nota.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
@@ -260,6 +300,9 @@ export const DEFINICIONES = [
     ayuda: 'Con 0 no hay fase de arranque. Con otro valor, al empezar se completa la población hasta ese número con organismos al azar (como los de la siembra) y, al principio de cada día, se vuelve a completar si ha bajado de él. El arranque acaba cuando la población se mantiene sola.' },
   { clave: 'diasEstablesArranque', grupo: 'siembra', nombre: 'Arranque: días seguidos sin reponer para darlo por acabado', defecto: 30, min: 1, max: 100000, entero: true, cambio: 'nada',
     ayuda: 'El arranque termina cuando pasan estos días seguidos sin que haya hecho falta añadir a nadie. Después ya no se crean organismos nuevos.' },
+  { clave: 'clonesArranque', grupo: 'siembra', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí: por cada organismo al azar, un clon de uno vivo'], ['no', 'No: solo organismos al azar']],
+    ayuda: 'Solo con cromosoma o con rutas metabólicas, y fase de arranque. Cada día, si faltan n organismos para la población de arranque, además de n al azar se añaden n clones de organismos vivos elegidos al azar, con sus mutaciones. Así, quien tarda más en morir deja más copias.' },
   // --- Cadena trófica (experimento 4). Con «No», nada de esto se usa.
   { clave: 'cadenaTrofica', grupo: 'cadena', nombre: 'Plantas, herbívoros y carnívoros', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: todos son autótrofos'], ['si', 'Sí']],
@@ -379,6 +422,8 @@ export function validar(entrada = {}) {
   }
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
+  // Con sustancias en el medio (experimento 32) hacen falta la luz, la energía, A, B y C.
+  if (p.rutas === 'si' && p.medio !== 'no' && p.sustancias < 5) p.sustancias = 5;
   if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;
@@ -400,8 +445,16 @@ export function desconocidas(entrada = {}) {
 }
 
 /** Avisos sobre combinaciones de parámetros que suelen acabar mal. */
-export function avisos(p) {
+export function avisos(parametros) {
   const lista = [];
+  // De los genes que se lean del cromosoma cuentan sus valores extremos, no los de la siembra.
+  const p = { ...parametros };
+  for (const [gen, inicial] of [['almacen', 'capacidad'], ['umbral', 'umbral'], ['reserva', 'reserva']]) {
+    if (p.cromosoma !== 'si' || p[`${gen}Cromosoma`] !== 'si') continue;
+    const extremos = [p[`${gen}SinCodigo`], p[`${gen}NivelMaximo`]];
+    p[`${inicial}InicialMin`] = Math.min(...extremos);
+    p[`${inicial}InicialMax`] = Math.max(...extremos);
+  }
   const noche = p.ciclosPorDia / 2;
   const gastoMin = p.mantenimiento + p.costeCapacidad * p.capacidadInicialMin;
   if (p.modoLuz !== 'elevacion' && p.ganancia <= 2 * p.mantenimiento) {
@@ -416,6 +469,13 @@ export function avisos(p) {
   }
   if (p.umbralInicialMin > p.capacidadInicialMax) {
     lista.push('El umbral de reproducción mínimo supera la mayor capacidad inicial: la población inicial es estéril.');
+  }
+  if (p.cromosoma === 'si' && (p.almacenCromosoma === 'si' || p.umbralCromosoma === 'si')) {
+    const capacidad = p.almacenCromosoma === 'si' ? p.almacenSinCodigo : p.capacidadInicialMax;
+    const umbral = p.umbralCromosoma === 'si' ? p.umbralSinCodigo : p.umbralInicialMin;
+    if (umbral >= capacidad) {
+      lista.push('Quien no tenga el código del almacenamiento ni el del umbral no puede juntar la energía que hace falta para criar: los que vivan sin criar pueden bloquear el arranque.');
+    }
   }
   if (p.costeCapacidad > 0 && p.modoLuz === 'binaria') {
     const cMax = (p.ganancia / 2 - p.mantenimiento) / p.costeCapacidad;
