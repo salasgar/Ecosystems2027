@@ -49,7 +49,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
 
-**9. Ciclo vital.** La muerte al azar no depende de la edad ni de los genes, y no hay fases. El [experimento 22](22-crias-baratas-o-caras/EXPERIMENTO.md) mide la reserva que se da a cada cría según la latitud: es menor hacia el polo con estaciones, sin que convivan dos estrategias (hallazgos 22.1-22.4, sin revisar por Juan Luis).
+**9. Ciclo vital.** La muerte al azar no depende de la edad ni de los genes, y no hay fases. El [experimento 22](22-crias-baratas-o-caras/EXPERIMENTO.md) mide la reserva que se da a cada cría según la latitud; con noches normales no pasa el criterio fijado, y con noches cortas la causa no está clara (hallazgos 22.1-22.4, sin revisar por Juan Luis).
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 

@@ -110,9 +110,12 @@ margen en vez de 2.
 
 ## Lo que queda
 
+- Mirar la reserva y las muertes por columna en una corrida de `diacorto`, y repetir las dos condiciones cortas sin
+  columnas en déficit (por ejemplo, con `ganancia=2.6`, comparada con su propia `base`; con 62 columnas desaparecen las
+  estériles de `diacorto-sinest`, no las del invierno).
 - La variante con el coste fijo de reproducirse a 5 en vez de 30 (`costeCriaFijo=5`, con y sin estaciones).
-- Separar el vaciado del invierno flaco: por ejemplo, con una inclinación pequeña o con luz de sobra (`ganancia`
-  mayor), que cambian uno sin cambiar el otro.
+- Separar el vaciado de lo que cambia a la vez con las estaciones (la duración del día a lo largo del año): por
+  ejemplo, con una inclinación pequeña o con luz de sobra (`ganancia` mayor).
 - Medir qué reserva conviene sin la confusión con el sitio y la fecha: sembrar en un mundo ya formado dos reservas
   distintas y ver cuál aumenta.
 - Alargar las corridas: en `diacorto` la reserva del ecuador no había dejado de subir.
@@ -142,36 +145,54 @@ y 0,16 en la de 45-67,5°.
 
 | Pregunta | Criterio | Resultado |
 |---|---|---|
-| 1. Reserva por latitud, `base` | D − Dt con el mismo signo en 6 de 6, ≥ 0,10, control < mitad | **No se cumple:** −0,12 ± 0,07, negativo en 5 de 6, y sin estaciones −0,06 |
+| 1. Reserva por latitud, `base` | D − Dt con el mismo signo en 6 de 6, ≥ 0,10, control < mitad | **No se cumple, por dos condiciones:** −0,12 ± 0,07, negativo en 5 de 6 (no en 6); y sin estaciones −0,06, que no queda por debajo de la mitad |
 | 1. Reserva por latitud, `diacorto` | el mismo | **Se cumple:** −1,32 ± 0,06, 6 de 6; sin estaciones +0,07 |
+| 2. Más reserva es menos hijos, en todas las franjas | — | Casi no se ve: solo algo claro en `diacorto`, 45-67,5° (de 1,09 a 0,90 crías) |
 | 2. Quintil que más hijos que crían deja | más bajo hacia el polo | **Desmentida la predicción:** en el polo gana el quintil de más reserva (en `base`, en 5 de 6; en `diacorto`, en 6 de 6) |
-| 3. Dos jorobas | ≥ 50 % de las muestras y 20 puntos más que el testigo | **En ninguna franja** (el testigo tiene dos jorobas mucho más a menudo que el gen) |
+| 3. Dos jorobas | ≥ 50 % de las muestras y 20 puntos más que el testigo | **Con noches de 50 ciclos, no** (5,8 % como mucho). **Con noches cortas no se puede decir:** hasta 54,6 % (`diacorto`, 45-67,5°), pero el testigo tiene 84,1 %, y el criterio habría pedido más del 100 % |
 | 4. Variedad (desv. de los testigos), ecuador / polo | ≥ 1,2 en 5 de 6 | **No se cumple:** `base` 1,21 de media, en 3 de 6; `diacorto` 1,27, en 4 de 6 |
 
-Según la lectura fijada antes, que la diferencia se mantenga en `diacorto` apoya que no es la duración de la noche lo
-que la produce. Esa lectura se quedaba corta, por lo que se ve a continuación.
+| «Se seleccionan crías baratas» | ln(reserva) − ln(testigo) negativo en las franjas que se vacían, y solo ahí atribuible al vaciado | **No se puede decir.** En `base` es positivo (+0,31 y +0,25). En `diacorto` es negativo (−0,28, en 4 de 6; −0,57, en 6 de 6), pero sin estaciones también, en las cuatro franjas (de −0,61 a −0,87), así que no se debe al vaciado |
+
+La lectura de `diacorto` fijada antes de los datos decía: «si D − Dt < 0 se mantiene (mismo criterio, con
+`diacorto-sinest` de control), apoya que la causa es el vaciado; si desaparece, era la noche». El criterio se cumple
+como cuenta, pero **esa lectura no se sostiene**: el polo queda casi igual que sin estaciones (41 frente a 37), en `base`
+no había una diferencia establecida que «mantener», y `diacorto` tiene el defecto siguiente.
+
+**Un defecto de las condiciones de noches cortas, detectado en la revisión, después de los datos.** Con días de 10
+ciclos cada casilla recibe 4 o 5 ciclos de luz, siempre los mismos según su columna, y con 4 no cubre el gasto. En el
+invierno del ecuador eso deja en déficit hasta algo más de la mitad de las columnas (34 de 64 a 21° de latitud), cosa
+que con días de 100 ciclos no pasa; y sin estaciones deja dos columnas estériles todo el año, donde, según una
+estimación de la revisión, cae más de la mitad de los nacimientos. Así que `diacorto` no separa la noche del vaciado,
+y la subida de la reserva en el ecuador puede venir de ahí. El déficit está comprobado con las funciones del motor; que
+sea la causa de la subida es una inferencia, porque las corridas no guardan la columna. Van en el mismo sentido, sin
+probarlo, que en el ecuador de `diacorto` los nacidos en otoño e invierno llegan a criar mucho menos que los de
+primavera y verano (en `base` no hay diferencia). El hallazgo previo sobre la duración del día, que usa también días
+de 10 ciclos, puede estar afectado por lo mismo.
 
 ### Qué se ve además (descriptivo o posterior)
 
 - **En `base`, el gen solo sí cambia con la latitud en las 6 semillas** (D entre −0,19 y −0,36; sin estaciones, entre
-  −0,15 y +0,11; los dos grupos no se solapan, permutación p = 2/924). El criterio no se cumplió porque el testigo,
-  que deriva, hizo lo mismo en varias semillas (Dt de −0,54 a +0,09). Es un análisis **posterior** y no cambia el
-  veredicto.
+  −0,15 y +0,11; permutación p = 2/924). El criterio se decidía descontando el testigo, que deriva (Dt de −0,54 a
+  +0,09). Es un análisis **posterior** y no cambia el veredicto. La misma prueba con D − Dt, la medida que decidía, da
+  p = 550/924: descontado el testigo, `base` no se distingue de `sinest`.
 - **La diferencia no es «crías más baratas en los polos» en los dos casos.** Comparando con el mundo sin estaciones de
   la misma noche: con noches largas, el polo queda por debajo (71 frente a 97) y el ecuador igual (95 frente a 98);
   con noches cortas, el polo queda **igual** (41 frente a 37) y es el ecuador el que sube mucho (127 frente a 39).
-- **Sin estaciones, el nivel de la reserva lo pone la noche:** 93-98 con noches de 50 ciclos y 33-39 con noches de 5.
+- **Sin estaciones, la reserva es de 93-98 con noches de 50 ciclos y de 33-39 con noches de 5;** en el segundo caso
+  hay dos columnas estériles que pueden influir.
 - **Los testigos no son la referencia del cero que se esperaba:** la reserva acaba por encima de su testigo en unas
   condiciones (`base`, `sinest`) y por debajo en otras (`diacorto-sinest`, en las cuatro franjas).
-- **No estaba asentado.** En `diacorto` la reserva del ecuador seguía subiendo al acabar (98 en los años 91-100, 131 en
-  los 101-120), y sin estaciones con noches largas, también, más despacio. La del polo en `base` está en unas 70 desde
-  el año 30.
-- **El número de crías apenas depende de la reserva.** Entre los quintiles (reservas que difieren en un factor de 4 a
-  9), las crías por organismo cambian como mucho un 20 %. La fracción que llega a criar sube con la reserva en las
+- **No estaba asentado.** En `diacorto` la reserva del ecuador fue subiendo hasta los años 91-100 (121) y se quedó en
+  131 en los 101-120; la media ya no sube en las dos últimas décadas, aunque sí en 3 de las 6 semillas.
+  `diacorto-sinest` venía bajando (polo: de 49 a 36). En `sinest` el ecuador está casi quieto desde el año 61 (94-99).
+  La del polo en `base` está en unas 70 desde el año 30.
+- **El número de crías apenas depende de la reserva.** Entre los quintiles (reservas que difieren en un factor de 3 a
+  11), las crías por organismo cambian como mucho un 20 %. La fracción que llega a criar sube con la reserva en las
   franjas altas. Las dos cifras mezclan el efecto del gen con el sitio y la fecha de nacimiento (los nacidos en
   primavera tienen más reserva y además crían mucho más), así que **no miden** qué reserva conviene.
-- **En los polos, los nacidos en otoño no crían nunca** (0,000 en la franja del polo) y los de verano, poco: solo dejan
-  descendencia los de primavera.
+- **En el polo, los nacidos en otoño casi nunca crían** (el 3,2 % en `base` y el 0,05 % en `diacorto`), y ninguno de
+  sus hijos llega a criar. Los de verano sí crían (el 57 % en `base`), pero casi ninguno de sus hijos.
 - **Los linajes sí escasean hacia los polos.** Nueve años después de marcarlos, en 100 organismos quedan 50 linajes
   distintos en el ecuador y 8 en el polo (`base`); sin estaciones, 50 y 46. Fundadores: 12 y 5 (sin estaciones, 15 y
   11). Eran medidas descriptivas, sin criterio; la medida que decidía (la variedad de los testigos) solo baja de 1,11 a
@@ -182,20 +203,22 @@ que la produce. Esa lectura se quedaba corta, por lo que se ve a continuación.
 Sin revisar por Juan Luis. 6 semillas, tablero de 64 × 64, 120 años.
 
 - **22.1.** Con noches cortas (5 ciclos), la reserva que se da a cada cría es tres veces mayor en el ecuador que en el
-  polo (127 frente a 41), cosa que sin estaciones no pasa. Con noches de 50 ciclos la diferencia es menor (95 frente a
-  71) y **no pasa el criterio fijado** (5 de 6 frente al testigo).
-- **22.2.** La duración de la noche pone el nivel de la reserva donde no hay estaciones (33-39 con noches de 5 ciclos,
-  93-98 con 50), pero no explica la diferencia por latitud, que es mayor con la noche corta.
-- **22.3.** No conviven dos estrategias: en ninguna franja ni condición el reparto de la reserva tiene dos jorobas más
-  a menudo que su testigo.
+  polo (127 frente a 41), cosa que sin estaciones no pasa. **No se sabe la causa: puede ser un efecto de repartir la luz
+  en días de solo 10 ciclos.** Con noches de 50 ciclos (95 frente a 71) **no se cumple el criterio fijado**: descontado el
+  gen testigo, la diferencia no se distingue de la que hay sin estaciones.
+- **22.2.** Sin estaciones, la reserva es de 93-98 con noches de 50 ciclos y de 33-39 con noches de 5; en el segundo
+  caso hay dos columnas estériles que pueden influir.
+- **22.3.** Con noches de 50 ciclos no conviven dos estrategias: la reserva tiene dos jorobas en menos del 6 % de las
+  muestras. Con noches cortas no se puede decir: las tiene en el 17-55 %, pero el testigo, que no sirve para nada, aún
+  más (47-84 %), y el criterio no distinguía ese caso.
 - **22.4.** Donde la tierra se vacía cada año quedan muchos menos linajes (8 frente a 50 en 100 organismos, nueve años
-  después), pero la variedad de los genes neutros baja poco y no pasa el criterio (razón ecuador/polo 1,21, en 3 de 6).
+  después; sin estaciones, el polo conserva 46), lo cual es descriptivo, sin criterio. La variedad de los genes neutros,
+  que era la medida que decidía, baja poco y no pasa el criterio (razón ecuador/polo 1,21, en 3 de 6).
 
 ### Lo que es hipótesis, sin medir
 
-- Con noches cortas, la reserva del ecuador puede subir por el **invierno flaco** de las latitudes bajas: a 22° el
-  día baja al 44 % y hace falta un 42 % para cubrir el gasto. No es lo mismo que el vaciado, y este diseño no los
-  separa.
+- Con noches cortas, la reserva del ecuador puede subir por las columnas en déficit del invierno (arriba). No está
+  medido, y este diseño no separa el vaciado, la noche y el reparto de la luz por columnas.
 - El número de crías apenas depende de la reserva probablemente porque lo que limita es **el sitio libre** y no la
   energía. Si es así, no se cumple el supuesto del modelo clásico de Smith y Fretwell (1974), que reparte una energía
   fija entre las crías.

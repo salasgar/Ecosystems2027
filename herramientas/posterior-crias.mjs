@@ -24,8 +24,9 @@ t.push('Análisis posteriores a ver los datos. 6 semillas por condición.', '');
 t.push('1. D (ln reserva del polo − del ecuador, años 91-120) solo del gen, sin restar el testigo.');
 t.push('   Con y sin estaciones como dos grupos independientes; permutación exacta (924 repartos).');
 const D = (r) => otonio(r, 3, (m) => m.reserva[0]) - otonio(r, 0, (m) => m.reserva[0]);
-for (const [a, b] of [['base', 'sinest'], ['diacorto', 'diacorto-sinest']]) {
-  const x = de(a).map(D), y = de(b).map(D), todo = [...x, ...y];
+/** Permutación exacta de dos grupos de 6: «repartos con una diferencia de medias tan grande / 924». */
+function permutacion(x, y) {
+  const todo = [...x, ...y];
   const obs = Math.abs(media(x) - media(y));
   let n = 0, total = 0;
   for (let mascara = 0; mascara < 4096; mascara++) {
@@ -35,7 +36,25 @@ for (const [a, b] of [['base', 'sinest'], ['diacorto', 'diacorto-sinest']]) {
     total++;
     if (Math.abs(media(g) - media(h)) >= obs - 1e-12) n++;
   }
-  t.push(`   ${a}: ${x.map((v) => f(v, 2)).join(' ')}   ${b}: ${y.map((v) => f(v, 2)).join(' ')}   p = ${n}/${total}`);
+  return `${n}/${total}`;
+}
+for (const [a, b] of [['base', 'sinest'], ['diacorto', 'diacorto-sinest']]) {
+  const x = de(a).map(D), y = de(b).map(D);
+  t.push(`   ${a}: ${x.map((v) => f(v, 2)).join(' ')}   ${b}: ${y.map((v) => f(v, 2)).join(' ')}   p = ${permutacion(x, y)}`);
+}
+
+t.push('', '1b. La misma prueba con D − Dt (la medida que decidía el criterio 1).');
+const DmenosDt = (r) => D(r) - (otonio(r, 3, (m) => m.testigoReserva[0]) - otonio(r, 0, (m) => m.testigoReserva[0]));
+for (const [a, b] of [['base', 'sinest'], ['diacorto', 'diacorto-sinest']]) {
+  t.push(`   ${a} frente a ${b}: p = ${permutacion(de(a).map(DmenosDt), de(b).map(DmenosDt))}`);
+}
+
+t.push('', '1c. Fracción de los nacidos en cada estación local (prim., ver., otoño, inv.) que llega a criar, franja del polo.');
+for (const c of CONDICIONES) {
+  t.push(`   ${c.padEnd(16)} ` + [0, 1, 2, 3].map((e) => {
+    const v = de(c).map((r) => r.vidas[3].porEstacion[e]).filter((x) => x.nacidos > 100);
+    return v.length ? f(media(v.map((x) => x.crian)), 4) : '—';
+  }).join('  '));
 }
 
 t.push('', '2. Reserva (unidades) por década, equinoccio de otoño: ¿se había asentado?');

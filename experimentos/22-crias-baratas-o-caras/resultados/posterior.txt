@@ -5,6 +5,16 @@ Análisis posteriores a ver los datos. 6 semillas por condición.
    base: -0,36 -0,32 -0,19 -0,23 -0,35 -0,32   sinest: -0,15 0,09 -0,11 0,11 0,08 -0,07   p = 2/924
    diacorto: -0,93 -1,40 -1,22 -1,02 -1,13 -1,17   diacorto-sinest: -0,49 0,08 0,05 -0,56 0,15 0,35   p = 2/924
 
+1b. La misma prueba con D − Dt (la medida que decidía el criterio 1).
+   base frente a sinest: p = 550/924
+   diacorto frente a diacorto-sinest: p = 2/924
+
+1c. Fracción de los nacidos en cada estación local (prim., ver., otoño, inv.) que llega a criar, franja del polo.
+   base             0,7944  0,5750  0,0316  —
+   sinest           0,4903  0,4924  0,4855  0,4903
+   diacorto         0,7903  0,6115  0,0005  0,9841
+   diacorto-sinest  0,2118  0,2106  0,2095  0,2091
+
 2. Reserva (unidades) por década, equinoccio de otoño: ¿se había asentado?
 condición        franja         1   11   21   31   41   51   61   71   81   91  101  111
 base             0-22,5°       67   75   82   85   87   91   96   99   97   98   93   94
