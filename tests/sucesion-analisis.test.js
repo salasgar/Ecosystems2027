@@ -151,12 +151,16 @@ test('sucesión: borrar la tierra vieja conserva el rastro; veredictos de colono
   assert.equal(fin.muestras[5].franjas[0].n, 0);
   assert.equal(fin.muestras[5].franjas[0].suelo, 0);
   assert.ok(fin.muestras[5].franjas[1].n > 0);
-  const colonos = (n) => ({ colonos: { cuantos: 12 }, muestras: [{ franjas: [{ clases: [0, 0, 5] }, { clases: [0, 0, n] }] }] });
+  const colonos = (n, cuantos = 12) => ({ colonos: { cuantos }, casillas: [1000, 1880], muestras: [{ franjas: [{ clases: [0, 0, 5] }, { clases: [0, 0, n] }] }] });
   assert.equal(veredictoColonos(Array.from({ length: 8 }, () => colonos(115))), 'SÍ');
   assert.equal(veredictoColonos(Array.from({ length: 8 }, () => colonos(114))), 'NO');
   assert.equal(veredictoColonos([colonos(500)]), 'sin datos suficientes');
+  assert.deepEqual([seInstalan(colonos(1434, 1440)), seInstalan(colonos(1435, 1440))], [false, true]); // llegan muchos: que no sean menos
   const avanza = { ...inventada(2), borrarVieja: 5000 };
   assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => avanza)), 'siguen avanzando solos');
+  // Llega a la franja 5 y luego retrocede: no cuenta como que siguen.
+  const vuelve = { ...avanza, muestras: avanza.muestras.concat(avanza.muestras.slice(0, 1)) };
+  assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => vuelve)), 'pierden terreno');
   const cae = { ...avanza, muestras: avanza.muestras.slice(0, 6).concat(avanza.muestras.slice(0, 1)) };
   assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => cae)), 'pierden terreno');
 });

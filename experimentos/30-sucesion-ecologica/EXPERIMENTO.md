@@ -67,7 +67,7 @@ la misma definición de relevo, con el corte en la mitad de lo sembrado y en cua
 
 ### Las series
 
-Están en [`series.json`](series.json), con las que deciden lo principal delante. Son 33 series y 396 simulaciones, todas con 12 semillas. La unidad es la semilla. Las series se
+Están en [`series.json`](series.json), con las que deciden lo principal delante. Son 36 series y 432 simulaciones, todas con 12 semillas. La unidad es la semilla. Las series se
 comparan como muestras independientes, aunque usen los mismos números de semilla.
 
 | serie | qué cambia | semillas | ciclos |
@@ -82,8 +82,10 @@ comparan como muestras independientes, aunque usen los mismos números de semill
 | `no-sirve` | pedir cuesta igual, pero no deja aprovechar más luz | 12 | 80 000 |
 | `pocos-X`, X = 0,7 y 1,1 | no hay tierra vieja: 12 colonos sueltos que piden X en un tablero entero de roca pelada | 12 cada una | 30 000 |
 | `muchos-X`, los mismos X | lo mismo, con medio tablero sembrado | 12 cada una | 30 000 |
-| `tras-T-X`, T = 2500, 5000, 10 000 y 20 000 con X = 1,1; 5000 y 20 000 con X = 0,7 | los que piden 0,1 viven solos T ciclos en ese tablero, sin tierra vieja, y entonces 12 colonos que piden X ocupan sitios al azar | 12 cada una | 30 000 desde que llegan |
-| `borrada-X`, X = 0,7 y 1,1 | como `solos-X`, y en el ciclo 20 000 o 30 000 se borran los organismos y el suelo de la tierra vieja | 12 cada una | 90 000 y 110 000 |
+| `tras-T-X`, T = 5000, 7500, 10 000 y 20 000 con X = 1,1; 5000 y 20 000 con X = 0,7 | los que piden 0,1 viven solos T ciclos en ese tablero, sin tierra vieja, y entonces 12 colonos que piden X ocupan sitios al azar | 12 cada una | 30 000 desde que llegan |
+| `tras-5000-muchos-X`, X = 0,7 y 1,1 | como `tras-5000-X`, con 1440 colonos en vez de 12: la mitad de las casillas que se miden | 12 cada una | 30 000 desde que llegan |
+| `borrada-X`, X = 0,7 y 1,1 | como `solos-X`, y se borran los organismos y el suelo de la tierra vieja, en el ciclo 20 000 (X = 0,7) o 30 000 (X = 1,1) | 12 cada una | 90 000 y 110 000 |
+| `borrada-pronto-1.1` | lo mismo, borrándola en el ciclo 5000, con los primeros recién entrados | 12 | 60 000 |
 | `lava` | el tablero entero se puebla 60 000 ciclos; entonces la lava borra a los organismos y el suelo de la tierra nueva | 12 | 80 000 desde la lava |
 
 **La regla apagada no puede ser una serie:** sin ella no hay tierra nueva ni nada que pedir. El control del azar es el gen testigo de `base`, que deriva y viaja
@@ -122,9 +124,10 @@ Estos criterios son **anteriores a la tanda, pero no todos a los pilotos**, y va
 - **B5. ¿Es el suelo de los primeros lo que ayuda?** `con-X` y `mudos-X` tienen los mismos primeros ocupando el sitio, y solo cambia si dejan suelo. SÍ: con suelo llegan más de
   1,25 veces antes a la franja 5 (intervalo entero). NO: entre 0,8 y 1,25. Lo demás, no concluyente.
 - **B6. ¿Pueden entrar sin una tierra vieja que los mande?** Una semilla se *instala* si al final los que piden X tienen al menos diez veces las casillas con que llegaron (120 o más); en `muchos-X`, si
-  queda alguno. SÍ: casi todas las semillas; NO: casi ninguna. Que *los primeros abren la puerta a los que llegan siendo pocos* exige NO en `pocos-X` y SÍ en `tras-20000-X`. El tiempo que hace
+  queda alguno, y en `tras-5000-muchos-X`, si tienen al menos tantas como al llegar (1440). SÍ: casi todas las semillas; NO: casi ninguna.
+  Que *no entran siendo pocos y se mantienen siendo muchos* exige, con el mismo X, NO en `tras-5000-X` y SÍ en `tras-5000-muchos-X`. En roca pelada esa pregunta no se puede contestar: las dos dan cero por las reglas. Que *los primeros abren la puerta a los que llegan siendo pocos* exige NO en `pocos-X` y SÍ en `tras-20000-X`. El tiempo que hace
   falta se da como el hueco entre la última T con NO y la primera con SÍ.
-- **B7. Una vez dentro, ¿siguen necesitando la tierra vieja?** En `borrada-X`. *Siguen avanzando solos*: casi todas las semillas llegan a la franja 5. *Pierden terreno*: casi todas acaban con menos
+- **B7. Una vez dentro, ¿siguen necesitando la tierra vieja?** En `borrada-X`. *Siguen avanzando solos*: casi todas las semillas llegan a la franja 5 y al final no tienen menos casillas de la tierra nueva que al borrar la vieja. *Pierden terreno*: casi todas acaban con menos
   casillas de la tierra nueva que al borrar la vieja. Lo demás, no concluyente.
 - **C. Gradación.** Es, con B4 y B5, lo más informativo. Para cada parte f que dejan los muertos: ¿lo pedido al final está a menos de un 20 % de r/(1 − f)? Sí o no, con el
   intervalo entero dentro o fuera. Si aún cambia más de un 5 %, «sin estabilizar». Y si los que piden mucho son mayoría (intervalo entero por encima o por debajo de la
@@ -155,7 +158,8 @@ En el modelo de Koffel y otros (2018, *Ecology Letters* 21, 1010-1021) hay espec
 «los que piden mucho entran solos», pero tenían al lado una franja vieja que les mandaba crías sin parar. B6 y B7 separan las dos cosas. Predicciones, **escritas antes de simular ninguna de estas series**:
 
 - **`pocos` y `muchos`: no queda nadie, con ningún X.** Es una cuenta, no un descubrimiento: en la roca pierden 0,15 (X = 0,7) o 0,35 (X = 1,1) por ciclo, nacen con 60 de energía y necesitan 100 para criar. Mueren
-  en 400 o 171 ciclos sin haber criado, sean cuantos sean. Así que en este modelo no basta con ser muchos: hace falta suelo de partida o alguien de fuera que siga mandando crías.
+  en 400 o 171 ciclos sin haber criado, sean cuantos sean. Así que a quien llega una sola vez a la roca pelada no le basta con ser muchos: hace falta suelo de partida o alguien de fuera que siga mandando crías.
+  (La prueba automática comiteada con esta predicción ya simulaba los dos casos en un tablero pequeño.)
 - **`tras-20000`: se instalan en casi todas las semillas**, con los dos X. **`tras-2500`: en casi ninguna.** El cambio, entre 5000 y 10 000 ciclos con X = 1,1. Los que piden 0,1 dejan unas 0,09 unidades por
   ciclo; con menos de 500, un colono gasta el suelo antes de que se quede libre un sitio al lado.
 - **`borrada`: siguen avanzando solos**, con los dos X, porque ya tienen suelo hecho.
@@ -163,7 +167,20 @@ En el modelo de Koffel y otros (2018, *Ecology Letters* 21, 1010-1021) hay espec
 **Lectura de cuatro pilotos posteriores a esas predicciones** (commit 6d2fc5d; una semilla cada uno): en `pocos-1.1` y `muchos-0.7` no queda nadie; en `tras-20000-1.1` (1678 de suelo por casilla) pasan de 12 a 2321
 casillas; en `tras-5000-1.1` (333 de suelo) no queda ninguno. No he cambiado nada por ellos, salvo subir de 8 a 12 semillas, porque con el Mac descargado la tanda tarda menos de lo que calculé.
 
-Si sale así, la frase correcta no es «entran solos», sino «entran sin los primeros si una población con suelo los empuja desde al lado».
+### Segunda ampliación, tras otra revisión (27-12, antes de la tanda)
+
+El informe está en `notas/jornada-2026-12-26/revisiones/diseno-30-ampliacion.md`. Faltaba comparar pocos y muchos donde el resultado pudiera ser distinto, es decir, con algo de suelo, y borrar la tierra vieja cuando casi no han entrado.
+`tras-2500-1.1` pasa a ser `tras-7500-1.1`: si con 5000 no quedaba nadie, con 2500 no iba a decir nada. Predicciones, **escritas antes de simular estas series**. La de `tras-5000-1.1` ya no es a ciegas, por el piloto de arriba.
+
+- **`tras-5000-muchos-1.1`: se mantienen (SÍ).** Al morir devuelven el 90 % de lo que cogieron, y las crías de unos caen en lo que dejaron otros. Con 12 sueltos, ese suelo se lo quedan los que piden 0,1. Es la predicción de la que menos seguro estoy.
+- **`tras-5000-0.7`: se instalan (SÍ) también siendo 12**, porque con 0,7 el suelo les dura casi el doble y luego aguantan 800 ciclos de lo guardado. **`tras-5000-muchos-0.7`: SÍ.** Si es así, el número solo importaría con X = 1,1.
+- **`tras-7500-1.1` y `tras-10000-1.1`: se instalan (SÍ).**
+- **`borrada-pronto-1.1`: pierden terreno.** En el ciclo 5000 hay unas 30 unidades de suelo por casilla en la franja 1, y ellos gastan una por ciclo.
+
+El colono que ocupa el sitio de otro se queda con lo que aquel llevaba en el cuerpo, que es poco al lado del suelo, y no tiene que esperar a que haya un hueco.
+
+Si `borrada-pronto` pierde terreno, la frase correcta no es «entran solos», sino «entran sin los primeros si una población con suelo los empuja desde al lado». Si no lo pierde, solo se podrá decir que «no entran de una sola vez en roca pelada; sí con
+una tierra vieja al lado que manda crías».
 
 ## Predicciones escritas antes de simular nada (2026-12-26, commit d767cb8)
 
