@@ -11,6 +11,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { cifras, numeroCsv } from './argumentos.mjs';
 
+const DIAS_MUESTRA = 36;    // los de carrona.mjs
 const VENTANA = 5;          // años finales sobre los que se promedia
 const VENTANA_RAMAS = 3;    // lo mismo para comparar las dos ramas de la bifurcación
 const EXCESO = 1;           // unidades que la cifra carroñera tiene que sacar a la que no hace nada
@@ -83,7 +84,8 @@ export function hueco(h, HUECO_ = HUECO, LADO_ = LADO) {
 }
 
 /** Medias de una tira de muestras en los años (desde, hasta]. */
-function resumirTramo(M, A, desde, hasta) {
+function resumirTramo(M, p, desde, hasta) {
+  const A = p.diasPorAnio;
   const V = M.filter((x) => x.dia / A > desde && x.dia / A <= hasta + 0.01 && x.N > 0);
   const de = (f) => media(V.map(f).filter(Number.isFinite));
   const total = (f) => sum(V.map(f));
@@ -99,12 +101,24 @@ function resumirTramo(M, A, desde, hasta) {
   r.carrona = total((x) => x.ingresoCarrona) / pasos;
   r.generada = total((x) => x.carronaGenerada) / pasos;
   r.parteCarrona = r.carrona / (r.luz + r.caza + r.carrona);
+  // Cuenta de Ruxton y Houston (2004) con este tablero: lo que ingresaría un solo organismo con toda su cifra en la carroña
+  // (y con media), que no sale de sus 9 casillas, entre lo que gasta en vivir y en dejar una cría antes de morir.
+  const porCasilla = total((x) => x.carronaGenerada) / (V.length * DIAS_MUESTRA * p.ciclosPorDia * p.columnas * p.filas);
+  const gasto = p.mantenimiento + p.costeCapacidad * de((x) => x.cap) + (total((x) => x.nacimientos) / pasos) * (p.costeCriaFijo + (1 + p.costeCriaProporcional) * de((x) => x.reserva));
+  const podria = (g) => (9 * porCasilla * g) / (g + 9 * p.descomposicion) / gasto;
+  r.podriaPuro = podria(1);
+  r.podriaMedio = podria(0.5 ** p.exponenteCarronero);
   r.comida = r.generada > 0 ? r.carrona / r.generada : NaN;
   const conDieta = V.filter((x) => x.dieta);
   if (conDieta.length) {
     const t = (k) => media(conDieta.map((x) => x.dieta[k][0] / sum(x.dieta.map((d) => d[0]))));
     r.vivenLuz = t(0); r.vivenCaza = t(1); r.vivenCarrona = t(2); r.vivenMezcla = t(3);
     r.vivenAjena = media(conDieta.map((x) => x.dieta[2][7] / sum(x.dieta.map((d) => d[0])))); // de carroña ajena segura
+    // Cuánta carroña hay en la dieta de cada uno, no de media: casi nada (< 5 %), algo (5-50 %), sobre todo (50-90 %) o casi solo (≥ 90 %).
+    const dietas = conDieta.map((x) => x.parteDeCarrona[0].map((v, k) => v + x.parteDeCarrona[1][k]));
+    const entre = (a, b) => media(dietas.map((d) => sum(d.slice(a, b)) / sum(d)));
+    r.dietaNada = entre(0, 2); r.dietaAlgo = entre(2, 11); r.dietaMucha = entre(11, 19); r.dietaSolo = entre(19, 21);
+    r.dosDietas = media(dietas.map((d) => (hueco([d[0] + d[1], ...d.slice(2)]) >= 0 ? 1 : 0)));
     r.vecinosIguales = sum(conDieta.map((x) => x.vecinos[2])) / sum(conDieta.map((x) => x.vecinos[1]));
   }
   // Dos grupos en la cifra carroñera (y, de control, en la que no hace nada).
@@ -171,18 +185,19 @@ function resumir(j) {
   const A = j.parametros.diasPorAnio;
   const u = j.muestras.at(-1);
   const r = { serie: j.serie, semilla: j.semilla, vale: u.N > 0 && u.dia / A > j.anios - 0.2, arranque: j.finArranque };
-  Object.assign(r, resumirTramo(j.muestras, A, j.anios - VENTANA, j.anios));
+  Object.assign(r, resumirTramo(j.muestras, j.parametros, j.anios - VENTANA, j.anios));
   // ¿Los tuvo antes, aunque no los tenga al final? Dos grupos en el 80 % de las muestras de algún año anterior a la ventana.
-  r.antesDos = Array.from({ length: Math.max(0, Math.floor(j.anios - VENTANA)) }, (_, y) => resumirTramo(j.muestras, A, y, y + 1).dos).some((d) => d >= DURA);
-  r.excesoAntes = resumirTramo(j.muestras, A, j.anios - 2 * VENTANA + 1, j.anios - VENTANA).exceso;
+  r.antesDos = Array.from({ length: Math.max(0, Math.floor(j.anios - VENTANA)) }, (_, y) => resumirTramo(j.muestras, j.parametros, y, y + 1).dos).some((d) => d >= DURA);
+  r.excesoAntes = resumirTramo(j.muestras, j.parametros, j.anios - 2 * VENTANA + 1, j.anios - VENTANA).exceso;
   Object.assign(r, resumirLinajes(j.linajes, r.corte, j.anios - VENTANA));
   if (j.sin) {
-    const con = resumirTramo(j.muestras, A, j.anios - VENTANA_RAMAS, j.anios);
-    const sin = resumirTramo(j.sin.muestras, A, j.anios - VENTANA_RAMAS, j.anios);
+    const con = resumirTramo(j.muestras, j.parametros, j.anios - VENTANA_RAMAS, j.anios);
+    const sin = resumirTramo(j.sin.muestras, j.parametros, j.anios - VENTANA_RAMAS, j.anios);
     r.ramaDefensa = sin.demasDefensa - con.demasDefensa;
     r.ramaAtaque = sin.demasAtaque - con.demasAtaque;
     r.ramaFoto = sin.demasFoto - con.demasFoto;
     r.ramaComidos = sin.comidosDemas / con.comidosDemas - 1;
+    r.ramaComidosTodos = sin.comidos / con.comidos - 1;
     r.ramaComidosPorDemas = sin.comidosPorDemas / con.comidosPorDemas - 1;
     r.ramaPoblacion = sin.demasN / con.demasN - 1;
     r.ramaTodos = sin.N / con.N - 1;
@@ -208,7 +223,7 @@ for (const a of readdirSync(crudos).filter((x) => x.endsWith('.json')).sort()) {
     for (let y = 1; y <= j.anios; y++) {
       const v = M.filter((x) => Math.ceil(x.dia / A) === y && x.N > 0);
       if (!v.length) continue;
-      const t = resumirTramo(v, A, 0, 1e9);
+      const t = resumirTramo(v, j.parametros, 0, 1e9);
       anuales.push({ serie: j.serie + rama, semilla: j.semilla, anio: y, N: t.N, carronero: t.carronero, neutra: t.neutra, ataque: t.ataque, fotosintesis: t.fotosintesis, defensa: t.defensa, comidos: t.comidos, parteCarrona: t.parteCarrona, vivenCarrona: t.vivenCarrona, dos: t.dos, altos: 1 - t.demasParte });
       repartos.push([j.serie + rama, j.semilla, y, ...v[0].h.carronero.map((_, k) => media(v.map((x) => x.h.carronero[k])))]);
     }
@@ -253,6 +268,8 @@ for (const [s, v] of series) {
   if (!Number.isFinite(ok[0].vivenLuz)) continue;
   di(`organismos de un día o más que han vivido sobre todo de la luz ${f('vivenLuz')} · de la caza ${f('vivenCaza')} · de la carroña ${f('vivenCarrona')} (de carroña que seguro que no era de presas suyas, ${f('vivenAjena')}) · de ninguna de las tres ${f('vivenMezcla')}`);
   di(`dos grupos en la cifra carroñera: en ${ok.filter((r) => r.conviven).length} de ${ok.length} semillas (parte de las muestras con hueco ${f('dos')}); en la cifra sin efecto, en ${ok.filter((r) => r.dosNeutra >= DURA).length} (${f('dosNeutra')})`);
+  di(`  parte de carroña en la dieta de cada uno: menos del 5 %, ${f('dietaNada')}; del 5 al 50 %, ${f('dietaAlgo')}; del 50 al 90 %, ${f('dietaMucha')}; el 90 % o más, ${f('dietaSolo')} · con dos picos en la dieta, ${ok.filter((r) => r.dosDietas >= DURA).length} de ${ok.length} semillas`);
+  di(`  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, ${f('podriaPuro')}; con 50, ${f('podriaMedio')} (1 o más: podría vivir)`);
   const cuantas = (c) => ok.filter((r) => r[c]).length;
   di(`  con otros umbrales: hueco 0,3, ${cuantas('conHueco03')}; hueco 0,7, ${cuantas('conHueco07')}; un 1 % a cada lado, ${cuantas('conLado01')}; un 5 %, ${cuantas('conLado05')}. Los tuvieron algún año antes y no al final: ${ok.filter((r) => r.antesDos && !r.conviven).length}`);
   if (ok.some((r) => r.conviven)) {
@@ -316,17 +333,24 @@ for (const [s, nombre] of Object.entries(NOMBRES)) {
     o.oficio = mitad(o.iOficio, o.iNoPropia);
     o.grupo = mitad(o.iGrupo, o.iGrupo);
   } else o.oficio = 'NO PROCEDE: no hay dos grupos';
+  // 3c. Especialistas aparte o todos un poco: por la dieta de cada organismo, no por la media del grupo.
+  o.iAlgo = intervalo(de(s, 'dietaAlgo'));
+  o.kDietas = ok.filter((r) => r.dosDietas >= DURA).length;
+  o.dieta = siVale(o.come !== 'SÍ' ? `NO PROCEDE: la 1 da ${o.come}`
+    : mayoria(o.kDietas, o.n).r === 'SÍ' ? 'ESPECIALISTAS APARTE' : o.iAlgo.a > 0.5 ? 'TODOS COMEN UN POCO' : 'NO CONCLUYENTE');
   o.iViven = intervalo(de(s, 'vivenCarrona'));
 }
 di(`1. ¿Se aprovecha la carroña? La cifra de comerla supera a la que no hace nada en ${EXCESO} o más, y más que en «nada»`);
 di(`2. ¿Conviven dos grupos? Hueco en el reparto de la cifra carroñera en el ${100 * DURA} % de las muestras; SÍ si pasa en más de la mitad de los mundos (intervalo exacto del 95 %)`);
 di('3. ¿Es un oficio? El grupo alto saca más de la mitad de su energía de carroña que no es de presas suyas (SÍ, contando solo la que seguro que no; NO, si no llega ni contando la dudosa)');
+di('3c. ¿Especialistas aparte o todos comen un poco? Especialistas: dos picos en la parte de carroña de la dieta de cada uno, en más de la mitad de los mundos. Un poco: más de la mitad de los organismos saca de ella del 5 al 50 %');
 di('3b. ¿Se sostiene sin lo que mata su propio grupo? Más de la mitad de su energía, de muertos que no mató nadie de cifra ≥ 25');
 for (const [s, o] of respuesta) {
   di(`- ${s} (${NOMBRES[s]})`);
   di(`    1: ${o.come}${o.iCome ? ` · exceso ${ver(o.iCome)}; más que en «nada», ${ver(o.dCome)}` : ''}`);
   di(`    2: ${o.dos}${o.p ? ` · ${o.k} de ${o.n} semillas [${cifras(o.p.a)}; ${cifras(o.p.b)}]` : ''}`);
   di(`    3: ${o.oficio}${o.iOficio ? ` · ajena segura ${ver(o.iOficio)}; con la dudosa ${ver(o.iNoPropia)}` : ''}${o.iViven ? ` · viven sobre todo de la carroña ${ver(o.iViven)} de los organismos de un día o más` : ''}`);
+  if (o.dieta) di(`    3c: ${o.dieta} · dos picos en ${o.kDietas} de ${o.n} semillas; del 5 al 50 %, ${ver(o.iAlgo)} de los organismos`);
   if (o.grupo) di(`    3b: ${o.grupo} · ${ver(o.iGrupo)}`);
 }
 const umbral = (titulo, casos) => {
@@ -364,6 +388,7 @@ else {
   const rc = linea(`se los comen un ${100 * CAMBIO_COMIDOS} % más o menos que antes`, juzga(c, CAMBIO_COMIDOS), c);
   const premisa = respuesta.get('s3').dos;
   di(`  => ${premisa !== 'SÍ' ? `NO PROCEDE como pregunta sobre «los demás»: la 2 da ${premisa}` : rd === 'SÍ' || rc === 'SÍ' ? 'SÍ' : rd === 'NO' && rc === 'NO' ? 'NO' : 'NO CONCLUYENTE'}`);
+  di(`  sin veredicto: comidos por organismo, contando a todos, en tanto por uno, ${ver(intervalo(de('s3', 'ramaComidosTodos')))}`);
   di(`  sin veredicto: los que se comen entre sí los demás, en tanto por uno, ${ver(intervalo(de('s3', 'ramaComidosPorDemas')))} (si solo faltan las capturas de los de G alta, esto no cambia)`);
   di(`  sin veredicto: su ataque ${ver(intervalo(de('s3', 'ramaAtaque')))} · su fotosíntesis ${ver(intervalo(de('s3', 'ramaFoto')))} · cuántos son (en tanto por uno) ${ver(intervalo(de('s3', 'ramaPoblacion')))} · población total ${ver(intervalo(de('s3', 'ramaTodos')))} · en la rama sin carroña, parte con cifra ≥ 25 ${ver(intervalo(de('s3', 'ramaAltos')))}`);
 }

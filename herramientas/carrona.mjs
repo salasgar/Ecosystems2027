@@ -17,6 +17,8 @@
 //   media de cada gen; reparto de cada cifra en 20 tramos de 5 unidades (`h`);
 //   de qué ha vivido cada organismo de un día o más (`dieta`): su vía principal es la que le
 //   ha dado más de la mitad de lo que ha ingresado en su vida;
+//   cuántos sacan de la carroña cada parte de lo que ingresan (`parteDeCarrona`), también de un
+//   día o más: dos listas (G < 25 y G de 25 o más) de 21 cuentas: nada, y 20 tramos de un 5 %;
 //   por tramos de la cifra carroñera (`porTramo`): cuántos hay, sus cifras y sus ingresos;
 //   quién se come a quién (`capturas`), con b = G < 25 y a = G de 25 o más:
 //   [b se come a b, a se come a b, b se come a a, a se come a a];
@@ -97,6 +99,7 @@ function seguir(m, anios) {
     // y lo comido de carroña de presas propias, dudosas, de comidos por cualquiera y de comidos por alguien de G alta].
     const porTramo = Array.from({ length: TRAMOS }, () => new Array(13).fill(0));
     const via = new Int8Array(N).fill(-1);
+    const partes = [new Array(TRAMOS + 1).fill(0), new Array(TRAMOS + 1).fill(0)];
     for (let i = 0; i < N; i++) {
       const l = m.luzDe[i];
       const c = m.cazaDe[i];
@@ -112,12 +115,14 @@ function seguir(m, anios) {
       const todo = l + c + s;
       const k = l > todo / 2 ? 0 : c > todo / 2 ? 1 : s > todo / 2 ? 2 : 3;
       via[i] = k;
+      partes[m.carronero[i] < CORTE ? 0 : 1][s > 0 ? 1 + tramo((100 * s) / todo) : 0]++;
       const d = dieta[k];
       d[0]++; d[1] += m.carronero[i]; d[2] += m.neutra[i]; d[3] += m.ataque[i]; d[4] += m.fotosintesis[i];
       d[5] += m.defensa[i]; d[6] += (m.t - m.nacimiento[i]) / D;
       if (s - m.propiaDe[i] - m.dudosaDe[i] > todo / 2) d[7]++;
     }
     x.dieta = dieta.map((d) => d.map((v) => red(v, 6)));
+    x.parteDeCarrona = partes;
     x.porTramo = porTramo.map((d) => (d[0] ? d.map((v) => red(v, 6)) : 0));
     x.franjas = franjas.map((d) => d.map((v) => red(v, 6)));
     // Vecinos de los que viven de la carroña: cuántos hay y cuántos son como ellos.

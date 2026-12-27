@@ -88,6 +88,9 @@ Muestra cada 36 días. El resumen de cada semilla es la media de los años 6 a 1
   energía de cada grupo, todos.
 - **De quién es la carroña que come:** cada casilla lleva apuntado qué parte de la suya mató cada cual (hasta ocho; si llega otro, la parte más
   pequeña queda «dudosa»). Así se separa la de presas propias, la ajena y la de comidos por alguien del grupo de G alta.
+- **¿Podría vivir un carroñero puro?** La cuenta de Ruxton y Houston, hecha con este tablero: lo que ingresaría un organismo solo, con toda su cifra en la carroña y
+  sin salir de sus 9 casillas, entre lo que gasta en vivir y en dejar una cría antes de morir. Por debajo de 1 no podría. Si pasa de 1 y no aparece, lo que falta no
+  es comida. No tiene veredicto.
 - **Quién se come a quién,** entre los de G alta (25 o más) y los demás.
 - **Los demás:** los de G menor que 25.
 - **Consistencia:** cuántos de cada grupo descienden de alguien que un año antes estaba en ese grupo.
@@ -108,6 +111,9 @@ independientes; solo están emparejadas las dos ramas de `s3`. Con parte de las 
    suyas**; NO si no llega ni contando la dudosa.
    - **3b. ¿Se sostiene sin lo que mata su propio grupo?** SÍ si más de la mitad de su energía sale de muertos que no mató nadie de G alta. Si la 3 da
      SÍ y la 3b NO, se dirá así: carroñeros que dependen en parte de lo que cazan los suyos.
+   - **3c. ¿Especialistas aparte o todos comen un poco?** Se mira qué parte de su energía ha sacado de la carroña **cada organismo**, no la media del grupo.
+     Especialistas aparte: ese reparto tiene dos picos (con la misma regla del hueco) en más de la mitad de los mundos. Todos un poco: más de la mitad de los
+     organismos saca de ella entre el 5 y el 50 %. Si no, no concluyente. Se da también cuántos sacan el 90 % o más: serían carroñeros casi puros.
 4. **Umbrales:** la 2 en la escalera de s y en la de la descomposición. Se da entre qué dos valores cambia.
 5. **Hace falta quien ataque para que haya dos grupos:** SÍ si `s3` da SÍ en la 2 y `s3-sin-ataque-igual` da NO; NO si las dos dan SÍ. Solo vale si
    la carroña que queda en las dos difiere en un 20 % como mucho. **5b:** lo mismo con la 3, para que uno de los grupos viva de la carroña.
@@ -155,6 +161,13 @@ Escritas el 2026-12-26, después de los pilotos y antes de la tanda.
    el 0,3 % no queda nada.
 3. Con la mitad de carroña, por la misma cuenta, el grupo se queda hacia el 2 %: la 2 dará NO aunque queden algunos.
 
+*Añadidas el 27, antes de la tanda, al leer mejor a Ruxton y Houston (con un piloto de `s3`, uno de `s1` y uno de `nada`):*
+
+- La 3c da «todos comen un poco» con s = 1 (en el piloto, el 87 % de los organismos) y «especialistas aparte» con s = 3 (el 92 % no la prueba apenas y el 6 % vive de ella). Con
+  s = 2, no concluyente. Carroñeros casi puros habrá pocos, del 1 al 2 % de la población: el resto también caza.
+- Un carroñero puro no podría vivir en `minima`, `s3-cuerpo0` (cuentas de 0,7 a 0,8 en los pilotos) ni `s3-mitad` (la mitad de 1,8). Con el 1 % por ciclo sí podría (1,3), y aun
+  así no apareció: ahí lo que falla no es la comida.
+
 *Réplicas de lo visto en los pilotos:*
 
 4. Con s = 1 la carroña se aprovecha, pero la come todo el mundo un poco: un solo grupo. También con la regla mínima, con un exceso entre 1 y 2. Con s = 2, un
@@ -173,8 +186,12 @@ Escritas el 2026-12-26, después de los pilotos y antes de la tanda.
   generalista, y si es fuerte la población se divide. Son las predicciones 1, 4 y 5.
 - Posfai, Taillefumier y Wingreen (2017, [*PRL* 118, 028103](https://pmc.ncbi.nlm.nih.gov/articles/PMC5743855)): con un presupuesto fijo
   repartido entre recursos pueden convivir más especies que recursos. Aquí se buscan solo dos.
-- Ruxton y Houston (2004, *J. Theor. Biol.* 228): vivir solo de carroña exige buscar en mucho terreno con poco gasto. Con un alcance de 9
-  casillas, predice que sea difícil.
+- Ruxton y Houston (2004, [*J. Theor. Biol.* 228, 431](https://doi.org/10.1016/j.jtbi.2004.02.005)): vivir solo de carroña exige buscar en mucho terreno con poco gasto, y solo
+  compensa si hacerlo bien **impide** cazar bien. Si no, siempre es mejor hacer las dos cosas. Aquí ese estorbo lo ponen el presupuesto de 100 y, sobre todo, s.
+  Predice que lo normal sea comer un poco, y que un especialista solo salga con s alta. **Que salga con s = 3 no sería, por tanto, un hallazgo**; lo que puede
+  aportar el experimento es a partir de qué valor, y que el especialista siga cazando.
+- Yoshida (2026, [*Ecological Modelling* 522, 111801](https://doi.org/10.1016/j.ecolmodel.2026.111801)): **sin leer**, no hay copia abierta. Parece un modelo evolutivo de
+  depredadores que acaban comiendo también carroña, y puede ser lo más parecido a este experimento. **Hasta leerlo, no se puede decir que esto sea nuevo.**
 - Wilson y Wolkovich (2011, [*TREE* 26, 129](https://doi.org/10.1016/j.tree.2010.12.011)): comer carroña a ratos es lo corriente en la
   naturaleza. Es lo que se espera con s = 1.
 - Holt (1977, *Theor. Popul. Biol.* 12, 197): dos presas con un depredador común se perjudican a través de él. Predice que los carroñeros
@@ -223,6 +240,7 @@ Los resultados quedan en `resultados/` y los JSON de cada semilla en `crudos.tar
 
 ## Lo que queda para después
 
+- Leer a Yoshida (2026).
 - Que el alcance o la movilidad evolucionen: es lo que, según Ruxton y Houston, hace posible al carroñero.
 - Que haya carroña de varias clases, o que quien la come contagie algo.
 - Un mapa de la carroña en la app.
