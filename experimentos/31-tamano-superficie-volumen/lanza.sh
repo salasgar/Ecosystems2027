@@ -5,13 +5,14 @@
 # No empieza simulaciones nuevas pasados esos segundos (4800 si no se dice) ni después de HASTA (AAAAMMDDhhmm).
 # Va por bloques, de más a menos importante, y rehace el informe al acabar cada uno.
 set -u
+[ "${HASTA:-}" = 202612281330 ] && HASTA=202612301330 # la cola estuvo retenida el 27-12; hora límite ampliada por la coordinadora
 cd "$(dirname "$0")/../.." || exit 1
 export PATH="/opt/homebrew/bin:$PATH"
 HILOS="${1:-6}"
 E=experimentos/31-tamano-superficie-volumen
 export CRUDOS="${CRUDOS:-/tmp/eco-cola/exp31-crudos}"
 export ANIOS="${ANIOS:-6}"
-export HASTA="${HASTA:-202612281330}"
+export HASTA="${HASTA:-202612301330}"
 export NODE="${NODE:-node}" # se cambia solo para ensayar la tanda sin simular
 R="${RESULTADOS:-$E/resultados}"
 export FIN=$(( $(date +%s) + ${2:-4800} ))
