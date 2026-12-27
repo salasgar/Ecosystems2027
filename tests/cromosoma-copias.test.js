@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { nivelDe, nivelSumado, copiasDe, tablaDeCodigo, letrasDeTexto, textoDeLetras, letraAlAzar, cromosomaDe } from '../js/motor/cromosoma.js';
+import { nivelDe, nivelSumado, copiasDe, tablaDeCodigo, letrasDeTexto, textoDeLetras, letraAlAzar, cromosomaDe, nivelesDe, cifraDeGen } from '../js/motor/cromosoma.js';
 import { crearMundo, sembrar, comprobarInvariantes } from '../js/motor/mundo.js';
 import { crearAzar } from '../js/motor/azar.js';
 import { avanzar } from '../js/motor/ciclo.js';
@@ -162,12 +162,13 @@ for (const [gen, [opcion, campo]] of Object.entries(LEIDOS)) {
       cuantas.forEach((n, k) => { for (let q = 0; q < n; q++) letras[10 + 50 * k + q] = s[q]; });
       return letrasDeTexto(letras.join(''));
     };
-    const valor = (copiasGen, letras) => {
-      const m = crearMundo({ ...BASE, longitudCromosoma: 150, copiasGen, [opcion]: 'si' }, 1);
+    const mundoCon = (copiasGen, letras, otros = {}) => {
+      const m = crearMundo({ ...BASE, longitudCromosoma: 150, copiasGen, [opcion]: 'si', ...otros }, 1);
       const i = colocar(m, 5, 5, genes({ cromosoma: letras }), 50);
       assert.deepEqual(comprobarInvariantes(m), []);
-      return m[campo][i];
+      return [m, i];
     };
+    const valor = (...a) => { const [m, i] = mundoCon(...a); return m[campo][i]; };
     const una = v(9), dos = v(9, 9), muchas = v(16, 16);
     const niveles = copiasDe(dos, 0, 150, TABLA[gen]).map((c) => c.nivel);
     assert.equal(niveles.length, 2);
@@ -182,5 +183,18 @@ for (const [gen, [opcion, campo]] of Object.entries(LEIDOS)) {
     cerca(valor('mejor', dos), recta(Math.max(...niveles)));
     cerca(valor('suma', dos), recta(niveles[0] + niveles[1]));
     cerca(valor('suma', muchas), tope);
+    // El nivel y la cifra que se enseñan siguen la misma regla. Si el gen vale lo mismo con cualquier nivel, la
+    // cifra no se puede sacar del valor y se lee del cromosoma: ese caso va aparte.
+    const m0 = mundoCon('mejor', dos)[0].p;
+    const igual = gen === 'longevidad' ? { riesgoNivelMaximo: 1 } : { [`${gen}NivelMaximo`]: m0[`${gen}SinCodigo`] };
+    for (const [regla, letras, nivel] of [['mejor', dos, Math.max(...niveles)], ['suma', dos, niveles[0] + niveles[1]], ['suma', muchas, 14]]) {
+      for (const otros of [{}, igual]) {
+        const [m, i] = mundoCon(regla, letras, otros);
+        const g = m.genesLeidos.find((x) => x.nombre === gen);
+        assert.equal(g.salto === 0, otros === igual);
+        cerca(nivelesDe(m, i)[gen], nivel);
+        assert.ok(Math.abs(cifraDeGen(m, i, g) - (100 * nivel) / 14) < 1e-6);
+      }
+    }
   });
 }

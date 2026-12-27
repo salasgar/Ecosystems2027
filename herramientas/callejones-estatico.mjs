@@ -1,5 +1,5 @@
 // Qué niveles caben a la vez en dos genes pegados, sin simular nada (experimento 18).
-//   node herramientas/callejones-estatico.mjs [--barajadas 100]
+//   node herramientas/callejones-estatico.mjs [--sorteadas 100]
 // La fotosíntesis va delante y la reproducción empieza D letras después. En las letras que comparten, cada posición solo puede
 // acertar para un gen (o para los dos, si piden la misma); poner una letra que no pide ninguno nunca mejora a ninguno. Así que
 // basta con probar las dos opciones en cada posición en disputa. No cuenta que un gen se copie en otro sitio: eso va aparte.
@@ -39,7 +39,7 @@ function frontera(lista) {
 
 const techo = (lista) => Math.max(...lista.filter(([, R]) => R >= R_BUENA).map(([F]) => F));
 
-/** Probabilidad de que 17 letras cualesquiera, con las frecuencias de la mutación, sean un gen de más nivel que `minimo`. */
+/** Probabilidad de que 17 letras cualesquiera, con las frecuencias de la mutación, tengan el código Y ADEMÁS lleguen a más nivel que `minimo`. */
 function probabilidadDeSuperar(gen, minimo) {
   let total = 0;
   const seguir = (k, nivel, prima, prob) => {
@@ -52,7 +52,7 @@ function probabilidadDeSuperar(gen, minimo) {
   return total;
 }
 
-const i = process.argv.indexOf('--barajadas');
+const i = process.argv.indexOf('--sorteadas');
 const cuantas = i > 0 ? Number(process.argv[i + 1]) : 100;
 const PROPIAS = [0, 1, 2, 5];
 
@@ -78,24 +78,26 @@ console.log('   (probabilidad de que 17 letras cualesquiera, con las frecuencias
 for (const t of PROPIAS) {
   const gen = tablaDeCodigo(t).fotosintesis;
   const T = techo(parejas(t, 10));
-  console.log(`  tabla ${t}: tener el código ${f(1e6 * probabilidadDelCodigo(gen), 1)} · pasar del techo (${f(T)}) ${f(1e6 * probabilidadDeSuperar(gen, T), 3)}`);
+  const [codigo, ambas] = [probabilidadDelCodigo(gen), probabilidadDeSuperar(gen, T)];
+  console.log(`  tabla ${t}: tener el código ${f(1e6 * codigo, 1)} · tenerlo y además pasar del techo (${f(T)}) ${f(1e6 * ambas, 3)} · pasar del techo, si ya está el código ${f((1e6 * ambas) / codigo, 0)}`);
 }
 
-// Tablas barajadas: las de número 1001 en adelante, que no se han usado para nada.
+// Otras tablas: las de número 1001 en adelante, que no se han usado para nada. El motor sortea su fotosíntesis letra a letra.
 const otras = Array.from({ length: cuantas }, (_, k) => {
   const lista = parejas(1001 + k, 10);
   const gen = tablaDeCodigo(1001 + k).fotosintesis;
   const T = techo(lista);
-  return { partida: lista[0][0], techo: T, codigo: 1e6 * probabilidadDelCodigo(gen), pasar: 1e6 * probabilidadDeSuperar(gen, T) };
+  return { partida: lista[0][0], techo: T, codigo: 1e6 * probabilidadDelCodigo(gen), pasar: 1e6 * probabilidadDeSuperar(gen, T), siYaEsta: (1e6 * probabilidadDeSuperar(gen, T)) / probabilidadDelCodigo(gen) };
 });
-console.log(`\n== Dónde caen las cuatro tablas entre ${cuantas} barajadas (1001 a ${1000 + cuantas}), a 10 letras`);
+console.log(`\n== Dónde caen las cuatro tablas entre ${cuantas} sorteadas (1001 a ${1000 + cuantas}), a 10 letras`);
 const cuantil = (v, q) => { const s = [...v].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
-for (const [clave, nombre, d] of [['techo', 'techo', 2], ['codigo', 'el código sale por azar, por millón', 1], ['pasar', 'una copia nueva pasa del techo, por millón', 3]]) {
+for (const [clave, nombre, d] of [['techo', 'techo', 2], ['codigo', 'el código sale por azar, por millón', 1], ['pasar', 'el código sale y además se pasa del techo, por millón', 3],
+  ['siYaEsta', 'se pasa del techo, si ya está el código, por millón', 0]]) {
   const v = otras.map((o) => o[clave]);
   console.log(`  ${nombre}: mínimo ${f(Math.min(...v), d)} · cuartiles ${[0.25, 0.5, 0.75].map((q) => f(cuantil(v, q), d)).join(' / ')} · máximo ${f(Math.max(...v), d)}`);
   for (const t of PROPIAS) {
     const lista = parejas(t, 10); const gen = tablaDeCodigo(t).fotosintesis; const T = techo(lista);
-    const x = { techo: T, codigo: 1e6 * probabilidadDelCodigo(gen), pasar: 1e6 * probabilidadDeSuperar(gen, T) }[clave];
+    const x = { techo: T, codigo: 1e6 * probabilidadDelCodigo(gen), pasar: 1e6 * probabilidadDeSuperar(gen, T), siYaEsta: (1e6 * probabilidadDeSuperar(gen, T)) / probabilidadDelCodigo(gen) }[clave];
     console.log(`    tabla ${t}: ${f(x, d)}, por encima de ${v.filter((y) => y < x - MARGEN).length} de ${cuantas}`);
   }
 }

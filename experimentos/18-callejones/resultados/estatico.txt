@@ -26,12 +26,12 @@ Niveles que caben a la vez con los dos genes pegados, sin simular (fotosíntesis
 
 == Una copia nueva en otro sitio, con la regla «mejor»: no estorba, pero no sirve hasta que pasa del techo
    (probabilidad de que 17 letras cualesquiera, con las frecuencias con que muta el cromosoma, lo cumplan; por millón)
-  tabla 0: tener el código 240 · pasar del techo (7,50) 0,038
-  tabla 1: tener el código 2160 · pasar del techo (8,25) 0,132
-  tabla 2: tener el código 3240 · pasar del techo (7,44) 2,622
-  tabla 5: tener el código 1440 · pasar del techo (8,03) 1,428
+  tabla 0: tener el código 240 · tenerlo y además pasar del techo (7,50) 0,038 · pasar del techo, si ya está el código 157
+  tabla 1: tener el código 2160 · tenerlo y además pasar del techo (8,25) 0,132 · pasar del techo, si ya está el código 61
+  tabla 2: tener el código 3240 · tenerlo y además pasar del techo (7,44) 2,622 · pasar del techo, si ya está el código 809
+  tabla 5: tener el código 1440 · tenerlo y además pasar del techo (8,03) 1,428 · pasar del techo, si ya está el código 992
 
-== Dónde caen las cuatro tablas entre 100 barajadas (1001 a 1100), a 10 letras
+== Dónde caen las cuatro tablas entre 100 sorteadas (1001 a 1100), a 10 letras
   techo: mínimo 7 · cuartiles 7,19 / 7,56 / 8,25 · máximo 10
     tabla 0: 7,50, por encima de 42 de 100
     tabla 1: 8,25, por encima de 75 de 100
@@ -42,10 +42,15 @@ Niveles que caben a la vez con los dos genes pegados, sin simular (fotosíntesis
     tabla 1: 2160, por encima de 20 de 100
     tabla 2: 3240, por encima de 30 de 100
     tabla 5: 1440, por encima de 13 de 100
-  una copia nueva pasa del techo, por millón: mínimo 0,005 · cuartiles 0,291 / 1,184 / 2,913 · máximo 30,662
+  el código sale y además se pasa del techo, por millón: mínimo 0,005 · cuartiles 0,291 / 1,184 / 2,913 · máximo 30,662
     tabla 0: 0,038, por encima de 6 de 100
     tabla 1: 0,132, por encima de 14 de 100
     tabla 2: 2,622, por encima de 71 de 100
     tabla 5: 1,428, por encima de 54 de 100
+  se pasa del techo, si ya está el código, por millón: mínimo 1 · cuartiles 92 / 227 / 584 · máximo 3636
+    tabla 0: 157, por encima de 40 de 100
+    tabla 1: 61, por encima de 19 de 100
+    tabla 2: 809, por encima de 86 de 100
+    tabla 5: 992, por encima de 89 de 100
   no dan para vivir en la partida (nivel de 7,07 o menos): 18 de 100
   techo de 11 o más (el solape casi no estorbaría a un linaje libre, que en 40 años llega a 11): 0 de 100

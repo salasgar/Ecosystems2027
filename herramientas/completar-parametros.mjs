@@ -6,7 +6,7 @@
 //   node herramientas/completar-parametros.mjs [--mira]     (--mira: solo dice qué haría)
 //
 // Hay que haber resuelto antes los conflictos de js/motor/parametros.js. Termina con error si
-// las dos partes de un conflicto dan valores distintos al mismo parámetro.
+// las dos partes de un conflicto dan valores distintos al mismo parámetro; esa ficha no se toca.
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { DEFINICIONES } from '../js/motor/parametros.js';
@@ -17,6 +17,7 @@ let mal = 0;
 // También los de las subcarpetas (08-…/capacidades y 08-…/sustancias), que ninguna prueba mira.
 const fichas = readdirSync(raiz, { recursive: true }).filter((r) => /^\d\d-.*\/parametros\.json$/.test(r)).sort();
 for (const ficha of fichas) {
+  const malAntes = mal;
   const carpeta = ficha.slice(0, -'/parametros.json'.length);
   const ruta = new URL(ficha, raiz);
   const lineas = readFileSync(ruta, 'utf8').split('\n').filter((l) => !/^(<{7}|={7}|>{7}|\|{7})/.test(l));
@@ -41,6 +42,7 @@ for (const ficha of fichas) {
   const sobran = orden.filter((c) => !DEFINICIONES.some((d) => d.clave === c));
   if (sobran.length) { console.error(`${carpeta}: sobran ${sobran.join(', ')}`); mal++; }
   const texto = [...lineas.slice(0, abre + 1), ...orden.map((c, k) => `    "${c}": ${valores.get(c)}${k < orden.length - 1 ? ',' : ''}`), ...lineas.slice(cierra)].join('\n');
+  if (mal > malAntes) { console.error(`${carpeta}: no se escribe; hay que arreglarla a mano`); continue; }
   JSON.parse(texto);
   if (!mira) writeFileSync(ruta, texto);
   console.log(`${carpeta}: ${orden.length} parámetros${nuevos.length ? `, ${nuevos.length} añadidos` : ''}`);

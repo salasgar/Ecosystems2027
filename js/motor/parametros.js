@@ -210,7 +210,7 @@ export const DEFINICIONES = [
   // Qué pasa si un gen está repetido (experimento 18).
   { clave: 'copiasGen', grupo: 'cromosoma', nombre: 'Copias repetidas de un gen', defecto: 'mejor', cambio: 'reiniciar',
     opciones: [['mejor', 'Cuenta solo la mejor'], ['suma', 'Se suman']],
-    ayuda: 'Qué nivel tiene una capacidad cuyo código aparece en varios sitios del cromosoma. Con «se suman», una segunda copia ayuda desde que tiene el código, aunque sea peor que la primera; dos copias de la misma capacidad no pueden compartir letras. La fotosíntesis, la reproducción y la capacidad sin efecto no pasan de 14; el ataque, la defensa y la movilidad sí pueden pasar.' },
+    ayuda: 'Qué nivel tiene una capacidad cuyo código aparece en varios sitios del cromosoma. Con «se suman», una segunda copia ayuda desde que tiene el código, aunque sea peor que la primera; dos copias de la misma capacidad no pueden compartir letras. No pasan de 14, salvo el ataque, la defensa y la movilidad.' },
   // Un tablero que no es igual en todas partes: sustancias que solo están en media parte. Con 0 y 0, no hay.
   { clave: 'toxicos', grupo: 'cromosoma', nombre: 'Sustancias tóxicas', defecto: 0, min: 0, max: 2, entero: true, cambio: 'reiniciar',
     ayuda: 'El tóxico 1 está en la mitad este del tablero y el 2, en la mitad sur: con los dos, el tablero queda en cuatro cuartos (sin tóxico, con el 1, con el 2 y con los dos). Resistir cada uno es una capacidad más del cromosoma, con su secuencia de 17 letras y su nivel de 0 a 14.' },

@@ -287,8 +287,8 @@ decisiones y quién las tomó, está en la
   mitad con cada letra que no coincide, y se deja de contar cuando baja de 0,01. Sin el código,
   0; con las 17 letras, 14; con varias copias, la mejor.
 - **Copias que se suman** (`copiasGen = suma`, experimento 18; por defecto, `mejor`): el nivel es la
-  mayor suma de copias que no comparten letras (cada una ocupa 17). La fotosíntesis, la
-  reproducción y la capacidad sin efecto no pasan de 14; el ataque, la defensa y la movilidad, sí.
+  mayor suma de copias que no comparten letras (cada una ocupa 17). No pasa de 14,
+  salvo en el ataque, la defensa y la movilidad.
 - **Dos capacidades:** la fotosíntesis (`1024 1023100201103`), cuya cifra `fotosintesis` vale
   `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
   (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa

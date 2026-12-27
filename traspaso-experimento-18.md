@@ -13,10 +13,11 @@ Se trabaja en el worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/
 ## Siguiente paso
 
 Cuando acabe `exp18-ampliacion`: leer `resultados/ampliacion.txt` (en el worktree), aplicar los criterios del apartado «Ampliación» de la ficha, que están escritos de
-antes, contar el resultado allí y ajustar los hallazgos 18.3 y 18.5. Mirar también la hipótesis de que la tasa de salida depende de la probabilidad de pasar del techo.
+antes, contar el resultado allí y ajustar los hallazgos 18.3 y 18.5. Para por qué se sale (manda el código o pasar del techo), leer antes «Qué puede decir la ampliación de por qué se sale»: lo
+normal es que no lo distinga.
 
 ## Decisiones que no hay que rehacer
 
 - Los criterios se reforzaron tras una revisión independiente, antes de tener datos. Los antiguos se siguen dando; mandan los reforzados.
 - `largo-suma` no se corre: el hueco con `suma` ya no cambiaba al acabar `d10`.
-- Con `suma`, dos copias no comparten letras y la fotosíntesis, la reproducción y las sustancias no pasan de 14.
+- Con `suma`, dos copias no comparten letras, y ninguna capacidad pasa de 14 salvo el ataque, la defensa y la movilidad.

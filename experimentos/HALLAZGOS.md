@@ -296,8 +296,9 @@ Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según 
   40 años no se puede decir que la tasa de salida sea distinta.
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
   reproducción, que es el que va delante.
-- **18.7. (Calculado, sin simular.) La tabla de la nota es de las difíciles para salir:** que una copia nueva pase del techo es menos
-  probable que en 94 de 100 tablas barajadas. El 18.2 no se puede extender a otras tablas.
+- **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
+  vale para otras tablas; en todo caso, solo está medido con la de la nota.
 
 ## Experimento 19: la longitud del cromosoma
 
@@ -368,7 +369,8 @@ ecosistema. Sin revisar por Juan Luis.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
 - **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
-  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar.
+  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar, a lo difícil
+  que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
 - **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.

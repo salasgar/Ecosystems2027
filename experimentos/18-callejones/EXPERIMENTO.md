@@ -45,7 +45,7 @@ mucho ruido (hallazgos 8.14 y 8.16) y aquí no hace falta.
   - **Tope de 14** en la fotosíntesis (es la parte de la luz que se aprovecha), en la reproducción
     (es una probabilidad) y en la que no hace nada, que es su vara de medir. El ataque, la defensa y
     la movilidad sí pueden pasar, aunque en este experimento no intervienen. También tienen tope las que
-    van de un valor a otro (almacén, umbral, energía para la cría, distancia y longevidad), que se añadieron después.
+    van de un valor a otro (almacén, umbral, energía para la cría, distancia y longevidad) y las de los tóxicos y nutrientes, que se añadieron después.
 
 **Por qué debería abrir la salida.** Con `mejor`, una segunda copia no sirve de nada hasta que supera
 a la primera, así que tiene que mejorar a ciegas, letra a letra. Con `suma` ayuda desde que tiene las
@@ -308,7 +308,7 @@ en la que el gen no cambió de sitio, así que perderla viene antes, pero no se 
 
 ![El linaje que sale con la tabla 2](imagenes/salida-tabla-2.svg)
 
-En las tablas 1 y 5 la reproducción no cae. Puede ser porque el mismo cambio de una letra compensa menos: da de un 10 a un 15 % más de energía
+En las tablas 1 y 5 la reproducción no cae. Puede ser porque el mismo cambio de una letra compensa menos: da alrededor de un 10 % más de energía
 sobrante, y con la 2, un 50 %. No está comprobado.
 
 ### Qué se puede saber sin simular
@@ -316,22 +316,28 @@ sobrante, y con la 2, un 50 %. No está comprobado.
 *Cálculo del 2026-12-27, posterior a los datos de arriba y anterior a la ampliación.* Lo hace `herramientas/callejones-estatico.mjs` y está en
 `resultados/estatico.txt`. Prueba todas las combinaciones de las letras compartidas y mira cuántas veces saldría por azar un gen nuevo.
 
-| Tabla, a 10 letras | Techo del pegado (reproducción en 12 o más) | El código sale por azar, por millón | Una copia al azar pasa del techo, por millón | Salieron con `mejor` |
-|---|---|---|---|---|
-| 0 (la nota) | 7,50 | 240 | 0,04 | 0 de 20 |
-| 1 | 8,25 | 2 160 | 0,13 | 0 de 4 |
-| 5 | 8,03 | 1 440 | 1,4 | 0 de 4 |
-| 2 | 7,44 | 3 240 | 2,6 | 1 de 4 |
-| 100 tablas barajadas, mediana | 7,56 | 5 400 | 1,2 | — |
+| Tabla, a 10 letras | Techo del pegado (reproducción en 12 o más) | Un gen al azar tiene el código, por millón | Tiene el código y pasa del techo, por millón | Pasa del techo si ya tiene el código, por millón | Salieron con `mejor` |
+|---|---|---|---|---|---|
+| 0 (la nota) | 7,50 | 240 | 0,04 | 157 | 0 de 20 |
+| 1 | 8,25 | 2 160 | 0,13 | 61 | 0 de 4 |
+| 5 | 8,03 | 1 440 | 1,4 | 992 | 0 de 4 |
+| 2 | 7,44 | 3 240 | 2,6 | 809 | 1 de 4 |
+| 100 tablas sorteadas, mediana | 7,56 | 5 400 | 1,2 | 227 | — |
 
 («Por azar»: 17 letras cualesquiera, con las frecuencias con que muta el cromosoma. Las copias de verdad no salen de golpe, así que es una vara de medir y no una tasa.)
 
 - **Con `mejor`, el callejón no es un valle, es un llano.** Hay un camino sin pérdida del pegado al libre: una segunda copia en el relleno no
   estorba. Pero tampoco sirve de nada hasta que pasa del techo, y hasta entonces nada la guía. Con `suma` el mismo camino es cuesta arriba desde el código.
-- **La tabla de la nota es de las difíciles.** Una copia nueva tiene menos probabilidad de pasar del techo que en 94 de las 100 tablas barajadas. Por eso
-  «0 de 20» no se puede dar por bueno para otras tablas. El techo, en cambio, es corriente: por encima del de 42 de las 100.
-- **Hipótesis: la tasa de salida depende de esa probabilidad.** Casa con que la única salida sea con la tabla 2, y también con que en la 1 no saliera ninguna, que
-  mirando solo el código no encajaba. Con una salida no prueba nada. La ampliación con la tabla 2 es una primera prueba.
+- **Con la tabla de la nota es raro que aparezca un gen que pase del techo:** más que en 94 de las 100 tablas sorteadas. Casi todo se debe al código, que lleva un
+  4 (sale el 1 % de las veces); una vez que está el código, la nota es corriente (60 de las 100 lo tienen más fácil). Por eso «0 de 20» no se puede dar por bueno para otras
+  tablas. El techo también es corriente: por encima del de 42 de las 100.
+- **No basta con que salga el código.** En los linajes pegados con la tabla de la nota había alguna copia de más en tres de cada cuatro muestras, y unas 50 de media en toda la
+  población. Con las tablas 1 y 5 las había casi siempre, y son unas 285 y 186 de media. No salió ninguno. (Contado en las series ya publicadas, después de ver los datos.)
+- **Si la tasa de salida cambia con la tabla, hay dos explicaciones, y ninguna está probada:**
+  - *Manda el código:* la tasa va con lo a menudo que sale el código, y cada copia tiene más o menos la misma suerte después.
+  - *Manda pasar del techo:* cuenta también lo difícil que es, con esa tabla, que la copia llegue a pasar del techo.
+  - Que la única salida sea con la tabla 2 casa con las dos. Que en la 1 no saliera ninguna casa mejor con la segunda, pero son 4 linajes.
+  - La ampliación con la tabla 2 casi seguro no las distinguirá, porque la 2 gana a la nota en las dos cosas ([qué haría falta](#qué-puede-decir-la-ampliación-de-por-qué-se-sale)).
 - **A 12 y 14 letras los techos de las cuatro tablas se parecen:** de 9 a 9,5 y de 11 a 12.
 
 ### Sembrando al azar, ¿salen solos?
@@ -381,8 +387,9 @@ como para ser callejones evolutivos. No contradice lo de aquí, porque preguntan
 | Pregunta | ¿Se puede **mantener** la función cambiando la secuencia? | ¿Se puede **subir de nivel**? |
 | Respuesta | Sí: entre 50 soluciones siempre hay un camino que apenas pierde función | Sin cambiar un gen de sitio, no: el solape pone un techo |
 
-En dos cosas coinciden: el desfase entre los genes y la tabla de código cambian mucho el resultado, y hay camino sin perder función. Aquí ese camino existe y aun así no se
-recorre, porque nada lo guía. (Lo leyó otro agente, entero salvo el suplemento.)
+Coinciden en que el resultado depende de cómo se solapan los genes, y en que hay un camino que no pierde función o apenas la pierde. Aquí ese camino existe y aun así no se
+recorrió con la tabla de la nota; quizá porque nada lo guía. También allí, en los casos difíciles, mejorar una proteína empeora la otra. Del código dicen que el natural sale en general mejor que
+otros barajados; aquí no se sabe si la tabla cambia la tasa de salida. (Lo leyó otro agente, entero salvo el suplemento.)
 
 Que la suma abra la salida tiene un paralelo en biología. El llamado dilema de Ohno es cómo se conserva una copia extra de un gen mientras mejora, si
 al principio no sirve de nada. Una solución propuesta es que aporte desde el primer día (Bergthorsson y otros, 2007,
@@ -425,6 +432,22 @@ simularlo con la tabla 2.
 **Predicciones de Claude:** con la tabla 2 salen entre 10 y 18 de 24 y la tasa es distinta; con `suma` a 12 letras salen al menos 10 de 12, y las cinco que
 subían, todas; con `mejor` a 12 letras no sale ninguna y el hueco acaba en unos 2,5 niveles, casi parado.
 
+### Qué puede decir la ampliación de por qué se sale
+
+*Añadido el 2026-12-27, tras la revisión de cierre y antes de que corra la ampliación. No cambia los criterios ni las predicciones de arriba.*
+
+Si las tasas fueran proporcionales, la de la tabla 2 sería 13,5 veces la de la nota si *manda el código*, y unas 70 veces si *manda pasar del techo*. Con la nota no ha salido
+ninguno, así que solo hay un tope de su tasa y no un mínimo. Se comparan con una prueba exacta de un lado: si salen `k` linajes de la tabla 2 en `T` años de linaje, ver 0 en los 1 400 de la
+nota tiene una probabilidad de (rT / (rT + 1 400))ᵏ, con r = 13,5 o 70.
+
+- **En contra de que mande solo el código:** esa probabilidad, con r = 13,5, baja del 5 %. Hace falta que salgan 19 o más de los 24 y pronto: los 24 antes del año 32 de media, o 20 antes del
+  año 12. Apoyaría que cuenta algo más, pero no diría qué: con la tabla 2 también cae la reproducción antes de salir, y eso no entra en el cálculo.
+- **A favor de que mande solo el código:** no hay ningún resultado que lo apoye frente a la otra.
+- **Cualquier otro resultado, también que salgan pocos o ninguno, no distingue nada.** Es lo que se espera: la predicción es de 10 a 18 salidas.
+
+**Lo que sí las separaría:** muchos linajes con las tablas 1 y 5, que no están en la cola. Si manda el código, con la 1 se saldría 1,5 veces más que con la 5; si manda pasar del
+techo, con la 5 unas 11 veces más que con la 1. Además, en ninguna de las dos cae la reproducción.
+
 **Lo que no cabe.** Alargar la tabla 1, cuyo hueco también seguía creciendo, pide unos 20 minutos más y se deja.
 
 Se lanza con `bash experimentos/18-callejones/ampliacion.sh 6`: unos 115 minutos con 6 hilos (a razón de 9,5 por cada ronda de seis simulaciones de 100
@@ -446,8 +469,9 @@ algún bloque, el veredicto sale marcado como provisional.
   salida sea distinta.
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la reproducción, que es el que
   va delante.
-- **18.7. (Calculado, sin simular.) La tabla de la nota es de las difíciles para salir.** Que una copia nueva pase del techo es menos probable que en 94 de 100 tablas
-  barajadas: el 18.2 no se puede extender a otras tablas.
+- **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
+  vale para otras tablas; en todo caso, solo está medido con la de la nota.
 
 ## Notas y límites
 
@@ -480,7 +504,8 @@ Las hipótesis de arriba se escribieron después de ver estas pruebas.
 ## Lo que queda para después
 
 - **¿Es la caza lo que abre la puerta?** La misma comparación, con el ataque encendido y apagado y todo lo demás igual.
-- **¿De qué depende la tasa de salida?** De lo a menudo que sale el código (hay tablas para elegir) y del tamaño de la población.
+- **¿De qué depende la tasa de salida?** Puede ser de lo a menudo que sale el código, de lo difícil que es que la copia pase del techo, o de las dos cosas: lo separaría comparar las tablas 1 y 5 con
+  muchos linajes. También puede contar el tamaño de la población.
 - `suma` con 12 letras y 100 años o más, para ver si solo va más despacio.
 
 

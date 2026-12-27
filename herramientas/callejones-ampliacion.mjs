@@ -11,6 +11,8 @@ import { cifras as f } from './argumentos.mjs';
 const R = process.argv[2] ?? fileURLToPath(new URL('../experimentos/18-callejones/resultados', import.meta.url));
 const ANIOS = 100;
 const REPRODUCCION_MINIMA = 11.6; // la del libre (13,6 en todas las corridas de la tanda principal) menos 2
+// Cuántas veces más que con la tabla de la nota se saldría con la 2, según la explicación (resultados/estatico.txt).
+const EXPLICACIONES = [['manda el código', 13.5], ['manda pasar del techo', 70]];
 const NOTA = { salidas: 0, anios: 1400 }; // la tabla de la nota a 10 letras: bloques d10 y largo
 
 const num = (t) => (t === '' ? NaN : Number(t.replace(',', '.')));
@@ -95,6 +97,9 @@ di('Ampliación del experimento 18: 100 años. Criterios de la ficha, escritos a
     di(`  Prueba exacta de tasas iguales, dos lados: p = ${f(p, 2)}`);
     di(`  VEREDICTO${semillas.length < 24 ? ' PROVISIONAL (faltan semillas)' : ''}: ${n > 0 && p < 0.05 ? 'la tasa es distinta (mayor)' : b < 0.5 ? 'la tasa no llega al 0.5 % por año: no hay una diferencia apreciable' : 'no concluyente'}`);
     di(`  De apoyo, solo linajes de 100 años: ${n} de ${semillas.length} frente a 0 de 10 (bloque largo), Fisher de un lado p = ${f(fisher(n, semillas.length, 0, 10), 2)}`);
+    // Añadido el 27-12, antes de que corriera: ver «Qué puede decir la ampliación de por qué se sale» en la ficha.
+    const q = EXPLICACIONES.map(([, r]) => ((r * anios) / (r * anios + NOTA.anios)) ** n);
+    di(`  Por qué se sale: probabilidad de ver 0 en la nota ${EXPLICACIONES.map(([e, r], k) => `si ${e} (${r} veces más) ${f(q[k], 2)}`).join(' · ')}: ${q[1] < 0.05 ? 'no encaja con ninguna de las dos' : q[0] < 0.05 ? 'en contra de que mande solo el código' : 'no las distingue'}`);
     di(`  De apoyo: el gen está en otro sitio al acabar en ${movidos}; la reproducción bajó de 10 en algún momento en ${caida}.`);
   }
 }
