@@ -1,0 +1,55 @@
+ANÁLISIS POSTERIORES A LA TANDA (nada de esto estaba previsto en la ficha antes de simular)
+
+A. B3/S23 con depredadores: en qué acaban las sopas
+Quedan depredadores en 62 de 540 sopas. Periodo del final: 2 (62 sopas). Depredadores por tablero: de 1 a 9.
+Repetidas esas sopas: 128 de los 128 depredadores no se mueven de su casilla de un paso al siguiente; en 62 de 62 sopas, ninguno.
+Sopas de las 27 variantes que no se han repetido en 10 000 pasos: 3.
+
+B. Qué hacen, SIN depredadores, las presas de las reglas ricas
+  no se repite         2503 de 3919 (63,9 %)
+  ciclo                1202 de 3919 (30,7 %)
+  quieto               200 de 3919 (5,1 %)
+  depende de la sopa   14 de 3919 (0,4 %)
+  Las 12 al azar: no se repite, 7; ciclo, 5.
+  Las reglas en las que las presas solas no se repiten: 4995; de ellas, ricas con depredadores, 50,1 %.
+
+C. Naves mixtas en el barrido (censo en 2 de las 4 sopas de cada regla)
+  Ricas en las que alguna aparece sola (en las 2 sopas y el triple que barajando): 425 de 3919 (10,8 %). En las que sale alguna, aunque sea una vez: 675 (17,2 %).
+  Ricas con B desde 1: 2535; con alguna nave mixta que aparece sola, 0 (0,0 %)
+  Ricas con B desde 2: 1205; con alguna nave mixta que aparece sola, 423 (35,1 %)
+  Ricas con B desde 3: 179; con alguna nave mixta que aparece sola, 2 (1,1 %)
+  Las 12 al azar: B desde 1, 10; B desde 2, 2.
+  Ricas con B desde 1 sin ningún trozo suelto que mirar: 1966 de 2535 (77,6 %)
+  Ricas con B desde 2 sin ningún trozo suelto que mirar: 172 de 1205 (14,3 %)
+  Ricas con B desde 3 sin ningún trozo suelto que mirar: 8 de 179 (4,5 %)
+
+D. La nave más pequeña: DP/DP con la cola que le corresponda, una casilla por paso
+  Funciona en 2016 reglas. Las que cumplen «B empieza en 2 y a es 1 o 2»: 2016; coinciden una a una: sí.
+  Reglas con alguna nave mixta entre las figuras de 3 × 2: 2016; son las mismas: sí.
+  De esas 2016, son ricas 715. Alguna nave mixta aparece sola en 1361 de ellas y en 6 de las otras 9324 reglas.
+
+E. Las que oscilan en el tablero de 128: sopas que cumplen el criterio y amplitud media de las presas en cada tamaño
+regla                     lado 64             lado 128            lado 256            lado 512            
+B3/S0123456/a3/b1/h0      0/6  —              5/6  7,93 %         0/6  4,4 %          0/3  1,68 %         
+B3/S234/a2/b2/h2          1/6  26 %           5/6  12,2 %         5/6  6,2 %          0/3  3,4 %          
+B345/S012/a2/b1/h2        2/6  27,3 %         6/6  12,3 %         5/6  5,44 %         0/3  2,62 %         
+B3/S1234/a2/b2/h1         3/6  22,4 %         6/6  10,9 %         5/6  5,49 %         0/3  2,35 %         
+B3/S1234/a2/b3/h2         5/6  18,8 %         5/6  9,21 %         1/6  4,19 %         0/3  2,33 %         
+B3/S234/a2/b1/h0          6/6  18,5 %         6/6  8,87 %         0/6  4,25 %         0/3  2,38 %         
+B2/S0123/a1/b3/h0         0/6  —              5/6  8,72 %         0/6  4,22 %         0/3  1,92 %         
+
+F. Las naves mixtas del censo de las 28 reglas miradas a fondo
+  552 naves mixtas (cada forma se cuenta una vez por regla), 422 formas distintas. De periodo 1 y una casilla por paso: 490; de otra clase: 62.
+    B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 84 veces  DDDD/DDDD/P..P/PPPP
+    B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 30 veces  .PPDD/PP.DD/PP.DD/.PPDD
+    B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 19 veces  ..DDPP/EEDD.P/EDP..P/EDD.P./.DDPP.
+    B34/S1234/a2/b1/h1       periodo 4, se mueve 2,0; 18 veces  ...EE/DDPPD/DD.PP/P...P/PPPP.
+    B2/S5/a1/b3/h1           periodo 4, se mueve 4,0; 16 veces  ..EDP../ED....P/PD....P/..P.P..
+    B2/S45/a1/b1/h0          periodo 4, se mueve 4,0; 13 veces  ....P../..P..DP/P....DD/P....../.PDD...
+    B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 12 veces  ..DDPP/EEDD.P/EDP..P/EDD..P/.DDPP.
+    B34/S1234/a2/b1/h1       periodo 4, se mueve 2,0; 12 veces  ...PP./.PPPPP/PPPPPD/DP..DD/DDDDDE/EEDDD.
+    B2/S6/a1/b1/h0           periodo 4, se mueve 4,0; 12 veces  ....P../..P..DP/P....DD/P....../.PDD...
+    B34/S1234/a2/b1/h1       periodo 4, se mueve 2,0; 9 veces  ..PPP./PP...P/P...PP/DDPPPD/DDD.EE
+    B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 9 veces  ..P../PP.PP/P...P/DD.DD/DD.DD
+    B2/S0123/a1/b3/h0        periodo 2, se mueve 2,0; 9 veces  .....DP/.DP.DDP/P.DDP../.DP....
+  Reglas miradas a fondo con más naves y osciladores distintos que el Juego de la Vida (23): 9 de 28; de las 12 al azar, 1.

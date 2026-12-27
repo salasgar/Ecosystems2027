@@ -205,11 +205,11 @@ const ESTILO = `<style>
   .suave { fill: #5d646d; } .titulo { font-size: 13px; font-weight: 600; }
   .rejilla { stroke: #dcd8ce; stroke-width: 1; } .fondo { fill: #fbfaf7; }
   .linea { fill: none; stroke-width: 2; stroke-linejoin: round; } .gris { stroke: #b9b7ae; stroke-width: 1.5; }
-  .presa { stroke: #257de0; } .depredador { stroke: #f47230; } .ref { fill: none; stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .presa { stroke: #257de0; } .depredador { stroke: #f47230; } .destaca { stroke: #1f2328; } .ref { fill: none; stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; }
   .p0 { fill: #ebe8e0; } .p1 { fill: #cde2fb; } .p2 { fill: #86b6ef; } .p3 { fill: #3987e5; } .p4 { fill: #1c5cab; } .p5 { fill: #0d366b; }
   @media (prefers-color-scheme: dark) {
     text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .fondo { fill: #1d2126; } .gris { stroke: #59606a; }
-    .presa { stroke: #338ced; } .depredador { stroke: #e76624; } .ref { stroke: #a0a6ae; }
+    .presa { stroke: #338ced; } .depredador { stroke: #e76624; } .destaca { stroke: #e6e3dc; } .ref { stroke: #a0a6ae; }
     .p0 { fill: #2a2f36; } .p1 { fill: #104281; } .p2 { fill: #1c5cab; } .p3 { fill: #3987e5; } .p4 { fill: #86b6ef; } .p5 { fill: #cde2fb; }
   }
 </style>`;
@@ -220,7 +220,7 @@ const T = (x, y, s, clase = '', ancla = 'start') => `<text x="${x.toFixed(1)}" y
   const filas = [...new Set(con.map((r) => leerRegla(r).nace.join('')))], cols = [...new Set(con.map((r) => leerRegla(r).vive.join('')))].sort((a, b) => a[0] - b[0] || a.length - b.length);
   const m = agrupar(con, (r) => `${leerRegla(r).nace.join('')}/${leerRegla(r).vive.join('')}`);
   const L = 22, x0 = 66, y0 = 104, c = [];
-  c.push(T(12, 22, 'Parte de las 27 reglas (a, b, h) de cada pareja B, S en las que presas y depredadores conviven', 'titulo'), T(12, 40, 'Cuatro sopas en un tablero de 128 × 128, 6 000 pasos, sin repetirse ni pararse', 'suave'));
+  c.push(T(12, 22, 'Parte de las 27 reglas (a, b, h) de cada pareja B, S en las que presas y depredadores conviven y siguen activos', 'titulo'), T(12, 40, 'Cuatro sopas en un tablero de 128 × 128, 6 000 pasos; tiene que cumplirse en las cuatro', 'suave'));
   const NIVELES = ['ninguna', 'hasta 1/5', 'hasta 2/5', 'hasta 3/5', 'hasta 4/5', 'más'];
   NIVELES.forEach((n, i) => c.push(`<rect class="p${i}" x="${x0 + i * 92}" y="${50}" width="12" height="12" rx="2"/>`, T(x0 + i * 92 + 17, 60, n, 'suave')));
   filas.forEach((f, j) => {
@@ -244,7 +244,7 @@ const T = (x, y, s, clase = '', ancla = 'start') => `<text x="${x.toFixed(1)}" y
   for (let k = lo; k <= hi; k++) c.push(`<line class="rejilla" x1="${x0}" x2="${x1}" y1="${Y(10 ** k)}" y2="${Y(10 ** k)}"/>`, T(x0 - 6, Y(10 ** k) + 4, `${String(100 * 10 ** k).replace('.', ',').slice(0, 6)} %`, 'suave', 'end'));
   for (const l of [32, 64, 128, 256, 512]) c.push(T(X(l), y1 + 18, String(l), 'suave', 'middle'));
   c.push(T((x0 + x1) / 2, y1 + 38, 'lado del tablero', 'suave', 'middle'));
-  const DEST = [['B3/S0123456/a3/b1/h0', 'presa'], ['B2/S5/a1/b3/h1', 'depredador']];
+  const DEST = [['B3/S234/a2/b1/h0', 'destaca'], ['B1/S456/a1/b2/h2', 'destaca']];
   for (const k of [...curvas].sort((a, b) => DEST.some((d) => d[0] === a.regla) - DEST.some((d) => d[0] === b.regla))) {
     if (k.puntos.length < 2) continue;
     const d = DEST.find((e) => e[0] === k.regla);
@@ -252,13 +252,13 @@ const T = (x, y, s, clase = '', ancla = 'start') => `<text x="${x.toFixed(1)}" y
     if (d) c.push(T(x1 + 8, Y(k.puntos.at(-1)[1]) + 4, k.regla));
   }
   const top = Math.max(...vals); // recta de referencia: amplitud proporcional a 1 / lado
-  c.push(`<path class="ref" d="M${X(64)},${Y(top)}L${X(512)},${Y(top / 8)}"/>`, T(x1 + 8, Y(top / 8) + 4, 'proporcional a 1/lado', 'suave'));
+  c.push(`<path class="ref" d="M${X(64)},${Y(top)}L${X(512)},${Y(top / 8)}"/>`, T(x1 + 8, Y(top / 8) - 6, 'proporcional a 1/lado', 'suave'));
   svg('amplitud-tamano', w, h, c);
 }
 
 { // Las dos poblaciones de una regla, en el tablero entero y en una ventana.
   const series = agrupar(leer('series'), (f) => `${f.regla}|${f.lado}`);
-  for (const [regla, nombre] of [['B3/S0123456/a3/b1/h0', 'series-praderas'], ['B2/S5/a1/b3/h1', 'series-cacerias']]) {
+  for (const [regla, nombre] of [['B345/S012/a2/b1/h2', 'series-frentes'], ['B2/S5/a1/b3/h1', 'series-cacerias']]) {
     const s = series.get(`${regla}|256`);
     if (!s) continue;
     const w = 760, h = 400, x0 = 56, x1 = 640, c = [T(12, 22, `Las dos poblaciones de ${regla}, en una ventana y en el tablero entero`, 'titulo'), T(12, 40, 'Parte de las casillas ocupada, en un tablero de 256 × 256', 'suave')];
