@@ -79,6 +79,7 @@
     "riesgoNivelMaximo": 0.1,
     "reproduccionCromosoma": "no",
     "probCriaSinCodigo": 0.002,
+    "copiasGen": "mejor",
     "toxicos": 0,
     "costeToxico": 1,
     "nutrientes": 0,

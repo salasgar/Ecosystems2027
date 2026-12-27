@@ -203,6 +203,7 @@ export function crearMundo(parametros, semilla = 1) {
     ataques: null,  // con varios tipos de ataque: la cifra de cada tipo, un array por tipo
     defensas: null, // y la de su defensa
     cromMovilidad: false,
+    cromSuma: false, // si las copias repetidas de un gen se suman
     cria: null,
     umbralCria: null,
     // Sustancias repartidas por el tablero (tóxicos y nutrientes; ver cromosoma.js).

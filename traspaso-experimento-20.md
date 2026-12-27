@@ -1,6 +1,6 @@
 # Traspaso: experimento 20 (el Juego de la Vida con depredadores)
 
-**Estado (27-12-2026):** terminado y documentado en la rama `experimento-20`, con `origin/main` (`8e9a83e`) juntado sin conflictos.
+**Estado (27-12-2026):** terminado y documentado en la rama `experimento-20`, con `origin/main` (`5ea96f7`) juntado.
 **Sin fusionar en `main` ni subir:** falta la revisión de conclusiones.
 
 - Ficha, con criterios, predicciones, resultados y hallazgos 20.1-20.5: `experimentos/20-automatas-presa-depredador/EXPERIMENTO.md`.

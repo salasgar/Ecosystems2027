@@ -157,6 +157,7 @@ const REGLAS = {
   nutrientes: conCromosoma,
   gananciaNutriente: (p) => conCromosoma(p) && p.nutrientes > 0,
   repartoSustancias: (p) => conCromosoma(p) && p.toxicos + p.nutrientes > 0,
+  copiasGen: conCromosoma,
 
   // Rutas metabólicas
   semillaRutas: conRutas,
