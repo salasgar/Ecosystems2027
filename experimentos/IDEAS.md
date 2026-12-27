@@ -41,7 +41,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
-**7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, no se distingue del azar gratis o con un coste de 50, y se pierde con más (hallazgos 23.1-23.5, sin revisar por Juan Luis). Mezclar sirve, pero tener pareja estorba casi lo mismo. Sigue sin haber dos sexos, elección de pareja ni alelos.
+**7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, a los 4 años no se distingue del azar gratis o con un coste de 50, y se pierde con 200 (con 100, claro en el ambiente estable y justo en el límite en el que cambia). Mezclar sirve, pero tener pareja al azar estorba casi lo mismo: no se ha visto que el sexo acelere la adaptación, y en el ambiente estable y en el rápido baja los niveles (hallazgos 23.1-23.5, sin revisar por Juan Luis). Sigue sin haber dos sexos, elección de pareja ni alelos.
 
 - Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
@@ -412,15 +412,17 @@ Notas de Claude:
 
 Ideas que salen del experimento 23 (Claude, sin revisar por Juan Luis):
 
-- **Que la pareja no sea cualquiera.** En el 23, la pareja se elige sin mirar cómo le va, y eso quita casi todo lo que da
-  mezclar. Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
+- **Que la pareja no sea cualquiera.** En el 23, la pareja se elige sin mirar cómo le va, y heredar de ella quita casi todo lo
+  que da mezclar (que sea por eso es un razonamiento, sin medir). Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
   a la [atracción sexual](#atracción-sexual).
 - **¿Saca el sexo de los callejones?** Sin sexo, 3 semillas de 16 se quedaron con dos genes solapados y uno a medias; con sexo,
   ninguna. Son pocas para saberlo: habría que partir de genes ya solapados, como en el experimento 18.
 - **Cambios de ambiente por zonas y a destiempo**, en vez de igual en todo el tablero: así habría en otra parte genes que
   recuperar (Szöllősi y otros, 2006).
-- **Rechazar a la pareja muy distinta.** Dos poblaciones con los genes en otros sitios siguen intercambiando la mitad: ¿se
-  selecciona no cruzarse con la otra, y se cierra la barrera? (Es la A de FILOSOFIA.)
+- **Rechazar a la pareja muy distinta.** Dos poblaciones con los genes en otros sitios siguen intercambiando, a la mitad o menos: ¿se
+  selecciona no cruzarse con la otra, y se corta del todo? (Es la A de FILOSOFIA.)
+- **¿Se separan solas dos mitades de una misma población?** En el 23 se cruzan mal poblaciones que nacieron distintas. Falta
+  partir una en dos, esperar y ver si los genes acaban en otros sitios.
 
 **En qué orden** (propuesta de Claude): primero la d, que es un cambio pequeño y pone a prueba los
 callejones; después la e; luego la b, y la c, que es la b con una regla más. La f y los parásitos, al

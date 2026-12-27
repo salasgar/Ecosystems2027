@@ -104,6 +104,12 @@ const lineas = [
   fila('de la misma, el segundo girado de 17 a 58 letras', girada.slice(17, 59).flat()),
   fila('de poblaciones de semillas distintas', entre),
   '', `Las parejas de semillas no son independientes: el error de la última línea se queda corto.`,
+  '', 'cruces entre semillas distintas, según a cuántas letras tengan el gen de la fotosíntesis (el sitio más repetido; añadido después de la tanda)',
+  'distancia | parejas | inviables | peores que los dos',
+  ...[['mismo sitio', 0, 0], ['de 1 a 16 letras', 1, 16], ['17 o más', 17, L]].map(([nombre, a, b]) => {
+    const v = entre.filter((r) => { const [p, q] = [r.a, r.b].map((s) => sitios.find((x) => x.s === s).F.sitio); const d = Math.min((p - q + L) % L, (q - p + L) % L); return d >= a && d <= b; });
+    return v.length ? `${nombre} | ${v.length} | ${(100 * media(v.map((r) => r.inviables))).toFixed(1).replace('.', ',')} % | ${(100 * media(v.map((r) => r.peores))).toFixed(1).replace('.', ',')} %` : `${nombre} | 0`;
+  }),
   '', 'serie | letras que comparten los dos genes (de 17; añadido después de la tanda) | organismos en los que comparten alguna | letras, semilla a semilla',
   ...solapes.filter(([, v]) => v.length > 1).map(([serie, v]) => `${serie} | ${conDecimal(v.map((x) => x.letras))} | ${pct(v.map((x) => x.alguna))} | ${v.map((x) => x.letras.toFixed(1).replace('.', ',')).join(' ')}`),
   '', 'giro (letras) | inviables | peores que los dos', ...girada.map((rs, g) => `${g} | ${pct(rs.map((r) => r.inviables))} | ${pct(rs.map((r) => r.peores))}`),
@@ -113,4 +119,4 @@ const lineas = [
 mkdirSync(o.salida, { recursive: true });
 writeFileSync(join(o.salida, 'laboratorio.txt'), `${lineas.join('\n')}\n`);
 writeFileSync(join(o.salida, 'laboratorio.json'), `${JSON.stringify({ giros: girada.map((rs) => ({ inviables: media(rs.map((r) => r.inviables)), peores: media(rs.map((r) => r.peores)), mejores: media(rs.map((r) => r.mejores)) })), entre, sitios, solapes: Object.fromEntries(solapes) })}\n`);
-console.log(lineas.slice(0, 11).join('\n'));
+console.log(lineas.slice(0, 17).join('\n'));

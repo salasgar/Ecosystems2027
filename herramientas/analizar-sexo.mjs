@@ -108,6 +108,18 @@ for (const amb of ['estable', 'cambia']) if (series.has(`comp-${amb}-entero-0`))
 }
 di('\nIntervalos del 95 % (t de Student, 15 grados de libertad) de la parte del sexo a los 4 años menos la nula:');
 for (const [s, c] of Object.entries(json.competencia)) if (!s.endsWith('nulo')) di(`${s}: ${f(c.media - 2.131 * c.error)} a ${f(c.media + 2.131 * c.error)}${c.n < 16 ? ` (${c.n} semillas: las demás se extinguieron; intervalo aproximado)` : ''}`);
+di('\nParte del sexo menos la de la nula en los demás años (el criterio mira solo el 4). Entre paréntesis, la diferencia en errores típicos y las semillas por debajo de 0,5:');
+di('serie | al año | a los 2 | a los 4 | a los 8');
+for (const s of Object.keys(json.competencia)) if (!s.endsWith('nulo')) {
+  const nula = s.replace(/^(comp-[a-z]+)-.*/, '$1-nulo');
+  json.competencia[s].porAnio = {};
+  di([s, ...[1, 2, 4, 8].map((a) => {
+    const x = de(s, (d) => parte(d, a));
+    const c = comparar(x, de(nula, (d) => parte(d, a)));
+    json.competencia[s].porAnio[a] = { media: c.media, error: c.error };
+    return `${c.media > 0 ? '+' : ''}${f(c.media)} ± ${f(c.error, 2)} (${f(c.media / c.error, 5)}; ${x.filter((v) => v < 0.5).length} de ${buenos(x).length})`;
+  })].join(' | '));
+}
 di('Nivel del gen del sexo (de 0 a 14), al empezar y a los 1, 2, 4 y 8 años (el gen se estropea solo):');
 for (const s of ['comp-estable-nulo', 'comp-estable-dispuesta-0', 'comp-cambia-nulo', 'comp-cambia-dispuesta-0']) if (series.has(s)) {
   const crias = (a, b) => media(de(s, (d) => { const x = enDia(d, a * 356), y = enDia(d, b * 356); return (y.sexuales - x.sexuales) / (y.nacimientos - x.nacimientos); }));
@@ -230,6 +242,20 @@ if (series.has('contacto-girado')) {
   const azar = crearAzar(23);
   const cociente = (x, y) => { const v = Array.from({ length: 10000 }, () => { let p = 0, q = 0; for (let k = 0; k < x.length; k++) { const i = Math.floor((entero32(azar) / 4294967296) * x.length); p += x[i]; q += y[i]; } return p / q; }).sort((m, n) => m - n); return `${f(media(x) / media(y))} (intervalo del 95 %: ${f(v[250])} a ${f(v[9749])})`; };
   for (const anio of [1, 2, 4, 8]) di(`Cociente girado / mismos sitios al año ${anio}: ${cociente(de('contacto-girado', (d) => flujo(d, anio)), de('contacto-mismos', (d) => flujo(d, anio)))}`);
+  // La marca (10 letras de 17 en su sitio) da falsos positivos: letras que ya estaban ahí antes de cruzarse nadie.
+  if (series.has('contacto-girado-sin-sexo')) {
+    di('Suelo de la medida (después de ver los datos, a propuesta de la revisión):');
+    for (const s of ['contacto-mismos', 'contacto-girado', 'contacto-girado-sin-sexo']) di(`  flujo el día 0, ${s}, semilla a semilla: ${de(s, (d) => d.muestras[0].flujo).map((v) => String(Number(v.toPrecision(2))).replace('.', ',')).join(' ')}`);
+    const suelo = de('contacto-girado', (d) => d.muestras[0].flujo);
+    const limpias = (v) => v.filter((_, k) => suelo[k] === 0);
+    di(`  semillas limpias (0 el día 0): ${semillas.filter((_, k) => suelo[k] === 0).join(', ')}`);
+    for (const anio of [1, 2, 4, 8]) {
+      const [g, n, m] = ['contacto-girado', 'contacto-girado-sin-sexo', 'contacto-mismos'].map((s) => de(s, (d) => flujo(d, anio)));
+      di(`  cociente al año ${anio}: restando la serie sin sexo, ${cociente(g.map((v, k) => v - n[k]), m)} · solo las semillas limpias, ${cociente(limpias(g), limpias(m))}`);
+    }
+    const q = (s) => limpias(de(s, (d) => { const m = enDia(d, 8 * 356); return m.flujo / (1 - m.ninguna); }));
+    di(`  a los 8 años, semillas limpias, solo entre los que conservan alguna marca: ${cociente(q('contacto-girado'), q('contacto-mismos'))}`);
+  }
   const marcados = (d) => { const m = enDia(d, 8 * 356); return m.flujo / (1 - m.ninguna); };
   di(`Lo mismo a los 8 años, solo entre los que conservan alguna marca: ${cociente(de('contacto-girado', marcados), de('contacto-mismos', marcados))} (medida puesta después de ver los datos)`);
   di(`Cociente de las medias a los 8 años: ${f(media(a) / media(b))} (hay barrera si es menor que 0,5) · diferencia ${dif(comparar(a, b))}`);

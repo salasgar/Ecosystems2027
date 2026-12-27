@@ -52,6 +52,23 @@ comp-cambia-dispuesta-200: -0,442 a -0,171
 comp-cambia-entero-0: -0,0549 a 0,385
 comp-rapido-dispuesta-0: -0,395 a 0,209 (15 semillas: las demás se extinguieron; intervalo aproximado)
 comp-rapido-dispuesta-100: -0,39 a -0,0413
+
+Parte del sexo menos la de la nula en los demás años (el criterio mira solo el 4). Entre paréntesis, la diferencia en errores típicos y las semillas por debajo de 0,5:
+serie | al año | a los 2 | a los 4 | a los 8
+comp-estable-cualquiera-0 | -0,464 ± 0,019 (-23,929; 16 de 16) | -0,449 ± 0,02 (-23,023; 16 de 16) | -0,439 ± 0,033 (-13,131; 16 de 16) | -0,423 ± 0,042 (-10,091; 16 de 16)
+comp-estable-dispuesta-0 | -0,0318 ± 0,022 (-1,4309; 13 de 16) | -0,0388 ± 0,028 (-1,4007; 13 de 16) | -0,0517 ± 0,052 (-1,0031; 13 de 16) | -0,04 ± 0,084 (-0,47527; 11 de 16)
+comp-estable-dispuesta-50 | -0,0186 ± 0,021 (-0,86567; 12 de 16) | -0,0478 ± 0,038 (-1,2637; 13 de 16) | -0,0918 ± 0,068 (-1,3471; 11 de 16) | -0,131 ± 0,088 (-1,4931; 12 de 16)
+comp-estable-dispuesta-100 | -0,0902 ± 0,026 (-3,4235; 16 de 16) | -0,13 ± 0,033 (-4,0027; 16 de 16) | -0,172 ± 0,047 (-3,6527; 13 de 16) | -0,192 ± 0,073 (-2,6414; 13 de 16)
+comp-estable-dispuesta-200 | -0,301 ± 0,023 (-13,308; 16 de 16) | -0,368 ± 0,027 (-13,582; 16 de 16) | -0,409 ± 0,034 (-12,086; 16 de 16) | -0,423 ± 0,042 (-10,091; 16 de 16)
+comp-estable-entero-0 | +0 ± 0,026 (0,015187; 9 de 16) | -0,00388 ± 0,033 (-0,11842; 13 de 16) | -0,0459 ± 0,04 (-1,1395; 14 de 16) | -0,0944 ± 0,075 (-1,2567; 12 de 16)
+comp-cambia-cualquiera-0 | -0,462 ± 0,019 (-23,787; 16 de 16) | -0,481 ± 0,025 (-18,929; 16 de 16) | -0,324 ± 0,057 (-5,6977; 16 de 16) | -0,274 ± 0,11 (-2,4661; 12 de 12)
+comp-cambia-dispuesta-0 | -0,0316 ± 0,022 (-1,4385; 13 de 16) | -0,0547 ± 0,038 (-1,4254; 12 de 16) | +0,119 ± 0,11 (1,074; 11 de 16) | +0,293 ± 0,18 (1,6535; 5 de 12)
+comp-cambia-dispuesta-50 | -0,0194 ± 0,021 (-0,9397; 12 de 16) | -0,0856 ± 0,03 (-2,8821; 14 de 16) | +0,0499 ± 0,091 (0,5472; 12 de 16) | +0,181 ± 0,14 (1,2803; 9 de 16)
+comp-cambia-dispuesta-100 | -0,0904 ± 0,026 (-3,4983; 16 de 16) | -0,168 ± 0,036 (-4,7163; 16 de 16) | -0,124 ± 0,062 (-2,0005; 16 de 16) | -0,186 ± 0,12 (-1,5837; 13 de 15)
+comp-cambia-dispuesta-200 | -0,3 ± 0,023 (-12,931; 16 de 16) | -0,435 ± 0,026 (-16,958; 16 de 16) | -0,307 ± 0,064 (-4,8218; 16 de 16) | -0,246 ± 0,096 (-2,5579; 14 de 14)
+comp-cambia-entero-0 | +0,00195 ± 0,025 (0,077658; 9 de 16) | -0,0265 ± 0,045 (-0,58389; 8 de 16) | +0,165 ± 0,1 (1,5997; 8 de 16) | +0,128 ± 0,12 (1,031; 10 de 15)
+comp-rapido-dispuesta-0 | -0,032 ± 0,017 (-1,933; 12 de 16) | -0,0634 ± 0,057 (-1,1177; 10 de 16) | -0,0928 ± 0,14 (-0,65439; 9 de 15) | -0,0822 ± 0,24 (-0,33556; 4 de 12)
+comp-rapido-dispuesta-100 | -0,12 ± 0,018 (-6,8303; 15 de 16) | -0,237 ± 0,048 (-4,9373; 15 de 16) | -0,216 ± 0,082 (-2,6359; 12 de 16) | -0,41 ± 0,14 (-2,9921; 11 de 13)
 Nivel del gen del sexo (de 0 a 14), al empezar y a los 1, 2, 4 y 8 años (el gen se estropea solo):
 comp-estable-nulo: 6,96 · 5,01 · 3,47 · 2,03 · 0,727 | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: 0 · 0 · 0 · 0
 comp-estable-dispuesta-0: 6,96 · 4,55 · 3,07 · 1,6 · 0,554 | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: 0,24 · 0,142 · 0,0747 · 0,0246
@@ -215,5 +232,15 @@ Cociente girado / mismos sitios al año 1: 0,515 (intervalo del 95 %: 0,388 a 0,
 Cociente girado / mismos sitios al año 2: 0,484 (intervalo del 95 %: 0,347 a 0,669)
 Cociente girado / mismos sitios al año 4: 0,437 (intervalo del 95 %: 0,313 a 0,61)
 Cociente girado / mismos sitios al año 8: 0,48 (intervalo del 95 %: 0,312 a 0,695)
-Lo mismo a los 8 años, solo entre los que conservan alguna marca: 0,691 (intervalo del 95 %: 0,51 a 0,89) (medida puesta después de ver los datos)
+Suelo de la medida (después de ver los datos, a propuesta de la revisión):
+  flujo el día 0, contacto-mismos, semilla a semilla: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  flujo el día 0, contacto-girado, semilla a semilla: 0,022 0 0 0 0 0 0,0044 0 0 0 0,00098 0,015 0 0 0,052 0,098
+  flujo el día 0, contacto-girado-sin-sexo, semilla a semilla: 0,022 0 0 0 0 0 0,0044 0 0 0 0,00098 0,015 0 0 0,052 0,098
+  semillas limpias (0 el día 0): 2, 3, 4, 5, 6, 8, 9, 10, 13, 14
+  cociente al año 1: restando la serie sin sexo, 0,415 (intervalo del 95 %: 0,334 a 0,504) · solo las semillas limpias, 0,402 (intervalo del 95 %: 0,312 a 0,511)
+  cociente al año 2: restando la serie sin sexo, 0,405 (intervalo del 95 %: 0,32 a 0,504) · solo las semillas limpias, 0,347 (intervalo del 95 %: 0,281 a 0,41)
+  cociente al año 4: restando la serie sin sexo, 0,332 (intervalo del 95 %: 0,273 a 0,403) · solo las semillas limpias, 0,304 (intervalo del 95 %: 0,235 a 0,396)
+  cociente al año 8: restando la serie sin sexo, 0,36 (intervalo del 95 %: 0,247 a 0,479) · solo las semillas limpias, 0,331 (intervalo del 95 %: 0,214 a 0,476)
+  a los 8 años, semillas limpias, solo entre los que conservan alguna marca: 0,663 (intervalo del 95 %: 0,441 a 0,901)
+Lo mismo a los 8 años, solo entre los que conservan alguna marca: 0,691 (intervalo del 95 %: 0,514 a 0,892) (medida puesta después de ver los datos)
 Cociente de las medias a los 8 años: 0,48 (hay barrera si es menor que 0,5) · diferencia -0,113 ± 0,025 (2 de 16 positivas, 14 negativas)

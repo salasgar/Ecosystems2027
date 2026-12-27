@@ -427,14 +427,15 @@ código, un tablero de 64 × 32 y una mutación de 0,002.
 
 - **23.1. Si la pareja puede ser cualquier vecino, el gen del sexo desaparece aunque el sexo sea gratis** (16 semillas de
   16, con el ambiente estable y con uno que cambia). Entrega medio cromosoma a quien no hace lo mismo por él. Es un coste ya conocido.
-- **23.2. Si los dos tienen que querer, el gen aguanta gratis o con un coste de 50, y se pierde con 100 y con 200**, en
-  los dos ambientes. «Aguanta» es que a los 4 años no se distingue del azar: no se ha visto que se seleccione en ningún caso, y el
-  gen se estropea solo a la mitad en unos dos años.
+- **23.2. Si los dos tienen que querer, el gen no se distingue del azar cuando el sexo es gratis o cuesta 50, y se pierde con 200.** Con 100 se pierde en el
+  ambiente estable; en el que cambia cumple el criterio justo en el límite (−0,12 ± 0,06 a los 4 años), aunque a los 2 la pérdida es clara (−0,17 ± 0,04). Con 50, en el que
+  cambia, también iba perdiendo a los 2 años (−0,09 ± 0,03). No se ha visto que se seleccione en ningún caso, y el gen se estropea solo a la mitad en unos dos años.
 - **23.3. No se ha visto que un ambiente que cambia una letra por gen al año favorezca al sexo** (+0,17 ± 0,10 en la parte del gen; 11
   semillas de 16). No es concluyente.
-- **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma
-  de los niveles de los dos genes 1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso
-  último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total, el sexo ni acelera ni frena la adaptación (−0,16 ± 0,15).
-- **23.5. Dos poblaciones que evolucionan por separado dejan de cruzarse bien porque los genes les salen en sitios
-  distintos.** Entre semillas distintas, el 23 % de las crías es inviable y el 58 %, peor que sus dos progenitores. En contacto,
-  tener los genes en otros sitios deja el intercambio en más o menos la mitad, sin cortarlo: no son dos especies.
+- **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma de los niveles de los dos genes
+  1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total,
+  con ese ambiente no se ha visto que el sexo acelere la adaptación (−0,16 ± 0,15); en el estable y en el rápido, los niveles bajan (−0,74 ± 0,09 y −0,33 ± 0,11). Todo
+  esto es con una pareja tomada al azar entre los vecinos.
+- **23.5. Dos poblaciones de origen distinto se cruzan mal, porque a cada una los genes le salieron en otro sitio.** El 23 % de sus crías es inviable y el 58 %,
+  peor que sus dos progenitores. Puestas en contacto dos mitades iguales salvo en el sitio de los genes, el intercambio baja a la mitad o menos (0,48 del normal tal como se fijó la
+  medida; 0,36 al quitarle un suelo falso que se vio después), sin cortarse: no son dos especies. No se ha probado si dos poblaciones que vienen de una misma llegan a eso.

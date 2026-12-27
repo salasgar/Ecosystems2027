@@ -292,7 +292,7 @@ test('ambiente: cuántos cambios ha habido cada día', () => {
 });
 
 test('ambiente: si la capacidad de almacenar sale del cromosoma, al cambiar se recorta la energía que ya no cabe', () => {
-  const m = mudo({ almacenCromosoma: 'si', aniosAmbiente: 1, letrasAmbiente: 4, longitudCromosoma: 60 });
+  const m = mudo({ almacenCromosoma: 'si', aniosAmbiente: 1, letrasAmbiente: 4, longitudCromosoma: 60, costeCapacidad: 1e-4 });
   colocar(m, 4, 5, esteril(textoDeLetras(m.tablaCodigo.almacen).padEnd(60, '0')), 50);
   const cap = m.cap[0];
   m.energia[0] = cap; // lleno
@@ -302,9 +302,9 @@ test('ambiente: si la capacidad de almacenar sale del cromosoma, al cambiar se r
   assert.ok(m.cap[0] < cap, `la capacidad baja: ${cap} → ${m.cap[0]}`);
   assert.equal(m.energia[0], m.cap[0]);
   assert.ok(Math.abs(m.cont.recorteCria - recorte - (cap - m.cap[0])) < 1e-9, 'lo que se pierde se apunta');
-  const copia = { gasto: m.gastoFijo?.[0] };
+  const gasto = m.gastoFijo[0];
   derivar(m, 0);
-  if (copia.gasto !== undefined) assert.equal(m.gastoFijo[0], copia.gasto, 'el gasto ya es el de la capacidad nueva');
+  assert.equal(gasto, m.gastoFijo[0], 'el gasto ya es el de la capacidad nueva');
 });
 
 test('el gen del sexo sigue la regla de las copias del mundo (copiasGen)', () => {
@@ -317,4 +317,11 @@ test('el gen del sexo sigue la regla de las copias del mundo (copiasGen)', () =>
   const una = nivel('mejor');
   assert.ok(una >= 4 && una < 7, `una copia: ${una}`);
   assert.ok(Math.abs(nivel('suma') - 2 * una) < 1e-9);
+});
+
+test('el gen del sexo no pasa de 14 aunque sus copias se sumen', () => {
+  const m = mudo({ sexo: 'gen', copiasGen: 'suma', longitudCromosoma: 60 });
+  const gen = textoDeLetras(m.tablaCodigo.sexo);
+  colocar(m, 4, 5, fertil(`${gen}${'0'.repeat(10)}${gen}`.padEnd(60, '0')), 150);
+  assert.equal(m.probSexo[0], 1);
 });
