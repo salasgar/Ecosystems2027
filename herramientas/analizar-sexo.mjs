@@ -11,6 +11,7 @@ import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerArgumentos, numeroCsv } from './argumentos.mjs';
+import { crearAzar, entero32 } from '../js/motor/azar.js';
 
 const TRAMOS = ['0-5 %', '5-10 %', '10-20 %', '20-30 %', '30-50 %', '>50 %'];
 const { opciones: o } = leerArgumentos(process.argv.slice(2), {
@@ -68,6 +69,8 @@ const json = { semillas, competencia: {}, curvas: {}, niveles: {}, cruces: {}, c
 di('# Experimento 23: reproducción sexual en el cromosoma');
 di(`# Series: ${[...series].map(([k, v]) => `${k} (${v.size})`).sort().join(', ')}`);
 const extintas = [...series].flatMap(([k, v]) => [...v.values()].filter((d) => d.extincion).map((d) => `${k}-${d.semilla} (día ${d.extincion})`));
+di('# Las series comp, sigue y contacto de una misma semilla salen del mismo mundo guardado: se comparan por parejas.');
+di('# Las series origen y cero empiezan por separado: entre ellas se comparan como muestras independientes.');
 di(`# Extinciones: ${extintas.length ? extintas.join(', ') : 'ninguna'}`);
 
 // --- 1 y 2. Competencia.
@@ -109,7 +112,22 @@ for (const s of ['cero-cualquiera', 'cero-dispuesta']) if (series.has(s)) {
 di('\n## 3. ¿Acelera la adaptación?');
 const suma = (m) => m.F + m.R;
 const llega = (nivel) => (d) => { const m = d.muestras.find((x) => !x.arranque && x.N > 0 && suma(x) >= nivel); return m ? m.dia / 356 : 40; };
-const enPareja = (nombre, a, b, g, n, [na, nb] = ['con sexo', 'sin sexo']) => { const x = de(a, g), y = de(b, g); if (!buenos(x).length || !buenos(y).length) return; const c = comparar(x, y); di(`${nombre}: ${na} ${mas(x, n)} (mediana ${f(mediana(x))}) · ${nb} ${mas(y, n)} (mediana ${f(mediana(y))}) · diferencia ${dif(c)}${c.signo ? ' · CUMPLE EL CRITERIO' : ''}`); };
+/**
+ * Dos series frente a frente: por parejas si salen del mismo mundo guardado; si no (`origen-*`), como
+ * muestras independientes. `criterio`: es la comparación que decide la pregunta 3.
+ */
+const enPareja = (nombre, a, b, g, n, [na, nb] = ['con sexo', 'sin sexo'], criterio = false) => {
+  const x = de(a, g), y = de(b, g);
+  if (!buenos(x).length || !buenos(y).length) return;
+  const cabeza = `${nombre}: ${na} ${mas(x, n)} (mediana ${f(mediana(x))}) · ${nb} ${mas(y, n)} (mediana ${f(mediana(y))}) · diferencia `;
+  if (a.startsWith('origen')) {
+    const m = media(x) - media(y), e = Math.hypot(error(x), error(y));
+    di(`${cabeza}${m > 0 ? '+' : ''}${f(m)} ± ${f(e, 2)} (independientes, ${buenos(x).length} y ${buenos(y).length} semillas)${Math.abs(m) > 2 * e ? ' · más de 2 errores típicos' : ''}`);
+    return;
+  }
+  const c = comparar(x, y);
+  di(`${cabeza}${dif(c)}${c.signo ? (criterio ? ' · CUMPLE EL CRITERIO' : ' · más de 2 errores típicos y mismo signo (no decide)') : criterio ? ' · NO CUMPLE EL CRITERIO' : ''}`);
+};
 if (series.has('origen-siempre')) {
   di('Desde cero, ambiente estable:');
   enPareja('día en que acaba el arranque', 'origen-siempre', 'origen-no', (d) => d.finArranque);
@@ -118,6 +136,10 @@ if (series.has('origen-siempre')) {
   enPareja('fotosíntesis, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, (m) => m.F));
   enPareja('reproducción, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, (m) => m.R));
   enPareja('distancia genética, años 30 a 40', 'origen-siempre', 'origen-no', (d) => entre(d, 30, 40, (m) => m.distancia));
+  for (const s of ['origen-no', 'origen-siempre', 'origen-entero']) if (series.has(s)) {
+    const r = de(s, (d) => entre(d, 30, 40, (m) => m.R));
+    di(`${s}: semillas con la reproducción por debajo de 10 en los años 30 a 40: ${r.filter((x) => x < 10).length} de ${buenos(r).length} (${semillas.filter((_, k) => r[k] < 10).join(', ') || 'ninguna'}); por debajo de 10 al llegar al año 20: ${de(s, (d) => enDia(d, 20 * 356).R).filter((x) => x < 10).length} (medida puesta después de ver los datos)`);
+  }
 }
 /** Días que tarda F+R en volver al valor que tenía justo antes de cada cambio de ambiente (el periodo, si no vuelve). */
 const recuperar = (d) => {
@@ -134,7 +156,10 @@ const recuperar = (d) => {
 for (const [amb, desde, hasta] of [['estable', 0, 10], ['cambia', 5, 20], ['rapido', 2, 10]]) if (series.has(`sigue-${amb}-siempre`)) {
   const [a, b] = [`sigue-${amb}-siempre`, `sigue-${amb}-no`];
   di(`Desde la población adaptada, ambiente ${amb}, años ${desde} a ${hasta}:`);
-  enPareja('F+R', a, b, (d) => entre(d, desde, hasta, suma));
+  enPareja('F+R', a, b, (d) => entre(d, desde, hasta, suma), 3, undefined, amb === 'cambia');
+  const vivas = (x) => buenos(de(x, (d) => (d.extincion ? NaN : 1))).length;
+  di(`semillas que llegan al final: con sexo ${vivas(a)}, sin sexo ${vivas(b)} (las que se extinguen cuentan con los años que vivieron)`);
+  if (vivas(a) + vivas(b) < 32) enPareja('F+R, solo semillas que llegan al final en las dos', a, b, (d) => (series.get(a).get(d.semilla).extincion || series.get(b).get(d.semilla).extincion ? NaN : entre(d, desde, hasta, suma)));
   enPareja('fotosíntesis', a, b, (d) => entre(d, desde, hasta, (m) => m.F));
   enPareja('reproducción', a, b, (d) => entre(d, desde, hasta, (m) => m.R));
   enPareja('organismos', a, b, (d) => entre(d, desde, hasta, (m) => m.N), 4);
@@ -148,7 +173,7 @@ const SIN = ['sin mezcla (entero)', 'sin sexo'];
 if (series.has('sigue-cambia-entero')) {
   di('Lo que se debe a la recombinación (con sexo frente a la cría que lleva entero el cromosoma de uno de los dos):');
   const g = (d) => entre(d, 5, 20, suma);
-  enPareja('F+R, ambiente que cambia, años 5 a 20', 'sigue-cambia-siempre', 'sigue-cambia-entero', g, 3, ENTERO);
+  enPareja('F+R, ambiente que cambia, años 5 a 20', 'sigue-cambia-siempre', 'sigue-cambia-entero', g, 3, ENTERO, true);
   enPareja('F+R, ambiente que cambia, años 5 a 20', 'sigue-cambia-entero', 'sigue-cambia-no', g, 3, SIN);
 }
 if (series.has('origen-entero')) {
@@ -173,6 +198,8 @@ for (const s of ['origen-siempre', 'sigue-cambia-siempre', 'contacto-mismos', 'c
     json.cruces[s][g] = filas;
     const todo = filas.reduce((a, b) => ({ n: a.n + b.n, inviables: a.inviables + b.inviables, peores: a.peores + b.peores, mejores: a.mejores + b.mejores }));
     [...filas, todo].forEach((t, q) => { if (t.n) di([s, nombre, TRAMOS[q] ?? 'todas', t.n, pct(t.inviables, t.n), pct(t.peores, t.n), pct(t.mejores, t.n)].join(' | ')); });
+    const porSemilla = (k) => semillas.map((x) => { const c = series.get(s).get(x)?.cruces.despues[g]; const n = c?.reduce((a, b) => a + b.n, 0); return n >= 100 ? (100 * c.reduce((a, b) => a + b[k], 0)) / n : NaN; });
+    di(`  por semillas (${buenos(porSemilla('peores')).length} con 100 cruces o más): inviables ${mas(porSemilla('inviables'))} %, peores ${mas(porSemilla('peores'))} %, mejores ${mas(porSemilla('mejores'))} %`);
   }
 }
 if (series.has('contacto-girado')) {
@@ -186,6 +213,12 @@ if (series.has('contacto-girado')) {
     json.contacto[s] = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((a) => de(s, (d) => flujo(d, a)));
   }
   const a = de('contacto-girado', (d) => flujo(d, 8)), b = de('contacto-mismos', (d) => flujo(d, 8));
+  // Intervalo del cociente, sorteando semillas con reposición (después de ver los datos).
+  const azar = crearAzar(23);
+  const cociente = (x, y) => { const v = Array.from({ length: 10000 }, () => { let p = 0, q = 0; for (let k = 0; k < x.length; k++) { const i = Math.floor((entero32(azar) / 4294967296) * x.length); p += x[i]; q += y[i]; } return p / q; }).sort((m, n) => m - n); return `${f(media(x) / media(y))} (intervalo del 95 %: ${f(v[250])} a ${f(v[9749])})`; };
+  for (const anio of [1, 2, 4, 8]) di(`Cociente girado / mismos sitios al año ${anio}: ${cociente(de('contacto-girado', (d) => flujo(d, anio)), de('contacto-mismos', (d) => flujo(d, anio)))}`);
+  const marcados = (d) => { const m = enDia(d, 8 * 356); return m.flujo / (1 - m.ninguna); };
+  di(`Lo mismo a los 8 años, solo entre los que conservan alguna marca: ${cociente(de('contacto-girado', marcados), de('contacto-mismos', marcados))} (medida puesta después de ver los datos)`);
   di(`Cociente de las medias a los 8 años: ${f(media(a) / media(b))} (hay barrera si es menor que 0,5) · diferencia ${dif(comparar(a, b))}`);
 }
 

@@ -16,6 +16,10 @@
 //              contacto-girado   además, el cromosoma de los de la mitad este se gira `--giro` letras: tienen los
 //                                mismos genes y los mismos niveles, pero en otros sitios
 //   --estados  dónde se guardan y se buscan las poblaciones finales
+//   --variantes 1: guarda además, en cada muestra, cuántos organismos tienen cada letra buena de las dos
+//              capacidades útiles, cuántas parejas de letras buenas compiten y cuántas variantes mejores que la
+//              media hay a la vez; y, en los cruces, si la pareja era mejor o peor que quien cría. No cambia la
+//              simulación (añadido después de la tanda, para analizar-variantes.mjs)
 //   --guardar  1: guarda la población final en `--estados`, para otras series
 //
 // Una semilla cuyo JSON ya existe no se repite: se puede cortar y volver a lanzar.
@@ -142,6 +146,16 @@ function simular(tarea) {
     const sj = Fj + Rj;
     const si = Fi + Ri;
     const sk = Fk + Rk;
+    if (tarea.variantes) {
+      donantes.n++;
+      donantes.diferencia += sk - si;
+      if (sk > si + 1e-9) donantes.mejor++;
+      if (sk < si - 1e-9) donantes.peor++;
+      if (mundo.probSexo !== null) {
+        if (de(k, 'sexo') > 0) donantes.parejaConGen++;
+        if (de(j, 'sexo') === 0) donantes.criaSinGen++;
+      }
+    }
     if (sj < Math.min(si, sk) - 1e-9) c.peores++;
     if (sj > Math.max(si, sk) + 1e-9) c.mejores++;
     c.cambio += sj - (si + sk) / 2;
@@ -160,6 +174,45 @@ function simular(tarea) {
     delEste: enVentana(i, info.ventana + info.giro, seqS, LARGO) >= 10,
     delOeste: enVentana(i, info.ventana, cN, LARGO) >= 10,
   });
+
+  // Con --variantes: las 13 letras de nivel de la fotosíntesis y las 13 de la reproducción, cada una buena o
+  // no según la secuencia de ahora, en la copia que se lee.
+  const donantes = { n: 0, mejor: 0, peor: 0, diferencia: 0, parejaConGen: 0, criaSinGen: 0 };
+  const variantes = () => {
+    const N = mundo.N;
+    const LETRAS = 26;
+    const unas = new Int32Array(LETRAS); // organismos con cada letra buena
+    const pares = new Int32Array(LETRAS * LETRAS); // organismos con cada dos a la vez
+    const clases = new Map(); // nivel de las dos → organismos
+    let total = 0;
+    for (let i = 0; i < N; i++) {
+      const tiene = [];
+      ['fotosintesis', 'reproduccion'].forEach((nombre, q) => {
+        const pos = donde(i, nombre);
+        if (pos < 0) return;
+        for (let k = 4; k < LARGO; k++) if (mundo.cromosoma[i * L + ((pos + k) % L)] === mundo.tablaCodigo[nombre][k]) tiene.push(q * 13 + k - 4);
+      });
+      for (const a of tiene) { unas[a]++; for (const b of tiene) if (b > a) pares[a * LETRAS + b]++; }
+      const F = mundo.fotosintesis[i] / CIFRA_POR_NIVEL, R = mundo.cria[i] / CIFRA_POR_NIVEL;
+      total += F + R;
+      const clave = `${F.toFixed(2)}/${R.toFixed(2)}`;
+      const c = clases.get(clave);
+      if (c) c.n++; else clases.set(clave, { n: 1, suma: F + R });
+    }
+    let enJuego = 0, compiten = 0;
+    const juega = (a) => unas[a] >= 0.05 * N && unas[a] <= 0.95 * N;
+    for (let a = 0; a < LETRAS; a++) if (juega(a)) {
+      enJuego++;
+      // Compiten: cada una la tiene sin la otra el 5 % o más, y casi nadie (menos del 1 %) tiene las dos.
+      for (let b = a + 1; b < LETRAS; b++) if (juega(b)) {
+        const dos = pares[a * LETRAS + b];
+        if (unas[a] - dos >= 0.05 * N && unas[b] - dos >= 0.05 * N && dos < 0.01 * N) compiten++;
+      }
+    }
+    // Variantes mejores que la media: niveles distintos con el 1 % de los organismos o más, medio punto por encima.
+    const mejores = [...clases.values()].filter((c) => c.n >= 0.01 * N && c.suma >= total / N + 0.5).length;
+    return { letras: Array.from(unas, (x) => Number((x / N).toFixed(4))), enJuego, compiten, mejores };
+  };
 
   const medir = () => {
     const N = mundo.N;
@@ -194,6 +247,7 @@ function simular(tarea) {
       dia: Math.round(mundo.t / p.ciclosPorDia), N, ...s, codF: N ? codigos.F / N : null, codR: N ? codigos.R / N : null, distancia: N > 1 ? d / 300 : null,
       nacimientos: mundo.cont.nacimientos, sexuales: mundo.cont.nacimientosSexuales ?? 0,
       hambre: mundo.cont.muertesInanicion, azar: mundo.cont.muertesAzar, arranque: mundo.arranque.activo ? 1 : 0,
+      ...(tarea.variantes && N > 0 ? variantes() : {}),
     };
   };
 
@@ -213,6 +267,7 @@ function simular(tarea) {
   return {
     serie: tarea.serie, semilla, anios, muestra, siembra, origen: tarea.origen, giro: siembra === 'contacto-girado' ? tarea.giro : 0,
     parametros: p, viable, info, finArranque: mundo.arranque.activo ? null : mundo.arranque.diaFin, extincion, cruces, muestras,
+    ...(tarea.variantes ? { donantes } : {}),
   };
 }
 
@@ -228,7 +283,7 @@ if (!isMainThread) {
 } else if (process.argv[1] && fileURLToPath(import.meta.url).endsWith('sexo-cromosoma.mjs')) {
   const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
     serie: '', salida: '', semillas: [1, 2, 3, 4, 5, 6], anios: 20, muestra: 20, hilos: 6,
-    siembra: 'azar', estados: '/tmp/eco-cola/exp23-estados', origen: '', guardar: 0, giro: 37,
+    siembra: 'azar', estados: '/tmp/eco-cola/exp23-estados', origen: '', guardar: 0, giro: 37, variantes: 0,
   });
   if (!o.serie || !o.salida) { console.error('Faltan --serie y --salida.'); process.exit(1); }
   const p = crearMundo(parametros, 1).p;
@@ -242,7 +297,7 @@ if (!isMainThread) {
     const w = new Worker(fileURLToPath(import.meta.url));
     const siguiente = () => {
       if (!cola.length) { w.terminate().then(resolver); return; }
-      w.postMessage({ ...o, parametros: p, semilla: cola.shift(), guardar: Boolean(o.guardar) });
+      w.postMessage({ ...o, parametros: p, semilla: cola.shift(), guardar: Boolean(o.guardar), variantes: Boolean(o.variantes) });
     };
     w.on('message', (texto) => { console.log(texto); siguiente(); });
     w.on('error', rechazar);
