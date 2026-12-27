@@ -67,7 +67,7 @@ la misma definición de relevo, con el corte en la mitad de lo sembrado y en cua
 
 ### Las series
 
-Están en [`series.json`](series.json), con las que deciden lo principal delante. Son 33 series y 276 simulaciones. La unidad es la semilla. Las series se
+Están en [`series.json`](series.json), con las que deciden lo principal delante. Son 33 series y 396 simulaciones, todas con 12 semillas. La unidad es la semilla. Las series se
 comparan como muestras independientes, aunque usen los mismos números de semilla.
 
 | serie | qué cambia | semillas | ciclos |
@@ -75,16 +75,16 @@ comparan como muestras independientes, aunque usen los mismos números de semill
 | `base` | nada: la serie principal | 12 | 150 000 |
 | `restos-0` | en la tierra nueva, los muertos no dejan nada; en la vieja, sí | 12 | 80 000 |
 | `suelo-hecho` | la tierra nueva empieza con 1000 de suelo, como la vieja | 12 | 60 000 |
-| `con-X`, X = 0,5; 0,7; 0,9; 1,1; 1,3 | sin mutación; la mitad de los sembrados pide 0,1 y la otra mitad X | 8 cada una | 90 000 |
-| `solos-X`, los mismos X | lo mismo sin los de 0,1: se siembra la mitad, para que haya los mismos X | 8 cada una | 90 000 a 120 000 |
-| `mudos-X`, X = 0,7 y 1,1 | como `con-X`, pero los que piden 0,1 no dejan suelo al morir: solo ocupan el sitio | 8 cada una | 90 000 |
-| `restos-0.5`, `-0.7`, `-0.8`, `-0.95` | la parte que dejan los muertos en la tierra nueva | 8 cada una | 80 000 a 150 000 |
-| `no-sirve` | pedir cuesta igual, pero no deja aprovechar más luz | 8 | 80 000 |
-| `pocos-X`, X = 0,7 y 1,1 | no hay tierra vieja: 12 colonos sueltos que piden X en un tablero entero de roca pelada | 8 cada una | 30 000 |
-| `muchos-X`, los mismos X | lo mismo, con medio tablero sembrado | 8 cada una | 30 000 |
-| `tras-T-X`, T = 2500, 5000, 10 000 y 20 000 con X = 1,1; 5000 y 20 000 con X = 0,7 | los que piden 0,1 viven solos T ciclos en ese tablero, sin tierra vieja, y entonces 12 colonos que piden X ocupan sitios al azar | 8 cada una | 30 000 desde que llegan |
-| `borrada-X`, X = 0,7 y 1,1 | como `solos-X`, y en el ciclo 20 000 o 30 000 se borran los organismos y el suelo de la tierra vieja | 8 cada una | 90 000 y 110 000 |
-| `lava` | el tablero entero se puebla 60 000 ciclos; entonces la lava borra a los organismos y el suelo de la tierra nueva | 8 | 80 000 desde la lava |
+| `con-X`, X = 0,5; 0,7; 0,9; 1,1; 1,3 | sin mutación; la mitad de los sembrados pide 0,1 y la otra mitad X | 12 cada una | 90 000 |
+| `solos-X`, los mismos X | lo mismo sin los de 0,1: se siembra la mitad, para que haya los mismos X | 12 cada una | 90 000 a 120 000 |
+| `mudos-X`, X = 0,7 y 1,1 | como `con-X`, pero los que piden 0,1 no dejan suelo al morir: solo ocupan el sitio | 12 cada una | 90 000 |
+| `restos-0.5`, `-0.7`, `-0.8`, `-0.95` | la parte que dejan los muertos en la tierra nueva | 12 cada una | 80 000 a 150 000 |
+| `no-sirve` | pedir cuesta igual, pero no deja aprovechar más luz | 12 | 80 000 |
+| `pocos-X`, X = 0,7 y 1,1 | no hay tierra vieja: 12 colonos sueltos que piden X en un tablero entero de roca pelada | 12 cada una | 30 000 |
+| `muchos-X`, los mismos X | lo mismo, con medio tablero sembrado | 12 cada una | 30 000 |
+| `tras-T-X`, T = 2500, 5000, 10 000 y 20 000 con X = 1,1; 5000 y 20 000 con X = 0,7 | los que piden 0,1 viven solos T ciclos en ese tablero, sin tierra vieja, y entonces 12 colonos que piden X ocupan sitios al azar | 12 cada una | 30 000 desde que llegan |
+| `borrada-X`, X = 0,7 y 1,1 | como `solos-X`, y en el ciclo 20 000 o 30 000 se borran los organismos y el suelo de la tierra vieja | 12 cada una | 90 000 y 110 000 |
+| `lava` | el tablero entero se puebla 60 000 ciclos; entonces la lava borra a los organismos y el suelo de la tierra nueva | 12 | 80 000 desde la lava |
 
 **La regla apagada no puede ser una serie:** sin ella no hay tierra nueva ni nada que pedir. El control del azar es el gen testigo de `base`, que deriva y viaja
 con el frente igual que lo pedido. Que la regla apagada no cambia nada en los demás experimentos se comprueba aparte.
@@ -159,6 +159,9 @@ En el modelo de Koffel y otros (2018, *Ecology Letters* 21, 1010-1021) hay espec
 - **`tras-20000`: se instalan en casi todas las semillas**, con los dos X. **`tras-2500`: en casi ninguna.** El cambio, entre 5000 y 10 000 ciclos con X = 1,1. Los que piden 0,1 dejan unas 0,09 unidades por
   ciclo; con menos de 500, un colono gasta el suelo antes de que se quede libre un sitio al lado.
 - **`borrada`: siguen avanzando solos**, con los dos X, porque ya tienen suelo hecho.
+
+**Lectura de cuatro pilotos posteriores a esas predicciones** (commit 6d2fc5d; una semilla cada uno): en `pocos-1.1` y `muchos-0.7` no queda nadie; en `tras-20000-1.1` (1678 de suelo por casilla) pasan de 12 a 2321
+casillas; en `tras-5000-1.1` (333 de suelo) no queda ninguno. No he cambiado nada por ellos, salvo subir de 8 a 12 semillas, porque con el Mac descargado la tanda tarda menos de lo que calculé.
 
 Si sale así, la frase correcta no es «entran solos», sino «entran sin los primeros si una población con suelo los empuja desde al lado».
 

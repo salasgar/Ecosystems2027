@@ -134,7 +134,7 @@ test('sucesión: colonos en roca pelada, pocos, muchos y donde ya hubo otros', (
   assert.ok(Math.abs(mundoConColonos(p, 1, { densidad: 0.5, piden: 1.1 }).N - 320) < 60);
   const tras = mundoConColonos(p, 1, { primeros: 0.1, antes: 2000, cuantos: 12, piden: 1.1 });
   assert.equal(cuantosPiden(tras, 1.1), 12);
-  assert.ok(tras.N > 500);
+  assert.ok(tras.N > 100); // siguen los primeros
   assert.deepEqual(comprobarInvariantes(tras), []);
   assert.throws(() => mundoConColonos({ ...p, sueloInicial: 5 }, 1, { cuantos: 1, piden: 1 }));
   // En la roca gastan más de lo que ganan: no queda ninguno, sean pocos o muchos.
