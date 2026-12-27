@@ -105,10 +105,10 @@ const lineas = [
   fila('de poblaciones de semillas distintas', entre),
   '', `Las parejas de semillas no son independientes: el error de la última línea se queda corto.`,
   '', 'cruces entre semillas distintas, según a cuántas letras tengan el gen de la fotosíntesis (el sitio más repetido; añadido después de la tanda)',
-  'distancia | parejas | inviables | peores que los dos',
+  'distancia | parejas de semillas, cruzadas en los dos sentidos | inviables | peores que los dos',
   ...[['mismo sitio', 0, 0], ['de 1 a 16 letras', 1, 16], ['17 o más', 17, L]].map(([nombre, a, b]) => {
     const v = entre.filter((r) => { const [p, q] = [r.a, r.b].map((s) => sitios.find((x) => x.s === s).F.sitio); const d = Math.min((p - q + L) % L, (q - p + L) % L); return d >= a && d <= b; });
-    return v.length ? `${nombre} | ${v.length} | ${(100 * media(v.map((r) => r.inviables))).toFixed(1).replace('.', ',')} % | ${(100 * media(v.map((r) => r.peores))).toFixed(1).replace('.', ',')} %` : `${nombre} | 0`;
+    return v.length ? `${nombre} | ${v.length / 2} | ${(100 * media(v.map((r) => r.inviables))).toFixed(1).replace('.', ',')} % | ${(100 * media(v.map((r) => r.peores))).toFixed(1).replace('.', ',')} %` : `${nombre} | 0`;
   }),
   '', 'serie | letras que comparten los dos genes (de 17; añadido después de la tanda) | organismos en los que comparten alguna | letras, semilla a semilla',
   ...solapes.filter(([, v]) => v.length > 1).map(([serie, v]) => `${serie} | ${conDecimal(v.map((x) => x.letras))} | ${pct(v.map((x) => x.alguna))} | ${v.map((x) => x.letras.toFixed(1).replace('.', ',')).join(' ')}`),

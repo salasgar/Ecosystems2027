@@ -7,10 +7,10 @@ de poblaciones de semillas distintas | 71,7 ± 0,2 % | 23,4 ± 0,5 % | 57,7 ± 0
 Las parejas de semillas no son independientes: el error de la última línea se queda corto.
 
 cruces entre semillas distintas, según a cuántas letras tengan el gen de la fotosíntesis (el sitio más repetido; añadido después de la tanda)
-distancia | parejas | inviables | peores que los dos
-mismo sitio | 6 | 0,0 % | 38,5 %
-de 1 a 16 letras | 96 | 17,4 % | 53,6 %
-17 o más | 138 | 28,7 % | 61,4 %
+distancia | parejas de semillas, cruzadas en los dos sentidos | inviables | peores que los dos
+mismo sitio | 3 | 0,0 % | 38,5 %
+de 1 a 16 letras | 48 | 17,4 % | 53,6 %
+17 o más | 69 | 28,7 % | 61,4 %
 
 serie | letras que comparten los dos genes (de 17; añadido después de la tanda) | organismos en los que comparten alguna | letras, semilla a semilla
 origen-no | 1,56 ± 0,86 | 18,8 ± 10,1 % | 0,0 0,0 0,0 6,0 0,0 0,0 0,0 10,0 0,0 0,0 0,0 0,0 0,0 9,0 0,0 0,0

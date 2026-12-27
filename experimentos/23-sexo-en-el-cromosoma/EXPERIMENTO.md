@@ -256,7 +256,8 @@ Los demás años, con la parte del sexo menos la de la nula (el criterio mira so
 
 - **Con coste 50 y el ambiente que cambia, a los 2 años iba perdiendo** (2,9 errores típicos; 14 semillas de 16 por debajo de 0,5): con el mismo criterio
   en ese año, se habría perdido. A los 4 ya no se ve. Que no se distinga a los 4 años no es que aguante.
-- A los 8 años, con el ambiente que cambia, en algunas semillas ya no queda ninguna de las dos marcas (faltan 4 con `dispuesta` y coste 0).
+- A los 8 años, con el ambiente que cambia, en algunas semillas ya no queda ninguna de las dos marcas: esa columna sale
+  de 11 a 14 semillas, según la fila.
 
 ### 2. ¿Depende del ambiente?
 
@@ -281,7 +282,7 @@ Suma de los niveles medios de fotosíntesis y reproducción, con el ambiente que
 - **Mezclar sirve, y tener pareja estorba casi lo mismo.** Que la mitad de las crías lleve entero el cromosoma de un vecino tomado al azar
   baja los niveles 1,5 puntos; recombinar los devuelve casi enteros. Sumadas las dos cosas, con este ambiente casi se compensan. (Las tres diferencias no
   son tres pruebas: la tercera es la suma de las otras dos.)
-- **Por qué estorba la pareja es un razonamiento, no una medida**: nadie ha mirado si a ese vecino le va bien, y la selección iría a la mitad de velocidad. Es
+- **Por qué estorba la pareja es un razonamiento, no una medida**: nadie ha mirado si a ese vecino le va bien, y la selección iría a la mitad de velocidad. Sería
   consecuencia de elegir la pareja al azar, no del sexo en general.
 - **No se puede decir que el sexo tampoco frene.** El intervalo del 95 % (−0,48 a +0,17) admite un freno pequeño, y no se había fijado una cifra para «igual».
 - **En el ambiente estable, el sexo baja los niveles**: −0,74 ± 0,09 en los 10 años siguientes a encenderlo en una población ya
@@ -309,7 +310,8 @@ Suma de los niveles medios de fotosíntesis y reproducción, con el ambiente que
 
 - **Dos poblaciones de origen distinto se cruzan mal**, aunque sepan hacer lo mismo: a cada una los genes le salieron en otro sitio. Entre
   semillas distintas, casi una cría de cada cuatro es inviable. (Las parejas de semillas no son independientes: ese error se queda corto.) *Visto después:* depende
-  de dónde esté el gen de la fotosíntesis. En el mismo sitio (6 parejas), 0 % de inviables; a 1-16 letras (96), 17 %; a 17 o más (138), 29 %.
+  de dónde esté el gen de la fotosíntesis. En el mismo sitio (3 parejas de semillas, cruzadas en los
+  dos sentidos), 0 % de inviables; a 1-16 letras (48 parejas), 17 %; a 17 o más (69), 29 %.
 - **No prueba que dos poblaciones se separen.** Las de semillas distintas empezaron con organismos al azar distintos y nunca se cruzaron. Si dos poblaciones
   que vienen de una misma llegan a tener los genes en otros sitios, no se ha probado.
 - **Basta girar una letra**: un 15 % de inviables y más de la mitad peores.
@@ -331,7 +333,7 @@ Suma de los niveles medios de fotosíntesis y reproducción, con el ambiente que
 | restando la serie sin sexo (posterior) | 0,42 | 0,41 | 0,33 | 0,36 (0,25 a 0,48) |
 | solo las 10 semillas limpias (posterior) | 0,40 | 0,35 | 0,30 | 0,33 (0,21 a 0,48) |
 
-- **Queda una duda**: el sexo también rompe las marcas, y más con los cromosomas girados. Entre los organismos que conservan alguna, el cociente es 0,69 con todas las semillas y 0,66
+- **Queda una duda**: el sexo también rompe las marcas, y más con los cromosomas girados. Entre los organismos que conservan alguna (cuenta posterior), el cociente es 0,69 con todas las semillas y 0,66
   (0,44 a 0,90) con las limpias. El flujo baja bastante, sin cortarse: **no son dos especies**.
 
 ### Las predicciones
@@ -388,7 +390,7 @@ que quien cría. Es una medida **añadida después de la tanda** y está en la c
 - **El cambio de ambiente es suave**: cada año, una letra de cada gen deja de servir y sirve otra; las demás siguen igual. Según el resumen de Misevic y otros (2010),
   el sexo gana cuando el cambio es rápido y da la vuelta a lo que era bueno.
 - **El cambio es igual en todo el tablero.** En el modelo de Szöllősi y otros (2006), el sexo se mantiene con muchas poblaciones y migración débil.
-- **La pareja se elige sin mirar cómo le va.** Es una decisión del diseño y explica el freno. Con otra regla, el resultado puede cambiar.
+- **La pareja se elige sin mirar cómo le va.** Es una decisión del diseño y puede explicar el freno (sin medir). Con otra regla, el resultado puede cambiar.
 - **Quien no llega a pagar el coste vuelve a probar al ciclo siguiente**, y un gen de nivel intermedio puede criar gratis sin sexo.
 - **El contacto mide marcas, no eficacia.** La marca se da por presente con 10 letras de 17, y eso da falsos positivos. Además, el sexo rompe las marcas: a los 8 años no lleva ninguna el 43 % (sin girar) o el 56 % (girados); sin sexo, el 3 %.
 - `sexo = gen` y `umbralCromosoma` no conviene encenderlos juntos: sus dos secuencias se estorban. La app no lo avisa.
