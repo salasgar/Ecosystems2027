@@ -8,6 +8,9 @@
 //   girada    lo mismo, con el cromosoma del segundo girado de 0 a 74 letras: los mismos genes en otros sitios
 //   entre     cada uno de una población distinta (de otra semilla: otra historia)
 //
+// Además (añadido después de la tanda), en las poblaciones finales de `--origen` y de `--otras`: cuántas de sus 17
+// letras comparten los genes de la fotosíntesis y la reproducción.
+//
 // Escribe laboratorio.txt y laboratorio.json.
 
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -20,18 +23,22 @@ import { recombinar } from '../js/motor/sexo.js';
 import { leerArgumentos } from './argumentos.mjs';
 
 const { opciones: o } = leerArgumentos(process.argv.slice(2), {
-  estados: '/tmp/eco-cola/exp23-estados', origen: 'origen-no', cruces: 2000,
+  estados: '/tmp/eco-cola/exp23-estados', origen: 'origen-no', otras: 'origen-siempre', cruces: 2000,
   salida: fileURLToPath(new URL('../experimentos/23-sexo-en-el-cromosoma/resultados', import.meta.url)),
 });
 const est = crearAzar(23);
 const alAzar = (n) => Math.floor((entero32(est) / 4294967296) * n);
-const poblaciones = [];
-for (let s = 1; s <= 99; s++) {
-  const ruta = join(o.estados, `${o.origen}-${s}.eco`);
-  if (!existsSync(ruta)) continue;
-  const b = readFileSync(ruta);
-  poblaciones.push({ s, mundo: mundoDeEstado(desempaquetar(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))) });
-}
+const leer = (serie) => {
+  const v = [];
+  for (let s = 1; s <= 99; s++) {
+    const ruta = join(o.estados, `${serie}-${s}.eco`);
+    if (!existsSync(ruta)) continue;
+    const b = readFileSync(ruta);
+    v.push({ s, mundo: mundoDeEstado(desempaquetar(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))) });
+  }
+  return v;
+};
+const poblaciones = leer(o.origen);
 const L = poblaciones[0].mundo.p.longitudCromosoma;
 const { fotosintesis, reproduccion } = poblaciones[0].mundo.tablaCodigo;
 const viable = nivelViable(poblaciones[0].mundo.p, poblaciones[0].mundo.p.capacidadInicialMax);
@@ -75,6 +82,21 @@ const sitios = poblaciones.map(({ s, mundo }) => {
   const moda = (sec) => { const c = new Map(); for (let i = 0; i < mundo.N; i++) { const p = posicionDe(mundo.cromosoma, i * L, L, sec); c.set(p, (c.get(p) ?? 0) + 1); } const [p, n] = [...c].sort((x, y) => y[1] - x[1])[0]; return { sitio: p, parte: n / mundo.N }; };
   return { s, F: moda(fotosintesis), R: moda(reproduccion) };
 });
+/** Letras que comparten los dos genes: media de los organismos que tienen los dos y fracción que comparte alguna. */
+const solape = ({ s, mundo }) => {
+  let n = 0, letras = 0, alguna = 0;
+  for (let i = 0; i < mundo.N; i++) {
+    const [a, b] = [fotosintesis, reproduccion].map((sec) => posicionDe(mundo.cromosoma, i * L, L, sec));
+    if (a < 0 || b < 0) continue;
+    const d = Math.min((a - b + L) % L, (b - a + L) % L);
+    n++;
+    letras += Math.max(0, 17 - d);
+    if (d < 17) alguna++;
+  }
+  return { s, letras: letras / n, alguna: alguna / n };
+};
+const solapes = [o.origen, o.otras].map((serie) => [serie, leer(serie).map(solape)]);
+const conDecimal = (v) => `${media(v).toFixed(2).replace('.', ',')} ± ${error(v).toFixed(2).replace('.', ',')}`;
 const lineas = [
   `# Cruces de laboratorio con las poblaciones finales de ${o.origen} (${poblaciones.length} semillas), antes de mutar. Media de las semillas (o de las parejas de semillas) ± error típico.`,
   'progenitores | distancia genética | inviables | peores que los dos | mejores que los dos',
@@ -82,11 +104,13 @@ const lineas = [
   fila('de la misma, el segundo girado de 17 a 58 letras', girada.slice(17, 59).flat()),
   fila('de poblaciones de semillas distintas', entre),
   '', `Las parejas de semillas no son independientes: el error de la última línea se queda corto.`,
+  '', 'serie | letras que comparten los dos genes (de 17; añadido después de la tanda) | organismos en los que comparten alguna | letras, semilla a semilla',
+  ...solapes.filter(([, v]) => v.length > 1).map(([serie, v]) => `${serie} | ${conDecimal(v.map((x) => x.letras))} | ${pct(v.map((x) => x.alguna))} | ${v.map((x) => x.letras.toFixed(1).replace('.', ',')).join(' ')}`),
   '', 'giro (letras) | inviables | peores que los dos', ...girada.map((rs, g) => `${g} | ${pct(rs.map((r) => r.inviables))} | ${pct(rs.map((r) => r.peores))}`),
   '', 'semilla | sitio de la fotosíntesis (parte de la población) | sitio de la reproducción',
   ...sitios.map((q) => `${q.s} | ${q.F.sitio} (${q.F.parte.toFixed(2)}) | ${q.R.sitio} (${q.R.parte.toFixed(2)})`),
 ];
 mkdirSync(o.salida, { recursive: true });
 writeFileSync(join(o.salida, 'laboratorio.txt'), `${lineas.join('\n')}\n`);
-writeFileSync(join(o.salida, 'laboratorio.json'), `${JSON.stringify({ giros: girada.map((rs) => ({ inviables: media(rs.map((r) => r.inviables)), peores: media(rs.map((r) => r.peores)), mejores: media(rs.map((r) => r.mejores)) })), entre, sitios })}\n`);
-console.log(lineas.slice(0, 7).join('\n'));
+writeFileSync(join(o.salida, 'laboratorio.json'), `${JSON.stringify({ giros: girada.map((rs) => ({ inviables: media(rs.map((r) => r.inviables)), peores: media(rs.map((r) => r.peores)), mejores: media(rs.map((r) => r.mejores)) })), entre, sitios, solapes: Object.fromEntries(solapes) })}\n`);
+console.log(lineas.slice(0, 11).join('\n'));

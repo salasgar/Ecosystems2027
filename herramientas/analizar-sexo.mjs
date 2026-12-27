@@ -101,6 +101,19 @@ for (const amb of ['cambia', 'rapido']) for (const cual of ['dispuesta-0', 'cual
   di(`${principal ? 'PRINCIPAL ' : ''}${amb} ${cual}: ${dif(c)}${c.signo ? ' · DEPENDE' : ''}`);
 }
 
+// Con la mezcla y sin ella: si recombinar no sirviera, saldría lo mismo (ficha, «Qué se vería si…»).
+for (const amb of ['estable', 'cambia']) if (series.has(`comp-${amb}-entero-0`)) {
+  const x = (cual) => de(`comp-${amb}-${cual}`, (d) => parte(d, 4));
+  di(`${amb}: dispuesta-0 menos entero-0 (con mezcla menos sin mezcla): ${dif(comparar(x('dispuesta-0'), x('entero-0')))}`);
+}
+di('\nIntervalos del 95 % (t de Student, 15 grados de libertad) de la parte del sexo a los 4 años menos la nula:');
+for (const [s, c] of Object.entries(json.competencia)) if (!s.endsWith('nulo')) di(`${s}: ${f(c.media - 2.131 * c.error)} a ${f(c.media + 2.131 * c.error)}${c.n < 16 ? ` (${c.n} semillas: las demás se extinguieron; intervalo aproximado)` : ''}`);
+di('Nivel del gen del sexo (de 0 a 14), al empezar y a los 1, 2, 4 y 8 años (el gen se estropea solo):');
+for (const s of ['comp-estable-nulo', 'comp-estable-dispuesta-0', 'comp-cambia-nulo', 'comp-cambia-dispuesta-0']) if (series.has(s)) {
+  const crias = (a, b) => media(de(s, (d) => { const x = enDia(d, a * 356), y = enDia(d, b * 356); return (y.sexuales - x.sexuales) / (y.nacimientos - x.nacimientos); }));
+  di(`${s}: ${[0, 1, 2, 4, 8].map((a) => f(media(de(s, (d) => enDia(d, a * 356).sexo)))).join(' · ')} | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: ${[[0, 1], [1, 2], [2, 4], [4, 8]].map(([a, b]) => f(crias(a, b))).join(' · ')}`);
+}
+
 // --- Desde cero.
 di('\n## El gen del sexo desde cero (años 10 a 20): nivel del sexo menos nivel de la capacidad sin efecto');
 for (const s of ['cero-cualquiera', 'cero-dispuesta']) if (series.has(s)) {

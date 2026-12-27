@@ -41,7 +41,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
-**7. Reproducción sexual.** Nada: el motor no tiene sexos ni genes con alelos.
+**7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, no se distingue del azar gratis o con un coste de 50, y se pierde con más (hallazgos 23.1-23.5, sin revisar por Juan Luis). Mezclar sirve, pero tener pareja estorba casi lo mismo. Sigue sin haber dos sexos, elección de pareja ni alelos.
 
 - Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
@@ -390,6 +390,8 @@ Notas de Claude:
 
 #### f) Reproducción sexual con recombinación
 
+*Hecha: [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md), sin revisar por Juan Luis.*
+
 > Otra cosa que podemos añadir en el experimento 8 es la reproducción sexual con recombinación de los
 > cromosomas.
 
@@ -405,8 +407,20 @@ Notas de Claude:
   reglas (la A de [FILOSOFIA.md](../FILOSOFIA.md#a-la-aparición-de-las-especies)).
 - **Junto con los [parásitos](#parásitos-con-un-hospedador-modelo)** permitiría probar si el sexo
   compensa porque cambia los genomas más deprisa de lo que ellos se adaptan (característica 7).
-- **Es la que más trabajo pide:** el motor no tiene crías de dos progenitores. Por decidir: con quién
+- **Es la que más trabajo pedía** (ya está): el motor no tenía crías de dos progenitores. Por decidir: con quién
   se cruza cada uno, cuánto pone cada progenitor y si reproducirse con sexo o sin él es un gen.
+
+Ideas que salen del experimento 23 (Claude, sin revisar por Juan Luis):
+
+- **Que la pareja no sea cualquiera.** En el 23, la pareja se elige sin mirar cómo le va, y eso quita casi todo lo que da
+  mezclar. Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
+  a la [atracción sexual](#atracción-sexual).
+- **¿Saca el sexo de los callejones?** Sin sexo, 3 semillas de 16 se quedaron con dos genes solapados y uno a medias; con sexo,
+  ninguna. Son pocas para saberlo: habría que partir de genes ya solapados, como en el experimento 18.
+- **Cambios de ambiente por zonas y a destiempo**, en vez de igual en todo el tablero: así habría en otra parte genes que
+  recuperar (Szöllősi y otros, 2006).
+- **Rechazar a la pareja muy distinta.** Dos poblaciones con los genes en otros sitios siguen intercambiando la mitad: ¿se
+  selecciona no cruzarse con la otra, y se cierra la barrera? (Es la A de FILOSOFIA.)
 
 **En qué orden** (propuesta de Claude): primero la d, que es un cambio pequeño y pone a prueba los
 callejones; después la e; luego la b, y la c, que es la b con una regla más. La f y los parásitos, al

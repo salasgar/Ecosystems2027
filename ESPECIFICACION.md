@@ -448,7 +448,12 @@ Dos opciones del cromosoma circular, apagadas por defecto. El porqué está en l
   cría en ese ciclo; se mira antes de preguntar a la pareja si quiere. Con el sexo encendido hay dos contadores más: `nacimientosSexuales` y `gastoSexo`.
 - **`aniosAmbiente` y `letrasAmbiente`.** Cada tantos años cambian esas letras de la secuencia de nivel de cada
   capacidad útil encendida (ni la capacidad sin efecto, ni la del sexo, ni la movilidad), y se releen todos los
-  cromosomas. El sorteo depende de la semilla y del número del cambio, y no gasta azar de la simulación.
+  cromosomas. El sorteo depende de la semilla y del número del cambio, y no gasta azar de la simulación. Si la
+  capacidad de almacenar también sale del cromosoma y baja con el cambio, la energía que ya no cabe se pierde y va a
+  la partida `recorteCria`.
+- **Con otras opciones.** El nivel del sexo sigue la regla de `copiasGen`, sin pasar de 14. Su secuencia no esquiva las de
+  los cinco genes opcionales (almacén, umbral, reserva, distancia y longevidad) y se estorba con la del umbral: mejor no
+  encender a la vez `sexo = gen` y `umbralCromosoma`.
 
 ## Contabilidad de energía
 

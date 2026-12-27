@@ -374,6 +374,10 @@ ecosistema. Sin revisar por Juan Luis.
 - **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+- **En el experimento 23, ¿ganaría el sexo si la pareja no fuera cualquiera?** Mezclar sube los niveles y heredar de un vecino al
+  azar los baja casi lo mismo (23.4). Falta probar que la pareja tenga que haber reunido energía o que se pueda elegir.
+- **En el experimento 23, ¿ayuda el sexo a salir de los callejones?** Sin sexo se quedaron atascadas 3 semillas de 16; con sexo, ninguna.
+  Son pocas para saberlo.
 
 ## Experimento 22: crías baratas o caras según la latitud
 
@@ -414,3 +418,23 @@ Autómata propio, sin azar: tres estados y cuatro reglas. Las partes valen solo 
 - **20.5. La característica 11 sale a medias.** Hay caos en 11 de las 12 reglas elegidas al azar; naves u osciladores de
   presas y depredadores que salgan solos se han visto en 2, y hacían falta 3. El censo solo ve figuras sueltas, y en las
   otras 10 casi todo el tablero suele ser un solo trozo: «no se han visto», no «no salen».
+
+## Experimento 23: sexo en el cromosoma
+
+Ficha: [23-sexo-en-el-cromosoma/EXPERIMENTO.md](23-sexo-en-el-cromosoma/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras con dos genes útiles; 16 semillas por serie. «±» es un error típico. Todo vale para una tabla del
+código, un tablero de 64 × 32 y una mutación de 0,002.
+
+- **23.1. Si la pareja puede ser cualquier vecino, el gen del sexo desaparece aunque el sexo sea gratis** (16 semillas de
+  16, con el ambiente estable y con uno que cambia). Entrega medio cromosoma a quien no hace lo mismo por él. Es un coste ya conocido.
+- **23.2. Si los dos tienen que querer, el gen aguanta gratis o con un coste de 50, y se pierde con 100 y con 200**, en
+  los dos ambientes. «Aguanta» es que a los 4 años no se distingue del azar: no se ha visto que se seleccione en ningún caso, y el
+  gen se estropea solo a la mitad en unos dos años.
+- **23.3. No se ha visto que un ambiente que cambia una letra por gen al año favorezca al sexo** (+0,17 ± 0,10 en la parte del gen; 11
+  semillas de 16). No es concluyente.
+- **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma
+  de los niveles de los dos genes 1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso
+  último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total, el sexo ni acelera ni frena la adaptación (−0,16 ± 0,15).
+- **23.5. Dos poblaciones que evolucionan por separado dejan de cruzarse bien porque los genes les salen en sitios
+  distintos.** Entre semillas distintas, el 23 % de las crías es inviable y el 58 %, peor que sus dos progenitores. En contacto,
+  tener los genes en otros sitios deja el intercambio en más o menos la mitad, sin cortarlo: no son dos especies.

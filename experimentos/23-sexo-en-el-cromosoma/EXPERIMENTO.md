@@ -4,8 +4,9 @@
 aparición de las especies). Es la [variante f del cromosoma circular](../IDEAS.md#f-reproducción-sexual-con-recombinación),
 idea de Juan Luis, sobre el motor del [experimento 8](../08-cromosoma-circular/EXPERIMENTO.md).
 
-**Estado (2026-12-26): diseño, medidas y predicciones escritos antes de la tanda principal.** También antes de
-la tanda, una revisión independiente encontró cinco defectos y se corrigieron: [qué cambió](#cambios-tras-la-revisión-antes-de-la-tanda).
+**Estado (2026-12-27): tanda principal terminada y analizada, sin revisar por Juan Luis.** Falta una medida añadida
+después, [cuántas variantes buenas compiten a la vez](#lo-que-falta-por-medir). El diseño, las medidas y las predicciones se
+escribieron antes de la tanda (commit `d054aec`); los resultados empiezan [aquí](#resultados). También antes de la tanda, una revisión independiente encontró cinco defectos y se corrigieron: [qué cambió](#cambios-tras-la-revisión-antes-de-la-tanda).
 
 **La pregunta.** Si una cría puede llevar parte del cromosoma de otro organismo, ¿sirve de algo? ¿Se
 queda en la población un gen que hace reproducirse con sexo? ¿Depende de que el ambiente cambie y de lo
@@ -188,6 +189,192 @@ correctos y se aceptaron todos.
 
 La predicción 3 se cambió porque hablaba de costes que ya no se prueban, y la 7 es nueva. Las demás son las de antes.
 
+## Resultados
+
+La tanda duró 117 minutos con 6 hilos: 32 series de 16 semillas, 512 simulaciones, todas completas. Se extinguieron
+10, todas con el ambiente que cambia: 8 con el ritmo rápido y 2 con el normal (la semilla 11, una con sexo y otra
+sin mezcla). Informes: [resumen.txt](resultados/resumen.txt) y [laboratorio.txt](resultados/laboratorio.txt).
+
+«±» es siempre un error típico. Las series de competencia, de seguimiento y de contacto de una misma semilla
+salen del mismo mundo guardado, y se comparan por parejas. Las que empiezan desde cero (`origen-*`) son
+independientes aunque tengan la misma semilla, porque el azar se separa enseguida; el análisis las trata así
+desde después de la tanda. Ningún criterio dependía de ellas.
+
+### 1. ¿Se selecciona el sexo, y hasta qué coste?
+
+Parte del gen del sexo a los 4 años menos la de la serie nula (16 semillas), con el veredicto del criterio:
+
+| Pareja | Coste | Ambiente estable | | Ambiente que cambia | |
+|---|---|---|---|---|---|
+| cualquiera | 0 | −0,44 ± 0,03 | se pierde | −0,32 ± 0,06 | se pierde |
+| dispuesta | 0 | −0,05 ± 0,05 | no se distingue | +0,12 ± 0,11 | no se distingue |
+| dispuesta | 50 | −0,09 ± 0,07 | no se distingue | +0,05 ± 0,09 | no se distingue |
+| dispuesta | 100 | −0,17 ± 0,05 | se pierde | −0,12 ± 0,06 | se pierde |
+| dispuesta | 200 | −0,41 ± 0,03 | se pierde | −0,31 ± 0,06 | se pierde |
+| dispuesta, sin mezcla | 0 | −0,05 ± 0,04 | no se distingue | +0,17 ± 0,10 | no se distingue |
+
+![Competencia](imagenes/competencia.svg)
+
+*Punto: media de 16 semillas. Raya: intervalo del 95 %.*
+
+- **Con cualquier vecino de pareja, el gen desaparece aunque sea gratis**: a los 4 años no queda casi nadie con él
+  en ninguna de las 16 semillas, en los dos ambientes.
+- **Con pareja dispuesta, el coste que aguanta es 50**, el mayor probado con el que no se pierde.
+- Con el ambiente rápido, un cambio cada medio año, sale lo mismo: gratis no se distingue (−0,09 ± 0,14; 15 semillas, porque una se extinguió
+  antes) y con coste 100 se pierde (−0,22 ± 0,08).
+- **«No se distingue» no es «da igual».** Con coste 0, el intervalo del 95 % va de −0,16 a +0,06 en el ambiente
+  estable y de −0,12 a +0,35 en el que cambia: ahí caben una ventaja y una desventaja apreciables.
+- **La serie nula tampoco se queda en 0,5**: a los 4 años está en 0,44 ± 0,03 (estable) y 0,32 ± 0,06 (cambia).
+  La marca viaja con el resto del cromosoma y el reparto inicial es el mismo en todas las series de una semilla; por eso se
+  resta. Ninguna semilla de la nula estable acaba por debajo de 0,1 ni por encima de 0,9; en la que cambia, 2 por debajo.
+- **El gen se estropea solo muy deprisa.** Su nivel medio, también en la nula, pasa de 7 a 5 en un año, a 3,5 en dos y a 2
+  en cuatro. Con `dispuesta` y coste 0, las crías sexuales son el 24 % el primer año y el 7 % en los años 3 y 4. La prueba de
+  verdad dura uno o dos años, no cuatro.
+- **Desde cero no aparece** en 20 años: su nivel medio en los años 10 a 20 es 0,003 (`cualquiera`) y 0,03 ± 0,03 (`dispuesta`), sobre
+  14; el de la capacidad sin efecto, 0,014 y 0,007.
+
+### 2. ¿Depende del ambiente?
+
+**No se ha visto.** El contraste principal (`dispuesta-0`, ambiente que cambia menos estable) da +0,17 ± 0,10, con 11
+semillas positivas de 16: no llega a los 2 errores típicos ni a las 12 semillas. Ninguno de los exploratorios pasa los 3.
+El criterio de FILOSOFIA, que el sexo se mantenga en unos ambientes y en otros no, **no se cumple**: con ningún
+coste se selecciona en uno y se pierde en el otro. Es un resultado poco concluyente, no una prueba de que el ambiente no importe.
+
+### 3. ¿Acelera la adaptación?
+
+Suma de los niveles medios de fotosíntesis y reproducción, con el ambiente que cambia, años 5 a 20 (16 semillas):
+
+| | Media | Diferencia | Semillas | Criterio |
+|---|---|---|---|---|
+| sin sexo | 13,6 ± 0,4 | | | |
+| siempre con sexo | 13,4 ± 0,4 | −0,16 ± 0,15 frente a sin sexo | 6 a favor, 10 en contra | **no acelera** |
+| con pareja, sin mezcla | 12,1 ± 0,4 | −1,50 ± 0,26 frente a sin sexo | 0 a favor, 16 en contra | |
+| | | **+1,34 ± 0,21, mezclar frente a no mezclar** | 16 a favor, 0 en contra | la mezcla ayuda |
+
+![Niveles](imagenes/niveles.svg)
+
+- **Mezclar sirve, y tener pareja estorba casi lo mismo.** Heredar medio cromosoma de un vecino al que nadie ha seleccionado
+  baja los niveles 1,5 puntos; recombinar los devuelve casi enteros. Sumadas las dos cosas, el sexo no se nota.
+  Es lo que se esperaba de la cuenta de arriba, con la selección a la mitad de velocidad, aunque esa velocidad no se ha medido.
+- **En el ambiente estable, el sexo baja los niveles**: −0,74 ± 0,09 en los 10 años siguientes a encenderlo en una población ya
+  adaptada (16 semillas de 16). Con el ambiente rápido, −0,33 ± 0,11 (13 de 16 negativas). Estas dos son de apoyo.
+- **Los días que tarda en recuperarse de un cambio son los mismos**: 261 con sexo y 261 sin él.
+- **Desde cero**, el arranque acaba igual de pronto (mediana, día 94 en los dos casos) y la suma de los años 30 a 40 no se distingue
+  (22,3 ± 0,1 con sexo, 21,3 ± 0,7 sin él). Con sexo se llega antes a una suma de 20 (año 14,8 ± 1,3 frente a
+  21,1 ± 2,5; diferencia de 2,2 errores típicos), pero no a una de 10 ni de 15: es una de varias comparaciones, no un resultado.
+  Frente a la cría sin mezcla, la suma final es 2,1 ± 0,6 mayor.
+- **En la competencia no se ve esa ventaja de mezclar**: la parte del sexo con mezcla menos sin mezcla es −0,01 ± 0,04
+  (estable) y −0,05 ± 0,05 (cambia). Una explicación posible, sin comprobar, es que el gen se estropea antes de que mezclar
+  dé fruto.
+
+### 4. Crías inviables y especies
+
+| Progenitores | Inviables | Peores que los dos | Mejores que los dos |
+|---|---|---|---|
+| de la misma población (laboratorio) | 0,0 % | 3,7 ± 0,3 % | 3,9 ± 0,3 % |
+| de la misma, uno girado de 17 a 58 letras (laboratorio) | 29,2 ± 0,1 % | 65,3 ± 0,4 % | 1,5 ± 0,1 % |
+| de poblaciones de semillas distintas (laboratorio) | 23,4 ± 0,5 % | 57,7 ± 0,7 % | 2,0 ± 0,1 % |
+| en contacto y sin girar, genes en los mismos sitios | 0,01 % | 3,1 ± 0,2 % | 3,1 ± 0,2 % |
+| en contacto y girados, la fotosíntesis en otro sitio | 14,5 ± 2,0 % | 37 ± 3 % | 4,0 ± 0,5 % |
+
+![Cruces con el cromosoma girado](imagenes/giros.svg)
+
+- **Dos poblaciones que han evolucionado por separado ya no se cruzan bien**, aunque sepan hacer lo mismo: los
+  genes les han salido en sitios distintos. Entre semillas distintas, casi una cría de cada cuatro es inviable. (Las parejas de semillas no son independientes:
+  ese error se queda corto.)
+- **Basta girar una letra**: un 15 % de inviables y más de la mitad peores.
+- **En el contacto, el flujo se queda en la mitad.** A los 8 años llevan la marca de la otra población el 10,4 ± 2,1 % de los organismos
+  con los cromosomas girados y el 21,7 ± 1,3 % sin girar (14 semillas de 16 en el mismo sentido); sin sexo, el 2,6 ± 1,5 %.
+
+![Contacto](imagenes/contacto.svg)
+
+- **El criterio de barrera se cumple por muy poco**: el cociente es 0,48 y el límite era 0,5. Su intervalo del 95 % va de 0,31 a 0,70 (calculado
+  después), así que no se puede decir que baje de la mitad. Y depende de cómo se cuente: el sexo también rompe las marcas, y entre los
+  organismos que conservan alguna el cociente es 0,69 (también posterior). Lo que se sostiene es que **el flujo baja, sin cortarse**.
+  No son dos especies.
+
+### Las predicciones
+
+| | Predicción | Qué ha salido |
+|---|---|---|
+| 1 | Con `cualquiera`, el gen se pierde en los dos ambientes | Sí |
+| 2 | Con `dispuesta` gratis: se selecciona en el que cambia, no se distingue en el estable | La mitad: no se distingue en ninguno |
+| 3 | Coste 50, como 0; 200, se pierde; 100, aguanta solo en el que cambia | Falla el 100: se pierde en los dos |
+| 4 | Desde cero no aparece | Sí, en 20 años |
+| 5 | No adelanta el arranque; luego los niveles suben antes, y más con el ambiente que cambia; al final, iguales | El arranque y el final, sí. Lo del ambiente que cambia, no |
+| 6 | Mismos sitios: casi ninguna inviable. Otros sitios: una cuarta parte inviables y más de la mitad peores. Hay barrera | Sí en los mismos sitios y en el laboratorio. En el contacto, 14,5 % y 37 %. La barrera, por muy poco |
+| 7 | Sin mezcla, el sexo pierde o no se distingue; los niveles, más altos con mezcla | Sí |
+
+### Visto después: los que se atascan
+
+*Análisis hecho después de ver los datos, para orientar otro experimento.*
+
+Sin sexo, 3 de las 16 semillas (4, 8 y 14) llegan al año 40 con una reproducción de 6 a 8, cuando las demás están en 13,6. Son justo las
+tres cuyos genes de fotosíntesis y reproducción comparten letras: 6, 10 y 9 de las 17. Es un callejón como los del
+[experimento 18](../18-callejones/EXPERIMENTO.md). Con sexo no queda atascada ninguna de 16 (una lo estaba en el año 20 y salió), y los genes comparten 3 letras como mucho; con pareja y
+sin mezcla se atascan 3 de 16. Encaja con lo que Misevic y otros (2006) cuentan de los organismos digitales con sexo, que
+tienen menos solape. Pero 0 de 16 frente a 3 de 16 sale también por azar una de cada cuatro o cinco veces: es una pista.
+
+### Lo que falta por medir
+
+Un «no se ve ventaja del sexo» dice poco si las mutaciones buenas llegan de una en una, porque entonces no hay nada que
+juntar (Cooper, 2007). Aquí mezclar sí sirve, pero no se ha contado cuántas compiten a la vez. Lo hace
+`lanza-variantes.sh`, que repite los primeros años de los mismos mundos guardando más cosas: letras buenas en juego, parejas de
+letras buenas que están en organismos distintos y en casi ninguno juntas, días que tarda cada una en imponerse, y si la pareja es peor
+que quien cría. Es una medida **añadida después de la tanda** y está en la cola (`exp23-variantes`, 16 semillas).
+
+## Hallazgos (sin revisar por Juan Luis)
+
+- **23.1. Si la pareja puede ser cualquier vecino, el gen del sexo desaparece aunque el sexo sea gratis** (16 semillas de 16, en los dos ambientes).
+  Entrega medio cromosoma a quien no hace lo mismo por él. Es un coste ya conocido.
+- **23.2. Si los dos tienen que querer, el gen aguanta gratis o con un coste de 50, y se pierde con 100 y con 200**, en los dos ambientes. «Aguanta» es que
+  a los 4 años no se distingue del azar: no se ha visto que se seleccione en ningún caso.
+- **23.3. No se ha visto que un ambiente que cambia una letra por gen al año favorezca al sexo** (+0,17 ± 0,10; 11 de 16). No es concluyente.
+- **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma de niveles 1,34 ± 0,21 (16 de 16)
+  frente a heredar entero el cromosoma de uno de los dos, y eso último la baja 1,50 ± 0,26 frente a criar solo. En total, el sexo no se nota.
+- **23.5. Dos poblaciones que evolucionan por separado dejan de cruzarse bien porque los genes les salen en sitios distintos**: el 23 % de las crías
+  entre semillas distintas es inviable, y el 58 %, peor que sus dos progenitores. En contacto, eso deja el intercambio en más o menos la mitad, sin cortarlo.
+
+## Notas y límites
+
+- **Una sola tabla del código, un tamaño de tablero (64 × 32), una mutación (0,002) y dos genes útiles.** Con más genes, mezclar podría valer más.
+- **Todas las competencias empiezan a medias.** No separan invadir (empezar siendo raro) de mantenerse (empezar siendo mayoría), que en Misevic y otros (2010) dan
+  resultados distintos.
+- **El cambio de ambiente es suave**: cada año, una letra de cada gen deja de servir y sirve otra; las demás siguen igual. Según el resumen de Misevic y otros (2010),
+  el sexo gana cuando el cambio es rápido y da la vuelta a lo que era bueno.
+- **El cambio es igual en todo el tablero.** En el modelo de Szöllősi y otros (2006), el sexo se mantiene con muchas poblaciones y migración débil.
+- **La pareja se elige sin mirar cómo le va.** Es una decisión del diseño y explica el freno. Con otra regla, el resultado puede cambiar.
+- **Quien no llega a pagar el coste vuelve a probar al ciclo siguiente**, y un gen de nivel intermedio puede criar gratis sin sexo.
+- **El contacto mide marcas, no eficacia**, y el sexo rompe las marcas: a los 8 años no lleva ninguna el 43 % (sin girar) o el 56 % (girados); sin sexo, el 3 %.
+- `sexo = gen` y `umbralCromosoma` no conviene encenderlos juntos: sus dos secuencias se estorban.
+
+**Lo publicado.** El coste escondido del gen que se entrega a otros es conocido (Redfield y otros, 1997, leído solo el resumen). Que juntar mutaciones buenas acelere la
+adaptación lo midió Cooper (2007) en bacterias con el ambiente constante; aquí la mezcla ayuda frente a su control, y el efecto total es nulo.
+
+## Lo que queda para después
+
+- **Que la pareja no sea cualquiera**: que tenga también energía para criar, o elegir entre varias la que más tenga. Es la prueba directa de 23.4, y lleva a la
+  elección de pareja y a la atracción sexual, que no entraron aquí.
+- Empezar con el gen en el 5 % y en el 95 %; mutación más alta; cambios que den la vuelta a lo que era bueno; cambios por zonas a destiempo.
+- Un gen del sexo que no se estropee, para que la competencia dure de verdad cuatro años.
+- Atascos con sexo y sin él, partiendo de genes solapados (con el experimento 18).
+- Rechazar a la pareja que sea genéticamente muy distinta: con genes en otros sitios, ¿se cierra la barrera?
+- Dos sexos que inviertan distinto, y parásitos (con el experimento 24).
+
+## Órdenes
+
+```
+bash experimentos/23-sexo-en-el-cromosoma/lanza.sh 6            # la tanda (117 min con 6 hilos)
+node herramientas/analizar-sexo.mjs                             # resumen.txt, resumen.json y series.csv.gz
+node herramientas/cruces-laboratorio.mjs                        # laboratorio.txt y laboratorio.json
+node herramientas/graficas-sexo.mjs                             # imagenes/
+bash experimentos/23-sexo-en-el-cromosoma/lanza-variantes.sh 6  # la medida añadida (unos 16 min, estimado)
+node herramientas/analizar-variantes.mjs                        # variantes.txt y variantes.json
+```
+
+Los datos en bruto quedan en `/tmp/eco-cola/`, que se borra al reiniciar; repetir la tanda da lo mismo, número a número. Se ha comprobado después de juntar `main`
+con 12 configuraciones de la tanda (una semilla, 1 o 2 años): iguales campo a campo.
+
 ## Decisiones tomadas
 
 | Decisión | Quién | Por qué |
@@ -201,3 +388,4 @@ La predicción 3 se cambió porque hablaba de costes que ya no se prueban, y la 
 | Competencia entre mitades de una población ya adaptada | Claude, 2026-12-26, sin revisar por Juan Luis | Desde cero, el gen casi no aparece: no se podría saber si se selecciona |
 | `mezclaSexo` = `entero`, como control | Claude, 2026-12-26, tras la revisión, sin revisar por Juan Luis | Separa la recombinación del freno a la selección |
 | Costes 0, 50, 100 y 200; un solo contraste principal; criterio frente a la nula por diferencia de medias | Claude, 2026-12-26, tras la revisión, sin revisar por Juan Luis | Ver la tabla de cambios |
+| Contar las variantes que compiten a la vez y comparar las series `origen` como independientes | Claude, 2026-12-27, después de la tanda, sin revisar por Juan Luis | La bibliografía y la auditoría del motor |

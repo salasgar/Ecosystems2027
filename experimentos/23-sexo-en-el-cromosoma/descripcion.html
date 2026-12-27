@@ -1,0 +1,40 @@
+<!-- Descripción del experimento 23 (sexo en el cromosoma), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-sexo.mjs -->
+<h3>23 · Sexo en el cromosoma</h3>
+<p class="pregunta">Si una cría puede mezclar el cromosoma de dos organismos, ¿sirve de algo? ¿Se queda en la población el gen que lo hace?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo es el del cromosoma circular</strong>, con dos genes útiles: la fotosíntesis y la reproducción.</li>
+    <li><strong>Al criar, se busca pareja entre los vecinos.</strong> La cría lleva un trozo del cromosoma de la pareja y el resto del progenitor. No hay sexos, y la pareja no pone energía.</li>
+    <li><strong>Si la pareja puede ser cualquiera, el gen del sexo desaparece</strong>, aunque el sexo sea gratis: entrega medio cromosoma a quien no hace lo mismo por él.</li>
+    <li><strong>Si los dos tienen que querer, aguanta cuando es gratis o barato</strong> y se pierde cuando es caro. No se ha visto que se seleccione, ni siquiera cuando el ambiente cambia cada año.</li>
+    <li><strong>Mezclar sirve, pero tener pareja estorba casi lo mismo</strong>, porque se hereda la mitad de un vecino elegido al azar.</li>
+    <li><strong>Dos poblaciones que han evolucionado por separado se cruzan mal:</strong> saben hacer lo mismo, pero tienen los genes en sitios distintos.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>La app abre el mundo con «Reproducción sexual» en «siempre». Ponla en «no» y reinicia para comparar cómo suben la fotosíntesis y la reproducción. En «gen», el sexo es un gen más, que tiene que aparecer por azar: en 20 años casi nunca pasa. Con «Ambiente: años entre un cambio y el siguiente» en 1, cada año deja de servir una letra de cada gen, y los niveles caen y se recuperan.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Dieciséis semillas en cada caso.</p>
+<figure>
+  <img src="imagenes/competencia.svg" alt="Parte del gen del sexo a los 4 años menos la del control. Con cualquier vecino de pareja, o con coste 100 o 200, se pierde. Gratis, con coste 50 o sin mezcla no se distingue del control" width="680">
+  <figcaption>Media población empieza con el gen del sexo y la otra media, con uno que no hace nada. Las rayas son intervalos del 95 %: donde tocan el cero no se puede decir ni que gane ni que pierda. (Con coste 100 y ambiente que cambia, la raya lo toca por muy poco; con el criterio fijado antes de simular, el gen se pierde.)</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/niveles.svg" alt="Nivel de los dos genes útiles durante 20 años de ambiente que cambia. Con sexo y sin sexo van casi iguales; con pareja y sin mezclar, queda más bajo" width="680">
+  <figcaption>La línea naranja es el control: hay pareja, pero la cría hereda entero el cromosoma de uno de los dos. Va por debajo de las otras dos. Mezclar recupera lo que se pierde por tener pareja, y no más.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/giros.svg" alt="Crías de dos organismos con los mismos genes, según cuántas letras esté girado el cromosoma de uno. Sin girar casi ninguna es inviable; con una letra, el 15 por ciento; con media vuelta, el 30 por ciento" width="680">
+  <figcaption>Los dos progenitores saben hacer lo mismo. Basta que uno tenga los genes una letra más allá para que muchas crías salgan mal.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/contacto.svg" alt="Organismos con la marca de la otra población durante 8 años de contacto: algo más del 20 por ciento con los genes en los mismos sitios, un 10 por ciento con el cromosoma girado y un 3 por ciento sin sexo" width="680">
+  <figcaption>Al poner en contacto dos poblaciones con los genes en sitios distintos, el intercambio se queda más o menos en la mitad. Baja, pero no se corta: no son dos especies.</figcaption>
+</figure>
+<p>El gen del sexo se estropea solo por las mutaciones, a la mitad en unos dos años, así que la prueba dura poco. Y solo se ha probado un código, un tamaño de tablero y una frecuencia de mutación.</p>
+<p>Resultados sin revisar por Juan Luis. La ficha tiene los criterios, las cifras y los límites.</p>
