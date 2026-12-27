@@ -163,7 +163,7 @@ Escritas el 2026-12-26, después de los pilotos y antes de la tanda.
 
 *Añadidas el 27, antes de la tanda, al leer mejor a Ruxton y Houston (con un piloto de `s3`, uno de `s1` y uno de `nada`):*
 
-- La 3c da «todos comen un poco» con s = 1 (en el piloto, el 87 % de los organismos) y «especialistas aparte» con s = 3 (el 92 % no la prueba apenas y el 6 % vive de ella). Con
+- La 3c da «todos comen un poco» con s = 1 (en el piloto, el 89 % de los organismos) y «especialistas aparte» con s = 3 (el 92 % no la prueba apenas y el 6 % vive de ella). Con
   s = 2, no concluyente. Carroñeros casi puros habrá pocos, del 1 al 2 % de la población: el resto también caza.
 - Un carroñero puro no podría vivir en `minima`, `s3-cuerpo0` (cuentas de 0,7 a 0,8 en los pilotos) ni `s3-mitad` (la mitad de 1,8). Con el 1 % por ciclo sí podría (1,3), y aun
   así no apareció: ahí lo que falla no es la comida.
