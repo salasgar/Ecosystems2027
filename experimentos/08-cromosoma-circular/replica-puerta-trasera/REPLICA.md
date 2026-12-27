@@ -13,8 +13,8 @@ habitual** (10 de los 15 escapes; los otros 5, sin dejar de ser plantas) **ni qu
 población, que era lo fijado, es significativa; con el 10 o el 20 %, no (visto después).
 
 **¿Es cruzar un valle?** Con la regla escrita de antemano cuenta como valle: entre todos los que pierden la fotosíntesis, la etapa deja menos organismos vivos a los diez días que quedarse
-topada (24 de 25 mundos; mediana, 0,91). Pero es poco hondo donde se escapa por ella (0,98), esas cazadoras crían más y mueren más, y **no se ha medido si a los linajes que cruzaron les costó algo**: casi todos cazaban ya antes de
-perder la fotosíntesis.
+topada (24 de 25 mundos; mediana, 0,91). Pero es poco hondo donde se escapa por ella (0,98; visto después), esas cazadoras crían más y mueren más, y **no se ha medido si a los linajes que cruzaron les costó algo**: casi todos cazaban ya antes de
+perder la fotosíntesis (visto después; en 9 de los 10 mundos).
 
 **Del artículo solo se comprueba la salida del tope,** con los parámetros de las 02:57. No se han comprobado la convivencia de tres formas de vida, los linajes duraderos de cazadores ni la salida con los parámetros de las 02:23.
 
@@ -296,7 +296,7 @@ grupo crece o mengua. La última columna cuenta solo a los nacidos en esos diez 
 | Escapada | 1,04 (1,00 a 1,13) | 1 / 16 | 0,90; 14 / 3 |
 
 Lo escrito de antemano era: si toda la etapa deja menos en significativamente más de la mitad de los mundos, **es un valle**. Se cumple, y el
-veredicto se queda así. Lo caro es la entrada. Pero hay tres cosas que impiden leerlo como «los que escaparon pagaron un precio» (las cuentas de las dos últimas son posteriores a los datos; `posterior.txt`, K y L):
+veredicto se queda así. Lo caro es la entrada. Pero hay tres cosas que impiden leerlo como «los que escaparon pagaron un precio» (son posteriores a los datos las cuentas de las dos últimas y, en la primera, el recuento de mundos por nacidos; `posterior.txt`, K y L):
 
 1. **La cazadora no cría menos: cría más y muere más.** Contando solo los nacidos, el signo se da la vuelta: toda la etapa deja 1,22 veces los de una topada, y más en 19 mundos de 25. Para saber si un grupo crece o mengua vale la
    cuenta de vivos, que es la que se fijó.
@@ -370,7 +370,8 @@ bash experimentos/08-cromosoma-circular/replica-puerta-trasera/lanza.sh 6
 ```
 
 Escribe un archivo por mundo y brazo en `resultados/mundos/` y el informe con los criterios en `resultados/informe.txt`; se repite la orden hasta que
-no diga «TANDA INCOMPLETA». Los mundos ya hechos están en `resultados/mundos.tar.gz`. Para rehacer las cifras sin simular:
+no diga «TANDA INCOMPLETA». Los mundos ya hechos están en `resultados/mundos.tar.gz`, que es la copia que queda; los estados
+intermedios iban a `/tmp/eco-cola/exp8pt`, eran temporales y el programa los borra al acabar cada mundo. Para rehacer las cifras sin simular:
 
 ```
 tar -xzf experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados/mundos.tar.gz -C experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados

@@ -293,8 +293,8 @@ tres formas de vida, ni los linajes duraderos de cazadores, ni los parámetros d
 - **8.P3. No se ha demostrado que sea el camino habitual ni que haga falta.** Son 10 de los 15 escapes (p = 0,15); los otros 5 lo hacen sin dejar de ser plantas, y tapiada
   sigue escapando el 28 %.
 - **8.P4. Con la regla escrita antes cuenta como cruzar un valle, pero no se sabe si a los linajes que cruzaron les costó algo.** Contando a todos los que pierden la fotosíntesis, la etapa deja menos organismos vivos a los diez días (ellos incluidos) que quedarse topada: en 24 de 25
-  mundos; mediana, 0,91. Lo caro es la entrada (0,23). Tres salvedades: contando solo los nacidos es al revés (1,22; más en 19 mundos de 25), porque las cazadoras crían más y mueren más; en los 10 mundos en que se escapa por ella la mediana es 0,98 (posterior); y casi todos los linajes que cruzaron
-  cazaban ya antes de perderla: 60 de 68 aperturas venían de topadas con un ataque de 2 o más (posterior).
+  mundos; mediana, 0,91. Lo caro es la entrada (0,23). Tres salvedades: contando solo los nacidos es al revés (1,22; más en 19 mundos de 25, recuento posterior), porque las cazadoras crían más y mueren más; en los 10 mundos en que se escapa por ella la mediana es 0,98 (posterior); y casi todos los linajes que cruzaron
+  cazaban ya antes de perderla: 60 de 68 aperturas venían de topadas con un ataque de 2 o más (en 9 de los 10 mundos; en el otro, ninguna) (posterior).
 - **8.P5. Sin ataques no escapó nadie:** 0 de 8 mundos (el intervalo del 95 % llega al 32 %), frente a 6 de esos 8 con ataques. No dice por cuál de las dos cosas: sin ataques no hay puerta, pero tampoco motivo para defenderse.
 
 ## Experimento 18: callejones evolutivos en el cromosoma
