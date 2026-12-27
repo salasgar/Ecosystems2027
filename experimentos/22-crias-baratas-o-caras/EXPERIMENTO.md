@@ -111,14 +111,15 @@ margen en vez de 2.
 ## Lo que queda
 
 - Mirar la reserva y las muertes por columna en una corrida de `diacorto`, y repetir las dos condiciones cortas sin
-  columnas en déficit (por ejemplo, con `ganancia=2.6`, comparada con su propia `base`; con 62 columnas desaparecen las
+  columnas en déficit en el ecuador (por ejemplo, con `ganancia=2.6`, comparada con su propia `base`; con 62 columnas desaparecen las
   estériles de `diacorto-sinest`, no las del invierno).
 - La variante con el coste fijo de reproducirse a 5 en vez de 30 (`costeCriaFijo=5`, con y sin estaciones).
 - Separar el vaciado de lo que cambia a la vez con las estaciones (la duración del día a lo largo del año): por
   ejemplo, con una inclinación pequeña o con luz de sobra (`ganancia` mayor).
 - Medir qué reserva conviene sin la confusión con el sitio y la fecha: sembrar en un mundo ya formado dos reservas
   distintas y ver cuál aumenta.
-- Alargar las corridas: en `diacorto` la reserva del ecuador no había dejado de subir.
+- Alargar las corridas: en `diacorto` la reserva del ecuador seguía subiendo en 3 de las 6 semillas, y
+  `diacorto-sinest` venía bajando.
 
 ## Resultados
 
@@ -147,12 +148,11 @@ y 0,16 en la de 45-67,5°.
 |---|---|---|
 | 1. Reserva por latitud, `base` | D − Dt con el mismo signo en 6 de 6, ≥ 0,10, control < mitad | **No se cumple, por dos condiciones:** −0,12 ± 0,07, negativo en 5 de 6 (no en 6); y sin estaciones −0,06, que no queda por debajo de la mitad |
 | 1. Reserva por latitud, `diacorto` | el mismo | **Se cumple:** −1,32 ± 0,06, 6 de 6; sin estaciones +0,07 |
-| 2. Más reserva es menos hijos, en todas las franjas | — | Casi no se ve: solo algo claro en `diacorto`, 45-67,5° (de 1,09 a 0,90 crías) |
+| 2. Más reserva es menos hijos, en todas las franjas | — | **No se cumple:** solo se ve algo claro en `diacorto`, 45-67,5° (de 1,09 a 0,90 crías) |
 | 2. Quintil que más hijos que crían deja | más bajo hacia el polo | **Desmentida la predicción:** en el polo gana el quintil de más reserva (en `base`, en 5 de 6; en `diacorto`, en 6 de 6) |
 | 3. Dos jorobas | ≥ 50 % de las muestras y 20 puntos más que el testigo | **Con noches de 50 ciclos, no** (5,8 % como mucho). **Con noches cortas no se puede decir:** hasta 54,6 % (`diacorto`, 45-67,5°), pero el testigo tiene 84,1 %, y el criterio habría pedido más del 100 % |
 | 4. Variedad (desv. de los testigos), ecuador / polo | ≥ 1,2 en 5 de 6 | **No se cumple:** `base` 1,21 de media, en 3 de 6; `diacorto` 1,27, en 4 de 6 |
-
-| «Se seleccionan crías baratas» | ln(reserva) − ln(testigo) negativo en las franjas que se vacían, y solo ahí atribuible al vaciado | **No se puede decir.** En `base` es positivo (+0,31 y +0,25). En `diacorto` es negativo (−0,28, en 4 de 6; −0,57, en 6 de 6), pero sin estaciones también, en las cuatro franjas (de −0,61 a −0,87), así que no se debe al vaciado |
+| 1. ¿«Se seleccionan crías baratas»? | ln(reserva) − ln(testigo) negativo en las franjas que se vacían | `base`: **no** (+0,31 y +0,25). `diacorto`: negativo (−0,28, en 4 de 6; −0,57, en 6 de 6), pero también sin estaciones, en las cuatro franjas (de −0,61 a −0,87): **no se puede atribuir al vaciado** (comparación con el control añadida después de los datos) |
 
 La lectura de `diacorto` fijada antes de los datos decía: «si D − Dt < 0 se mantiene (mismo criterio, con
 `diacorto-sinest` de control), apoya que la causa es el vaciado; si desaparece, era la noche». El criterio se cumple
