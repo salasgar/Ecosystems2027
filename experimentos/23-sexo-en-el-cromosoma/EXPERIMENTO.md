@@ -282,8 +282,8 @@ Suma de los niveles medios de fotosíntesis y reproducción, con el ambiente que
 - **Mezclar sirve, y tener pareja estorba casi lo mismo.** Que la mitad de las crías lleve entero el cromosoma de un vecino tomado al azar
   baja los niveles 1,5 puntos; recombinar los devuelve casi enteros. Sumadas las dos cosas, con este ambiente casi se compensan. (Las tres diferencias no
   son tres pruebas: la tercera es la suma de las otras dos.)
-- **Por qué estorba la pareja está medido a medias.** La pareja es algo peor que quien cría ([medida añadida](#cuántas-variantes-buenas-compiten-a-la-vez)), pero no se ha medido que
-  todo el freno venga de ahí ni que la selección vaya a la mitad de velocidad. Sería
+- **Por qué estorba la pareja: la premisa está medida; cuánto del freno viene de ahí, no.** La pareja es algo peor que quien cría, como se espera si hay selección
+  ([medida añadida](#cuántas-variantes-buenas-compiten-a-la-vez)). Tampoco se ha medido que la selección vaya a la mitad de velocidad. Sería
   consecuencia de elegir la pareja al azar, no del sexo en general.
 - **No se puede decir que el sexo tampoco frene.** El intervalo del 95 % (−0,48 a +0,17) admite un freno pequeño, y no se había fijado una cifra para «igual».
 - **En el ambiente estable, el sexo baja los niveles**: −0,74 ± 0,09 en los 10 años siguientes a encenderlo en una población ya
@@ -367,9 +367,11 @@ juntar (Cooper, 2007). Aquí mezclar sí sirve, pero no se ha contado cuántas c
 letras buenas que están en organismos distintos y en casi ninguno juntas, días que tarda cada una en imponerse, y si la pareja es peor
 que quien cría. Es una medida **añadida después de la tanda principal** (`exp23-variantes`, 16 semillas).
 
-**Cómo se leerá, escrito el 2026-12-27 con la tanda acabada y antes de abrir sus resultados.** Solo se había visto un piloto (semilla 1, con sexo, 4 años), en el que
+**Cómo se leerá.** Regla escrita el 2026-12-27 y comiteada (`08e8374`) 72 segundos después de acabar la tanda. Eso es lo que consta en git; que se escribiera antes de abrir los
+resultados es la palabra de Claude: de los archivos solo se había leído el último día y si hubo extinción, para ver que estaban enteros. También se había visto un piloto (semilla 1, con sexo, 4 años), en el que
 había alguna pareja compitiendo en la mitad de las muestras. Los límites son de Claude. Una pareja *compite* si cada letra buena está sin la otra en el 5 % de
-los organismos o más y las dos juntas en menos del 1 %. Se quita el primer año.
+los organismos o más y las dos juntas en menos del 1 %. Se quita el primer año. (Eso solo se
+hizo en el punto 1: el guion comiteado con la regla ya contaba toda la simulación en el 2 y en el 3. El 2 sale igual sin ese año, +0,02 ± 0,04; el 3 no se puede rehacer, porque solo se guardaron los totales.)
 
 1. **¿Hay algo que juntar?** Se mira en `sigue-cambia-no`, donde nadie mezcla. Si de media hay alguna pareja compitiendo en menos del 10 % de las muestras, el «no se ha
    visto que el sexo acelere» *dice poco*: no había casi nada que juntar. Si la hay en el 50 % o más, y en 12 semillas de 16 la media es de una pareja o más a la vez, *dice algo*:
@@ -391,12 +393,23 @@ los organismos o más y las dos juntas en menos del 1 %. Se quita el primer año
    Con el ambiente estable, desde cero, sale el 76 % y 16 de 16. Así que el «no se ha visto que el sexo acelere» no se debe a que faltaran variantes buenas.
 2. **No se cumple que mezclando se impongan más letras** (+0,02 ± 0,03 al año frente a no mezclar; 7 semillas a favor y 5 en contra). Tampoco tardan menos: mediana de 890 días con mezcla y 720 sin ella, con
    unas 50 letras en cada caso. Cooper (2007) vio en bacterias que con intercambio una mutación buena se imponía tres veces antes; aquí no se ha visto.
-3. **La pareja es peor que quien cría**: −0,30 ± 0,01 de nivel (fotosíntesis más reproducción), en 16 semillas de 16. Es la diferencia que supone la explicación del freno; no prueba que explique todo.
+3. **La pareja es peor que quien cría**: −0,30 ± 0,01 de nivel (fotosíntesis más reproducción), en 16 semillas de 16. Que lo sea es casi seguro siempre que hay selección; lo útil es el tamaño. La premisa está medida;
+   cuánto del freno viene de ahí, no.
 
 *Sin criterio previo:*
 
-- Mezclar sí junta letras: las parejas que compiten bajan de 3,6 a 1,4 (16 semillas de 16), y los niveles suben (23.4). Lo que no se ve es que ninguna llegue antes a toda la población.
-- Con sexo se imponen **menos** letras buenas que sin él: −0,13 ± 0,04 al año con mezcla (12 semillas de 16) y −0,15 ± 0,04 sin ella (12 de 16). Va en la dirección de un freno a la selección.
+- Mezclar sí junta letras: las parejas que compiten bajan de 3,6 a 1,4 (16 semillas de 16), y los niveles suben (23.4). Es casi mecánico: recombinar crea a quienes tienen las dos.
+- **Cuántas letras «se imponen» depende del corte.** Aquí es llegar al 95 % de los organismos. Con otros cortes (cuenta hecha tras la revisión; letras al año, 16 semillas):
+
+| Corte | Con mezcla menos sin mezcla | Con mezcla menos sin sexo | Sin mezcla menos sin sexo |
+|---|---|---|---|
+| 95 % (el de la regla) | +0,02 ± 0,03 | −0,13 ± 0,04 | −0,15 ± 0,04 |
+| 90 % | +0,06 ± 0,05 | −0,06 ± 0,04 | −0,12 ± 0,05 |
+| 70 % | +0,11 ± 0,05 | −0,02 ± 0,04 | −0,13 ± 0,04 |
+| 50 % | +0,14 ± 0,04 (11 a favor, 2 en contra) | −0,01 ± 0,03 | −0,15 ± 0,05 |
+
+  El criterio 2 no se cumple con ningún corte, porque pide 12 semillas de 16. Pero con mezcla suben más letras que sin ella; lo que no se ve es que acaben de llegar a todos. Frente a criar solo, el «menos letras con sexo»
+  del 95 % no se distingue de cero con cortes más bajos, así que no apoya un freno del sexo en conjunto. Tener pareja **sin mezclar** sí da menos letras con todos los cortes, como la bajada de niveles de 23.4.
 - Con `cualquiera`, la cría pierde el gen del sexo en el 32 % de los cruces (tiene la pareja el gen en el 41 %); con `dispuesta`, en el 0,02 %. Es el saldo que se esperaba.
 
 *Límites:* «competir» cuenta también letras buenas que se están perdiendo, no solo las que suben; dos letras pueden estar en partes del tablero que no se tocan, y la pareja siempre es un vecino; y en 8 años se
@@ -414,7 +427,7 @@ imponen pocas letras (de 50 a 69 en las 16 semillas juntas).
   1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total,
   con ese ambiente no se ha visto que el sexo acelere la adaptación (−0,16 ± 0,15); en el estable y en el rápido, los niveles bajan (−0,74 ± 0,09 y −0,33 ± 0,11). Todo
   esto es con una pareja tomada al azar entre los vecinos, que sale algo peor que quien cría (−0,30 ± 0,01 de nivel; 16 de 16). No es que faltara qué juntar: sin sexo
-  hay letras buenas compitiendo en el 76 % de las muestras (medida añadida después). Mezclar las junta, pero no se ha visto que se impongan antes.
+  hay letras buenas compitiendo en el 76 % de las muestras (medida añadida después). Mezclar las junta, pero no se ha visto que lleguen antes al 95 % de los organismos.
 - **23.5. Dos poblaciones de origen distinto se cruzan mal, porque a cada una los genes le salieron en otro sitio.** El 23 % de sus crías es inviable y el 58 %,
   peor que sus dos progenitores. Puestas en contacto dos mitades iguales salvo en el sitio de los genes, el intercambio baja a la mitad o menos (0,48 del normal tal como se fijó la
   medida; 0,36 al quitarle un suelo falso que se vio después), sin cortarse: no son dos especies. No se ha probado si dos poblaciones que vienen de una misma llegan a eso.

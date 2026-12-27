@@ -49,15 +49,15 @@ if (guardados) {
 }
 for (const v of series.values()) v.sort((a, b) => a.semilla - b.semilla);
 
-/** Días que tarda cada letra buena en pasar del 5 % o menos al 95 % o más, y cuántas lo hacen. */
-function subidas(d) {
+/** Días que tarda cada letra buena en pasar del 5 % o menos al 95 % o más (o a otro `corte`), y cuántas lo hacen. */
+function subidas(d, corte = 0.95, desde = -1) {
   const dias = [];
   for (let k = 0; k < 26; k++) {
     let baja = null;
     for (const m of d.muestras) {
-      if (m.arranque || !m.letras) continue;
+      if (m.arranque || !m.letras || m.dia <= desde) continue;
       if (m.letras[k] <= 0.05) baja = m.dia;
-      else if (m.letras[k] >= 0.95 && baja !== null) { dias.push(m.dia - baja); baja = null; }
+      else if (m.letras[k] >= corte && baja !== null) { dias.push(m.dia - baja); baja = null; }
     }
   }
   return dias;
@@ -72,7 +72,7 @@ di('# Una media por semilla; después, media de las semillas ± error típico. S
 di('\nserie | semillas | letras buenas en juego (las tiene del 5 al 95 %) | parejas de letras buenas que compiten | muestras con alguna pareja que compite | variantes mejores que la media | letras que se imponen por año | días que tardan (mediana)');
 for (const [s, v] of [...series].filter(([k]) => !k.startsWith('comp'))) {
   const g = (h) => v.map((d) => media(d.muestras.filter((m) => m.dia > 356 && !m.arranque && m.letras).map(h)));
-  const dias = v.flatMap(subidas);
+  const dias = v.flatMap((d) => subidas(d));
   const porAnio = v.map((d) => subidas(d).length / d.anios);
   json[s] = { enJuego: g((m) => m.enJuego), compiten: g((m) => m.compiten), conPareja: g((m) => (m.compiten > 0 ? 1 : 0)), mejores: g((m) => m.mejores), porAnio, medianaPorSemilla: v.map((d) => mediana(subidas(d))), dias };
   di([s, v.length, mas(json[s].enJuego), mas(json[s].compiten), mas(json[s].conPareja), mas(json[s].mejores), mas(porAnio), `${f(mediana(dias))} (${dias.length})`].join(' | '));
@@ -97,6 +97,18 @@ for (const base of ['sigue-cambia', 'origen']) for (const [a, b] of [['siempre',
     const decide = pareado && a === 'siempre' && b === 'entero' && k === 'porAnio';
     di(`${decide ? '2. CRITERIO ' : '   '}${base}, ${nombre}, ${a} menos ${b}: ${m > 1e-9 ? '+' : ''}${f(Math.abs(m) < 1e-9 ? 0 : m)} ± ${f(e)} (${pareado ? signos(d.map((v) => (Math.abs(v) < 1e-9 ? 0 : v))) : 'independientes'})${cumple ? ` · más de 2 errores típicos, ${cumple > 0 ? 'más' : 'menos'}` : ''}`);
   }
+}
+// Después de ver los datos, a propuesta de la revisión: lo mismo con otros cortes y sin el primer año.
+if (['siempre', 'entero', 'no'].every((x) => series.has(`sigue-cambia-${x}`))) {
+  di('\nLetras que se imponen por año en sigue-cambia, según el corte (posterior): corte | siempre menos entero | siempre menos no | entero menos no');
+  const fila = (nombre, corte, desde, anios) => di([nombre, ...[['siempre', 'entero'], ['siempre', 'no'], ['entero', 'no']].map(([a, b]) => {
+    const g = (x) => series.get(`sigue-cambia-${x}`).map((d) => subidas(d, corte, desde).length / anios);
+    const y = g(b), d = g(a).map((v, k) => v - y[k]);
+    return `${media(d) > 0 ? '+' : ''}${f(media(d))} ± ${f(error(d))} (${signos(d.map((v) => (Math.abs(v) < 1e-9 ? 0 : v)))})`;
+  })].join(' | '));
+  for (const corte of [0.95, 0.9, 0.8, 0.7, 0.5]) fila(`${100 * corte} %`, corte, -1, 8);
+  fila('95 %, sin el primer año', 0.95, 356, 7);
+  di('');
 }
 if (series.has('sigue-cambia-siempre')) for (const s of ['sigue-cambia-siempre', 'sigue-cambia-entero', 'origen-siempre']) if (series.has(s)) {
   const d = series.get(s).map((x) => x.donantes.diferencia / x.donantes.n);

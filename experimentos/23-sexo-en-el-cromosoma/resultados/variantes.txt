@@ -31,6 +31,15 @@ Criterios (ficha, «Cuántas variantes buenas compiten a la vez»):
    origen, letras que se imponen por año, entero menos no: -0,0687 ± 0,0966 (independientes)
    origen, parejas que compiten, entero menos no: -0,176 ± 1,12 (independientes)
    origen, variantes mejores que la media, entero menos no: +0,207 ± 0,549 (independientes)
+
+Letras que se imponen por año en sigue-cambia, según el corte (posterior): corte | siempre menos entero | siempre menos no | entero menos no
+95 % | +0,0156 ± 0,034 (7 positivas y 5 negativas de 16) | -0,133 ± 0,0369 (2 positivas y 12 negativas de 16) | -0,148 ± 0,0399 (1 positivas y 12 negativas de 16)
+90 % | +0,0547 ± 0,0456 (9 positivas y 5 negativas de 16) | -0,0625 ± 0,0361 (3 positivas y 7 negativas de 16) | -0,117 ± 0,0503 (2 positivas y 11 negativas de 16)
+80 % | +0,0625 ± 0,0497 (9 positivas y 4 negativas de 16) | -0,0469 ± 0,0409 (5 positivas y 6 negativas de 16) | -0,109 ± 0,044 (2 positivas y 11 negativas de 16)
+70 % | +0,109 ± 0,0482 (11 positivas y 3 negativas de 16) | -0,0234 ± 0,0365 (4 positivas y 5 negativas de 16) | -0,133 ± 0,0419 (2 positivas y 11 negativas de 16)
+50 % | +0,141 ± 0,044 (11 positivas y 2 negativas de 16) | -0,00781 ± 0,0312 (6 positivas y 6 negativas de 16) | -0,148 ± 0,0474 (1 positivas y 10 negativas de 16)
+95 %, sin el primer año | +0,0179 ± 0,0389 (7 positivas y 5 negativas de 16) | -0,152 ± 0,0422 (2 positivas y 12 negativas de 16) | -0,17 ± 0,0456 (1 positivas y 12 negativas de 16)
+
 3. sigue-cambia-siempre: nivel de la pareja menos el de quien cría: -0,299 ± 0,0146 (0 positivas y 16 negativas de 16) · LA PAREJA ES PEOR
 3. sigue-cambia-entero: nivel de la pareja menos el de quien cría: -0,261 ± 0,0146 (0 positivas y 16 negativas de 16) · LA PAREJA ES PEOR
 3. origen-siempre: nivel de la pareja menos el de quien cría: -0,207 ± 0,0266 (1 positivas y 15 negativas de 16) · LA PAREJA ES PEOR
