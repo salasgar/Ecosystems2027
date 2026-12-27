@@ -297,6 +297,19 @@ ecosistema. Sin revisar por Juan Luis.
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
   casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
 
+Ampliación del 2026-12-27 ([longitud según el gasto](19-longitud-del-cromosoma/optimo-por-gasto/PLAN.md)): otro mundo,
+tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
+
+- **19.6. Con letras caras hay una longitud óptima, y es más corta cuanto más cuesta la letra.** En un mundo de más
+  recambio (mortalidad 0,001, luz 12, mutación de longitud 0,02), desde 20 y desde 80 letras se llega a 100, 71, 47,5 y
+  32 letras con gastos de 0,01, 0,02, 0,04 y 0,08. Se ajusta a unas 8 × gasto^−0,55. Con 0,005 o menos, en 8000
+  generaciones no se juntan y siguen creciendo.
+- **19.7. El gasto quita sobre todo letras de más:** de 231 a 2. Las útiles bajan de 55 a 30, porque los genes se
+  solapan más y se pierden en parte la defensa y el ataque.
+- **19.8. Con más mutación de longitud, el cromosoma queda más corto, no más largo:** con 0,05 por letra, 51 letras
+  frente a 100, y con menos letras útiles y menos organismos. Con luz 6 también queda más corto (46). Por qué, no está
+  comprobado.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
