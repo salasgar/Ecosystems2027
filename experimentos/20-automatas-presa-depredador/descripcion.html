@@ -1,0 +1,60 @@
+<!-- Descripción del experimento 20, que enseña automatas.html debajo del tablero.
+     Las rutas son relativas a esta carpeta. Imágenes: herramientas/automata-dibujos.mjs y
+     herramientas/automata-informe.mjs. -->
+<h3>20 · El Juego de la Vida con depredadores</h3>
+<p class="pregunta">Al Juego de la Vida se le añade un depredador. Sin nada de azar y con cuatro reglas, ¿salen solos el ciclo de presa y depredador, el caos y, del caos, estructuras que nadie ha escrito?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Un tablero sin azar:</strong> cada casilla está vacía, tiene una presa o tiene un depredador, y todas cambian a la vez mirando solo a sus ocho vecinas. Lo único que se sortea es el tablero de partida.</li>
+    <li><strong>Una familia de 11 340 reglas,</strong> según con cuántas vecinas nacen y viven las presas, cuántos depredadores hacen falta para comerse una y cuánta hambre aguantan.</li>
+    <li><strong>Conviven en una de cada tres,</strong> sin pararse ni repetirse, y casi siempre en un caos. En la mayoría de las elegidas al azar no se distingue ninguna estructura.</li>
+    <li><strong>En unas pocas, la presa y el depredador suben y bajan,</strong> con el depredador cerca de un cuarto de ciclo detrás. No hace falta azar para eso.</li>
+    <li><strong>A veces salen naves:</strong> unas presas que huyen con los depredadores pegados detrás. La nave sigue aunque sus organismos mueran.</li>
+    <li><strong>El Juego de la Vida tal cual no admite depredadores:</strong> o desaparecen o se quedan unos pocos, quietos para siempre.</li>
+  </ul>
+</div>
+
+<h4>Así se ve</h4>
+<figure>
+  <img src="imagenes/frentes.png" alt="Cuatro tableros de la misma regla, separados por 50 pasos: manchas azules de presas con frentes naranjas de depredadores en los bordes, que se comen las manchas y dejan huecos negros" width="1042" height="256">
+  <figcaption>La regla <a href="../../automatas.html?regla=B345/S012/a2/b1/h2&amp;semilla=1&amp;lado=128&amp;paso=2000">B345/S012/a2/b1/h2</a> en los pasos 2 000, 2 050, 2 100 y 2 150. Azul, presas; naranja, depredadores. Los frentes recorren las praderas y detrás queda un vacío en el que vuelven a crecer.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/series-frentes.svg" alt="Dos gráficas de las dos poblaciones durante 1 000 pasos: en una ventana de 16 por 16 casillas, picos altos de presas seguidos de picos de depredadores; en el tablero entero, ondas suaves" width="760" height="400">
+  <figcaption>Las dos poblaciones de esa regla. En un trozo pequeño del tablero, las presas suben, los depredadores suben detrás y las dos se hunden. En el tablero entero casi no se nota, porque cada zona va por su cuenta.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/nave.png" alt="Seis casillas, cuatro naranjas y dos azules delante, que avanzan una casilla a la derecha en cada uno de cinco dibujos" width="824" height="160">
+  <figcaption><a href="../../automatas.html?regla=B2/S0/a1/b1/h0&amp;figura=DDP/DDP&amp;lado=64">La nave más pequeña</a>, en cinco pasos seguidos: dos presas y cuatro depredadores.</figcaption>
+</figure>
+
+<h4>Las reglas</h4>
+<ol>
+  <li>En una casilla vacía <strong>nace</strong> una presa si el número de presas vecinas está en <code>B</code>.</li>
+  <li>Una presa con <code>a</code> depredadores vecinos o más <strong>es comida</strong>, y en su casilla sale un depredador. Si no la comen, sigue viva si sus presas vecinas están en <code>S</code>.</li>
+  <li>Un depredador con <code>b</code> presas vecinas o más <strong>come</strong> y sigue vivo.</li>
+  <li>Si no come, aguanta <code>h</code> pasos y <strong>muere de hambre</strong>.</li>
+</ol>
+<p>Una regla se escribe <code>B3/S23/a1/b1/h0</code>. Sin depredadores, <code>B3/S23</code> es el Juego de la Vida de Conway.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Cada regla se ha probado con cuatro tableros de partida de 128 × 128 casillas y 6 000 pasos; 28 de ellas, también a fondo, 12 elegidas al azar entre las que conviven sin pararse. Lo que sigue está sin revisar por Juan Luis.</p>
+<ol>
+  <li><strong>Lo que más pesa es con cuántas vecinas nace una presa.</strong> Si basta una, conviven sin pararse en dos de cada tres reglas; con dos, en el 40 %; con tres, en el 8 %; con cuatro o cinco, en ninguna.</li>
+  <li><strong>Hay caos en 11 de las 12 elegidas al azar:</strong> al cambiar una sola casilla, la mitad de las veces o más el tablero acaba siendo otro que no tiene nada que ver.</li>
+  <li><strong>El ciclo de presa y depredador sale sin azar,</strong> pero en pocas reglas, y ninguna sincroniza un tablero grande: cuanto mayor es, menos oscila el conjunto.</li>
+  <li><strong>La nave más pequeña existe siempre que las presas nazcan con dos vecinas y no con una, y basten uno o dos depredadores para comerse una.</strong> Delante ven dos presas y nacen dos; las que había son comidas; los depredadores de la cola se quedan sin comer.</li>
+  <li><strong>Las naves salen solas en 2 de las 12 elegidas al azar.</strong> Hacían falta 3 para dar por cumplida la <a href="https://github.com/salasgar/Ecosystems2027/blob/main/FILOSOFIA.md">característica 11</a>, que se queda a medias. No se ha visto ninguna figura de presas y depredadores que se copie, ni espirales.</li>
+</ol>
+
+<figure>
+  <img src="imagenes/familia.svg" alt="Mapa de la familia: una fila por cada lista de B y una columna por cada lista de S; las filas que empiezan en 1 están casi llenas, las que empiezan en 4 y 5, vacías">
+  <figcaption>En qué parte de las reglas conviven y siguen activas, según con cuántas vecinas nacen (filas) y viven (columnas) las presas.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/al-azar.png" alt="Doce tableros, uno por regla: casi todos son una mezcla fina de azul y naranja sin formas; uno tiene mucho vacío con naves sueltas" width="1042" height="780">
+  <figcaption>Las doce reglas elegidas al azar, en el paso 2 000. Lo corriente es un hervor.</figcaption>
+</figure>
+<p>Todas las cifras, los criterios fijados antes de simular y lo que no se sabe están en la <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/20-automatas-presa-depredador/EXPERIMENTO.md">ficha</a>.</p>

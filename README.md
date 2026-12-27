@@ -168,6 +168,7 @@ js/motor/        el modelo, sin nada del navegador: funciona igual en Node
   cifras.js        qué capacidades hay en un mundo y su cifra de 0 a 100, para las estadísticas
   serializar.js    guardar y cargar
   capacidades.js   ataque, fotosíntesis y defensa; gen de parentesco (experimento 6)
+js/automatas/    el autómata sin azar del experimento 20 y su página, automatas.html
 js/trabajador/   Worker que ejecuta el motor sin bloquear la página
 js/ui/           mapa, panel de parámetros y gráficas en canvas
   visibles.js      qué parámetros y qué colores del mapa se enseñan: solo los que hacen algo

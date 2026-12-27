@@ -116,6 +116,8 @@ di(`  Las 12 al azar: ${contar(azar, inicio).map(([k, n]) => `B desde ${k}, ${n}
   const lisas = todas.filter((f) => f.periodo === '1' && f.dx === '1');
   di(); di('F. Las naves mixtas del censo de las 28 reglas miradas a fondo');
   di(`  ${todas.length} naves mixtas (cada forma se cuenta una vez por regla), ${new Set(todas.map((f) => f.figura)).size} formas distintas. De periodo 1 y una casilla por paso: ${lisas.length}; de otra clase: ${todas.length - lisas.length}.`);
+  const lentas = todas.filter((f) => f.dx !== f.periodo);
+  di(`  A menos de una casilla por paso: ${lentas.length} (${contar(lentas, (f) => f.regla).map(([k, n]) => `${k}, ${n}`).join('; ')}).`);
   for (const f of todas.filter((g) => !lisas.includes(g)).sort((a, b) => b.total - a.total).slice(0, 12)) di(`    ${f.regla.padEnd(24)} periodo ${f.periodo}, se mueve ${f.dx},${f.dy}; ${f.total} veces  ${f.figura}`);
   const r = leer('reglas'), moviles = (x) => ['osciladoresPuras', 'osciladoresMixtas', 'navesPuras', 'navesMixtas'].reduce((s, k) => s + num(x[k]), 0);
   const conway = moviles(r.find((x) => x.regla === 'B3/S23/a0/b1/h0')), mas = r.filter((x) => x.grupo !== 'control' && moviles(x) > conway);

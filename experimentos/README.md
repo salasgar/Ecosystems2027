@@ -10,8 +10,9 @@ Cada experimento tiene su carpeta, con todo lo necesario para repetirlo sin toca
 | `descripcion.html` | Lo que enseña la app debajo de las gráficas al cargar el experimento: un resumen del ecosistema y sus reglas, y después el detalle y lo que se ha encontrado. Fragmento de HTML con rutas relativas a la carpeta. |
 | `imagenes/` | Capturas del mapa, gráficas e infografías de la descripción. Salen de `herramientas/capturas.mjs` y `herramientas/graficas-descripciones.mjs`. |
 
-Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia de uno a otro
-son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
+Un solo motor (`js/motor/`) ejecuta todos los experimentos menos el 20: lo único que cambia de uno a otro
+son los parámetros. El 20 es un autómata propio, sin azar (`js/automatas/`), y en vez de `parametros.json`
+lleva `modelo-propio.json`. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
 
 Los experimentos están clasificados por la característica de los ecosistemas que estudian, de las
 numeradas en [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
@@ -35,7 +36,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 | **10. Dispersión y migración** | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
-| **11. Complejidad a partir de reglas simples** | | *ninguno todavía* | | |
+| **11. Complejidad a partir de reglas simples** | 20 | [El Juego de la Vida con depredadores](20-automatas-presa-depredador/EXPERIMENTO.md) (también de la 5; no usa el motor: se ve en [automatas.html](../automatas.html)) | Con cuatro reglas y sin azar, ¿salen solos el ciclo de presa y depredador, el caos y, del caos, estructuras? | — |
 | **12. Callejones evolutivos sin salida** | | *ninguno todavía; el candidato es una variante del 8* | | |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas

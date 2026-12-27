@@ -368,3 +368,21 @@ Mundo del experimento 1 en un tablero de 64 × 64, 6 semillas y 120 años; cifra
   después de marcarlos; sin estaciones, el polo conserva 46; es descriptivo), pero la variedad de los genes neutros baja poco y no pasa el criterio (ecuador/polo 1,21, en 3
   de 6 semillas).
 
+## Experimento 20: el Juego de la Vida con depredadores
+
+Ficha: [20-automatas-presa-depredador/EXPERIMENTO.md](20-automatas-presa-depredador/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Autómata propio, sin azar: tres estados y cuatro reglas. Las partes valen solo para la familia de 11 340 reglas que se ha recorrido.
+
+- **20.1. En una de cada tres reglas (3 919 de 11 340), presa y depredador conviven sin que el tablero se pare ni se
+  repita** en 6 000 pasos, con 4 sopas por regla. En 11 de 12 elegidas al azar hay caos: la mitad o más de los cambios
+  de una casilla acaban en un tablero que no tiene nada que ver.
+- **20.2. El depredador detrás de la presa no necesita azar.** En cinco de las ocho reglas elegidas por oscilar va cerca de un
+  cuarto de ciclo detrás (0,18-0,23), en tableros de 128 × 128 y 6 sopas. Son raras (45 de las 3 919 pasan el criterio en
+  el barrido), y en un tablero grande la oscilación del conjunto se borra, porque cada zona va por su cuenta.
+- **20.3. La persecución más pequeña son seis casillas que no se acaban nunca,** aunque sus organismos duren uno o dos
+  pasos. Existe, con la cola que toque, en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y
+  basta con uno o dos depredadores para comerse una (comprobado una a una, después de la tanda).
+- **20.4. El Juego de la Vida tal cual no admite depredadores.** En 540 sopas de sus 27 variantes, o desaparecen o quedan de
+  1 a 9, quietos para siempre.
+- **20.5. La característica 11 sale a medias.** De las reglas simples sale caos casi siempre; naves u osciladores de presas y
+  depredadores que duren más que sus organismos, solo en 2 de las 12 reglas elegidas al azar (hacían falta 3).

@@ -35,7 +35,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 **5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
 
-- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
@@ -57,9 +57,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
-**11. Complejidad a partir de reglas simples.** Nada hecho a propósito. Lo más cercano es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
+**11. Complejidad a partir de reglas simples.** El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md), un Juego de la Vida con depredadores, da caos en 11 de 12 reglas elegidas al azar, y naves de presas y depredadores en 2: la característica queda a medias (hallazgos 20.1-20.5, sin revisar por Juan Luis). También se acerca el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
 
-- Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
+- Ideas: [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (hecho en el experimento 20; lo que queda está allí) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
 **12. Callejones evolutivos sin salida.** Nada medido. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
 
@@ -139,7 +139,7 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
 
-### Variantes deterministas del Juego de la Vida
+### ✅ Variantes deterministas del Juego de la Vida
 
 **Característica:** 11 y 5.
 
@@ -174,6 +174,14 @@ Notas de Claude:
   estado es comido por el siguiente, como en piedra, papel o tijera) y el de Greenberg-Hastings
   (reposo, excitado y refractario). Los dos dan ondas y espirales parecidas a las de presa y
   depredador.
+
+**Hecho en el [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md)** (2026-12-27, sin revisar por Juan Luis), con
+presa y depredador; los otros aspectos de los ecosistemas, no. Ideas que han salido de él, de Claude:
+
+- La misma regla con un poco de azar, para ver si la oscilación crece, como en los modelos en que la mantiene el azar.
+- Que la regla de cada organismo se herede y mute: qué reglas se quedan con el tablero.
+- Buscar qué pasa en los choques de naves: si alguna combinación deja una copia de más.
+- Una medida de estructura que sirva en un tablero lleno, donde no hay figuras sueltas.
 
 ### Parásitos con un hospedador modelo
 

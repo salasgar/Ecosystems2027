@@ -242,3 +242,16 @@ if (!aplicar(pedida, inicio)) {
   $('error').textContent = `${mensaje} Se enseña otra.`; $('error').hidden = false;
 }
 if (q.get('marcha') === '1') poner(true);
+
+// La descripción del experimento: un fragmento de HTML con rutas relativas a su carpeta (como en js/ui/app.js).
+const CARPETA = new URL('experimentos/20-automatas-presa-depredador/', document.baseURI);
+fetch(new URL('descripcion.html', CARPETA)).then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.statusText)))).then((html) => {
+  const plantilla = document.createElement('template');
+  plantilla.innerHTML = html;
+  for (const el of plantilla.content.querySelectorAll('[src], a[href]')) {
+    const atributo = el.hasAttribute('src') ? 'src' : 'href';
+    el.setAttribute(atributo, new URL(el.getAttribute(atributo), CARPETA).href);
+  }
+  $('descripcion-contenido').replaceChildren(plantilla.content);
+  $('descripcion').hidden = false;
+}).catch(() => {}); // sin la descripción, la página funciona igual

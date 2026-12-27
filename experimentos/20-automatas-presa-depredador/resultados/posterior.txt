@@ -40,6 +40,7 @@ B2/S0123/a1/b3/h0         0/6  —              5/6  8,72 %         0/6  4,22 % 
 
 F. Las naves mixtas del censo de las 28 reglas miradas a fondo
   552 naves mixtas (cada forma se cuenta una vez por regla), 422 formas distintas. De periodo 1 y una casilla por paso: 490; de otra clase: 62.
+  A menos de una casilla por paso: 16 (B34/S1234/a2/b1/h1, 14; B3/S0123456/a3/b1/h0, 2).
     B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 84 veces  DDDD/DDDD/P..P/PPPP
     B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 30 veces  .PPDD/PP.DD/PP.DD/.PPDD
     B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 19 veces  ..DDPP/EEDD.P/EDP..P/EDD.P./.DDPP.
