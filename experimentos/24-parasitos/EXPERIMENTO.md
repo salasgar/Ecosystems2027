@@ -6,9 +6,11 @@
 **Estado (2026-12-27):** tanda hecha (180 corridas) y analizada. **Resultados sin revisar por Juan Luis.**
 
 **En resumen.** Con el umbral elegido para contestar (0,2), los parásitos se extinguieron en las 12 semillas, así que las tres preguntas principales
-(si ser raro protege, si da biodiversidad y si hay carrera sin fin) quedan **sin contestar** con los criterios fijados. No se ha visto más
-diversidad que sin parásitos. Mientras hay parásitos, los raros sí dejan más descendencia, pero eso se ha mirado después de ver los datos. El robo
-sí se queda en un valor intermedio, y baja, en vez de subir, con más mortalidad y con más alcance del contagio.
+(si ser raro protege, si da biodiversidad y si hay carrera sin fin) quedan **sin contestar** con los criterios fijados. El robo sí se queda en un valor
+intermedio. No sube con más mortalidad, y baja cuando el contagio llega más lejos.
+
+**Mirado después de ver los datos**, así que son pistas: con umbral 0,2, los raros dejan más descendencia mientras hay parásitos, pero no hay más diversidad que sin ellos. Con umbrales más estrechos (0,05 a
+0,15) sí hay más tipos de cromosoma los primeros años, de 1,3 a 1,8 veces los de sin parásitos, y la diferencia desaparece después.
 
 La idea es de Juan Luis, del 2026-12-25 (está copiada literalmente en
 [IDEAS.md](../IDEAS.md#parásitos-con-un-hospedador-modelo)). Los experimentos 6, 8 (segunda parte) y 16 buscaron
@@ -218,12 +220,13 @@ los criterios de arriba, sin cambiarlos. Entre paréntesis, el intervalo del 95 
 
 | Pregunta | Veredicto | Semillas |
 |---|---|---|
-| 1. ¿Se mantienen los parásitos? | **No** con umbrales de 0,05 a 0,2 y mortalidad normal, ni con 0,3 (4 de 8, y hacían falta 6). **Sí** si infectan a cualquiera | 12 en `u0.2` y en `todos`; 8 en los demás umbrales |
+| 1. ¿Se mantienen los especializados? | **No** con umbrales de 0,05 a 0,2 y la mortalidad normal o mayor, ni con 0,3 (4 de 8, y hacían falta 6). **Sí** con 0,2 y la mortalidad partida por 4 (6 de 6), aunque en muchas menos generaciones | 12 en `u0.2`; 8 en los demás umbrales; 6 en las series de apoyo |
+| 1. ¿Y los que infectan a cualquiera? | **Sí** en 11 de las 13 series. **No** con luz constante ni con contagio a 4 casillas y el robo inicial de siempre (4 de 6 en cada una: en las otras 2 mueren también los hospedadores) | 12 en `todos`; 6 en las demás |
 | 2. ¿Ser raro protege? | **Sin contestar**: ninguna semilla de `u0.2` conserva los parásitos | 0 útiles de 12 (hacían falta 6) |
 | 3. ¿Más diversidad? | **Sin contestar**, por lo mismo | 0 útiles de 12 |
 | 4. ¿Carrera sin fin? | **Sin contestar**, por lo mismo | 0 útiles de 12 |
 | 5. ¿Robo en un valor intermedio? | **Sí**: 1,64 % de la energía por ciclo | 12 |
-| 5. ¿Más robo a más mortalidad? | **No: sale al revés** (0,91 veces) | 5 parejas |
+| 5. ¿Más robo a más mortalidad? | **No** (0,91 veces; se pedía 1,1) | 5 y 6 |
 | 6. ¿Más robo a más alcance? | **No: sale al revés** (0,93, 0,91 y 0,82 veces) | 6 en cada alcance |
 
 ### 1. Mantenerse
@@ -271,8 +274,8 @@ Lo que la ficha pedía dar al lado, sin que decida, son los **tipos efectivos de
 | `u0.1` frente a `sin` | 1,03 (0,885 a 1,20) | 8 |
 | `u0.1` frente a `todos` | 1,56 (1,28 a 1,90) | 8 |
 
-Así que **no se ha visto que haber tenido parásitos especializados deje más diversidad que no haberlos tenido nunca**. Hay más que con parásitos que infectan a cualquiera,
-pero porque estos la bajan: 4,63 tipos frente a los 7,23 de `sin` (0,64 veces, de 0,587 a 0,698; 12 semillas; exploratorio).
+Ese 0,886 mezcla dos épocas (partido **después** de ver los datos): 0,65 veces (0,54 a 0,78) en los años 25 a 35, mientras se extinguen los parásitos, y 1,09 (0,97 a 1,23) en los años 35 a 50, cuando ya no
+queda ninguno. Así que, con umbral 0,2, no se ha visto que haber tenido parásitos especializados deje a la larga más diversidad, ni menos, que no haberlos tenido nunca. Hay más que con parásitos que infectan a cualquiera, pero porque estos la bajan: 4,63 tipos frente a los 7,23 de `sin` (0,64 veces, de 0,587 a 0,698; 12 semillas; exploratorio).
 
 ![Tipos efectivos con los años](imagenes/tipos.svg)
 
@@ -285,8 +288,9 @@ La medida de la carrera funciona: en los dos controles el ritmo de cambio de las
 - **Hay valor intermedio** (`todos`, 12 semillas). El robo acaba en 0,0164 por ciclo. Está parado (último tercio entre el del medio, 1,00), las semillas coinciden
   (la mayor entre la menor, 1,01), el testigo se dispersa (200) y empezando en 0,001 se llega al mismo sitio (1,00). Queda justo por debajo de lo que no deja criar a un
   hospedador con la fotosíntesis en su tope (0,018).
-- **A más mortalidad, menos robo.** `todos-m4` acaba con 0,91 veces el robo de `todos-m0.25` (0,888 a 0,932; 5 semillas), y se pedía 1,1 o más. De menos a más mortalidad:
-  0,0162, 0,0165, 0,0164, 0,0159 y 0,0147. En todas, la fotosíntesis está en su tope, así que no es por eso.
+- **A más mortalidad no hay más robo.** `todos-m4` acaba con 0,91 veces el robo de `todos-m0.25` (0,888 a 0,932; 5 semillas), y se pedía 1,1 o más. De menos a más mortalidad:
+  0,0162, 0,0165, 0,0164, 0,0159 y 0,0147. Frente a la normal (mirado después), con menos mortalidad no se distingue (0,985, de 0,968 a 1,00, y 1,00, de 0,999 a 1,01); al doble es 0,970 (0,968 a 0,973) y al
+  cuádruple, 0,897 (0,895 a 0,899). `todos-m0.25` pasa el criterio de «parado» (1,04), pero su robo aún subía: 0,0159, 0,0162 y 0,0164 en los tres últimos lustros. Por eso no hay que leer el 0,91 como una bajada continua. En todas, la fotosíntesis está en su tope, así que no es por eso.
 - **Cuanto más lejos llega el contagio, menos roban**, al revés de lo que predicen Boots y Sasaki: 0,926 veces con radio 2 (0,922 a 0,930), 0,914 con radio 4
   (0,908 a 0,920) y 0,823 con todo el tablero (0,816 a 0,830). Son 6 semillas en cada caso, todas empezando en 0,001.
 
@@ -305,7 +309,8 @@ La serie principal se eligió porque en un piloto con 0,2 los parásitos seguía
 ([posterior.txt](resultados/posterior.txt)).
 
 **Mientras hay parásitos.** Se cuentan los años a partir del 11 que empiezan con un 5 % de infectados o más, y se comparan con los mismos años de los
-controles. Es la ventana del criterio 2, pero sin exigir que los parásitos lleguen vivos al final, y con 5 años así por semilla en vez de 10.
+controles. Es la ventana del criterio 2, pero sin exigir que los parásitos lleguen vivos al final, y con 5 años así por semilla en vez de 10. En `u0.2`, con 10 años sale
+exactamente lo mismo; con 3 entran las 12 semillas y la ventaja de los raros queda en +0,32 (0,16 a 0,49) y +0,37 (0,22 a 0,51).
 
 | Serie y control | Semillas | Ventaja de los raros del mismo nivel | Ritmo de cambio | Tipos |
 |---|---|---|---|---|
@@ -320,8 +325,25 @@ controles. Es la ventana del criterio 2, pero sin exigir que los parásitos lleg
 ![Ventaja de los raros mientras hay parásitos](imagenes/raros.svg)
 
 - **Los raros dejan más descendencia y las letras que no sirven cambian más deprisa** que en los dos controles mientras hay parásitos especializados. En esos mismos años, con 0,2 no se
-  ve más diversidad que sin parásitos, y con 0,3 hay menos. Con 0,15 hay más, pero son 5 semillas de 8 y siete filas con tres medidas cada una: alguna puede salir por azar.
+  ve más diversidad que sin parásitos, y con 0,3 hay menos. Con 0,15 hay más, pero son 5 semillas de 8 y siete filas con tres medidas cada una: alguna puede salir por azar (más abajo, los primeros años).
 - Es una muestra sesgada: falta la semilla 10 de `u0.2`, que es justo donde antes escaparon los hospedadores, y en las otras entran los años en los que los parásitos ya iban a menos.
+
+**Los primeros años, con umbrales estrechos, sí hay más tipos que sin parásitos.** Esta cuenta se añadió tras la revisión independiente de las conclusiones: la tabla de arriba empieza en el año 11 y no lo veía. Son cocientes de
+tipos frente a las 12 semillas de `sin`, con muestras independientes y todas las semillas que llegan al final del tramo, tengan parásitos o no ([CSV](resultados/posterior-primeros-anios.csv)).
+
+| Serie | Años 5 a 10 | Años 10 a 15 | Años 15 a 20 |
+|---|---|---|---|
+| `u0.05` | 1,36 (1,23 a 1,51; 8) | 1,56 (1,17 a 2,10; 5) | — |
+| `u0.1` | 1,80 (1,27 a 2,54; 8) | 1,34 (0,88 a 2,05; 8) | 0,96 (0,68 a 1,34; 8) |
+| `u0.1-muta` | 2,34 (1,87 a 2,93; 8) | 1,88 (1,41 a 2,51; 8) | 0,98 (0,60 a 1,61; 6) |
+| `u0.15` | 1,30 (1,03 a 1,65; 8) | 1,41 (0,98 a 2,03; 8) | 1,04 (0,61 a 1,75; 5) |
+| `u0.2` | 0,92 (0,84 a 1,00; 12) | 0,87 (0,63 a 1,20; 12) | 1,01 (0,69 a 1,48; 12) |
+| `u0.3` | 0,89 (0,82 a 0,97; 8) | 0,43 (0,34 a 0,56; 8) | 0,38 (0,29 a 0,50; 8) |
+
+- Contando solo las muestras con un 5 % de infectados o más (del año 6 en adelante), las 8 semillas de cada uno de los cuatro primeros casos quedan por encima de `sin`: 1,26, 1,83, 2,29 y 1,48 veces.
+- **La diferencia se acaba porque `sin` los alcanza**, no porque se pierdan tipos: de los años 10-15 a los 15-20, `sin` pasa de 2,39 a 4,35 tipos, y `u0.1`, de 3,19 a 4,15.
+- Son cromosomas que se separan poco. Con el doble de corte para decir que dos son del mismo tipo, en los años 5 a 10 no hay diferencia (de 1,00 a 1,08 veces); en los 10 a 15 la hay en `u0.15` (1,41) y en `u0.1-muta` (1,20).
+- En `u0.05`, `u0.1-muta` y `u0.15`, las corridas se cortaban 5 años después de la extinción: en los últimos tramos faltan las semillas en las que antes se extinguieron.
 
 **El modelo se queda atrás.** En `u0.2`, la distancia entre el modelo del parásito y su propio hospedador pasa de 0,75 veces el umbral (años 8 a 10) a 0,94 (el último año con 50 infectados).
 La parte de los hospedadores a los que podría infectar un parásito medio baja del 90 % al 2,6 %. En `u0.3`, de 0,51 a 0,95 y del 100 % al 5,2 %.
@@ -335,21 +357,26 @@ encajan con el 90 % o más (4 semillas).
 
 - **Por qué se extinguen.** Mientras el modelo encaje, nada lo empuja a parecerse más a su hospedador, y la mutación lo va alejando hasta el borde del umbral. Desde ahí, a un hospedador le basta un
   cambio pequeño para librarse. Además, esconderse es gratis: se hace con letras que no sirven para nada. En Avida, para librarse hay que cambiar de función.
-- **Por qué ser raro protege y aun así no hay más diversidad.** Quien escapa se multiplica y ocupa el tablero con sus descendientes, que se parecen entre sí. Es lo que la ficha apuntaba como posible antes de la tanda.
+- **Por qué, con umbral 0,2, los raros dejan más descendencia y aun así no hay más diversidad.** Quien escapa se multiplica y ocupa el tablero con sus descendientes, que se parecen entre sí. Es lo que la ficha apuntaba como posible antes de la tanda.
+- **Por qué los umbrales estrechos sí dan más tipos al principio.** Quizá porque basta con cambiar pocas letras para librarse, y varios linajes escapan a la vez antes de que uno ocupe el tablero.
 - **Por qué `todos` tiene menos tipos que `sin`.** Sus parásitos llevan la fotosíntesis al tope, y cada mejora que se impone barre a los demás linajes. En la gráfica, sus tipos no empiezan a subir hasta los años 15 a 20.
-- **Por qué el robo baja con la mortalidad y con el alcance.** No lo sé. El modelo de Boots y Sasaki no es este: aquí el tablero está lleno, casi todos están infectados y los únicos hospedadores libres son los recién nacidos.
+- **Por qué el robo baja al subir la mortalidad por encima de la normal, y con el alcance.** No lo sé. El modelo de Boots y Sasaki no es este: aquí el tablero está lleno, casi todos están infectados y los únicos hospedadores libres son los recién nacidos.
 
 ## Hallazgos
 
 Todos **sin revisar por Juan Luis**. Valen para una tabla del código, 0,0005 mutaciones por letra, 64 × 32 casillas y 50 años como mucho.
 
-- **24.1. Los parásitos que solo infectan a los parecidos a su modelo acaban extinguiéndose con umbrales de hasta 0,2** (36 semillas de 36 con la mortalidad normal y contagio a una casilla: 8, 8, 8 y 12), y tanto
-  más tarde cuanto más ancho es el umbral. Con 0,3 siguen en 4 de 8 a los 50 años, y en 3 de esas 4 iban a menos. Los que infectan a cualquiera siguen en 12 de 12.
-- **24.2. No se sabe si ser raro protege, si da biodiversidad ni si hay carrera sin fin**: con el criterio fijado, sin contestar. Mirado después, mientras hay parásitos los raros
-  dejan más descendencia (+0,39 y +0,41 frente a los dos controles; 11 semillas de 12).
-- **24.3. No se ha visto más diversidad que sin parásitos.** Con umbral 0,2 y todas las semillas, 0,89 veces los tipos (0,80 a 0,98; 12 semillas). Si infectan a cualquiera, 0,64 veces (0,59 a 0,70; 12 semillas; exploratorio).
+- **24.1. Con la mortalidad normal y el contagio a una casilla, los parásitos que solo infectan a los parecidos a su modelo se extinguen con umbrales de hasta 0,2** (36 semillas de 36: 8, 8, 8 y 12), y tanto
+  más tarde cuanto más ancho es el umbral. Con 0,3 siguen en 4 de 8 a los 50 años, y en 3 de esas 4 iban a menos. Con 0,2 y la mortalidad partida por 4 siguen en 6 de 6 a los 30 años, pero en muchas menos generaciones.
+  Los que infectan a cualquiera siguen en 12 de 12.
+- **24.2. No se sabe si ser raro protege, si da biodiversidad ni si hay carrera sin fin**: con el criterio fijado, sin contestar. Mirado después, con umbral 0,2 y mientras hay parásitos, los raros
+  dejan más descendencia (+0,39 y +0,41 frente a los dos controles; 11 semillas de 12). La muestra está sesgada: falta la semilla en la que antes escaparon los hospedadores.
+- **24.3. Con umbral 0,2 no se ha visto más diversidad que sin parásitos; con umbrales más estrechos sí, y solo los primeros años.** Con 0,2, los tipos son 0,65 veces los de `sin` en los años 25 a 35, mientras se van
+  extinguiendo, y no se distinguen después (1,09; de 0,97 a 1,23; 12 semillas). Con umbrales de 0,05 a 0,15 hay de 1,3 a 1,8 veces los tipos de `sin` en los años 5 a 10, y 2,3 si además el modelo muta cuatro veces más (8 semillas en cada caso).
+  En los años 15 a 20 ya no se nota la diferencia, porque los mundos sin parásitos los alcanzan. Todo esto se ha mirado después de ver los datos. Si infectan a cualquiera, 0,64 veces (0,59 a 0,70; 12 semillas; exploratorio).
 - **24.4. El robo se queda en un valor intermedio:** 1,64 % de la energía por ciclo, el mismo en las 12 semillas y empezando de otra manera, justo por debajo del que no deja criar al hospedador (1,8 %).
-- **24.5. El robo baja con la mortalidad de los hospedadores (0,91 veces al multiplicarla por 16; 5 semillas) y con el alcance del contagio (0,82 veces con todo el tablero; 6 semillas).** Las dos cosas, al revés de lo previsto.
+- **24.5. Más mortalidad de los hospedadores no da más robo, y un contagio que llega más lejos da menos.** De un cuarto de la mortalidad normal a la normal no se nota diferencia; al doble baja un 3 % y al cuádruple, un 10 % (6 y 5 semillas,
+  frente a 12; ese desglose, mirado después). Con el contagio a todo el tablero, 0,82 veces (6 semillas). La ficha predecía que subiría con la mortalidad, y Boots y Sasaki (1999), que subiría con el alcance.
 - **24.6. Los parásitos pueden acabar con los hospedadores, y siempre ha sido en menos de un año:** en 7 corridas, con luz constante (2 de 6), contagio lejos (2 de 6 con radio 4; 2 de 6 con umbral 0,2 y radio 2) o robo inicial alto (1 de 6).
 
 ## Límites de los resultados
@@ -367,7 +394,8 @@ Todos **sin revisar por Juan Luis**. Valen para una tabla del código, 0,0005 mu
 1. **Barrer la mutación** (tres valores al menos) con corridas de 100 años: es lo que falta para saber si se extinguen siempre.
 2. **Que el umbral sea un gen del parásito.** En Avida acaban siendo generalistas.
 3. **Que esconderse cueste**: comparar solo las letras de los genes, o que haya varias capacidades útiles.
-4. Contestar 2, 3 y 4 con un criterio nuevo, fijado antes y con semillas nuevas, que mida **mientras hay parásitos** en vez de exigir que lleguen al final.
+4. Contestar 2, 3 y 4 con un criterio nuevo, fijado antes y con semillas nuevas, que mida **mientras hay parásitos** en vez de exigir que lleguen al final. **Con umbrales estrechos** (0,05 a 0,15) y no solo con 0,2:
+   ahí está la pista más clara de que los parásitos especializados diversifican.
 5. Retirar los parásitos o apagar la mutación a mitad, como en Zaman y otros (2011 y 2014), y empezar con hospedadores ya diversos.
 
 ## Cómo repetirlo
@@ -383,7 +411,7 @@ node herramientas/parasitos-analisis.mjs /tmp/eco-cola/exp24-crudos
 ```
 mkdir -p /tmp/exp24-medidas && tar -xzf experimentos/24-parasitos/resultados/medidas.tar.gz -C /tmp/exp24-medidas
 node herramientas/parasitos-analisis.mjs /tmp/exp24-medidas     # criterios.txt, semillas.csv y anios.csv
-node herramientas/parasitos-posterior.mjs /tmp/exp24-medidas    # posterior.txt y sus dos CSV
+node herramientas/parasitos-posterior.mjs /tmp/exp24-medidas    # posterior.txt y sus tres CSV
 node herramientas/graficas-parasitos.mjs                        # las gráficas, desde los CSV de resultados/
 ```
 
@@ -402,7 +430,7 @@ Todas de Claude, 2026-12-26, **sin revisar por Juan Luis** (la revisión indepen
 | Un parásito por hospedador | Más simple; el que llega primero se queda | `parasitosPorHospedador` |
 | Serie principal con umbral 0,2 | Es la única que se mantenía en los pilotos sin infectar a cualquiera | Otro umbral |
 | Los parásitos aparecen en el año 5 | Con la población asentada, se compara con el mismo mundo sin ellos | `anioParasitos` |
-| La app abre la semilla 10 con umbral 0,2 (27-12, con los datos vistos) | Es la de la tanda en la que antes se ve todo: se extinguen en el año 15. No es la típica | Otra semilla de 2 a 13: se extinguen entre los años 23 y 33 |
+| La app abre la semilla 10 con umbral 0,2 (27-12, con los datos vistos) | Es la de la tanda en la que antes se ve todo: se extinguen en el año 15. No es la típica. El año 15 es el de la tanda; con el código ya junto con `main` y los parámetros que carga la app se ha comprobado que da los mismos organismos e infectados hasta el año 11,9 (47 muestras), cuando quedan 627 infectados de 2 047 | Otra semilla de 2 a 13: se extinguen entre los años 23 y 33 |
 
 ## Antecedentes
 

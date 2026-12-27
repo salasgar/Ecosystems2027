@@ -83,3 +83,64 @@ F. Robo de los parásitos especializados mientras viven (muestras del año 11 en
    u0.2: 0,005 cuando encajan con menos de la mitad de los hospedadores (12 semillas); 0,016 cuando encajan con el 90 % o más (4 semillas)
    u0.3: 0,00532 cuando encajan con menos de la mitad de los hospedadores (8 semillas); 0,0163 cuando encajan con el 90 % o más (8 semillas)
    u0.2-m0.25: 0,00371 cuando encajan con menos de la mitad de los hospedadores (1 semillas); 0,0128 cuando encajan con el 90 % o más (5 semillas)
+
+G. Diversidad frente a «sin» en los primeros años, según el umbral (cociente, muestras independientes)
+   Añadida tras la revisión de las conclusiones: el apartado B empieza en el año 11 y no veía los umbrales estrechos. Todas las semillas que
+   llegan al final del tramo, tengan parásitos o no. Menos en u0.1 y u0.2, las corridas se cortan 5 años después de la extinción.
+   u0.05, tipos: años 5-10, 1,36 (95 %: 1,23 a 1,51; 8 y 12 semillas) · años 7-12, 1,66 (95 %: 1,4 a 1,97; 8 y 12 semillas) · años 10-15, 1,56 (95 %: 1,17 a 2,1; 5 y 12 semillas) · años 15-20, — (95 %: — a —; 0 y 12 semillas)
+   u0.05, tipos con el doble de corte: años 5-10, 1 (95 %: 1 a 1; 8 y 12 semillas) · años 10-15, 0,998 (95 %: 0,99 a 1,01; 5 y 12 semillas)
+   u0.05, distancia media: años 5-10, 1,26 (95 %: 1,14 a 1,4; 8 y 12 semillas) · años 10-15, 1,15 (95 %: 1,04 a 1,27; 5 y 12 semillas)
+   u0.1, tipos: años 5-10, 1,8 (95 %: 1,27 a 2,54; 8 y 12 semillas) · años 7-12, 1,76 (95 %: 1,14 a 2,72; 8 y 12 semillas) · años 10-15, 1,34 (95 %: 0,877 a 2,05; 8 y 12 semillas) · años 15-20, 0,955 (95 %: 0,678 a 1,34; 8 y 12 semillas)
+   u0.1, tipos con el doble de corte: años 5-10, 1,01 (95 %: 0,992 a 1,03; 8 y 12 semillas) · años 10-15, 1,18 (95 %: 1 a 1,38; 8 y 12 semillas)
+   u0.1, distancia media: años 5-10, 1,33 (95 %: 1,04 a 1,69; 8 y 12 semillas) · años 10-15, 1,27 (95 %: 1,06 a 1,52; 8 y 12 semillas)
+   u0.1-muta, tipos: años 5-10, 2,34 (95 %: 1,87 a 2,93; 8 y 12 semillas) · años 7-12, 2,46 (95 %: 1,95 a 3,1; 8 y 12 semillas) · años 10-15, 1,88 (95 %: 1,41 a 2,51; 8 y 12 semillas) · años 15-20, 0,979 (95 %: 0,595 a 1,61; 6 y 12 semillas)
+   u0.1-muta, tipos con el doble de corte: años 5-10, 1,01 (95 %: 1 a 1,02; 8 y 12 semillas) · años 10-15, 1,2 (95 %: 1,1 a 1,3; 8 y 12 semillas)
+   u0.1-muta, distancia media: años 5-10, 1,55 (95 %: 1,38 a 1,75; 8 y 12 semillas) · años 10-15, 1,44 (95 %: 1,3 a 1,61; 8 y 12 semillas)
+   u0.15, tipos: años 5-10, 1,3 (95 %: 1,03 a 1,65; 8 y 12 semillas) · años 7-12, 1,44 (95 %: 1,07 a 1,93; 8 y 12 semillas) · años 10-15, 1,41 (95 %: 0,98 a 2,03; 8 y 12 semillas) · años 15-20, 1,04 (95 %: 0,613 a 1,75; 5 y 12 semillas)
+   u0.15, tipos con el doble de corte: años 5-10, 1,08 (95 %: 0,964 a 1,21; 8 y 12 semillas) · años 10-15, 1,41 (95 %: 1,15 a 1,73; 8 y 12 semillas)
+   u0.15, distancia media: años 5-10, 0,967 (95 %: 0,689 a 1,36; 8 y 12 semillas) · años 10-15, 1,37 (95 %: 1,13 a 1,65; 8 y 12 semillas)
+   u0.2, tipos: años 5-10, 0,917 (95 %: 0,841 a 0,999; 12 y 12 semillas) · años 7-12, 0,863 (95 %: 0,711 a 1,05; 12 y 12 semillas) · años 10-15, 0,868 (95 %: 0,628 a 1,2; 12 y 12 semillas) · años 15-20, 1,01 (95 %: 0,691 a 1,48; 12 y 12 semillas)
+   u0.2, tipos con el doble de corte: años 5-10, 1 (95 %: 1 a 1; 12 y 12 semillas) · años 10-15, 1,06 (95 %: 1 a 1,13; 12 y 12 semillas)
+   u0.2, distancia media: años 5-10, 0,553 (95 %: 0,448 a 0,681; 12 y 12 semillas) · años 10-15, 0,911 (95 %: 0,74 a 1,12; 12 y 12 semillas)
+   u0.3, tipos: años 5-10, 0,889 (95 %: 0,816 a 0,968; 8 y 12 semillas) · años 7-12, 0,692 (95 %: 0,589 a 0,813; 8 y 12 semillas) · años 10-15, 0,434 (95 %: 0,339 a 0,555; 8 y 12 semillas) · años 15-20, 0,382 (95 %: 0,292 a 0,5; 8 y 12 semillas)
+   u0.3, tipos con el doble de corte: años 5-10, 1 (95 %: 1 a 1; 8 y 12 semillas) · años 10-15, 0,996 (95 %: 0,989 a 1; 8 y 12 semillas)
+   u0.3, distancia media: años 5-10, 0,458 (95 %: 0,368 a 0,57; 8 y 12 semillas) · años 10-15, 0,472 (95 %: 0,406 a 0,549; 8 y 12 semillas)
+   todos, tipos: años 5-10, 0,889 (95 %: 0,821 a 0,961; 12 y 12 semillas) · años 7-12, 0,693 (95 %: 0,591 a 0,811; 12 y 12 semillas) · años 10-15, 0,425 (95 %: 0,333 a 0,542; 12 y 12 semillas) · años 15-20, 0,38 (95 %: 0,286 a 0,506; 12 y 12 semillas)
+   todos, tipos con el doble de corte: años 5-10, 1 (95 %: 1 a 1; 12 y 12 semillas) · años 10-15, 0,996 (95 %: 0,989 a 1; 12 y 12 semillas)
+   todos, distancia media: años 5-10, 0,462 (95 %: 0,383 a 0,559; 12 y 12 semillas) · años 10-15, 0,453 (95 %: 0,397 a 0,516; 12 y 12 semillas)
+   Tipos, solo en las muestras del año 6 en adelante con un 5 % de infectados o más, frente a las mismas fechas de «sin» (media de sus 12 semillas):
+   u0.05: 1,26 (95 %: 1,12 a 1,41; 8 semillas); semillas por encima de 1: 8
+   u0.1: 1,83 (95 %: 1,33 a 2,52; 8 semillas); semillas por encima de 1: 8
+   u0.1-muta: 2,29 (95 %: 2,09 a 2,51; 8 semillas); semillas por encima de 1: 8
+   u0.15: 1,48 (95 %: 1,16 a 1,89; 8 semillas); semillas por encima de 1: 8
+   u0.2: 0,886 (95 %: 0,794 a 0,989; 12 semillas); semillas por encima de 1: 3
+   u0.3: 0,631 (95 %: 0,549 a 0,724; 8 semillas); semillas por encima de 1: 0
+   Tipos efectivos (sin comparar) en los años 5-10, 10-15 y 15-20:
+   sin: 1,16 (12 semillas) · 2,39 (12 semillas) · 4,35 (12 semillas)
+   u0.05: 1,58 (8 semillas) · 3,73 (5 semillas) · — (0 semillas)
+   u0.1: 2,09 (8 semillas) · 3,19 (8 semillas) · 4,15 (8 semillas)
+   u0.1-muta: 2,72 (8 semillas) · 4,5 (8 semillas) · 4,26 (6 semillas)
+   u0.15: 1,51 (8 semillas) · 3,36 (8 semillas) · 4,51 (5 semillas)
+
+H. El cociente de tipos de u0.2, partido: mientras se extinguen los parásitos y cuando ya no queda ninguno (el último, en el año 33,1)
+   años 25 a 35, u0.2 / sin: 0,651 (95 %: 0,545 a 0,777; 12 y 12 semillas)
+   años 25 a 35, u0.2 / todos: 1,03 (95 %: 0,879 a 1,21; 12 y 12 semillas)
+   años 35 a 50, u0.2 / sin: 1,09 (95 %: 0,972 a 1,23; 12 y 12 semillas)
+   años 35 a 50, u0.2 / todos: 1,69 (95 %: 1,48 a 1,93; 12 y 12 semillas)
+   ritmo de cambio de las letras inútiles de u0.2 en los años 35 a 50: 0,997 (95 %: 0,978 a 1,02; 12 semillas)
+
+I. El robo con cada mortalidad frente a la normal (todos; muestras independientes)
+   todos-m0.25 / todos: 0,985 (95 %: 0,968 a 1; 6 y 12 semillas)
+   todos-m0.5 / todos: 1 (95 %: 0,999 a 1,01; 6 y 12 semillas)
+   todos-m2 / todos: 0,97 (95 %: 0,968 a 0,973; 6 y 12 semillas)
+   todos-m4 / todos: 0,897 (95 %: 0,895 a 0,899; 5 y 12 semillas)
+   todos-m0.25, robo en los años 35-40, 40-45 y 45-50: 0,0159 · 0,0162 · 0,0164
+   todos, robo en los años 35-40, 40-45 y 45-50: 0,0164 · 0,0164 · 0,0164
+
+J. La ventaja de los raros de u0.2 (apartado B), según cuántos años con parásitos se pidan a cada semilla
+   3 años o más, frente a sin: 0,325 (95 %: 0,156 a 0,493; 12 semillas)
+   3 años o más, frente a todos: 0,367 (95 %: 0,225 a 0,509; 12 semillas)
+   5 años o más, frente a sin: 0,389 (95 %: 0,287 a 0,491; 11 semillas)
+   5 años o más, frente a todos: 0,409 (95 %: 0,288 a 0,529; 11 semillas)
+   10 años o más, frente a sin: 0,389 (95 %: 0,287 a 0,491; 11 semillas)
+   10 años o más, frente a todos: 0,409 (95 %: 0,288 a 0,529; 11 semillas)

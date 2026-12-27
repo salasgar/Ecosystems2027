@@ -344,8 +344,9 @@ aceptada de la ventaja del sexo (es la idea de los caracoles de «Reproducción 
 asexual»); y con la 8. Dos ideas de Juan Luis van en esta dirección:
 [los parásitos con un hospedador modelo](experimentos/IDEAS.md#parásitos-con-un-hospedador-modelo) y
 [los atacantes con la secuencia de su víctima](experimentos/IDEAS.md#b-atacantes-con-la-secuencia-de-su-víctima).
-La primera se ha probado en el [experimento 24](experimentos/24-parasitos/EXPERIMENTO.md): los parásitos especializados se
-extinguen, así que la carrera se para (sin revisar por Juan Luis).
+La primera se ha probado en el [experimento 24](experimentos/24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2, la
+mortalidad normal y la mutación probada, los parásitos especializados se extinguieron, y no se ha podido contestar si hay carrera sin
+fin (sin revisar por Juan Luis).
 
 ### E. Muchas crías baratas o pocas crías caras
 

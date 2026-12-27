@@ -4,7 +4,8 @@
 //
 //   node herramientas/parasitos-posterior.mjs [carpeta de crudos] [carpeta de resultados]
 //
-// Escribe posterior.txt (lo mismo que sale por pantalla), posterior-semillas.csv y posterior-lustros.csv.
+// Escribe posterior.txt (lo mismo que sale por pantalla), posterior-semillas.csv, posterior-lustros.csv
+// y posterior-primeros-anios.csv.
 
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -136,8 +137,56 @@ for (const s of ESPECIALIZADAS) {
   di(`   ${s}: ${cifra(geo(v))} cuando encajan con menos de la mitad de los hospedadores (${val(v).length} semillas); ${cifra(geo(w))} cuando encajan con el 90 % o más (${val(w).length} semillas)`);
 }
 
+// ------------------------------------------------------------------ añadido tras la revisión independiente de las conclusiones (27-12)
+di('\nG. Diversidad frente a «sin» en los primeros años, según el umbral (cociente, muestras independientes)');
+di('   Añadida tras la revisión de las conclusiones: el apartado B empieza en el año 11 y no veía los umbrales estrechos. Todas las semillas que');
+di('   llegan al final del tramo, tengan parásitos o no. Menos en u0.1 y u0.2, las corridas se cortan 5 años después de la extinción.');
+const enTramo = (d, a, b, f) => (d.cortada !== null && d.cortada <= b * A ? NaN : media(d.muestras.filter((x) => x.N && anio(x) > a && anio(x) <= b).map((x) => Math.log(f(x)))));
+const deSerie = (s, a, b, f) => corridas(s).map(([, d]) => enTramo(d, a, b, f));
+const TIPOS = (x) => x.hosp.tipos;
+const primeros = [];
+for (const s of ['u0.05', 'u0.1', 'u0.1-muta', 'u0.15', 'u0.2', 'u0.3', 'todos']) {
+  for (const [nombre, clave, tramos] of [['tipos', 'tipos', [[5, 10], [7, 12], [10, 15], [15, 20]]], ['tipos con el doble de corte', 'tiposAnchos', [[5, 10], [10, 15]]], ['distancia media', 'distancia', [[5, 10], [10, 15]]]]) {
+    di(`   ${s}, ${nombre}: ${tramos.map(([a, b]) => {
+      const v = deSerie(s, a, b, (x) => x.hosp[clave]), q = independientes(v, deSerie('sin', a, b, (x) => x.hosp[clave]));
+      if (clave === 'tipos') primeros.push([s, a, b, val(v).length, geo(v.map(Math.exp)), Math.exp(q.m), Math.exp(q.a), Math.exp(q.b)]);
+      return `años ${a}-${b}, ${texto(q, Math.exp)}`;
+    }).join(' · ')}`);
+  }
+}
+di('   Tipos, solo en las muestras del año 6 en adelante con un 5 % de infectados o más, frente a las mismas fechas de «sin» (media de sus 12 semillas):');
+const deSin = new Map();
+for (const [, d] of corridas('sin')) for (const x of d.muestras) if (x.N) deSin.set(x.dia, [...(deSin.get(x.dia) ?? []), Math.log(x.hosp.tipos)]);
+for (const s of ['u0.05', 'u0.1', 'u0.1-muta', 'u0.15', 'u0.2', 'u0.3']) {
+  const v = corridas(s).map(([, d]) => media(d.muestras.filter((x) => anio(x) > 6 && x.infectados >= 0.05 * x.N && deSin.has(x.dia)).map((x) => Math.log(x.hosp.tipos) - media(deSin.get(x.dia)))));
+  di(`   ${s}: ${texto(intervalo(v), Math.exp)}; semillas por encima de 1: ${val(v).filter((x) => x > 0).length}`);
+}
+di('   Tipos efectivos (sin comparar) en los años 5-10, 10-15 y 15-20:');
+for (const s of ['sin', 'u0.05', 'u0.1', 'u0.1-muta', 'u0.15']) di(`   ${s}: ${[[5, 10], [10, 15], [15, 20]].map(([a, b]) => { const v = deSerie(s, a, b, TIPOS); return `${cifra(Math.exp(media(v)))} (${val(v).length} semillas)`; }).join(' · ')}`);
+
+di('\nH. El cociente de tipos de u0.2, partido: mientras se extinguen los parásitos y cuando ya no queda ninguno (el último, en el año 33,1)');
+for (const [a, b] of [[25, 35], [35, 50]]) for (const c of ['sin', 'todos']) di(`   años ${a} a ${b}, u0.2 / ${c}: ${texto(independientes(deSerie('u0.2', a, b, TIPOS), deSerie(c, a, b, TIPOS)), Math.exp)}`);
+di(`   ritmo de cambio de las letras inútiles de u0.2 en los años 35 a 50: ${texto(intervalo(corridas('u0.2').map(([, d]) => ritmo(d.anuales.filter((x) => anio(x) > 35 && x.gen !== undefined), d.parametros.mutacionLetra))))}`);
+
+di('\nI. El robo con cada mortalidad frente a la normal (todos; muestras independientes)');
+for (const s of ['todos-m0.25', 'todos-m0.5', 'todos-m2', 'todos-m4']) di(`   ${s} / todos: ${texto(independientes(robo(s), robo('todos')), Math.exp)}`);
+for (const s of ['todos-m0.25', 'todos']) di(`   ${s}, robo en los años 35-40, 40-45 y 45-50: ${[35, 40, 45].map((a) => cifra(Math.exp(media(corridas(s).map(([, d]) => media(d.muestras.filter((x) => x.infectados > 0 && anio(x) > a && anio(x) <= a + 5).map((x) => Math.log(x.robo)))))))).join(' · ')}`);
+
+di('\nJ. La ventaja de los raros de u0.2 (apartado B), según cuántos años con parásitos se pidan a cada semilla');
+for (const minimo of [3, 5, 10]) {
+  for (const c of ['sin', 'todos']) {
+    const v = corridas('u0.2').map(([n, d]) => {
+      const deK = new Map(S.get(c).get(n).anuales.map((x) => [x.dia, x]));
+      const pares = conInfectados(d).map((x) => ventaja(x) - ventaja(deK.get(x.dia))).filter(Number.isFinite);
+      return pares.length >= minimo ? media(pares) : NaN;
+    });
+    di(`   ${minimo} años o más, frente a ${c}: ${texto(intervalo(v))}`);
+  }
+}
+
 mkdirSync(R, { recursive: true });
 const csv = (cab, f) => `${[cab.join(';'), ...f.map((q) => q.map((x) => (typeof x === 'number' ? (Number.isFinite(x) ? cifra(x, 5) : '') : x)).join(';'))].join('\n')}\n`;
 writeFileSync(join(R, 'posterior-semillas.csv'), csv(['serie', 'semilla', 'control', 'aniosConInfectados', 'aniosComparados', 'ventajaRaros', 'diferenciaVentaja', 'ritmo', 'cocienteRitmo', 'cocienteTipos'], filas));
 writeFileSync(join(R, 'posterior-lustros.csv'), csv(['serie', 'desde', 'hasta', 'semillas', 'tipos'], decadas));
+writeFileSync(join(R, 'posterior-primeros-anios.csv'), csv(['serie', 'desde', 'hasta', 'semillas', 'tipos', 'cocienteConSin', 'intervaloDesde', 'intervaloHasta'], primeros));
 writeFileSync(join(R, 'posterior.txt'), `${salida.join('\n')}\n`);

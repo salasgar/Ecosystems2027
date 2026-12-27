@@ -102,7 +102,7 @@ function puntos(nombre, titulo, { filas, x: [x0, x1, marcas], rotuloX, izquierda
 {
   const robo = (s) => semillas.filter((r) => r.serie === s).map((r) => 100 * r.robo);
   const fila = (s, rotulo) => ({ rotulo, color: 'b', valores: robo(s), nota: `${robo(s).filter(Number.isFinite).reduce((a, b, _, v) => a + b / v.length, 0).toFixed(2).replace('.', ',')} %` });
-  puntos('robo', 'Parte de la energía que roban los parásitos en cada ciclo al final. Baja al subir la mortalidad de los hospedadores y al llegar más lejos el contagio', {
+  puntos('robo', 'Parte de la energía que roban los parásitos en cada ciclo al final. Baja al subir la mortalidad de los hospedadores por encima de la normal y al llegar más lejos el contagio', {
     filas: [{ titulo: 'Mortalidad de los hospedadores' }, fila('todos-m0.25', '× 0,25'), fila('todos-m0.5', '× 0,5'), fila('todos', '× 1'), fila('todos-m2', '× 2'), fila('todos-m4', '× 4'),
       { titulo: 'Hasta dónde llega el contagio' }, fila('todos-poco', '1 casilla'), fila('todos-poco-r2', '2 casillas'), fila('todos-poco-r4', '4 casillas'), fila('todos-poco-tablero', 'todo el tablero')],
     x: [1.2, 1.8, [1.2, 1.4, 1.6, 1.8]], rotuloX: '% de la energía del hospedador en cada ciclo (con 1,8 ya no podría criar)', izquierda: 200,
