@@ -45,7 +45,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
-**8. Ritmo de la evolución.** El [experimento 19](19-longitud-del-cromosoma/EXPERIMENTO.md) deja que cambie la longitud del cromosoma: con un solo gen útil, se acorta más cuanto más cuesta la letra; con varios, se alarga aunque cueste. De la velocidad de la evolución, nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
+**8. Ritmo de la evolución.** El [experimento 19](19-longitud-del-cromosoma/EXPERIMENTO.md) deja que cambie la longitud del cromosoma: con un solo gen útil, se acorta más cuanto más cuesta la letra; con varios, se alarga aunque cueste. El [experimento 21](21-fosiles-de-transicion/EXPERIMENTO.md) hace aparecer un tóxico: si llega de golpe, la especie se hunde y cambia muy deprisa, pero eligiendo entre variantes que ya tenía; si llega poco a poco, cambia sin hundirse, y las transiciones dejan pocos fósiles sobre todo porque duran poco (hallazgos 21.1-21.5, sin revisar por Juan Luis). También se acercan: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
 
 - Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
 
@@ -761,6 +761,10 @@ Sin programar. Es la «absorción» de la nota de 2011, con el punto de partida 
 Una especie que evoluciona deprisa está mal adaptada, así que tendría poca población, poca
 extensión y poca duración. Las especies estables serían numerosas y longevas. Esto se podría
 comprobar en la simulación.
+
+🔗 Hecho en el [experimento 21](21-fosiles-de-transicion/EXPERIMENTO.md) (hallazgos 21.1-21.5, sin revisar por Juan Luis): casi toda la escasez viene de la poca duración; la poca población cuenta
+solo si la presión llega de golpe, y como causa secundaria. Quedan por hacer: colonizar una zona con tóxico, la forma vieja compitiendo con la nueva, subidas intermedias y
+«el paleontólogo a ciegas» (dar unos pocos fósiles a un método que no sepa nada más y ver si ve un salto donde hubo un cambio gradual).
 
 #### ¿Dónde se evoluciona más deprisa?
 

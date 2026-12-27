@@ -455,6 +455,15 @@ Dos opciones del cromosoma circular, apagadas por defecto. El porqué está en l
   los cinco genes opcionales (almacén, umbral, reserva, distancia y longevidad) y se estorba con la del umbral: mejor no
   encender a la vez `sexo = gen` y `umbralCromosoma`.
 
+## Tóxicos que aparecen un año (experimento 21)
+
+Dos parámetros del cromosoma circular, a 0 por defecto (los tóxicos están desde el principio, con todo su coste). El porqué está en la
+[ficha del experimento 21](experimentos/21-fosiles-de-transicion/EXPERIMENTO.md).
+
+- **`inicioToxicos`.** Hasta que empieza ese año, los tóxicos no cuestan nada. Las capacidades de resistirlos ya existen, pero no sirven.
+- **`aniosSubidaToxicos`.** Desde ese año, el coste sube en línea recta, de 0 al entero, durante esos años. Se recalcula al empezar cada día; con 0, llega de golpe.
+- No gastan azar. Valen a la vez para los dos tóxicos, y se multiplican por lo que cueste el tóxico en cada casilla y por lo que no se resista.
+
 ## Contabilidad de energía
 
 `mundo.cont` acumula cada partida. Siempre se cumple:

@@ -379,6 +379,23 @@ ecosistema. Sin revisar por Juan Luis.
 - **En el experimento 23, ¿ayuda el sexo a salir de los callejones?** Sin sexo se quedaron atascadas 3 semillas de 16; con sexo, ninguna.
   Son pocas para saberlo.
 
+## Experimento 21: la escasez de fósiles de formas de transición
+
+Ficha: [21-fosiles-de-transicion/EXPERIMENTO.md](21-fosiles-de-transicion/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras en el que un año aparece un tóxico en todo el tablero; 40 años. Salvo que se diga otra cosa, tablero de 64 × 32 y de 12 a 24 semillas.
+
+- **21.1. Una presión nueva solo deja menos fósiles por falta de población si llega de golpe, y es una causa secundaria:** 1,77 veces menos organismos en los tramos
+  de cambio rápido (10 semillas salvadas de 12). Si llega en 20 años, los mismos; si llega en 20 años hasta exigir una capacidad nueva, 1,04 veces menos. Casi toda la escasez viene
+  de que el cambio dura poco: en parte por definición, porque se eligen los tramos rápidos (×3 también sin tóxico), y en parte por el tóxico (×64 de golpe).
+- **21.2. El hundimiento no deja pocos muertos:** 0,84 veces los del mismo tiempo antes del tóxico. En los tramos rápidos hay menos organismos, pero mueren más deprisa, y los
+  fósiles por año salen iguales (×1,02 ± 0,06; visto después de los datos).
+- **21.3. En los hundimientos se cambia mucho más deprisa, también por generación (10 de 10), pero eligiendo entre lo que ya había.** El antepasado de los supervivientes tenía ya
+  3,1 ± 0,3 niveles más de fotosíntesis que la media. Las cinco poblaciones que se extinguieron no tenían a nadie capaz de pagar el tóxico; de las 19 que se salvaron, 18 sí (tableros de 64 × 32 y 32 × 16; visto después de los datos).
+- **21.4. Si hace falta una capacidad nueva, la consigue mejor la población grande:** se salvan 9 de 24 mundos de 512 casillas, 22 de 24 de 2 048 (p = 0,0002) y 6 de 6 de 8 192. No se ha
+  visto que la pequeña llegue antes.
+- **21.5. De una presión que crece sale una forma nueva que dura:** en los 22 mundos salvados de 24, la especie acaba viviendo con un tóxico que antes la habría matado, y en 21 con una capacidad
+  que no tenía. Sin tóxico, en ninguno de 24.
+
 ## Experimento 22: crías baratas o caras según la latitud
 
 Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
