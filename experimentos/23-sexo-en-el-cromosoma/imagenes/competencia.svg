@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="Parte del gen del sexo a los 4 años menos la del control. Con cualquier vecino de pareja o con coste 100 o 200 se pierde; gratis, con coste 50 o sin mezcla, el intervalo incluye el cero en los dos ambientes">
+<title>Parte del gen del sexo a los 4 años menos la del control. Con cualquier vecino de pareja o con coste 100 o 200 se pierde; gratis, con coste 50 o sin mezcla, el intervalo incluye el cero en los dos ambientes</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .error { stroke-width: 1.5; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; }
+  }
+</style>
+<text x="4" y="16" text-anchor="start" class="suave">Parte del gen del sexo a los 4 años, menos la del control</text><line class="rejilla" x1="56" x2="570" y1="292" y2="292"/><text x="49" y="296" text-anchor="end" class="suave">−0,6</text><line class="rejilla" x1="56" x2="570" y1="240.4" y2="240.4"/><text x="49" y="244.4" text-anchor="end" class="suave">−0,4</text><line class="rejilla" x1="56" x2="570" y1="188.8" y2="188.8"/><text x="49" y="192.8" text-anchor="end" class="suave">−0,2</text><line class="eje" x1="56" x2="570" y1="137.2" y2="137.2"/><text x="49" y="141.2" text-anchor="end" class="suave">0</text><line class="rejilla" x1="56" x2="570" y1="85.6" y2="85.6"/><text x="49" y="89.6" text-anchor="end" class="suave">+0,2</text><line class="rejilla" x1="56" x2="570" y1="34" y2="34"/><text x="49" y="38" text-anchor="end" class="suave">+0,4</text><text x="313" y="332" text-anchor="middle" class="suave"></text><text x="98.8" y="310" text-anchor="middle" class="suave">cualquiera,</text><text x="98.8" y="325" text-anchor="middle" class="suave">gratis</text><line class="error a" x1="87.7" x2="87.7" y1="268.9" y2="232.1"/><circle class="fa" cx="87.7" cy="250.5" r="4.5"/><line class="error b" x1="110" x2="110" y1="252" y2="189.5"/><circle class="fb" cx="110" cy="220.8" r="4.5"/><text x="184.5" y="310" text-anchor="middle" class="suave">dispuesta,</text><text x="184.5" y="325" text-anchor="middle" class="suave">sin mezcla</text><line class="error a" x1="173.4" x2="173.4" y1="171.2" y2="126.9"/><circle class="fa" cx="173.4" cy="149" r="4.5"/><line class="error b" x1="195.6" x2="195.6" y1="151.4" y2="37.8"/><circle class="fb" cx="195.6" cy="94.6" r="4.5"/><text x="270.2" y="310" text-anchor="middle" class="suave">dispuesta,</text><text x="270.2" y="325" text-anchor="middle" class="suave">gratis</text><line class="error a" x1="259" x2="259" y1="178.9" y2="122.2"/><circle class="fa" cx="259" cy="150.5" r="4.5"/><line class="error b" x1="281.3" x2="281.3" y1="167.3" y2="45.8"/><circle class="fb" cx="281.3" cy="106.6" r="4.5"/><text x="355.8" y="310" text-anchor="middle" class="suave">dispuesta,</text><text x="355.8" y="325" text-anchor="middle" class="suave">coste 50</text><line class="error a" x1="344.7" x2="344.7" y1="198.4" y2="123.4"/><circle class="fa" cx="344.7" cy="160.9" r="4.5"/><line class="error b" x1="367" x2="367" y1="174.4" y2="74.2"/><circle class="fb" cx="367" cy="124.3" r="4.5"/><text x="441.5" y="310" text-anchor="middle" class="suave">dispuesta,</text><text x="441.5" y="325" text-anchor="middle" class="suave">coste 100</text><line class="error a" x1="430.4" x2="430.4" y1="207.3" y2="155.6"/><circle class="fa" cx="430.4" cy="181.5" r="4.5"/><line class="error b" x1="452.6" x2="452.6" y1="203.2" y2="135.1"/><circle class="fb" cx="452.6" cy="169.2" r="4.5"/><text x="527.2" y="310" text-anchor="middle" class="suave">dispuesta,</text><text x="527.2" y="325" text-anchor="middle" class="suave">coste 200</text><line class="error a" x1="516" x2="516" y1="261.5" y2="224.2"/><circle class="fa" cx="516" cy="242.8" r="4.5"/><line class="error b" x1="538.3" x2="538.3" y1="251.4" y2="181.4"/><circle class="fb" cx="538.3" cy="216.4" r="4.5"/><circle class="fa" cx="580" cy="60" r="4"/><text x="588" y="64" text-anchor="start">estable</text><circle class="fb" cx="580" cy="80" r="4"/><text x="588" y="84" text-anchor="start">cambia</text>
+</svg>

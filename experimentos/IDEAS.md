@@ -33,15 +33,15 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas. El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md) la toca de paso: en un autómata sin azar, del caos salen solas naves de presas y depredadores en algunas reglas (hallazgos 20.3 y 20.5, sin revisar por Juan Luis).
 
-- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
 - Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
-**7. Reproducción sexual.** Nada: el motor no tiene sexos ni genes con alelos.
+**7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, a los 4 años no se distingue del azar gratis o con un coste de 50, y se pierde con 200 (con 100, claro en el ambiente estable y justo en el límite en el que cambia). Mezclar sirve, pero tener pareja al azar estorba casi lo mismo: no se ha visto que el sexo acelere la adaptación, y en el ambiente estable y en el rápido baja los niveles (hallazgos 23.1-23.5, sin revisar por Juan Luis). Sigue sin haber dos sexos, elección de pareja ni alelos.
 
 - Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
@@ -49,7 +49,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
 
-**9. Ciclo vital.** Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases.
+**9. Ciclo vital.** La muerte al azar no depende de la edad ni de los genes, y no hay fases. El [experimento 22](22-crias-baratas-o-caras/EXPERIMENTO.md) mide la reserva que se da a cada cría según la latitud; con noches normales no pasa el criterio fijado, y con noches cortas la causa no está clara (hallazgos 22.1-22.4, sin revisar por Juan Luis).
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
@@ -57,13 +57,13 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
-**11. Complejidad a partir de reglas simples.** Nada hecho a propósito. Lo más cercano es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
+**11. Complejidad a partir de reglas simples.** El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md), un Juego de la Vida con depredadores, da caos en 11 de 12 reglas elegidas al azar, y naves de presas y depredadores que salgan solas se han visto en 2: la característica queda a medias (hallazgos 20.1-20.5, sin revisar por Juan Luis). También se acerca el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
 
-- Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
+- Ideas: [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (hecho en el experimento 20; lo que queda está allí) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** Nada medido. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7).
 
-- Ideas: [Callejones evolutivos sin salida](#callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
+- Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
 **Fuera de las numeradas.**
 
@@ -139,7 +139,7 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
 
-### Variantes deterministas del Juego de la Vida
+### ✅ Variantes deterministas del Juego de la Vida
 
 **Característica:** 11 y 5.
 
@@ -174,6 +174,14 @@ Notas de Claude:
   estado es comido por el siguiente, como en piedra, papel o tijera) y el de Greenberg-Hastings
   (reposo, excitado y refractario). Los dos dan ondas y espirales parecidas a las de presa y
   depredador.
+
+**Hecho en el [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md)** (2026-12-27, sin revisar por Juan Luis), con
+presa y depredador; los otros aspectos de los ecosistemas, no. Ideas que han salido de él, de Claude:
+
+- La misma regla con un poco de azar, para ver si la oscilación crece, como en los modelos en que la mantiene el azar.
+- Que la regla de cada organismo se herede y mute: qué reglas se quedan con el tablero.
+- Buscar qué pasa en los choques de naves: si alguna combinación deja una copia de más.
+- Una medida de estructura que sirva en un tablero lleno, donde no hay figuras sueltas.
 
 ### Parásitos con un hospedador modelo
 
@@ -221,7 +229,10 @@ tenía otra manera de especializarse: «llaves» del parásito que encajan en «
 El genoma modelo recuerda al «modelo ideal de belleza» de [Atracción sexual](#atracción-sexual): en
 los dos casos se compara a otro organismo con un modelo heredado, con una tolerancia.
 
-### Callejones evolutivos sin salida
+### 🔧 Callejones evolutivos sin salida
+
+Es el [experimento 18](18-callejones/EXPERIMENTO.md), hecho el 2026-12-26. Compara la regla de hoy con
+que las copias se sumen; copiar trozos y recombinar quedan para después.
 
 **Característica:** 12. La idea general está en
 [FILOSOFIA.md](../FILOSOFIA.md#12-callejones-evolutivos-sin-salida).
@@ -275,7 +286,7 @@ Notas de Claude:
 
 - **Equivalentes.** El código que lleva cada linaje sería una marca de su historia que no da
   ventaja ni desventaja: sirve para medir los
-  [callejones evolutivos](#callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
+  [callejones evolutivos](#-callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
   la fotosíntesis salga por azar, y hay que tenerlo en cuenta al comparar con lo ya hecho.
 - **Con características diferentes.** Para que convivan, cada una tiene que ser la mejor en algún
   sitio o en alguna época. Las plantas C4 rinden más con calor y mucha luz, y su fotosíntesis gasta
@@ -339,7 +350,10 @@ multifunción». Allí las letras del atacante se comparaban con un gen de defen
 con cualquier trozo de su genoma. Buscar una secuencia en el genoma de otro también le serviría a
 los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no matan.
 
-#### d) Que las copias de un gen se sumen
+#### 🔧 d) Que las copias de un gen se sumen
+
+Hecha: está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md). Con los genes a 10
+letras, salen del callejón los 10 linajes de 10; a 12 letras, a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
 
 > En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
 > sume (como pasa a veces en la vida real cuando se duplica un gen).
@@ -349,8 +363,9 @@ Notas de Claude:
 - **Abre la salida del callejón poco a poco.** En cuanto la segunda copia tiene el código (4 letras) ya
   suma 1 punto, y desde ahí cada letra acertada suma más. Con la regla de hoy, todo ese camino no da
   ninguna ventaja. Las 4 primeras letras siguen teniendo que salir por azar.
-- **No premia llenar el cromosoma de migajas.** Un gen entero da 14 puntos con 17 letras (0,82 por
-  letra); el código solo, 1 punto con 4 letras (0,25 por letra).
+- **Dos copias del mismo gen no pueden compartir letras.** Sin esa condición, repetir el código
+  seguido tendría trampa: 1024 cuatro veces (16 letras) sumaría 16,5, más que el gen entero (14 con
+  17 letras), porque cada copia aprovecharía las letras de las siguientes.
 - **Hace falta decidir un tope.** La fotosíntesis es la parte de la luz que se aprovecha y la
   reproducción es una probabilidad, así que no pueden pasar del 100 %: la suma se corta en 14. El
   ataque, la defensa y la movilidad sí podrían pasar. Entonces el sitio libre tendría siempre un
@@ -375,6 +390,8 @@ Notas de Claude:
 
 #### f) Reproducción sexual con recombinación
 
+*Hecha: [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md), sin revisar por Juan Luis.*
+
 > Otra cosa que podemos añadir en el experimento 8 es la reproducción sexual con recombinación de los
 > cromosomas.
 
@@ -390,8 +407,22 @@ Notas de Claude:
   reglas (la A de [FILOSOFIA.md](../FILOSOFIA.md#a-la-aparición-de-las-especies)).
 - **Junto con los [parásitos](#parásitos-con-un-hospedador-modelo)** permitiría probar si el sexo
   compensa porque cambia los genomas más deprisa de lo que ellos se adaptan (característica 7).
-- **Es la que más trabajo pide:** el motor no tiene crías de dos progenitores. Por decidir: con quién
+- **Es la que más trabajo pedía** (ya está): el motor no tenía crías de dos progenitores. Por decidir: con quién
   se cruza cada uno, cuánto pone cada progenitor y si reproducirse con sexo o sin él es un gen.
+
+Ideas que salen del experimento 23 (Claude, sin revisar por Juan Luis):
+
+- **Que la pareja no sea cualquiera.** En el 23, la pareja se elige sin mirar cómo le va, y heredar de ella quita casi todo lo
+  que da mezclar (que sea por eso es un razonamiento, sin medir). Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
+  a la [atracción sexual](#atracción-sexual).
+- **¿Saca el sexo de los callejones?** Sin sexo, 3 semillas de 16 se quedaron con dos genes solapados y uno a medias; con sexo,
+  ninguna. Son pocas para saberlo: habría que partir de genes ya solapados, como en el experimento 18.
+- **Cambios de ambiente por zonas y a destiempo**, en vez de igual en todo el tablero: así habría en otra parte genes que
+  recuperar (Szöllősi y otros, 2006).
+- **Rechazar a la pareja muy distinta.** Dos poblaciones con los genes en otros sitios siguen intercambiando, a la mitad o menos: ¿se
+  selecciona no cruzarse con la otra, y se corta del todo? (Es la A de FILOSOFIA.)
+- **¿Se separan solas dos mitades de una misma población?** En el 23 se cruzan mal poblaciones que nacieron distintas. Falta
+  partir una en dos, esperar y ver si los genes acaban en otros sitios.
 
 **En qué orden** (propuesta de Claude): primero la d, que es un cambio pequeño y pone a prueba los
 callejones; después la e; luego la b, y la c, que es la b con una regla más. La f y los parásitos, al
@@ -711,6 +742,15 @@ El mecanismo, según la nota de 2011:
 🔗 Es el mismo experimento que el de [Código genético multifunción](#-código-genético-multifunción),
 con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
 [Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
+
+**Sustancias que entran solas y sustancias que no** (Juan Luis, 2026-12-26). En el
+[experimento 32](32-nutrientes-y-toxicos/EXPERIMENTO.md) todas las sustancias del medio entran solas en
+el organismo. Más adelante, como opción, cada una tendría su manera de entrar:
+
+- unas entran de forma natural, y para bloquearlas hace falta un gen;
+- con otras pasa lo contrario: hace falta un gen para que entren.
+
+Sin programar. Es la «absorción» de la nota de 2011, con el punto de partida distinto en cada sustancia.
 
 #### Escasez de fósiles de formas transicionales
 

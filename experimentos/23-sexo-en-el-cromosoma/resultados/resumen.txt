@@ -1,0 +1,246 @@
+# Experimento 23: reproducción sexual en el cromosoma
+# Series: cero-cualquiera (16), cero-dispuesta (16), comp-cambia-cualquiera-0 (16), comp-cambia-dispuesta-0 (16), comp-cambia-dispuesta-100 (16), comp-cambia-dispuesta-200 (16), comp-cambia-dispuesta-50 (16), comp-cambia-entero-0 (16), comp-cambia-nulo (16), comp-estable-cualquiera-0 (16), comp-estable-dispuesta-0 (16), comp-estable-dispuesta-100 (16), comp-estable-dispuesta-200 (16), comp-estable-dispuesta-50 (16), comp-estable-entero-0 (16), comp-estable-nulo (16), comp-rapido-dispuesta-0 (16), comp-rapido-dispuesta-100 (16), comp-rapido-nulo (16), contacto-girado (16), contacto-girado-sin-sexo (16), contacto-mismos (16), origen-entero (16), origen-no (16), origen-siempre (16), sigue-cambia-entero (16), sigue-cambia-no (16), sigue-cambia-siempre (16), sigue-estable-no (16), sigue-estable-siempre (16), sigue-rapido-no (16), sigue-rapido-siempre (16)
+# Las series comp, sigue y contacto de una misma semilla salen del mismo mundo guardado: se comparan por parejas.
+# Las series origen y cero empiezan por separado: entre ellas se comparan como muestras independientes.
+# Extinciones: comp-rapido-dispuesta-0-11 (día 1797), comp-rapido-dispuesta-0-7 (día 2523), comp-rapido-dispuesta-100-8 (día 1429), comp-rapido-nulo-11 (día 1802), comp-rapido-nulo-4 (día 2695), sigue-cambia-entero-11 (día 3576), sigue-cambia-siempre-11 (día 3738), sigue-rapido-no-11 (día 1794), sigue-rapido-no-7 (día 1798), sigue-rapido-siempre-11 (día 1801)
+
+## 1 y 2. Competencia: parte del sexo (código del sexo / código del sexo o del que no hace nada, en la ventana)
+serie | al año | a los 2 | a los 4 | a los 8 | a los 4, menos la nula | semillas > 0,5 y < 0,5 a los 4 | semillas < 0,1 y > 0,9 a los 4 | veredicto | nivel del gen a los 4 | crías sexuales, años 3-4 | F+R a los 8
+comp-estable-nulo | 0,478 ± 0,018 | 0,452 ± 0,019 | 0,44 ± 0,034 | 0,423 ± 0,042 | — | 6 y 10 | 0 y 0 | — | 2,03 ± 0,18 | 0 ± 0 | 21,9 ± 0,71
+comp-estable-cualquiera-0 | 0,0144 ± 0,0031 | 0,00325 ± 0,0017 | 0 ± 0 | 0 ± 0 | -0,439 ± 0,033 | 0 y 16 | 16 y 0 | se pierde | 0,00659 ± 0,0027 | 0 ± 0 | 21,8 ± 0,74
+comp-estable-dispuesta-0 | 0,446 ± 0,016 | 0,414 ± 0,024 | 0,388 ± 0,036 | 0,383 ± 0,063 | -0,0517 ± 0,052 | 3 y 13 | 1 y 0 | no se distingue | 1,6 ± 0,18 | 0,075 ± 0,0068 | 21,8 ± 0,75
+comp-estable-dispuesta-50 | 0,459 ± 0,016 | 0,405 ± 0,029 | 0,348 ± 0,045 | 0,292 ± 0,066 | -0,0918 ± 0,068 | 5 y 11 | 1 y 0 | no se distingue | 1,37 ± 0,21 | 0,065 ± 0,0084 | 21,8 ± 0,77
+comp-estable-dispuesta-100 | 0,388 ± 0,018 | 0,322 ± 0,021 | 0,268 ± 0,039 | 0,231 ± 0,057 | -0,172 ± 0,047 | 3 y 13 | 0 y 0 | se pierde | 0,953 ± 0,12 | 0,043 ± 0,0038 | 21,9 ± 0,74
+comp-estable-dispuesta-200 | 0,177 ± 0,01 | 0,0847 ± 0,013 | 0,0304 ± 0,011 | 0 ± 0 | -0,409 ± 0,034 | 0 y 16 | 15 y 0 | se pierde | 0,105 ± 0,028 | 0,0059 ± 0,0011 | 21,9 ± 0,72
+comp-estable-entero-0 | 0,478 ± 0,02 | 0,449 ± 0,025 | 0,394 ± 0,036 | 0,329 ± 0,067 | -0,0459 ± 0,04 | 2 y 14 | 0 y 0 | no se distingue | 1,6 ± 0,2 | 0,074 ± 0,0077 | 21,9 ± 0,73
+comp-cambia-nulo | 0,477 ± 0,018 | 0,485 ± 0,024 | 0,324 ± 0,057 | 0,233 ± 0,09 | — | 5 y 11 | 2 y 0 | — | 1,75 ± 0,35 | 0 ± 0 | 15,2 ± 0,66
+comp-cambia-cualquiera-0 | 0,0152 ± 0,0032 | 0,00402 ± 0,0019 | 0 ± 0 | 0 ± 0 | -0,324 ± 0,057 | 0 y 16 | 16 y 0 | se pierde | 0,0105 ± 0,0038 | 0 ± 0 | 15,7 ± 0,76
+comp-cambia-dispuesta-0 | 0,446 ± 0,016 | 0,43 ± 0,023 | 0,443 ± 0,078 | 0,618 ± 0,14 | +0,119 ± 0,11 | 5 y 11 | 2 y 3 | no se distingue | 1,89 ± 0,38 | 0,087 ± 0,012 | 15,8 ± 0,64
+comp-cambia-dispuesta-50 | 0,458 ± 0,016 | 0,399 ± 0,026 | 0,374 ± 0,073 | 0,425 ± 0,12 | +0,0499 ± 0,091 | 4 y 12 | 2 y 2 | no se distingue | 1,46 ± 0,24 | 0,073 ± 0,0084 | 15,2 ± 0,72
+comp-cambia-dispuesta-100 | 0,387 ± 0,018 | 0,316 ± 0,027 | 0,2 ± 0,041 | 0,111 ± 0,066 | -0,124 ± 0,062 | 0 y 16 | 6 y 0 | se pierde | 0,729 ± 0,17 | 0,042 ± 0,0073 | 15,3 ± 0,67
+comp-cambia-dispuesta-200 | 0,177 ± 0,011 | 0,0498 ± 0,0085 | 0,017 ± 0,013 | 0 ± 0 | -0,307 ± 0,064 | 0 y 16 | 15 y 0 | se pierde | 0,0273 ± 0,017 | 0,0012 ± 0 | 14,7 ± 0,64
+comp-cambia-entero-0 | 0,479 ± 0,02 | 0,458 ± 0,04 | 0,489 ± 0,076 | 0,387 ± 0,099 | +0,165 ± 0,1 | 8 y 8 | 2 y 2 | no se distingue | 1,67 ± 0,3 | 0,093 ± 0,014 | 14,8 ± 0,66
+comp-rapido-nulo | 0,474 ± 0,017 | 0,529 ± 0,032 | 0,521 ± 0,094 | 0,61 ± 0,13 | — | 8 y 8 | 4 y 4 | — | 2,71 ± 0,68 | 0 ± 0 | 9,89 ± 1,1
+comp-rapido-dispuesta-0 | 0,442 ± 0,017 | 0,466 ± 0,044 | 0,463 ± 0,1 | 0,615 ± 0,13 | -0,0928 ± 0,14 | 6 y 9 | 3 y 4 | no se distingue | 1,72 ± 0,47 | 0,097 ± 0,021 | 10,7 ± 1,1
+comp-rapido-dispuesta-100 | 0,354 ± 0,018 | 0,293 ± 0,038 | 0,305 ± 0,089 | 0,155 ± 0,1 | -0,216 ± 0,082 | 4 y 12 | 6 y 2 | se pierde | 1,36 ± 0,49 | 0,047 ± 0,012 | 10,9 ± 0,88
+
+Ambiente que cambia menos estable, con el mismo coste (parte del sexo a los 4 años, cada una menos su nula).
+Contraste principal: cambia, dispuesta-0. Los demás son exploratorios y piden 3 errores típicos.
+PRINCIPAL cambia dispuesta-0: +0,17 ± 0,1 (11 de 16 positivas, 5 negativas)
+cambia cualquiera-0: +0,115 ± 0,049 (12 de 16 positivas, 4 negativas)
+cambia dispuesta-50: +0,142 ± 0,084 (10 de 16 positivas, 6 negativas)
+cambia dispuesta-100: +0,0477 ± 0,069 (10 de 16 positivas, 6 negativas)
+cambia dispuesta-200: +0,103 ± 0,06 (10 de 16 positivas, 6 negativas)
+cambia entero-0: +0,211 ± 0,1 (13 de 16 positivas, 3 negativas)
+rapido dispuesta-0: -0,0553 ± 0,14 (7 de 15 positivas, 8 negativas)
+rapido dispuesta-100: -0,0442 ± 0,097 (6 de 16 positivas, 10 negativas)
+estable: dispuesta-0 menos entero-0 (con mezcla menos sin mezcla): -0,0058 ± 0,038 (7 de 16 positivas, 9 negativas)
+cambia: dispuesta-0 menos entero-0 (con mezcla menos sin mezcla): -0,0465 ± 0,047 (6 de 16 positivas, 10 negativas)
+
+Intervalos del 95 % (t de Student, 15 grados de libertad) de la parte del sexo a los 4 años menos la nula:
+comp-estable-cualquiera-0: -0,51 a -0,368
+comp-estable-dispuesta-0: -0,162 a 0,0582
+comp-estable-dispuesta-50: -0,237 a 0,0534
+comp-estable-dispuesta-100: -0,272 a -0,0715
+comp-estable-dispuesta-200: -0,482 a -0,337
+comp-estable-entero-0: -0,132 a 0,04
+comp-cambia-cualquiera-0: -0,445 a -0,203
+comp-cambia-dispuesta-0: -0,117 a 0,354
+comp-cambia-dispuesta-50: -0,144 a 0,244
+comp-cambia-dispuesta-100: -0,256 a 0,00808
+comp-cambia-dispuesta-200: -0,442 a -0,171
+comp-cambia-entero-0: -0,0549 a 0,385
+comp-rapido-dispuesta-0: -0,395 a 0,209 (15 semillas: las demás se extinguieron; intervalo aproximado)
+comp-rapido-dispuesta-100: -0,39 a -0,0413
+
+Parte del sexo menos la de la nula en los demás años (el criterio mira solo el 4). Entre paréntesis, la diferencia en errores típicos y las semillas por debajo de 0,5:
+serie | al año | a los 2 | a los 4 | a los 8
+comp-estable-cualquiera-0 | -0,464 ± 0,019 (-23,929; 16 de 16) | -0,449 ± 0,02 (-23,023; 16 de 16) | -0,439 ± 0,033 (-13,131; 16 de 16) | -0,423 ± 0,042 (-10,091; 16 de 16)
+comp-estable-dispuesta-0 | -0,0318 ± 0,022 (-1,4309; 13 de 16) | -0,0388 ± 0,028 (-1,4007; 13 de 16) | -0,0517 ± 0,052 (-1,0031; 13 de 16) | -0,04 ± 0,084 (-0,47527; 11 de 16)
+comp-estable-dispuesta-50 | -0,0186 ± 0,021 (-0,86567; 12 de 16) | -0,0478 ± 0,038 (-1,2637; 13 de 16) | -0,0918 ± 0,068 (-1,3471; 11 de 16) | -0,131 ± 0,088 (-1,4931; 12 de 16)
+comp-estable-dispuesta-100 | -0,0902 ± 0,026 (-3,4235; 16 de 16) | -0,13 ± 0,033 (-4,0027; 16 de 16) | -0,172 ± 0,047 (-3,6527; 13 de 16) | -0,192 ± 0,073 (-2,6414; 13 de 16)
+comp-estable-dispuesta-200 | -0,301 ± 0,023 (-13,308; 16 de 16) | -0,368 ± 0,027 (-13,582; 16 de 16) | -0,409 ± 0,034 (-12,086; 16 de 16) | -0,423 ± 0,042 (-10,091; 16 de 16)
+comp-estable-entero-0 | +0 ± 0,026 (0,015187; 9 de 16) | -0,00388 ± 0,033 (-0,11842; 13 de 16) | -0,0459 ± 0,04 (-1,1395; 14 de 16) | -0,0944 ± 0,075 (-1,2567; 12 de 16)
+comp-cambia-cualquiera-0 | -0,462 ± 0,019 (-23,787; 16 de 16) | -0,481 ± 0,025 (-18,929; 16 de 16) | -0,324 ± 0,057 (-5,6977; 16 de 16) | -0,274 ± 0,11 (-2,4661; 12 de 12)
+comp-cambia-dispuesta-0 | -0,0316 ± 0,022 (-1,4385; 13 de 16) | -0,0547 ± 0,038 (-1,4254; 12 de 16) | +0,119 ± 0,11 (1,074; 11 de 16) | +0,293 ± 0,18 (1,6535; 5 de 12)
+comp-cambia-dispuesta-50 | -0,0194 ± 0,021 (-0,9397; 12 de 16) | -0,0856 ± 0,03 (-2,8821; 14 de 16) | +0,0499 ± 0,091 (0,5472; 12 de 16) | +0,181 ± 0,14 (1,2803; 9 de 16)
+comp-cambia-dispuesta-100 | -0,0904 ± 0,026 (-3,4983; 16 de 16) | -0,168 ± 0,036 (-4,7163; 16 de 16) | -0,124 ± 0,062 (-2,0005; 16 de 16) | -0,186 ± 0,12 (-1,5837; 13 de 15)
+comp-cambia-dispuesta-200 | -0,3 ± 0,023 (-12,931; 16 de 16) | -0,435 ± 0,026 (-16,958; 16 de 16) | -0,307 ± 0,064 (-4,8218; 16 de 16) | -0,246 ± 0,096 (-2,5579; 14 de 14)
+comp-cambia-entero-0 | +0,00195 ± 0,025 (0,077658; 9 de 16) | -0,0265 ± 0,045 (-0,58389; 8 de 16) | +0,165 ± 0,1 (1,5997; 8 de 16) | +0,128 ± 0,12 (1,031; 10 de 15)
+comp-rapido-dispuesta-0 | -0,032 ± 0,017 (-1,933; 12 de 16) | -0,0634 ± 0,057 (-1,1177; 10 de 16) | -0,0928 ± 0,14 (-0,65439; 9 de 15) | -0,0822 ± 0,24 (-0,33556; 4 de 12)
+comp-rapido-dispuesta-100 | -0,12 ± 0,018 (-6,8303; 15 de 16) | -0,237 ± 0,048 (-4,9373; 15 de 16) | -0,216 ± 0,082 (-2,6359; 12 de 16) | -0,41 ± 0,14 (-2,9921; 11 de 13)
+Nivel del gen del sexo (de 0 a 14), al empezar y a los 1, 2, 4 y 8 años (el gen se estropea solo):
+comp-estable-nulo: 6,96 · 5,01 · 3,47 · 2,03 · 0,727 | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: 0 · 0 · 0 · 0
+comp-estable-dispuesta-0: 6,96 · 4,55 · 3,07 · 1,6 · 0,554 | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: 0,24 · 0,142 · 0,0747 · 0,0246
+comp-cambia-nulo: 6,96 · 4,99 · 3,91 · 1,75 · 0,7 | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: 0 · 0 · 0 · 0
+comp-cambia-dispuesta-0: 6,96 · 4,54 · 3,28 · 1,89 · 1,08 | parte de crías sexuales en los años 1, 2, 3-4 y 5-8: 0,24 · 0,154 · 0,0871 · 0,0443
+
+## El gen del sexo desde cero (años 10 a 20): nivel del sexo menos nivel de la capacidad sin efecto
+cero-cualquiera: sexo 0,00307 ± 0 · sin efecto 0,0142 ± 0,0062 · diferencia -0,0112 ± 0,0061 (6 de 16 positivas, 10 negativas) · lo tienen 0,00141 ± 0 frente a 0,00725 ± 0,0036
+cero-dispuesta: sexo 0,0279 ± 0,025 · sin efecto 0,00695 ± 0,0039 · diferencia +0,021 ± 0,022 (12 de 16 positivas, 4 negativas) · lo tienen 0,0188 ± 0,017 frente a 0,0037 ± 0,002
+
+## 3. ¿Acelera la adaptación?
+Desde cero, ambiente estable:
+día en que acaba el arranque: con sexo 211 ± 110 (mediana 94) · sin sexo 196 ± 98 (mediana 93,5) · diferencia +14,1 ± 150 (independientes, 16 y 16 semillas)
+año en que F+R llega a 10 (40 si no llega): con sexo 6,6 ± 1,1 (mediana 5,84) · sin sexo 5,66 ± 0,6 (mediana 5,56) · diferencia +0,945 ± 1,3 (independientes, 16 y 16 semillas)
+año en que F+R llega a 15 (40 si no llega): con sexo 8,7 ± 1,2 (mediana 7,72) · sin sexo 11,1 ± 1,6 (mediana 10,3) · diferencia -2,41 ± 2 (independientes, 16 y 16 semillas)
+año en que F+R llega a 20 (40 si no llega): con sexo 14,8 ± 1,3 (mediana 15,2) · sin sexo 21,1 ± 2,5 (mediana 18,6) · diferencia -6,24 ± 2,8 (independientes, 16 y 16 semillas) · más de 2 errores típicos
+F+R, años 30 a 40: con sexo 22,3 ± 0,14 (mediana 22,4) · sin sexo 21,3 ± 0,69 (mediana 22,5) · diferencia +0,979 ± 0,71 (independientes, 16 y 16 semillas)
+fotosíntesis, años 30 a 40: con sexo 9,18 ± 0,1 (mediana 9,2) · sin sexo 9,06 ± 0,099 (mediana 9,08) · diferencia +0,122 ± 0,14 (independientes, 16 y 16 semillas)
+reproducción, años 30 a 40: con sexo 13,1 ± 0,084 (mediana 13,2) · sin sexo 12,3 ± 0,73 (mediana 13,6) · diferencia +0,857 ± 0,73 (independientes, 16 y 16 semillas)
+distancia genética, años 30 a 40: con sexo 0,383 ± 0,0035 (mediana 0,383) · sin sexo 0,368 ± 0,011 (mediana 0,36) · diferencia +0,0155 ± 0,011 (independientes, 16 y 16 semillas)
+origen-no: semillas con la reproducción por debajo de 10 en los años 30 a 40: 3 de 16 (4, 8, 14); por debajo de 10 al llegar al año 20: 3 (medida puesta después de ver los datos)
+origen-siempre: semillas con la reproducción por debajo de 10 en los años 30 a 40: 0 de 16 (ninguna); por debajo de 10 al llegar al año 20: 1 (medida puesta después de ver los datos)
+origen-entero: semillas con la reproducción por debajo de 10 en los años 30 a 40: 3 de 16 (3, 4, 12); por debajo de 10 al llegar al año 20: 5 (medida puesta después de ver los datos)
+Desde la población adaptada, ambiente estable, años 0 a 10:
+F+R: con sexo 21 ± 0,68 (mediana 22,2) · sin sexo 21,8 ± 0,71 (mediana 22,9) · diferencia -0,738 ± 0,092 (0 de 16 positivas, 16 negativas) · más de 2 errores típicos y mismo signo (no decide)
+semillas que llegan al final: con sexo 16, sin sexo 16 (las que se extinguen cuentan con los años que vivieron)
+fotosíntesis: con sexo 9,1 ± 0,074 (mediana 9,07) · sin sexo 9,52 ± 0,12 (mediana 9,49) · diferencia -0,417 ± 0,092 (2 de 16 positivas, 14 negativas) · más de 2 errores típicos y mismo signo (no decide)
+reproducción: con sexo 11,9 ± 0,7 (mediana 13,2) · sin sexo 12,3 ± 0,73 (mediana 13,6) · diferencia -0,321 ± 0,028 (0 de 16 positivas, 16 negativas) · más de 2 errores típicos y mismo signo (no decide)
+organismos: con sexo 2046 ± 0,22 (mediana 2050) · sin sexo 2046 ± 0,23 (mediana 2050) · diferencia -0,0881 ± 0,033 (4 de 16 positivas, 12 negativas) · más de 2 errores típicos y mismo signo (no decide)
+distancia genética: con sexo 0,391 ± 0,0082 (mediana 0,378) · sin sexo 0,383 ± 0,0088 (mediana 0,377) · diferencia +0,00783 ± 0,0027 (12 de 16 positivas, 4 negativas) · más de 2 errores típicos y mismo signo (no decide)
+Desde la población adaptada, ambiente cambia, años 5 a 20:
+F+R: con sexo 13,4 ± 0,36 (mediana 13,7) · sin sexo 13,6 ± 0,38 (mediana 14) · diferencia -0,158 ± 0,15 (6 de 16 positivas, 10 negativas) · NO CUMPLE EL CRITERIO
+semillas que llegan al final: con sexo 15, sin sexo 16 (las que se extinguen cuentan con los años que vivieron)
+F+R, solo semillas que llegan al final en las dos: con sexo 13,5 ± 0,37 (mediana 13,8) · sin sexo 13,7 ± 0,39 (mediana 14) · diferencia -0,144 ± 0,16 (6 de 15 positivas, 9 negativas)
+fotosíntesis: con sexo 6,38 ± 0,12 (mediana 6,35) · sin sexo 6,33 ± 0,098 (mediana 6,21) · diferencia +0,0487 ± 0,098 (10 de 16 positivas, 6 negativas)
+reproducción: con sexo 7,02 ± 0,35 (mediana 7,37) · sin sexo 7,23 ± 0,38 (mediana 7,43) · diferencia -0,207 ± 0,12 (4 de 16 positivas, 12 negativas)
+organismos: con sexo 2025 ± 10 (mediana 2040) · sin sexo 2029 ± 3,9 (mediana 2030) · diferencia -3,38 ± 8,3 (8 de 16 positivas, 8 negativas)
+distancia genética: con sexo 0,399 ± 0,0059 (mediana 0,397) · sin sexo 0,233 ± 0,0093 (mediana 0,224) · diferencia +0,166 ± 0,01 (16 de 16 positivas, 0 negativas) · más de 2 errores típicos y mismo signo (no decide)
+días en recuperarse de un cambio: con sexo 261 ± 6,9 (mediana 259) · sin sexo 261 ± 5,1 (mediana 260) · diferencia +0,145 ± 5,8 (7 de 16 positivas, 9 negativas)
+Desde la población adaptada, ambiente rapido, años 2 a 10:
+F+R: con sexo 11 ± 0,3 (mediana 11,1) · sin sexo 11,3 ± 0,3 (mediana 11,4) · diferencia -0,326 ± 0,11 (3 de 16 positivas, 13 negativas) · más de 2 errores típicos y mismo signo (no decide)
+semillas que llegan al final: con sexo 15, sin sexo 14 (las que se extinguen cuentan con los años que vivieron)
+F+R, solo semillas que llegan al final en las dos: con sexo 11,2 ± 0,3 (mediana 11,1) · sin sexo 11,4 ± 0,3 (mediana 11,4) · diferencia -0,274 ± 0,12 (3 de 14 positivas, 11 negativas) · más de 2 errores típicos y mismo signo (no decide)
+fotosíntesis: con sexo 5,91 ± 0,11 (mediana 5,75) · sin sexo 5,93 ± 0,12 (mediana 5,93) · diferencia -0,0157 ± 0,082 (6 de 16 positivas, 10 negativas)
+reproducción: con sexo 5,1 ± 0,29 (mediana 5,49) · sin sexo 5,41 ± 0,28 (mediana 5,88) · diferencia -0,311 ± 0,1 (3 de 16 positivas, 13 negativas) · más de 2 errores típicos y mismo signo (no decide)
+organismos: con sexo 2016 ± 6,2 (mediana 2020) · sin sexo 1993 ± 21 (mediana 2020) · diferencia +22,3 ± 20 (9 de 16 positivas, 7 negativas)
+distancia genética: con sexo 0,388 ± 0,0072 (mediana 0,385) · sin sexo 0,243 ± 0,013 (mediana 0,252) · diferencia +0,145 ± 0,012 (16 de 16 positivas, 0 negativas) · más de 2 errores típicos y mismo signo (no decide)
+días en recuperarse de un cambio: con sexo 130 ± 3,4 (mediana 129) · sin sexo 133 ± 4 (mediana 130) · diferencia -3,52 ± 2 (5 de 16 positivas, 11 negativas)
+Lo que se debe a la recombinación (con sexo frente a la cría que lleva entero el cromosoma de uno de los dos):
+F+R, ambiente que cambia, años 5 a 20: con sexo 13,4 ± 0,36 (mediana 13,7) · sin mezcla (entero) 12,1 ± 0,37 (mediana 12,6) · diferencia +1,34 ± 0,21 (16 de 16 positivas, 0 negativas) · CUMPLE EL CRITERIO
+F+R, ambiente que cambia, años 5 a 20: sin mezcla (entero) 12,1 ± 0,37 (mediana 12,6) · sin sexo 13,6 ± 0,38 (mediana 14) · diferencia -1,5 ± 0,26 (0 de 16 positivas, 16 negativas) · más de 2 errores típicos y mismo signo (no decide)
+F+R desde cero, años 30 a 40: con sexo 22,3 ± 0,14 (mediana 22,4) · sin mezcla (entero) 20,2 ± 0,55 (mediana 21,1) · diferencia +2,11 ± 0,56 (independientes, 16 y 16 semillas) · más de 2 errores típicos
+F+R desde cero, años 30 a 40: sin mezcla (entero) 20,2 ± 0,55 (mediana 21,1) · sin sexo 21,3 ± 0,69 (mediana 22,5) · diferencia -1,13 ± 0,88 (independientes, 16 y 16 semillas)
+año en que F+R llega a 15 (40 si no llega): con sexo 8,7 ± 1,2 (mediana 7,72) · sin mezcla (entero) 12,7 ± 1,1 (mediana 12,6) · diferencia -3,99 ± 1,6 (independientes, 16 y 16 semillas) · más de 2 errores típicos
+año en que F+R llega a 15 (40 si no llega): sin mezcla (entero) 12,7 ± 1,1 (mediana 12,6) · sin sexo 11,1 ± 1,6 (mediana 10,3) · diferencia +1,58 ± 1,9 (independientes, 16 y 16 semillas)
+
+## 4. Cruces entre progenitores viables, antes de mutar (después del arranque; todas las semillas juntas)
+serie | genes | distancia entre los progenitores | cruces | inviables | peores que los dos | mejores que los dos
+origen-siempre | los dos en los mismos sitios | 0-5 % | 3502211 | 0,00106 % | 0,164 % | 0,166 %
+origen-siempre | los dos en los mismos sitios | 5-10 % | 3401097 | 0,004 % | 1,28 % | 1,3 %
+origen-siempre | los dos en los mismos sitios | 10-20 % | 8062826 | 0,00826 % | 3,2 % | 3,23 %
+origen-siempre | los dos en los mismos sitios | 20-30 % | 11532838 | 0,0153 % | 5,06 % | 5,07 %
+origen-siempre | los dos en los mismos sitios | 30-50 % | 6392292 | 0,0255 % | 6,52 % | 6,52 %
+origen-siempre | los dos en los mismos sitios | >50 % | 3014 | 0,199 % | 9,85 % | 9,26 %
+origen-siempre | los dos en los mismos sitios | todas | 32894278 | 0,0129 % | 3,98 % | 3,99 %
+  por semillas (16 con 100 cruces o más): inviables 0,0129 ± 0 %, peores 3,98 ± 0,15 %, mejores 4 ± 0,15 %
+origen-siempre | solo la reproducción en otro sitio | 0-5 % | 21562 | 0 % | 0,941 % | 1,24 %
+origen-siempre | solo la reproducción en otro sitio | 5-10 % | 52265 | 0,00574 % | 3,4 % | 3,75 %
+origen-siempre | solo la reproducción en otro sitio | 10-20 % | 151174 | 0,00661 % | 6,81 % | 7 %
+origen-siempre | solo la reproducción en otro sitio | 20-30 % | 212855 | 0,015 % | 8,85 % | 9,11 %
+origen-siempre | solo la reproducción en otro sitio | 30-50 % | 136300 | 0,0257 % | 9,74 % | 10,3 %
+origen-siempre | solo la reproducción en otro sitio | >50 % | 213 | 0 % | 7,04 % | 13,1 %
+origen-siempre | solo la reproducción en otro sitio | todas | 574369 | 0,0139 % | 7,73 % | 8,05 %
+  por semillas (16 con 100 cruces o más): inviables 0,0137 ± 0,0023 %, peores 7,26 ± 0,64 %, mejores 8,09 ± 0,46 %
+origen-siempre | la fotosíntesis en otro sitio | 0-5 % | 272 | 0,368 % | 1,1 % | 1,1 %
+origen-siempre | la fotosíntesis en otro sitio | 5-10 % | 1049 | 2 % | 4,96 % | 2,19 %
+origen-siempre | la fotosíntesis en otro sitio | 10-20 % | 4770 | 4,86 % | 11 % | 4,42 %
+origen-siempre | la fotosíntesis en otro sitio | 20-30 % | 11021 | 7,56 % | 17,7 % | 6,07 %
+origen-siempre | la fotosíntesis en otro sitio | 30-50 % | 13293 | 10,1 % | 23,2 % | 7,76 %
+origen-siempre | la fotosíntesis en otro sitio | >50 % | 1863 | 22,1 % | 28,4 % | 5,26 %
+origen-siempre | la fotosíntesis en otro sitio | todas | 32268 | 8,81 % | 19 % | 6,31 %
+  por semillas (5 con 100 cruces o más): inviables 6,04 ± 1,7 %, peores 14,4 ± 2,5 %, mejores 6,03 ± 1,1 %
+sigue-cambia-siempre | los dos en los mismos sitios | 0-5 % | 1530438 | 0,00216 % | 0,171 % | 0,171 %
+sigue-cambia-siempre | los dos en los mismos sitios | 5-10 % | 1408223 | 0,00895 % | 1,18 % | 1,18 %
+sigue-cambia-siempre | los dos en los mismos sitios | 10-20 % | 3475577 | 0,017 % | 2,78 % | 2,76 %
+sigue-cambia-siempre | los dos en los mismos sitios | 20-30 % | 5930776 | 0,0273 % | 5,12 % | 5,13 %
+sigue-cambia-siempre | los dos en los mismos sitios | 30-50 % | 4958253 | 0,0448 % | 7,38 % | 7,39 %
+sigue-cambia-siempre | los dos en los mismos sitios | >50 % | 26859 | 0,127 % | 6,74 % | 6,59 %
+sigue-cambia-siempre | los dos en los mismos sitios | todas | 17330126 | 0,0267 % | 4,54 % | 4,54 %
+  por semillas (16 con 100 cruces o más): inviables 0,0263 ± 0,0027 %, peores 4,55 ± 0,36 %, mejores 4,55 ± 0,35 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | 0-5 % | 8561 | 0 % | 1,03 % | 1,26 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | 5-10 % | 13191 | 0,00758 % | 2,87 % | 3,96 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | 10-20 % | 40736 | 0,0172 % | 5,09 % | 6,21 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | 20-30 % | 87566 | 0,0183 % | 7,23 % | 8,86 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | 30-50 % | 93152 | 0,0322 % | 8,75 % | 10,6 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | >50 % | 776 | 0 % | 9,15 % | 11,6 %
+sigue-cambia-siempre | solo la reproducción en otro sitio | todas | 243982 | 0,0221 % | 7,01 % | 8,58 %
+  por semillas (16 con 100 cruces o más): inviables 0,0215 ± 0,0041 %, peores 6,98 ± 0,42 %, mejores 8,57 ± 0,4 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | 0-5 % | 50 | 0 % | 2 % | 0 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | 5-10 % | 140 | 0 % | 2,86 % | 5,71 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | 10-20 % | 631 | 1,9 % | 10,1 % | 4,75 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | 20-30 % | 1256 | 2,31 % | 15,8 % | 6,37 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | 30-50 % | 1058 | 4,63 % | 17,7 % | 9,64 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | >50 % | 13 | 30,8 % | 38,5 % | 7,69 %
+sigue-cambia-siempre | la fotosíntesis en otro sitio | todas | 3148 | 2,99 % | 14,6 % | 7,02 %
+  por semillas (5 con 100 cruces o más): inviables 3,76 ± 1,2 %, peores 15,4 ± 2,1 %, mejores 7,48 ± 1,7 %
+contacto-mismos | los dos en los mismos sitios | 0-5 % | 686772 | 0 % | 0,156 % | 0,156 %
+contacto-mismos | los dos en los mismos sitios | 5-10 % | 673586 | 0,00267 % | 1,05 % | 1,06 %
+contacto-mismos | los dos en los mismos sitios | 10-20 % | 1761271 | 0,00715 % | 2,27 % | 2,28 %
+contacto-mismos | los dos en los mismos sitios | 20-30 % | 2650814 | 0,0148 % | 3,88 % | 3,85 %
+contacto-mismos | los dos en los mismos sitios | 30-50 % | 1443143 | 0,0234 % | 5,07 % | 5,08 %
+contacto-mismos | los dos en los mismos sitios | >50 % | 3954 | 0 % | 4,65 % | 4,68 %
+contacto-mismos | los dos en los mismos sitios | todas | 7219540 | 0,0122 % | 3,1 % | 3,1 %
+  por semillas (16 con 100 cruces o más): inviables 0,0122 ± 0 %, peores 3,1 ± 0,17 %, mejores 3,1 ± 0,16 %
+contacto-mismos | solo la reproducción en otro sitio | 0-5 % | 3667 | 0 % | 1,09 % | 1,31 %
+contacto-mismos | solo la reproducción en otro sitio | 5-10 % | 6244 | 0,016 % | 3,59 % | 4,79 %
+contacto-mismos | solo la reproducción en otro sitio | 10-20 % | 21326 | 0,00938 % | 6,11 % | 6,82 %
+contacto-mismos | solo la reproducción en otro sitio | 20-30 % | 40479 | 0,0148 % | 8,63 % | 9,12 %
+contacto-mismos | solo la reproducción en otro sitio | 30-50 % | 28338 | 0,0212 % | 9,75 % | 10,2 %
+contacto-mismos | solo la reproducción en otro sitio | >50 % | 151 | 0 % | 10,6 % | 11,9 %
+contacto-mismos | solo la reproducción en otro sitio | todas | 100205 | 0,015 % | 7,82 % | 8,39 %
+  por semillas (16 con 100 cruces o más): inviables 0,0151 ± 0,0043 %, peores 7,83 ± 0,5 %, mejores 8,41 ± 0,43 %
+contacto-mismos | la fotosíntesis en otro sitio | 0-5 % | 15 | 0 % | 0 % | 0 %
+contacto-mismos | la fotosíntesis en otro sitio | 5-10 % | 32 | 0 % | 3,13 % | 0 %
+contacto-mismos | la fotosíntesis en otro sitio | 10-20 % | 145 | 2,76 % | 15,2 % | 2,76 %
+contacto-mismos | la fotosíntesis en otro sitio | 20-30 % | 402 | 6,72 % | 16,2 % | 6,97 %
+contacto-mismos | la fotosíntesis en otro sitio | 30-50 % | 394 | 5,08 % | 14,5 % | 10,7 %
+contacto-mismos | la fotosíntesis en otro sitio | todas | 988 | 5,16 % | 14,7 % | 7,49 %
+  por semillas (3 con 100 cruces o más): inviables 2,89 ± 1,6 %, peores 12,9 ± 2 %, mejores 7,3 ± 2,1 %
+contacto-girado | los dos en los mismos sitios | 0-5 % | 733120 | 0,00123 % | 0,171 % | 0,169 %
+contacto-girado | los dos en los mismos sitios | 5-10 % | 704603 | 0,00412 % | 1,22 % | 1,23 %
+contacto-girado | los dos en los mismos sitios | 10-20 % | 1757416 | 0,00859 % | 2,72 % | 2,74 %
+contacto-girado | los dos en los mismos sitios | 20-30 % | 2242990 | 0,0173 % | 4,68 % | 4,78 %
+contacto-girado | los dos en los mismos sitios | 30-50 % | 927075 | 0,0298 % | 6,48 % | 6,7 %
+contacto-girado | los dos en los mismos sitios | >50 % | 2800 | 0,107 % | 6,32 % | 7,86 %
+contacto-girado | los dos en los mismos sitios | todas | 6368004 | 0,0134 % | 3,5 % | 3,57 %
+  por semillas (16 con 100 cruces o más): inviables 0,0135 ± 0 %, peores 3,49 ± 0,1 %, mejores 3,57 ± 0,093 %
+contacto-girado | solo la reproducción en otro sitio | 0-5 % | 8729 | 0 % | 1,23 % | 1,03 %
+contacto-girado | solo la reproducción en otro sitio | 5-10 % | 19172 | 0,00522 % | 4,57 % | 3,53 %
+contacto-girado | solo la reproducción en otro sitio | 10-20 % | 72033 | 0,00694 % | 8,99 % | 5,94 %
+contacto-girado | solo la reproducción en otro sitio | 20-30 % | 151818 | 0,0178 % | 13,7 % | 8,07 %
+contacto-girado | solo la reproducción en otro sitio | 30-50 % | 172647 | 0,029 % | 18,5 % | 8,95 %
+contacto-girado | solo la reproducción en otro sitio | >50 % | 7625 | 0,0525 % | 26,6 % | 7,79 %
+contacto-girado | solo la reproducción en otro sitio | todas | 432024 | 0,0201 % | 14,4 % | 7,72 %
+  por semillas (16 con 100 cruces o más): inviables 0,0194 ± 0,0044 %, peores 14,2 ± 0,77 %, mejores 7,54 ± 0,32 %
+contacto-girado | la fotosíntesis en otro sitio | 0-5 % | 4311 | 0,232 % | 1,53 % | 0,812 %
+contacto-girado | la fotosíntesis en otro sitio | 5-10 % | 12677 | 0,394 % | 5,75 % | 2,89 %
+contacto-girado | la fotosíntesis en otro sitio | 10-20 % | 54987 | 1,52 % | 12,8 % | 4,56 %
+contacto-girado | la fotosíntesis en otro sitio | 20-30 % | 137291 | 4,28 % | 20,8 % | 5,96 %
+contacto-girado | la fotosíntesis en otro sitio | 30-50 % | 238814 | 12,9 % | 33,9 % | 5,05 %
+contacto-girado | la fotosíntesis en otro sitio | >50 % | 122866 | 28,1 % | 61,7 % | 1,57 %
+contacto-girado | la fotosíntesis en otro sitio | todas | 570946 | 12,6 % | 33,8 % | 4,39 %
+  por semillas (16 con 100 cruces o más): inviables 14,5 ± 2 %, peores 37 ± 3,4 %, mejores 3,99 ± 0,46 %
+
+Contacto de dos mitades: flujo (organismos que llevan la marca del lado contrario al de su línea de progenitores, lleven o no la suya)
+serie | flujo al año | a los 2 | a los 4 | a los 8 | línea del este a los 8, de mínimo a máximo | marcas a los 8: solo este / solo oeste / ambas / ninguna | organismos a los 8
+contacto-mismos | 0,148 ± 0,0053 | 0,2 ± 0,0075 | 0,245 ± 0,0092 | 0,217 ± 0,013 | 0,15 a 0,69 | 0,29 / 0,28 / 0,0052 / 0,43 | 2046 ± 0,32
+contacto-girado | 0,0765 ± 0,011 | 0,0968 ± 0,016 | 0,107 ± 0,02 | 0,104 ± 0,021 | 0,36 a 0,77 | 0,21 / 0,21 / 0,019 / 0,56 | 2046 ± 0,36
+contacto-girado-sin-sexo | 0,015 ± 0,0072 | 0,0158 ± 0,0091 | 0,0258 ± 0,014 | 0,0259 ± 0,015 | 0,29 a 0,84 | 0,46 / 0,48 / 0,025 / 0,035 | 2046 ± 0,23
+Cociente girado / mismos sitios al año 1: 0,515 (intervalo del 95 %: 0,388 a 0,674)
+Cociente girado / mismos sitios al año 2: 0,484 (intervalo del 95 %: 0,347 a 0,669)
+Cociente girado / mismos sitios al año 4: 0,437 (intervalo del 95 %: 0,313 a 0,61)
+Cociente girado / mismos sitios al año 8: 0,48 (intervalo del 95 %: 0,312 a 0,695)
+Suelo de la medida (después de ver los datos, a propuesta de la revisión):
+  flujo el día 0, contacto-mismos, semilla a semilla: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+  flujo el día 0, contacto-girado, semilla a semilla: 0,022 0 0 0 0 0 0,0044 0 0 0 0,00098 0,015 0 0 0,052 0,098
+  flujo el día 0, contacto-girado-sin-sexo, semilla a semilla: 0,022 0 0 0 0 0 0,0044 0 0 0 0,00098 0,015 0 0 0,052 0,098
+  semillas limpias (0 el día 0): 2, 3, 4, 5, 6, 8, 9, 10, 13, 14
+  cociente al año 1: restando la serie sin sexo, 0,415 (intervalo del 95 %: 0,334 a 0,504) · solo las semillas limpias, 0,402 (intervalo del 95 %: 0,312 a 0,511)
+  cociente al año 2: restando la serie sin sexo, 0,405 (intervalo del 95 %: 0,32 a 0,504) · solo las semillas limpias, 0,347 (intervalo del 95 %: 0,281 a 0,41)
+  cociente al año 4: restando la serie sin sexo, 0,332 (intervalo del 95 %: 0,273 a 0,403) · solo las semillas limpias, 0,304 (intervalo del 95 %: 0,235 a 0,396)
+  cociente al año 8: restando la serie sin sexo, 0,36 (intervalo del 95 %: 0,247 a 0,479) · solo las semillas limpias, 0,331 (intervalo del 95 %: 0,214 a 0,476)
+  a los 8 años, semillas limpias, solo entre los que conservan alguna marca: 0,663 (intervalo del 95 %: 0,441 a 0,901)
+Lo mismo a los 8 años, solo entre los que conservan alguna marca: 0,691 (intervalo del 95 %: 0,514 a 0,892) (medida puesta después de ver los datos)
+Cociente de las medias a los 8 años: 0,48 (hay barrera si es menor que 0,5) · diferencia -0,113 ± 0,025 (2 de 16 positivas, 14 negativas)
