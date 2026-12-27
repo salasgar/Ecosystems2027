@@ -42,3 +42,31 @@
    grande · se salvan (6): 1585/8184 792/8185 727/8188 514/8186 239/8189 146/8191 · media 8,2 % · con resistencia 3 o más: 1268 325 513 292 111 58
    ataque · se salvan (5): 1780/1976 1400/2044 1142/2039 124/2046 2/2043 · media 44,1 % · con resistencia 3 o más: 365 268 311 0 0
    ataque · se extinguen (1): 0/2045 · media 0 % · con resistencia 3 o más: 0
+
+5. mediano: factor de la población según dónde empiezan las ventanas y cuánto duran
+   golpe · 90 días, corridas 0: población ×1.771 (0.572 ± 0.194) · muertes por año ×1.020 (0.020 ± 0.057)
+   golpe · 90 días, corridas 10: población ×1.413 (0.346 ± 0.146) · muertes por año ×1.133 (0.125 ± 0.106)
+   golpe · 90 días, corridas 20: población ×1.207 (0.188 ± 0.061) · muertes por año ×0.945 (-0.057 ± 0.059)
+   golpe · 90 días, corridas 30: población ×1.260 (0.231 ± 0.082) · muertes por año ×0.897 (-0.108 ± 0.066)
+   golpe · 90 días, corridas 40: población ×1.354 (0.303 ± 0.097) · muertes por año ×0.913 (-0.091 ± 0.068)
+   golpe · 90 días, corridas 50: población ×1.351 (0.301 ± 0.082) · muertes por año ×0.942 (-0.059 ± 0.051)
+   golpe · 90 días, corridas 60: población ×1.442 (0.366 ± 0.096) · muertes por año ×0.925 (-0.078 ± 0.043)
+   golpe · 90 días, corridas 70: población ×1.540 (0.432 ± 0.122) · muertes por año ×0.953 (-0.048 ± 0.046)
+   golpe · 90 días, corridas 80: población ×1.767 (0.569 ± 0.184) · muertes por año ×0.986 (-0.014 ± 0.047)
+   golpe · 30 días: población ×1.295 (0.258 ± 0.167) · muertes por año ×0.982 (-0.018 ± 0.015)
+   golpe · 60 días: población ×1.742 (0.555 ± 0.231) · muertes por año ×0.965 (-0.036 ± 0.030)
+   golpe · 180 días: población ×1.688 (0.523 ± 0.220) · muertes por año ×1.156 (0.145 ± 0.105)
+   golpe · 360 días: población ×1.307 (0.267 ± 0.096) · muertes por año ×1.122 (0.115 ± 0.076)
+   limite · 90 días, corridas 0: población ×1.041 (0.040 ± 0.010) · muertes por año ×1.055 (0.054 ± 0.016)
+   limite · 90 días, corridas 10: población ×1.039 (0.038 ± 0.009) · muertes por año ×1.053 (0.051 ± 0.014)
+   limite · 90 días, corridas 20: población ×1.039 (0.039 ± 0.009) · muertes por año ×1.053 (0.052 ± 0.014)
+   limite · 90 días, corridas 30: población ×1.039 (0.039 ± 0.009) · muertes por año ×1.053 (0.052 ± 0.014)
+   limite · 90 días, corridas 40: población ×1.039 (0.038 ± 0.009) · muertes por año ×1.053 (0.052 ± 0.014)
+   limite · 90 días, corridas 50: población ×1.038 (0.037 ± 0.008) · muertes por año ×1.050 (0.049 ± 0.013)
+   limite · 90 días, corridas 60: población ×1.036 (0.035 ± 0.007) · muertes por año ×1.046 (0.045 ± 0.011)
+   limite · 90 días, corridas 70: población ×1.038 (0.037 ± 0.008) · muertes por año ×1.049 (0.048 ± 0.012)
+   limite · 90 días, corridas 80: población ×1.038 (0.037 ± 0.008) · muertes por año ×1.050 (0.049 ± 0.012)
+   limite · 30 días: población ×1.033 (0.032 ± 0.007) · muertes por año ×1.043 (0.042 ± 0.011)
+   limite · 60 días: población ×1.037 (0.036 ± 0.008) · muertes por año ×1.049 (0.048 ± 0.013)
+   limite · 180 días: población ×1.039 (0.038 ± 0.009) · muertes por año ×1.052 (0.051 ± 0.015)
+   limite · 360 días: población ×1.036 (0.035 ± 0.009) · muertes por año ×1.041 (0.040 ± 0.014)

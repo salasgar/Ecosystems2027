@@ -6,8 +6,9 @@ formas de transición entre unas especies y otras. ¿Podemos reproducirlo?».
 **Estado (2026-12-27): terminado, sin revisar por Juan Luis.** El diseño, las medidas y las predicciones se fijaron antes de la tanda principal, y se
 corrigieron tras una revisión independiente, también antes de tener datos de ella (commit `4cc471a`). Desde «Resultados», todo es posterior.
 
-**En una frase:** la presión nueva solo hunde a la especie si llega de golpe, y ni así hay muchos menos fósiles por eso: la transición deja pocos porque dura poco. Entonces se
-cambia muy deprisa, pero eligiendo entre variantes que ya existían; y si hace falta algo nuevo, lo consigue mejor la población grande.
+**En resumen:** si la presión sube despacio y basta con mejorar lo que ya se tiene, la especie cambia sin hundirse; si llega de golpe, o si acaba exigiendo una capacidad nueva, puede hundirse y
+hasta extinguirse. Pero en los tramos de cambio rápido solo hay bastante menos población cuando llega de golpe, y ni así mueren menos al año. En el hundimiento se cambia muy deprisa, pero eligiendo entre
+variantes que ya existían. Y si hace falta algo nuevo, lo consigue mejor el tablero grande.
 
 **La hipótesis, de Juan Luis** (nota de 2006, ampliada el 2026-12-26; está en
 [IDEAS.md](../IDEAS.md#escasez-de-fósiles-de-formas-transicionales)). Cuando una presión selectiva nueva lleva a una
@@ -204,11 +205,11 @@ fila es una media por separado, el producto cuadra dentro de cada semilla y aqu�
 
 | Medida | Resultado |
 |---|---|
-| 1. ¿Menos fósiles por haber menos población? | **`golpe`: sí, como causa secundaria** (×1,77; hacía falta 2 para «importante»), y se debe a la presión. **`limite`: despreciable** (×1,04), aunque también se debe a la presión. **`lenta`: despreciable** y sin diferencia con el control |
+| 1. En los tramos rápidos, ¿hay menos fósiles por haber menos población? | **`golpe`: el factor de la población es una causa secundaria** (×1,77; hacía falta 2 para «importante»), y se debe a la presión. Su tamaño está mal determinado y la mortalidad lo compensa (ver abajo). **`limite`: despreciable** (×1,04), aunque también se debe a la presión. **`lenta`: despreciable** y sin diferencia con el control |
 | 2. ¿Se cambia más deprisa con poca población? | **`golpe`: sí.** Diez crisis acabadas; por generación, las 10 a más del doble que el resto de la rama (×57 de media) y que el control (×33). **`limite`: no concluyente.** Siete crisis, y hacían falta 8; las 7 van en el mismo sentido (×9,7 y ×38) |
 | 2. ¿Deja la crisis pocos fósiles? | **No** en `golpe`: ×0,84 las muertes del mismo tiempo antes del tóxico; hacía falta menos de 0,5. En `limite`, ×0,61 con 7 crisis |
-| 3. ¿Sale una forma nueva, que dure? | **Sí:** 10 de 10 en `golpe`, 12 de 12 en `lenta`, 22 de 22 en `limite`; 0 de 24 en el control, y el testigo no cambia. (En `chico`, 2 de 24 controles pasan de no poder con el coste 1,5 a poder; con el 2,4, ninguno.) **De verdad nueva**, con una resistencia que antes no tenía, en 21 de 22 de `limite` (la otra ya tenía nivel 2) y en 2 de 12 de `lenta` |
-| 4. ¿Se adapta mejor el tablero grande? | **Sí.** En `limite` se salvan 9 de 24 en `chico`, 22 de 24 en `mediano` (Fisher, p = 0,0002) y 6 de 6 en `grande`. El año en que la mitad tiene resistencia no se distingue: 30,4 ± 0,4, 30,1 ± 0,8 y 31,2 ± 0,03 |
+| 3. ¿Sale una forma nueva, que dure? | **Sí:** 10 de 10 en `golpe`, 12 de 12 en `lenta`, 22 de 22 en `limite`; 0 de 24 en el control, y el testigo no cambia. Que los salvados la tengan es obligado: sin ella no se vive cinco años con el coste entero. Lo que informa es cuántos se salvan. (En `chico`, 2 de 24 controles pasan de no poder con el coste 1,5 a poder; con el 2,4, ninguno.) **De verdad nueva**, con una resistencia que antes no tenía, en 21 de 22 de `limite` (la otra ya tenía nivel 2) y en 2 de 12 de `lenta` |
+| 4. ¿Se adapta mejor el tablero grande? | **Sí.** En `limite` se salvan 9 de 24 en `chico`, 22 de 24 en `mediano` (Fisher, p = 0,0002, la comparación fijada) y 6 de 6 en `grande`, que no queda por debajo, como se pedía, pero no añade prueba (frente a `mediano`, p = 1). El año en que la mitad tiene resistencia no se distingue: 30,4 ± 0,4, 30,1 ± 0,8 y 31,2 ± 0,03 |
 | 5. ¿El cambio es anterior a la presión? | **Sí en `golpe`:** el antepasado de los del final tenía ya 3,08 ± 0,25 niveles de fotosíntesis más que la media, 2,42 ± 0,46 más que en el control |
 
 Las otras series:
@@ -221,7 +222,8 @@ Las otras series:
 
 Las comprobaciones que no decidían, en `mediano`:
 
-- **Con ventanas de un año**, el factor de la población en `golpe` baja a ×1,12: el hundimiento dura meses, y en ventanas más anchas se diluye. El ×1,77 depende de mirar cada 90 días.
+- **Con ventanas de un año**, el factor de la población en `golpe` baja a ×1,12. **El valor depende también de dónde empiezan las ventanas:** moviéndolas de 10 en 10 días
+  sale entre ×1,21 y ×1,77, y la rejilla de esta ficha da el más alto (posterior, del revisor; punto 4 de los análisis posteriores). El efecto existe; su tamaño está mal determinado.
 - **En la línea de antepasados**, ×1,28 en `golpe`, pero solo supera al control en 3 de 10 semillas (0,25 ± 0,21), y ×1,01 en `limite`: el cambio de la línea suele ser anterior al hundimiento.
 - **«Misma etapa»** (solo los organismos parecidos al antepasado): ×3,7 en `golpe`, ×1,4 en `lenta` y ×1,35 en `limite`, frente a ×1,02 en el control. Es mayor que con la población entera en
   las tres, también en `lenta`, donde la población no baja: las formas de paso fueron **variantes raras dentro de una especie numerosa**.
@@ -231,29 +233,39 @@ Las comprobaciones que no decidían, en `mediano`:
 
 | Predicción | Resultado |
 |---|---|
-| 1. Factor de la población: despreciable en `control` y `lenta`, importante en `golpe`, secundario en `limite`; en la línea de `golpe`, despreciable | **Acierta en `control` y `lenta` y falla en las demás.** El efecto es un escalón menor de lo que esperaba en `golpe` (secundario) y en `limite` (despreciable). En la línea de `golpe` salió ×1,28, con mucha dispersión |
+| 1. Factor de la población: despreciable en `control` y `lenta`, importante en `golpe`, secundario en `limite`; en la línea de `golpe`, despreciable | **Acierta en `control` y `lenta` y falla en las demás.** El efecto es un escalón menor de lo que esperaba en `golpe` (secundario) y en `limite` (despreciable). La de la línea de `golpe` también falla: salió ×1,28, que con esos umbrales es secundario, aunque con mucha dispersión |
 | 2. En las crisis, más del doble de ritmo por generación, sin dejar pocos muertos | **Se cumple en `golpe`**; en `limite` no hay crisis bastantes |
 | 3. `limite` da una forma nueva de verdad en todas las que se salvan; `lenta` y `golpe`, solo más fotosíntesis | **Casi:** 21 de 22, y en 2 de 12 de `lenta` salió también resistencia, que no hacía falta |
-| 4. Se adapta mejor la población grande | **Se cumple** |
+| 4. Se adapta mejor la población grande | **Se cumple** entre 512 y 2 048 casillas; con 8 192 no se ve diferencia con 2 048 |
 | 5. En `golpe`, el antepasado tenía de 2 a 4 niveles más que la media | **Se cumple:** 3,08 |
 
-**La hipótesis no queda descartada con lo que se fijó antes, pero sale mucho más limitada.** Del primer efecto, hay algo cuando la presión llega de golpe y casi nada cuando llega poco a poco. Del
-segundo, en las crisis sí se cambia más deprisa; pero la explicación que daba, que en una población pequeña los cambios llegan antes, no se apoya en estos datos: entre tableros,
+**La hipótesis no queda descartada con lo que se fijó antes, pero sale mucho más limitada.** Del primer efecto, hay menos población cuando la presión llega de golpe y casi igual cuando llega
+poco a poco, pero las muertes al año son casi las mismas en todos los casos (como mucho, un 5 % menos, en `limite`). Lo que hace escasos los fósiles es que el cambio dura poco, y eso **no va contra la hipótesis**: durar poco es lo mismo que ir deprisa, que es su segunda parte. Del
+segundo efecto, en las crisis sí se cambia más deprisa; pero la explicación que daba, que en una población pequeña los cambios llegan antes, no se apoya en estos datos: entre tableros,
 el pequeño se adapta peor. Ese contraste es de tableros llenos, no de poblaciones hundidas, así que no la desmiente del todo.
 
 ### Análisis posteriores
 
 Hechos después de ver los datos (`herramientas/posterior-fosiles.mjs`). No cambian ningún veredicto.
 
-1. **Con mortalidad y población juntas, en los tramos rápidos de `golpe` mueren al año tantos como en los quietos** (×1,02; logaritmo 0,02 ± 0,06). Hay menos organismos, pero mueren
-   más deprisa, y una cosa tapa a la otra. En `limite`, ×1,06. O sea: fósiles por año, los mismos; fósiles por unidad de cambio, muchos menos, porque el cambio dura poco. La hipótesis solo
+1. **Con mortalidad y población juntas, en los tramos rápidos de `golpe` mueren al año tantos como en los quietos** (×1,02; logaritmo 0,02 ± 0,06; intervalo del 95 %, de 0,90 a 1,16). Hay menos organismos, pero mueren
+   más deprisa. No son dos causas separadas: la población baja porque mueren más. En `limite`, ×1,06. O sea: fósiles por año, los mismos; fósiles por unidad de cambio, muchos menos, porque el cambio dura poco. La hipótesis solo
    habla de la población, y por eso el criterio la juzgaba sola.
-2. **En `golpe` se salva quien ya tenía dentro la solución.** El día en que llega el tóxico, los que podían pagarlo eran el 8 % de media en `mediano` y el 13 % en `chico`. En las 5 semillas que
+2. **En `golpe` se salva quien ya tenía dentro la solución.** El día en que llega el tóxico, los que podían pagarlo eran, de media en las semillas que se salvan, el 8 % en `mediano` y el 13 % en `chico`. En las 5 semillas que
    se extinguen (de las dos series) no había ninguno. De las 19 que se salvan, 18 tenían al menos uno, a veces uno solo; la otra (`chico`, semilla 1) bajó a un organismo y se rehízo desde él.
 3. **En `limite` la resistencia se extiende en cosa de un año, justo cuando la fotosíntesis deja de bastar** (año 31,5 según las cuentas). De media pasa del 18 % de los organismos en el año 30,5 al 99 % en el 32, y
-   la población media baja solo hasta el 83 %. Es la única situación en que coinciden cambio rápido, forma nueva y menos población, pero la bajada es pequeña.
+   la curva media de los 22 salvados baja solo hasta el 83 %. Esa curva suaviza: junta hundimientos de fechas distintas y no incluye a los extinguidos. Mundo a mundo, 9 de 24 en `mediano` y 19 de 24 en `chico`
+   bajan del 75 % o se extinguen, y dos de los salvados de `mediano` bajan al 34 % y al 40 %. En `chico`, esta subida lenta extingue más (15 de 24) que el golpe (3 de 12).
    En el año 30, con el tablero aún lleno, las 22 semillas de `mediano` que se salvan ya tenían resistentes (de 4 a 2 044 organismos), y las 2 que se extinguen, ninguno. En `chico` pasa lo mismo sin ser
    exacto: de las 9 que se salvan, 2 no tenían ninguno, y de las 15 que se extinguen, 4 sí.
+4. **El ×1,77 de `golpe` es el valor más alto de los que dan las ventanas de 90 días.** Lo encontró el revisor de las conclusiones, y aquí se ha rehecho. La rejilla empieza justo el día del tóxico. Corriéndola de 10 en 10 días:
+
+   | Días corridos | 0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 |
+   |---|---|---|---|---|---|---|---|---|---|
+   | Factor de la población | 1,77 | 1,41 | 1,21 | 1,26 | 1,35 | 1,35 | 1,44 | 1,54 | 1,77 |
+
+   Con otra anchura, desde el tóxico: 1,30 (30 días), 1,74 (60), 1,69 (180) y 1,31 (360). Es mayor que 1 en más de dos errores típicos en todos los casos menos con 30 días, y en una de las nueve posiciones queda por debajo de 1,25. El intervalo del 95 % del propio 1,77 va
+   de 1,14 a 2,75. El veredicto fijado, «secundaria», se mantiene, porque la rejilla estaba escrita antes. En `limite` da igual dónde empiece (×1,04 siempre). Las muertes por año, en `golpe`, van de ×0,90 a ×1,13.
 
 ![El tóxico de golpe](imagenes/golpe.svg)
 
@@ -263,16 +275,18 @@ Hechos después de ver los datos (`herramientas/posterior-fosiles.mjs`). No camb
 
 Sin revisar por Juan Luis.
 
-- **21.1. Una presión nueva solo deja menos fósiles por falta de población si llega de golpe, y es una causa secundaria:** ×1,77 (10 semillas salvadas de 12). Si llega poco a poco, nada (×1,00); si llega poco
-  a poco hasta exigir una capacidad nueva, casi nada (×1,04, 22 de 24). Casi toda la escasez viene de que el cambio dura poco: en parte por
-  definición, porque los tramos se eligen por rápidos (×3 también sin tóxico), y en parte por el tóxico (×64 de golpe, ×5 hasta exigir resistencia).
-- **21.2. El hundimiento no deja pocos muertos:** ×0,84 los del mismo tiempo antes del tóxico. En los tramos rápidos hay menos organismos, pero mueren más deprisa, y los fósiles por año
-  salen iguales (×1,02 ± 0,06; esto último, visto después de los datos).
-- **21.3. En los hundimientos se cambia mucho más deprisa, también por generación (10 de 10 crisis), pero eligiendo entre lo que ya había.** El antepasado de los supervivientes tenía ya 3,1 ± 0,3 niveles más
+- **21.1. En los tramos de cambio rápido solo hay bastante menos población si la presión llega de golpe, y ni así mueren menos al año:** 1,77 veces menos organismos (entre 1,21 y 1,77 según dónde empiecen las
+  ventanas; 10 semillas salvadas de 12), y las mismas muertes por año (×1,02 ± 0,06; esto y el intervalo, vistos después de los datos). Si sube en 20 años, los mismos organismos; si sube hasta exigir una capacidad nueva, 1,04 veces menos (22 de 24).
+  La transición deja pocos fósiles porque dura poco: en parte por definición, al elegir los tramos rápidos (×3 también sin tóxico), y en parte por el tóxico (×64 de golpe, ×5 hasta exigir
+  resistencia). Que dure poco es lo mismo que decir que va deprisa, y eso también lo predice la hipótesis; aquí no se sabe si va deprisa por quedar pocos o por la presión.
+- **21.2. Si la presión llega de golpe, el hundimiento no deja pocos muertos:** 0,84 veces los del mismo tiempo antes del tóxico (10 crisis; hacía falta menos de 0,5). Si sube hasta exigir resistencia, 0,61 veces, con 7
+  crisis: no concluyente.
+- **21.3. En los hundimientos de golpe se cambia mucho más deprisa, también por generación (10 de 10 crisis), pero eligiendo entre lo que ya había.** El antepasado de los supervivientes tenía ya 3,1 ± 0,3 niveles más
   de fotosíntesis que la media. Las cinco poblaciones que se extinguieron no tenían a nadie capaz de pagar el tóxico; de las 19 que se salvaron, 18 sí (visto después de los datos).
-- **21.4. Si hace falta una capacidad nueva, la consigue mejor la población grande:** se salvan 9 de 24 mundos de 512 casillas, 22 de 24 de 2 048 (p = 0,0002) y 6 de 6 de 8 192. No se ha visto que la pequeña llegue antes.
-- **21.5. De una presión que crece sale una forma nueva que dura:** en 22 de 22 mundos salvados la especie acaba viviendo con un tóxico que antes la habría matado, y en 21 con una capacidad que no tenía. Sin
-  tóxico, en ninguno de 24 (en los mundos de 2 048 casillas).
+- **21.4. Si hace falta una capacidad nueva, la consigue mejor el tablero grande (lleno):** se salvan 9 de 24 mundos de 512 casillas y 22 de 24 de 2 048 (p = 0,0002). Con 8 192, 6 de 6, que no contradice la tendencia
+  pero no la prueba. No se ha visto que el pequeño llegue antes. No dice nada de una población hundida, que es de lo que habla la hipótesis.
+- **21.5. Con una presión que crece hasta exigir una capacidad nueva, 22 de 24 mundos de 2 048 casillas la consiguen y siguen vivos cinco años después; los otros 2 se extinguen.** (Que los salvados puedan vivir así es
+  obligado: si no, no estarían. Uno tenía ya algo de resistencia antes.) Sin tóxico, no sale en ninguno de 24.
 
 **Una explicación alternativa de los huecos, sin demostrar.** Las formas de paso escasean también cuando la especie es numerosa, porque fueron variantes raras cuando existieron. Lo sugiere la comprobación de la
 «misma etapa», que no decidía nada; habría que medirla a propósito.
@@ -281,8 +295,9 @@ Sin revisar por Juan Luis.
 
 - **La rapidez de las crisis no prueba que la causa sea la poca población.** La crisis llega cuando la presión es mayor, y son las propias muertes las que cambian la media. Además, después de una crisis de
   `golpe` la fotosíntesis está ya cerca del máximo (14) y le queda poco por cambiar, así que el «resto de la rama» es un listón bajo; por eso se compara también con el control.
-- **Los mundos que se extinguen no entran en el factor de la población** (2 de 12 en `golpe` y 2 de 24 en `limite`, en `mediano`): no hay transición que medir. Las cifras son de transiciones que salieron bien.
-- El factor ×1,77 es la media de valores muy distintos: en 4 de 10 semillas es de 2 o más, y en 6, menos de 1,35. Depende de cuántos podían ya pagar el tóxico.
+- **Los mundos que se extinguen no entran en el factor de la población** (2 de 12 en `golpe` y 2 de 24 en `limite`, en `mediano`): no hay transición que medir. Las cifras son de transiciones que salieron bien, y como los extinguidos son los hundimientos más fuertes, dejarlos fuera hace parecer el hundimiento menor de lo que es.
+- El factor ×1,77 es la media de valores muy distintos: en 4 de 10 semillas es de 2 o más, y en 6, menos de 1,35. Y depende de dónde empiezan las ventanas (entre ×1,21 y ×1,77).
+- El ×64 de la duración en `golpe` está inflado: después del hundimiento la fotosíntesis ya está cerca de 14 y los tramos quietos casi no cambian.
 - «Poco a poco» son 20 años, con una especie que se reproduce deprisa. No se han probado subidas intermedias, y entre `golpe` y 20 años tiene que haber un paso de un caso al otro.
 - La medida 4 compara tableros llenos de distinto tamaño, no poblaciones hundidas. En el pequeño, además, las filas de los polos, que tienen menos vecinas, pesan más.
 - Las ramas de una misma semilla salen del mismo mundo ya formado y se comparan por parejas. Entre tableros o series, las semillas son muestras independientes.

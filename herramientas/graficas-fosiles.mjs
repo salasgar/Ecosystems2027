@@ -120,8 +120,8 @@ function dosCurvas(nombre, serie, [desde, hasta, marcas], corte, rotuloCorte, ti
   guardar(nombre, m, c + nombres(m, [['a', nombres2[0], d.poblacion[k.at(-1)]], ['b', nombres2[1], d.valen[k.at(-1)]]]));
 }
 dosCurvas('golpe', 'mediano-golpe', [14, 18, [14, 15, 16, 17, 18]], 15, 'llega el tóxico',
-  'El tóxico llega de golpe, media de 10 semillas: la población cae y se rehace en menos de un año, y los que podían pagarlo pasan del 8 % a casi todos en ese mismo tiempo',
+  'El tóxico llega de golpe, media de las 10 semillas que se salvan de 12: la población cae y se rehace en menos de un año, y los que podían pagarlo pasan del 8 % a casi todos en ese mismo tiempo',
   ['casillas ocupadas', 'pueden pagarlo']);
 dosCurvas('limite', 'mediano-limite', [28, 36, [28, 30, 32, 34, 36]], 31.5, 'la fotosíntesis ya no basta',
-  'El tóxico sube poco a poco hasta exigir resistencia, media de 22 semillas: la resistencia pasa del 18 % a casi todos entre los años 30,5 y 32, justo cuando la fotosíntesis deja de bastar, y la población solo baja hasta el 83 %',
+  'El tóxico sube poco a poco hasta exigir resistencia, media de las 22 semillas que se salvan de 24: la resistencia pasa del 18 % a casi todos entre los años 30,5 y 32, justo cuando la fotosíntesis deja de bastar, y la media de la población baja hasta el 83 %',
   ['casillas ocupadas', 'con resistencia']);
