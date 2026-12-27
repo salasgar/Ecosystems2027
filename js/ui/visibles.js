@@ -156,6 +156,8 @@ const REGLAS = {
   probCriaSinCodigo: (p) => conCromosoma(p) && p.reproduccionCromosoma === 'si',
   toxicos: conCromosoma,
   costeToxico: (p) => conCromosoma(p) && p.toxicos > 0,
+  inicioToxicos: (p) => conCromosoma(p) && p.toxicos > 0,
+  aniosSubidaToxicos: (p) => conCromosoma(p) && p.toxicos > 0,
   nutrientes: conCromosoma,
   gananciaNutriente: (p) => conCromosoma(p) && p.nutrientes > 0,
   repartoSustancias: (p) => conCromosoma(p) && p.toxicos + p.nutrientes > 0,

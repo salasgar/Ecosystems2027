@@ -38,7 +38,7 @@
 // en que nacen.
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
-import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque } from './cromosoma.js';
+import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque, parteDeToxicos } from './cromosoma.js';
 import { elegirPareja } from './sexo.js';
 import { ambienteAlDia } from './ambiente.js';
 import { metabolizarTodos, nacerConRutas, moverRutas } from './rutas.js';
@@ -162,6 +162,11 @@ export function avanzar(mundo, nCiclos) {
   const conSexo = mundo.conSexo; // reproducción sexual (experimento 23)
   // Sustancias repartidas por el tablero (`null` si no hay): lo que cuesta o da cada casilla.
   const { campoToxico1, campoToxico2, sinResistencia1, sinResistencia2 } = mundo;
+  // Ciclo en que aparecen los tóxicos (experimento 21); 0 = desde el principio.
+  const desdeToxicos = p.inicioToxicos * p.diasPorAnio * D;
+  // Con subida, la parte de su coste que tienen ya: se calcula al empezar cada día.
+  const subenToxicos = campoToxico1 !== null && p.aniosSubidaToxicos > 0;
+  let parteToxicos = subenToxicos ? parteDeToxicos(p, Math.floor(mundo.t / D)) : 1;
   const { campoNutriente1, campoNutriente2, absorcion1, absorcion2 } = mundo;
   let cToxicos = 0, cNutrientes = 0;
   // Lo que cuesta cada letra del cromosoma (experimento 19); 0 = nada, y no se toca ninguna cuenta.
@@ -216,6 +221,7 @@ export function avanzar(mundo, nCiclos) {
     if (dia !== mundo.diaVisto) {
       alEmpezarDia(mundo, dia);
       if (mundo.cambiosAmbiente !== null) ambienteAlDia(mundo, dia);
+      if (subenToxicos) parteToxicos = parteDeToxicos(p, dia);
       if (luzCambia) {
         g = gananciaEnDia(p, dia);
         gMitad = g / 2;
@@ -343,9 +349,9 @@ export function avanzar(mundo, nCiclos) {
         cGastoReserva += gr;
       }
       // Tóxicos de la casilla: cuestan según lo que al organismo le falte de resistencia.
-      if (campoToxico1 !== null) {
+      if (campoToxico1 !== null && t >= desdeToxicos) {
         const cc = f * n + cl;
-        const tx = campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i];
+        const tx = parteToxicos * (campoToxico1[cc] * sinResistencia1[i] + campoToxico2[cc] * sinResistencia2[i]);
         if (tx > 0) {
           E -= tx;
           cGastoFijo += tx;

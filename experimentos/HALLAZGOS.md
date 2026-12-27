@@ -379,6 +379,24 @@ ecosistema. Sin revisar por Juan Luis.
 - **En el experimento 23, ¿ayuda el sexo a salir de los callejones?** Sin sexo se quedaron atascadas 3 semillas de 16; con sexo, ninguna.
   Son pocas para saberlo.
 
+## Experimento 21: la escasez de fósiles de formas de transición
+
+Ficha: [21-fosiles-de-transicion/EXPERIMENTO.md](21-fosiles-de-transicion/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras en el que un año aparece un tóxico en todo el tablero; 40 años. Salvo que se diga otra cosa, tablero de 64 × 32 y de 12 a 24 semillas.
+
+- **21.1. En los tramos de cambio rápido solo hay bastante menos población si la presión llega de golpe, y ni así mueren menos al año:** 1,77 veces menos organismos (entre 1,21 y 1,77 según dónde empiecen las
+  ventanas; 10 semillas salvadas de 12), y las mismas muertes por año (×1,02 ± 0,06; esto y el intervalo, vistos después de los datos). Si sube en 20 años, los mismos organismos; si sube hasta exigir una capacidad nueva, 1,04 veces menos (22 de 24).
+  La transición deja pocos fósiles porque dura poco: en parte por definición, al elegir los tramos rápidos (×3 también sin tóxico), y en parte por el tóxico (×64 de golpe, ×5 hasta exigir
+  resistencia). Que dure poco es lo mismo que decir que va deprisa, y eso también lo predice la hipótesis; aquí no se sabe si va deprisa por quedar pocos o por la presión.
+- **21.2. Si la presión llega de golpe, el hundimiento no deja pocos muertos:** 0,84 veces los del mismo tiempo antes del tóxico (10 crisis; hacía falta menos de 0,5). Si sube hasta exigir resistencia, 0,61 veces, con 7
+  crisis: no concluyente.
+- **21.3. En los hundimientos de golpe se cambia mucho más deprisa, también por generación (10 de 10), pero eligiendo entre lo que ya había.** El antepasado de los supervivientes tenía ya
+  3,1 ± 0,3 niveles más de fotosíntesis que la media. Las cinco poblaciones que se extinguieron no tenían a nadie capaz de pagar el tóxico; de las 19 que se salvaron, 18 sí (tableros de 64 × 32 y 32 × 16; visto después de los datos).
+- **21.4. Si hace falta una capacidad nueva, la consigue mejor el tablero grande (lleno):** se salvan 9 de 24 mundos de 512 casillas y 22 de 24 de 2 048 (p = 0,0002). Con 8 192, 6 de 6, que no contradice la tendencia
+  pero no la prueba. No se ha visto que el pequeño llegue antes. No dice nada de una población hundida, que es de lo que habla la hipótesis.
+- **21.5. Con una presión que crece hasta exigir una capacidad nueva, 22 de 24 mundos de 2 048 casillas la consiguen y siguen vivos cinco años después; los otros 2 se extinguen.** (Que los salvados puedan vivir así es
+  obligado: si no, no estarían. Uno tenía ya algo de resistencia antes.) Sin tóxico, no sale en ninguno de 24.
+
 ## Experimento 22: crías baratas o caras según la latitud
 
 Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**

@@ -1,0 +1,36 @@
+<!-- Descripción del experimento 21 (la escasez de fósiles de transición), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-fosiles.mjs -->
+<h3>21 · La escasez de fósiles de transición</h3>
+<p class="pregunta">¿Por qué se encuentran tan pocos fósiles de las formas intermedias entre una especie y otra? ¿Será que, mientras una especie cambia, quedan muy pocos?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo es el del cromosoma circular</strong>, con fotosíntesis, movilidad, reproducción y resistencia a un tóxico.</li>
+    <li><strong>El año 15 aparece un tóxico en todo el tablero.</strong> Puede llegar de golpe o subir poco a poco durante 20 años. Se cuentan todas las muertes: cada muerto podría ser un fósil.</li>
+    <li><strong>Si llega de golpe, la especie se hunde</strong> y a veces se extingue. En los tramos de cambio rápido hay 1,77 veces menos organismos que en los demás (entre 1,21 y 1,77, según dónde se empiecen a contar), pero mueren más deprisa y las muertes por año son las mismas.</li>
+    <li><strong>Si sube poco a poco y no exige nada nuevo, la especie cambia sin hundirse.</strong> Si exige una capacidad nueva, se extinguen 2 de 24 mundos medianos y 15 de 24 pequeños.</li>
+    <li><strong>Las transiciones dejan pocos fósiles porque duran poco</strong>: las muertes al año son casi las mismas. No se sabe si van deprisa por quedar pocos o por la presión.</li>
+    <li><strong>De golpe no se inventa casi nada:</strong> se salvan los que ya podían pagar el tóxico cuando llegó.</li>
+    <li><strong>Si hace falta una capacidad nueva, la consigue mejor el tablero grande</strong> (lleno): se salvan 9 de 24 mundos de 512 casillas y 22 de 24 de 2 048.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>La app abre el mundo en el que el tóxico sube poco a poco, desde el año 15 hasta el 35, hasta que ni la mejor fotosíntesis basta. En este mundo, hacia el año 31 la población baja hasta el 40 % y se extienden los que resisten el tóxico. En otros (cambia la semilla) casi no baja, y en alguno se extinguen todos. Para verlo llegar de golpe, pon «Tóxicos: años que tardan en llegar a su coste» en 0 y el coste del tóxico en 1,5, y reinicia.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>De 12 a 24 semillas en cada caso, 40 años.</p>
+<figure>
+  <img src="imagenes/poblacion.svg" alt="Cuántas veces menos organismos hay en los tramos de cambio rápido, semilla a semilla. Sin tóxico o si llega poco a poco, los mismos o casi; de golpe, entre 1,05 y 4,7 veces menos, con media de 1,77" width="680">
+  <figcaption>Cada punto es un mundo que se salvó. Solo cuando el tóxico llega de golpe hay bastantes menos organismos mientras la especie cambia, y no en todos los mundos. El tamaño exacto depende de dónde empiecen los tramos de 90 días: la media va de 1,21 a 1,77.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/golpe.svg" alt="Si el tóxico llega de golpe, el tablero pasa de lleno a un tercio en un mes y se rehace en un año. Los que podían pagarlo pasan del 8 % a casi todos" width="680">
+  <figcaption>De golpe (media de 10 mundos). Uno de cada doce organismos podía ya pagar el tóxico cuando llegó. Los demás mueren, y la especie se rehace a partir de unos pocos.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/limite.svg" alt="Si el tóxico sube poco a poco hasta exigir resistencia, los que la tienen pasan del 18 % a casi todos entre los años 30 y 32, y la media de la población de los que se salvan baja hasta el 83 %" width="680">
+  <figcaption>Poco a poco (media de los 22 mundos que se salvan, de 24). Cuando la fotosíntesis deja de bastar, la resistencia se extiende en cosa de un año. La media baja hasta el 83 %, pero mezcla fechas distintas: en 7 de los 22 la población baja del 75 %.</figcaption>
+</figure>
+<p>Resultados sin revisar por Juan Luis. La ficha tiene los criterios fijados antes de simular, todas las cifras y lo que no se puede decir.</p>

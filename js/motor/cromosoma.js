@@ -258,6 +258,13 @@ export function balanceEn(p, niveles, capacidad, hay, letras = p.longitudCromoso
     - p.costeToxico * (hay.toxico1 * (1 - nivel('toxico1')) + hay.toxico2 * (1 - nivel('toxico2')));
 }
 
+/** Qué parte de su coste (de 0 a 1) tienen los tóxicos el día `dia`: ver `inicioToxicos` y `aniosSubidaToxicos`. */
+export function parteDeToxicos(p, dia) {
+  const pasados = dia / p.diasPorAnio - p.inicioToxicos;
+  if (pasados < 0) return 0;
+  return pasados >= p.aniosSubidaToxicos ? 1 : pasados / p.aniosSubidaToxicos;
+}
+
 /** Si `una` y `otra` (17 letras cada una) pueden convivir: ningún código aparece dentro de la otra secuencia. */
 function compatibles(una, otra) {
   return !contiene(una, otra.subarray(0, LARGO_CODIGO)) && !contiene(otra, una.subarray(0, LARGO_CODIGO));
