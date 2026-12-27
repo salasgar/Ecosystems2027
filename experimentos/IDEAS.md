@@ -226,7 +226,7 @@ Notas de Claude:
 **Hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md)** (sin revisar por Juan Luis). Con umbrales de hasta 0,2 y
 la mortalidad normal, los parásitos se extinguieron en las 36 semillas, así que no se ha podido contestar si ser raro protege ni si da
 biodiversidad. (Con 0,2 y la mortalidad partida por 4 siguen a los 30 años en 6 de 6, pero en muchas menos generaciones.) Mirado después, con umbrales
-estrechos hay más tipos de cromosoma los primeros años, y con 0,2 no. El robo sí se queda en un valor intermedio, y no sube con más mortalidad, como se había previsto. Si se reparten en grupos, cada uno con su hospedador, no se ha analizado.
+estrechos hay más tipos de cromosoma los primeros años, y con 0,2 no. El robo sí se queda en un valor intermedio, y no sube con más mortalidad, aunque se había previsto que sí. Si se reparten en grupos, cada uno con su hospedador, no se ha analizado.
 
 Ideas de Claude que salen de ahí (2026-12-27):
 

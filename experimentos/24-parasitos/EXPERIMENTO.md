@@ -10,7 +10,7 @@
 intermedio. No sube con más mortalidad, y baja cuando el contagio llega más lejos.
 
 **Mirado después de ver los datos**, así que son pistas: con umbral 0,2, los raros dejan más descendencia mientras hay parásitos, pero no hay más diversidad que sin ellos. Con umbrales más estrechos (0,05 a
-0,15) sí hay más tipos de cromosoma los primeros años, de 1,3 a 1,8 veces los de sin parásitos, y la diferencia desaparece después.
+0,15) sí hay más tipos de cromosoma los primeros años, de 1,3 a 1,8 veces los de sin parásitos. Con 0,1 y 0,15 la diferencia desaparece después; con 0,05 no se sabe, porque las corridas se cortaron antes.
 
 La idea es de Juan Luis, del 2026-12-25 (está copiada literalmente en
 [IDEAS.md](../IDEAS.md#parásitos-con-un-hospedador-modelo)). Los experimentos 6, 8 (segunda parte) y 16 buscaron
@@ -220,7 +220,7 @@ los criterios de arriba, sin cambiarlos. Entre paréntesis, el intervalo del 95 
 
 | Pregunta | Veredicto | Semillas |
 |---|---|---|
-| 1. ¿Se mantienen los especializados? | **No** con umbrales de 0,05 a 0,2 y la mortalidad normal o mayor, ni con 0,3 (4 de 8, y hacían falta 6). **Sí** con 0,2 y la mortalidad partida por 4 (6 de 6), aunque en muchas menos generaciones | 12 en `u0.2`; 8 en los demás umbrales; 6 en las series de apoyo |
+| 1. ¿Se mantienen los especializados? | **No** con umbrales de 0,05 a 0,2 y la mortalidad normal, ni con 0,2 y la mortalidad por 4, ni con 0,3 (4 de 8, y hacían falta 6). **Sí** con 0,2 y la mortalidad partida por 4 (6 de 6), aunque en muchas menos generaciones | 12 en `u0.2`; 8 en los demás umbrales; 6 en las series de apoyo |
 | 1. ¿Y los que infectan a cualquiera? | **Sí** en 11 de las 13 series. **No** con luz constante ni con contagio a 4 casillas y el robo inicial de siempre (4 de 6 en cada una: en las otras 2 mueren también los hospedadores) | 12 en `todos`; 6 en las demás |
 | 2. ¿Ser raro protege? | **Sin contestar**: ninguna semilla de `u0.2` conserva los parásitos | 0 útiles de 12 (hacían falta 6) |
 | 3. ¿Más diversidad? | **Sin contestar**, por lo mismo | 0 útiles de 12 |
@@ -341,7 +341,8 @@ tipos frente a las 12 semillas de `sin`, con muestras independientes y todas las
 | `u0.3` | 0,89 (0,82 a 0,97; 8) | 0,43 (0,34 a 0,56; 8) | 0,38 (0,29 a 0,50; 8) |
 
 - Contando solo las muestras con un 5 % de infectados o más (del año 6 en adelante), las 8 semillas de cada uno de los cuatro primeros casos quedan por encima de `sin`: 1,26, 1,83, 2,29 y 1,48 veces.
-- **La diferencia se acaba porque `sin` los alcanza**, no porque se pierdan tipos: de los años 10-15 a los 15-20, `sin` pasa de 2,39 a 4,35 tipos, y `u0.1`, de 3,19 a 4,15.
+- **La diferencia se acaba sobre todo porque `sin` los alcanza:** de los años 10-15 a los 15-20, `sin` pasa de 2,39 a 4,35 tipos, y `u0.1`, de 3,19 a 4,15. En algunos mundos, además, se pierden tipos: bajan en 2 de 8
+  semillas de `u0.1`, en 3 de 6 de `u0.1-muta` y en 3 de 5 de `u0.15` (en `sin`, en 1 de 12). Con `u0.05` no se sabe: ninguna corrida llega a cubrir los años 15 a 20.
 - Son cromosomas que se separan poco. Con el doble de corte para decir que dos son del mismo tipo, en los años 5 a 10 no hay diferencia (de 1,00 a 1,08 veces); en los 10 a 15 la hay en `u0.15` (1,41) y en `u0.1-muta` (1,20).
 - En `u0.05`, `u0.1-muta` y `u0.15`, las corridas se cortaban 5 años después de la extinción: en los últimos tramos faltan las semillas en las que antes se extinguieron.
 
@@ -373,7 +374,7 @@ Todos **sin revisar por Juan Luis**. Valen para una tabla del código, 0,0005 mu
   dejan más descendencia (+0,39 y +0,41 frente a los dos controles; 11 semillas de 12). La muestra está sesgada: falta la semilla en la que antes escaparon los hospedadores.
 - **24.3. Con umbral 0,2 no se ha visto más diversidad que sin parásitos; con umbrales más estrechos sí, y solo los primeros años.** Con 0,2, los tipos son 0,65 veces los de `sin` en los años 25 a 35, mientras se van
   extinguiendo, y no se distinguen después (1,09; de 0,97 a 1,23; 12 semillas). Con umbrales de 0,05 a 0,15 hay de 1,3 a 1,8 veces los tipos de `sin` en los años 5 a 10, y 2,3 si además el modelo muta cuatro veces más (8 semillas en cada caso).
-  En los años 15 a 20 ya no se nota la diferencia, porque los mundos sin parásitos los alcanzan. Todo esto se ha mirado después de ver los datos. Si infectan a cualquiera, 0,64 veces (0,59 a 0,70; 12 semillas; exploratorio).
+  Con 0,1 y 0,15, en los años 15 a 20 ya no se nota la diferencia, sobre todo porque los mundos sin parásitos los alcanzan; con 0,05 no se sabe, porque las corridas se cortaron antes. Todo esto se ha mirado después de ver los datos. Si infectan a cualquiera, 0,64 veces (0,59 a 0,70; 12 semillas; exploratorio).
 - **24.4. El robo se queda en un valor intermedio:** 1,64 % de la energía por ciclo, el mismo en las 12 semillas y empezando de otra manera, justo por debajo del que no deja criar al hospedador (1,8 %).
 - **24.5. Más mortalidad de los hospedadores no da más robo, y un contagio que llega más lejos da menos.** De un cuarto de la mortalidad normal a la normal no se nota diferencia; al doble baja un 3 % y al cuádruple, un 10 % (6 y 5 semillas,
   frente a 12; ese desglose, mirado después). Con el contagio a todo el tablero, 0,82 veces (6 semillas). La ficha predecía que subiría con la mortalidad, y Boots y Sasaki (1999), que subiría con el alcance.
@@ -405,6 +406,9 @@ node --test tests/parasitos.test.js
 bash experimentos/24-parasitos/lanza.sh 6          # unas tres horas con 6 hilos; deja los datos en /tmp/eco-cola/exp24-crudos
 node herramientas/parasitos-analisis.mjs /tmp/eco-cola/exp24-crudos
 ```
+
+Las medidas con los cromosomas de las muestras (`crudos.tar.gz`, junto a esta ficha) y los mundos finales (`.eco`, en `/tmp/eco-cola/exp24-crudos`) **son temporales**: están solo en el Mac donde corrió la tanda, no en git, y `/tmp` se
+borra al reiniciar. No hacen falta para rehacer ninguna cifra.
 
 **Sin volver a simular**, desde las medidas guardadas en git (los 180 JSON de la tanda, sin los cromosomas de las muestras):
 
