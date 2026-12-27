@@ -30,7 +30,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 | **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
 | **7. Reproducción sexual** | | *ninguno todavía* | | |
 | **8. Ritmo de la evolución** | 19 | [La longitud del cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md) | Si se insertan y borran letras y cada una cuesta, ¿qué longitud es la óptima en cada ecosistema? | sin etiqueta; está en `main` |
-| **9. Ciclo vital** | | *ninguno todavía* | | |
+| **9. Ciclo vital** | 22 | [Crías baratas o caras según la latitud](22-crias-baratas-o-caras/EXPERIMENTO.md) | ¿Se dan crías más baratas donde la tierra se vacía y se repuebla cada año? | — |
 | **10. Dispersión y migración** | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |

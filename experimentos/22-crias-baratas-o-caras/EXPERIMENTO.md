@@ -99,9 +99,106 @@ marcas a corto plazo usaban el otoño del sur, que cae el día del reparto; (3) 
 en las 6 semillas; (4) el criterio 4 tiene una sola medida que decide; además, las historias de vida dejan 5 años de
 margen en vez de 2.
 
+## Notas y límites
+
+- Seis semillas; la jornada recomendó después un mínimo de ocho para lo que decide un criterio.
+- Un solo tamaño de tablero, y estrecho (64 columnas), lo que aumenta la deriva.
+- Las filas de los polos tienen 5 vecinas en vez de 8 (menos muerte al azar); el control sin estaciones tiene las
+  mismas filas.
+- El modelo no tiene temperatura ni desarrollo: ni un «sí» ni un «no» confirma o desmiente los patrones de tamaño de
+  las crías con la latitud que describe Marshall y otros (2018), que se atribuyen a la temperatura.
+
 ## Lo que queda
 
 - La variante con el coste fijo de reproducirse a 5 en vez de 30 (`costeCriaFijo=5`, con y sin estaciones).
+- Separar el vaciado del invierno flaco: por ejemplo, con una inclinación pequeña o con luz de sobra (`ganancia`
+  mayor), que cambian uno sin cambiar el otro.
+- Medir qué reserva conviene sin la confusión con el sitio y la fecha: sembrar en un mundo ya formado dos reservas
+  distintas y ver cuál aumenta.
+- Alargar las corridas: en `diacorto` la reserva del ecuador no había dejado de subir.
+
+## Resultados
+
+Sin revisar por Juan Luis. Las 24 corridas llegaron a los 120 años (la tanda se cortó una vez y se relanzó, y estuvo
+parada casi dos horas; ninguna quedó a medias). Cifras de los años 91-120 en el equinoccio de otoño, medias de 6
+semillas. Todo está en [resultados/informe.txt](resultados/informe.txt); lo hecho después de ver los datos, en
+[resultados/posterior.txt](resultados/posterior.txt).
+
+![Reserva por latitud](imagenes/reserva.svg)
+
+Reserva al nacer (mediana) y, entre paréntesis, su gen testigo:
+
+| Condición | 0-22,5° | 22,5-45° | 45-67,5° | 67,5-90° |
+|---|---|---|---|---|
+| `base` (noches de 50 ciclos) | 95 (66) | 86 (56) | 76 (56) | 71 (55) |
+| `sinest` | 98 (63) | 94 (58) | 93 (62) | 97 (66) |
+| `diacorto` (noches de 5 ciclos) | 127 (61) | 96 (68) | 57 (75) | 41 (72) |
+| `diacorto-sinest` | 39 (77) | 34 (77) | 33 (79) | 37 (67) |
+
+En `base` y en `diacorto` la zona de más de 45° se vacía cada invierno: ocupación de 0 en la franja del polo y de 0,04
+y 0,16 en la de 45-67,5°.
+
+### Frente a los criterios fijados antes
+
+| Pregunta | Criterio | Resultado |
+|---|---|---|
+| 1. Reserva por latitud, `base` | D − Dt con el mismo signo en 6 de 6, ≥ 0,10, control < mitad | **No se cumple:** −0,12 ± 0,07, negativo en 5 de 6, y sin estaciones −0,06 |
+| 1. Reserva por latitud, `diacorto` | el mismo | **Se cumple:** −1,32 ± 0,06, 6 de 6; sin estaciones +0,07 |
+| 2. Quintil que más hijos que crían deja | más bajo hacia el polo | **Desmentida la predicción:** en el polo gana el quintil de más reserva (en `base`, en 5 de 6; en `diacorto`, en 6 de 6) |
+| 3. Dos jorobas | ≥ 50 % de las muestras y 20 puntos más que el testigo | **En ninguna franja** (el testigo tiene dos jorobas mucho más a menudo que el gen) |
+| 4. Variedad (desv. de los testigos), ecuador / polo | ≥ 1,2 en 5 de 6 | **No se cumple:** `base` 1,21 de media, en 3 de 6; `diacorto` 1,27, en 4 de 6 |
+
+Según la lectura fijada antes, que la diferencia se mantenga en `diacorto` apoya que no es la duración de la noche lo
+que la produce. Esa lectura se quedaba corta, por lo que se ve a continuación.
+
+### Qué se ve además (descriptivo o posterior)
+
+- **En `base`, el gen solo sí cambia con la latitud en las 6 semillas** (D entre −0,19 y −0,36; sin estaciones, entre
+  −0,15 y +0,11; los dos grupos no se solapan, permutación p = 2/924). El criterio no se cumplió porque el testigo,
+  que deriva, hizo lo mismo en varias semillas (Dt de −0,54 a +0,09). Es un análisis **posterior** y no cambia el
+  veredicto.
+- **La diferencia no es «crías más baratas en los polos» en los dos casos.** Comparando con el mundo sin estaciones de
+  la misma noche: con noches largas, el polo queda por debajo (71 frente a 97) y el ecuador igual (95 frente a 98);
+  con noches cortas, el polo queda **igual** (41 frente a 37) y es el ecuador el que sube mucho (127 frente a 39).
+- **Sin estaciones, el nivel de la reserva lo pone la noche:** 93-98 con noches de 50 ciclos y 33-39 con noches de 5.
+- **Los testigos no son la referencia del cero que se esperaba:** la reserva acaba por encima de su testigo en unas
+  condiciones (`base`, `sinest`) y por debajo en otras (`diacorto-sinest`, en las cuatro franjas).
+- **No estaba asentado.** En `diacorto` la reserva del ecuador seguía subiendo al acabar (98 en los años 91-100, 131 en
+  los 101-120), y sin estaciones con noches largas, también, más despacio. La del polo en `base` está en unas 70 desde
+  el año 30.
+- **El número de crías apenas depende de la reserva.** Entre los quintiles (reservas que difieren en un factor de 4 a
+  9), las crías por organismo cambian como mucho un 20 %. La fracción que llega a criar sube con la reserva en las
+  franjas altas. Las dos cifras mezclan el efecto del gen con el sitio y la fecha de nacimiento (los nacidos en
+  primavera tienen más reserva y además crían mucho más), así que **no miden** qué reserva conviene.
+- **En los polos, los nacidos en otoño no crían nunca** (0,000 en la franja del polo) y los de verano, poco: solo dejan
+  descendencia los de primavera.
+- **Los linajes sí escasean hacia los polos.** Nueve años después de marcarlos, en 100 organismos quedan 50 linajes
+  distintos en el ecuador y 8 en el polo (`base`); sin estaciones, 50 y 46. Fundadores: 12 y 5 (sin estaciones, 15 y
+  11). Eran medidas descriptivas, sin criterio; la medida que decidía (la variedad de los testigos) solo baja de 1,11 a
+  0,93.
+
+## Hallazgos
+
+Sin revisar por Juan Luis. 6 semillas, tablero de 64 × 64, 120 años.
+
+- **22.1.** Con noches cortas (5 ciclos), la reserva que se da a cada cría es tres veces mayor en el ecuador que en el
+  polo (127 frente a 41), cosa que sin estaciones no pasa. Con noches de 50 ciclos la diferencia es menor (95 frente a
+  71) y **no pasa el criterio fijado** (5 de 6 frente al testigo).
+- **22.2.** La duración de la noche pone el nivel de la reserva donde no hay estaciones (33-39 con noches de 5 ciclos,
+  93-98 con 50), pero no explica la diferencia por latitud, que es mayor con la noche corta.
+- **22.3.** No conviven dos estrategias: en ninguna franja ni condición el reparto de la reserva tiene dos jorobas más
+  a menudo que su testigo.
+- **22.4.** Donde la tierra se vacía cada año quedan muchos menos linajes (8 frente a 50 en 100 organismos, nueve años
+  después), pero la variedad de los genes neutros baja poco y no pasa el criterio (razón ecuador/polo 1,21, en 3 de 6).
+
+### Lo que es hipótesis, sin medir
+
+- Con noches cortas, la reserva del ecuador puede subir por el **invierno flaco** de las latitudes bajas: a 22° el
+  día baja al 44 % y hace falta un 42 % para cubrir el gasto. No es lo mismo que el vaciado, y este diseño no los
+  separa.
+- El número de crías apenas depende de la reserva probablemente porque lo que limita es **el sitio libre** y no la
+  energía. Si es así, no se cumple el supuesto del modelo clásico de Smith y Fretwell (1974), que reparte una energía
+  fija entre las crías.
 
 ## Cómo repetirlo
 
@@ -110,7 +207,13 @@ Desde la raíz del repositorio (unas 2 horas con 6 hilos):
 ```
 bash experimentos/22-crias-baratas-o-caras/lanza.sh      # si se corta, la misma orden: salta las terminadas
 node herramientas/resumen-crias.mjs
+node herramientas/posterior-crias.mjs      # análisis posteriores y gráficas
 ```
+
+Las corridas guardadas están comprimidas (`resultados/corridas/*.json.gz`) y las dos herramientas las leen así.
+`lanza.sh` solo salta las que encuentre sin comprimir: repetido sobre este árbol, vuelve a simular las 24.
+`parametros.json` lleva ya el tablero de 64 × 64 y los testigos, así que la app abre la condición `base`; la tanda se
+corrió pasando esos mismos valores como argumentos.
 
 ## Decisiones tomadas
 

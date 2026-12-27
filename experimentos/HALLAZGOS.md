@@ -334,3 +334,19 @@ ecosistema. Sin revisar por Juan Luis.
   que se usaban poco.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+
+## Experimento 22: crías baratas o caras según la latitud
+
+Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Mundo del experimento 1 en un tablero de 64 × 64, 6 semillas y 120 años; cifras de los años 91-120.
+
+- **22.1. Con noches cortas, la reserva que se da a cada cría es tres veces mayor en el ecuador que en el polo** (127
+  frente a 41), y sin estaciones no hay diferencia. Con noches normales la diferencia es menor (95 frente a 71) y no
+  pasa el criterio fijado: frente al gen testigo, sale en 5 de 6 semillas.
+- **22.2. Donde no hay estaciones, la noche pone el nivel de la reserva** (33-39 con noches de 5 ciclos, 93-98 con 50),
+  pero no explica la diferencia por latitud.
+- **22.3. No conviven dos estrategias** de cría en ninguna franja de latitud.
+- **22.4. Donde la tierra se vacía cada año quedan muchos menos linajes** (8 frente a 50 en 100 organismos, nueve años
+  después de marcarlos), pero la variedad de los genes neutros baja poco y no pasa el criterio (ecuador/polo 1,21, en 3
+  de 6 semillas).
+

@@ -360,7 +360,8 @@ testigo, y por latitud.
 
 **Relación con las numeradas:** cabe dentro de la 9, y si conviven las dos estrategias, también sirve a
 la 1. Es la más barata de probar: el motor ya tiene ese gen (la reserva al nacer), y en el
-experimento 4 las plantas acaban dando menos reserva a la semilla cuando hay herbívoros.
+experimento 4 las plantas acaban dando menos reserva a la semilla cuando hay herbívoros. Se ha probado, con la
+latitud, en el [experimento 22](experimentos/22-crias-baratas-o-caras/EXPERIMENTO.md) (sin revisar por Juan Luis).
 
 ## Dónde está cada una
 

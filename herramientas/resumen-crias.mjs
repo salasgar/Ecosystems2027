@@ -3,24 +3,20 @@
 //
 //   node herramientas/resumen-crias.mjs [--dir experimentos/22-crias-baratas-o-caras/resultados]
 //
-// Lee <dir>/corridas/<condición>_s<semilla>.json (solo las terminadas) y escribe
+// Lee <dir>/corridas/<condición>_s<semilla>.json[.gz] (solo las terminadas) y escribe
 // <dir>/informe.txt, <dir>/resumen.csv (una fila por corrida y franja) y
 // <dir>/serie.csv (reserva y testigo por año, condición y franja).
 
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { numeroCsv } from './argumentos.mjs';
+import { leerCorridas, CONDICIONES } from './corridas-crias.mjs';
 
 const i0 = process.argv.indexOf('--dir');
 const dir = i0 > 0 ? process.argv[i0 + 1] : 'experimentos/22-crias-baratas-o-caras/resultados';
-const CONDICIONES = ['base', 'sinest', 'diacorto', 'diacorto-sinest'];
 const FRANJAS = ['0-22,5°', '22,5-45°', '45-67,5°', '67,5-90°'];
 const OTONIO = 2, VERANO = 1;
 
-const corridas = readdirSync(`${dir}/corridas`).filter((f) => f.endsWith('.json')).map((f) => {
-  const r = JSON.parse(readFileSync(`${dir}/corridas/${f}`, 'utf8'));
-  r.condicion = f.replace(/_s\d+\.json$/, '');
-  return r;
-}).sort((a, b) => CONDICIONES.indexOf(a.condicion) - CONDICIONES.indexOf(b.condicion) || a.semilla - b.semilla);
+const corridas = leerCorridas(dir);
 
 const media = (v) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : null);
 const dt = (v) => { const m = media(v); return v.length > 1 ? Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / (v.length - 1)) : null; };
@@ -91,7 +87,7 @@ for (const c of conds) {
   }).join('  '));
 }
 
-di('\n== 2. Vida y crías (nacidos en los años medidos, menos los dos últimos), por franja de nacimiento ==');
+di('\n== 2. Vida y crías (nacidos en los años medidos, menos los cinco últimos), por franja de nacimiento ==');
 for (const c of conds) {
   di(`\n${c}`);
   di('franja     reserva  crías/org.  llega a criar  hijos que crían | por quintil de reserva: reserva / crías / hijos que crían');
