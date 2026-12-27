@@ -5,7 +5,7 @@ aparición de las especies). Es la [variante f del cromosoma circular](../IDEAS.
 idea de Juan Luis, sobre el motor del [experimento 8](../08-cromosoma-circular/EXPERIMENTO.md).
 
 **Estado (2026-12-27): tanda principal terminada y analizada, sin revisar por Juan Luis.** Falta una medida añadida
-después, [cuántas variantes buenas compiten a la vez](#lo-que-falta-por-medir). El diseño, las medidas y las predicciones se
+después, [cuántas variantes buenas compiten a la vez](#cuántas-variantes-buenas-compiten-a-la-vez). El diseño, las medidas y las predicciones se
 escribieron antes de la tanda (commit `d054aec`); los resultados empiezan [aquí](#resultados). También antes de la tanda, una revisión independiente encontró cinco defectos y se corrigieron: [qué cambió](#cambios-tras-la-revisión-antes-de-la-tanda).
 
 **La pregunta.** Si una cría puede llevar parte del cromosoma de otro organismo, ¿sirve de algo? ¿Se
@@ -358,13 +358,24 @@ tres cuyos genes de fotosíntesis y reproducción comparten letras: 6, 10 y 9 de
 sin mezcla se atascan 3 de 16. Encaja con lo que Misevic y otros (2006) cuentan de los organismos digitales con sexo, que
 tienen menos solape. Pero 0 de 16 frente a 3 de 16 sale también por azar una de cada cuatro o cinco veces: es una pista.
 
-### Lo que falta por medir
+### Cuántas variantes buenas compiten a la vez
 
 Un «no se ve ventaja del sexo» dice poco si las mutaciones buenas llegan de una en una, porque entonces no hay nada que
 juntar (Cooper, 2007). Aquí mezclar sí sirve, pero no se ha contado cuántas compiten a la vez. Lo hace
 `lanza-variantes.sh`, que repite los primeros años de los mismos mundos guardando más cosas: letras buenas en juego, parejas de
 letras buenas que están en organismos distintos y en casi ninguno juntas, días que tarda cada una en imponerse, y si la pareja es peor
-que quien cría. Es una medida **añadida después de la tanda** y está en la cola (`exp23-variantes`, 16 semillas).
+que quien cría. Es una medida **añadida después de la tanda principal** (`exp23-variantes`, 16 semillas).
+
+**Cómo se leerá, escrito el 2026-12-27 con la tanda acabada y antes de abrir sus resultados.** Solo se había visto un piloto (semilla 1, con sexo, 4 años), en el que
+había alguna pareja compitiendo en la mitad de las muestras. Los límites son de Claude. Una pareja *compite* si cada letra buena está sin la otra en el 5 % de
+los organismos o más y las dos juntas en menos del 1 %. Se quita el primer año.
+
+1. **¿Hay algo que juntar?** Se mira en `sigue-cambia-no`, donde nadie mezcla. Si de media hay alguna pareja compitiendo en menos del 10 % de las muestras, el «no se ha
+   visto que el sexo acelere» *dice poco*: no había casi nada que juntar. Si la hay en el 50 % o más, y en 12 semillas de 16 la media es de una pareja o más a la vez, *dice algo*:
+   había qué juntar y aun así no aceleró. En medio, *a medias*. Lo mismo en `origen-no`, con el ambiente estable, como apoyo.
+2. **¿Mezclar las junta?** Con mezcla tienen que imponerse más letras buenas por año que sin mezcla (`entero`), con más de 2 errores típicos y el mismo signo en 12 de 16. Los días
+   que tardan son un apoyo, porque solo cuentan las que llegan.
+3. **¿La pareja es peor que quien cría?** Sí, si la diferencia media de nivel es negativa, con más de 2 errores típicos y en 12 semillas de 16. Es lo que supone la explicación del freno de 23.4.
 
 ## Hallazgos (sin revisar por Juan Luis)
 

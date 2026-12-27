@@ -71,6 +71,31 @@ for (const [s, v] of [...series].filter(([k]) => !k.startsWith('comp'))) {
   json[s] = { enJuego: g((m) => m.enJuego), compiten: g((m) => m.compiten), conPareja: g((m) => (m.compiten > 0 ? 1 : 0)), mejores: g((m) => m.mejores), porAnio, medianaPorSemilla: v.map((d) => mediana(subidas(d))), dias };
   di([s, v.length, mas(json[s].enJuego), mas(json[s].compiten), mas(json[s].conPareja), mas(json[s].mejores), mas(porAnio), `${f(mediana(dias))} (${dias.length})`].join(' | '));
 }
+// Los tres criterios escritos en la ficha antes de abrir los resultados.
+const signos = (v) => `${v.filter((x) => x > 0).length} positivas y ${v.filter((x) => x < 0).length} negativas de ${v.length}`;
+di('\nCriterios (ficha, «Cuántas variantes buenas compiten a la vez»):');
+for (const s of ['sigue-cambia-no', 'origen-no']) if (json[s]) {
+  const parte = media(json[s].conPareja), una = json[s].compiten.filter((x) => x >= 1).length;
+  const que = parte < 0.1 ? 'DICE POCO' : parte >= 0.5 && una >= Math.ceil(0.75 * json[s].compiten.length) ? 'DICE ALGO' : 'A MEDIAS';
+  di(`1. ${s}: alguna pareja compite en el ${f(100 * parte)} % de las muestras; una o más de media en ${una} de ${json[s].compiten.length} semillas · ${que}${s.startsWith('origen') ? ' (apoyo)' : ''}`);
+}
+for (const base of ['sigue-cambia', 'origen']) for (const [a, b] of [['siempre', 'entero'], ['siempre', 'no'], ['entero', 'no']]) {
+  const [x, y] = [json[`${base}-${a}`], json[`${base}-${b}`]];
+  if (!x || !y) continue;
+  for (const [k, nombre] of [['porAnio', 'letras que se imponen por año'], ['compiten', 'parejas que compiten'], ['mejores', 'variantes mejores que la media']]) {
+    const d = x[k].map((v, i) => v - y[k][i]);
+    const pareado = base === 'sigue-cambia';
+    const m = media(x[k]) - media(y[k]), e = pareado ? error(d) : Math.hypot(error(x[k]), error(y[k]));
+    const hacen = Math.ceil(0.75 * d.length);
+    const cumple = m > 2 * e && (!pareado || d.filter((v) => v > 0).length >= hacen) ? 1 : m < -2 * e && (!pareado || d.filter((v) => v < 0).length >= hacen) ? -1 : 0;
+    const decide = pareado && a === 'siempre' && b === 'entero' && k === 'porAnio';
+    di(`${decide ? '2. CRITERIO ' : '   '}${base}, ${nombre}, ${a} menos ${b}: ${m > 0 ? '+' : ''}${f(m)} ± ${f(e)} (${pareado ? signos(d) : 'independientes'})${cumple ? ` · más de 2 errores típicos, ${cumple > 0 ? 'más' : 'menos'}` : ''}`);
+  }
+}
+if (series.has('sigue-cambia-siempre')) for (const s of ['sigue-cambia-siempre', 'sigue-cambia-entero', 'origen-siempre']) if (series.has(s)) {
+  const d = series.get(s).map((x) => x.donantes.diferencia / x.donantes.n);
+  di(`3. ${s}: nivel de la pareja menos el de quien cría: ${mas(d)} (${signos(d)})${media(d) < -2 * error(d) && d.filter((v) => v < 0).length >= Math.ceil(0.75 * d.length) ? ' · LA PAREJA ES PEOR' : ''}`);
+}
 di('\nParejas, respecto a quien cría: serie | cruces | la pareja es mejor | es peor | diferencia media de nivel (fotosíntesis + reproducción) | la pareja tiene el gen del sexo | la cría se queda sin él');
 for (const [s, v] of series) {
   if (!v[0].donantes?.n) continue;
