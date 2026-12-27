@@ -756,11 +756,73 @@ Sin programar. Es la «absorción» de la nota de 2011, con el punto de partida 
 
 **Característica:** 8.
 
-*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 41 Justificación de la escasez de fósiles de formas transicionales.txt` (2006).*
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 41 Justificación de la escasez de fósiles de formas transicionales.txt` (2006), ampliada por Juan Luis el 2026-12-26.*
 
-Una especie que evoluciona deprisa está mal adaptada, así que tendría poca población, poca
-extensión y poca duración. Las especies estables serían numerosas y longevas. Esto se podría
-comprobar en la simulación.
+**La nota de 2006.** Una forma transicional es un «individuo o población intermedia en la evolución
+desde una especie hasta otra muy diferente». Una especie que evoluciona deprisa está mal adaptada,
+así que tendría poca población, poca extensión y poca duración. Las especies estables serían
+numerosas y longevas, y en una población grande las diferencias genéticas «se diluyen en la gran
+masa».
+
+**La hipótesis, en 2026.** Cuando una nueva presión selectiva lleva a una especie hacia una forma
+sensiblemente diferente, esa misma presión puede reducir mucho su población. Eso tiene dos efectos:
+
+1. deja pocos fósiles;
+2. evoluciona más deprisa, porque los cambios genéticos adaptativos se trasladan rápidamente a toda
+   la población.
+
+**Cómo simularlo, según Juan Luis.** Primero hay que aprender a identificar qué especies han surgido
+por selección natural, que es controvertido, sobre todo en organismos asexuales. Después, cada
+individuo, al morir por cualquier causa, tiene cierta probabilidad de convertirse en fósil. Se
+registran todos los fósiles de una simulación y se comprueba si las formas transicionales son
+escasas.
+
+Notas de Claude:
+
+- **Los fósiles no piden cambiar el motor.** Ya avisa de cada muerte, sea cual sea la causa
+  (`mundo.alMorir`), con los datos del muerto todavía en su sitio. El sorteo del fósil lo haría la
+  herramienta con un azar propio, para que la simulación sea la misma con fósiles y sin ellos. Si se
+  cuentan todas las muertes por forma y por fecha, vale una sola simulación para cualquier
+  probabilidad de fosilizar.
+- **Cuidado con un círculo vicioso.** Si «especie» es un grupo numeroso separado de otros por huecos,
+  las formas transicionales son escasas por definición. Para evitarlo, la medida principal no usa
+  especies: se sigue la línea de antepasados de los que viven al final y se cuentan los **fósiles por
+  unidad de cambio genético** a lo largo de ese camino. La hipótesis dice que habrá muchos menos en
+  los tramos de cambio rápido.
+- **Separar las causas.** Los fósiles de un tramo son probabilidad × población × mortalidad ×
+  duración. Un cambio rápido ya deja pocos fósiles aunque la población no baje, así que hay que decir
+  qué parte de la escasez pone cada factor. Lo propio de esta hipótesis es que baje la población.
+- **El segundo efecto no es seguro.** En una población pequeña un cambio ventajoso tarda menos en
+  llegar a todos, pero también aparecen menos cambios ventajosos, porque nacen menos crías. Si lo que
+  falta son mutaciones, evoluciona más deprisa la grande. Se comprueba con la misma presión en
+  tableros de distinto tamaño.
+- **Qué especies han surgido por selección natural.** Propuesta, con tres condiciones que se fijan
+  antes de simular:
+  1. *Es otra forma:* sus capacidades se apartan de las de su antepasado más que un umbral, y dura.
+     Para agrupar sirve el método de «formas de vida» de la rama `experimento-8-biodiversidad`, que
+     no decide antes qué formas hay.
+  2. *No es deriva:* en ese linaje las capacidades útiles han cambiado más que la capacidad sin
+     efecto, que hace de testigo.
+  3. *Es adaptación:* puesta a competir con la forma antigua en el ambiente nuevo, gana. En la
+     naturaleza no se puede hacer esta prueba; aquí sí.
+- **De dónde sale la presión nueva.** El cromosoma del
+  [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) da dos casos:
+  1. *Colonizar una zona con tóxico* (tercera parte, sin tocar el motor): unos pocos pioneros cambian
+     y la forma antigua sigue en su zona.
+  2. *Un tóxico que aparece en todo el tablero en un año dado:* es el caso de la hipótesis, con toda
+     la especie bajo presión. Pide una opción nueva, porque hoy los tóxicos están desde el principio
+     y por zonas.
+
+  De control, los mismos mundos sin tóxico.
+- **Segunda fase: el paleontólogo a ciegas.** Con solo los fósiles (fecha, lugar y forma), reconstruir
+  la historia y compararla con la genealogía verdadera, que aquí se conoce. Diría cuántas
+  transiciones reales parecerían saltos bruscos.
+
+🔗 El [experimento 9](../reparto-experimentos/disenos/09-ritmo.md), diseñado y sin ejecutar, pregunta
+ya si los linajes que cambian deprisa son pequeños y poco extendidos. No mide cuánto duran ni tiene
+fósiles, así que esta idea sería su continuación. La genealogía la guarda ya
+`herramientas/genealogia-cromosoma.mjs`, que toma muestras cada varios días: faltaría anotar en ella
+las muertes.
 
 🔗 Hecho en el [experimento 21](21-fosiles-de-transicion/EXPERIMENTO.md) (hallazgos 21.1-21.5, sin revisar por Juan Luis): la escasez viene de la poca duración, que es lo mismo que ir deprisa. Solo hay bastante menos población
 en los tramos rápidos si la presión llega de golpe (causa secundaria), y ni así mueren menos al año. Quedan por hacer: colonizar una zona con tóxico, la forma vieja compitiendo con la nueva, subidas intermedias y
