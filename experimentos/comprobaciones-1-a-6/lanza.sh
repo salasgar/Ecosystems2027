@@ -12,8 +12,8 @@ HILOS="${1:-6}"; LIMITE="${2:-114}"
 AQUI=experimentos/comprobaciones-1-a-6
 export SALIDA="${SALIDA:-$AQUI/resultados}" ENSAYO="${ENSAYO:-}" PREFIJO="${PREFIJO:-}"
 export FIN=$(( $(date +%s) + LIMITE * 60 ))
-# Nada puede quedar corriendo el lunes 28 a las 11:00: la última simulación tiene que caber antes de las 10:45.
-TARDE=$(date -j -f '%Y-%m-%d %H:%M:%S' "${HASTA:-2026-12-28 10:45:00}" +%s); [ "$FIN" -gt "$TARDE" ] && FIN=$TARDE
+# La última simulación tiene que caber antes del 30-12 a las 13:30 (la cola estuvo retenida el 27-12; hora límite ampliada por la coordinadora).
+TARDE=$(date -j -f '%Y-%m-%d %H:%M:%S' "${HASTA:-2026-12-30 13:30:00}" +%s); [ "$FIN" -gt "$TARDE" ] && FIN=$TARDE
 mkdir -p "$SALIDA"
 
 # Una simulación: SERIE SEMILLA MINUTOS_PREVISTOS HERRAMIENTA ARGUMENTOS…
