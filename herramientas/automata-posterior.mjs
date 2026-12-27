@@ -6,6 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { DEPREDADOR, PRESA, leerRegla } from '../js/automatas/regla.js';
 import { crearTablero, dar, ponerFigura, sembrarSopa } from '../js/automatas/tablero.js';
+import { clasificarFigura, postura, trozos } from '../js/automatas/medidas.js';
 
 const i0 = process.argv.indexOf('--carpeta');
 const R = `${process.argv[i0 + 1]}/resultados`;
@@ -79,11 +80,13 @@ di(`  Las 12 al azar: ${contar(azar, inicio).map(([k, n]) => `B desde ${k}, ${n}
 // ---- D. La nave más pequeña: dos presas en columna y los depredadores detrás
 {
   // Se pone la pareja de presas con una columna de depredadores detrás; a los 8 pasos la cola ya tiene su forma.
+  const casillas = new Map();
   const esNave = (r) => {
     const t = crearTablero(leerRegla(r), 32, 16);
     ponerFigura(t, 'DP/DP');
     for (let i = 0; i < 8; i++) dar(t);
     const antes = t.casillas.slice(); dar(t);
+    casillas.set(r, t.presas + t.depredadores);
     return t.presas === 2 && t.depredadores > 0 && t.casillas.every((c, i) => c === antes[(i % 32 + 31) % 32 + 32 * Math.floor(i / 32)]);
   };
   const naves = new Set(con.filter(esNave));
@@ -92,6 +95,12 @@ di(`  Las 12 al azar: ${contar(azar, inicio).map(([k, n]) => `B desde ${k}, ${n}
   di(); di('D. La nave más pequeña: DP/DP con la cola que le corresponda, una casilla por paso');
   di(`  Funciona en ${naves.size} reglas. Las que cumplen «B empieza en 2 y a es 1 o 2»: ${con.filter(formula).length}; coinciden una a una: ${con.every((r) => naves.has(r) === formula(r)) ? 'sí' : 'no'}.`);
   di(`  Reglas con alguna nave mixta entre las figuras de 3 × 2: ${tres.size}; son las mismas: ${con.every((r) => tres.has(r) === naves.has(r)) ? 'sí' : 'no'}.`);
+  for (const [k, l] of [...agrupar([...naves], (r) => `b${leerRegla(r).b}/h${leerRegla(r).h}`)].sort()) {
+    const vidas = contar(l, (r) => clasificarFigura(leerRegla(r), 'DP/DP').vida);
+    di(`    ${k}: ${contar(l, (r) => casillas.get(r)).map(([n, m]) => `${n} casillas (${m} reglas, ${l.filter((r) => esRica(r)).length} de ellas ricas)`).join('; ')}; el organismo que más dura, ${vidas.map(([v]) => v).join(' o ')} pasos`);
+  }
+  const menor = leer('semillas-figuras').filter((f) => f.clase === 'nave' && f.tipo === 'mixta').reduce((m, f) => Math.min(m, num(f.presas) + num(f.depredadores)), Infinity);
+  di(`  Nave mixta con menos casillas (media de sus fases) de todas las que salen de las figuras de 3 × 2: ${menor}.`);
   di(`  De esas ${naves.size}, son ricas ${ricas.filter((r) => naves.has(r)).length}. Alguna nave mixta aparece sola en ${[...conSola].filter((r) => naves.has(r)).length} de ellas y en ${[...conSola].filter((r) => !naves.has(r)).length} de las otras ${con.length - naves.size} reglas.`);
 }
 
@@ -122,5 +131,42 @@ di(`  Las 12 al azar: ${contar(azar, inicio).map(([k, n]) => `B desde ${k}, ${n}
   const r = leer('reglas'), moviles = (x) => ['osciladoresPuras', 'osciladoresMixtas', 'navesPuras', 'navesMixtas'].reduce((s, k) => s + num(x[k]), 0);
   const conway = moviles(r.find((x) => x.regla === 'B3/S23/a0/b1/h0')), mas = r.filter((x) => x.grupo !== 'control' && moviles(x) > conway);
   di(`  Reglas miradas a fondo con más naves y osciladores distintos que el Juego de la Vida (${conway}): ${mas.length} de ${r.filter((x) => x.grupo !== 'control').length}; de las 12 al azar, ${mas.filter((x) => x.grupo === 'azar').length}.`);
+}
+
+// ---- G. ¿Se copia alguna figura mixta de las que aparecen solas? El censo de la tanda no lo guardaba.
+{
+  const MAXIMO = 600;
+  let miradas = 0, sinMirar = 0; const copias = [], clases = new Map();
+  for (const { regla } of leer('seleccion')) {
+    const r = leerRegla(regla), t = sembrarSopa(crearTablero(r, 256, 256), 1, 0.3, 0.05), veces = new Map();
+    for (const fecha of [2000, 3000, 4000, 5000]) {
+      while (t.paso < fecha) dar(t);
+      for (const z of trozos(t)) if (z.length <= 60) { const p = postura(z); if (p.includes('P') && /[D-J]/.test(p)) veces.set(p, (veces.get(p) ?? 0) + 1); }
+    }
+    const orden = [...veces].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+    sinMirar += Math.max(0, orden.length - MAXIMO);
+    for (const [p] of orden.slice(0, MAXIMO)) {
+      const f = clasificarFigura(r, p, { tope: 256, lado: 64 });
+      miradas++; clases.set(f.clase, (clases.get(f.clase) ?? 0) + 1);
+      if (f.copia) copias.push(`${regla} ${p} (paso ${f.copia})`);
+    }
+  }
+  di(); di('G. ¿Se copia alguna figura mixta de las que aparecen solas? (28 reglas, 1 sopa de 256 × 256, pasos 2 000, 3 000, 4 000 y 5 000)');
+  di(`  Formas mixtas distintas de cada regla puestas solas en un tablero vacío, 256 pasos como mucho: ${miradas}; sin mirar, por ser las menos frecuentes de su regla: ${sinMirar}.`);
+  di(`  En algún paso solo quedan dos o más copias exactas y separadas: ${copias.length}${copias.length ? ` (${copias.slice(0, 5).join('; ')})` : ''}. Qué hacen: ${[...clases].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}, ${n}`).join('; ')}.`);
+}
+
+// ---- H. Cuánto dicen 12 reglas
+{
+  const comb = (n, k) => (k === 0 ? 1 : comb(n - 1, k - 1) * n / k);
+  const alMenos = (k, n, p) => { let s = 0; for (let i = k; i <= n; i++) s += comb(n, i) * p ** i * (1 - p) ** (n - i); return s; };
+  const biseca = (f) => { let a = 0, b = 1; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (f(m)) a = m; else b = m; } return a; };
+  const bajo = biseca((p) => alMenos(11, 12, p) < 0.025), alto = biseca((p) => 1 - alMenos(12, 12, p) > 0.025);
+  di(); di('H. Cuánto dicen 12 reglas elegidas al azar');
+  di(`  Caos en 11 de 12: intervalo del 95 % (Clopper y Pearson), de ${pc(bajo, 1)} a ${pc(alto, 1)}.`);
+  for (const [nombre, n] of [['aparecen solas', ricas.filter((r) => conSola.has(r)).length], ['salen alguna vez', ricas.filter((r) => conAlguna.has(r)).length]]) {
+    const p = n / ricas.length;
+    di(`  Si las naves mixtas salen en la misma parte que en el barrido (${nombre}: ${pc(n, ricas.length)}), de 12 reglas se esperan ${es(12 * p)}, y 3 o más tienen una probabilidad de ${es(alMenos(3, 12, p))}.`);
+  }
 }
 writeFileSync(`${R}/posterior.txt`, `${lineas.join('\n')}\n`);

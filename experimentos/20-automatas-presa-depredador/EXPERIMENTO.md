@@ -7,9 +7,9 @@ a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)). La idea es de Juan Luis,
 **Estado (2026-12-27): terminado, sin revisar por Juan Luis.** Los criterios y las predicciones se escribieron antes de la tanda
 (commit 830caaa) y no se han tocado. Para verlo en marcha: [automatas.html](../../automatas.html).
 
-**En dos frases.** En una de cada tres reglas de la familia, presas y depredadores conviven sin parar ni repetirse, casi siempre en un caos;
-en las que mejor oscilan, el depredador va un cuarto de ciclo detrás de la presa, sin nada de azar, pero cada zona del tablero va por su cuenta.
-Del caos salen solas naves de presas y depredadores en algo más de una de cada diez de esas reglas: el criterio de la característica 11 queda **a medias**.
+**En dos frases.** En una de cada tres reglas de la familia, presas y depredadores conviven 6 000 pasos sin parar ni repetirse, y hay caos en 11 de las
+12 elegidas al azar; en las que mejor oscilan, el depredador va cerca de un cuarto de ciclo detrás de la presa, sin que la regla lleve azar, pero cada zona del tablero va por su cuenta.
+El criterio de la característica 11 queda **a medias**: naves de presas y depredadores que salgan solas se han visto en 2 de las 12 elegidas al azar, y hacían falta 3.
 
 **La pregunta.** Al Juego de la Vida se le añade un depredador. Sin nada de azar y con cuatro reglas, ¿salen solos el
 ciclo de presa y depredador, el caos y, del caos, estructuras que nadie ha escrito?
@@ -187,7 +187,7 @@ los datos va marcado como *posterior* y está en [resultados/posterior.txt](resu
 Son **ricas** (conviven y siguen activas en las cuatro sopas) **3 919 reglas, el 34,6 %**. Lo que más pesa es con cuántas vecinas empieza a nacer una presa: con 1, son
 ricas el 67,1 %; con 2, el 39,8 %; con 3, el 7,9 %; con 4 o 5, ninguna.
 
-*Posterior.* En el 63,9 % de las ricas, las presas solas tampoco se repetirían: el caos ya estaba en ellas. En el 35,8 % las presas solas acaban quietas o en un
+*Posterior.* En el 63,9 % de las ricas, las presas solas tampoco se repetían en 6 000 pasos (si eso es caos no se ha medido). En el 35,8 % las presas solas acaban quietas o en un
 ciclo, y es al añadir el depredador cuando el tablero sigue activo.
 
 ### 2. Convivencia
@@ -241,21 +241,24 @@ La diferencia avanza entre 0,24 y 0,83 casillas por paso. En el Juego de la Vida
 
 ### 5. Orden
 
-**Naves.** Las figuras que aparecen solas con presas y depredadores a la vez son sobre todo naves, y en todas las del censo, 552, los organismos mueren y se renuevan mientras la nave sigue: el que
-más dura en cada una, 3 pasos (mediana).
+**Naves.** Las figuras que aparecen solas con presas y depredadores a la vez son sobre todo naves: 552 en el censo, contando cada forma una vez por regla. Como aquí
+nadie se mueve de su casilla, toda nave dura por fuerza más que sus organismos: el que más dura en cada una, 3 pasos (mediana).
 
-![La nave más pequeña, en cinco pasos seguidos](imagenes/nave.png)
+![La nave más pequeña, dos presas y dos depredadores, en cinco pasos seguidos](imagenes/nave.png)
 
 - Aparecen en **2 de las 12 reglas al azar**, en 2 de las 8 que oscilan y en las 6 elegidas por sus figuras.
 - La mayoría son la misma idea: un par o una fila de presas que huye y los depredadores pegados detrás, a una casilla por paso, que es la velocidad máxima posible.
   *Posterior:* a esa velocidad van 536 de las 552, y 490 ni siquiera cambian de forma. Las 16 más lentas son de `B34/S1234/a2/b1/h1` (14) y de `B3/S0123456/a3/b1/h0` (2).
 - Osciladores mixtos aparecen en dos reglas, uno en cada una. Se pueden construir en más.
-- **No aparece ninguna figura mixta que se copie**, ni sola ni entre las construidas: todas las de 3 × 2 en las 11 340 reglas (seguidas 48 pasos) y todas las de 4 × 3 en 28 (64 pasos).
-  Eso no demuestra que no las haya mayores o más lentas.
+- **Entre las figuras construidas, ninguna mixta se copia**: ni las de 3 × 2 en las 11 340 reglas (seguidas 48 pasos) ni las de 4 × 3 en 28 (64 pasos). En las que aparecen solas, la tanda no lo guardó.
+  *Posterior:* se han puesto solas en un tablero vacío las 3 025 formas mixtas sueltas de 60 casillas como mucho que salen en una sopa de cada una de las 28 reglas, y en 256 pasos tampoco se copia ninguna. Solo se cuenta como copia
+  si en algún paso no hay más que copias exactas y separadas. No demuestra que no las haya mayores, más lentas o que dejen restos.
 
-*Posterior: por qué existe la nave más pequeña.* Dos presas en columna, con los depredadores detrás, avanzan para siempre **siempre que `B` empiece en 2 y `a` sea 1 o 2**, valgan lo que valgan `S`, `b` y `h`.
+*Posterior: por qué existe esta nave.* Dos presas en columna, con los depredadores detrás, avanzan para siempre **siempre que `B` empiece en 2 y `a` sea 1 o 2**, valgan lo que valgan `S`, `b` y `h`.
 Las casillas de delante ven dos presas, y nacen dos nuevas; las de los lados ven una, y no nace nada; las dos presas ven dos depredadores, y son comidas; los depredadores de la cola se quedan sin comer.
-Son 2 016 reglas, comprobadas una a una, y son exactamente las mismas en las que hay alguna nave mixta de 3 × 2.
+Son 2 016 reglas, comprobadas una a una, y son exactamente las mismas en las que hay alguna nave mixta entre las figuras de 3 × 2.
+Lo que cambia de una regla a otra es la cola. Con `b3` son 4, 6 u 8 casillas, según `h` sea 0, 1 o 2; con `b1` o `b2`, 6, 8 o 10. La de cuatro, la del dibujo, es la menor de todas las que salen de las figuras de 3 × 2, y existe en 224 reglas, 51 de ellas ricas.
+El organismo que más dura en ella, 1 paso con `b3/h0`, 2 con `b1` o `b2` y `h0`, y hasta 4 con `h2`.
 
 *Posterior: dónde aparecen.* Alguna nave mixta aparece sola en el 35,1 % de las ricas con `B` desde 2, en 2 de las 179 con `B` desde 3 y en ninguna de las 2 535 con `B` desde 1. Pero en el 77,6 % de estas
 últimas todo el tablero es un solo trozo, y ahí el método no puede verlas.
@@ -271,8 +274,11 @@ De dos no se sabe, porque su ciclo es demasiado lento para los 840 pasos mirados
 | Caos → orden | naves u osciladores mixtos que duran más que sus organismos, solos, en 3 de las 12 | 2 | **no** |
 | Más que el punto de partida | alguna regla con más naves y osciladores distintos que el Juego de la Vida (23) | `B2/S456/a1/b2/h0`, con 80 | sí |
 
-Dos matices, los dos posteriores. La segunda condición depende de qué reglas toquen: 10 de las 12 tienen `B` desde 1, donde casi no hay figuras sueltas que mirar, y las otras dos sí tienen naves. Y la tercera se cumple
-en 9 de las 28 reglas, pero con mucha variante de la misma nave; de las 12 al azar, solo en esa.
+Tres matices, los tres posteriores:
+
+- **El «no» de la segunda no es mala suerte.** Si las naves salen en la misma parte de las reglas que en el barrido (entre el 10,8 % y el 17,2 % de las ricas, según cómo se cuente), en 12 reglas se esperan de 1,3 a 2,1, y 3 o más solo salen con una probabilidad de entre 0,13 y 0,34.
+- **Pero el censo solo ve figuras sueltas**, y 10 de las 12 tienen `B` desde 1, donde casi todo el tablero suele ser un solo trozo. En esas no se han visto; no se sabe si las hay. Las otras dos sí tienen naves.
+- La tercera se cumple en 9 de las 28 reglas, pero con mucha variante de la misma nave; de las 12 al azar, solo en esa.
 
 ![Las doce reglas al azar](imagenes/al-azar.png)
 
@@ -291,33 +297,34 @@ en 9 de las 28 reglas, pero con mucha variante de la misma nave; de las 12 al az
 | 3 | En la mayoría de las al azar el depredador va detrás, pero la oscilación global no llega al 5 % | **Acertada**: detrás en 10 de 12; menos del 5 % en 11 de 12 |
 | 4 | α cercano a 1 en casi todas | **Acertada**: entre 0,87 y 1,13 en las 28 |
 | 5 | Todas las ricas al azar son caóticas | **Fallada**: 11 de 12 |
-| 6 | Naves mixtas en más de una décima parte de las ricas; ninguna figura mixta que se copie aparece sola | **Acertada**, por poco: alguna aparece sola en el 10,8 % (425 de 3 919); no se ha visto ninguna que se copie |
+| 6 | Naves mixtas en más de una décima parte de las ricas; ninguna figura mixta que se copie aparece sola | La primera parte, **acertada** por poco: alguna aparece sola en el 10,8 % (425 de 3 919). La segunda **no la comprobó la tanda**; mirado después, ninguna de 3 025 formas se copia |
 | 7 | Espirales en alguna de las que oscilan, y no en la mayoría de las al azar | **Fallada** la primera parte: en ninguna. La segunda, acertada |
 
-La cifra de la 6 es posterior en un detalle: la predicción no decía cómo contar. Se ha contado con la definición de «aparece sola» de esta ficha, en las 2 sopas del barrido con censo. Si vale que salga una sola vez, son el 17,2 %.
+La cifra de la 6 es posterior en un detalle: la predicción no decía cómo contar. Se ha contado con la definición de «aparece sola» de esta ficha, en las 2 sopas del barrido con censo. Si vale que salga una sola vez, son el 17,2 %; con la cuenta que ya llevaba el guion del informe (3 veces o más entre las dos sopas y el triple que barajando), el 13,5 %. Con las tres se pasa del 10 %.
 
 ## Hallazgos (sin revisar por Juan Luis)
 
-- **20.1. Con cuatro reglas y sin azar, presa y depredador conviven sin repetirse en una de cada tres reglas de esta familia** (3 919 de 11 340), y casi siempre en un caos: en 11 de 12 elegidas al azar, la mitad o más de los cambios de una casilla acaban en un tablero que no tiene nada que ver.
-- **20.2. El depredador detrás de la presa no necesita azar.** En cinco de las ocho reglas elegidas por oscilar, las dos poblaciones oscilan con el depredador cerca de un cuarto de ciclo detrás (0,18-0,23), como en Lotka-Volterra. Son raras: 45 de las 3 919 pasan el criterio en el barrido. Y cada zona va por su cuenta: en un tablero grande la oscilación del conjunto se borra.
-- **20.3. La persecución más pequeña son seis casillas que no se acaban nunca**, aunque, si nadie aguanta el hambre (`h0`), ninguno de sus organismos dure más de dos pasos. Existe, con la cola que toque, en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y basta con uno o dos depredadores para comerse una.
-- **20.4. El Juego de la Vida tal cual no admite depredadores.** En 540 sopas de sus 27 variantes, o desaparecen o quedan de 1 a 9, quietos para siempre.
-- **20.5. La característica 11 sale a medias.** De las reglas simples sale caos casi siempre; del caos, estructuras que duren más que sus organismos, solo en 2 de las 12 reglas elegidas al azar.
+- **20.1. Con cuatro reglas y sin azar, presa y depredador conviven sin repetirse en una de cada tres reglas de esta familia** (3 919 de 11 340), en 6 000 pasos y con 4 sopas por regla. Hay caos en 11 de las 12 elegidas al azar: la mitad o más de los cambios de una casilla acaban en un tablero que no tiene nada que ver. En las demás no se ha medido.
+- **20.2. El depredador detrás de la presa sale también con reglas sin azar.** En cinco de las ocho reglas elegidas por oscilar, en tableros de 128 × 128 y con 6 sopas, las dos poblaciones oscilan con el depredador cerca de un cuarto de ciclo detrás (0,18-0,23), como en Lotka-Volterra. El caos puede estar haciendo el papel del azar; no se ha comprobado. Son raras: 45 de las 3 919 pasan el criterio en el barrido. Y cada zona va por su cuenta: en un tablero grande la oscilación del conjunto se borra.
+- **20.3. La persecución más pequeña son dos presas en columna con los depredadores detrás: entre cuatro y diez casillas, según `b` y `h`, que no se acaban nunca.** Si nadie aguanta el hambre (`h0`), ninguno de sus organismos dura más de dos pasos. Existe en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y basta con uno o dos depredadores para comerse una (*posterior*, comprobado una a una).
+- **20.4. En el Juego de la Vida tal cual, los depredadores no se mantienen activos.** En 540 sopas de sus 27 variantes (30 % de presas y 5 % de depredadores al empezar), desaparecen en 478 y en las otras 62 quedan de 1 a 9, quietos para siempre.
+- **20.5. La característica 11 sale a medias.** Hay caos en 11 de las 12 reglas elegidas al azar; naves u osciladores de presas y depredadores que salgan solos se han visto en 2, y hacían falta 3. El censo solo ve figuras sueltas, y en las otras 10 casi todo el tablero suele ser un solo trozo: «no se han visto», no «no salen».
 
 ## Notas y límites
 
 - **Las partes («una de cada tres») valen para esta familia** de tramos seguidos, no para cualquier autómata de presa y depredador.
 - **«Siguen activas» quiere decir hasta donde se ha mirado**: 6 000 pasos en toda la familia y 100 000 en 28 reglas. `B2/S5/a1/b3/h1` se repite al fin en 3 de sus 4 sopas de 128 × 128, en dos de ellas pasado el paso 50 000.
-- Las 8 que oscilan y las 6 de las figuras se eligieron **por eso**: no dicen nada de lo normal. Lo normal sale solo de las 12 al azar, y con 12 un 11 no es muy distinto de un 9.
+- Las 8 que oscilan y las 6 de las figuras se eligieron **por eso**: no dicen nada de lo normal. Lo normal sale solo de las 12 al azar, y con 12 un 11 no es muy distinto de un 9: el intervalo del 95 % va del 62 % al 99,8 % de las ricas.
 - Los 32 cambios de una casilla de cada regla están hechos sobre 4 sopas, 8 en cada una: no son 32 pruebas independientes.
 - Las figuras solo se ven si están sueltas. En los tableros llenos el censo no ve nada, y no quiere decir que no haya estructura.
+- `B3/S23` con depredadores solo se ha probado con una densidad de partida (30 % y 5 %) y dos tamaños.
 - El umbral de las espirales se fijó sin haber visto ninguna regla con espirales claras: un «no» quiere decir que no llegan a él.
 
 ## Qué había ya
 
 - **Presas y depredadores en un tablero** hay desde Wa-Tor (Dewdney, 1984), con movimiento al azar, y el autómata de De Carvalho y Tomé (2006) tiene los mismos tres estados, pero con probabilidades. Boccara y otros (1994) añadieron persecución y huida.
 - **Un Juego de la Vida con cadena alimentaria** ya lo hizo [Yang (2002)](https://arxiv.org/abs/1003.5288): hasta 256 especies, cada una come a la de debajo, y con una sola especie es el de Conway. Es una sola regla, distinta de esta, y estudia extinciones en avalancha, no familias de reglas ni naves.
-- **Que el ciclo pueda salir sin azar** importa porque en el modelo de Lugo y McKane (2008) lo mantiene el azar. Lipowski (1999) no encuentra oscilación coherente de todo el tablero en dos dimensiones; aquí tampoco la hay.
+- **Que el ciclo salga con reglas sin azar** interesa porque en el modelo de Lugo y McKane (2008) lo mantiene el azar. No los contradice: el caos puede hacer aquí de ruido, y la amplitud del conjunto baja con el tamaño igual que con zonas independientes. Lipowski (1999) no encuentra oscilación coherente de todo el tablero en dos dimensiones; aquí tampoco la hay.
 - **Recorrer familias de reglas** lo han hecho Eppstein (2010), con las de tipo Vida, y Cohen (2026, prepublicación), con las 262 144. [Liao (2021)](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2021/EECS-2021-150.pdf) busca naves en autómatas de tres estados en los que el tercero es una célula que se apaga, sin presas ni depredadores.
 - **Lo que no he encontrado** es un recorrido completo de una familia determinista de presa y depredador que sin depredadores dé el Juego de la Vida. No es prueba de que no exista. Las referencias que no llevan enlace vienen del cotejo de la jornada; Yang y Liao los he abierto.
 
@@ -336,4 +343,4 @@ La cifra de la 6 es posterior en un detalle: la predicción no decía cómo cont
 | La familia: tramos seguidos de `B` y `S`, y `a`, `b`, `h` pequeños (la alternativa eran todas las listas, más de cien mil parejas) | Claude, 2026-12-26, sin revisar por Juan Luis |
 | Los depredadores vecinos no estorban a que nazca una presa | Claude, 2026-12-26, sin revisar por Juan Luis |
 | Los criterios de esta ficha y las cifras de los umbrales | Claude, 2026-12-26, corregidos tras la revisión de otro agente; sin revisar por Juan Luis |
-| Los análisis posteriores (A a F de `posterior.txt`) | Claude, 2026-12-27, sin revisar por Juan Luis |
+| Los análisis posteriores (A a H de `posterior.txt`) | Claude, 2026-12-27, sin revisar por Juan Luis |

@@ -9,10 +9,10 @@
   <ul>
     <li><strong>Un tablero sin azar:</strong> cada casilla está vacía, tiene una presa o tiene un depredador, y todas cambian a la vez mirando solo a sus ocho vecinas. Lo único que se sortea es el tablero de partida.</li>
     <li><strong>Una familia de 11 340 reglas,</strong> según con cuántas vecinas nacen y viven las presas, cuántos depredadores hacen falta para comerse una y cuánta hambre aguantan.</li>
-    <li><strong>Conviven en una de cada tres,</strong> sin pararse ni repetirse, y casi siempre en un caos. En la mayoría de las elegidas al azar no se distingue ninguna estructura.</li>
-    <li><strong>En unas pocas, la presa y el depredador suben y bajan,</strong> con el depredador cerca de un cuarto de ciclo detrás. No hace falta azar para eso.</li>
-    <li><strong>A veces salen naves:</strong> unas presas que huyen con los depredadores pegados detrás. La nave sigue aunque sus organismos mueran.</li>
-    <li><strong>El Juego de la Vida tal cual no admite depredadores:</strong> o desaparecen o se quedan unos pocos, quietos para siempre.</li>
+    <li><strong>Conviven en una de cada tres,</strong> sin pararse ni repetirse en 6 000 pasos. En 11 de las 12 elegidas al azar hay caos. En la mayoría de las elegidas al azar no se distingue ninguna estructura.</li>
+    <li><strong>En unas pocas, la presa y el depredador suben y bajan,</strong> con el depredador cerca de un cuarto de ciclo detrás. Y la regla no lleva azar, aunque el caos puede estar haciendo su papel.</li>
+    <li><strong>A veces salen naves:</strong> unas presas que huyen con los depredadores pegados detrás. Nadie se mueve de su casilla: la nave avanza porque unos nacen delante y otros mueren detrás.</li>
+    <li><strong>En el Juego de la Vida tal cual, los depredadores no se mantienen activos:</strong> desaparecen en 478 de 540 simulaciones, y en las demás quedan unos pocos, quietos para siempre.</li>
   </ul>
 </div>
 
@@ -26,8 +26,8 @@
   <figcaption>Las dos poblaciones de esa regla. En un trozo pequeño del tablero, las presas suben, los depredadores suben detrás y las dos se hunden. En el tablero entero casi no se nota, porque cada zona va por su cuenta.</figcaption>
 </figure>
 <figure>
-  <img src="imagenes/nave.png" alt="Seis casillas, cuatro naranjas y dos azules delante, que avanzan una casilla a la derecha en cada uno de cinco dibujos" width="824" height="160">
-  <figcaption><a href="../../automatas.html?regla=B2/S0/a1/b1/h0&amp;figura=DDP/DDP&amp;lado=64">La nave más pequeña</a>, en cinco pasos seguidos: dos presas y cuatro depredadores.</figcaption>
+  <img src="imagenes/nave.png" alt="Cuatro casillas, dos naranjas y dos azules delante, que avanzan una casilla a la derecha en cada uno de cinco dibujos" width="824" height="160">
+  <figcaption><a href="../../automatas.html?regla=B2/S0123/a1/b3/h0&amp;figura=DP/DP&amp;lado=64">La nave más pequeña</a>, en cinco pasos seguidos: dos presas y dos depredadores. En otras reglas la cola es más larga, y llega a tener diez casillas en total.</figcaption>
 </figure>
 
 <h4>Las reglas</h4>
@@ -45,8 +45,8 @@
   <li><strong>Lo que más pesa es con cuántas vecinas nace una presa.</strong> Si basta una, conviven sin pararse en dos de cada tres reglas; con dos, en el 40 %; con tres, en el 8 %; con cuatro o cinco, en ninguna.</li>
   <li><strong>Hay caos en 11 de las 12 elegidas al azar:</strong> al cambiar una sola casilla, la mitad de las veces o más el tablero acaba siendo otro que no tiene nada que ver.</li>
   <li><strong>El ciclo de presa y depredador sale sin azar,</strong> pero en pocas reglas, y ninguna sincroniza un tablero grande: cuanto mayor es, menos oscila el conjunto.</li>
-  <li><strong>La nave más pequeña existe siempre que las presas nazcan con dos vecinas y no con una, y basten uno o dos depredadores para comerse una.</strong> Delante ven dos presas y nacen dos; las que había son comidas; los depredadores de la cola se quedan sin comer.</li>
-  <li><strong>Las naves salen solas en 2 de las 12 elegidas al azar.</strong> Hacían falta 3 para dar por cumplida la <a href="https://github.com/salasgar/Ecosystems2027/blob/main/FILOSOFIA.md">característica 11</a>, que se queda a medias. No se ha visto ninguna figura de presas y depredadores que se copie, ni espirales.</li>
+  <li><strong>Dos presas en columna con los depredadores detrás son una nave siempre que las presas nazcan con dos vecinas y no con una, y basten uno o dos depredadores para comerse una.</strong> Se ha comprobado regla a regla, después de ver los datos. Delante ven dos presas y nacen dos; las que había son comidas; los depredadores de la cola se quedan sin comer.</li>
+  <li><strong>Se han visto salir naves solas en 2 de las 12 elegidas al azar.</strong> Hacían falta 3 para dar por cumplida la <a href="https://github.com/salasgar/Ecosystems2027/blob/main/FILOSOFIA.md">característica 11</a>, que se queda a medias. En las otras 10 casi todo el tablero suele ser un solo trozo, y ahí el método no puede verlas. No se ha visto ninguna figura de presas y depredadores que se copie, ni espirales.</li>
 </ol>
 
 <figure>

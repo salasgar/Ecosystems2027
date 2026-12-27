@@ -26,6 +26,16 @@ C. Naves mixtas en el barrido (censo en 2 de las 4 sopas de cada regla)
 D. La nave más pequeña: DP/DP con la cola que le corresponda, una casilla por paso
   Funciona en 2016 reglas. Las que cumplen «B empieza en 2 y a es 1 o 2»: 2016; coinciden una a una: sí.
   Reglas con alguna nave mixta entre las figuras de 3 × 2: 2016; son las mismas: sí.
+    b1/h0: 6 casillas (224 reglas, 99 de ellas ricas); el organismo que más dura, 2 pasos
+    b1/h1: 8 casillas (224 reglas, 81 de ellas ricas); el organismo que más dura, 3 pasos
+    b1/h2: 10 casillas (224 reglas, 69 de ellas ricas); el organismo que más dura, 4 pasos
+    b2/h0: 6 casillas (224 reglas, 92 de ellas ricas); el organismo que más dura, 2 pasos
+    b2/h1: 8 casillas (224 reglas, 87 de ellas ricas); el organismo que más dura, 3 pasos
+    b2/h2: 10 casillas (224 reglas, 72 de ellas ricas); el organismo que más dura, 4 pasos
+    b3/h0: 4 casillas (224 reglas, 51 de ellas ricas); el organismo que más dura, 1 pasos
+    b3/h1: 6 casillas (224 reglas, 90 de ellas ricas); el organismo que más dura, 2 pasos
+    b3/h2: 8 casillas (224 reglas, 74 de ellas ricas); el organismo que más dura, 3 pasos
+  Nave mixta con menos casillas (media de sus fases) de todas las que salen de las figuras de 3 × 2: 4.
   De esas 2016, son ricas 715. Alguna nave mixta aparece sola en 1361 de ellas y en 6 de las otras 9324 reglas.
 
 E. Las que oscilan en el tablero de 128: sopas que cumplen el criterio y amplitud media de las presas en cada tamaño
@@ -54,3 +64,12 @@ F. Las naves mixtas del censo de las 28 reglas miradas a fondo
     B34/S1234/a2/b1/h1       periodo 2, se mueve 1,0; 9 veces  ..P../PP.PP/P...P/DD.DD/DD.DD
     B2/S0123/a1/b3/h0        periodo 2, se mueve 2,0; 9 veces  .....DP/.DP.DDP/P.DDP../.DP....
   Reglas miradas a fondo con más naves y osciladores distintos que el Juego de la Vida (23): 9 de 28; de las 12 al azar, 1.
+
+G. ¿Se copia alguna figura mixta de las que aparecen solas? (28 reglas, 1 sopa de 256 × 256, pasos 2 000, 3 000, 4 000 y 5 000)
+  Formas mixtas distintas de cada regla puestas solas en un tablero vacío, 256 pasos como mucho: 3025; sin mirar, por ser las menos frecuentes de su regla: 0.
+  En algún paso solo quedan dos o más copias exactas y separadas: 0. Qué hacen: crece, 1073; nave, 1040; muere, 750; fija, 151; oscilador, 11.
+
+H. Cuánto dicen 12 reglas elegidas al azar
+  Caos en 11 de 12: intervalo del 95 % (Clopper y Pearson), de 61,5 % a 99,8 %.
+  Si las naves mixtas salen en la misma parte que en el barrido (aparecen solas: 10,8 %), de 12 reglas se esperan 1,3, y 3 o más tienen una probabilidad de 0,133.
+  Si las naves mixtas salen en la misma parte que en el barrido (salen alguna vez: 17,2 %), de 12 reglas se esperan 2,07, y 3 o más tienen una probabilidad de 0,342.

@@ -399,15 +399,18 @@ Ficha: [20-automatas-presa-depredador/EXPERIMENTO.md](20-automatas-presa-depreda
 Autómata propio, sin azar: tres estados y cuatro reglas. Las partes valen solo para la familia de 11 340 reglas que se ha recorrido.
 
 - **20.1. En una de cada tres reglas (3 919 de 11 340), presa y depredador conviven sin que el tablero se pare ni se
-  repita** en 6 000 pasos, con 4 sopas por regla. En 11 de 12 elegidas al azar hay caos: la mitad o más de los cambios
-  de una casilla acaban en un tablero que no tiene nada que ver.
-- **20.2. El depredador detrás de la presa no necesita azar.** En cinco de las ocho reglas elegidas por oscilar va cerca de un
+  repita** en 6 000 pasos, con 4 sopas por regla. Hay caos en 11 de las 12 elegidas al azar: la mitad o más de los
+  cambios de una casilla acaban en un tablero que no tiene nada que ver. En las demás no se ha medido.
+- **20.2. El depredador detrás de la presa sale también con reglas sin azar.** En cinco de las ocho reglas elegidas por oscilar va cerca de un
   cuarto de ciclo detrás (0,18-0,23), en tableros de 128 × 128 y 6 sopas. Son raras (45 de las 3 919 pasan el criterio en
   el barrido), y en un tablero grande la oscilación del conjunto se borra, porque cada zona va por su cuenta.
-- **20.3. La persecución más pequeña son seis casillas que no se acaban nunca,** aunque sus organismos duren uno o dos
-  pasos. Existe, con la cola que toque, en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y
+  El caos puede estar haciendo el papel del azar; no se ha comprobado.
+- **20.3. La persecución más pequeña son dos presas en columna con los depredadores detrás: entre cuatro y diez casillas,
+  según la regla, que no se acaban nunca.** Si los depredadores no aguantan ni un paso sin comer (`h0`), ninguno de sus
+  organismos dura más de dos pasos. Existe en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y
   basta con uno o dos depredadores para comerse una (comprobado una a una, después de la tanda).
-- **20.4. El Juego de la Vida tal cual no admite depredadores.** En 540 sopas de sus 27 variantes, o desaparecen o quedan de
-  1 a 9, quietos para siempre.
-- **20.5. La característica 11 sale a medias.** De las reglas simples sale caos casi siempre; naves u osciladores de presas y
-  depredadores que duren más que sus organismos, solo en 2 de las 12 reglas elegidas al azar (hacían falta 3).
+- **20.4. En el Juego de la Vida tal cual, los depredadores no se mantienen activos.** En 540 sopas de sus 27 variantes (30 %
+  de presas y 5 % de depredadores al empezar), desaparecen en 478 y en las otras 62 quedan de 1 a 9, quietos para siempre.
+- **20.5. La característica 11 sale a medias.** Hay caos en 11 de las 12 reglas elegidas al azar; naves u osciladores de
+  presas y depredadores que salgan solos se han visto en 2, y hacían falta 3. El censo solo ve figuras sueltas, y en las
+  otras 10 casi todo el tablero suele ser un solo trozo: «no se han visto», no «no salen».
