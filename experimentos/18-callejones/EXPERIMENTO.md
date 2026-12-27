@@ -333,6 +333,8 @@ sobrante, y con la 2, un 50 %. No está comprobado.
   tablas. El techo también es corriente: por encima del de 42 de las 100.
 - **No basta con que salga el código.** En los linajes pegados con la tabla de la nota había alguna copia de más en tres de cada cuatro muestras, y unas 50 de media en toda la
   población. Con las tablas 1 y 5 las había casi siempre, y son unas 285 y 186 de media. No salió ninguno. (Contado en las series ya publicadas, después de ver los datos.)
+  Es lo que se espera de la regla, y no decide entre las dos explicaciones de abajo: en las dos la copia tiene que mejorar después. La media engaña un poco: con la tabla de la nota, la mitad de las
+  veces son 12 o menos.
 - **Si la tasa de salida cambia con la tabla, hay dos explicaciones, y ninguna está probada:**
   - *Manda el código:* la tasa va con lo a menudo que sale el código, y cada copia tiene más o menos la misma suerte después.
   - *Manda pasar del techo:* cuenta también lo difícil que es, con esa tabla, que la copia llegue a pasar del techo.
@@ -443,7 +445,8 @@ nota tiene una probabilidad de (rT / (rT + 1 400))ᵏ, con r = 13,5 o 70.
 - **En contra de que mande solo el código:** esa probabilidad, con r = 13,5, baja del 5 %. Hace falta que salgan 19 o más de los 24 y pronto: los 24 antes del año 32 de media, o 20 antes del
   año 12. Apoyaría que cuenta algo más, pero no diría qué: con la tabla 2 también cae la reproducción antes de salir, y eso no entra en el cálculo.
 - **A favor de que mande solo el código:** no hay ningún resultado que lo apoye frente a la otra.
-- **Cualquier otro resultado, también que salgan pocos o ninguno, no distingue nada.** Es lo que se espera: la predicción es de 10 a 18 salidas.
+- **Cualquier otro resultado, también que salgan pocos o ninguno, no distingue nada.** Es lo que se espera: la predicción es de 10 a 18 salidas. El informe tiene además un
+  «no encaja con ninguna de las dos», por si con r = 70 también baja del 5 %: tendrían que salir casi todos en los primeros años.
 
 **Lo que sí las separaría:** muchos linajes con las tablas 1 y 5, que no están en la cola. Si manda el código, con la 1 se saldría 1,5 veces más que con la 5; si manda pasar del
 techo, con la 5 unas 11 veces más que con la 1. Además, en ninguna de las dos cae la reproducción.

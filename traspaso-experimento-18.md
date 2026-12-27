@@ -6,9 +6,11 @@ Se trabaja en el worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/
 
 ## Estado
 
+- **Fusionado en `main` y subido** el 2026-12-27.
 - Hecho: motor (`copiasGen`), tests, los ocho bloques, análisis, ficha, hallazgos 18.1 a 18.7 (sin revisar por Juan Luis), descripción de la app y el
   cálculo sin simular (`herramientas/callejones-estatico.mjs`, `resultados/estatico.txt`).
-- En la cola de la jornada, `exp18-ampliacion` (unos 115 minutos): 12 letras y tabla 2 durante 100 años. Es un añadido, no bloquea la fusión.
+- En la cola de la jornada, `exp18-ampliacion` (unos 115 minutos): 12 letras y tabla 2 durante 100 años. Es un añadido: irá en un commit aparte. Hasta que empiece no hay que
+  tocar `js/` en este worktree, porque copia el código al empezar.
 
 ## Siguiente paso
 
