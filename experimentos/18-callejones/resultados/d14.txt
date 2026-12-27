@@ -1,0 +1,22 @@
+Callejones evolutivos en el cromosoma circular (experimento 18)
+Tablero 64 × 32 · cromosoma de 150 letras · luz 4 · mortalidad 0.000035 · mutación 0.002 por letra
+Semillas 1, 2, 3, 4, 5, 6 · 40 años · una muestra cada 20 días · resumen: de los años 30 a 40
+Nivel de fotosíntesis que hace falta para cubrir gastos: más de 7.07 de 14.
+Partida: 125 clones; la reproducción empieza 14 letras después de la fotosíntesis (pegado) o en la otra punta (libre).
+  semilla 1, pegado: 102410231002011240310100121302030111201000200203112212001020313021102032000300021121100011222210220002202024020223220001320122110100103010123021100200
+  semilla 1, libre:  102410231002011110131001230000230111201000200203112212001020313021102032000124031010012130202210220002202024020223220001320122110100103010123021100200
+  nivel de partida: fotosíntesis 12, reproducción 14
+
+Media de las semillas ± error típico:
+historia | copias | extinguidas | organismos | nivel fotosíntesis | nivel reproducción | suma de los dos | sin efecto | mejor copia de la fotosíntesis | copias de la fotosíntesis | copias de la reproducción
+pegado | mejor | 0 de 6 | 2047 | 11.4 ± 0.03 | 13.6 ± 0.011 | 25 ± 0.024 | 0.0138 ± 0.0067 | 11.4 ± 0.03 | 1.03 ± 0.019 | 1.01 ± 0.0055
+pegado | suma | 0 de 6 | 2047 | 11.5 ± 0.047 | 13.6 ± 0.0061 | 25 ± 0.052 | 0.038 ± 0.02 | 11.3 ± 0.03 | 1.05 ± 0.027 | 1.04 ± 0.022
+libre | mejor | 0 de 6 | 2047 | 11.6 ± 0.038 | 13.6 ± 0.0028 | 25.2 ± 0.038 | 0.0394 ± 0.017 | 11.6 ± 0.038 | 1.05 ± 0.023 | 1 ± 0.0055
+libre | suma | 0 de 6 | 2047 | 11.6 ± 0.059 | 13.6 ± 0.0082 | 25.2 ± 0.063 | 0.0816 ± 0.044 | 11.6 ± 0.069 | 1.03 ± 0.019 | 1.03 ± 0.031
+
+Hueco: nivel de fotosíntesis del libre menos el del pegado, por parejas de la misma semilla.
+años | copias: mejor | copias: suma | mejor menos suma
+0-10 | 0.0133 ± 0.025 | 0.0143 ± 0.0081 | -0.000957 ± 0.027
+10-20 | 0.0892 ± 0.054 | 0.0131 ± 0.055 | 0.0761 ± 0.059
+20-30 | 0.127 ± 0.042 | 0.0661 ± 0.078 | 0.0606 ± 0.055
+30-40 | 0.183 ± 0.048 | 0.154 ± 0.039 | 0.0297 ± 0.071

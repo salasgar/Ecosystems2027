@@ -56,10 +56,17 @@
 // Ninguna cuesta energía por tenerla: lo que cuesta es el sitio que ocupa en el
 // cromosoma (y, si acaso, lo de siempre: una reserva mayor paga `costeCapacidad`).
 //
+// Si una capacidad tiene varias copias, cuenta la de más nivel; con `copiasGen` en
+// «suma» (experimento 18), se suman las que no comparten letras (ver `nivelSumado`).
+//
 // Con el ataque encendido se puede encender también el gen de parentesco del
 // experimento 6 (`parentesco`): nadie ataca a quien tenga un grado de parentesco
 // menor que su umbral. La cadena y el umbral se heredan aparte: no se leen del
 // cromosoma ni ocupan sitio en él. Apagado, no se gasta ni un número al azar.
+//
+// La cría puede llevar parte del cromosoma de otro organismo (experimento 23, reproducción
+// sexual; ver sexo.js), y las secuencias de la tabla pueden cambiar con los años (ver
+// ambiente.js). Las dos cosas están apagadas por defecto.
 //
 // La longitud puede cambiar al heredarse (experimento 19). Con `mutacionLongitud`
 // mayor que 0, en cada nacimiento cada letra tiene esa probabilidad de sufrir un
@@ -73,6 +80,8 @@
 
 import { crearAzar, entero32, geometrica } from './azar.js';
 import { rebotar, BITS_PARENTESCO, UMBRAL_PARENTESCO_MAX } from './capacidades.js';
+import { prepararSexo, leerSexo, copiarSexo, probSexoLeida, cruzar } from './sexo.js';
+import { prepararAmbiente } from './ambiente.js';
 
 /** Letras del código genético: 0, 1, 2, 3 y 4. */
 export const LETRAS = 5;
@@ -193,6 +202,7 @@ export function activas(p) {
   for (let k = 1; k <= p.nutrientes; k++) lista.push(`nutriente${k}`);
   for (let k = 1; k < tiposDeAtaque(p); k++) lista.push(ATAQUES[k], DEFENSAS[k]);
   for (const g of GENES_LEIDOS) if (p[g.opcion] === 'si') lista.push(g.nombre);
+  if (p.sexo === 'gen') lista.push('sexo'); // experimento 23 (sexo.js)
   return lista;
 }
 
@@ -246,6 +256,13 @@ export function balanceEn(p, niveles, capacidad, hay, letras = p.longitudCromoso
     + p.gananciaNutriente * (hay.nutriente1 * nivel('nutriente1') + hay.nutriente2 * nivel('nutriente2'))
     - p.mantenimiento - p.costeCapacidad * capacidad - (p.costeLetra > 0 ? p.costeLetra * letras : 0)
     - p.costeToxico * (hay.toxico1 * (1 - nivel('toxico1')) + hay.toxico2 * (1 - nivel('toxico2')));
+}
+
+/** Qué parte de su coste (de 0 a 1) tienen los tóxicos el día `dia`: ver `inicioToxicos` y `aniosSubidaToxicos`. */
+export function parteDeToxicos(p, dia) {
+  const pasados = dia / p.diasPorAnio - p.inicioToxicos;
+  if (pasados < 0) return 0;
+  return pasados >= p.aniosSubidaToxicos ? 1 : pasados / p.aniosSubidaToxicos;
 }
 
 /** Si `una` y `otra` (17 letras cada una) pueden convivir: ningún código aparece dentro de la otra secuencia. */
@@ -432,11 +449,106 @@ export function probabilidadDelCodigo(secuencia) {
  *     empieza valiendo 1;
  *   - cada una que no coincide no suma y deja la prima en la mitad;
  *   - cuando la prima baja de 0,01 (a la séptima letra fallada) se deja de contar.
- * Si el código aparece en varios sitios, vale la copia de más nivel. Sin el
- * código, el nivel es 0. El máximo es 14.
+ * Si el código aparece en varios sitios, vale la copia de más nivel (para sumarlas,
+ * `nivelSumado`). Sin el código, el nivel es 0. El máximo es 14.
  */
 export function nivelDe(letras, desde, L, secuencia) {
   return mejorCopia(letras, desde, L, secuencia);
+}
+
+/** Nivel de la copia que empieza en la posición `i`, o 0 si ahí no está el código. */
+function nivelEn(letras, desde, L, secuencia, i) {
+  const total = secuencia.length;
+  let nivel = 1;
+  let prima = 1;
+  for (let k = 0; k < total; k++) {
+    let pos = i + k;
+    while (pos >= L) pos -= L; // como en mejorCopia: puede haber menos letras que en la secuencia
+    const acierta = letras[desde + pos] === secuencia[k];
+    if (k < LARGO_CODIGO) {
+      if (!acierta) return 0;
+    } else if (acierta) {
+      nivel += prima;
+    } else {
+      prima /= 2;
+      if (prima < PRIMA_MINIMA) break;
+    }
+  }
+  return nivel;
+}
+
+/**
+ * Las copias de una capacidad en un cromosoma: [{ posicion, nivel }], en el orden
+ * en que se leen. Hay una en cada posición en la que aparece el código.
+ */
+export function copiasDe(letras, desde, L, secuencia) {
+  const copias = [];
+  for (let i = 0; i < L; i++) {
+    if (letras[desde + i] !== secuencia[0]) continue;
+    const nivel = nivelEn(letras, desde, L, secuencia, i);
+    if (nivel > 0) copias.push({ posicion: i, nivel });
+  }
+  return copias;
+}
+
+/** La mayor suma de niveles de copias que no se pisan, entre las que empiezan en [a, b] (sin dar la vuelta). */
+function sumaEnTramo(copias, a, b, largo) {
+  const mejores = []; // mejores[k]: la mayor suma con las k + 1 primeras copias del tramo
+  const usadas = copias.filter((c) => c.posicion >= a && c.posicion <= b);
+  for (let k = 0; k < usadas.length; k++) {
+    let q = k - 1;
+    while (q >= 0 && usadas[q].posicion + largo > usadas[k].posicion) q--;
+    const conElla = usadas[k].nivel + (q >= 0 ? mejores[q] : 0);
+    mejores.push(Math.max(k > 0 ? mejores[k - 1] : 0, conElla));
+  }
+  return mejores.length ? mejores[mejores.length - 1] : 0;
+}
+
+/**
+ * Nivel de una capacidad cuando las copias se suman (`copiasGen` = «suma»,
+ * experimento 18): la suma de los niveles de sus copias, sin pasar de `tope`.
+ *
+ * Dos copias de la misma capacidad no pueden compartir letras: cada una ocupa sus
+ * 17, y si varias se pisan se toman las que den la suma mayor. Sin esa condición,
+ * repetir el código seguido saldría más barato que tener el gen entero: 1024 cuatro
+ * veces (16 letras) sumaría 16,5. Con una sola copia vale lo mismo que `nivelDe`, y
+ * nunca vale menos.
+ */
+export function nivelSumado(letras, desde, L, secuencia, tope = NIVEL_MAXIMO) {
+  const copias = copiasDe(letras, desde, L, secuencia);
+  if (copias.length === 0) return 0;
+  let suma = copias[0].nivel;
+  if (copias.length > 1) {
+    const largo = secuencia.length;
+    const corte = L - largo; // las copias que empiezan más allá dan la vuelta; como mucho cabe una
+    suma = sumaEnTramo(copias, 0, corte, largo);
+    for (const c of copias) {
+      if (c.posicion > corte) {
+        suma = Math.max(suma, c.nivel + sumaEnTramo(copias, c.posicion + largo - L, c.posicion - largo, largo));
+      }
+    }
+  }
+  return Math.min(suma, tope);
+}
+
+// Capacidades cuyo nivel no pasa de 14 aunque las copias se sumen: la fotosíntesis es
+// la parte de la luz que se aprovecha, la reproducción, una probabilidad, y las de las
+// sustancias, la parte del tóxico que se resiste o del nutriente que se absorbe. Las cinco de
+// GENES_LEIDOS van de un valor a otro: más allá del nivel 14, el riesgo de morir o el umbral
+// acabarían siendo negativos. La del sexo es otra probabilidad. La que no hace nada va igual que la fotosíntesis, para que
+// siga siendo su vara de medir.
+const CON_TOPE = new Set([
+  'fotosintesis', 'neutra', 'reproduccion', 'toxico1', 'toxico2', 'nutriente1', 'nutriente2',
+  'almacen', 'umbral', 'reserva', 'distancia', 'longevidad', 'sexo',
+]);
+
+/** Nivel de la capacidad `nombre` del organismo `i`, leído de su cromosoma con la regla de copias del mundo. */
+export function nivelLeido(mundo, i, nombre) {
+  const desde = i * mundo.largoCromosoma;
+  const n = mundo.letras[i];
+  const secuencia = mundo.tablaCodigo[nombre];
+  if (!mundo.cromSuma) return nivelDe(mundo.cromosoma, desde, n, secuencia);
+  return nivelSumado(mundo.cromosoma, desde, n, secuencia, CON_TOPE.has(nombre) ? NIVEL_MAXIMO : Infinity);
 }
 
 let posicionMejor = -1; // dónde empieza la copia de más nivel de la última lectura
@@ -508,9 +620,12 @@ export function prepararCromosomas(mundo) {
   mundo.fundador = new Int32Array(mundo.capacidad);       // número del organismo al azar del que desciende
   mundo.nFundadores = 0;                                  // organismos al azar creados hasta ahora
   mundo.tablaCodigo = tablaDeCodigo(mundo.p.semillaCodigo);
+  prepararSexo(mundo);     // reproducción sexual (experimento 23); apagada, no hace nada
+  prepararAmbiente(mundo); // ambiente que cambia (experimento 23); apagado, no hace nada
   // Las capacidades que se encienden por separado (ver la cabecera).
   const p = mundo.p;
   mundo.cromAtaque = p.ataqueCromosoma === 'si';
+  mundo.cromSuma = p.copiasGen === 'suma';
   // Varios tipos de ataque: las cifras de cada tipo, por orden. Los dos primeros usan los
   // campos de siempre; los demás, uno propio. Con un solo tipo, null: todo va como sin ellos.
   const tipos = tiposDeAtaque(p);
@@ -561,7 +676,7 @@ export function prepararCromosomas(mundo) {
 
 /** Valor que da un gen leído del cromosoma (uno de `mundo.genesLeidos`) al organismo `i`. */
 function valorDeGen(mundo, i, gen) {
-  const nivel = nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
+  const nivel = nivelLeido(mundo, i, gen.nombre);
   return gen.sin + (gen.salto * nivel) / NIVEL_MAXIMO;
 }
 
@@ -572,16 +687,15 @@ function valorDeGen(mundo, i, gen) {
  */
 export function cifraDeGen(mundo, i, gen) {
   if (gen.salto !== 0) return (100 * (gen.valores[i] - gen.sin)) / gen.salto;
-  return CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
+  return CIFRA_POR_NIVEL * nivelLeido(mundo, i, gen.nombre);
 }
 
 /** Lee del cromosoma del organismo `i` el ataque y la defensa de los tipos desde el número `desde` (0 es el primero). */
 function leerAtaques(mundo, i, desde) {
   if (mundo.ataques === null) return;
-  const L = mundo.largoCromosoma;
   for (let k = desde; k < mundo.ataques.length; k++) {
-    mundo.ataques[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], mundo.tablaCodigo[ATAQUES[k]]);
-    mundo.defensas[k][i] = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], mundo.tablaCodigo[DEFENSAS[k]]);
+    mundo.ataques[k][i] = CIFRA_POR_NIVEL * nivelLeido(mundo, i, ATAQUES[k]);
+    mundo.defensas[k][i] = CIFRA_POR_NIVEL * nivelLeido(mundo, i, DEFENSAS[k]);
   }
 }
 
@@ -609,17 +723,14 @@ export function tieneOtroAtaque(mundo, i) {
  * De una sustancia que no está encendida no se lee nada (su campo es todo ceros).
  */
 function leerSustancias(mundo, i) {
-  const L = mundo.largoCromosoma;
-  const tabla = mundo.tablaCodigo;
-  const crom = mundo.cromosoma;
   const p = mundo.p;
   if (mundo.sinResistencia1 !== null) {
-    mundo.sinResistencia1[i] = 1 - nivelDe(crom, i * L, mundo.letras[i], tabla.toxico1) / NIVEL_MAXIMO;
-    mundo.sinResistencia2[i] = p.toxicos >= 2 ? 1 - nivelDe(crom, i * L, mundo.letras[i], tabla.toxico2) / NIVEL_MAXIMO : 1;
+    mundo.sinResistencia1[i] = 1 - nivelLeido(mundo, i, 'toxico1') / NIVEL_MAXIMO;
+    mundo.sinResistencia2[i] = p.toxicos >= 2 ? 1 - nivelLeido(mundo, i, 'toxico2') / NIVEL_MAXIMO : 1;
   }
   if (mundo.absorcion1 !== null) {
-    mundo.absorcion1[i] = nivelDe(crom, i * L, mundo.letras[i], tabla.nutriente1) / NIVEL_MAXIMO;
-    mundo.absorcion2[i] = p.nutrientes >= 2 ? nivelDe(crom, i * L, mundo.letras[i], tabla.nutriente2) / NIVEL_MAXIMO : 0;
+    mundo.absorcion1[i] = nivelLeido(mundo, i, 'nutriente1') / NIVEL_MAXIMO;
+    mundo.absorcion2[i] = p.nutrientes >= 2 ? nivelLeido(mundo, i, 'nutriente2') / NIVEL_MAXIMO : 0;
   }
 }
 
@@ -661,16 +772,11 @@ export function cifraMovilidad(mundo, i) {
  * valen 0 y lo demás no se toca).
  */
 export function leerCromosoma(mundo, i) {
-  const L = mundo.largoCromosoma;
-  const tabla = mundo.tablaCodigo;
-  const crom = mundo.cromosoma;
-  const desde = i * L;
-  const n = mundo.letras[i];
-  mundo.fotosintesis[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.fotosintesis);
-  mundo.neutra[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.neutra);
+  mundo.fotosintesis[i] = CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'fotosintesis');
+  mundo.neutra[i] = CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'neutra');
   if (mundo.cromAtaque) {
-    mundo.ataque[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.ataque);
-    mundo.defensa[i] = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.defensa);
+    mundo.ataque[i] = CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'ataque');
+    mundo.defensa[i] = CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'defensa');
   } else {
     mundo.ataque[i] = 0;
     mundo.defensa[i] = 0;
@@ -679,15 +785,16 @@ export function leerCromosoma(mundo, i) {
   mundo.defensa2[i] = 0;
   leerAtaques(mundo, i, 1);
   if (mundo.cromMovilidad) {
-    mundo.vel[i] = velocidadDeMovilidad(mundo.p, CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.movilidad));
+    mundo.vel[i] = velocidadDeMovilidad(mundo.p, CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'movilidad'));
   }
   if (mundo.cria !== null) {
-    const cifra = CIFRA_POR_NIVEL * nivelDe(crom, desde, n, tabla.reproduccion);
+    const cifra = CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'reproduccion');
     mundo.cria[i] = cifra;
     mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
   }
   for (const gen of mundo.genesLeidos) gen.valores[i] = valorDeGen(mundo, i, gen);
   leerSustancias(mundo, i);
+  leerSexo(mundo, i);
 }
 
 /**
@@ -697,16 +804,16 @@ export function leerCromosoma(mundo, i) {
  */
 export function rederivarCromosomas(mundo) {
   if (mundo.cromosoma === null) return;
-  const L = mundo.largoCromosoma;
   for (let i = 0; i < mundo.N; i++) {
     if (mundo.cria !== null) {
-      const cifra = CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], mundo.tablaCodigo.reproduccion);
+      const cifra = CIFRA_POR_NIVEL * nivelLeido(mundo, i, 'reproduccion');
       mundo.cria[i] = cifra;
       mundo.umbralCria[i] = probabilidadDeCria(mundo.p, cifra) * DOS32;
     }
     for (const gen of mundo.genesLeidos) gen.valores[i] = valorDeGen(mundo, i, gen);
     leerSustancias(mundo, i);
     leerAtaques(mundo, i, 2);
+    leerSexo(mundo, i);
   }
 }
 
@@ -716,9 +823,7 @@ export function rederivarCromosomas(mundo) {
  */
 export function fallosDeCromosoma(mundo, i) {
   const fallos = [];
-  const L = mundo.largoCromosoma;
-  const tabla = mundo.tablaCodigo;
-  const cifra = (nombre) => CIFRA_POR_NIVEL * nivelDe(mundo.cromosoma, i * L, mundo.letras[i], tabla[nombre]);
+  const cifra = (nombre) => CIFRA_POR_NIVEL * nivelLeido(mundo, i, nombre);
   const comparar = (nombre, tiene, debe) => {
     if (tiene !== debe) fallos.push(`organismo ${i}: su ${nombre} (${tiene}) no es la de su cromosoma (${debe})`);
   };
@@ -740,7 +845,7 @@ export function fallosDeCromosoma(mundo, i) {
     comparar('capacidad de reproducirse', mundo.cria[i], cifra('reproduccion'));
     comparar('probabilidad de criar', mundo.umbralCria[i], probabilidadDeCria(mundo.p, cifra('reproduccion')) * DOS32);
   }
-  const nivel = (nombre) => nivelDe(mundo.cromosoma, i * L, mundo.letras[i], tabla[nombre]);
+  const nivel = (nombre) => nivelLeido(mundo, i, nombre);
   if (mundo.sinResistencia1 !== null) {
     comparar('falta de resistencia al tóxico 1', mundo.sinResistencia1[i], 1 - nivel('toxico1') / NIVEL_MAXIMO);
     comparar('falta de resistencia al tóxico 2', mundo.sinResistencia2[i], mundo.p.toxicos >= 2 ? 1 - nivel('toxico2') / NIVEL_MAXIMO : 1);
@@ -749,6 +854,7 @@ export function fallosDeCromosoma(mundo, i) {
     comparar('absorción del nutriente 1', mundo.absorcion1[i], nivel('nutriente1') / NIVEL_MAXIMO);
     comparar('absorción del nutriente 2', mundo.absorcion2[i], mundo.p.nutrientes >= 2 ? nivel('nutriente2') / NIVEL_MAXIMO : 0);
   }
+  if (mundo.probSexo !== null) comparar('probabilidad de cruzarse', mundo.probSexo[i], probSexoLeida(mundo, i));
   return fallos;
 }
 
@@ -858,7 +964,8 @@ export function nacerConCromosoma(mundo, i, j, est) {
   } else {
     const n = mundo.letras[i];
     crom.copyWithin(j * L, i * L, i * L + n);
-    cambios = mutarCromosoma(crom, j * L, n, mundo.p.mutacionLetra, est);
+    cambios = mundo.conSexo ? cruzar(mundo, i, j, est) : 0; // con pareja, antes de mutar se recombina con ella
+    cambios += mutarCromosoma(crom, j * L, n, mundo.p.mutacionLetra, est);
     mundo.letras[j] = n;
     if (mundo.cambiaLongitud) {
       const [largo, deLongitud] = mutarLongitud(crom, j * L, n, L, mundo.p.mutacionLongitud, est);
@@ -885,6 +992,7 @@ export function nacerConCromosoma(mundo, i, j, est) {
     }
     for (const gen of mundo.genesLeidos) gen.valores[j] = gen.valores[i];
     copiarSustancias(mundo, j, i);
+    copiarSexo(mundo, j, i);
   }
   // Lo que no depende del cromosoma se copia del progenitor, como sin capacidades;
   // el gen de parentesco, si está encendido, muta como en el experimento 6.
@@ -948,6 +1056,7 @@ export function moverCromosoma(mundo, h, u) {
   }
   if (mundo.riesgo !== null) mundo.riesgo[h] = mundo.riesgo[u]; // los demás genes leídos los copia ciclo.js
   copiarSustancias(mundo, h, u);
+  copiarSexo(mundo, h, u);
   copiarAtaques(mundo, h, u, 2); // los dos primeros tipos los copia ciclo.js con los demás campos
 }
 
@@ -991,8 +1100,9 @@ export function nivelesDe(mundo, i) {
     }
   }
   for (const gen of mundo.genesLeidos) {
-    niveles[gen.nombre] = nivelDe(mundo.cromosoma, i * mundo.largoCromosoma, mundo.letras[i], gen.secuencia);
+    niveles[gen.nombre] = nivelLeido(mundo, i, gen.nombre);
   }
+  if (mundo.probSexo !== null) niveles.sexo = mundo.probSexo[i] * NIVEL_MAXIMO;
   return niveles;
 }
 

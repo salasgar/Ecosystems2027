@@ -34,6 +34,8 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    rutas al azar, ¿se quedan con las que los hacen viables?
 19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
    cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
+32. **Rutas metabólicas con nutrientes y tóxicos.** Como el 17, pero el medio da sustancias distintas
+   según el sitio y una de ellas es tóxica si se acumula. ¿Aparece un metabolismo propio de cada zona?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -284,6 +286,9 @@ decisiones y quién las tomó, está en la
   1 más la prima por cada letra de nivel que coincide; la prima empieza en 1 y se reduce a la
   mitad con cada letra que no coincide, y se deja de contar cuando baja de 0,01. Sin el código,
   0; con las 17 letras, 14; con varias copias, la mejor.
+- **Copias que se suman** (`copiasGen = suma`, experimento 18; por defecto, `mejor`): el nivel es la
+  mayor suma de copias que no comparten letras (cada una ocupa 17). No pasa de 14,
+  salvo en el ataque, la defensa y la movilidad.
 - **Dos capacidades:** la fotosíntesis (`1024 1023100201103`), cuya cifra `fotosintesis` vale
   `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
   (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa
@@ -372,7 +377,7 @@ y quién las tomó, está en la
   de cada una, el reactivo, el producto (otra sustancia) y el rendimiento, uniforme entre 0 y 1.
   Hay además `rutasTestigo` rutas que cuestan lo mismo y no hacen nada.
 - **El genoma** es qué rutas y testigos tiene el organismo (una máscara de hasta 32 bits). Al
-  sembrar, cada una entra con probabilidad 1/2.
+  sembrar, cada una entra con probabilidad `probRutaInicial` (1/2 por defecto).
 - **Metabolismo.** Al principio de cada ciclo, antes de los turnos, cada ruta de cada organismo
   transforma hasta `capacidadRuta` unidades de su reactivo en `rendimiento` veces esa cantidad de
   su producto; si varias piden la misma sustancia y no hay para todas, se la reparten a partes
@@ -391,6 +396,20 @@ y quién las tomó, está en la
   `quemaRutas` (lo que gastan de la reserva las rutas que la tienen de reactivo, que se resta en
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
+
+### Sustancias en el medio (experimento 32)
+
+Con `medio = no` (por defecto) nada de esto interviene. No gasta azar en ningún caso. La
+[ficha del experimento 32](experimentos/32-nutrientes-y-toxicos/EXPERIMENTO.md) da las razones.
+
+- **Qué hay en cada casilla.** Con `medio = zonas`, A en la mitad oeste, B en la este y, además, C en
+  la mitad sur. Con `uniforme`, la mitad de cada una en todas las casillas: en total, lo mismo.
+- **Entran solas.** Al final del metabolismo de cada ciclo, cada organismo recibe en sus reservas
+  `aporteNutriente` unidades de A o de B y `aporteToxico` de C, según su casilla, tenga o no rutas que
+  las gasten. Las usa en el ciclo siguiente. Lo que pasa de su capacidad se pierde. El medio no se agota.
+- **El tóxico.** En cada ciclo se pierde `toxicidad` × la C que se llevaba al empezarlo, venga del medio
+  o de las propias rutas, y como mucho toda la energía que quede. Se anota en `danoToxico`, aparte del gasto fijo.
+- Hacen falta al menos 5 sustancias; si se piden menos, se ponen 5.
 
 ## Detalles de implementación que afectan a los resultados
 
@@ -412,6 +431,38 @@ y quién las tomó, está en la
   exactamente la misma simulación, y una simulación guardada continúa idéntica.
 - **Sondeo único.** En la reproducción se prueba una sola casilla por ciclo. En una zona
   medio llena, la tasa de nacimientos es proporcional a la fracción de casillas libres.
+
+## Reproducción sexual y ambiente que cambia (experimento 23)
+
+Dos opciones del cromosoma circular, apagadas por defecto. El porqué está en la
+[ficha del experimento 23](experimentos/23-sexo-en-el-cromosoma/EXPERIMENTO.md). En resumen:
+
+- **`sexo`.** Al criar, con la energía y la casilla ya aseguradas, un organismo puede cruzarse con otro: siempre
+  (`siempre`) o con probabilidad nivel/14 de una capacidad más del cromosoma (`gen`). La pareja es un organismo
+  vivo al azar del cuadrado de radio `radioPareja`; sin nadie, o con un cromosoma de otra longitud, la cría es
+  asexual y no paga. Con `gen` y `parejaSexo = dispuesta`, la pareja acepta con la probabilidad que le dé su nivel.
+- **Recombinación.** Se sortean dos cortes distintos: la cría lleva de la pareja el arco que va del primero al
+  segundo (de 1 a L − 1 letras, todas igual de probables) y del progenitor el resto. Después muta. Con
+  `mezclaSexo = entero` (control), lleva el cromosoma entero de uno de los dos, a cara o cruz.
+- **`costeSexo`.** Lo paga el progenitor por cada cría sexual y va a la partida `reproduccion`. Si no le llega, no
+  cría en ese ciclo; se mira antes de preguntar a la pareja si quiere. Con el sexo encendido hay dos contadores más: `nacimientosSexuales` y `gastoSexo`.
+- **`aniosAmbiente` y `letrasAmbiente`.** Cada tantos años cambian esas letras de la secuencia de nivel de cada
+  capacidad útil encendida (ni la capacidad sin efecto, ni la del sexo, ni la movilidad), y se releen todos los
+  cromosomas. El sorteo depende de la semilla y del número del cambio, y no gasta azar de la simulación. Si la
+  capacidad de almacenar también sale del cromosoma y baja con el cambio, la energía que ya no cabe se pierde y va a
+  la partida `recorteCria`.
+- **Con otras opciones.** El nivel del sexo sigue la regla de `copiasGen`, sin pasar de 14. Su secuencia no esquiva las de
+  los cinco genes opcionales (almacén, umbral, reserva, distancia y longevidad) y se estorba con la del umbral: mejor no
+  encender a la vez `sexo = gen` y `umbralCromosoma`.
+
+## Tóxicos que aparecen un año (experimento 21)
+
+Dos parámetros del cromosoma circular, a 0 por defecto (los tóxicos están desde el principio, con todo su coste). El porqué está en la
+[ficha del experimento 21](experimentos/21-fosiles-de-transicion/EXPERIMENTO.md).
+
+- **`inicioToxicos`.** Hasta que empieza ese año, los tóxicos no cuestan nada. Las capacidades de resistirlos ya existen, pero no sirven.
+- **`aniosSubidaToxicos`.** Desde ese año, el coste sube en línea recta, de 0 al entero, durante esos años. Se recalcula al empezar cada día; con 0, llega de golpe.
+- No gastan azar. Valen a la vez para los dos tóxicos, y se multiplican por lo que cueste el tóxico en cada casilla y por lo que no se resista.
 
 ## Contabilidad de energía
 

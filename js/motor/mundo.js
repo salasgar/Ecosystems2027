@@ -144,6 +144,7 @@ export function contabilidadVacia() {
     // Experimento 17 (rutas metabólicas). Con ellas, `ingreso` es la energía que las rutas dejan en la reserva.
     gastoRutas: 0,         // la parte del gasto fijo debida a las rutas y testigos que se tienen (costeRuta)
     quemaRutas: 0,         // energía de la reserva gastada por las rutas que la tienen de reactivo
+    danoToxico: 0,         // energía perdida por el tóxico C acumulado (experimento 32; no va en el gasto fijo)
   };
 }
 
@@ -202,8 +203,16 @@ export function crearMundo(parametros, semilla = 1) {
     ataques: null,  // con varios tipos de ataque: la cifra de cada tipo, un array por tipo
     defensas: null, // y la de su defensa
     cromMovilidad: false,
+    cromSuma: false, // si las copias repetidas de un gen se suman
     cria: null,
     umbralCria: null,
+    // Reproducción sexual y ambiente que cambia (experimento 23; ver sexo.js y ambiente.js).
+    conSexo: false,
+    pareja: -1,
+    probSexo: null,
+    alCruzar: null,        // para las herramientas: se llama en cada cruce con (progenitor, pareja, cría)
+    cambiosAmbiente: null, // cuántos cambios de ambiente ha habido; null si no cambia
+    tablaInicial: null,
     // Sustancias repartidas por el tablero (tóxicos y nutrientes; ver cromosoma.js).
     campoToxico1: null,
     campoToxico2: null,
@@ -219,6 +228,7 @@ export function crearMundo(parametros, semilla = 1) {
     costeRutas: null,
     sustancias: null,
     sumasRutas: null,
+    medio: null, // con sustancias en el medio (experimento 32): qué parte de A, B y C hay en cada casilla
     metabolismo: null,
     intermedias: 0,
     bitsRutas: 0,
@@ -999,6 +1009,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     ...(mundo.genesLeidos.length > 0 ? { niveles: nivelesDe(mundo, i) } : {}),
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
+    ...(mundo.probSexo !== null ? { sexo: 100 * mundo.probSexo[i] } : {}), // como `cria`, de 0 a 100
     // Con varios tipos de ataque leídos del cromosoma: las cifras de cada tipo, por orden.
     ...(mundo.ataques !== null ? { ataques: mundo.ataques.map((a) => a[i]), defensas: mundo.defensas.map((d) => d[i]) } : {}),
     // Niveles (0 a 14) de resistencia a cada tóxico y de absorción de cada nutriente.

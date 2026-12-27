@@ -279,6 +279,27 @@ simular.
   población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
   Juan Luis decidió el 2026-12-26 dejar la regla como está.
 
+## Experimento 18: callejones evolutivos en el cromosoma
+
+Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
+
+- **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
+  7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
+- **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
+  linaje:** 0 salidas de 20, menos de un 0,21 % por año.
+- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años. A 12 letras va más
+  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con otras tres tablas, a 10 letras, salen 12 de 12.
+- **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
+  la prueba no informa, porque el libre no llega al techo.
+- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la
+  reproducción (visto después de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y
+  40 años no se puede decir que la tasa de salida sea distinta.
+- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
+  reproducción, que es el que va delante.
+- **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
+  vale para otras tablas; en todo caso, solo está medido con la de la nota.
+
 ## Experimento 19: la longitud del cromosoma
 
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
@@ -360,5 +381,93 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
   está medido.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
+- **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
+  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar, a lo difícil
+  que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
+- **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+- **En el experimento 23, ¿ganaría el sexo si la pareja no fuera cualquiera?** Mezclar sube los niveles y heredar de un vecino al
+  azar los baja casi lo mismo (23.4). Falta probar que la pareja tenga que haber reunido energía o que se pueda elegir.
+- **En el experimento 23, ¿ayuda el sexo a salir de los callejones?** Sin sexo se quedaron atascadas 3 semillas de 16; con sexo, ninguna.
+  Son pocas para saberlo.
+
+## Experimento 21: la escasez de fósiles de formas de transición
+
+Ficha: [21-fosiles-de-transicion/EXPERIMENTO.md](21-fosiles-de-transicion/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras en el que un año aparece un tóxico en todo el tablero; 40 años. Salvo que se diga otra cosa, tablero de 64 × 32 y de 12 a 24 semillas.
+
+- **21.1. En los tramos de cambio rápido solo hay bastante menos población si la presión llega de golpe, y ni así mueren menos al año:** 1,77 veces menos organismos (entre 1,21 y 1,77 según dónde empiecen las
+  ventanas; 10 semillas salvadas de 12), y las mismas muertes por año (×1,02 ± 0,06; esto y el intervalo, vistos después de los datos). Si sube en 20 años, los mismos organismos; si sube hasta exigir una capacidad nueva, 1,04 veces menos (22 de 24).
+  La transición deja pocos fósiles porque dura poco: en parte por definición, al elegir los tramos rápidos (×3 también sin tóxico), y en parte por el tóxico (×64 de golpe, ×5 hasta exigir
+  resistencia). Que dure poco es lo mismo que decir que va deprisa, y eso también lo predice la hipótesis; aquí no se sabe si va deprisa por quedar pocos o por la presión.
+- **21.2. Si la presión llega de golpe, el hundimiento no deja pocos muertos:** 0,84 veces los del mismo tiempo antes del tóxico (10 crisis; hacía falta menos de 0,5). Si sube hasta exigir resistencia, 0,61 veces, con 7
+  crisis: no concluyente.
+- **21.3. En los hundimientos de golpe se cambia mucho más deprisa, también por generación (10 de 10), pero eligiendo entre lo que ya había.** El antepasado de los supervivientes tenía ya
+  3,1 ± 0,3 niveles más de fotosíntesis que la media. Las cinco poblaciones que se extinguieron no tenían a nadie capaz de pagar el tóxico; de las 19 que se salvaron, 18 sí (tableros de 64 × 32 y 32 × 16; visto después de los datos).
+- **21.4. Si hace falta una capacidad nueva, la consigue mejor el tablero grande (lleno):** se salvan 9 de 24 mundos de 512 casillas y 22 de 24 de 2 048 (p = 0,0002). Con 8 192, 6 de 6, que no contradice la tendencia
+  pero no la prueba. No se ha visto que el pequeño llegue antes. No dice nada de una población hundida, que es de lo que habla la hipótesis.
+- **21.5. Con una presión que crece hasta exigir una capacidad nueva, 22 de 24 mundos de 2 048 casillas la consiguen y siguen vivos cinco años después; los otros 2 se extinguen.** (Que los salvados puedan vivir así es
+  obligado: si no, no estarían. Uno tenía ya algo de resistencia antes.) Sin tóxico, no sale en ninguno de 24.
+
+## Experimento 22: crías baratas o caras según la latitud
+
+Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Mundo del experimento 1 en un tablero de 64 × 64, 6 semillas y 120 años; cifras de los años 91-120.
+
+- **22.1. Con noches cortas, la reserva que se da a cada cría es tres veces mayor en el ecuador que en el polo** (127
+  frente a 41), y sin estaciones no hay diferencia. No se sabe la causa: puede ser un efecto de repartir la luz en días
+  de solo 10 ciclos, que dejan columnas sin luz bastante (detectado en la revisión, después de los datos). Con noches
+  normales (95 frente a 71) no se cumple el criterio fijado: descontado el gen testigo, la diferencia no se distingue de
+  la que hay sin estaciones.
+- **22.2. Sin estaciones, la reserva es de 93-98 con noches de 50 ciclos y de 33-39 con noches de 5;** en el segundo
+  caso hay dos columnas estériles que pueden influir.
+- **22.3. Con noches de 50 ciclos no conviven dos estrategias** de cría en ninguna franja de latitud. Con noches cortas
+  no se puede decir: el testigo tiene dos jorobas aún más a menudo que el gen y el criterio no distinguía ese caso.
+- **22.4. Donde la tierra se vacía cada año quedan muchos menos linajes** (8 frente a 50 en 100 organismos, nueve años
+  después de marcarlos; sin estaciones, el polo conserva 46; es descriptivo), pero la variedad de los genes neutros baja poco y no pasa el criterio (ecuador/polo 1,21, en 3
+  de 6 semillas).
+
+## Experimento 20: el Juego de la Vida con depredadores
+
+Ficha: [20-automatas-presa-depredador/EXPERIMENTO.md](20-automatas-presa-depredador/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Autómata propio, sin azar: tres estados y cuatro reglas. Las partes valen solo para la familia de 11 340 reglas que se ha recorrido.
+
+- **20.1. En una de cada tres reglas (3 919 de 11 340), presa y depredador conviven sin que el tablero se pare ni se
+  repita** en 6 000 pasos, con 4 sopas por regla. Hay caos en 11 de las 12 elegidas al azar: la mitad o más de los
+  cambios de una casilla acaban en un tablero que no tiene nada que ver. En las demás no se ha medido.
+- **20.2. El depredador detrás de la presa sale también con reglas sin azar.** En cinco de las ocho reglas elegidas por oscilar va cerca de un
+  cuarto de ciclo detrás (0,18-0,23), en tableros de 128 × 128 y 6 sopas. Son raras (45 de las 3 919 pasan el criterio en
+  el barrido), y en un tablero grande la oscilación del conjunto se borra, porque cada zona va por su cuenta.
+  El caos puede estar haciendo el papel del azar; no se ha comprobado.
+- **20.3. La persecución más pequeña son dos presas en columna con los depredadores detrás: entre cuatro y diez casillas,
+  según la regla, que no se acaban nunca.** Si los depredadores no aguantan ni un paso sin comer (`h0`), ninguno de sus
+  organismos dura más de dos pasos. Existe en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y
+  basta con uno o dos depredadores para comerse una (comprobado una a una, después de la tanda).
+- **20.4. En el Juego de la Vida tal cual, los depredadores no se mantienen activos.** En 540 sopas de sus 27 variantes (30 %
+  de presas y 5 % de depredadores al empezar), desaparecen en 478 y en las otras 62 quedan de 1 a 9, quietos para siempre.
+- **20.5. La característica 11 sale a medias.** Hay caos en 11 de las 12 reglas elegidas al azar; naves u osciladores de
+  presas y depredadores que salgan solos se han visto en 2, y hacían falta 3. El censo solo ve figuras sueltas, y en las
+  otras 10 casi todo el tablero suele ser un solo trozo: «no se han visto», no «no salen».
+
+## Experimento 23: sexo en el cromosoma
+
+Ficha: [23-sexo-en-el-cromosoma/EXPERIMENTO.md](23-sexo-en-el-cromosoma/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras con dos genes útiles; 16 semillas por serie. «±» es un error típico. Todo vale para una tabla del
+código, un tablero de 64 × 32 y una mutación de 0,002.
+
+- **23.1. Si la pareja puede ser cualquier vecino, el gen del sexo desaparece aunque el sexo sea gratis** (16 semillas de
+  16, con el ambiente estable y con uno que cambia). Entrega medio cromosoma a quien no hace lo mismo por él. Es un coste ya conocido.
+- **23.2. Si los dos tienen que querer, el gen no se distingue del azar cuando el sexo es gratis o cuesta 50, y se pierde con 200.** Con 100 se pierde en el
+  ambiente estable; en el que cambia cumple el criterio justo en el límite (−0,12 ± 0,06 a los 4 años), aunque a los 2 la pérdida es clara (−0,17 ± 0,04). Con 50, en el que
+  cambia, también iba perdiendo a los 2 años (−0,09 ± 0,03). No se ha visto que se seleccione en ningún caso, y el gen se estropea solo a la mitad en unos dos años.
+- **23.3. No se ha visto que un ambiente que cambia una letra por gen al año favorezca al sexo** (+0,17 ± 0,10 en la parte del gen; 11
+  semillas de 16). No es concluyente.
+- **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma de los niveles de los dos genes
+  1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total,
+  con ese ambiente no se ha visto que el sexo acelere la adaptación (−0,16 ± 0,15); en el estable y en el rápido, los niveles bajan (−0,74 ± 0,09 y −0,33 ± 0,11). Todo
+  esto es con una pareja tomada al azar entre los vecinos, que sale algo peor que quien cría (−0,30 ± 0,01 de nivel; 16 de 16). No es que faltara qué juntar: sin sexo
+  hay letras buenas compitiendo en el 76 % de las muestras (medida añadida después). Mezclar las junta, pero no se ha visto que lleguen antes al 95 % de los organismos.
+- **23.5. Dos poblaciones de origen distinto se cruzan mal, porque a cada una los genes le salieron en otro sitio.** El 23 % de sus crías es inviable y el 58 %,
+  peor que sus dos progenitores. Puestas en contacto dos mitades iguales salvo en el sitio de los genes, el intercambio baja a la mitad o menos (0,48 del normal tal como se fijó la
+  medida; 0,36 al quitarle un suelo falso que se vio después), sin cortarse: no son dos especies. No se ha probado si dos poblaciones que vienen de una misma llegan a eso.

@@ -1,7 +1,7 @@
 // Rutas metabólicas al azar (experimento 17): lo que la app enseña de más cuando
 // el mecanismo está encendido.
 
-import { tablaDeRutas, textoRuta, margenDe, nombreSustancia } from '../motor/rutas.js';
+import { tablaDeRutas, textoRuta, margenEnMedio, medioEn, nombreSustancia } from '../motor/rutas.js';
 
 const decimal = (v, n = 2) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: n }).format(v);
 
@@ -71,8 +71,15 @@ export function detalleRutas(datos, enMundo) {
   let texto = ` · rutas (${rutas.length}): ${rutas.join(' · ') || 'ninguna'}`;
   texto += ` · rutas testigo: ${testigos.join(', ') || 'ninguna'}`;
   if (enMundo.modoLuz === 'uniforme') {
-    const margen = margenDe(enMundo, t, datos.rutas, datos.cap);
+    const hay = medioEn(enMundo, datos.fila, datos.col, enMundo.columnas, enMundo.filas);
+    const margen = margenEnMedio(enMundo, t, datos.rutas, datos.cap, hay);
     texto += ` · con estas rutas ${margen > 0 ? `le sobran ${decimal(margen)}` : `le faltan ${decimal(-margen)}`} por ciclo`;
+  }
+  if (enMundo.medio !== 'no') {
+    const hay = medioEn(enMundo, datos.fila, datos.col, enMundo.columnas, enMundo.filas);
+    const entra = [['A', enMundo.aporteNutriente * hay.A], ['B', enMundo.aporteNutriente * hay.B], ['C (tóxico)', enMundo.aporteToxico * hay.C]]
+      .filter(([, v]) => v > 0).map(([s, v]) => `${decimal(v)} de ${s}`);
+    texto += ` · en su casilla entran por ciclo ${entra.join(' y ') || 'solo luz'}`;
   }
   if (reservas) texto += ` · reservas: ${reservas}`;
   texto += ` · desciende del organismo al azar n.º ${datos.fundador + 1}`;

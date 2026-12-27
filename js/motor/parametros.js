@@ -161,6 +161,24 @@ export const DEFINICIONES = [
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
   { clave: 'semillaCodigo', grupo: 'cromosoma', nombre: 'Tabla del código (0 = la de la nota)', defecto: 0, min: 0, max: 4294967295, entero: true, cambio: 'reiniciar',
     ayuda: 'Con 0, la fotosíntesis es la secuencia 1024 1023100201103 de la nota. Con otro número, las secuencias se sortean con él: sirve para comprobar que el resultado no depende de una secuencia concreta.' },
+  // Reproducción sexual y ambiente que cambia (experimento 23; ver sexo.js y ambiente.js).
+  { clave: 'sexo', grupo: 'cromosoma', nombre: 'Reproducción sexual', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: la cría copia a su progenitor'], ['siempre', 'Siempre que haya pareja'], ['gen', 'Según un gen: es una capacidad más del cromosoma']],
+    ayuda: 'Una cría sexual lleva un trozo del cromosoma de otro organismo: se hacen dos cortes al azar, y de la pareja lleva el arco que queda entre los dos y del progenitor, el resto. La pareja es un vecino al azar (no hay sexos) y no pone energía. Si no hay vecino, la cría es asexual. Con «según un gen», cada organismo lo intenta con probabilidad nivel/14.' },
+  { clave: 'parejaSexo', grupo: 'cromosoma', nombre: 'Sexo según un gen: quién puede ser pareja', defecto: 'cualquiera', cambio: 'nada',
+    opciones: [['cualquiera', 'Cualquier vecino'], ['dispuesta', 'Solo quien también quiera, según su gen']],
+    ayuda: 'Solo con el sexo según un gen. Con «cualquier vecino», quien cría con sexo entrega medio cromosoma a genes de otro que quizá no haga nunca lo mismo por él. Con «solo quien también quiera», el vecino acepta con la probabilidad que le dé su propio nivel; si no acepta, la cría es asexual.' },
+  { clave: 'radioPareja', grupo: 'cromosoma', nombre: 'Sexo: hasta qué distancia se busca pareja (casillas)', defecto: 1, min: 1, max: 50, entero: true, cambio: 'nada',
+    ayuda: 'La pareja se elige al azar entre los organismos del cuadrado de este radio alrededor del que cría.' },
+  { clave: 'costeSexo', grupo: 'cromosoma', nombre: 'Sexo: coste de cada cría sexual', defecto: 0, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Energía que paga quien se reproduce por cada cría sexual, además de lo que cuesta cualquier cría. Si no le llega, no cría en ese ciclo.' },
+  { clave: 'mezclaSexo', grupo: 'cromosoma', nombre: 'Sexo: qué lleva la cría de cada uno', defecto: 'arco', cambio: 'nada',
+    opciones: [['arco', 'Un arco del cromosoma de la pareja y el resto del progenitor'], ['entero', 'El cromosoma entero de uno de los dos, a cara o cruz (control)']],
+    ayuda: 'El control sin mezcla: hay pareja y cada uno pone lo mismo de media, pero ninguna cría combina genes de los dos. Lo que cambie entre una opción y la otra se debe a la recombinación.' },
+  { clave: 'aniosAmbiente', grupo: 'cromosoma', nombre: 'Ambiente: años entre un cambio y el siguiente', defecto: 0, min: 0, max: 1e6, cambio: 'reiniciar',
+    ayuda: 'Con 0, el ambiente no cambia. Con otro valor, cada tantos años cambian algunas letras de la secuencia de cada capacidad útil: las que daban nivel dejan de darlo y hay que dar con las nuevas. No cambian los códigos, ni la movilidad, el sexo y la capacidad sin efecto.' },
+  { clave: 'letrasAmbiente', grupo: 'cromosoma', nombre: 'Ambiente: letras que cambian cada vez, por capacidad', defecto: 1, min: 1, max: 13, entero: true, cambio: 'reiniciar',
+    ayuda: 'Cuántas de las 13 letras de nivel de cada capacidad útil cambian en cada cambio de ambiente.' },
   // Más capacidades leídas del cromosoma. Con «No» en las tres, todo va como con la fotosíntesis sola.
   { clave: 'ataqueCromosoma', grupo: 'cromosoma', nombre: 'Capacidades: ataque y defensa', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: nadie ataca a nadie'], ['si', 'Sí: se leen del cromosoma']],
@@ -207,11 +225,19 @@ export const DEFINICIONES = [
     ayuda: 'Un organismo que pasa de su umbral de reproducción no lo intenta en todos los ciclos, sino con una probabilidad que crece con el nivel de esta capacidad: la de abajo sin el código y 1 con las 17 letras, en línea recta.' },
   { clave: 'probCriaSinCodigo', grupo: 'cromosoma', nombre: 'Reproducción: probabilidad por ciclo sin el código', defecto: 0.002, min: 0, max: 1, cambio: 'reiniciar',
     ayuda: 'Probabilidad de intentar criar en un ciclo, pasado el umbral, para quien no tiene el código de la reproducción. Con 0, sin el código no se cría nunca: quien haga la fotosíntesis y no críe no muere ni deja descendencia, y puede bloquear el arranque.' },
+  // Qué pasa si un gen está repetido (experimento 18).
+  { clave: 'copiasGen', grupo: 'cromosoma', nombre: 'Copias repetidas de un gen', defecto: 'mejor', cambio: 'reiniciar',
+    opciones: [['mejor', 'Cuenta solo la mejor'], ['suma', 'Se suman']],
+    ayuda: 'Qué nivel tiene una capacidad cuyo código aparece en varios sitios del cromosoma. Con «se suman», una segunda copia ayuda desde que tiene el código, aunque sea peor que la primera; dos copias de la misma capacidad no pueden compartir letras. No pasan de 14, salvo el ataque, la defensa y la movilidad.' },
   // Un tablero que no es igual en todas partes: sustancias que solo están en media parte. Con 0 y 0, no hay.
   { clave: 'toxicos', grupo: 'cromosoma', nombre: 'Sustancias tóxicas', defecto: 0, min: 0, max: 2, entero: true, cambio: 'reiniciar',
     ayuda: 'El tóxico 1 está en la mitad este del tablero y el 2, en la mitad sur: con los dos, el tablero queda en cuatro cuartos (sin tóxico, con el 1, con el 2 y con los dos). Resistir cada uno es una capacidad más del cromosoma, con su secuencia de 17 letras y su nivel de 0 a 14.' },
   { clave: 'costeToxico', grupo: 'cromosoma', nombre: 'Tóxicos: coste por ciclo sin resistencia', defecto: 1, min: 0, max: 100, cambio: 'reiniciar',
     ayuda: 'Energía que pierde en cada ciclo un organismo que está en una casilla con un tóxico y no tiene el código de su resistencia. Con resistencia, pierde esa cantidad multiplicada por 1 − nivel/14: nada con las 17 letras.' },
+  { clave: 'inicioToxicos', grupo: 'cromosoma', nombre: 'Tóxicos: año en que aparecen', defecto: 0, min: 0, max: 100000, cambio: 'reiniciar',
+    ayuda: 'Los tóxicos no cuestan nada hasta que empieza este año, y desde entonces actúan siempre. Con 0 están desde el principio. Las capacidades de resistirlos existen en el cromosoma desde el principio, pero antes de ese año no sirven para nada.' },
+  { clave: 'aniosSubidaToxicos', grupo: 'cromosoma', nombre: 'Tóxicos: años que tardan en llegar a su coste', defecto: 0, min: 0, max: 100000, cambio: 'reiniciar',
+    ayuda: 'Con 0, los tóxicos aparecen de golpe con todo su coste. Con otro valor, su coste sube en línea recta, día a día, desde 0 en el año en que aparecen hasta el coste entero al cabo de esos años.' },
   { clave: 'nutrientes', grupo: 'cromosoma', nombre: 'Nutrientes', defecto: 0, min: 0, max: 2, entero: true, cambio: 'reiniciar',
     ayuda: 'El nutriente 1 está en la mitad oeste del tablero y el 2, en la mitad norte. Absorber cada uno es una capacidad más del cromosoma, con su secuencia de 17 letras y su nivel de 0 a 14.' },
   { clave: 'gananciaNutriente', grupo: 'cromosoma', nombre: 'Nutrientes: energía por ciclo con el nivel máximo', defecto: 1, min: 0, max: 100, cambio: 'reiniciar',
@@ -241,6 +267,18 @@ export const DEFINICIONES = [
   { clave: 'herenciaRutas', grupo: 'rutas', nombre: 'Herencia de las rutas', defecto: 'si', cambio: 'nada',
     opciones: [['si', 'Sí: la cría lleva las del progenitor, con mutaciones'], ['no', 'No (control): cada cría lleva un subconjunto nuevo al azar']],
     ayuda: 'El control sin herencia: si la vida se enciende igual cuando las crías no heredan nada, no era selección.' },
+  { clave: 'probRutaInicial', grupo: 'rutas', nombre: 'Al sembrar, probabilidad de tener cada ruta', defecto: 0.5, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Vale para cada ruta y cada testigo de un organismo al azar. Con 0,5, todos los subconjuntos son igual de probables, pero un organismo lleva la mitad de las rutas de la tabla: si cada una cuesta mucho, casi ninguno pasa del primer día.' },
+  // Sustancias en el medio (experimento 32). Con «No», del medio solo se toma luz.
+  { clave: 'medio', grupo: 'rutas', nombre: 'Sustancias en el medio', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: solo llega luz'], ['zonas', 'Por zonas: A al oeste, B al este y, además, C en la mitad sur'], ['uniforme', 'Por igual (control): en todas las casillas, la mitad de cada una']],
+    ayuda: 'En cada ciclo entran en el organismo las sustancias que haya en su casilla, quiera o no: se traga lo que hay. Lo que no le cabe se pierde. A y B son nutrientes; C es tóxica si se acumula, pero alimenta a quien tenga rutas que la lleven hasta la energía. Con «por igual», en el tablero entero hay lo mismo que por zonas, pero ningún sitio es distinto de otro.' },
+  { clave: 'aporteNutriente', grupo: 'rutas', nombre: 'Nutrientes A y B: lo que entra por ciclo', defecto: 2, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades por ciclo de A en el oeste y de B en el este (o la mitad de cada una en todas partes).' },
+  { clave: 'aporteToxico', grupo: 'rutas', nombre: 'Tóxico C: lo que entra por ciclo', defecto: 1, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Unidades por ciclo de C en la mitad sur (o la mitad en todas partes).' },
+  { clave: 'toxicidad', grupo: 'rutas', nombre: 'Tóxico C: daño por unidad acumulada', defecto: 0.02, min: 0, max: 1000, cambio: 'nada',
+    ayuda: 'Energía que cuesta en cada ciclo cada unidad de C que se lleva dentro, venga del medio o de las propias rutas. Con 0,02 y una unidad de C por ciclo, quien no la gasta paga a los 50 ciclos tanto como por seguir vivo; quien tiene una ruta que la gasta casi no lo nota.' },
 
   // --- Población inicial
   { clave: 'densidadInicial', grupo: 'siembra', nombre: 'Casillas ocupadas al empezar', defecto: 0.3, min: 0, max: 1, cambio: 'reiniciar',
@@ -388,6 +426,8 @@ export function validar(entrada = {}) {
   }
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
+  // Con sustancias en el medio (experimento 32) hacen falta la luz, la energía, A, B y C.
+  if (p.rutas === 'si' && p.medio !== 'no' && p.sustancias < 5) p.sustancias = 5;
   if (p.longitudMaxima < p.longitudCromosoma) p.longitudMaxima = p.longitudCromosoma;
   // Las dos fracciones no pueden sumar más de 1: cede la de los herederos.
   if (p.fraccionConRumbo + p.fraccionHerederos > 1) p.fraccionHerederos = 1 - p.fraccionConRumbo;

@@ -21,6 +21,10 @@ import { conDistanciaHeredable } from '../motor/mundo.js';
 export const conCadena = (p) => p.cadenaTrofica === 'si';
 export const conCromosoma = (p) => p.cromosoma === 'si';
 export const conRutas = (p) => p.rutas === 'si';
+/** Con rutas metabólicas, hay sustancias en el medio además de luz (experimento 32). */
+export const conMedio = (p) => conRutas(p) && p.medio !== 'no';
+/** Hay reproducción sexual (experimento 23). */
+export const conSexo = (p) => conCromosoma(p) && p.sexo !== 'no';
 /** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
 export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
 export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
@@ -152,9 +156,19 @@ const REGLAS = {
   probCriaSinCodigo: (p) => conCromosoma(p) && p.reproduccionCromosoma === 'si',
   toxicos: conCromosoma,
   costeToxico: (p) => conCromosoma(p) && p.toxicos > 0,
+  inicioToxicos: (p) => conCromosoma(p) && p.toxicos > 0,
+  aniosSubidaToxicos: (p) => conCromosoma(p) && p.toxicos > 0,
   nutrientes: conCromosoma,
   gananciaNutriente: (p) => conCromosoma(p) && p.nutrientes > 0,
   repartoSustancias: (p) => conCromosoma(p) && p.toxicos + p.nutrientes > 0,
+  copiasGen: conCromosoma,
+  sexo: conCromosoma, // experimento 23
+  parejaSexo: (p) => conCromosoma(p) && p.sexo === 'gen',
+  radioPareja: conSexo,
+  costeSexo: conSexo,
+  mezclaSexo: conSexo,
+  aniosAmbiente: conCromosoma,
+  letrasAmbiente: (p) => conCromosoma(p) && p.aniosAmbiente > 0,
 
   // Rutas metabólicas
   semillaRutas: conRutas,
@@ -165,6 +179,11 @@ const REGLAS = {
   costeRuta: conRutas,
   mutacionRuta: (p) => conRutas(p) && p.herenciaRutas === 'si',
   herenciaRutas: conRutas,
+  probRutaInicial: conRutas,
+  medio: conRutas,
+  aporteNutriente: conMedio,
+  aporteToxico: conMedio,
+  toxicidad: conMedio,
 
   // Población inicial. Las especies solo se distinguen en cómo se mueven.
   fraccionConRumbo: (p) => conSiembraNormal(p) && seMueven(p),
