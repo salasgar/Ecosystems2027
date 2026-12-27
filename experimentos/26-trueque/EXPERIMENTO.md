@@ -13,7 +13,7 @@ quedan fuera (ver «Lo que queda para después»). Tampoco es donar energía, qu
 2. ¿Deja de subir si los minerales están repartidos por igual?
 3. ¿Desde qué contraste entre las dos mitades compensa?
 4. ¿Cuesta algo ofrecer, si no se saca nada?
-5. ¿Se llega a lo mismo empezando con todos dispuestos a cambiar?
+5. Si el trueque ya está extendido, **¿se mantiene?** ¿Se llega a lo mismo que empezando desde cero?
 6. En el mismo sitio y momento, ¿deja más descendientes el más dispuesto? ¿Y el que comercia?
 7. ¿Se cría más junto a la frontera?
 8. ¿Y si en el tablero hay huecos por los que moverse? ¿Sube también lejos de la frontera?
@@ -134,7 +134,16 @@ llegar» el 98 %; con 0,67, «sí» el 97 %. Si la dispersión fuera de 0,08, en
 
   Si los veredictos no van en orden, o el exceso no cruza una sola vez, no se da.
 - **4. Ofrecer cuesta** si en `sin-efecto` y en `c0` el exceso en todo el tablero es de −0,05 o menos, con el intervalo por debajo de 0. No cuesta si el intervalo queda por encima de −0,05.
-- **5. Se llega a lo mismo** si la diferencia de disposición en F entre `desde1` y su pareja queda dentro de ±0,10.
+- **5. Se llega a lo mismo** si la diferencia de disposición en F entre `desde1` y su pareja queda dentro de ±0,10. **Se mantiene** si `desde1` cumple lo mismo que se pide para que suba: su
+  exceso, su diferencia con `sin-efecto` y lo que pasa de 0,5. No basta con que siga alta, porque el gen sin efecto que sale de 1 también tarda en bajar; por eso se compara con su testigo, que sale
+  igualmente de 1. Junto con las series que salen de 0, contesta por separado a «¿aparece?» y «¿se mantiene?», con contraste 0,8 y con 0,6:
+
+  | Aparece desde 0 | Se mantiene desde 1 | Qué se dirá |
+  |---|---|---|
+  | sí | sí | Compensa tanto si los demás comercian como si no |
+  | no | sí | Compensa si ya está extendido: lo difícil es arrancar |
+  | no | no | No compensa con ese contraste, ni aunque todos empiecen comerciando |
+  | sí | no | Contradictorio: se buscará el fallo antes de concluir nada |
 - **6. El más dispuesto deja más descendientes** si en F la pendiente y su diferencia con la del testigo tienen el intervalo por encima de 0. **Comerciar da ventaja** si la de `c0.8` supera la de
   `sin-efecto` en 0,05 descendientes o más en 10 días, con el intervalo por encima de 0; por debajo de 0,025, no. Esto último es un indicio, porque el sesgo que se resta puede no ser igual en las dos.
 - **7. Se cría más en la frontera** si en F hay un 10 % o más de crías por organismo que en D, y esa cifra supera en 10 puntos la de `sin-efecto`, con los intervalos por encima de 0. Con los intervalos
@@ -205,6 +214,7 @@ se gradúan se eligieron también por los pilotos.
    espero que suba sin llegar a 0,15, y con 0,9, más que con 0,8.
 4. Ofrecer cuesta: exceso entre −0,05 y −0,20 con contraste 0, donde casi siempre se está listo para criar, y menos en `sin-efecto`.
 5. Se llega a lo mismo desde los dos extremos con 0,8. Con 0,6 no lo sé: si cada uno gana más cuanto más dispuestos están los demás, podría mantenerse alto si empieza alto.
+   Añadido el 27, antes de la tanda: con 0,8 se mantiene. Con 0,6 apuesto a que no, porque en el piloto con 0,5 desde 1, a los 4 años, ya estaba por debajo de su testigo (0,43 frente a 0,54).
 6. El más dispuesto deja más descendientes, pero con la disposición ya alta la pendiente será pequeña, y es fácil que salga «no concluyente».
 7. Se cría entre un 20 % y un 40 % más pegado a la frontera (distancia 1). En F, que incluye la distancia 2, entre un 5 % y un 10 %: «sí, pero sin llegar» (los
    pilotos dieron un 7 y un 9 %).
@@ -243,6 +253,8 @@ Buscados el 2026-12-26. De los artículos he visto lo que recogen los resultados
   convergen. No he leído el libro. Diferencia: allí comercian porque la regla dice que lo hagan si ganan los dos. Aquí la disposición a hacerlo es lo que evoluciona.
 - **Intercambio entre bacterias.** Preussger y otros (2020), *Current Biology*: en cultivos mixtos de *E. coli* a las que les falta fabricar algún aminoácido evolucionó un intercambio que cuesta, y no en los cultivos
   de una sola cepa. Visto solo en resúmenes. **Predice** que el gen suba donde se tocan los que tienen cosas distintas.
+- **Mantenerse no es aparecer.** Vostinar y Ofria (2019), *Artificial Life* 24, 229-249: hospedadores y simbiontes digitales. Partiendo de una población variada cooperan con facilidad; partiendo de
+  neutros, casi nunca. Leído por otra sesión de Claude, no por mí. Por eso la pregunta 5 separa las dos cosas.
 - No he encontrado ningún trabajo de vida artificial en el que la disposición al trueque evolucione desde cero. La búsqueda fue corta, y no quiere decir que no lo haya.
 
 ## Cómo repetirlo
@@ -285,6 +297,7 @@ El 2026-12-26 por la noche, **antes de que corriera la tanda y sin más datos qu
 | Nada decía qué concluir si la 1 y la 8 no coinciden | La tabla de los cuatro casos, y `huecos-c0.4` | Con huecos, ofrecer es casi gratis |
 | Tres seguimientos al año, años 8 a 12 | Nueve, años 4 a 12 | La pregunta 6 tenía un 13 % de probabilidad de ver una pendiente de 0,05 |
 | Presupuesto en tiempo de procesador, una tanda | Por el reloj, en dos tandas | Con la máquina ocupada, los pilotos tardaron el doble o más |
+| La 5 solo miraba si se llega a lo mismo (cambiado el 27, sin series nuevas) | También si se mantiene | Que no aparezca no dice si se mantendría |
 | El umbral entre 0,6 y 0,7, como predicción | Como lectura de los pilotos | Es lo que era |
 
 ## Lo que queda para después

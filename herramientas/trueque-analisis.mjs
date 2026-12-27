@@ -280,6 +280,12 @@ for (const [a, b] of [['desde1-c0.8', 'c0.8'], ['desde1-c0.6', 'c0.6']]) {
   di(`   ${a} menos ${b}: ${ver(d)} → ${iguales(d, MARGEN)}`);
 }
 
+di('   ¿Se mantiene si ya está extendido? (lo mismo que se pide para que suba, empezando en 1; su testigo también empieza en 1)');
+for (const [a, b] of [['desde1-c0.8', 'c0.8'], ['desde1-c0.6', 'c0.6']]) {
+  const r = sube(a, 'sin-efecto');
+  di(`   ${a}: ${r.texto} → se mantiene: ${conVara(r.veredicto)} · aparece desde 0 (${b}): ${conVara(sube(b, 'sin-efecto').veredicto)}`);
+}
+
 di('6. En el mismo mundo, columna, edad y momento, ¿deja más descendientes el más dispuesto? (junto a la frontera)');
 for (const s of ['c0.8', 'sin-efecto']) {
   if (!bastan(s, 'pendienteF')) { di(`   ${s}: SIN CONTESTAR (faltan datos)`); continue; }
