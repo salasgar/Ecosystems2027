@@ -2,12 +2,11 @@
 
 **Característica:** 12, callejones evolutivos sin salida ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-26): corrido y analizado, salvo una tabla de código.** Falta `tabla-5`, que se cortó y está
-en la cola: añade un caso más a la pregunta de si pasa con otras tablas. Lo demás está completo. Rama `experimento-18`.
-Resultados sin revisar por Juan Luis; otro agente ha revisado las conclusiones y se han corregido.
+**Estado (2026-12-27): corrido y analizado.** La tabla 5, que se había cortado, ya está. Queda en la cola una [ampliación](#ampliación-100-años-a-12-letras-y-con-la-tabla-2)
+de 100 años, que se añadirá aparte. Resultados sin revisar por Juan Luis; otro agente revisó las conclusiones antes de tener la tabla 5 y se corrigieron.
 
 **En una frase:** un gen pegado a otro se queda corto. Con la tabla de la nota y 10 letras de un gen a otro, no salió ninguno de 20 linajes, en
-corridas de hasta 100 años; si las copias se suman, salieron 10 de 10. Con otra tabla de código salió 1 de 4.
+corridas de hasta 100 años; si las copias se suman, salieron 10 de 10. Con otras tres tablas de código, en 40 años, salió 1 de 12.
 
 La idea es de Juan Luis, del 2026-12-25 ([IDEAS.md](../IDEAS.md#-callejones-evolutivos-sin-salida)):
 
@@ -274,7 +273,7 @@ Al libre la suma no le cambia nada (11,1 y 11,0): no es que ayude a todos por ig
 - **Con 12 letras y la suma, a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.** Estuvieron planos en 9,2 hasta el año 20 o 30, y
   en los años 35 a 40 van por 9,59, 9,23, 10,01, 9,94, 9,63 y 9,81 (se cuenta como salida desde 10,25), cada vez con más copias. Va más despacio que con 10
   letras y no se sabe si acaba saliendo. Quizá sea porque con 9,25 ya se vive holgado y una copia más aporta menos; no está comprobado.
-- **Los huecos con `mejor` son los de 40 años.** A 12 letras y con la tabla 1 seguían creciendo al acabar (0,45 ± 0,04 y 0,20 ± 0,07 de la
+- **Los huecos con `mejor` son los de 40 años.** A 12 letras y con las tablas 1 y 5 seguían creciendo al acabar (0,45 ± 0,04, 0,20 ± 0,07 y 0,70 ± 0,16 de la
   tercera cuarta parte a la última). La regla del 25-12 pedía alargar antes de concluir y solo se ha hecho con 10 letras.
 
 ### ¿Pasa con otras tablas de código? El estorbo, sí; si la puerta está igual de cerrada, no se sabe
@@ -283,16 +282,20 @@ Al libre la suma no le cambia nada (11,1 y 11,0): no es que ayude a todos por ig
 |---|---|---|---|---|---|---|
 | 1 | 2,83 ± 0,11 | 0 de 4 | sí | sí | −0,15 ± 0,12 | 4 de 4 |
 | 2 | 3,06 ± 0,38 | 1 de 4 | sí | **no** | 0,40 ± 0,20 | 4 de 4 |
-| 5 | *en la cola* | | | | | |
+| 5 | 2,77 ± 0,14 | 0 de 4 | sí | sí | −0,12 ± 0,04 | 4 de 4 |
 
-Con el criterio que se fijó para las tablas (hueco de más de dos errores típicos en dos de tres), el estorbo no es cosa de la tabla de la
-nota: ya lo cumplen dos. La 2 no pasa el reforzado porque salió un linaje, y con 4 semillas «dos de cada diez» se queda en no permitir ninguna
-salida. Es muy poco para comparar: una salida en 149 años de linaje es un 0,67 % por año (intervalo del 95 %, de 0,02 a 3,7 %), y frente a las 0 en 1 400 de la
-tabla de la nota la probabilidad de ver algo así por azar es de un 10 %. **No está demostrado que las tablas tengan tasas distintas.** Tampoco el
-«sí» de la tabla 1 dice mucho: solo que sale menos de un 1,9 % por año. La tabla 5 añadirá un caso, no lo resolverá: con la tasa de la tabla 2, no ver
-ninguna salida en sus 4 linajes tendría una probabilidad del 34 %.
+(Cuatro semillas y 40 años en cada una, a 10 letras.)
 
-Que la suma abre la salida a 10 letras se ve en las tres tablas que hay.
+**El estorbo no es cosa de la tabla de la nota.** El criterio que se fijó para las tablas (hueco de más de dos errores típicos en dos de tres) se
+cumple en las tres. En la 1 y en la 5 el pegado se queda clavado en su techo, 8,25 y 8,03. La 2 no pasa el reforzado porque salió un
+linaje, y con 4 semillas «dos de cada diez» se queda en no permitir ninguna salida.
+
+**Si se sale más o menos que con la tabla de la nota, no se sabe.** Una salida en 149 años de linaje es un 0,67 % por año (intervalo del 95 %, de 0,02 a
+3,7 %), y frente a las 0 en 1 400 de la tabla de la nota la probabilidad de ver algo así por azar es de un 10 %. El «sí» de las tablas 1 y 5 tampoco dice mucho
+del tiempo: solo que en cada una sale menos de un 1,9 % por año. La tabla 5 añade un caso y no decide: aunque su tasa fuera la de la 2, no ver ninguna salida
+en 4 linajes tendría una probabilidad del 34 %.
+
+**Que la suma abre la salida a 10 letras se ve en las cuatro tablas:** 10 de 10 con la de la nota y 12 de 12 con las otras, todas antes del año 8.
 
 **Lo que pasó con la tabla 2** *(análisis posterior, hecho después de ver los datos)*. En las cuatro semillas la reproducción cae
 de 14 a unos 7: ahí, cambiar una sola letra compartida sube la fotosíntesis de 7,44 a 7,63 y deja la reproducción en 7,5, y como para vivir hacen
@@ -304,9 +307,31 @@ en la que el gen no cambió de sitio, así que perderla viene antes, pero no se 
 
 ![El linaje que sale con la tabla 2](imagenes/salida-tabla-2.svg)
 
-Si la tabla 2 deja salir de verdad más a menudo, una explicación posible es que el código de la fotosíntesis de la
-tabla 2 sale por azar 13 veces más a menudo (32 de cada 10 000 grupos de cuatro letras, frente a 2,4), así que hay más copias nuevas con las que probar.
-Pero en la tabla 1 sale 9 veces más y no salió ninguna de cuatro.
+En las tablas 1 y 5 la reproducción no cae. Puede ser porque el mismo cambio de una letra compensa menos: da de un 10 a un 15 % más de energía
+sobrante, y con la 2, un 50 %. No está comprobado.
+
+### Qué se puede saber sin simular
+
+*Cálculo del 2026-12-27, posterior a los datos de arriba y anterior a la ampliación.* Lo hace `herramientas/callejones-estatico.mjs` y está en
+`resultados/estatico.txt`. Prueba todas las combinaciones de las letras compartidas y mira cuántas veces saldría por azar un gen nuevo.
+
+| Tabla, a 10 letras | Techo del pegado (reproducción en 12 o más) | El código sale por azar, por millón | Una copia al azar pasa del techo, por millón | Salieron con `mejor` |
+|---|---|---|---|---|
+| 0 (la nota) | 7,50 | 240 | 0,04 | 0 de 20 |
+| 1 | 8,25 | 2 160 | 0,13 | 0 de 4 |
+| 5 | 8,03 | 1 440 | 1,4 | 0 de 4 |
+| 2 | 7,44 | 3 240 | 2,6 | 1 de 4 |
+| 100 tablas barajadas, mediana | 7,56 | 5 400 | 1,2 | — |
+
+(«Por azar»: 17 letras cualesquiera, con las frecuencias con que muta el cromosoma. Las copias de verdad no salen de golpe, así que es una vara de medir y no una tasa.)
+
+- **Con `mejor`, el callejón no es un valle, es un llano.** Hay un camino sin pérdida del pegado al libre: una segunda copia en el relleno no
+  estorba. Pero tampoco sirve de nada hasta que pasa del techo, y hasta entonces nada la guía. Con `suma` el mismo camino es cuesta arriba desde el código.
+- **La tabla de la nota es de las difíciles.** Una copia nueva tiene menos probabilidad de pasar del techo que en 94 de las 100 tablas barajadas. Por eso
+  «0 de 20» no se puede dar por bueno para otras tablas. El techo, en cambio, es corriente: por encima del de 42 de las 100.
+- **Hipótesis: la tasa de salida depende de esa probabilidad.** Casa con que la única salida sea con la tabla 2, y también con que en la 1 no saliera ninguna, que
+  mirando solo el código no encajaba. Con una salida no prueba nada. La ampliación con la tabla 2 es una primera prueba.
+- **A 12 y 14 letras los techos de las cuatro tablas se parecen:** de 9 a 9,5 y de 11 a 12.
 
 ### Sembrando al azar, ¿salen solos?
 
@@ -345,6 +370,18 @@ el techo era de la defensa, no de la fotosíntesis.
 Que se pueda salir sin cazar, como con la tabla 2, no es nuevo: en el artículo, de los 12 sitios nuevos que llegaron al 5 % de la población, 4 venían de plantas que
 nunca dejaron de vivir de la luz. (El «casi siempre después de una etapa de cazadores» que se escribió arriba, antes de simular, vale para las mayorías de tres
 mundos; contando sitios son 8 de 12.)
+
+**Kirsch y otros (2026)**, [arXiv 2604.00602](https://arxiv.org/abs/2604.00602), estudian con el ordenador genes solapados y concluyen que no están tan limitados
+como para ser callejones evolutivos. No contradice lo de aquí, porque preguntan otra cosa:
+
+| | Kirsch y otros | Este experimento |
+|---|---|---|
+| Genes | Largos, en hebras opuestas; el código tiene sinónimos | De 17 letras, en la misma hebra y sin sinónimos |
+| Pregunta | ¿Se puede **mantener** la función cambiando la secuencia? | ¿Se puede **subir de nivel**? |
+| Respuesta | Sí: entre 50 soluciones siempre hay un camino que apenas pierde función | Sin cambiar un gen de sitio, no: el solape pone un techo |
+
+En dos cosas coinciden: el desfase entre los genes y la tabla de código cambian mucho el resultado, y hay camino sin perder función. Aquí ese camino existe y aun así no se
+recorre, porque nada lo guía. (Lo leyó otro agente, entero salvo el suplemento.)
 
 Que la suma abra la salida tiene un paralelo en biología. El llamado dilema de Ohno es cómo se conserva una copia extra de un gen mientras mejora, si
 al principio no sirve de nada. Una solución propuesta es que aporte desde el primer día (Bergthorsson y otros, 2007,
@@ -400,19 +437,24 @@ algún bloque, el veredicto sale marcado como provisional.
 - **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de linaje:** 0 salidas de 20, menos
   de un 0,21 % por año.
 - **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años y el hueco baja de 3,56 a 0,42. A 12
-  letras va más despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
+  letras va más despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con las tablas 1, 2 y 5, a 10 letras, salen 12 de 12.
 - **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14 la prueba no
   informa, porque el libre no llega al techo.
 - **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la reproducción (visto después
-  de mirar los datos). Con 4 semillas no se puede decir que la tasa sea distinta. Falta la tabla 5.
+  de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y 40 años no se puede decir que la tasa de
+  salida sea distinta.
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la reproducción, que es el que
   va delante.
+- **18.7. (Calculado, sin simular.) La tabla de la nota es de las difíciles para salir.** Que una copia nueva pase del techo es menos probable que en 94 de 100 tablas
+  barajadas: el 18.2 no se puede extender a otras tablas.
 
 ## Notas y límites
 
 - «Salir» exige pasar en un nivel del techo sin perder más de 2 de reproducción. Una segunda copia recién nacida, que solo tenga el código, no cuenta.
 - El techo está calculado para la reproducción en 12 o más. Por debajo hay cambios que dan algo más de fotosíntesis a cambio de mucha reproducción, y la tabla 2 los usa.
 - Las tablas llevan 4 semillas y 40 años: una tasa de salida sacada de ahí sería muy imprecisa.
+- **El ADN basura no cuenta bien con `suma`.** La medida de letras útiles y el estudio del ADN basura (`js/motor/genoma.js`) solo miran la mejor copia de cada gen. Con
+  `copiasGen = suma`, las otras copias que también suman salen como basura. Los resultados de esta ficha no usan esa medida.
 - Un tablero de 64 × 32 tiene unos 2 000 organismos. Con más población habría más ocasiones de dar el salto; no se ha probado.
 - En la siembra al azar los dos grupos no parten igualados, y en algunas semillas sin solape la reproducción también va baja (6 a 8) porque apareció tarde o ha mejorado poco.
 

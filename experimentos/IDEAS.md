@@ -61,7 +61,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho salvo una tabla de código: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.6).
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7).
 
 - Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 

@@ -35,7 +35,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
 | **11. Complejidad a partir de reglas simples** | | *ninguno todavía* | | |
-| **12. Callejones evolutivos sin salida** | 18 | [Callejones en el cromosoma](18-callejones/EXPERIMENTO.md) | Si un gen se ha desarrollado pegado a otro, ¿se queda corto para siempre? ¿Le abre la salida que las copias se sumen? | sin etiqueta; en la rama `experimento-18` hasta que acabe |
+| **12. Callejones evolutivos sin salida** | 18 | [Callejones en el cromosoma](18-callejones/EXPERIMENTO.md) | Si un gen se ha desarrollado pegado a otro, ¿se queda corto para siempre? ¿Le abre la salida que las copias se sumen? | sin etiqueta; está en `main` |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).

@@ -268,20 +268,22 @@ simular.
 ## Experimento 18: callejones evolutivos en el cromosoma
 
 Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
-Falta una de las tablas de código.
 
 - **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
   7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
 - **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
   linaje:** 0 salidas de 20, menos de un 0,21 % por año.
 - **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años. A 12 letras va más
-  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
+  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con otras tres tablas, a 10 letras, salen 12 de 12.
 - **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
   la prueba no informa, porque el libre no llega al techo.
 - **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la
-  reproducción (visto después de mirar los datos). Con 4 semillas no se puede decir que la tasa sea distinta.
+  reproducción (visto después de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y
+  40 años no se puede decir que la tasa de salida sea distinta.
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
   reproducción, que es el que va delante.
+- **18.7. (Calculado, sin simular.) La tabla de la nota es de las difíciles para salir:** que una copia nueva pase del techo es menos
+  probable que en 94 de 100 tablas barajadas. El 18.2 no se puede extender a otras tablas.
 
 ## Experimento 19: la longitud del cromosoma
 

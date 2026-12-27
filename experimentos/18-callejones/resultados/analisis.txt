@@ -99,7 +99,26 @@ Análisis del experimento 18 con los criterios de la ficha. «Hueco»: nivel del
     criterio reforzado (además, hueco de más de 0,5, salidas <= 0 y los que siguen dentro suben menos de 0,5): NO (salidas 4; los que siguen dentro suben — ± — de la segunda a la última)
     ¿sigue cambiando el hueco? NO (última cuarta parte menos la tercera: -0,109 ± 0,14)
   ¿La suma abre la salida? Criterio del 25-12 (fotosíntesis): SÍ (2,67 ± 0,24). Reforzado (también la suma de los dos niveles): SÍ (7,68 ± 1,6). ¿Del todo? SÍ (hueco con la suma 0,395 ± 0,2)
-== tabla-5: no está
+== tabla-5: 4 semillas, 40 años, techo del pegado (y nivel de partida) 8,03
+  hueco con «mejor» por cuartas partes: 0,296 ± 0,045 | 1,25 ± 0,091 | 2,07 ± 0,025 | 2,77 ± 0,14
+    por semilla, última cuarta parte: 3,08  2,48  2,61  2,91
+    última cuarta parte: hueco de la reproducción 0,0179 ± 0,013 · de la suma de los dos 2,79 ± 0,14
+    pegado: fotosíntesis 8,03 ± 0,00011 · mejor copia 8,03 ± 0,00011 · copias 1,16 ± 0,041 · reproducción 13,6 ± 0,013 · copias 1,28 ± 0,11 · sin efecto 0,271 ± 0,014 · organismos 2050 ± 0,015
+    libre: fotosíntesis 10,8 ± 0,14 · mejor copia 10,8 ± 0,14 · copias 1,06 ± 0,011 · reproducción 13,6 ± 0,0058 · copias 1,25 ± 0,066 · sin efecto 0,431 ± 0,14 · organismos 2050 ± 0,019
+    linajes pegados que han salido: 0 de 4
+    criterio del 25-12 (hueco > 2 errores típicos y no menor que la mitad del de la segunda): SÍ (20 errores típicos; razón 2,2)
+    criterio reforzado (además, hueco de más de 0,5, salidas <= 0 y los que siguen dentro suben menos de 0,5): SÍ (salidas 0; los que siguen dentro suben 0,000244 ± 0,00021 de la segunda a la última)
+    ¿sigue cambiando el hueco? SÍ (última cuarta parte menos la tercera: 0,701 ± 0,16)
+  hueco con «suma» por cuartas partes: -0,239 ± 0,15 | -0,267 ± 0,13 | -0,0881 ± 0,18 | -0,12 ± 0,044
+    por semilla, última cuarta parte: 0,00161  -0,195  -0,167  -0,12
+    última cuarta parte: hueco de la reproducción -0,0229 ± 0,02 · de la suma de los dos -0,143 ± 0,062
+    pegado: fotosíntesis 11,5 ± 0,13 · mejor copia 7,5 ± 0,15 · copias 2,12 ± 0,027 · reproducción 13,6 ± 0,017 · copias 1,36 ± 0,068 · sin efecto 0,885 ± 0,22 · organismos 2050 ± 0,025
+    libre: fotosíntesis 11,4 ± 0,11 · mejor copia 8,08 ± 0,37 · copias 2,04 ± 0,13 · reproducción 13,6 ± 0,0062 · copias 1,81 ± 0,27 · sin efecto 0,671 ± 0,19 · organismos 2050 ± 0,014
+    linajes pegados que han salido: 4 de 4; semilla 1, año 4,83 (suman varias copias); semilla 2, año 2,81 (suman varias copias); semilla 3, año 4,1 (suman varias copias); semilla 4, año 6,74 (suman varias copias)
+    criterio del 25-12 (hueco > 2 errores típicos y no menor que la mitad del de la segunda): NO (-2,8 errores típicos; razón 0,45)
+    criterio reforzado (además, hueco de más de 0,5, salidas <= 0 y los que siguen dentro suben menos de 0,5): NO (salidas 4; los que siguen dentro suben — ± — de la segunda a la última)
+    ¿sigue cambiando el hueco? NO (última cuarta parte menos la tercera: -0,0322 ± 0,16)
+  ¿La suma abre la salida? Criterio del 25-12 (fotosíntesis): SÍ (2,89 ± 0,096). Reforzado (también la suma de los dos niveles): SÍ (2,93 ± 0,087). ¿Del todo? SÍ (hueco con la suma -0,12 ± 0,044)
 == largo: 10 semillas, 100 años, techo del pegado (y nivel de partida) 7,5
   hueco con «mejor» por cuartas partes: 2,2 ± 0,061 | 3,67 ± 0,11 | 4,16 ± 0,086 | 4,29 ± 0,066
     por semilla, última cuarta parte: 4,18  4,16  4,45  4,45  4,78  4,13  4,15  4,17  4,2  4,2

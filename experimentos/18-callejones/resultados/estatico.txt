@@ -1,0 +1,51 @@
+Niveles que caben a la vez con los dos genes pegados, sin simular (fotosíntesis / reproducción, de 14 cada una)
+
+== 10 letras de la fotosíntesis a la reproducción
+  tabla 0: techo con la reproducción en 12 o más 7,50 · parejas que nada mejora: 7,50/14  7,53/8  7,56/7,50  7,63/7  7,69/4  7,75/3,75  7,88/2,25
+  tabla 1: techo con la reproducción en 12 o más 8,25 · parejas que nada mejora: 8,25/14  8,31/8  8,38/7,50  8,50/7  8,63/4  8,75/3,75  9/2,25
+  tabla 2: techo con la reproducción en 12 o más 7,44 · parejas que nada mejora: 7,44/14  7,63/7,50
+  tabla 5: techo con la reproducción en 12 o más 8,03 · parejas que nada mejora: 8,03/14  8,13/7,50  8,19/7  8,38/3,75
+
+== 12 letras de la fotosíntesis a la reproducción
+  tabla 0: techo con la reproducción en 12 o más 9,25 · parejas que nada mejora: 9,25/14
+  tabla 1: techo con la reproducción en 12 o más 9,06 · parejas que nada mejora: 9,06/14
+  tabla 2: techo con la reproducción en 12 o más 9,50 · parejas que nada mejora: 9,50/14  9,75/7
+  tabla 5: techo con la reproducción en 12 o más 9 · parejas que nada mejora: 9/14  9,06/7
+
+== 14 letras de la fotosíntesis a la reproducción
+  tabla 0: techo con la reproducción en 12 o más 12 · parejas que nada mejora: 12/14
+  tabla 1: techo con la reproducción en 12 o más 11,25 · parejas que nada mejora: 11,25/14
+  tabla 2: techo con la reproducción en 12 o más 11 · parejas que nada mejora: 11/14
+  tabla 5: techo con la reproducción en 12 o más 11,50 · parejas que nada mejora: 11,50/14
+
+== A 10 letras: cambios de una sola letra compartida que suben la fotosíntesis desde la partida, y cómo queda la reproducción
+  tabla 0, desde 7,50/14: 7,53/8  7,56/7,50  7,63/7  9/0  8/0  7,75/0
+  tabla 1, desde 8,25/14: 8,31/8  8,38/7,50  8,50/7  9,50/0  9/0
+  tabla 2, desde 7,44/14: 7,63/7,50  8,88/0  8,38/0  7,88/0
+  tabla 5, desde 8,03/14: 8,13/7,50  8,19/7  9,06/0  8,56/0  8,31/0
+
+== Una copia nueva en otro sitio, con la regla «mejor»: no estorba, pero no sirve hasta que pasa del techo
+   (probabilidad de que 17 letras cualesquiera, con las frecuencias con que muta el cromosoma, lo cumplan; por millón)
+  tabla 0: tener el código 240 · pasar del techo (7,50) 0,038
+  tabla 1: tener el código 2160 · pasar del techo (8,25) 0,132
+  tabla 2: tener el código 3240 · pasar del techo (7,44) 2,622
+  tabla 5: tener el código 1440 · pasar del techo (8,03) 1,428
+
+== Dónde caen las cuatro tablas entre 100 barajadas (1001 a 1100), a 10 letras
+  techo: mínimo 7 · cuartiles 7,19 / 7,56 / 8,25 · máximo 10
+    tabla 0: 7,50, por encima de 42 de 100
+    tabla 1: 8,25, por encima de 75 de 100
+    tabla 2: 7,44, por encima de 40 de 100
+    tabla 5: 8,03, por encima de 67 de 100
+  el código sale por azar, por millón: mínimo 160 · cuartiles 2880 / 5400 / 9600 · máximo 19200
+    tabla 0: 240, por encima de 2 de 100
+    tabla 1: 2160, por encima de 20 de 100
+    tabla 2: 3240, por encima de 30 de 100
+    tabla 5: 1440, por encima de 13 de 100
+  una copia nueva pasa del techo, por millón: mínimo 0,005 · cuartiles 0,291 / 1,184 / 2,913 · máximo 30,662
+    tabla 0: 0,038, por encima de 6 de 100
+    tabla 1: 0,132, por encima de 14 de 100
+    tabla 2: 2,622, por encima de 71 de 100
+    tabla 5: 1,428, por encima de 54 de 100
+  no dan para vivir en la partida (nivel de 7,07 o menos): 18 de 100
+  techo de 11 o más (el solape casi no estorbaría a un linaje libre, que en 40 años llega a 11): 0 de 100
