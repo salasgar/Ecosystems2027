@@ -1,6 +1,7 @@
 #!/bin/bash
 # Tanda de la réplica (REPLICA.md). Para sola hacia los 98 minutos y no empieza nada más; repetir la orden sigue donde se
 # quedó, hasta tener 25 mundos topados o las 80 semillas. Mientras falte algo, el informe solo dice qué falta.
+# Al acabar la última tanda, los mundos se han comprimido en resultados/mundos.tar.gz.
 # Uso, desde la raíz del repositorio: bash experimentos/08-cromosoma-circular/replica-puerta-trasera/lanza.sh [hilos]
 set -eu
 export PATH=/opt/homebrew/bin:$PATH
