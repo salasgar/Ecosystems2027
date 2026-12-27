@@ -7,8 +7,8 @@ cd "$(dirname "$0")/../.." || exit 1
 export PATH=/opt/homebrew/bin:$PATH
 E=experimentos/comprobaciones-16-19; export R="${SALIDA:-$E/resultados}" T="${TRABAJO:-/tmp/eco-cola/compB-trabajo}"; H=${2:-6}
 FIN=$(( $(date +%s) + (${1:-120} - 4) * 60 ))
-LUNES=$(date -j -f '%Y-%m-%d %H:%M:%S' '2026-12-28 13:30:00' +%s) # el Mac está despierto hasta las 14:00
-[ $FIN -gt "$LUNES" ] && FIN=$LUNES
+TARDE=$(date -j -f '%Y-%m-%d %H:%M:%S' '2026-12-30 13:30:00' +%s) # la cola estuvo retenida el 27-12; hora límite ampliada por la coordinadora
+[ $FIN -gt "$TARDE" ] && FIN=$TARDE
 export FIN NODO="${NODO:-node}"
 mkdir -p "$R/longitud" "$R/mundos" "$R/armas" "$T"
 rm -rf "$T"/t[0-9]*-s*/ "$T/analizando" # restos de una tanda cortada
