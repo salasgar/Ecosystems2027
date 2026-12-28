@@ -563,6 +563,23 @@ casillas, salvo donde se dice otra forma, 30 años y un solo tamaño de mutació
   Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo, pero después de ver el 0,111 y una prueba corta con el mismo resultado. Cómo ayudan los bordes es una
   hipótesis: los intentos de poner una hija suelta más allá de un polo se pierden, y a las unidas les pasa menos. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.
 
+## Experimento 26: ¿evoluciona el trueque?
+
+Ficha: [26-trueque/EXPERIMENTO.md](26-trueque/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Para criar hacen falta dos minerales, y cada uno abunda en una mitad del tablero. Un gen dice con qué probabilidad se ofrece un cambio a un vecino y se acepta el que ofrecen. El que ofrece no puede criar en ese ciclo. Todo vale para 64 × 32 casillas, luz uniforme, 12 años,
+un solo gen que decide a la vez ofrecer y aceptar, y tratos de uno por uno. El contraste va de 0 (los dos minerales por igual en todas partes) a 1 (solo uno en cada mitad). Que sin contraste no haya trueque, y que con el tablero lleno los tratos se queden en la frontera, sale de las propias reglas.
+No quedó contestado si en el mismo sitio y momento deja más descendientes el más dispuesto, ni si con huecos se corre más para buscar minerales (el gen testigo de la velocidad no servía de vara).
+
+- **26.1. Con el tablero lleno y mucho contraste (0,8), la disposición al trueque sube desde cero junto a la frontera, aunque ofrecer cueste el turno de criar.** 0,633 [0,613; 0,653], frente a 0,475 de un gen que no hace nada y 0,330 si los tratos cuestan y no mueven nada (12 semillas en
+  cada caso). En el interior no compensa, y queda por debajo de su testigo.
+- **26.2. El trueque compensa a partir de un contraste de 0,75, más o menos,** entre las dos mitades. Con 0,8 la disposición supera a su testigo y con 0,7 o menos queda por debajo (12 semillas en cada uno de los seis contrastes). El 0,75 está interpolado. Que haya un umbral sale de las reglas; dónde está, no lo habíamos calculado bien.
+- **26.3. Donde el trueque aparece, también se mantiene, y donde no aparece, tampoco se mantiene.** Empezando con todos dispuestos se acaba igual que empezando en cero: con contraste 0,8, 0,655 y 0,633; con 0,6, 0,308 y 0,307 (12 semillas en cada caso). En estos dos contrastes, arrancar no es el
+  problema. Con 0,8, lo que se mantiene supera a su testigo en 0,127, algo menos de los 0,15 pedidos.
+- **26.4. Con huecos sube en todo el tablero, incluso con la mitad de contraste:** 0,792 con 0,8 y 0,717 con 0,4 (12 semillas en cada caso). Ahí ofrecer casi no cuesta (un 0,3 %), así que dice poco más que «algo útil y casi gratis se extiende».
+- **26.5. No aparece quien transporte.** Con el tablero lleno no hay cadenas que lleven los minerales tierra adentro. Con huecos, cada uno va a buscar lo que le falta: por la frontera pasa a pie 46 veces más mineral que por trueque, y si los tratos no mueven nada se corre
+  algo más, no menos (12 semillas en cada caso).
+- **26.6. El trueque beneficia sobre todo a quien toca la frontera.** Los de las dos primeras columnas crían un 8 % más que los de dentro. Con el tablero lleno, el conjunto no cría más (mirado después). Con huecos caben un 4 % más de organismos (12 semillas en cada caso).
+
 ## Experimento 27: competencia por la luz
 
 Ficha: [27-competencia-por-la-luz/EXPERIMENTO.md](27-competencia-por-la-luz/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
