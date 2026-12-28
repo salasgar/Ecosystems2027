@@ -1,8 +1,8 @@
 // Los veredictos del experimento 31 con datos inventados: salen cuando toca y no por falta de datos.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SERIES } from '../herramientas/tamano-series.mjs';
-import { optimo } from '../herramientas/tamano-prediccion.mjs';
+import { SERIES, BASE } from '../herramientas/tamano-series.mjs';
+import { conMutacion, mayorFertil, optimo } from '../herramientas/tamano-prediccion.mjs';
 import { veredictos, cuantilT, cuantilF, intervalo } from '../herramientas/tamano-analisis.mjs';
 
 let u = 1;
@@ -73,4 +73,15 @@ test('análisis del tamaño: con intervalos anchos, los veredictos de la cuenta 
     if (r.c.aciertan === 0 && r.c.fallan < 3) assert.equal(r.c.veredicto, 'no concluyente');
     assert.notEqual(r.c.rivales[1], 'NO'); // 1,43 frente a 5,33: por ancho que sea, no llega
   }
+});
+
+test('la cuenta del tamaño con la pared del almacén (posterior a los datos): solo cambia unico-b2.5', () => {
+  const de = (nombre) => ({ ...BASE, ...SERIES.find((s) => s.nombre === nombre).cambios });
+  assert.ok(Math.abs(mayorFertil(de('unico-b2.5')) - 12 ** 0.4) < 1e-6);
+  const conPared = SERIES.filter((s) => { const p = { ...BASE, ...s.cambios }; return p.expMantenimiento > p.expCaptacion && mayorFertil(p) < (p.ganancia / 2 / p.mantenimiento) ** (1 / (p.expMantenimiento - p.expCaptacion)); });
+  assert.deepEqual(conPared.map((s) => s.nombre), ['unico-b2.5']);
+  const fin = (nombre, s, pared) => Math.exp(conMutacion(de(nombre), s, 60000, 4, pared).at(-1)[1]);
+  assert.equal(fin('base', 0.3, true), fin('base', 0.3, false));
+  assert.ok(Math.abs(fin('unico-b2.5', 0.3, true) - 2.1) < 0.03);
+  assert.ok(fin('unico-b2.5', 3.6, true) > 3.5); // desde grandes no cría nadie
 });

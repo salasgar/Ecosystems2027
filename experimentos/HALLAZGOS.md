@@ -567,3 +567,17 @@ El orden lo decide un sorteo al nacer en 27.1 y 27.2, y la altura en los demás.
 - **27.5. En plena carrera, el más alto cría menos al año que el último:** 10 crías frente a 26 en zonas de tres o más, y 7 frente a 21 en las de dos. En las de tres o más muere mucho menos que el último (8 muertes por organismo y año frente a 120), pero no menos que el segundo (6,5). En las de dos, que son tres de cada cuatro zonas
   compartidas, las muertes no se distinguen (6,0 y 6,4; diferencia −0,37 [−0,89; 0,14]). 12 semillas; las muertes en zonas de dos y la comparación con el segundo, miradas después.
 - **27.6 (exploratorio). Si todos capturan poco y siempre lo mismo (0,125), la carrera acaba con la población:** quedan tres organismos o menos en 12 mundos de 12, y 6 se extinguen. Por qué ahí es peor que cuando la captura evoluciona no está medido.
+
+## Experimento 31: tamaño, superficie y volumen
+
+Ficha: [31-tamano-superficie-volumen/EXPERIMENTO.md](31-tamano-superficie-volumen/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cada organismo hereda su tamaño, *s*. La luz que capta va como *s*², lo que gasta en vivir y lo que da a la cría, como *s*³, y cada cría tiene además un coste fijo. Esos exponentes están puestos en las reglas. Todo vale para 64 × 32 casillas, luz uniforme, sin
+movimiento, con cuerpos que no crecen y 6 años.
+
+- **31.1. La población se queda en un tamaño intermedio, el mismo empiece pequeña o grande.** 0,990 [0,989; 0,991] desde 0,3 y 0,989 [0,988; 0,990] desde 1,8 (12 semillas cada uno). Si todo crece como el cubo, no hay óptimo: llega a 34 y a 46, y a los 6 años sigue subiendo (12 y 12).
+- **31.2. Gana el que antes junta la energía de una cría, no el que más energía deja sobrante.** Las dos cuentas se hicieron antes de simular. En las dos series en que se separan dicen 1 y 1,43 la primera, y 1,33 y 5,33 la segunda; sale 0,99 (24 semillas) y 1,45 (16).
+- **31.3. La cuenta a mano vale en parte: acierta en seis series de siete, a menos de un 6 %.** En la séptima falla: predice 2,56 y sale 2,14 desde pequeños y 3,59 desde grandes (8 y 8). La cuenta no tenía en cuenta el almacén, y ahí por encima de 2,70 no cabe la energía de una cría (causa mirada
+  después; con un almacén mayor sale 2,39 desde los dos lados, 8 y 8).
+- **31.4 (exploratorio). Si se cazan y gana el mayor, el tamaño sube:** 1,115 con 0,004 ataques por organismo y ciclo y 1,326 con 0,016, frente a 0,989 sin ataques. Si gana siempre quien ataca, no sube: 0,975 (16 semillas en cada caso).
+- **31.5 (exploratorio). Con muchos ataques, la carrera hunde a la población.** Con 0,064, el tamaño sube hasta el límite en que la luz solo da para mantenerse, 2, y quedan 10 organismos o menos en 16 mundos de 16; uno se extingue. Con los mismos ataques, si el tamaño no cuenta en la pelea, viven unos 320 (16
+  semillas; control hecho después de ver los datos). Tiene relación con la carrera de tamaño del 6.10.

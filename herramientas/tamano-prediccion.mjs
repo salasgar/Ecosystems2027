@@ -30,6 +30,23 @@ export function cuenta(p) {
   return { L, M, a, b, c, Cf, V, R, P, K, T: (s) => (P(s) > 0 ? K(s) / P(s) : Infinity) };
 }
 
+/**
+ * El mayor tamaño que puede criar (posterior a los datos). En cada ciclo entra la luz, hasta
+ * llenar el almacén, y luego se paga el gasto: para criar tienen que quedar K(s), o sea
+ * M·s^b ≤ (almacén − 1)·K(s). Lo que haya por encima de un tamaño estéril no se mira.
+ */
+export function mayorFertil(p) {
+  const { K, M, b } = cuenta(p);
+  const cabe = (s) => M * s ** b <= (p.almacenTamano - 1) * K(s);
+  let a = MIN;
+  if (!cabe(Math.exp(a))) return 0;
+  while (a < MAX && cabe(Math.exp(a + 0.01))) a += 0.01;
+  if (a >= MAX) return Infinity;
+  let c = a + 0.01;
+  for (let k = 0; k < 60; k++) { const m = (a + c) / 2; if (cabe(Math.exp(m))) a = m; else c = m; }
+  return Math.exp(a);
+}
+
 const MIN = Math.log(0.001);
 const MAX = Math.log(1000);
 /** Máximo de `f` en [0,001, 1000], en escala logarítmica. Devuelve NaN si está en un borde (no hay óptimo interior). */
@@ -83,8 +100,12 @@ function conPrimeraCria(p) {
  * x = ln s, dn/dt = mutación de (β·n) − d·n, con β = 1/(T + 1/h), h = 1 − Σn y
  * d = 8μ·Σn más, con caza, f·(los que le ganan). Cada presa da la mitad de media
  * reserva. Devuelve la media de x en el tiempo.
+ *
+ * `pared` (posterior a los datos): no crían los que, con el almacén lleno, se quedan sin lo
+ * que cuesta una cría al pagar el gasto del ciclo (ver `mayorFertil`). Sin él, la cuenta de
+ * antes de simular, que no lo tenía en cuenta.
  */
-export function conMutacion(p, inicio, ciclos, paso = 4) {
+export function conMutacion(p, inicio, ciclos, paso = 4, pared = false) {
   const q = cuenta(p);
   const dx = 0.02;
   const x0 = Math.log(0.02);
@@ -98,6 +119,8 @@ export function conMutacion(p, inicio, ciclos, paso = 4) {
   const radio = Math.ceil((4 * p.sigmaTamano) / dx);
   const nucleo = Array.from({ length: 2 * radio + 1 }, (_, k) => Math.exp(-0.5 * (((k - radio) * dx) / p.sigmaTamano) ** 2));
   const total = nucleo.reduce((u, v) => u + v, 0);
+  const tope = pared ? mayorFertil(p) : Infinity;
+  const esteril = Array.from(s, (v) => v > tope);
   let d = new Float64Array(n);
   for (let k = 0; k < n; k++) if (Math.abs(x[k] - Math.log(inicio)) < 0.05) d[k] = 1;
   const suma0 = d.reduce((u, v) => u + v, 0);
@@ -122,6 +145,7 @@ export function conMutacion(p, inicio, ciclos, paso = 4) {
       const neto = P[k] + (f > 0 ? f * p.aprovechamientoPresa * gana : 0);
       muerte[k] = 8 * p.mortalidad * ocup + f * lePueden;
       if (!(neto > 0) || d[k] === 0) { if (!(neto > 0)) muerte[k] += 0.05; continue; }
+      if (esteril[k]) continue;
       const b = (d[k] / (K[k] / neto + 1 / Math.max(1e-6, 1 - ocup))) / total;
       for (let j = -radio; j <= radio; j++) { const l = k + j; if (l >= 0 && l < n) nacen[l] += b * nucleo[j + radio]; }
     }

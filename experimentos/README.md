@@ -42,6 +42,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 | **11. Complejidad a partir de reglas simples** | 20 | [El Juego de la Vida con depredadores](20-automatas-presa-depredador/EXPERIMENTO.md) (también de la 5; no usa el motor: se ve en [automatas.html](../automatas.html)) | Con cuatro reglas y sin azar, ¿salen solos el ciclo de presa y depredador, el caos y, del caos, estructuras? | — |
 | **12. Callejones evolutivos sin salida** | 18 | [Callejones en el cromosoma](18-callejones/EXPERIMENTO.md) | Si un gen se ha desarrollado pegado a otro, ¿se queda corto para siempre? ¿Le abre la salida que las copias se sumen? | sin etiqueta; está en `main` |
 |  | 8, réplica de una parte del artículo | [La puerta trasera](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) | ¿Se escapa de un callejón pasando por cazadora en mundos nuevos? ¿Es lo habitual? ¿Hace falta? | sin etiqueta; está en `main` |
+| **Fuera de las numeradas: tamaño del cuerpo** | 31 | [Tamaño, superficie y volumen](31-tamano-superficie-volumen/EXPERIMENTO.md) | Si lo que se capta crece con la superficie y lo que se gasta con el volumen, ¿en qué tamaño se queda la población? ¿Es el que sale de una cuenta a mano? | — |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).
