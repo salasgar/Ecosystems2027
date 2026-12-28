@@ -105,6 +105,62 @@ for (const [s, v] of series) {
   di(`${s}: junto al polo ${intervalo(polo)}; en el centro ${intervalo(centro)}; diferencia ${intervalo(polo.map((x, k) => x - centro[k]))}`);
 }
 
+// --- 4. Cuentas que pidió la revisión de las conclusiones (2026-12-28).
+const welch = (x, y, n = 3) => { // con los grados de libertad hacia abajo
+  const p = varianza(x) / x.length, q = varianza(y) / y.length;
+  const gl = Math.floor((p + q) ** 2 / (p ** 2 / (x.length - 1) + q ** 2 / (y.length - 1)));
+  const m = media(x) - media(y), e = T95[Math.min(gl, T95.length) - 1] * Math.sqrt(p + q);
+  return `${cifras(m, n)} [${cifras(m - e, n)}; ${cifras(m + e, n)}]`;
+};
+const finales = (s, f) => series.get(s).map((j) => media(ventana(j, 20, 30).map(f)));
+const apego = (s) => finales(s, (x) => x.apego);
+di();
+di('## 4. Cuentas pedidas por la revisión de las conclusiones (años 21 a 30, si no se dice otra cosa)');
+di('Apego por encima del de lejos-ancla:');
+for (const s of ['lejos-def0.03', 'lejos-def0.1', 'lejos-def0.3', 'lejos-defensa']) di(`- ${s}: ${welch(apego(s), apego('lejos-ancla'))}`);
+{
+  const [a, b] = ['lejos-ancla', 'lejos-def0.03'].map((s) => media(excesos.get(s)));
+  di(`Exceso 0, interpolando entre q = 0 y q = 0,03: q = ${cifras((0.03 * -a) / (b - a), 2)}`);
+}
+di(`Testigo de lejos-ancla menos el de lejos-defensa: ${welch(finales('lejos-ancla', (x) => x.testigoApego), finales('lejos-defensa', (x) => x.testigoApego))}`);
+di(`Exceso con ataques menos sin ataques, sin defensa en ninguno: radio 3 ${welch(excesos.get('lejos-ancla'), excesos.get('lejos-sin-ataque'))}; radio 1 ${welch(excesos.get('cerca-ancla'), excesos.get('cerca-sin-ataque'))}`);
+{
+  const e = excesos.get('lejos-def0.1');
+  di(`Para que la media de lejos-def0.1 bajara de 0,15 con 8 semillas, las dos nuevas tendrían que dar de media ${cifras((8 * 0.15 - e.reduce((x, y) => x + y, 0)) / 2)} o menos (la menor de las seis: ${cifras(Math.min(...e))})`);
+}
+di();
+di('Ataques por organismo y año (un ataque es probar con un vecino), genes y la colonia mayor');
+di('serie · ataques · ganarían a la presa sola · de esos, los paran los unidos · comidos · gen de ataque · gen de defensa · mayor en los años 21 a 30 · mayor en los 30 años');
+for (const [s, v] of series) {
+  const porAnio = (k) => media(v.map((j) => media(ventana(j, 20, 30).map((x) => (x[k] / x.N) * (j.parametros.diasPorAnio / 36)))));
+  const mayor = (a) => Math.max(...v.flatMap((j) => ventana(j, a, 30).map((x) => x.mayor)));
+  const parados = porAnio('defendidos'), comidos = porAnio('muertesDepredacion');
+  di(`${s} · ${cifras(porAnio('encuentros'), 4)} · ${cifras(parados + comidos, 4)} · ${cifras(parados)}${parados ? ` (${cifras((100 * parados) / (parados + comidos))} %)` : ''} · ${cifras(comidos)} · ${cifras(media(finales(s, (x) => x.ataque)))} · ${cifras(media(finales(s, (x) => x.defensa)))} · ${mayor(20)} · ${mayor(0)}`);
+}
+di();
+di('Descendientes vivos de más del que nace unido, sin contarlo a él (como la ventaja de la ficha, dentro de cada décima del apego de la madre)');
+for (const [s, v] of series) {
+  const [a30, a90] = [2, 3].map((h) => v.map((j) => {
+    const c = j.cohortes.filter((x) => x.dia / j.parametros.diasPorAnio > 20);
+    let suma = 0, peso = 0;
+    for (let d = 0; d < 10; d++) {
+      const [suelto, unido] = [0, 1].map((u) => [0, 1 + 3 * h, 2 + 3 * h].map((k) => c.reduce((t, x) => t + x.celdas[d][u][k], 0)));
+      if (!suelto[0] || !unido[0]) continue;
+      const g = (suelto[0] * unido[0]) / (suelto[0] + unido[0]);
+      peso += g;
+      suma += g * ((unido[2] - unido[1]) / unido[0] - (suelto[2] - suelto[1]) / suelto[0]);
+    }
+    return suma / peso;
+  }));
+  di(`${s}: a los 30 días ${intervalo(a30)}; a los 90, ${intervalo(a90)}`);
+}
+di();
+di('Exceso en los años 4 a 8 (para comparar con las pruebas cortas del revisor en otros tableros)');
+for (const s of ['r8-ancla', 'lejos-def0.1']) {
+  const v = series.get(s);
+  di(`${s}: exceso ${intervalo(v.map((j) => media(ventana(j, 3, 8).map((x) => x.apego - x.testigoApego))))}; apego ${intervalo(v.map((j) => media(ventana(j, 3, 8).map((x) => x.apego))))}`);
+}
+
 const texto = lineas.join('\n') + '\n';
 process.stdout.write(texto);
 mkdirSync(R, { recursive: true });

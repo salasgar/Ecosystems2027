@@ -13,7 +13,7 @@ import { cargarSimulacion } from '../js/motor/serializar.js';
 
 const [crudos = '/tmp/eco-cola/exp25-crudos', salida = '/tmp/eco-cola/exp25-medidas'] = process.argv.slice(2);
 mkdirSync(salida, { recursive: true });
-const MUESTRA = ['dia', 'N', 'nacimientos', 'muertesDepredacion', 'apego', 'testigoApego', 'ataque', 'fotosintesis', 'defensa', 'vel', 'testigoVel', 'clases', 'mayor', 'tamanoVisto', 'unidos', 'sueltos'];
+const MUESTRA = ['dia', 'N', 'nacimientos', 'muertesDepredacion', 'encuentros', 'defendidos', 'apego', 'testigoApego', 'ataque', 'fotosintesis', 'defensa', 'vel', 'testigoVel', 'clases', 'mayor', 'tamanoVisto', 'unidos', 'sueltos'];
 let cuantos = 0;
 for (const a of readdirSync(crudos).filter((x) => x.endsWith('.json')).sort()) {
   const j = JSON.parse(readFileSync(join(crudos, a), 'utf8'));

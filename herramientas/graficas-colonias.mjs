@@ -92,7 +92,7 @@ const X = [-0.2, 0.7, [-0.2, 0, 0.2, 0.4, 0.6]];
 const ROTULO_X = 'apego menos el gen que no hace nada (años 21 a 30)';
 
 // 2. Hasta dónde aguanta la ventaja.
-puntos('umbral', 'Exceso de apego según cuántas veces defiende cada unido. Sin defensa es negativo; con el 3 % de las veces, cerca de cero; con el 10 % ya sube, y con más, más', {
+puntos('umbral', 'Exceso de apego según cuántas veces defiende cada unido. Cuanto más defienden, más sube, sin un salto: sin defensa es negativo; con el 3 % de las veces, cerca de cero, y con el 10 %, 0,17', {
   filas: [fila('lejos-ancla', 'nunca', 'b'), fila('lejos-def0.03', 'el 3 % de las veces', 'a'), fila('lejos-def0.1', 'el 10 %', 'a'), fila('lejos-def0.3', 'el 30 %', 'a'), fila('lejos-defensa', 'siempre', 'a')],
   x: X, rotuloX: ROTULO_X, izquierda: 170, derecha: 70,
 });
