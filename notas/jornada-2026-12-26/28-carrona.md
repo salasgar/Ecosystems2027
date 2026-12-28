@@ -1,8 +1,6 @@
 # Experimento 28: carroña. ¿Abre un oficio nuevo?
 
-**Estado (26-12, 21:35):** diseño, motor, tests y herramientas comiteados en la rama `experimento-28` (último commit, `8e1db8f`), ya corregidos tras una revisión independiente. Son 17 series de 10
-años, unas dos horas, en dos tandas de la cola: `exp28-principal` (tope de 120 minutos) y `exp28-principal-2` (75), que sigue donde se quede la primera. No han empezado. Todavía no hay resultados, solo pilotos.
-A partir del lunes 28 a las 13:30 no empieza ninguna serie.
+**Estado (28-12, 17:29):** tanda hecha (17 series, 186 simulaciones, 69 minutos) y analizada. Otro agente ha revisado las conclusiones dos veces y sus cambios están hechos. **Fusionado en `main` y subido (`67be694`).** Sin revisar por ti.
 
 ## Qué se ha hecho
 
@@ -10,23 +8,28 @@ A partir del lunes 28 a las 13:30 no empieza ninguna serie.
   junto a la fotosíntesis, el ataque y la defensa. Nadie es carroñero de antemano: es tu idea de que la proporción entre cazar y comer carroña sea un gen.
 - **La ficha**, con preguntas, criterios con sus cifras y predicciones, está en `experimentos/28-carrona/EXPERIMENTO.md`, comiteada antes de la tanda y después de los pilotos.
 - **De quién es la carroña.** El motor apunta si lo que come cada uno es de presas suyas, de presas de otros o de muertos por su cuenta. Son solo anotaciones: no cambian nada.
-- **Comprobado:** pasan los 501 tests, 13 de ellos nuevos. Con la regla apagada, los archivos de parámetros de los experimentos anteriores y el mundo de este dan lo mismo que
-  `origin/main`, número a número (tres semillas, tablero de 32 × 16, medio año). Con ella encendida, dos pilotos repetidos con las anotaciones dan lo mismo que sin ellas. El análisis lo he
-  probado con pilotos repetidos para completar series.
-- **Sin comprobar:** el guion de la tanda solo lo he ensayado en seco. No he abierto la app. No está aún en el selector ni tiene descripción.
+- **Comprobado:** pasan los 914 tests. Con la regla apagada, las 23 fichas de `main` dan lo mismo que `main`, número a número (dos semillas, tablero de 32 × 16, 100 días). Con ella encendida, un mundo del año 10 de cada una de las 17 series, seguido 40 días, da lo mismo que con
+  el código de la tanda, y diez simulaciones se repiten desde cero en sus primeros años (siete, antes de juntar el experimento 26, y tres, después; las diez, antes de juntar el 29). El análisis lo he repetido con un programa aparte y coincide.
+- **En la app:** está en el selector, con su descripción y dos colores nuevos del mapa (la cifra carroñera de cada uno y la carroña de cada casilla). Al pulsar un organismo se ve de qué ha vivido. La he abierto y se ve bien.
 
 ## Conclusiones
 
-Ninguna todavía. En los pilotos, de 2 a 5 años y con **una a tres semillas** por caso:
+Lo medido, con 12 mundos en cada caso si no se dice otra cosa:
 
-- **Lo normal es que la carroña la coma todo el mundo un poco.** Solo salen dos grupos separados si especializarse compensa mucho y la carroña dura días. Entonces un 10 % de la población vive
-  sobre todo de ella, y aparece también en un mundo que ya había evolucionado sin carroña.
-- **Ese carroñero también caza.** Es el 10 % de la población y hace el 40 % de las capturas. Pero de su energía, dos tercios es carroña que no mató él, y solo un 10 % la de sus propias presas. Eso sí: casi la mitad de lo que come
-  lo mataron otros carroñeros como él.
-- **Depende del cuerpo de 30 unidades que he añadido.** Sin él no salen dos grupos.
-- **Sin ataques** sale un solo grupo que come de todo, pero parece que es porque hay más carroña: con la misma, y en un solo piloto, salen dos grupos: plantas, y plantas que además comen carroña. Ninguno vive de ella.
+- **Si especializarse compensa poco o nada y hay bastante carroña, la mayoría come un poco:** el 89 % con exponente 1 y el 67 % con 2. Hay un solo grupo en los 12 mundos. Con 2,5 no se sabe: dos grupos en 7 de 12.
+- **Si compensa mucho (exponente 3) y la carroña dura días, sale un grupo aparte en los 12 mundos.** Es el 8,8 % de la población y saca el 66 % de su energía de muertos que no ha matado él.
+- **Pero sigue siendo cazador.** Hace el 38 % de las capturas, y solo el 42 % de su energía sale de muertos que no mató nadie de su grupo. De los del grupo, el 96 % saca de la carroña más de la mitad de su energía, y uno de cada cinco, casi toda.
+- **Hace falta mucha carroña.** Si se pierde el doble de deprisa, si queda la mitad o si no hay cuerpo de 30, el grupo no se mantiene en ningún mundo.
+- **Aparece también si la carroña llega tarde** (12 de 12), y si se quita desaparece antes de 20 días.
+- **Dos preguntas sin decidir:** si hace falta que alguien ataque (dos grupos en 7 de 12, pero serían 0 o 12 según lo hondo que se pida el hueco entre los dos), y si les cambia la vida a los demás: sin carroña se los comen un 8,7 % menos, y el límite fijado era el 10 %.
 
-**Ojo con el alcance:** esa ventaja por especializarse está puesta en las reglas. Por eso la tanda la gradúa, e incluye la regla sin ella.
+**Predicciones falladas:** que con el 0,2 % por ciclo el grupo se quedaría en la mitad (se pierde), que con la mitad de carroña quedaría un 2 % (no queda nadie), que con exponente 2 no se sabría si todos comen un poco (se sabe: sí) y que a los demás se
+los comerían un 10-15 % menos (8,7 %). La de que con 2,5 habría dos grupos no se ha confirmado.
+
+**Hipótesis, mirada después de los datos:** con luz uniforme y con ataques, el grupo deja unas 79 unidades de carroña por casilla sin comer, y en las series así en las que no aparece (con exponente 3) habría 84 o menos aunque no la comiera nadie. Puede ser el mínimo con el que
+se mantiene en esas condiciones, pero no en general: con estaciones se mantiene en los 6 mundos con 36.
+
+**Ojo con el alcance:** que especializarse compense está puesto en las reglas, y el cuerpo de 30 y lo que dura la carroña, también. Que con exponente 3 saliera un especialista era lo esperable; lo que no estaba puesto es a partir de qué valores, y que siga cazando tanto (aunque las reglas lo favorecen: solo la carroña lleva exponente).
 
 ## Decisiones que he tomado yo y que puedes cambiar
 
@@ -53,6 +56,11 @@ Lo que he dejado como estaba, y por qué:
 - **Que hagan falta 10 mundos de 12 para decir que sí.** Es exigente, y puede salir «no concluyente» con un efecto real. Prefiero eso a un sí por azar; se dan también los mundos que tuvieron los dos grupos y los perdieron.
 - **La comprobación con `nada`**, aunque no sea un control de azar. Ahora la ficha lo dice.
 
+## Revisión de las conclusiones (28-12)
+
+Está en `revisiones/conclusiones-28.md`: ningún fallo grave, seis medianos y diez menores, todos de texto y todos corregidos. Los más importantes: no se puede decir que «lo normal» sea que todos coman un poco (depende de la serie); la respuesta a si hace falta
+quien ataque depende por completo del umbral; y las 79 unidades de la hipótesis no valen con estaciones.
+
 ## Cambio del 27, antes de la tanda
 
 Al leer mejor los antecedentes (`bibliografia-pendientes.md`, apartado 7):
@@ -68,11 +76,9 @@ Al leer mejor los antecedentes (`bibliografia-pendientes.md`, apartado 7):
 
 - Que el alcance o la movilidad evolucionen: en la naturaleza, los que viven solo de carroña son los que recorren mucho terreno gastando poco, como los buitres.
 - Que comer carroña pueda contagiar algo (enlaza con el experimento 24).
-- Un mapa de la carroña en la app.
+- Descomposiciones entre el 0,1 y el 0,2 % por ciclo, y exponentes entre 2 y 3, para saber dónde están los umbrales.
 
 ## Pendiente
 
-- Analizar las dos tandas cuando acaben.
 - Leer a Yoshida (2026); haría falta una biblioteca.
-- Al fusionar, y no antes: `luzDe` pasa a `luzGanada`, y los clones copian `carronero` (`ensayo-fusion.md`).
-- Después: selector, descripción en la app, README, HALLAZGOS, traspaso y fusión. Habrá conflictos con los experimentos 23 a 27, porque todos tocan `ciclo.js`, `mundo.js`, `parametros.js` y `serializar.js`.
+- Más mundos de las dos series sin decidir (`s2.5` y `s3-sin-ataque-igual`), si interesan.

@@ -266,7 +266,9 @@ baje de 10, para que ninguna se extinga antes de que el ecosistema eche a andar.
 - El arranque de cada nivel cuenta desde que se siembra o, si se añade en marcha
   (`introducir`), desde ese momento. En las parejas desde el instante 0 es el mismo para
   herbívoros y carnívoros.
-- Los repuestos van a casillas libres de la capa animal elegidas al azar, con la energía de un
+- **Desde el 2026-12-29, también las plantas** (Juan Luis: «hay que añadir organismos de cualquier especie que
+  no llegue a un mínimo de individuos, da igual si son plantas o animales»). Antes solo se reponían animales.
+- Los repuestos van a casillas libres de su capa (la de plantas o la de animales) elegidas al azar, con la energía de un
   sembrado (su umbral, recortado a su capacidad), y actúan ya en ese ciclo. Se cuentan en
   `cont.repuestos`.
 - `herramientas/cadena.mjs` no da por extinguida una especie mientras dure el arranque de su

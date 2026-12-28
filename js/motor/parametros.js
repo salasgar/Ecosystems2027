@@ -495,7 +495,7 @@ export const DEFINICIONES = [
   { clave: 'fidelidadInicialMax', grupo: 'siembra', nombre: 'Fidelidad al rumbo: máximo', defecto: 1, min: 0, max: 1, cambio: 'reiniciar' },
   // Fase de arranque con reposición (experimento 6). Con 0 no hay arranque.
   { clave: 'poblacionArranque', grupo: 'siembra', nombre: 'Arranque: población que se mantiene', defecto: 0, min: 0, max: 1000000, entero: true, cambio: 'reiniciar',
-    ayuda: 'Con 0 no hay fase de arranque. Con otro valor, al empezar se completa la población hasta ese número con organismos al azar (como los de la siembra) y, al principio de cada día, se vuelve a completar si ha bajado de él. El arranque acaba cuando la población se mantiene sola.' },
+    ayuda: 'Con 0 no hay fase de arranque. Con otro valor, al empezar se completa la población hasta ese número con organismos al azar (como los de la siembra) y, al principio de cada día, se vuelve a completar si ha bajado de él. El arranque acaba cuando la población se mantiene sola. Con plantas, herbívoros y carnívoros solo añade plantas: para reponer cada especie está «Arranque: días con reposición».' },
   { clave: 'diasEstablesArranque', grupo: 'siembra', nombre: 'Arranque: días seguidos sin reponer para darlo por acabado', defecto: 30, min: 1, max: 100000, entero: true, cambio: 'nada',
     ayuda: 'El arranque termina cuando pasan estos días seguidos sin que haya hecho falta añadir a nadie. Después ya no se crean organismos nuevos.' },
   { clave: 'clonesArranque', grupo: 'siembra', nombre: 'Arranque: clonar a los vivos', defecto: 'si', cambio: 'nada',
@@ -551,9 +551,9 @@ export const DEFINICIONES = [
   { clave: 'fuerzaInicialMin', grupo: 'cadena', nombre: 'Carnívoros: fuerza, mínimo', defecto: 0, min: 0, max: 1000, cambio: 'reiniciar' },
   { clave: 'fuerzaInicialMax', grupo: 'cadena', nombre: 'Carnívoros: fuerza, máximo', defecto: 3, min: 0, max: 1000, cambio: 'reiniciar' },
   { clave: 'diasArranque', grupo: 'cadena', nombre: 'Arranque: días con reposición', defecto: 0, min: 0, max: 100000, entero: true, cambio: 'reiniciar',
-    ayuda: 'Durante estos días, al empezar cada día, cada especie de animal (nivel y modalidad de movimiento) que tenga menos individuos que el mínimo de abajo se repone hasta ese mínimo, con genes nuevos de los rangos iniciales. Cuenta desde la siembra (desde que se introducen, para los añadidos en marcha). Con 0, no se repone nunca.' },
-  { clave: 'minimoArranque', grupo: 'cadena', nombre: 'Arranque: mínimo de cada especie de animal', defecto: 10, min: 0, max: 100000, entero: true, cambio: 'nada',
-    ayuda: 'Hasta cuántos individuos se repone, durante el arranque, una especie de animal que se haya quedado por debajo.' },
+    ayuda: 'Durante estos días, al empezar cada día, cada especie (las plantas, y cada nivel y modalidad de movimiento de los animales) que tenga menos individuos que el mínimo de abajo se repone hasta ese mínimo, con genes nuevos de los rangos iniciales. Solo se reponen las que se han sembrado. Cuenta desde la siembra (desde que se introducen, para los animales añadidos en marcha). Con 0, no se repone nunca.' },
+  { clave: 'minimoArranque', grupo: 'cadena', nombre: 'Arranque: mínimo de cada especie', defecto: 10, min: 0, max: 100000, entero: true, cambio: 'nada',
+    ayuda: 'Hasta cuántos individuos se repone, durante el arranque, una especie que se haya quedado por debajo, sea de plantas o de animales.' },
 
   // --- Armas y talones de Aquiles (experimento 16). Con 0 armas, nada de este grupo interviene.
   { clave: 'armas', grupo: 'armas', nombre: 'Tipos de arma', defecto: 0, min: 0, max: 8, entero: true, cambio: 'reiniciar',

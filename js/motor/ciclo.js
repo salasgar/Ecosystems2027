@@ -300,7 +300,7 @@ export function avanzar(mundo, nCiclos) {
       }
       // Reposición del arranque (cadena trófica): los repuestos entran al final de
       // la lista, como las crías, y actúan ya en este ciclo.
-      if (cadena && (t < mundo.finArranque[HERBIVORO] || t < mundo.finArranque[CARNIVORO])) {
+      if (cadena && mundo.finArranque.some((fin) => t < fin)) {
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
         mundo.t = t;
         mundo.N = N;

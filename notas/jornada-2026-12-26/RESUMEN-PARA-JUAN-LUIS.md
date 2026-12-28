@@ -1,23 +1,23 @@
-# Resumen de la jornada autónoma (estado a las 14:20 del lunes 28-12-2026)
+# Resumen de la jornada autónoma (estado a las 17:30 del lunes 28-12-2026)
 
 Lo escribe la sesión coordinadora. Es lo primero que conviene leer; el detalle de cada cosa está en el archivo
 que se cita. Se irá poniendo al día (la hora de arriba dice hasta cuándo vale).
 
 ## En una pantalla
 
-- **Once trabajos nuevos están en `main` y subidos:** los experimentos 22, 18, 20, 23, 21, el 24 (parásitos,
+- **Dieciséis trabajos nuevos están en `main` y subidos:** los experimentos 22, 18, 20, 23, 21, el 24 (parásitos,
   desde las 23:25 del 27-12), la réplica de la puerta trasera (0:52 del 28-12), las comprobaciones 16-19 (4:29)
-  el 25 (colonias, 6:42), el 27 (competencia por la luz, 13:51) y el 30 (sucesión, 14:19).
+  el 25 (colonias, 6:42), el 27 (competencia por la luz, 13:51), el 30 (sucesión, 14:19), el 31 (tamaño, 15:03), las comprobaciones del 8 (15:21), el 26 (trueque, 16:56), el 29 (recursos que se agotan, 17:15) y el 28 (carroña, 17:29).
 - **Lo más importante para el artículo:** la convivencia del mundo de las 03:32 **no se repite** (0 de 12 mundos;
   como mucho, uno de cada cuatro), y de la puerta trasera solo se confirma que existe y que cambia algo. Detalle abajo. Cada uno pasó análisis, revisión
-  independiente en dos pasadas y tests. Con el arreglo de `servir.py` que pediste, `main` quedó en `292466a`, con 687 de 687 tests. A las 13:44 otra sesión tuya (`exp19-optimo`) subió además «Experimento 19, óptimo por gasto» (hallazgos 19.6-19.8): `origin/main` quedó en `29bec10` (687 de 687). Con el 24 quedó en `505e031` (716 de 716) y con la réplica en `922bfc8` (733 de 733). Con las comprobaciones 16-19 quedó en `f022c98` (739 de 739) y con el 25 en `96087be` (767 de 767). A las 7:47 del 28-12 otra sesión tuya subió la tercera versión del artículo de los callejones (`ca1a64a`), y con el añadido de las comprobaciones 16-19 (persecución con γ = 1,5) `origin/main` quedó en `975882b`; con la ampliación de los bordes del 25 quedó en `18d2b4e` (767 de 767) con el 27 quedó en `3d7b8d5` (785 de 785) y con el 30 está ahora en `6264232`, con 812 de 812 tests (pasados por mí sobre el commit subido).
+  independiente en dos pasadas y tests. Con el arreglo de `servir.py` que pediste, `main` quedó en `292466a`, con 687 de 687 tests. A las 13:44 otra sesión tuya (`exp19-optimo`) subió además «Experimento 19, óptimo por gasto» (hallazgos 19.6-19.8): `origin/main` quedó en `29bec10` (687 de 687). Con el 24 quedó en `505e031` (716 de 716) y con la réplica en `922bfc8` (733 de 733). Con las comprobaciones 16-19 quedó en `f022c98` (739 de 739) y con el 25 en `96087be` (767 de 767). A las 7:47 del 28-12 otra sesión tuya subió la tercera versión del artículo de los callejones (`ca1a64a`), y con el añadido de las comprobaciones 16-19 (persecución con γ = 1,5) `origin/main` quedó en `975882b`; con la ampliación de los bordes del 25 quedó en `18d2b4e` (767 de 767) con el 27 quedó en `3d7b8d5` (785 de 785) con el 30 quedó en `6264232` (812 de 812). Después entró un commit que no es de la jornada, `e0626a3` («Notas de trabajo y parámetros exportados del 24 al 28 de diciembre»: mete en git estas notas, sin tocar código), con el 31 quedó en `696786a` (837 de 837) y con las comprobaciones del 8 está ahora en `4623f12`, con 847 de 847 tests (pasados por mí sobre el commit subido).
 - **Comprobado después, con todo junto:** la app funciona en Chrome sin ventana con los 15 experimentos, y con lo
   nuevo apagado `main` da lo mismo, número a número, que antes de la jornada (`verificacion-main.md`).
-- **Los revisores rebajaron o precisaron conclusiones en los once.** Ningún resultado es un «sí» rotundo; abajo va cómo quedó
+- **Los revisores rebajaron o precisaron conclusiones en los trece.** Ningún resultado es un «sí» rotundo; abajo va cómo quedó
   cada uno. Todos los hallazgos nuevos llevan la marca «sin revisar por Juan Luis».
 - **La cola estuvo retenida de las 09:44 a las 19:35 del 27-12** por tu sesión de la bolsa. Ya está suelta: a las
   19:37 empezó el 24 (parásitos), que acabó a las 22:43; la segunda tanda de la réplica del artículo corrió de las 22:45 a las 0:24; `compB-2` y `compB-3` corrieron de las 0:26 a las 4:04; el 25 (colonias) corrió de las 4:06 a las 5:52 y ya está fusionado. **La señal del artículo salió a las 5:53**
-  (adelanté su aviso a las 4:31: estaba el último de la cola). `compC-1` corrió de las 5:55 a las 7:36 y `comp16-19-resto` de las 7:38 a las 7:53 (ya añadida y fusionada). `exp25-bordes`, la otra tanda corta, corrió de las 7:55 a las 8:03 (ya añadida y fusionada). **Esta sesión estuvo parada de las 9:50 a las 13:20 del 28-12** (límite de tokens); la cola siguió sola: `compA-1` 8:05-9:57 (84 simulaciones; el resto pasa a `compA-2`), 27 (luz) 9:59-10:39, 28 (carroña) 10:41-11:50, 29 (recursos) 11:52-12:29, 26 (trueque) 12:31-13:25 y 30 (sucesión) 13:27-13:50, todas con código 0. El 27 y el 30 ya están fusionados; el 26, el 28 y el 29 esperan su segunda tanda. El 31 (tamaño) corrió de las 13:52 a las 14:09 (320 simulaciones, 1 extinguida) y se está analizando. Desde las 14:11 corre `compC-2`, con 13 turnos detrás.
+  (adelanté su aviso a las 4:31: estaba el último de la cola). `compC-1` corrió de las 5:55 a las 7:36 y `comp16-19-resto` de las 7:38 a las 7:53 (ya añadida y fusionada). `exp25-bordes`, la otra tanda corta, corrió de las 7:55 a las 8:03 (ya añadida y fusionada). **Esta sesión estuvo parada de las 9:50 a las 13:20 del 28-12** (límite de tokens); la cola siguió sola: `compA-1` 8:05-9:57 (84 simulaciones; el resto pasa a `compA-2`), 27 (luz) 9:59-10:39, 28 (carroña) 10:41-11:50, 29 (recursos) 11:52-12:29, 26 (trueque) 12:31-13:25 y 30 (sucesión) 13:27-13:50, todas con código 0. El 27, el 30 y el 31 ya están fusionados; el 26, el 28 y el 29 esperan su segunda tanda. El 31 (tamaño) corrió de las 13:52 a las 14:09 y `compC-2` de las 14:11 a las 14:30: las comprobaciones del 8 pasaron dos revisiones y están fusionadas. Desde las 14:32 corre `compA-2`; detrás van las segundas del 26, 28 y 29, la ampliación del 18, `compC-3` (tanda nueva para el 8.26, encolada a las 14:42 y adelantada a las 14:44) y las ocho de tus otras sesiones.
 - **Búsqueda bibliográfica que pediste:** `estado-del-arte-vida-artificial.md` (75 referencias comprobadas; Google
   Scholar rechazó las consultas automáticas). Te lo envié a las 15:15.
 - **Quedan por correr** seis experimentos (26 a 31) y las tres comprobaciones.
@@ -214,6 +214,148 @@ uniforme, un solo gen que evoluciona y un solo ritmo de la roca.
   reproducción de resultados conocidos de ecología.
 - **Sin comprobar:** si la regla apagada hace más lento el motor; la app en el navegador con los textos finales.
 
+### 31. Tamaño, superficie y volumen (`696786a`; toca el motor; notas en `31-tamano.md`, revisión en `revisiones/conclusiones-31.md`)
+
+Tanda de 320 simulaciones, completa (1 extinguida). Revisor: 0 GRAVES + 4 MEDIOS + 8 MENORES en la primera pasada;
+en la segunda, 1 MEDIO + 6 MENORES, todo texto, aplicados. Vale para 64 × 32 casillas, luz uniforme, sin movimiento,
+cuerpos que no crecen y 6 años.
+
+- **Lo principal que hay que saber: 31.1, 31.2 y los aciertos de 31.3 se deducen de las reglas** (la luz va como
+  el cuadrado del tamaño y el gasto como el cubo, puesto a mano), y la cuenta estaba hecha antes de simular. La
+  simulación los comprueba, no los descubre.
+- **31.1. La población se queda en un tamaño intermedio, empiece pequeña o grande:** 0,990 desde 0,3 y 0,989 desde
+  1,8 (12 semillas cada uno). Si todo crece como el cubo, no hay óptimo (34 y 46 de media, y sigue subiendo).
+- **31.2. Gana el que antes junta la energía de una cría,** no el que más energía deja sobrante.
+- **31.3. La cuenta a mano vale en parte:** acierta en seis series de siete; falla en una porque no contaba con el
+  almacén (causa mirada después, y medida con 8 + 8 simulaciones cortas). El autor había predicho «vale».
+- **31.4 (exploratorio). Si se cazan y gana el mayor, el tamaño sube** (1,115 y 1,326 frente a 0,989).
+- **31.5 (descripción posterior). Con muchos ataques la población se hunde** (10 organismos o menos). Por el criterio
+  previo la serie queda «no concluyente»: un mundo se extingue. Es lo único que se salía de la cuenta.
+- **Falladas:** además de «vale», cuánto sube el tamaño si todo crece como el cubo (decía 15,4; salen 47 y 68) y otra.
+- **Sin comprobar por un tercero:** la app en el navegador (el autor dice que la abrió y que carga y simula).
+  Falta la gradación de la caza entre 0,016 y 0,064 ataques.
+
+### Comprobaciones del 8 (`4623f12`; `experimentos/comprobaciones-8/RESULTADOS.md`; notas en `comprobaciones-8.md`, revisión en `revisiones/conclusiones-compC.md`)
+
+112 simulaciones con las tablas de código 1 y 2 (códigos 9 y 13,5 veces más corrientes que en la de la nota), 8
+semillas nuevas por condición. Revisor: 0 GRAVES + 3 MEDIOS + 7 MENORES en la primera pasada; en la segunda, 1 MEDIO
++ 2 MENORES, aplicados. **No reescribe hallazgos publicados:** `RESULTADOS.md` trae la lista de cambios propuestos y
+de todos los sitios donde aparece cada frase (también en la app). No toca `js/`; añade una opción a
+`herramientas/cromosoma-capacidades.mjs` (`--detalle si`) que, sin usarla, da la misma salida que antes (comprobado
+por el revisor). Dice que no afecta al artículo de los callejones.
+
+- **OJO, arreglo del análisis después de ver los datos:** el plan mandaba excluir de las medias las simulaciones
+  extinguidas y el programa no lo hacía. Hay una sola; cambia un veredicto (la defensa del 8.11). El revisor
+  comprobó que la exclusión estaba en el plan desde el 26-12.
+- **8.21, «con 34 letras nadie sale de la zona sin tóxicos»: no vale como regla general.** Con la tabla de la nota,
+  0 de 6; con la 1, 6 de 8; con la 2, 5 de 8. Formalmente «no concluyente» (el criterio pedía 6 con las dos).
+- **8.21, más nichos con más letras: confirmado** (+1,60 y +1,95 de 34 a 150 letras). No se sabe si es por el sitio.
+- **8.19, conviven los dos especialistas: es lo normal con estas tablas** (14 y 15 de 16).
+- **8.20, especialización con el tablero desigual: confirmado;** el control solo mide el ruido.
+- **8.23, «el cuarto con los dos tóxicos solo con 300 letras»: hay que cambiarlo** (se puebla en 8 de 16 con 150).
+- **8.11: depende de la tabla,** y lo de la tabla 2 sale de 7 simulaciones y de excluir la extinguida.
+- **8.12, no se mantienen cazadores: no concluyente** (1 de 48). **8.13, más tipos con el cromosoma largo: confirmado.**
+- **Hipótesis del autor, rebajada por el revisor:** que a los cromosomas cortos les faltara encontrar el código. Su
+  predicción principal («falta sitio») falló, y hay dos datos en contra de la hipótesis; no están separados el
+  sitio y las ocasiones de encontrar un código.
+- **Queda `compC-3`** (en la cola): 40 simulaciones para cerrar el 8.26 (depredación con uno y cuatro tipos de
+  ataque); al correr se añade aparte. Choca en textos con `correcciones-auditoria`, que sigue sin fusionar.
+
+### 26. ¿Evoluciona el trueque? (`269deda`; toca el motor; notas en `26-trueque.md`, revisión en `revisiones/conclusiones-26.md`)
+
+19 series, 198 simulaciones, 12 semillas por serie; tablero de 64 × 32, 12 años. Para criar hacen falta dos
+minerales, cada uno abundante en una mitad del tablero; un gen decide con qué probabilidad se ofrece y se acepta un
+cambio de uno por uno, y el que ofrece no cría en ese ciclo. Revisor: 1 GRAVE + 4 MEDIOS + 8 MENORES en la primera
+pasada, todos de texto y aplicados; en la segunda, 5 MENORES (4 aplicados). Criterios sin cambiar desde antes de la
+tanda; cifras rehechas por el revisor; apagado, igual que `main` en 44 de 44 comparaciones; 865 tests de 865
+(pasados también por mí sobre el commit subido). **La ventaja de cambiar y el acto de cambiar están puestos en las
+reglas:** lo medido es que esa ventaja basta para que la disposición suba desde cero, no que el comercio aparezca
+de la nada.
+
+- **26.1. Con el tablero lleno y contraste 0,8, la disposición al trueque sube desde cero junto a la frontera,**
+  aunque ofrecer cueste el turno de criar: 0,633 [0,613; 0,653] frente a 0,475 de un gen testigo. En el interior no.
+- **26.2. Empieza a compensar con un contraste entre 0,7 y 0,8.** Entre los dos no se simuló nada (el 0,75 que daba
+  el autor era una interpolación).
+- **26.3. Con 0,8 aparece y se mantiene; con 0,6, ni una cosa ni la otra.** Cerca del umbral no se ha probado.
+- **26.4. Con huecos sube en todo el tablero,** pero ahí ofrecer casi no cuesta: dice poco más que «algo útil y
+  casi gratis se extiende».
+- **26.5. No aparecen cadenas de trueque que lleven los minerales tierra adentro.** Con huecos se llevan a pie (46
+  veces más que en tratos entre zonas con contraste 0,8; 10 veces con 0,4), pero el 89 % de los tratos se hace
+  dentro de una misma zona y el trueque aporta hasta el 42 % del mineral escaso de las crías. **No se ha medido si
+  alguien se especializa en transportar** (era la frase que el revisor marcó como GRAVE).
+- **26.6. El trueque beneficia a la columna que toca la frontera (+18,3 puntos de crías) y perjudica a la
+  siguiente (−7,8);** el conjunto no cría más. Lo de las columnas por separado se miró después de ver los datos.
+- **Sin contestar:** si en el mismo sitio y momento deja más descendientes el más dispuesto, y si con huecos se
+  corre más para buscar minerales.
+- **Para ti:** el revisor pedía comitear la nota `26-trueque.md` (la de `main` es anterior a la tanda); no se hizo,
+  como con las demás notas, que siguen modificadas sin comitear en tu árbol principal. Los datos en bruto están en
+  `crudos.tar.gz`, dentro del worktree y fuera de git.
+
+### 29. Recursos que se agotan (`31f1a3e`; toca el motor; notas en `29-recursos.md`, revisión en `revisiones/conclusiones-29.md`)
+
+21 series, 168 simulaciones, 8 semillas por serie; 64 × 32 casillas (unos 1000 organismos), sin luz, sin ataques y
+sin movimiento. En cada casilla hay tres recursos que se gastan al comer y se reponen despacio; cada organismo
+hereda un reparto de aptitudes entre los tres; todos empiezan de generalistas iguales. Revisor: 1 GRAVE + 3 MEDIOS +
+8 MENORES en la primera pasada, de texto y aplicados; en la segunda, 2 MENORES, aplicados. Criterios sin cambiar
+desde antes de la tanda; cifras y veredictos de las 21 series rehechos por el revisor; apagado, igual que `main`;
+890 tests de 890 (pasados también por mí sobre el commit subido). **Los tres recursos y el coste de ser generalista
+están puestos en las reglas:** no pueden salir más de tres oficios que vivan de un solo recurso. Hay un antecedente
+publicado en organismos digitales sin espacio (Østman, Lin y Adami, 2014).
+
+- **29.1. La población se parte sola en tres oficios que conviven** (8 de 8), con el 31-35 % cada uno. Si un grupo se
+  deja en el 8 %, en un cuarto de año está en el 33 %; recuperación 0,97 [0,95; 0,98].
+- **29.2. El equilibrio viene de que cada recurso se agote por su lado.** Si lo comido se descuenta de los tres por
+  igual también salen especialistas, pero el que se enrarece no vuelve. **Eso sale casi de la propia regla** (de los
+  tres recursos hay siempre lo mismo). El −0,26 es del grupo que peor vuelve; la media es −0,08 [−0,20; 0,04]:
+  ser raro ni ayuda ni perjudica.
+- **29.3. Con ese coste hacen falta también que la comida escasee, que ser generalista cueste y comer lejos**
+  (0 de 8 al quitar cualquiera). Los dos primeros salen casi de las reglas; el de comer lejos, no.
+- **29.4. Cuanto más cerca se come, más tiene que costar ser generalista:** a 3 casillas los oficios empiezan entre
+  s = 1,1 y 1,25; a 2, entre 1,2 y 1,5. **A 1 casilla, con la medida fijada antes de simular, no hay oficios ni con
+  2,25, pero eso depende del corte** (era el GRAVE del revisor): con un hueco entre grupos de 0,075 en vez de 0,1
+  hay dos grupos o más en las 16 semillas miradas, y donde hay tres cada uno vive de DOS recursos. Posterior a los
+  datos; no se ha probado si esos grupos vuelven al enrarecerlos.
+- **29.5 (posterior a los datos). Con los tres oficios ya formados, en la serie principal ningún linaje cambia de
+  oficio** (0 de 95 395); en otras dos series sí (0,26 % y 0,40 % al año), y empezando todos en el mismo oficio
+  acaban en los tres en 8 de 8.
+- **Predicciones falladas:** dos (la serie de descuento por igual y la de 1 casilla), escritas como falladas.
+- **Para ti:** los mundos finales `.eco` solo están en `/tmp/eco-cola/exp29-crudos` (se pierden al reiniciar); en
+  git está lo necesario para todas las cifras salvo el seguimiento de dos años, que se rehace repitiendo dos series.
+
+### 28. Carroña (`67be694`; toca el motor; notas en `28-carrona.md`, revisión en `revisiones/conclusiones-28.md`)
+
+17 series, 186 simulaciones, 12 mundos por serie salvo donde se dice; 64 × 32 casillas, 10 años. Quien muere deja
+energía en su casilla, que se va perdiendo; comerla es una cifra más del reparto de 100 unidades, y un exponente s
+dice cuánto compensa especializarse. Revisor: 0 GRAVES + 6 MEDIOS + 10 MENORES en la primera pasada, de texto y
+aplicados; en la segunda, 4 MENORES, aplicados. Criterios sin cambiar desde antes de la tanda; cifras rehechas por
+el revisor desde los 186 archivos. **Que especializarse compense, el cuerpo de 30 unidades que deja cada muerto y
+lo que dura la carroña están puestos en las reglas;** el grupo se delimita por el gen y después se mide de qué
+vive. **No se puede dar por nuevo:** falta leer un trabajo parecido (Yoshida, 2026).
+
+- **Fusiones:** el código de la tanda hubo que adaptarlo tres veces (a `4623f12`, al 26 y al 29). Cada vez se
+  comprobó que la tanda se repite número a número, también en mundos ya maduros (un mundo del año 10 de cada una
+  de las 17 series). La última fusión la comprobé yo antes de subir: 914 tests de 914 y, con la carroña apagada,
+  las 25 fichas de `main` iguales con un guion mío. Los `.eco` de la tanda no se abren con el código nuevo.
+- **28.1. Si especializarse compensa poco o nada y hay bastante carroña, la mayoría come un poco** (un solo grupo
+  en 12 de 12 con s = 1 y con s = 2).
+- **28.2. Con s = 3 y carroña que dura sale un grupo aparte que vive de ella, pero sigue cazando** (12 de 12): es
+  el 8,8 % de la población, saca de muertos que no mató él el 66 % de su energía y hace el 38 % de las capturas.
+  Solo el 42 % de su energía sale de muertos que no mató nadie de su grupo. Con s = 3 era lo esperable. Con
+  s = 2,5, no concluyente (7 de 12).
+- **28.3. Es frágil:** con el doble de pérdida, la mitad de carroña o sin el cuerpo de 30, 0 de 12.
+- **28.4. Aparece también si la carroña llega tarde** (12 de 12 con s = 3) **y se va antes de 20 días si se quita**
+  (esto último sale de las reglas).
+- **28.5 y 28.6, sin decidir:** si cambia la vida de los demás (se los comen un 8,7 % menos [6,0; 11,4], con el
+  10 % fijado dentro del intervalo) y si hace falta quien ataque (7 de 12, y la cuenta va de 0 a 12 de 12 según el
+  umbral).
+- **28.7 (exploratorio, 6 mundos).** Con noche y estaciones el grupo pesa el triple en la población (28 %), pero en
+  número es solo 1,8 veces mayor.
+- **Predicciones falladas:** cuatro, escritas como falladas. La hipótesis posterior de un mínimo de carroña por
+  casilla tiene datos de la propia tanda en contra, y la ficha los da.
+- **Para ti:** el índice de git del worktree `experimento-28` se desajusta solo (hay un `index 2` de iCloud en
+  `.git/worktrees/experimento-28/`); si `git status` da cambios raros ahí, `git read-tree HEAD` lo rehace sin tocar
+  archivos. No se perdió nada.
+
 ## Otras cosas hechas
 
 - **`servir.py`:** la app no arrancaba en local en 22 de 37 cargas. Arreglado y fusionado por orden tuya
@@ -231,8 +373,8 @@ uniforme, un solo gen que evoluciona y un solo ritmo de la roca.
 
 ## Lo que queda por correr (cola en marcha desde las 19:37 del 27-12)
 
-Orden: `compC-2` (corriendo desde las 14:11), `compA-2`, segundas del 26, 28 y
-29, ampliación del 18, y después las tandas de tus otras sesiones (biodiversidad, el 19 con la regla nueva,
+Orden: `compA-2` (corriendo desde las 14:32), segundas del 26, 28 y
+29, ampliación del 18, `compC-3` (8.26), y después las tandas de tus otras sesiones (biodiversidad, el 19 con la regla nueva,
 nutrientes, cortos, el 32 y los dos avisos).
 
 - La señal del artículo ya salió (5:53 del 28-12).

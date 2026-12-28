@@ -29,6 +29,8 @@ exp28-principal-2
 exp29-principal-2
 exp18-ampliacion
 compC-3
+compA-3
+exp18-ampliacion-2
 exp8bio-tanda2
 exp8bio-tanda3
 exp19-por-ciclo

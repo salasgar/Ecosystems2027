@@ -16,8 +16,8 @@
 // extinciones se dan en días desde el principio.
 //
 // Con diasArranque > 0 (reposición en el arranque), las especies de un nivel no
-// cuentan como extinguidas hasta que acaba su arranque: los herbívoros, desde la
-// siembra; los carnívoros, desde que se siembran o se introducen. Durante el
+// cuentan como extinguidas hasta que acaba su arranque: las plantas y los herbívoros, desde
+// la siembra; los carnívoros, desde que se siembran o se introducen. Durante el
 // arranque la simulación no se para aunque se queden sin animales.
 //
 // Por la salida de errores va el seguimiento año a año; por la estándar, el
