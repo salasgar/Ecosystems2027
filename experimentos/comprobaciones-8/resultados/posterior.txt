@@ -117,3 +117,13 @@ reproducción con 34 letras, tabla 2 menos tabla 0: 1,56 [−2,75 a 5,88] (n = 6
 suma con 34 letras, tabla 1 menos tabla 0: 5,3 [−0,1 a 10,7] (n = 6)
 suma con 34 letras, tabla 2 menos tabla 0: 7,9 [2,5 a 13,3] (n = 6)
 suma, 150 menos 34 letras, tabla 0: 17,2 [11,3 a 23,1] (n = 6)
+
+== 11. Con 34 letras, ¿aparece el código de alguna resistencia? Parte del tiempo en que lo lleva el 5 % de la población o más, y el máximo
+(en las muestras guardadas desde el fin del arranque: 1 de cada 20 en la tabla 0 y 1 de cada 10 en las otras; la ficha, con todas, lo ve en las 6 de la tabla 0)
+tabla 0: del 0 % al 44 % del tiempo; llega al 5 % en 5 de 6 · por semilla (tiempo / máximo): 44 % / 26 % · 14 % / 51 % · 0 % / 5 % · 1 % / 7 % · 22 % / 18 % · 20 % / 13 %
+tabla 1: del 33 % al 100 % del tiempo; llega al 5 % en 8 de 8 · por semilla (tiempo / máximo): 71 % / 90 % · 56 % / 68 % · 56 % / 68 % · 100 % / 93 % · 94 % / 64 % · 100 % / 96 % · 95 % / 65 % · 33 % / 57 %
+tabla 2: del 12 % al 100 % del tiempo; llega al 5 % en 8 de 8 · por semilla (tiempo / máximo): 56 % / 26 % · 88 % / 98 % · 91 % / 84 % · 100 % / 99 % · 100 % / 94 % · 73 % / 100 % · 12 % / 11 % · 94 % / 93 %
+
+== 12. Con 150 letras, simulaciones en que se puebla cada zona con un tóxico y el cuarto con los dos (8.23)
+tabla 1: tóxico 1, 8 de 8; tóxico 2, 8 de 8; los dos, 3 de 8
+tabla 2: tóxico 1, 8 de 8; tóxico 2, 8 de 8; los dos, 5 de 8

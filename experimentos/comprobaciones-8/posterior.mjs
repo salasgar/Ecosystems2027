@@ -143,3 +143,16 @@ di('\n== 10. Quién lleva las dos resistencias a la vez (aunque sea con poco niv
 for (const l of [34, 75, 150]) di(`${l} letras: ${[0, 1, 2].map((t) => `tabla ${t}, ${c2(100 * media(S[`${t}-${l}`].map(({ m }) => m.generalistas)), 1)} %`).join('; ')}`);
 for (const t of [1, 2]) di(`suma con 34 letras, tabla ${t} menos tabla 0: ${ic(diferencia(cap(t, 34).map((x) => x.m.suma), cap(0, 34).map((x) => x.m.suma)), 1)}`);
 di(`suma, 150 menos 34 letras, tabla 0: ${ic(diferencia(cap(0, 150).map((x) => x.m.suma), cap(0, 34).map((x) => x.m.suma)), 1)}`);
+
+di('\n== 11. Con 34 letras, ¿aparece el código de alguna resistencia? Parte del tiempo en que lo lleva el 5 % de la población o más, y el máximo');
+di('(en las muestras guardadas desde el fin del arranque: 1 de cada 20 en la tabla 0 y 1 de cada 10 en las otras; la ficha, con todas, lo ve en las 6 de la tabla 0)');
+for (const t of [0, 1, 2]) {
+  const x = S[`${t}-34`].map(({ semilla, filas }) => {
+    const k = filas.filter((f) => !f.arranque && f.anio <= 100).map((f) => Math.max(f.con_toxico1, f.con_toxico2));
+    return { semilla, tiempo: k.filter((y) => y >= 0.05).length / k.length, max: Math.max(...k) };
+  });
+  di(`tabla ${t}: del ${pct(Math.min(...x.map((y) => y.tiempo)))} al ${pct(Math.max(...x.map((y) => y.tiempo)))} del tiempo; llega al 5 % en ${x.filter((y) => y.max >= 0.05).length} de ${x.length} · por semilla (tiempo / máximo): ${x.map((y) => `${pct(y.tiempo)} / ${pct(y.max)}`).join(' · ')}`);
+}
+
+di('\n== 12. Con 150 letras, simulaciones en que se puebla cada zona con un tóxico y el cuarto con los dos (8.23)');
+for (const t of [1, 2]) di(`tabla ${t}: tóxico 1, ${S[`${t}-150`].filter(({ m }) => m.NE > MITAD).length} de 8; tóxico 2, ${S[`${t}-150`].filter(({ m }) => m.SO > MITAD).length} de 8; los dos, ${S[`${t}-150`].filter(({ m }) => m.SE > MITAD).length} de 8`);
