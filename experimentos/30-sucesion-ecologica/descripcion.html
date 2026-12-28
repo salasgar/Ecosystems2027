@@ -1,0 +1,44 @@
+<!-- Descripción del experimento 30 (sucesión en tierra nueva), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-sucesion.mjs. Mapas: herramientas/capturas.mjs
+     (parametros.json, semilla 1, fechas 0.15,0.4,1.2, color pide). -->
+<h3>30 · Sucesión ecológica en tierra nueva</h3>
+<p class="pregunta">Una isla volcánica la colonizan primero los líquenes y al final los árboles. Si el suelo lo van haciendo los propios muertos, ¿salen solas esas etapas? ¿Y son los primeros los que abren la puerta a los siguientes?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Una cuarta parte del tablero es tierra vieja, con suelo. El resto es roca pelada.</strong> La roca suelta un poco en cada ciclo, y lo que coge un organismo se queda, en su mayor parte, en el suelo de su casilla cuando muere.</li>
+    <li><strong>Hay un solo gen: cuánto suelo pide cada uno.</strong> Con más suelo se aprovecha más la luz, pero pedir cuesta energía aunque no se encuentre. Que en la roca pierda quien pide mucho lo hemos puesto nosotros en las reglas. No hay tipos de planta.</li>
+    <li><strong>Primero entran los que piden poco, y unas 22 vidas después son mayoría los que piden mucho.</strong> Pasa en los 12 mundos. El control que habíamos fijado antes de simular falló, así que el veredicto formal es «no concluyente»; con un tablero ya asentado al que le cae lava encima, el mismo criterio da que sí.</li>
+    <li><strong>Los primeros no siempre ayudan.</strong> Hacen suelo, pero también ocupan el sitio. A los que piden bastante (0,9 o más) les adelantan la llegada; a los que piden 0,5, no.</li>
+    <li><strong>Lo que ayuda es el suelo que dejan.</strong> Si los primeros ocupan el sitio y no dejan suelo, cierran el paso.</li>
+    <li><strong>Con poco suelo hecho, ser muchos decide.</strong> En el mismo sitio, 12 colonos sueltos que piden mucho se instalaron en 1 mundo de 12, y 1 440, en los 12.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>El mapa enseña lo que pide cada organismo: oscuro, poco; claro, mucho. La tierra vieja es la franja de la izquierda y, como el tablero da la vuelta, la roca se llena desde los dos lados. En medio año casi toda la roca está ocupada, y casi todo es oscuro; después se va aclarando. En «Color» está también el suelo de cada casilla. Al pulsar una casilla se ve lo que pide ese organismo y el suelo que tiene debajo.</p>
+<p>Prueba a poner a 0 la parte que queda al morir en la tierra nueva y reinicia: la roca se queda siempre con los que piden poco.</p>
+<figure>
+  <img src="imagenes/mapa-0_15.png" alt="Mapa a los 5 300 ciclos: la roca, en el centro, casi vacía; en sus bordes, organismos oscuros, que piden poco" width="480">
+  <img src="imagenes/mapa-0_4.png" alt="Mapa a los 14 200 ciclos: la roca, casi llena de organismos oscuros" width="480">
+  <img src="imagenes/mapa-1_2.png" alt="Mapa a los 42 700 ciclos: tablero lleno, y la antigua roca ya más clara, sobre todo por los lados" width="480">
+  <figcaption>El mismo mundo a los 5 300, 14 200 y 42 700 ciclos. Una vida dura unos mil.</figcaption>
+</figure>
+
+<h4>Qué se ha encontrado</h4>
+<p>432 simulaciones, 12 mundos en cada caso.</p>
+<figure>
+  <img src="imagenes/relevo.svg" alt="Quién ocupa una franja de la tierra nueva. Primero la llenan los que piden poco; hacia los 35 000 ciclos ya son mayoría los que piden mucho" width="680">
+  <figcaption>Media de los 12 mundos. No son dos grupos separados: lo que se pide sube poco a poco. De los que piden mucho en el momento del relevo, algo más de la mitad desciende de los primeros que llegaron a ese mismo sitio.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/puerta.svg" alt="Cuánto tardan los segundos en llegar. Con los primeros delante, unos 45 000 ciclos pidan lo que pidan; solos, de 43 000 a 87 000 según lo que pidan" width="680">
+  <figcaption>Aquí nadie muta: los primeros piden 0,1 y los segundos, lo que dice el eje. Cada punto es un mundo. Los segundos entran también solos, porque tienen al lado una tierra vieja que les manda crías.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/restos.svg" alt="Lo que piden al final según lo que dejan los muertos: de 0,11 si no dejan nada a 1,39 si dejan el 95 %, cerca de la cuenta hecha antes de simular" width="680">
+  <figcaption>Cuánto se pide al final lo decide cuánto dejan los muertos. La línea es la cuenta hecha antes de simular.</figcaption>
+</figure>
+<p>Una vez dentro, los que piden mucho siguen avanzando aunque se borre la tierra vieja. Si se borra cuando acaban de entrar, pierden terreno en 11 mundos de 12.</p>
+<p>Resultados sin revisar por Juan Luis. Buena parte ya se conocía en la ecología de verdad. La ficha tiene los criterios, fijados antes de la tanda, las predicciones que fallaron y lo que no se puede decir. Todo vale para un tablero de 96 × 40, con luz uniforme y los demás genes quietos.</p>

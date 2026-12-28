@@ -5,10 +5,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal, organismoEn } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { cuentaDelSuelo, cogerSuelo, primeraColumnaNueva } from '../js/motor/suelo.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
+import { MODOS_SUELO, campoDeSuelo } from '../js/trabajador/suelo.js';
+import { detalleSuelo, ESCALAS_SUELO } from '../js/ui/suelo.js';
+import { clavesVisibles, colorConSentido } from '../js/ui/visibles.js';
 import { instantanea, contCercana } from './ayudas.js';
 
 const FICHA = JSON.parse(readFileSync(new URL('../experimentos/30-sucesion-ecologica/parametros.json', import.meta.url), 'utf8')).parametros;
@@ -127,4 +130,29 @@ test('suelo: apagado, los demás parámetros del grupo no cambian nada', () => {
   const otro = crearMundo({ ...P, suelo: 'no', tierraNueva: 0, restosSuelo: 0.1, sigmaPedir: 3, sueloInicial: 7 }, 6);
   for (const m of [uno, otro]) { sembrar(m); avanzar(m, 1500); assert.equal(m.suelo, null); }
   assert.deepEqual(instantanea(uno), instantanea(otro));
+});
+
+test('suelo: el mapa, la ficha del organismo y el panel lo enseñan solo con la regla encendida', () => {
+  const m = crearMundo({ ...P, sueloInicial: 10, mortalidad: 0 }, 1);
+  colocar(m, 8, 3, { ...GENES, testigoPide: 0.25 }, 50);
+  const c = 8 * 24 + 3;
+  const mapa = (mundo, modo) => campoDeSuelo(mundo, modo, new Float32Array(24 * 16));
+  assert.deepEqual([mapa(m, 'pide')[c], mapa(m, 'testigoPide')[c], mapa(m, 'sueloCasilla')[c]], [0.5, 0.25, 10]);
+  assert.ok(Number.isNaN(mapa(m, 'pide')[0]));
+  assert.equal(mapa(m, 'sueloCasilla')[0], 10); // el suelo se ve también donde no hay nadie
+  assert.match(detalleSuelo(organismoEn(m, c)), /pide 0,5 de suelo por ciclo \(testigo 0,25\) · suelo de la casilla 10 · cogido en su vida 0$/);
+  assert.equal(detalleSuelo({ vel: 1 }), '');
+
+  const apagada = { ...P, suelo: 'no' };
+  assert.ok(MODOS_SUELO.every((modo) => mapa(crearMundo(apagada, 1), modo).every(Number.isNaN)));
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.deepEqual(Object.keys(ESCALAS_SUELO), MODOS_SUELO);
+  for (const modo of MODOS_SUELO) {
+    assert.ok(html.includes(`<option value="${modo}">`));
+    assert.deepEqual([colorConSentido(modo, P), colorConSentido(modo, apagada)], [true, false]);
+  }
+  const visibles = (p) => ['suelo', 'costePedir', 'restosTierraNueva'].map((k) => clavesVisibles(p).has(k));
+  assert.deepEqual(visibles(P), [true, true, true]);
+  assert.deepEqual(visibles({ ...P, tierraNueva: 0 }), [true, true, false]);
+  assert.deepEqual(visibles(apagada), [true, false, false]);
 });

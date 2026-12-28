@@ -6,7 +6,7 @@
 
 ## La pregunta
 
-Una isla volcánica nueva la colonizan primero los líquenes y al final los árboles ([la idea](../IDEAS.md#sucesión-ecológica-en-tierra-nueva)).
+Una isla volcánica nueva la colonizan primero los líquenes y al final los árboles ([la idea](../IDEAS.md#-sucesión-ecológica-en-tierra-nueva)).
 Con un suelo que al principio no da casi nada y que los propios organismos van haciendo al morir:
 
 - ¿La colonización pasa sola por etapas, en un orden que se repite: primero los que piden poco y después los que piden
@@ -365,6 +365,7 @@ bash experimentos/30-sucesion-ecologica/lanza.sh 6
 ```
 
 Se puede cortar y volver a lanzar. El informe solo: `node herramientas/sucesion-analisis.mjs /tmp/eco-cola/exp30-crudos experimentos/30-sucesion-ecologica/resultados experimentos/30-sucesion-ecologica/series.json`.
+En la app: «30 · Sucesión ecológica en tierra nueva». El mapa enseña lo que pide cada uno; en «Color» están también su testigo y el suelo de cada casilla.
 Las cuentas posteriores: `node herramientas/sucesion-posterior.mjs /tmp/eco-cola/exp30-crudos experimentos/30-sucesion-ecologica/resultados`. Las gráficas: `node herramientas/graficas-sucesion.mjs`.
 Una serie suelta: `node herramientas/sucesion.mjs --parametros experimentos/30-sucesion-ecologica/parametros.json --plan experimentos/30-sucesion-ecologica/series.json --solo base --salida CARPETA`.
 

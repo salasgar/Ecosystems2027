@@ -8,6 +8,7 @@ import { ESCALAS_RUTAS } from './rutas.js';
 import { ESCALAS_PARASITOS } from './parasitos.js';
 import { ESCALAS_UNIONES } from './uniones.js';
 import { ESCALAS_LUZ } from './luz.js';
+import { ESCALAS_SUELO } from './suelo.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
@@ -44,6 +45,7 @@ export const ESCALAS = {
   ...ESCALAS_PARASITOS,
   ...ESCALAS_UNIONES,
   ...ESCALAS_LUZ,
+  ...ESCALAS_SUELO,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
   cadena: {
