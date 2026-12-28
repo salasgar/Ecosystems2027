@@ -4,8 +4,8 @@
 
 **Estado (2026-12-28):** tanda hecha (198 simulaciones) y analizada. Sin revisar por Juan Luis. El diseño se corrigió tras una revisión independiente, antes de la tanda ([qué cambió](#cambios-tras-la-revisión)).
 
-**En pocas líneas.** Con el tablero lleno y mucho contraste entre las dos mitades (0,8), la disposición a cambiar minerales sube desde cero, pero solo junto a la frontera. Compensa a partir de un contraste de 0,75, más o menos, y da igual que se empiece sin
-comerciar o con todos comerciando. Con huecos sube en todo el tablero, pero ahí ofrecer casi no cuesta. No aparece nadie que se dedique a transportar.
+**En pocas líneas.** Con el tablero lleno y mucho contraste entre las dos mitades (0,8), la disposición a cambiar minerales sube desde cero, pero solo junto a la frontera. Empieza a compensar con un contraste entre 0,7 y 0,8 (0,75 si se unen con una recta). Con 0,8 y con 0,6 da igual que se empiece sin
+comerciar o con todos comerciando. Con huecos sube en todo el tablero, pero ahí ofrecer casi no cuesta: los minerales cruzan a pie y parte se cambia después al otro lado. No se ha medido si alguien se especializa en llevarlos.
 
 La idea es de Juan Luis («Comercio y aparición del dinero», en [IDEAS.md](../IDEAS.md#comercio-y-aparición-del-dinero)). El dinero, las órdenes de venta, las empresas y los seguros
 quedan fuera (ver «Lo que queda para después»). Tampoco es donar energía, que está reservado al experimento 14: aquí nadie da sin recibir.
@@ -250,15 +250,15 @@ Escritos antes de la tanda.
 La tanda está completa: las 19 series y las 198 semillas previstas, de 12 años, sin cortes, errores ni extinciones. Tardó 54 minutos con 6 hilos; el segundo turno no encontró nada por hacer. Las cifras son medias de los años 8 a 12 con su
 intervalo del 95 % entre semillas. El informe entero está en [resultados/informe.txt](resultados/informe.txt), y cada semilla, en `semillas.csv`.
 
-**Comprobación del análisis.** He rehecho las cuentas de las preguntas 1, 3, 5, 6, 7, 8 y 10, y la diferencia de velocidad de la 9, con otro programa escrito desde esta ficha: dan lo mismo. En cuatro mundos guardados he medido la disposición directamente, y encaja con
-las medias del último año. No ha salido ningún fallo, y el programa de análisis es el que se comiteó antes de la tanda.
+**Comprobación del análisis.** He rehecho las cuentas de las preguntas 1, 3, 5, 6, 7, 8 y 10, y la diferencia de velocidad de la 9, con otro programa escrito desde esta ficha: dan lo mismo. Es [comprobacion.py](comprobacion.py), junto a la ficha (lo guardé después de la revisión de las conclusiones). En cuatro mundos guardados he medido la disposición directamente, y encaja con
+las medias del último año; ese guion era de usar y tirar y no está guardado. No ha salido ningún fallo, y el programa de análisis es el que se comiteó antes de la tanda.
 
 | Criterio | Cifra | Veredicto |
 |---|---|---|
 | 0. El testigo vale | exceso en `neutro` +0,023 [−0,017; 0,064] | **sí** |
 | 1. Evoluciona, con el tablero lleno y contraste 0,8 | disposición en F 0,633 [0,613; 0,653]; 0,159 [0,111; 0,206] sobre su testigo y 0,303 [0,276; 0,329] sobre `sin-efecto` | **sí** |
 | 2. Hace falta el contraste | sin contraste, exceso de −0,195 [−0,228; −0,162] | **sí** |
-| 3. El umbral | exceso con 0,4, 0,6, 0,7, 0,8 y 0,9: −0,196, −0,165, −0,150, +0,159 y +0,324 | **no, no, no, sí, sí**. Sube algo, y también 0,15 o más, **entre 0,7 y 0,8**. Empieza a compensar en **0,749** [0,742; 0,757], uniendo con rectas las medias de 0,7 y 0,8 |
+| 3. El umbral | exceso con 0,4, 0,6, 0,7, 0,8 y 0,9: −0,196, −0,165, −0,150, +0,159 y +0,324 | **no, no, no, sí, sí**. Sube algo, y también 0,15 o más, **entre 0,7 y 0,8**. Empieza a compensar en **0,749** [0,742; 0,757], uniendo con una recta las medias de 0,7 y 0,8. El intervalo solo recoge el azar entre semillas, no el error de suponer una recta: entre los dos no se simuló nada |
 | 4. Ofrecer cuesta | exceso en todo el tablero: `sin-efecto` −0,145 [−0,172; −0,118]; `c0` −0,200 [−0,226; −0,174] | **sí** en las dos |
 | 5. Se llega a lo mismo desde 1 | con 0,8, +0,022 [−0,006; 0,050]; con 0,6, +0,001 [−0,023; 0,025] | **sí** en las dos |
 | 5. Se mantiene si ya está extendido | con 0,8, exceso de 0,127 [0,084; 0,169] y disposición de 0,655; con 0,6, −0,203 [−0,237; −0,169] y 0,308 | con 0,8, **sí, pero sin llegar a lo pedido**; con 0,6, **no** |
@@ -275,13 +275,16 @@ Todas las cifras de la tabla son de 12 semillas por serie.
 **Lo que se dijo que se diría.** La 1 y la 8 dan sí: *el trueque evoluciona junto a la frontera aunque cueste, y en todo el tablero cuando hay huecos y casi no cuesta.* Con contraste 0,8 aparece y se mantiene: *compensa tanto si los demás comercian como si
 no.* Con 0,6, ni aparece ni se mantiene: *no compensa con ese contraste, ni aunque todos empiecen comerciando.*
 
-**La 9 no se contesta por culpa del criterio.** Pedía que la velocidad superase a su testigo, y el testigo de la velocidad no tiene techo: en los mundos con huecos va de 0,37 a 1,7 según la semilla, mientras que la velocidad de verdad está siempre
+**En la 3, el control no es exacto.** `sin-efecto` tiene contraste 0,8 y hace de control de todos. Con menos contraste hay más organismos listos para criar (con 0,4, el 84 % en F; en `sin-efecto`, el 47 %), y ofrecer cuesta más. No cambia ningún veredicto: con 0,4, 0,6 y 0,7 el exceso sobre el testigo ya da «no».
+
+**La 9 no se contesta por culpa del criterio.** Pedía que la velocidad superase a su testigo, y el testigo de la velocidad no tiene techo: en `huecos` va de 0,37 a 1,7 según la semilla (contando las otras dos series, de 0,21 a 2,2), mientras que la velocidad de verdad está siempre
 entre 0,74 y 0,78. Es una mala vara. La otra mitad del criterio, la comparación con `huecos-ralo`, sí se cumple.
 
 **Exploratorias, sin veredicto** (6 semillas cada una):
 
-- **El precio no se mueve** hacia 1: 0,47 [0,35; 0,60], con su testigo en 0,52 [0,32; 0,71]. La disposición en F queda en 0,61.
+- **El precio no se mueve** hacia 1: junto a la frontera, donde se hacen los tratos, 0,46 [0,42; 0,51], con su testigo en 0,51 [0,30; 0,72]. La disposición en F queda en 0,61.
 - **Con huecos y sin poder moverse** (`huecos-quietos`), la disposición sube junto a la frontera (0,78, testigo 0,49) y apenas dentro.
+- **Con huecos, sin contraste y con el mismo mineral** (`huecos-c0`) no hay tratos, y la disposición se queda como su testigo: 0,475 y 0,496.
 - **Con 16 zonas de 4 columnas**, 0,73 (testigo 0,49). **Con tratos de 8**, 0,60 en F (testigo 0,48).
 
 ### Qué sale de las propias reglas y qué no
@@ -291,10 +294,10 @@ entre 0,74 y 0,78. Es una mala vara. La otra mitad del criterio, la comparación
 - Sin contraste no hay tratos, porque a nadie le sobra más de uno que del otro. Solo queda el coste, y la disposición tiene que bajar. La 2 y la mitad de la 4 comprueban el programa, no descubren nada.
 - Con el tablero lleno casi nadie se mueve, y dos vecinos solo tienen sobras distintas cerca de la frontera. Que los tratos se queden en las dos primeras columnas es lo que tenía que pasar.
 - Cuanto más contraste, más tarda en juntarse el mineral escaso y más ayuda que te lo cambien. Que haya *algún* umbral está puesto. Con contraste 0,9 hacen falta 1000 ciclos por cría para juntarlo, casi lo mismo que pasa entre cría y cría
-  con el tablero lleno (unos 1025): por eso el interior ya no se llena.
+  con el tablero lleno (unos 1025): probablemente por eso el interior ya no se llena.
 - Con huecos, ofrecer cuesta un 0,3 %. Que algo útil y casi gratis se extienda es lo esperable.
 
-**No sale de una cuenta sencilla,** o la que hice falló: dónde está el umbral (calculé 0,5 y es 0,75); que se llegue a lo mismo desde los dos extremos; hasta dónde se nota la frontera tablero adentro, y cuánto se cría y cabe de más.
+**No sale de una cuenta sencilla,** o la que hice falló: dónde está el umbral (calculé 0,5 y está entre 0,7 y 0,8); que se llegue a lo mismo desde los dos extremos; hasta dónde se nota la frontera tablero adentro, y cuánto se cría y cabe de más.
 
 ### Las predicciones, una a una
 
@@ -310,7 +313,7 @@ Estaban escritas después de ver los pilotos, así que acertar tiene poco mérit
 | 6 | que deja más descendientes, con facilidad de salir «no concluyente» | **sin demostrar**: no concluyente |
 | 7 | entre un 20 y un 40 % más en la primera columna; entre un 5 y un 10 % en F | **acertada**: 25 % (mirado después) y 8 % |
 | 8 | hasta 0,8 o más; también con contraste 0,4 | que sube, **acertado** en los dos; la cifra, **fallada** por poco: 0,792 [0,787; 0,797] |
-| 9 | se corre más que en `huecos-ralo` y lo mismo que en `huecos-nada`; a pie cruza más de diez veces lo que cruza por trueque | las tres cifras, **acertadas** (46 veces), pero el criterio completo queda **no concluyente** |
+| 9 | se corre más que en `huecos-ralo` y lo mismo que en `huecos-nada`; a pie cruza más de diez veces lo que cruza por trueque | que se corre más que en `huecos-ralo` y las veces a pie (46), **acertado**. «Lo mismo que en `huecos-nada`», dentro del margen de ±0,10, pero hay una diferencia pequeña: se corre 0,043 menos. El criterio completo queda **no concluyente** |
 | 10 | entre un 3 y un 10 % más de organismos | **acertada**: 4,2 % |
 | 11 | con el tablero lleno, el trueque no pasa de la distancia 2 o 3, y no hay cadenas de reventa | **acertada**: a distancia 3 o más, menos de 1 trato de cada 1000 |
 | 12 | el precio sube desde 0,5 hacia 1 | **fallada**: no se mueve |
@@ -321,9 +324,12 @@ No cambia ningún veredicto. Sale de `herramientas/trueque-posterior.mjs` y est�
 
 - **La frontera se nota más lejos que los tratos.** Con contraste 0,8, el 99,95 % de los tratos se hace en las dos primeras columnas, pero la disposición supera a su testigo hasta la quinta. En la 12 ya está por debajo. *Hipótesis:* son descendientes de los de
   la frontera, que se extienden hacia dentro. Encaja con que los de la frontera dejan 1,8 veces los descendientes que les tocarían (1,2 en `sin-efecto`).
+- **Con huecos, la mayoría de los tratos se hace dentro de una zona.** Son el 89 % con contraste 0,8 y el 82 % con 0,4, y uno de los dos da el mineral que allí escasea. Más de la mitad (51 %) se hace a 3 columnas o más de la frontera. El trueque aporta como mucho el 42 % y el 19 % del mineral escaso que piden las crías.
+  Las 46 veces (10 con 0,4) comparan lo que cruza a pie con lo que cruza en un trato entre zonas, y no cuentan lo que uno pasa a pie y cambia después. El revisor siguió una semilla 60 días: quien más cruza da más veces el mineral escaso (correlación de 0,61; 0,34 si los tratos no mueven nada), pero no vio un grupo aparte que se
+  dedique a eso. Es una prueba pequeña y suya, que no he repetido.
 - **Con contraste 0,9 la disposición es alta también dentro (0,25 sobre su testigo), y dentro no hay ni un trato.** El interior solo está lleno al 71 %, solo un 1 % está listo para criar, así que ofrecer casi no cuesta, y los de la frontera dejan 5,8 veces los
   descendientes que les tocarían. *Hipótesis:* el gen llega con la familia, no porque allí sirva.
-- **La primera columna gana y la segunda pierde.** La que toca la frontera cría un 25 % más que el interior; la siguiente, un 9 % menos. En `sin-efecto`, un 7 % más y un 2 % menos.
+- **La primera columna gana y la segunda pierde.** La que toca la frontera cría un 25 % más que el interior; la siguiente, un 9 % menos. En `sin-efecto`, un 7 % más y un 2 % menos: el trueque añade 18,3 puntos [17,3; 19,2] a la primera y quita 7,8 [7,1; 8,5] a la segunda.
 - **El conjunto no gana con el tablero lleno:** nacen los mismos con trueque que sin él (70 700 al año; diferencia del 0,03 % [−0,12; 0,18]), porque solo hay sitio cuando alguien muere. Con huecos nace un 9,6 % más [8,9; 10,2].
 - **Había dado tiempo:** con contraste 0,8, la disposición en la frontera está quieta desde el año 8 (0,634, 0,632 y 0,634 en los años 8, 10 y 12).
 - **No todas las semillas son iguales.** En `c0.8` el exceso va de 0,01 a 0,28. En las dos más bajas, el que subió fue el testigo.
@@ -334,13 +340,15 @@ Sin revisar por Juan Luis. Valen para 64 × 32 casillas, luz uniforme, 12 años,
 
 - **26.1. Con el tablero lleno y mucho contraste (0,8), la disposición al trueque sube desde cero junto a la frontera, aunque ofrecer cueste el turno de criar.** 0,633 [0,613; 0,653], frente a 0,475 de un gen que no hace nada y 0,330 si los tratos cuestan y no mueven nada (12 semillas en
   cada caso). En el interior no compensa, y queda por debajo de su testigo.
-- **26.2. El trueque compensa a partir de un contraste de 0,75, más o menos,** entre las dos mitades. Con 0,8 la disposición supera a su testigo y con 0,7 o menos queda por debajo (12 semillas en cada uno de los seis contrastes). El 0,75 está interpolado. Que haya un umbral sale de las reglas; dónde está, no lo habíamos calculado bien.
-- **26.3. Donde el trueque aparece, también se mantiene, y donde no aparece, tampoco se mantiene.** Empezando con todos dispuestos se acaba igual que empezando en cero: con contraste 0,8, 0,655 y 0,633; con 0,6, 0,308 y 0,307 (12 semillas en cada caso). En estos dos contrastes, arrancar no es el
-  problema. Con 0,8, lo que se mantiene supera a su testigo en 0,127, algo menos de los 0,15 pedidos.
+- **26.2. El trueque empieza a compensar con un contraste entre 0,7 y 0,8.** Con 0,8 la disposición supera a su testigo y con 0,7 o menos queda por debajo (12 semillas en cada uno de los seis contrastes). Entre los dos no se ha simulado nada; si se unen con una recta, el cruce cae en 0,75.
+  Que haya un umbral sale de las reglas; dónde está, no lo habíamos calculado bien.
+- **26.3. Con contraste 0,8 el trueque aparece y se mantiene; con 0,6, ni una cosa ni la otra.** Empezando con todos dispuestos se acaba igual que empezando en cero: con 0,8, 0,655 y 0,633; con 0,6, 0,308 y 0,307 (12 semillas en cada caso). Cerca del umbral, que es donde más podría depender de cómo
+  se empieza, no se ha probado. Con 0,8, el que aparece supera a su testigo en 0,159 [0,111; 0,206] y el que se mantiene, en 0,127 [0,084; 0,169]. Se pedían 0,15: el primero pasa por muy poco y el segundo no llega, pero la diferencia entre los dos cabe en el azar (−0,032 [−0,095; 0,032], mirado después).
 - **26.4. Con huecos sube en todo el tablero, incluso con la mitad de contraste:** 0,792 con 0,8 y 0,717 con 0,4 (12 semillas en cada caso). Ahí ofrecer casi no cuesta (un 0,3 %), así que dice poco más que «algo útil y casi gratis se extiende».
-- **26.5. No aparece quien transporte.** Con el tablero lleno no hay cadenas que lleven los minerales tierra adentro. Con huecos, cada uno va a buscar lo que le falta: por la frontera pasa a pie 46 veces más mineral que por trueque, y si los tratos no mueven nada se corre
-  algo más, no menos (12 semillas en cada caso).
-- **26.6. El trueque beneficia sobre todo a quien toca la frontera.** Los de las dos primeras columnas crían un 8 % más que los de dentro. Con el tablero lleno, el conjunto no cría más (mirado después). Con huecos caben un 4 % más de organismos (12 semillas en cada caso).
+- **26.5. Con el tablero lleno no hay cadenas que lleven los minerales tierra adentro. Con huecos se llevan a pie, y parte se cambia después al otro lado.** Con contraste 0,8 cruza la frontera a pie 46 veces más mineral que en tratos entre las dos zonas (con 0,4, 10 veces), y si los tratos no mueven
+  nada se corre algo más, no menos. Pero el 89 % de los tratos se hace dentro de una misma zona, donde uno de los dos da el mineral que allí escasea, y el trueque aporta como mucho el 42 % del mineral escaso de las crías (con 0,4, el 82 % y el 19 %). No se ha medido si alguien se especializa en llevarlo (12 semillas en cada caso).
+- **26.6. El trueque beneficia a la columna que toca la frontera y perjudica a la siguiente.** En las dos juntas se cría un 8,0 % más que dentro, pero un 2,7 % ya sale cuando los tratos no mueven nada: el trueque añade 5,3 puntos [4,7; 5,8]. Por separado (mirado después), añade 18,3 puntos [17,3; 19,2] en la primera
+  columna y quita 7,8 [7,1; 8,5] en la segunda. Con el tablero lleno, el conjunto no cría más (mirado después). Con huecos caben un 4 % más de organismos (12 semillas en cada caso).
 
 ## Antecedentes
 
@@ -351,8 +359,8 @@ Buscados el 2026-12-26. De los artículos he visto lo que recogen los resultados
   puede tomar por la fuerza, que es el caso de aquí. **Predice** que, con dos mitades simétricas, el precio acabe cerca de 1 por 1. Diferencia: aquí no se elige socio, se prueba con un vecino al azar.
 - **Comercio entre microbios.** Tasoff, Mee y Wang (2015), «An economic framework of microbial trade», *PLOS ONE* 10, e0132907 ([doi](https://doi.org/10.1371/journal.pone.0132907)). Lleva a los microbios la
   teoría económica del equilibrio general: para que comerciar convenga a los dos hace falta ventaja comparativa. **Predice** que el trueque compense solo si hay contraste, y más cuanto mayor sea.
-- **Agentes que aprenden a comerciar.** Johanson y otros (2022), *arXiv* 2205.06760. Aprenden, no evolucionan, a producir y cambiar dos frutas en un mapa con una región rica en cada una. Con paso libre llevan ellos la fruta; con muros por los que se puede tratar pero no
-  pasar, casi todos los tratos ocurren en la frontera, y algunos se hacen intermediarios. Leído en parte por otra sesión de Claude. Se parece a lo de aquí: con huecos, cada uno va a por lo suyo; con el tablero lleno, se trata en la frontera, pero sin intermediarios.
+- **Agentes que aprenden a comerciar.** Johanson y otros (2022), *arXiv* 2205.06760. Aprenden, no evolucionan, a producir y cambiar dos frutas en un mapa con una región rica en cada una. Con paso libre llevan la fruta a una zona neutral para cambiarla; con muros por los que se puede tratar pero no
+  pasar, casi todos los tratos ocurren en la frontera, y algunos se hacen intermediarios. Leído en parte por otra sesión de Claude. Se parece en parte: con el tablero lleno, aquí también se trata en la frontera, pero sin cadenas hacia dentro; con huecos, los minerales cruzan a pie y la mayoría de los tratos se hace después dentro de una zona. No hemos mirado si alguien hace de intermediario.
 - **Trueque, no mercado.** Werner y otros (2014), *PNAS* 111, 1237: para hablar de mercado piden poder elegir socio y precios que varíen. Aquí no se elige, y el precio solo puede variar en una serie. Leído por otra sesión de Claude.
 - **Sugarscape.** Epstein y Axtell (1996), *Growing Artificial Societies*. Agentes que necesitan azúcar y especia, abundantes en sitios distintos, y las cambian con sus vecinos; los precios
   convergen. No he leído el libro. Diferencia: allí comercian porque la regla dice que lo hagan si ganan los dos. Aquí la disposición a hacerlo es lo que evoluciona.
@@ -391,7 +399,7 @@ Las cuatro primeras vienen del encargo de la sesión coordinadora. Todas son de 
 | «Sobra» es tener más de uno que del otro | No añade parámetros | Un gen que diga cuánto guardar |
 | Un solo gen para ofrecer y aceptar | Lo más simple | Dos genes |
 | Uno por uno; el precio, en una serie aparte | Con el precio hay otra forma de negarse | Que decida la serie con precio |
-| La familia con huecos también decide | Con el tablero lleno nadie puede moverse, y no podría salir ningún transportista | Dejarla exploratoria |
+| La familia con huecos también decide | Con el tablero lleno casi nadie puede moverse, y no podría salir ningún transportista | Dejarla exploratoria |
 
 ## Cambios tras la revisión
 
@@ -411,8 +419,9 @@ El 2026-12-26 por la noche, **antes de que corriera la tanda y sin más datos qu
 ## Lo que queda para después
 
 - **Un muro de una casilla** por el que se pueda tratar y no pasar, en el mundo con huecos: separa «no compensa el trueque» de «es más fácil ir andando».
-- **El umbral con otros costes:** que ofrecer cueste medio turno o dos, para ver si 0,75 se mueve como diga una cuenta hecha antes.
+- **El umbral con otros costes:** que ofrecer cueste medio turno o dos, para ver si el umbral se mueve como diga una cuenta hecha antes.
 - **Medir mejor el ir y venir:** sin el testigo de la velocidad, que no tiene techo; por ejemplo, contando cuántas veces cruza cada uno la frontera cargado de lo que falta al otro lado.
+- **¿Hay transportistas?** Medir, con huecos, si unos pocos hacen casi todo el transporte y si eso va en sus genes.
 - **Contrastes de 0,72 a 0,78,** para medir el umbral en vez de interpolarlo, y un mundo sin efecto con contraste 0,9: no lo hay, y por eso no se puede decir si ahí el trueque aumenta la población.
 - **El dinero:** un tercer mineral que no sirva para nada, que se guarde sin límite, y ver si se acepta.
 - **Elegir socio:** recordar con quién se ha tratado bien, o preferir a quien ofrece mejor precio.

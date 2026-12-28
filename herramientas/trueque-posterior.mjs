@@ -96,6 +96,38 @@ for (const s of ['c0', 'c0.4', 'c0.6', 'c0.7', 'c0.8', 'c0.9', 'desde1-c0.8', 'd
 di();
 di('I. Precio que piden, por semilla (y su testigo)');
 di(`   ${S.precio.map((j) => `${cifras(Math.exp(zona(j, 'precio', 1, 2)), 2)} (${cifras(Math.exp(zona(j, 'testigoPrecio', 1, 2)), 2)})`).join(' · ')} · en F`);
+// De aquí en adelante, añadido tras la revisión independiente de las conclusiones (28-12-2026).
+di();
+di('J. Con huecos, dónde y para qué se cambia: parte de los tratos dentro de una misma zona (uno da el mineral que allí escasea);');
+di('   parte del mineral escaso de las crías que puede venir del trueque, como mucho; y cuántas veces más mineral cruza a pie que en un trato entre zonas');
+for (const s of ['huecos', 'huecos-c0.4', 'c0.8']) {
+  const total = (j, c) => suma(V(j).map((r) => r[c]));
+  const P = (j) => j.parametros;
+  // La misma cota que en trueque-analisis.mjs: cada trato da a cada uno un lote de lo que menos tiene, y una cría pide mineralPorCria de eso.
+  di(`   ${s}: ${intervalo(porSemilla(s, (j) => total(j, 'tratosReventa') / total(j, 'tratos')))} · ${intervalo(porSemilla(s, (j) => (2 * P(j).loteTrueque * total(j, 'tratos')) / (P(j).mineralPorCria * total(j, 'nacimientos'))))} · ${intervalo(porSemilla(s, (j) => (total(j, 'acarreoAhaciaB') + total(j, 'acarreoBhaciaA')) / (total(j, 'truequeAhaciaB') + total(j, 'truequeBhaciaA'))))} veces`);
+}
+
+di();
+di('K. Lo que añade el trueque a las crías de la frontera: lo de B, menos lo mismo en sin-efecto (c0.8, en puntos por uno)');
+for (const [n, a, b] of [['a 1', 1, 1], ['a 2', 2, 2], ['F (1 y 2)', 1, 2]]) {
+  const f = (j) => crias(j, a, b) / crias(j, 9, 16) - 1;
+  di(`   ${n}: c0.8 ${intervalo(porSemilla('c0.8', f))} · sin-efecto ${intervalo(porSemilla('sin-efecto', f))} · diferencia ${diferencia(porSemilla('c0.8', f), porSemilla('sin-efecto', f))}`);
+}
+
+di();
+di('L. Aparecer y mantenerse, con contraste 0,8 (F): empezando en 1 menos empezando en 0');
+for (const [n, f] of [['exceso', (j) => exceso(j, 1, 2)], ['testigo', (j) => zona(j, 'testigo', 1, 2)], ['disposición', (j) => zona(j, 'disposicion', 1, 2)]]) {
+  di(`   ${n}: desde 1 ${intervalo(porSemilla('desde1-c0.8', f))} · desde 0 ${intervalo(porSemilla('c0.8', f))} · diferencia ${diferencia(porSemilla('desde1-c0.8', f), porSemilla('c0.8', f))}`);
+}
+
+di();
+di('M. El precio en F, media de las semillas (media geométrica dentro de cada mundo), y su testigo; y huecos-c0, la exploratoria que faltaba por contar (todo el tablero)');
+di(`   precio ${intervalo(porSemilla('precio', (j) => Math.exp(zona(j, 'precio', 1, 2))))} · testigo ${intervalo(porSemilla('precio', (j) => Math.exp(zona(j, 'testigoPrecio', 1, 2))))}`);
+di(`   huecos-c0: disposición ${intervalo(porSemilla('huecos-c0', (j) => zona(j, 'disposicion', 1, 16)))} · testigo ${intervalo(porSemilla('huecos-c0', (j) => zona(j, 'testigo', 1, 16)))}`);
+
+di();
+di('N. Con el tablero lleno casi nadie se mueve: saltos a otra casilla por organismo y año');
+di(`   c0.8: ${intervalo(porSemilla('c0.8', (j) => suma(V(j).map((r) => r.cambiosLogrados)) / suma(V(j).map((r) => suma(r.n)))))} · nacimientos por organismo y año ${intervalo(porSemilla('c0.8', (j) => crias(j, 1, 16)))}`);
 console.log(lineas.join('\n'));
 
 if (resultados) {
