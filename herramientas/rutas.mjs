@@ -36,17 +36,18 @@ import { validar } from '../js/motor/parametros.js';
 import { energiaNeta, cuantasRutas, textoRuta, mascaraDe } from '../js/motor/rutas.js';
 import { manerasDe } from './rutas-maneras.mjs';
 import { leerArgumentos, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 const f = (v, n = 3) => (Number.isFinite(v) ? String(Number(v.toPrecision(n))).replace('.', ',') : '—');
 const entero = (v) => (Number.isFinite(v) ? String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '—');
 const pct = (v) => (Number.isFinite(v) ? `${f(100 * v)} %` : '—');
-const mediana = (v) => {
+export const mediana = (v) => {
   const o = v.filter(Number.isFinite).sort((a, b) => a - b);
   if (!o.length) return NaN;
   const k = o.length >> 1;
   return o.length % 2 ? o[k] : (o[k - 1] + o[k]) / 2;
 };
-const media = (v) => { const o = v.filter(Number.isFinite); return o.length ? o.reduce((a, b) => a + b, 0) / o.length : NaN; };
+export const media = (v) => { const o = v.filter(Number.isFinite); return o.length ? o.reduce((a, b) => a + b, 0) / o.length : NaN; };
 
 // ---------------------------------------------------------------------------
 // Medidas de un instante (hilo de trabajo)
@@ -57,7 +58,7 @@ const media = (v) => { const o = v.filter(Number.isFinite); return o.length ? o.
  * la tabla, de más a menos margen; `netas` guarda la energía neta de cada genoma
  * ya visto, para no recalcularla.
  */
-function medir(mundo, maneras, netas) {
+export function medir(mundo, maneras, netas) {
   const p = mundo.p;
   const N = mundo.N;
   const R = p.numeroRutas, T = p.rutasTestigo;
@@ -152,8 +153,10 @@ if (!isMainThread) {
     if (tarea === null) process.exit(0);
     simular(tarea);
   });
-} else {
-  const { parametros: entrada, opciones: o } = leerArgumentos(process.argv.slice(2), {
+}
+
+export async function programa(argumentos) {
+  const { parametros: entrada, opciones: o } = leerArgumentos(argumentos, {
     tablas: [4, 7, 14, 88], semillas: [1, 2, 3, 4, 5, 6], anios: 20, despues: 0, muestra: 20,
     hilos: Math.max(1, Math.min(8, availableParallelism() - 1)), salida: null,
   });
@@ -303,3 +306,5 @@ if (!isMainThread) {
     console.error(`Escrito ${o.salida}`);
   }
 }
+
+if (isMainThread && esPrograma(import.meta.url)) await programa(process.argv.slice(2));
