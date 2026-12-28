@@ -15,6 +15,7 @@ import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
 import { ponerAmbiente, cambiosDeAmbiente } from './ambiente.js';
 import { CAMPOS_LUZ, derivarLuz } from './luz.js';
 import { estadoDeSuelo, restaurarSuelo } from './suelo.js';
+import { estadoDeRecursos, restaurarRecursos } from './recursos.js';
 
 const TIPOS = {
   Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
@@ -66,6 +67,7 @@ export function estadoDeMundo(mundo) {
     for (const c of CAMPOS_LUZ) e.luz[c] = mundo[c].slice(0, mundo.N);
   }
   if (mundo.suelo !== null) e.suelo = estadoDeSuelo(mundo); // experimento 30
+  if (mundo.recursos !== null) e.recursos = estadoDeRecursos(mundo); // experimento 29
   return e;
 }
 
@@ -118,6 +120,7 @@ export function mundoDeEstado(e) {
     for (let i = 0; i < mundo.N; i++) derivarLuz(mundo, i);
   }
   if (mundo.suelo !== null && e.suelo) restaurarSuelo(mundo, e.suelo); // experimento 30
+  if (mundo.recursos !== null && e.recursos) restaurarRecursos(mundo, e.recursos); // experimento 29
   return mundo;
 }
 

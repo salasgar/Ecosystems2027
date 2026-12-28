@@ -7,7 +7,7 @@ import { CIFRAS, medianaDeCifra } from '../motor/cifras.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
-import { clavesVisibles, colorConSentido, conLoVivido, conCarrona, conLuzPorZonas, conParasitos, conSuelo, conTrueque, conUniones } from './visibles.js';
+import { clavesVisibles, colorConSentido, conLoVivido, conCarrona, conLuzPorZonas, conParasitos, conRecursos, conSuelo, conTrueque, conUniones } from './visibles.js';
 import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -25,6 +25,7 @@ import { detalleSuelo, ESCALAS_SUELO } from './suelo.js';
 import { detalleTrueque, ESCALAS_TRUEQUE } from './trueque.js';
 import { detalleCarrona, ESCALAS_CARRONA } from './carrona.js';
 import { detalleCuerpo, ESCALAS_CUERPO } from './cuerpo.js';
+import { detalleRecursos, ESCALAS_RECURSOS } from './recursos.js';
 import { conTamano } from '../motor/tamano.js';
 
 const CLAVE = 'ecosystems2027.';
@@ -300,7 +301,8 @@ function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
   if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
-  const categorica = Boolean(escala.categorias) || modoColor === 'rutas';
+  const categorias = escala.categorias ?? escala.muestras; // `muestras`: colores mezclados, con unos cuantos de ejemplo
+  const categorica = Boolean(categorias) || modoColor === 'rutas';
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
   if (categorica) {
@@ -311,7 +313,7 @@ function actualizarLeyenda() {
       if (ultimoFotograma?.modo === 'rutas') leyendaDeRutas(caja, ultimoFotograma.combinaciones);
       return;
     }
-    for (const { nombre, color } of escala.categorias) {
+    for (const { nombre, color } of categorias) {
       const elemento = document.createElement('span');
       const muestra = document.createElement('i');
       muestra.style.background = color;
@@ -365,7 +367,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleTrueque(datos)}${detalleSuelo(datos)}${detalleCarrona(datos)}${detalleCuerpo(datos)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleTrueque(datos)}${detalleSuelo(datos)}${detalleCarrona(datos)}${detalleCuerpo(datos)}${detalleRecursos(datos)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -848,6 +850,14 @@ async function cargarExperimento(carpeta) {
       }
       abrirGrupo($('formulario'), 'cuerpo');
     }
+    // Con recursos que se agotan, a cuál se dedica cada uno.
+    if (conRecursos(experimento.parametros)) {
+      if (!Object.hasOwn(ESCALAS_RECURSOS, $('s-color').value)) {
+        $('s-color').value = 'aptitudes';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'recursos');
+    }
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
@@ -872,6 +882,7 @@ async function cargarExperimento(carpeta) {
       || (Object.hasOwn(ESCALAS_SUELO, modoColor) && !conSuelo(experimento.parametros))
       || (Object.hasOwn(ESCALAS_CARRONA, modoColor) && !conCarrona(experimento.parametros))
       || (Object.hasOwn(ESCALAS_CUERPO, modoColor) && !conTamano(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_RECURSOS, modoColor) && !conRecursos(experimento.parametros))
       || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))

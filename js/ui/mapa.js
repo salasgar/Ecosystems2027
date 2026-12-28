@@ -12,6 +12,7 @@ import { ESCALAS_SUELO } from './suelo.js';
 import { ESCALAS_TRUEQUE } from './trueque.js';
 import { ESCALAS_CARRONA } from './carrona.js';
 import { ESCALAS_CUERPO } from './cuerpo.js';
+import { ESCALAS_RECURSOS } from './recursos.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
@@ -52,6 +53,7 @@ export const ESCALAS = {
   ...ESCALAS_TRUEQUE,
   ...ESCALAS_CARRONA,
   ...ESCALAS_CUERPO,
+  ...ESCALAS_RECURSOS,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
   cadena: {

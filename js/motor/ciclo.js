@@ -17,6 +17,8 @@
 //      Con suelo (experimento 30), la luz que aprovecha depende de lo que coja de su
 //      casilla (suelo.js, cogerSuelo); lo que cuesta pedir va en el gasto fijo, y los
 //      muertos dejan sus restos al acabar el ciclo.
+//      Con recursos que se agotan (experimento 29), también antes de los turnos comen
+//      todos, cada uno en una casilla de su vecindario (recursos.js, comerTodos).
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -66,6 +68,7 @@ import { conTamano, nacerConTamano, ponerCuerpo } from './tamano.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
 import { comerciarTodos, puedeCriar, nacerConTrueque, moverTrueque } from './trueque.js';
 import { cogerSuelo, dejarRestos, nacerConSuelo, moverSuelo, gastoPorPedir } from './suelo.js';
+import { comerTodos, nacerConRecursos, moverRecursos } from './recursos.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -145,6 +148,7 @@ export function avanzar(mundo, nCiclos) {
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
   const conTrueque = mundo.trueque !== null; // dos minerales y trueque (experimento 26)
+  const conRecursos = mundo.recursos !== null; // recursos que se agotan (experimento 29)
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
   const conParasitos = mundo.parasitos !== null; // parásitos (experimento 24): tampoco hay ninguna rama en el turno
   // Luz por zonas (experimento 27). Sin ellas, las dos valen `null`.
@@ -317,6 +321,7 @@ export function avanzar(mundo, nCiclos) {
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
     if (conTrueque) comerciarTodos(mundo, N0, i, sentido, est);
+    if (conRecursos) { mundo.t = t; comerTodos(mundo, N0, i, sentido, est); }
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
     // Metabolismo de todos, antes de los turnos (no gasta azar).
@@ -895,6 +900,7 @@ export function avanzar(mundo, nCiclos) {
                 if (luzDe !== null) nacerConLuz(mundo, i, j, est);
                 if (conSuelo) nacerConSuelo(mundo, i, j, est);
                 if (conCuerpo) nacerConTamano(mundo, i, j, est);
+                if (conRecursos) nacerConRecursos(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
                 rej[destino] = j;
@@ -1011,6 +1017,7 @@ export function avanzar(mundo, nCiclos) {
         if (conParasitos) moverParasitos(mundo, hueco, u);
         if (luzDe !== null) moverLuz(mundo, hueco, u);
         if (conSuelo) moverSuelo(mundo, hueco, u);
+        if (conRecursos) moverRecursos(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }

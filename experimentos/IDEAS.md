@@ -15,11 +15,13 @@ Estado a 2026-12-25. Las características son las numeradas en [FILOSOFIA.md](..
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
-**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven especialistas de cada zona, más cuanto más largo es el cromosoma (hallazgos 8.19 a 8.22). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios.
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven especialistas de cada zona, más cuanto más largo es el cromosoma (hallazgos 8.19 a 8.22). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios. En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md), con las mismas reglas para todos y un tablero igual en todas partes, una población de generalistas se parte sola en tres oficios que conviven en equilibrio, si cada recurso se agota por su lado; los que viven de un solo recurso no pueden ser más de tres, porque los recursos están puestos (hallazgos 29.1-29.5, sin revisar por Juan Luis).
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
 - Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2 y la mortalidad normal, los parásitos especializados se extinguen, y queda sin contestar si ser raro protege; hallazgos 24.1-24.6, sin revisar por Juan Luis).
+
+- Ideas del 2026-12-28: [Recursos que se agotan: lo que queda](#-recursos-que-se-agotan-lo-que-queda) (continuaciones del 29).
 
 **2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando las crías nacen al lado y la sombra cae sobre parientes, aunque no está separado de dónde se compite por el sitio (hallazgo 27.2, sin revisar por Juan Luis). De comercio, un primer paso: en el [experimento 26](26-trueque/EXPERIMENTO.md) la disposición al trueque sube desde cero junto a la frontera entre dos zonas con minerales distintos, si la diferencia es grande. La ventaja de cambiar está puesta en las reglas: el resultado dice que basta para que la disposición se extienda. Con huecos, los minerales cruzan a pie y parte se cambia después al otro lado; no se ha medido si alguien se especializa en llevarlos (hallazgos 26.1-26.6, sin revisar por Juan Luis).
 
@@ -580,7 +582,24 @@ barrera.
 *Final de `Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 24 Principio de evolución suave.txt` (2005).*
 
 Dos especies no pueden coexistir en un medio si no hay entre ellas alguna diferencia ecológica:
-una acaba desplazando a la otra. 🔗 El experimento 2 (dos especies) ya toca esto.
+una acaba desplazando a la otra. 🔗 El experimento 2 (dos especies) ya toca esto. En el [29](29-recursos-que-se-agotan/EXPERIMENTO.md)
+sale la otra mitad: con tres recursos que se agotan cada uno por su lado conviven tres oficios, y si se gastan los tres a la vez, se van perdiendo.
+
+#### 🔗 Recursos que se agotan: lo que queda
+
+**Característica:** 1 (la tercera, también 6; la cuarta, también 2).
+
+*Continuaciones del [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md) (propuestas por Claude, 2026-12-28).*
+
+- **Medir cuánto se quitan la comida los parientes.** Es la explicación propuesta de que, comiendo a 1 casilla con s = 1,5, nadie se especialice. Se probaría haciendo que
+  las crías nazcan en una casilla al azar: si es por eso, bastaría un coste menor.
+- **¿Son estables los oficios de dos recursos?** Comiendo a 1 casilla con s = 2 y 2,25 asoman grupos que viven cada uno de dos recursos, pero solo se ven con un corte más fino que el fijado.
+  Faltaría la prueba de la vuelta, con una medida que dependa menos del corte y el criterio escrito antes.
+- **Los tres oficios con ataque** (experimento 6). ¿Siguen los tres? ¿Aparece quien viva de comérselos?
+- **Que lo que uno desecha sea el recurso de otro.** Entonces el número de oficios no estaría puesto de antemano, que es lo que más limita al 29. Hay antecedentes: Pachepsky y otros (2002) y Rocabert y otros (2017).
+- **Más recursos** (el motor admite cuatro). ¿Se llenan todos los oficios posibles? ¿Cuántos organismos hacen falta para que quepan?
+- **Que la distancia a la que se come sea un gen,** con su coste.
+- **Enrarecer más:** dejar un grupo en menos del 1 %, con la mutación apagada, y ver si los que vuelven descienden de los que quedaron.
 
 #### ✅ Sucesión ecológica en tierra nueva
 

@@ -459,12 +459,38 @@ apaga sola con el cromosoma circular y con la cadena trófica. El código está 
 - `carronero` (G) es una cifra más del reparto: se siembra, muta y suma 100 con las demás.
 - Paso 6c del turno, después de atacar y antes de criar: quien tiene G > 0 prueba una casilla al azar entre la suya y las 8 vecinas (gasta un número al
   azar, haya carroña o no) y se come la parte (G/100)^`exponenteCarronero` de la que haya, sin pasar de su capacidad. No importa que la casilla esté ocupada.
+- Con recursos que se agotan (experimento 29) encendidos a la vez, de los recursos se come antes de los turnos y la carroña, en el turno, si queda sitio en la
+  reserva. Lo comido de los recursos no se apunta en `luzGanada`; al morir cuenta como el resto de la reserva.
 - Anotaciones por organismo, solo para medir: `luzGanada`, `cazaDe` y `carronaDe` (lo ingresado en su vida por cada vía), `marcaCarrona` (se hereda) y de quién
   era la carroña que ha comido: `propiaDe` (de presas suyas), `dudosaDe` (de presas que ya no se sabe quién mató), `restosDe` (de comidos por cualquiera) y
   `altosDe` (de comidos por alguien con G de 25 o más). Para eso cada casilla lleva qué parte de su carroña es de cada clase.
 
 Contadores: `carronaGenerada` = `ingresoCarrona` (la comida) + `carronaDescompuesta` + la que hay en el tablero. `ingresoCarrona` entra en el balance como un
 ingreso más. Si `cuerpoCarrona` no pasa de `costeCriaFijo`, la carroña no crea energía: el cuerpo es una parte de lo que costó criarlo.
+
+## Recursos que se agotan (experimento 29)
+
+Con `recursos` = 0 (por defecto) nada de esto interviene y no se gasta azar. Con K de 1 a 4 recursos:
+
+- **Existencias.** Cada casilla tiene existencias de los K recursos, en unidades de energía. Se reponen a
+  ritmo fijo, `reposicionRecurso` por ciclo, hasta `topeRecurso`, y empiezan llenas. Todas las casillas son
+  iguales. Con `agotamientoRecursos = no` comer no las baja: están siempre en el tope. Con `comun` (control), lo que
+  come cada uno se descuenta a partes iguales de los K recursos de la casilla, coma de lo que coma.
+- **Aptitudes.** Cada organismo reparte una unidad entre los K recursos (`a₁ + … + a_K = 1`). Al nacer una
+  cría se pasa `sigmaRecursos · N(0,1)` de un recurso a otro, elegidos al azar; lo que se salga rebota.
+  Lleva además un reparto testigo que muta igual y no hace nada.
+- **Comer.** Una vez por ciclo, antes de los turnos y en el orden de ese ciclo, cada organismo prueba una
+  casilla al azar del cuadrado de radio `radioRecurso` alrededor de la suya (ella incluida) y se come la
+  parte `voracidadRecurso · a_k^exponenteRecursos` de lo que haya de cada recurso, sin pasar de su
+  capacidad (si no le cabe todo, de cada uno en proporción). Con exponente 1, repartirse no cuesta nada;
+  con más de 1, un generalista come menos que un especialista si hay lo mismo de todo.
+- **Polos.** El cuadrado se dobla hacia dentro (la fila −1 es la 0), de modo que todas las casillas reciben
+  las mismas visitas.
+- **Control.** Con `efectoRecursos = no`, las aptitudes se heredan y mutan igual, pero todos comen la parte
+  `voracidadRecurso / K` de cada recurso.
+
+Lo comido se suma a la luz y cuenta como `ingreso`. No funciona con la cadena trófica. Cada organismo gasta un
+número al azar por ciclo al comer, y ocho por nacimiento (con dos recursos o más).
 
 ## Detalles de implementación que afectan a los resultados
 

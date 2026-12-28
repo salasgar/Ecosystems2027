@@ -38,6 +38,7 @@ export const conTrueque = (p) => p.trueque === 'si';
 export const conSuelo = (p) => p.suelo === 'si';
 /** De los muertos queda carroña, y comerla es una cifra más del reparto (experimento 28). */
 export const conCarrona = (p) => p.carrona === 'si';
+export const conRecursos = (p) => p.recursos > 0;
 /** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
 export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
 export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
@@ -230,6 +231,10 @@ const REGLAS = {
   diasEstablesArranque: conArranque,
   clonesArranque: (p) => conArranque(p) && (conCromosoma(p) || conRutas(p)),
 
+  // Recursos que se agotan: lo que solo cuenta con algunas opciones del grupo
+  reposicionRecurso: (p) => conRecursos(p) && p.agotamientoRecursos !== 'no',
+  exponenteRecursos: (p) => conRecursos(p) && p.efectoRecursos === 'si',
+
   // Cadena trófica
   cadenaTrofica: (p) => conCadena(p) || p.capacidades === 'no',
   tramoInicialMin: (p) => conCadena(p) && p.fraccionTramosAnimales > 0,
@@ -248,6 +253,7 @@ const MECANISMOS = {
   trueque: ['trueque', conTrueque],       // experimento 26
   luz: ['zonasLuz', conLuzPorZonas],      // experimento 27
   carrona: ['carrona', conCarrona],       // experimento 28
+  recursos: ['recursos', conRecursos],    // experimento 29
   suelo: ['suelo', conSuelo],             // experimento 30
   cuerpo: ['tamano', conTamano],          // experimento 31
 };
@@ -310,6 +316,8 @@ const REGLAS_COLORES = {
   carronaCasilla: conCarrona,
   tamano: conTamano,
   testigoTamano: conTamano,
+  aptitudes: conRecursos,
+  testigoAptitudes: conRecursos,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
   tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,

@@ -300,3 +300,59 @@ test('carroña: con el trueque (experimento 26) encendido a la vez, los invarian
   assert.deepEqual(guardarSimulacion(otro, null), guardarSimulacion(m, null));
   assert.deepEqual(comprobarInvariantes(otro), []);
 });
+
+test('carroña: con los recursos que se agotan (experimento 29) a la vez, primero se come de los recursos y después carroña, sin pasar de la capacidad', () => {
+  const RECURSOS = { recursos: 3, radioRecurso: 0, voracidadRecurso: 0.3, topeRecurso: 20, exponenteRecursos: 1 };
+  const uno = (cap) => {
+    const m = crearMundo({ ...quieto, ...RECURSOS, exponenteCarronero: 1 }, 3);
+    colocar(m, 8, 8, genes({ carronero: 50, cap, umbral: 1e9, aptitud: [1, 0, 0] }), 10);
+    m.carrona.fill(100);
+    avanzar(m, 1);
+    return m;
+  };
+  const holgado = uno(1000); // 0,3 · 20 = 6 de los recursos y la mitad de 100 de carroña
+  cerca(holgado.energia[0], 10 + 6 + 50);
+  cerca(holgado.carronaDe[0], 50);
+  cerca(holgado.cont.ingreso, 6);
+  assert.equal(holgado.luzGanada[0], 0); // lo de los recursos no se apunta como luz
+  const justo = uno(20); // caben 10: los 6 de los recursos y 4 de carroña
+  cerca(justo.energia[0], 20);
+  cerca(justo.carronaDe[0], 4);
+  cerca(justo.recursos.comido[0], 6);
+  assert.match(detalleCarrona(organismoEn(justo, 8 * 16 + 8)), /carroña 100 % \(sin contar los recursos que se agotan\)/);
+  // Quien ha comido de los recursos y se muere al azar los deja en su carroña, como el resto de su reserva.
+  const m = crearMundo({ ...quieto, ...RECURSOS, mortalidad: 0.1 }, 3);
+  for (const c of [8, 9]) colocar(m, 8, c, genes({ aptitud: [1, 0, 0] }), 10); // solo se muere al azar quien tiene vecinos
+  while (m.N === 2) avanzar(m, 1);
+  assert.deepEqual([m.N, m.cont.muertesAzar], [1, 1]);
+  assert.ok(suma(m.carrona) > 10);
+  cerca(suma(m.carrona) + m.energia[0], 20 + m.recursos.comido[0]);
+});
+
+test('carroña: con el trueque (experimento 26) y los recursos (29) encendidos a la vez, los invariantes y el balance cuadran, y guardar y cargar continúa igual', () => {
+  for (const extra of [{}, { trueque: 'si', truequeInicialMax: 1 }]) {
+    const m = crearMundo({ ...base, recursos: 3, aptitudInicial: 'azar', ...extra }, 11);
+    sembrar(m);
+    avanzar(m, 4000);
+    const c = m.cont;
+    assert.ok(m.N > 0 && c.nacimientos > 0 && c.ingresoCarrona > 0 && suma(m.recursos.comido) > 0);
+    assert.equal(m.trueque !== null, extra.trueque === 'si');
+    assert.deepEqual(comprobarInvariantes(m), []);
+    if (!extra.trueque) cerca(energiaTotal(m), c.energiaRepuestos + c.ingreso + c.ingresoPresas + c.ingresoCarrona
+      - c.gastoFijo - c.movimiento - c.reproduccion - c.recorteCria - c.energiaMuertos, 1e-7);
+    const otro = cargarSimulacion(guardarSimulacion(m, null)).mundo;
+    avanzar(m, 1500);
+    avanzar(otro, 1500);
+    assert.deepEqual(guardarSimulacion(otro, null), guardarSimulacion(m, null));
+    assert.deepEqual(comprobarInvariantes(otro), []);
+  }
+});
+
+test('carroña: el panel enseña a la vez los parámetros del trueque, los recursos y la carroña, cada uno solo si está encendido', () => {
+  const claves = ['loteTrueque', 'topeRecurso', 'descomposicion'];
+  const visibles = (p) => claves.map((k) => clavesVisibles(validar({ ...base, trueque: 'no', recursos: 0, carrona: 'no', ...p })).has(k));
+  assert.deepEqual(visibles({}), [false, false, false]);
+  assert.deepEqual(visibles({ trueque: 'si', recursos: 3, carrona: 'si' }), [true, true, true]);
+  assert.deepEqual(visibles({ recursos: 3 }), [false, true, false]);
+  assert.deepEqual(visibles({ carrona: 'si' }), [false, false, true]);
+});

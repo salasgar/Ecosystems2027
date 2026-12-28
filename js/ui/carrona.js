@@ -14,6 +14,8 @@ export function detalleCarrona(datos) {
   if (!datos || datos.carronero === undefined) return '';
   const todo = datos.luzGanada + datos.cazaDe + datos.carronaDe;
   const parte = (v) => `${entero((100 * v) / todo)} %`;
-  const vias = todo > 0 ? ` · ha vivido de luz ${parte(datos.luzGanada)}, caza ${parte(datos.cazaDe)} y carroña ${parte(datos.carronaDe)}` : '';
+  // Lo que come de los recursos que se agotan (experimento 29) no se apunta por organismo: se avisa.
+  const sin = datos.aptitud === undefined ? '' : ' (sin contar los recursos que se agotan)';
+  const vias = todo > 0 ? ` · ha vivido de luz ${parte(datos.luzGanada)}, caza ${parte(datos.cazaDe)} y carroña ${parte(datos.carronaDe)}${sin}` : '';
   return ` · cifra carroñera ${entero(datos.carronero)}${vias} · carroña de la casilla ${entero(datos.carrona)}`;
 }
