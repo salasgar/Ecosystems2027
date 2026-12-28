@@ -136,7 +136,8 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 No he tocado ninguno: lo decide Juan Luis. Las «frases actuales» son las de `main`.
 
-**Ojo:** la rama `correcciones-auditoria`, sin fusionar, reescribe estos mismos hallazgos, así que con ella las «frases actuales» ya no coincidirían, y les pone avisos «en revisión». Todos piden repetirlo con otras tablas de código, y eso ya está hecho. Algunos dicen algo más, que hay que conservar: en 8.21, que 100 años pueden ser pocos y que con la tabla de la nota no se distinguen 75, 102 y 150 letras;
+**Ojo:** la rama `correcciones-auditoria`, sin fusionar, reescribe estos mismos hallazgos, así que con ella las «frases actuales» ya no coincidirían, y les pone avisos «en revisión». Todos piden repetirlo con otras tablas de código, y eso ya está hecho. Algunos dicen algo más, que hay que conservar: en 8.10, que no están separados el sitio y las posiciones donde puede aparecer un código; en 8.13, que la diferencia la sostienen los extremos;
+en 8.19, que el criterio de antemano, leído de forma estricta, no se cumple con 75 ni 102 letras; en 8.21, que 100 años pueden ser pocos y que con la tabla de la nota no se distinguen 75, 102 y 150 letras;
 en 8.23, que 2 de 6 con 300 letras es poco. El del 8.20 (el control no podía dar otra cosa) queda recogido en la propuesta. Esa rama ya choca hoy con `main` en varios archivos.
 
 | Nº | Frase actual | Propuesta | En qué se apoya |
@@ -163,7 +164,7 @@ El 8.22 y el 8.25 se quedan como están; al 8.22 se le puede añadir lo dicho en
 | 8.13 | `EXPERIMENTO.md` 680-683 («hay más tipos cuanto más sitio hay»: atribuye al sitio lo que la medida no separa), 857-859, 885-888 y 1337-1339; `capacidades/descripcion.html` 35 y 38 (texto alternativo, tabla 0) |
 | 8.19 | `EXPERIMENTO.md` 1620-1623; `sustancias/descripcion.html` 17 y 39; `experimentos/IDEAS.md` 18 («ahí sí conviven especialistas de cada zona, más cuanto más largo es el cromosoma») |
 | 8.20 | `EXPERIMENTO.md` 1624-1627, 1646 y 1648-1650; `sustancias/descripcion.html` 18 («Lo que las da es que el tablero sea desigual»), 40 y 68 |
-| 8.21 | `EXPERIMENTO.md` 1600-1604 (vale para la tabla 0), 1628-1629, 1643 (tabla 0), 1648-1650 y 1654-1659; `sustancias/descripcion.html` 18, 41, 44 (texto alternativo, tabla 0), 67 (tabla 0, que es la que carga la app) y **74** («Lo que no se sabe todavía», visible en la app: es la misma pregunta abierta de `HALLAZGOS.md`); `experimentos/IDEAS.md` 18 |
+| 8.21 | `EXPERIMENTO.md` 1466-1475 (pilotos de 20 años: «lo que frena es encontrar el código nuevo, no el sitio»; matizar con la hipótesis de 1A), 1600-1604 (vale para la tabla 0), 1628-1629, 1643 (tabla 0), 1648-1650 y 1654-1659; `sustancias/descripcion.html` 18, 41, 44 (texto alternativo, tabla 0), 67 (tabla 0, que es la que carga la app) y **74** («Lo que no se sabe todavía», visible en la app: es la misma pregunta abierta de `HALLAZGOS.md`); `experimentos/IDEAS.md` 18 |
 | 8.23 | `EXPERIMENTO.md` 1634-1636 y 1644-1645 (tabla 0); `sustancias/descripcion.html` 48 (texto alternativo, tabla 0) y 49 |
 | «Una sola tabla del código», en los límites | `EXPERIMENTO.md` 905-907 y 1667-1668: añadir que estas comprobaciones usan otras dos |
 | Todos | `experimentos/HALLAZGOS.md` 189-200, 224-237 y la pregunta abierta de los cromosomas cortos |
