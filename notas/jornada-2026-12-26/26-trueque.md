@@ -1,7 +1,6 @@
 # Experimento 26: ¿evoluciona el trueque?
 
-**Estado (26-12, 21:20):** diseño corregido tras una revisión independiente y comiteado en la rama `experimento-26` (`b10c563` y `3195efd`). Son 198 simulaciones, entre 105 y 160 minutos por el reloj, en dos tandas en cola:
-`exp26-principal` y `exp26-principal-2` (130 minutos de tope cada una, 6 hilos). Llevan la misma orden: la segunda acaba lo que la primera no haya empezado. Todavía no hay resultados.
+**Estado (28-12):** tanda completa (198 simulaciones, 54 minutos) y analizada en la rama `experimento-26`, con `main` ya juntado. Revisado por otra sesión en dos pasadas (`revisiones/conclusiones-26.md`); los cambios que pidió, de texto, están hechos. **Fusionado en `main` y subido** (`269deda`, 28-12, 16:56).
 
 ## Qué se ha hecho
 
@@ -9,11 +8,12 @@
   gen, la disposición al trueque: la probabilidad de ofrecer a un vecino y la de aceptar cuando le ofrecen. Solo hay trato si los dos quieren y a cada uno le sobra lo que da.
 - **El coste** es el turno: el que ofrece no puede criar en ese ciclo.
 - **Los controles:** tratos que no mueven nada, tratos que ni mueven ni cuestan, minerales repartidos por igual, y cinco grados de contraste entre las dos mitades.
-- **Dos ambientes:** con el tablero lleno, donde nadie puede moverse, y con huecos, porque se muere ocho veces más.
+- **Dos ambientes:** con el tablero lleno, donde casi nadie puede moverse, y con huecos, porque se muere ocho veces más.
 - **Las preguntas, los criterios con sus cifras y las predicciones** están en `experimentos/26-trueque/EXPERIMENTO.md`, comiteados antes de la tanda, junto con el programa que hará las cuentas.
 - **Comprobado:** pasan los 502 tests. Con la regla apagada, los diez experimentos guardados dan lo mismo que `origin/main` número a número (dos semillas, un año, tablero pequeño),
   y el mundo de este experimento sin la regla, también. El programa de análisis lo he probado con datos inventados a partir de los pilotos.
-- **Sin comprobar:** el guion de la tanda (`lanza.sh`) solo lo he ensayado en seco. No he abierto la app. No está aún en el selector ni tiene descripción.
+- **Comprobado después de la tanda:** otro programa, escrito desde la ficha (`experimentos/26-trueque/comprobacion.py`), da las mismas cifras de partida que el de análisis. Con `main` juntado, la regla apagada da lo mismo que `main` y encendida repite ocho simulaciones de la tanda
+  (cuatro enteras y cuatro de tres años). Pasan los 865 tests. He abierto la app en un Chrome sin ventana: el mapa, el detalle de la casilla y la descripción se ven bien.
 
 ## Revisión independiente del diseño (`revisiones/diseno-26.md`)
 
@@ -37,13 +37,24 @@ estaban. Faltaba un criterio que dijera si el trueque se mantiene, y qué se dir
 
 ## Conclusiones
 
-Ninguna todavía. En los pilotos, de 4 años y con **una sola semilla** por caso:
+Medido (12 semillas por caso, sin revisar por ti):
 
-- Con el tablero lleno y mucho contraste (0,8), la disposición sube junto a la frontera (0,64, con el gen testigo en 0,36) y dentro no. Los tratos se quedan en las dos columnas que tocan la frontera.
-- Con contrastes de 0,6 o menos no sube.
-- Con huecos sube en todo el tablero (0,83), y los organismos corren mucho. Por la frontera pasan a pie unas cuarenta veces más minerales que por trueque: cada uno va a buscar lo que le falta.
+- **Con el tablero lleno y mucho contraste (0,8), el trueque aparece junto a la frontera, aunque ofrecer cueste el turno.** La disposición sube de 0 a 0,63. El gen que no hace nada se queda en 0,48, y si los tratos cuestan pero no mueven nada, en 0,33.
+- **Empieza a compensar con un contraste entre 0,7 y 0,8** (0,75 si se unen con una recta; entre los dos no he simulado nada). Con 0,7 o menos, no.
+- **Con 0,8 y con 0,6 da igual cómo se empiece.** Con 0,8 aparece y se mantiene; con 0,6, ni una cosa ni la otra. Cerca del umbral no lo he probado.
+- **Con huecos sube en todo el tablero** (0,79), pero ahí ofrecer casi no cuesta.
+- **Con huecos, los minerales cruzan a pie y parte se cambia después al otro lado.** Por la frontera pasa a pie 46 veces más que en tratos entre zonas (10 con contraste 0,4). Pero el 89 % de los tratos se hace dentro de una zona, y el trueque aporta como mucho el 42 % del mineral escaso de las crías. No he medido si
+  alguien se especializa en llevarlo. Con el tablero lleno no hay cadenas hacia dentro.
+- **El trueque ayuda a criar a la columna que toca la frontera y perjudica a la siguiente** (con el tablero lleno y contraste 0,8; mirado después de ver los datos). La primera cría un 25 % más que las de dentro, pero un 7 % ya sale sin efecto de los tratos: el trueque añade 18,3 puntos. A la segunda le quita 7,8. El conjunto no cría más.
 
-**Ojo con el alcance:** la ventaja está puesta en las reglas. Un sí querrá decir que basta para que el trueque se extienda desde cero, no que el comercio aparezca de la nada.
+**Sin contestar:** si en el mismo sitio y momento deja más descendientes el más dispuesto, y si con huecos se corre más para buscar minerales. En la segunda falló mi criterio: el gen testigo de la velocidad no tiene techo y no servía de vara.
+
+**Predicciones falladas:** el umbral (dije 0,5 antes de los pilotos y entre 0,6 y 0,7 después), que con contraste 0,7 subiría algo, y que el precio subiría hacia 1 (no se mueve). Por poco, la disposición con el tablero lleno (dije 0,65 o más) y con huecos (0,8 o más).
+
+**Ojo con el alcance:** la ventaja está puesta en las reglas. El resultado dice que basta para que el trueque se extienda desde cero, no que el comercio aparezca de la nada. Que sin contraste no haya trueque, y que con el tablero lleno los
+tratos se queden en la frontera, también sale de las reglas.
+
+*Hipótesis, sin probar:* la disposición es alta unas columnas más adentro de donde hay tratos porque allí viven descendientes de los de la frontera.
 
 ## Decisiones que he tomado yo y que puedes cambiar
 
@@ -51,7 +62,7 @@ Ninguna todavía. En los pilotos, de 4 años y con **una sola semilla** por caso
 - **El coste es perder el turno de criar**, no energía, que aquí sobra.
 - **Un solo gen** para ofrecer y aceptar. Alternativa: dos, y ver si sale quien espera a que le ofrezcan.
 - **Se cambia uno por uno.** El tipo de cambio como gen va en una serie aparte, sin veredicto.
-- **El mundo con huecos también decide.** Empezó como prueba. Sin huecos nadie puede moverse, y no podría salir ningún transportista.
+- **El mundo con huecos también decide.** Empezó como prueba. Sin huecos casi nadie puede moverse, y no podría salir ningún transportista.
 - **Sin ataques.** Alternativa: que además se pueda robar comiéndose al vecino, como en el experimento 6.
 
 ## Ideas que han surgido
@@ -61,12 +72,12 @@ Ninguna todavía. En los pilotos, de 4 años y con **una sola semilla** por caso
 - Recordar con quién se ha tratado bien, o elegir al vecino que pide menos.
 - Entregar primero uno y después el otro, para que se pueda engañar.
 
+- Medir el umbral con contrastes entre 0,72 y 0,78, y con otro coste de ofrecer.
+- Un muro de una casilla que deje tratar y no pasar.
+
 ## Pendiente
 
-- Cuando acabe la tanda: resultados y hallazgos en la ficha, `HALLAZGOS.md`, `IDEAS.md` y `README.md`, gráficas, mapa de la disposición y descripción en la app,
-  `traspaso-experimento-26.md` y fusión.
-- **Si la cola va despacio, puede no caber todo.** A partir del lunes a las 13:30 no empieza ninguna serie más; lo que haya salido hasta entonces queda con su informe.
-- **Al fusionar:** en una fusión de prueba, sin conflictos con `origin/main` ni con los experimentos 18 y 20 a 25. Con el 27 y el 28 no lo he mirado.
+- Nada del experimento. Lo que sigue está en «Ideas que han surgido».
 
 ## Incidencias
 

@@ -1,6 +1,24 @@
 # Experimento 29: recursos que se agotan. ¿Salen varios oficios a la vez?
 
-**Estado (26-12, noche):** diseño, motor, tests y herramientas en la rama `experimento-29`. El diseño ya está corregido tras la revisión independiente. Las tandas `exp29-principal` y `exp29-principal-2` están en la cola y no han empezado. **Todavía no hay resultados.**
+**Estado (28-12, 17:15):** terminado, revisado en dos pasadas por otra sesión de Claude, fusionado en `main` y subido a GitHub (`31f1a3e`). La tanda está completa (21 series, 168 simulaciones, sin cortes). **Sin revisar por Juan Luis.**
+
+## Conclusiones
+
+Son 8 semillas por serie. Los criterios y las predicciones estaban comiteados antes de la tanda y no se han tocado.
+
+**Lo medido:**
+
+- **Sí: la población se parte sola en tres oficios que conviven en equilibrio.** Todos empiezan de generalistas iguales y en un año hay tres grupos de un tercio, que siguen a los 24 años (8 semillas de 8). Si uno se deja en la cuarta parte, en un cuarto de año ha vuelto.
+- **Lo que da el equilibrio es que cada recurso se agote por su lado.** Si lo comido se descuenta de los tres por igual, también salen especialistas, pero los que escasean no vuelven y se van perdiendo poco a poco: a los 24 años queda uno solo en 3 semillas de 8. Que no vuelvan sale casi de la propia regla; lo que no estaba asegurado es que en el caso principal volvieran.
+- **También hacen falta,** con el coste de la serie principal, que la comida escasee, que ser generalista cueste y comer a más de una casilla. Con diez veces más comida (con el doble no), sin coste o a 1 casilla, queda un solo grupo.
+- **Cuanto más cerca se come, más tiene que costar ser generalista.** A 1 casilla, con la medida que había fijado, no salen oficios estables ni con el coste mayor que he probado. **Pero ahí el resultado depende de la medida** (lo encontró la revisión, después de ver los datos): con un corte algo más fino entre grupos hay dos o tres en todas las semillas con costes de 2 y 2,25, y donde hay tres cada uno vive de dos recursos. No se ha probado si se recuperan.
+- **Mirado después de ver los datos:** en la serie principal, con los tres oficios ya formados, no he visto a ningún linaje cambiar de oficio; con un coste menor o comiendo a 2 casillas, alguno sí (0,3-0,4 % al año), y siguen los tres. Es lo que pide la característica 1.
+
+**Está puesto en las reglas:** que los oficios de un solo recurso sean tres como mucho (hay tres recursos) y que el generalista coma menos. Que con comida de sobra o sin coste no haya oficios sale casi de la aritmética.
+
+**Hipótesis, sin comprobar:** con el coste principal y a 1 casilla no se parten porque un especialista vive rodeado de sus crías, que agotan lo mismo que él.
+
+**Predicciones falladas:** que sin premio al raro quedara un solo oficio en al menos la mitad de las semillas (3 de 8), y que comiendo a 1 casilla bastara un coste de 2 (0 de 8 con la medida fijada; con el corte más fino, no habría fallado).
 
 ## Qué se ha hecho
 
@@ -11,18 +29,6 @@
   aptitudes no sirven; comer a 1 y a 2 casillas en vez de a 3; varios costes; vez y media y el doble de comida; y empezar todos del mismo oficio.
 - **La prueba que decide:** al acabar, se deja cada grupo en la cuarta parte y se mira si vuelven todos. Que haya varios grupos no basta, porque también pueden estar desapareciendo poco a poco.
 - **Las preguntas, los criterios con sus cifras y las predicciones** están en `experimentos/29-recursos-que-se-agotan/EXPERIMENTO.md`, comiteados antes de la tanda, junto con el programa que hará las cuentas.
-
-## Conclusiones
-
-Ninguna todavía. En los pilotos, de 4 a 8 años y con **una sola semilla** por caso:
-
-- Con los tres ingredientes, la población se partió en tres especialistas de un tercio cada uno en menos de dos años. Si uno se dejaba en el 8 %, volvía al 33 % en un cuarto de año.
-- Si lo comido se descuenta de los tres recursos por igual, también salieron tres especialistas, pero desiguales (63, 19 y 18 %), y los pequeños no se recuperaban al enrarecerlos.
-- Sin coste, o con diez veces más comida, un solo grupo.
-- **Hace falta algo más que no estaba en el encargo:** comer un poco lejos. A 1 casilla, con el mismo coste, todos siguen de generalistas. Mi explicación, sin comprobar: un especialista rodeado
-  de sus crías agota lo suyo.
-
-**Ojo con el alcance:** los tres recursos y el coste están puestos en las reglas. Un sí querrá decir que con eso basta para que salgan oficios que conviven, y no pueden salir más de tres.
 
 ## Decisiones que he tomado yo y que puedes cambiar
 
@@ -59,13 +65,12 @@ Todas de Claude, 2026-12-26, sin revisar por Juan Luis.
 
 ## Pendiente
 
-- Cuando acaben las tandas: resultados en la ficha, `HALLAZGOS.md`, `IDEAS.md`, `README.md`, descripción y selector de la app, y fusión.
-- **Tiempo:** calculo unos 90 minutos, y 111 con un 25 % de margen. La primera tanda deja de empezar simulaciones a los 105 minutos; la segunda acaba lo que falte, y si no falta nada termina enseguida.
-  El lunes a partir de las 13:15 no empieza ninguna.
+- Que decidas si te convencen las decisiones de arriba.
 
 ## Comprobado y sin comprobar
 
-- **Comprobado:** pasan todos los tests. Con la regla apagada, los 12 archivos de parámetros anteriores dan lo mismo que `origin/main` número a número con tres semillas (tablero pequeño, un cuarto de año).
-  El control nuevo, en un piloto de 2 años, da lo mismo que le dio al revisor.
-- **Sin comprobar:** `lanza.sh` entero (solo su sintaxis y la hora límite). La duración sale de pilotos hechos con el Mac muy cargado. No he abierto la app ni probado la fusión con los demás experimentos.
-  No hay piloto de comer a 2 casillas ni de vez y media de comida, a propósito. El de doble comida y el de 1 casilla con coste de 2,25 no acabaron en sus dos minutos.
+- **Comprobado:** un recuento hecho con otro programa da los mismos números en las 21 series. Con la regla apagada, 22 fichas (también la del trueque, encendido) dan lo mismo que `main` (`269deda`) con tres semillas. Con el código ya juntado, diez simulaciones de la tanda se repiten iguales (tres enteras y siete en su primer tramo),
+  y catorce mundos ya maduros, de catorce series, siguen igual medio año más con el código de la tanda que con el juntado.
+  He abierto la app en un Chrome aparte: carga el experimento, pinta el mapa por aptitudes y se ven los tres colores.
+- **Añadido a la app:** los colores «Aptitudes para cada recurso» y su testigo. También he quitado, solo con esta regla, un aviso del panel que decía que nadie podía sobrevivir quieto.
+- **Sin comprobar:** la hipótesis de los parientes, y si el resultado aguanta en tableros más grandes, con más recursos o con ataque.

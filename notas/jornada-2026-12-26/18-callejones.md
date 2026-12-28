@@ -113,6 +113,14 @@ ayuda, un porcentaje y que `completar-parametros.mjs` no escriba si hay conflict
 Una diferencia con lo que proponía: decía que la ampliación puede desmentir que mande pasar del techo. No puede: con la nota no salió ninguno, así que no hay un mínimo de su tasa, y pocas salidas con la tabla 2 encajan
 con las dos explicaciones. En la ficha queda escrito, antes de que corra, qué resultado iría en contra de que mande solo el código (19 o más salidas, y pronto).
 
+## La ampliación, a falta de una parte (28 de diciembre, 18:10)
+
+Corrió de 16:28 a 18:07 y acabó tres de sus cuatro partes: las dos de la tabla 2 (24 linajes) y las semillas 1 a 6 de 12 letras. La cuarta, las semillas 7 a 12, no cabía en el tiempo
+que le di y no llegó a empezar; no se ha perdido nada. Está en la cola como `exp18-ampliacion-2`. Hace falta: los criterios de 12 letras piden 12 semillas. El análisis se hará con todo.
+
+Al comprobar qué había acabado he visto en el registro el nivel final de cada simulación. No he abierto el informe ni aplicado los criterios, que están escritos de antes y no cambian. La parte que falta se
+corre porque el diseño la pide, no por lo visto.
+
 ## Decisiones que he tomado yo y que puedes cambiar
 
 - No recorto el diseño: por lo medido, con la corrida larga pide de 115 a 170 minutos con 6 hilos, así que puede pasar del presupuesto de 150. Si
