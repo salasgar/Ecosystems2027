@@ -530,3 +530,21 @@ letra, 64 × 32 casillas y 50 años como mucho.
 - **24.5. Más mortalidad de los hospedadores no da más robo, y un contagio que llega más lejos da menos.** De un cuarto de la mortalidad normal a la normal no se nota diferencia; al doble baja un 3 % y al cuádruple, un 10 % (6 y 5 semillas,
   frente a 12; ese desglose, mirado después). Con el contagio a todo el tablero, 0,82 veces (6 semillas). La ficha predecía que subiría con la mortalidad, y Boots y Sasaki (1999), que subiría con el alcance.
 - **24.6. Los parásitos pueden acabar con los hospedadores, y siempre ha sido en menos de un año:** en 7 corridas, con luz constante (2 de 6), contagio lejos (2 de 6 con radio 4; 2 de 6 con umbral 0,2 y radio 2) o robo inicial alto (1 de 6).
+
+## Experimento 25: quedarse pegado a la madre
+
+Ficha: [25-colonias/EXPERIMENTO.md](25-colonias/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Primer paso de la característica 4: vivir en colonia, sin reparto del trabajo. La defensa compartida está puesta en las reglas, y defender no cuesta nada. Todo vale para 64 × 32
+casillas, 30 años y un solo tamaño de mutación del apego (0,05). El apego es la probabilidad de que cada hija nazca unida a su madre. Con una defensa tan grande y gratis, un sí en 25.1 era casi seguro; lo informativo es 25.2.
+
+- **25.1. Si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero:** el apego sube de 0 a 0,893 (0,891 a 0,896) en las 12 semillas, y se llega a lo mismo empezando en 1 (6 semillas). Sin esa defensa, y con las hijas sueltas a 3 casillas o menos, se queda
+  en 0,427 (12 semillas), por debajo de un gen que no hace nada (0,503). Si las hijas sueltas nacen siempre al lado, sale igual (0,893; 12 semillas).
+- **25.2. Cuanto más defienden los unidos, más sube el apego, sin un salto.** Con el 10 % de las veces ya se cumple el criterio fijado, por poco (0,172 por encima del gen que no hace nada; se pedía 0,15); con el 3 %, no: compensa el
+  coste de nacer unido y poco más (6 semillas en cada caso). Con el 10 %, cada unido quita alrededor de un 9 % del riesgo de ser comido. En un tablero con menos borde, el 10 % podría no llegar.
+- **25.3. Como era de esperar, porque la ventaja solo existe si alguien ataca, sin ataques no evoluciona:** el apego queda por debajo de su testigo (−0,136 si las sueltas nacen a 3 casillas o menos, 12 semillas; −0,043 si nacen al lado, 6).
+- **25.4. Si los unidos se defienden y hay ataques, al que nace unido le va mucho mejor:** a los 30 días vive el 55 %, frente al 7 % de los que nacen sueltos. Contándolo a él, quedan 0,63 vivos más (0,59 a 0,66), de los que 0,15 son
+  descendientes (12 semillas).
+- **25.5. Con colonias, las muertes por ataque casi desaparecen:** de 118 comidos por organismo y año en los mundos sin esa defensa a 3,75 en los que la tienen. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el
+  ataque y en parte porque los genes acaban siendo otros (el de ataque, 1,49 en vez de 4,45; el de defensa, 41 en vez de 33). El 72 % vive en colonias de 5 o más; la mayor de los diez últimos años tiene 46, y la mayor de los 30 años, 61 (12 semillas).
+- **25.6. Nacer unido, sin defensa pero con ataques, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas).**
+  Puede ser un efecto de los bordes del tablero. Lo apoya una prueba corta del revisor (2 semillas por tablero), pero está pendiente de comprobar. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.

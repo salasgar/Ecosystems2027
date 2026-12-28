@@ -106,6 +106,9 @@ test('visibles: de los mecanismos apagados solo se ve el interruptor', () => {
   assert.deepEqual(delGrupo(p, 'parasitos'), []);
   assert.deepEqual(delGrupo(ficha('08-cromosoma-circular'), 'parasitos'), ['parasitos']);
   assert.ok(delGrupo(ficha('24-parasitos'), 'parasitos').includes('umbralInfeccion'));
+  assert.deepEqual(delGrupo(p, 'uniones'), ['uniones']);
+  assert.deepEqual(delGrupo(ficha('04-depredadores'), 'uniones'), []); // tampoco las uniones con la cadena trófica
+  assert.ok(delGrupo(ficha('25-colonias'), 'uniones').includes('probDefensaUnida'));
 });
 
 test('visibles: un mecanismo encendido se puede apagar siempre', () => {

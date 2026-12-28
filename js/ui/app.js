@@ -7,7 +7,7 @@ import { CIFRAS, medianaDeCifra } from '../motor/cifras.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
-import { clavesVisibles, colorConSentido, conLoVivido, conParasitos } from './visibles.js';
+import { clavesVisibles, colorConSentido, conLoVivido, conParasitos, conUniones } from './visibles.js';
 import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -19,6 +19,7 @@ import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import { detalleRutas, esColorDeRutas, leyendaDeRutas } from './rutas.js';
 import { detalleParasitos } from './parasitos.js';
+import { detalleUniones, ESCALAS_UNIONES } from './uniones.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -358,7 +359,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -784,8 +785,8 @@ async function cargarExperimento(carpeta) {
   try {
     experimento = await leerFicha(carpeta);
     // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
-    // longitud del cromosoma cambia, las letras; con parásitos, quién los tiene.
-    const colorCapacidades = conParasitos(experimento.parametros) ? 'parasitos' : conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
+    // longitud del cromosoma cambia, las letras; con parásitos, quién los tiene; con uniones, las colonias.
+    const colorCapacidades = conUniones(experimento.parametros) ? 'colonia' : conParasitos(experimento.parametros) ? 'parasitos' : conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
     if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
       $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
@@ -800,6 +801,7 @@ async function cargarExperimento(carpeta) {
       abrirGrupo($('formulario'), 'rutas');
     }
     if (conParasitos(experimento.parametros)) abrirGrupo($('formulario'), 'parasitos');
+    if (conUniones(experimento.parametros)) abrirGrupo($('formulario'), 'uniones');
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
@@ -818,6 +820,7 @@ async function cargarExperimento(carpeta) {
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
       || (esColorDeRutas(modoColor) && experimento.parametros.rutas !== 'si')
       || (modoColor === 'parasitos' && !conParasitos(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_UNIONES, modoColor) && !conUniones(experimento.parametros))
       || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))

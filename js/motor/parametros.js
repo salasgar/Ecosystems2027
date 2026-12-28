@@ -15,6 +15,7 @@ export const GRUPOS = [
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
+  { clave: 'uniones', nombre: 'Uniones entre madre e hija (experimento 25)' },
   { clave: 'cromosoma', nombre: 'Cromosoma circular (experimento 8)' },
   { clave: 'rutas', nombre: 'Rutas metabólicas al azar (experimento 17)' },
   { clave: 'parasitos', nombre: 'Parásitos con un hospedador modelo (experimento 24)' },
@@ -144,6 +145,24 @@ export const DEFINICIONES = [
   { clave: 'umbralParentescoInicialMin', grupo: 'capacidades', nombre: 'Umbral de parentesco al empezar: mínimo', defecto: 0, min: 0, max: 33, cambio: 'reiniciar' },
   { clave: 'umbralParentescoInicialMax', grupo: 'capacidades', nombre: 'Umbral de parentesco al empezar: máximo', defecto: 33, min: 0, max: 33, cambio: 'reiniciar',
     ayuda: 'Con umbral 0 se ataca a todos; con más de 32, a nadie.' },
+
+  // --- Uniones entre madre e hija (experimento 25). Con «No», nada de este grupo interviene.
+  { clave: 'uniones', grupo: 'uniones', nombre: 'Las hijas pueden nacer unidas a su madre', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí, según el gen de apego de la madre']],
+    ayuda: 'Cada organismo lleva el gen de apego: la probabilidad de que cada hija suya nazca unida a él, en una de las 8 casillas vecinas. Una colonia es un grupo conectado por uniones. La unión se deshace al morir uno de los dos o al cambiar de casilla. Por sí sola no da ni quita nada: lo que hace va en las dos opciones siguientes. No funciona con la cadena trófica ni con la distancia de nacimiento heredable.' },
+  { clave: 'defensaUnida', grupo: 'uniones', nombre: 'Los unidos se defienden', defecto: 'no', cambio: 'nada',
+    opciones: [['no', 'No'], ['si', 'Sí: hay que ganar a la presa y a cada uno de los unidos a ella']],
+    ayuda: 'Quien ataca a un organismo tiene que ganarle a él y también, uno por uno, a los que estén unidos directamente a él (menos a sí mismo, si es uno de ellos). Cuenta la mayor de las defensas, no la suma.' },
+  { clave: 'probDefensaUnida', grupo: 'uniones', nombre: 'Probabilidad de que cada unido defienda', defecto: 1, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Solo si los unidos se defienden. En cada ataque se sortea, para cada unido a la presa, si la defiende. Con 1 defienden siempre; cuanto menor, menos vale estar unido.' },
+  { clave: 'anclaUnida', grupo: 'uniones', nombre: 'Los unidos no se mueven', defecto: 'no', cambio: 'nada',
+    opciones: [['no', 'No: se mueven, y al cambiar de casilla se sueltan'], ['si', 'Sí: ni saltan ni pagan el salto']],
+    ayuda: 'Con «sí», quien está unido a alguien se queda en su casilla hasta que el otro muere.' },
+  { clave: 'sigmaApego', grupo: 'uniones', nombre: 'Mutación del apego (σ)', defecto: 0.05, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro. El testigo del apego muta igual y no hace nada.' },
+  { clave: 'apegoInicialMin', grupo: 'uniones', nombre: 'Apego al empezar: mínimo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
+  { clave: 'apegoInicialMax', grupo: 'uniones', nombre: 'Apego al empezar: máximo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Con los dos a 0, todos empiezan siendo solitarios.' },
 
   // --- Cromosoma circular (experimento 8). Con «No», nada de este grupo interviene.
   { clave: 'cromosoma', grupo: 'cromosoma', nombre: 'Cromosoma circular', defecto: 'no', cambio: 'reiniciar',
@@ -454,6 +473,9 @@ export function validar(entrada = {}) {
     p.eleccionAtaque = 'fija';
     p.cadenaTrofica = 'no';
   }
+  // Uniones (experimento 25): no están pensadas para dos capas de organismos ni para crías lanzadas lejos.
+  if (p.cadenaTrofica === 'si' || p.distanciaHeredable === 'si' || (p.cromosoma === 'si' && p.distanciaCromosoma === 'si')) p.uniones = 'no';
+  if (p.apegoInicialMin > p.apegoInicialMax) [p.apegoInicialMin, p.apegoInicialMax] = [p.apegoInicialMax, p.apegoInicialMin];
   // Parásitos (experimento 24): su modelo se compara con el cromosoma del hospedador; sin cromosoma no puede haberlos.
   if (p.cromosoma !== 'si') p.parasitos = 'no';
   if (p.tipoRobo === 'fraccion' && p.roboInicialMax > 1) p.roboInicialMax = 1;

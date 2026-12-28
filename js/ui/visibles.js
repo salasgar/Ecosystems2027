@@ -27,6 +27,8 @@ export const conMedio = (p) => conRutas(p) && p.medio !== 'no';
 export const conSexo = (p) => conCromosoma(p) && p.sexo !== 'no';
 /** Hay parásitos dentro de los organismos (experimento 24). */
 export const conParasitos = (p) => conCromosoma(p) && p.parasitos === 'si';
+/** Las hijas pueden nacer unidas a su madre (experimento 25). */
+export const conUniones = (p) => p.uniones === 'si';
 /** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
 export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
 export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
@@ -172,6 +174,11 @@ const REGLAS = {
   aniosAmbiente: conCromosoma,
   letrasAmbiente: (p) => conCromosoma(p) && p.aniosAmbiente > 0,
   parasitos: conCromosoma, // experimento 24
+  // Experimento 25. No conviven con la cadena trófica ni con la distancia de nacimiento heredable.
+  uniones: (p) => !conCadena(p) && !conDistanciaHeredable(p),
+  defensaUnida: (p) => conUniones(p) && conAtaque(p),
+  probDefensaUnida: (p) => conUniones(p) && conAtaque(p) && p.defensaUnida === 'si',
+  anclaUnida: (p) => conUniones(p) && seMueven(p),
 
   // Rutas metabólicas
   semillaRutas: conRutas,
@@ -220,6 +227,7 @@ for (const d of DEFINICIONES) if (d.grupo === 'cadena') REGLAS[d.clave] ??= conC
 // Por grupo, su interruptor y cuándo está encendido: los demás parámetros del grupo solo se ven con él.
 const MECANISMOS = {
   parasitos: ['parasitos', conParasitos], // experimento 24
+  uniones: ['uniones', conUniones],       // experimento 25
 };
 for (const d of DEFINICIONES) {
   const [interruptor, encendido] = MECANISMOS[d.grupo] ?? [];
@@ -264,6 +272,9 @@ const REGLAS_COLORES = {
   rutas: conRutas,
   numeroRutas: conRutas,
   parasitos: conParasitos,
+  colonia: conUniones,
+  apego: conUniones,
+  testigoApego: conUniones,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
   tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,

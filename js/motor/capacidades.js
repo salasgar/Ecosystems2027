@@ -19,6 +19,7 @@
 // en cada turno (la luz) va escrito en línea en ciclo.js.
 
 import { entero32 } from './azar.js';
+import { defensaDeUnidos, soltar } from './uniones.js';
 
 /** Unidades que se reparten entre las tres capacidades. */
 export const TOTAL_CAPACIDADES = 100;
@@ -112,6 +113,14 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   }
   const gana = p.capacidades === 'proporcionales' ? a * E > d * presa : a > d;
   if (!gana) return E;
+  if (mundo.uniones !== null && p.defensaUnida === 'si') {
+    // Experimento 25: hay que ganarles también a los que están unidos a la presa.
+    const suya = mundo.ataques !== null ? mundo.defensas[tipo] : tipo2 ? mundo.defensa2 : mundo.defensa;
+    if (!((p.capacidades === 'proporcionales' ? a * E : a) > defensaDeUnidos(mundo, i, j, suya, est))) {
+      cont.defendidos++;
+      return E;
+    }
+  }
   let comido = p.aprovechamientoPresa * presa;
   if (comido > C - E) comido = C - E;
   cont.ingresoPresas += comido;
@@ -121,6 +130,7 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
   if (tipo > 0) cont[MUERTES_TIPO[tipo]]++;
   // Los dos últimos datos son quién se lo come y cuánta energía gana (para medir; no cambian nada).
   if (mundo.alMorir !== null) mundo.alMorir(j, t, false, false, true, i, comido);
+  if (mundo.uniones !== null) soltar(mundo, mundo.celda[j]);
   mundo.rejilla[mundo.celda[j]] = -1;
   mundo.celda[j] = -1;
   mundo.muertos[mundo.nMuertosCiclo++] = j;

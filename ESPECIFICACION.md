@@ -411,6 +411,23 @@ Con `medio = no` (por defecto) nada de esto interviene. No gasta azar en ningún
   o de las propias rutas, y como mucho toda la energía que quede. Se anota en `danoToxico`, aparte del gasto fijo.
 - Hacen falta al menos 5 sustancias; si se piden menos, se ponen 5.
 
+## Uniones entre madre e hija (experimento 25)
+
+Se encienden con `uniones = si`; apagadas (por defecto) no gastan azar ni cambian nada. No funcionan con la cadena trófica ni con la
+distancia de nacimiento heredable (sea un gen o se lea del cromosoma): en esos casos se apagan. El código está en `js/motor/uniones.js`.
+
+- Cada organismo lleva el gen `apego`, entre 0 y 1, y su testigo `testigoApego`. Los dos mutan sumándoles `sigmaApego` · normal, con rebote en 0 y en 1.
+- En cada intento de criar, y antes de mirar la casilla, se sortea con probabilidad `apego` de la madre si la hija nacerá unida. Si sale que sí, se prueba una de las 8
+  casillas vecinas; si no, una del cuadrado de radio `radioCria`.
+- Una unión se deshace al morir uno de los dos o al cambiar uno de casilla. Una colonia es un grupo conectado por uniones.
+- `defensaUnida = si`: el atacante que ha ganado a la presa tiene que superar además la mayor de las defensas de los que están unidos directamente a ella, sin contarse
+  él. Con combate al azar cada uno saca su número, y con capacidades proporcionales se multiplica por su reserva. No hay reconocimiento de colonia.
+  Con `probDefensaUnida` menor que 1, en cada ataque se sortea antes, para cada unido, si defiende.
+- `anclaUnida = si`: quien está unido a alguien ni salta ni paga el salto.
+- `apegoInicialMin` y `apegoInicialMax`: rango del gen y del testigo en la siembra (por defecto, 0 y 0).
+
+Contadores: `nacidosUnidos` y `defendidos` (ataques que habrían ganado a la presa sola).
+
 ## Detalles de implementación que afectan a los resultados
 
 - **Sin coste no hay salto.** El salto solo se da si su coste es mayor que 0. Con
