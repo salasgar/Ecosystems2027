@@ -349,6 +349,22 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
   frente a 100, y con menos letras útiles y menos organismos. Con luz 6 también queda más corto (46). Por qué, no está
   comprobado.
 
+## Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo de los callejones
+
+Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. **Sin revisar por Juan Luis.** Los hallazgos de
+arriba no se han cambiado: el informe propone cómo quedarían.
+
+- **C1. No está confirmado que con tóxicos el cromosoma sea más corto (19.5).** Con 12 semillas nuevas por serie, 48 letras frente a 51: 3,3 menos [−2,5, 9,1]. Lo publicado era 17,5. No concluyente.
+- **C2. La convivencia prolongada del mundo de las 03:32 no se repite:** 0 de 12 mundos con sus mismos parámetros (el intervalo llega al 26 %). Tampoco está claro que las plantas expuestas y las
+  protegidas sean dos grupos: lo parecen en 2 de 11. Lo que sí se repite son los linajes duraderos de cazadores, en 4 de 12.
+- **C3. Con otras tres tablas de código pasa en 1 de 12 mundos.** Si depende de la tabla, no se sabe: son cuatro mundos por tabla.
+- **C4. En 120 años no se llega a una longitud única (19.1): confirmado,** con 12 semillas nuevas por partida. Desde 20, 40 y 80 letras se llega a 60, 75 y 86. La de partida deja huella de 20 a 40; de 40 a 80 no
+  es concluyente, y la distancia se va reduciendo.
+- **C5. En el experimento 16 hay persecución entre armas y talones,** con 3 armas y γ = 1 (12 semillas): el arma sube después de que suba el talón que aprovecha, y en los repartos que no hacen nada no pasa. Va
+  más deprisa que un año. Con γ = 1,5 falta simularlo.
+
+C1 y C4 son con la regla publicada de mutación de longitud (al nacer y por letra).
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La
