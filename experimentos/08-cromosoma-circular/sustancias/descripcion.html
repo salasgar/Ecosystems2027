@@ -14,8 +14,8 @@
     <li><strong>Cuatro zonas.</strong> El tóxico 1 está en la mitad este y el 2 en la mitad sur: queda un cuarto sin tóxicos (noroeste), dos con uno solo y uno con los dos (sureste).</li>
     <li><strong>El tóxico quita energía:</strong> sin resistencia, tanta como cuesta seguir vivo; con las 17 letras de la resistencia, nada.</li>
     <li><strong>Lo demás es como en la segunda parte:</strong> cromosomas al azar al principio, y fotosíntesis, ataque, defensa, movilidad y reproducción leídas de las letras. Resistir no cuesta energía, solo sitio.</li>
-    <li><strong>Lo que sale: sí hay formas de vida distintas.</strong> Con 75 letras o más conviven, casi siempre, especialistas del tóxico 1 y especialistas del tóxico 2, cada uno en su zona.</li>
-    <li><strong>Pero no porque falte sitio.</strong> Cuanto más largo es el cromosoma, más formas de vida hay. Lo que las da es que el tablero sea desigual.</li>
+    <li><strong>Lo que sale: sí hay formas de vida distintas.</strong> Con 75 letras o más conviven, en 5 o 6 simulaciones de cada 6, organismos que pueden vivir en zonas distintas. Los especialistas de los dos tóxicos a la vez, cada uno en su zona, están durante más de la mitad del tiempo en 3 de 6 con 75 letras y en 5 de 6 con 300.</li>
+    <li><strong>Pero no porque falte sitio.</strong> Cuanto más largo es el cromosoma, más formas de vida hay. Lo que las da es que el tablero sea desigual. <em>(En revisión: todo esto es con una sola tabla de código.)</em></li>
   </ul>
 </div>
 
@@ -36,9 +36,9 @@
   </figure>
 </div>
 <ol>
-  <li><strong>Cada zona tiene sus especialistas.</strong> Donde hay un tóxico viven organismos con la resistencia a ese tóxico y casi sin la otra. No son versiones mejores y peores de lo mismo: ninguno puede vivir en la zona del otro.</li>
-  <li><strong>Se debe a que el tablero es desigual.</strong> Con la misma cantidad de tóxico repartida por igual, todos acaban siendo capaces de vivir en todas partes: una sola forma de vida en las 12 simulaciones.</li>
-  <li><strong>Con el cromosoma corto hay menos, no más.</strong> Con 34 letras nadie sale del cuarto sin tóxicos; con 300, las dos zonas con un tóxico se llenan en las seis simulaciones.</li>
+  <li><strong>Cada zona tiene sus especialistas.</strong> Donde hay un tóxico viven organismos con la resistencia a ese tóxico y casi sin la otra. No son versiones mejores y peores de lo mismo: los especialistas de un tóxico no pueden vivir en la zona del otro.</li>
+  <li><strong>Se debe a que el tablero es desigual.</strong> Con la misma cantidad de tóxico repartida por igual, casi todos acaban siendo capaces de vivir en todas partes, y la resistencia media es la misma en las cuatro zonas; con el tablero desigual cambia de unas a otras 2 puntos o más. Aun así, no todos llevan las mismas resistencias.</li>
+  <li><strong>Con el cromosoma corto hay menos, no más.</strong> Con 34 letras nadie sale del cuarto sin tóxicos en 100 años; con 300, las dos zonas con un tóxico se llenan en las seis simulaciones.</li>
 </ol>
 <figure>
   <img src="../imagenes/sustancias-nichos.svg" alt="Puntos por simulación del número efectivo de nichos según las letras del cromosoma: la media sube de 1,02 con 34 letras a 3,42 con 300; con los tóxicos repartidos por igual se queda en 1" width="640" height="374">
@@ -49,8 +49,8 @@
   <figcaption>El cuarto con los dos tóxicos solo se puebla con 300 letras, y en dos simulaciones de seis.</figcaption>
 </figure>
 <ol start="4">
-  <li><strong>Hay especialistas aunque quepa todo.</strong> En 300 letras sobra sitio para las dos resistencias, y aun así solo las tiene uno de cada cuatro. En cada zona, la resistencia que no sirve se pierde por mutación.</li>
-  <li><strong>La depredación puede deshacerlo.</strong> De 47 zonas con tóxico que se poblaron, 13 volvieron a vaciarse. Sin ataque ni defensa, ninguna de 22.</li>
+  <li><strong>Hay especialistas aunque quepa todo.</strong> En 300 letras sobra sitio para las dos resistencias, y aun así, entre los años 50 y 100, solo las tiene uno de cada cuatro (aunque cada vez son más). Lo más probable es que en cada zona se pierda por mutación la que no sirve.</li>
+  <li><strong>La depredación puede deshacerlo.</strong> En 8 de las 24 simulaciones en que se pobló alguna zona con tóxico, alguna volvió a vaciarse. Sin ataque ni defensa, en ninguna de 12. Hacen falta más simulaciones para estar seguros.</li>
 </ol>
 <figure>
   <img src="../imagenes/sustancias-historia-75.svg" alt="Tres gráficas de una simulación de 100 años con 75 letras: las zonas con tóxico se llenan hacia los años 15 y 27 y se vacían hacia el 90, después de que la depredación pase del 50 % de las muertes" width="640" height="520">
@@ -65,7 +65,7 @@
 <ul>
   <li>Se carga la simulación de la gráfica (75 letras, semilla 3), con el mapa en el color «Resistencia a los tóxicos». Las casillas vacías están teñidas según el tóxico que tienen. Con el ritmo al máximo, la zona sur se llena hacia el año 15 y la este hacia el 27.</li>
   <li>En el grupo «Cromosoma circular» del panel, «Letras del cromosoma» con 34 deja a todos en el cuarto sin tóxicos, y con 300 se llena casi todo.</li>
-  <li>En el mismo grupo, el reparto de las sustancias «por igual» es el control: una sola forma de vida.</li>
+  <li>En el mismo grupo, el reparto de las sustancias «por igual» es el control: no hay especialistas de cada zona.</li>
   <li>Al pulsar en un organismo se ven sus niveles de resistencia a los dos tóxicos.</li>
 </ul>
 
