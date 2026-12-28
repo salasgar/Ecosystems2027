@@ -1073,7 +1073,7 @@ Ideas de Claude que salen de ahí (2026-12-28):
 
 - **Que se repartan el trabajo.** Que la defensa o la fotosíntesis de cada uno pueda depender, por un gen, de cuántos unidos tiene, y ver si el borde y el interior acaban distintos.
 - **Que defender cueste** energía o riesgo, y meter tramposos que no defienden. En Goldsby y otros (2014) suben al principio y acaban extinguidos. Ahora no puede haberlos, porque defender es gratis.
-- **Comprobar si los bordes del tablero ayudan a nacer unido.** Con las sueltas a 8 casillas o menos, el apego sube algo sin dar ventaja. Está en la cola, con las mismas casillas en 128 × 16 y en 32 × 64: si son los bordes, sube más con 16
+- **Comprobar si los bordes del tablero ayudan a nacer unido.** Con las sueltas a 8 casillas o menos, el apego sube algo sin dar ventaja. Está pendiente de comprobar, con las mismas casillas en 128 × 16 y en 32 × 64: si son los bordes, sube más con 16
   filas que con 64. Si se confirma, hay que tenerlo en cuenta en cualquier experimento en el que las crías nazcan lejos.
 - **Afinar el umbral** entre el 3 % y el 10 %, con más semillas, otra mutación y un tablero mayor o con menos borde, donde el 10 % podría no llegar.
 - **Quitar los ataques cuando ya hay colonias.** En el alga de Herron y otros (2019), los grupos siguieron cuatro años sin depredador.

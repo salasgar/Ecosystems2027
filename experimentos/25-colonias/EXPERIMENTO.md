@@ -3,12 +3,12 @@
 **Característica:** 4, el camino hacia la pluricelularidad ([FILOSOFIA.md](../../FILOSOFIA.md#4-el-camino-hacia-la-pluricelularidad)).
 Toca de refilón la 2 (cooperación entre parientes).
 
-**Estado (2026-12-28):** tanda hecha (132 simulaciones), analizada y corregida tras una revisión independiente de las conclusiones. Falta la ampliación de los bordes, que está en la cola. **Resultados sin revisar por Juan Luis.**
+**Estado (2026-12-28):** tanda hecha (132 simulaciones), analizada y corregida tras una revisión independiente de las conclusiones. La ampliación de los bordes está pendiente. **Resultados sin revisar por Juan Luis.**
 
 **En resumen.** Si los que están unidos se defienden unos a otros, quedarse pegado a la madre evoluciona: el apego sube de 0 a 0,89 en las 12 semillas. Sin esa defensa, o si nadie ataca, no.
 Con una defensa tan grande y gratis, ese sí era casi seguro. Dice más lo que pasa al debilitarla: cuanto más defienden los unidos, más sube el apego, sin un salto. Con el 10 % de las veces ya se cumple el criterio fijado, por poco; con el 3 %, no.
 La defensa está puesta en las reglas; lo que sale solo es que la unión se extienda y que la mayoría acabe viviendo en colonias. Las muertes por ataque casi desaparecen, aunque se ataca igual. Una cosa salió al revés de lo previsto y no está
-explicada del todo: si las hijas sueltas nacen a 8 casillas o menos, el apego sube algo aunque unirse no dé nada. Puede ser un efecto de los bordes del tablero; hay una ampliación en la cola para comprobarlo.
+explicada del todo: si las hijas sueltas nacen a 8 casillas o menos, el apego sube algo aunque unirse no dé nada. Puede ser un efecto de los bordes del tablero; está pendiente de comprobar.
 
 Es solo el **primer paso**: vivir en colonia. Que los miembros de una colonia se repartan el trabajo queda fuera (ver «Lo que queda para después»).
 La idea viene de las notas de Juan Luis recogidas en [IDEAS.md](../IDEAS.md#superorganismos-y-pluricelulares).
@@ -219,6 +219,8 @@ defensa compartida está puesta en las reglas. Lo que se pone a prueba es si bas
 ## Resultados
 
 La tanda corrió entera el 2026-12-28: 132 simulaciones de 30 años en 105 minutos con 6 hilos. No se extinguió ninguna y las 132 valen. Este apartado aplica los criterios de arriba sin cambiarlos.
+Las cuentas añadidas tras la revisión de las conclusiones (el apego sin restar el testigo, el q en que el exceso se hace 0, los ataques y los que paran los unidos, y los descendientes sin contar al propio organismo) son posteriores y no deciden nada: están en el
+apartado 4 de [posterior.txt](resultados/posterior.txt).
 La salida literal está en [resultados/informe.txt](resultados/informe.txt), y las cifras de cada semilla, en [semillas.csv](resultados/semillas.csv). Entre paréntesis, el
 intervalo del 95 %. Las medias son de los años 21 a 30.
 
@@ -290,7 +292,7 @@ La medida no ve el coste de `lejos-ancla`, aunque el gen sí lo nota. Es demasia
 
 ### Cómo son las colonias
 
-Sin criterio: son las medidas que la ficha pedía dar.
+Sin criterio. La primera tabla son las medidas que la ficha pedía dar; la segunda, la de los ataques, es una cuenta posterior.
 
 | | `lejos-defensa` (12) | `lejos-def0.3` (6) | `lejos-def0.1` (6) | `lejos-ancla` (12) |
 |---|---|---|---|---|
@@ -310,7 +312,7 @@ Sin criterio: son las medidas que la ficha pedía dar.
 | Comidos | 118 | 3,75 |
 | Gen de ataque y gen de defensa | 4,45 y 33,4 | 1,49 y 41,2 |
 
-De las 114 muertes de menos, 86 son de ataques que ya no ganan ni a la presa sola, porque los genes han cambiado, y 28 de los que paran los unidos. Ese cambio de los genes puede ser a su vez efecto de las colonias; no se ha separado.
+De las 114 muertes de menos, 86 son de ataques que ya no ganan ni a la presa sola, porque los genes son otros, y 28 de los que paran los unidos. Esa diferencia en los genes puede ser a su vez efecto de las colonias; no se ha separado.
 
 Aun así el apego no baja: al que nace suelto se lo comen. Con el recambio baja también el número de generaciones: 168 en 25 años, frente a 3 030 en `lejos-ancla`.
 
@@ -353,7 +355,7 @@ la madre tiene que volver a probar. A una hija unida, que nace al lado, le pasa 
 - **Hay otras dos explicaciones posibles.** Una, el hueco que deja el ataque (ver «3. El coste»). Otra, que los polos sean un refugio, con menos vecinos que ataquen, del que la hija suelta se aleja y la unida no. En contra de esta: en `r8-ancla`, la que ya
   ha nacido unida no deja más a los 30 días (−0,014; −0,055 a 0,026). La ventaja parece estar en nacer más veces.
 - **Es una hipótesis.** Se comprueba con las mismas casillas en otra forma, sin cambiar nada más: con 16 filas la ventaja de la unida sería de 1,30, y con 64, de 1,06. Si son los bordes, el apego tiene que subir más con 16 y menos con 64. Es lo que salió
-  en una prueba corta del revisor, de 2 semillas por tablero. La que tiene que contestarlo está en la cola (ver «Ampliación»).
+  en una prueba corta del revisor, de 2 semillas por tablero. Está pendiente de comprobar (ver «Ampliación»).
 - **Toca también a la pregunta 6, y sobre todo al 10 %.** En `lejos-def0.1`, el último día, el exceso es de 0,199 junto a los polos (0,135 a 0,263) y de 0,120 en el centro (0,072 a 0,168): 0,079 de diferencia (0,020 a 0,138; 6 semillas). En un tablero con
   menos borde podría no llegar al 0,15. Una prueba corta del revisor (16 × 128, 3 semillas, años 4 a 8) dio 0,145, frente a 0,203 en la tanda en esos mismos años; con tan pocas semillas no es concluyente. La comparación con `lejos-ancla` tiene los mismos bordes en las dos series, así que el sí de la 1 no depende de esto.
 
@@ -379,7 +381,7 @@ tablero) y le salió 0,249 con 16 filas y 0,000 con 64; la tanda, en esos años,
 
 **Lo que no dirá:** si los bordes actúan por los intentos de cría que se pierden fuera o porque junto a los polos hay menos vecinos que ataquen. Tampoco dónde queda el umbral de la pregunta 6 en un tablero con menos borde.
 
-**Estado:** en la cola. Sin resultado todavía.
+**Estado:** pendiente. Sin resultado todavía.
 
 ## Hallazgos
 
@@ -392,10 +394,10 @@ Sin revisar por Juan Luis. Todo vale para 64 × 32 casillas, 30 años y un solo 
 - **25.3. Como era de esperar, porque la ventaja solo existe si alguien ataca, sin ataques no evoluciona:** el apego queda por debajo de su testigo (−0,136 si las sueltas nacen a 3 casillas o menos, 12 semillas; −0,043 si nacen al lado, 6).
 - **25.4. Si los unidos se defienden y hay ataques, al que nace unido le va mucho mejor:** a los 30 días vive el 55 %, frente al 7 % de los que nacen sueltos. Contándolo a él, quedan 0,63 vivos más (0,59 a 0,66), de los que 0,15 son
   descendientes (12 semillas).
-- **25.5. Con colonias, las muertes por ataque casi desaparecen:** de 118 comidos por organismo y año a 3,75. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el ataque y en parte porque los genes han cambiado (el de
-  ataque baja de 4,45 a 1,49 y el de defensa sube de 33 a 41). El 72 % vive en colonias de 5 o más; la mayor de los diez últimos años tiene 46, y la mayor de los 30 años, 61 (12 semillas).
+- **25.5. Con colonias, las muertes por ataque casi desaparecen:** de 118 comidos por organismo y año en los mundos sin esa defensa a 3,75 en los que la tienen. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el
+  ataque y en parte porque los genes acaban siendo otros (el de ataque, 1,49 en vez de 4,45; el de defensa, 41 en vez de 33). El 72 % vive en colonias de 5 o más; la mayor de los diez últimos años tiene 46, y la mayor de los 30 años, 61 (12 semillas).
 - **25.6. Nacer unido, sin defensa pero con ataques, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas).**
-  Puede ser un efecto de los bordes del tablero. Lo apoya una prueba corta del revisor (2 semillas por tablero), pero falta comprobarlo: hay una ampliación en la cola. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.
+  Puede ser un efecto de los bordes del tablero. Lo apoya una prueba corta del revisor (2 semillas por tablero), pero está pendiente de comprobar. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.
 
 ## Límites de los resultados
 
@@ -477,7 +479,7 @@ Las tres primeras vienen del encargo de la sesión coordinadora de la jornada. T
 
 ## Lo que queda para después
 
-- **Si son los bordes:** en la cola (ver «Ampliación»).
+- **Si son los bordes:** pendiente de comprobar (ver «Ampliación»).
 - **Repetir el sí y el umbral en un tablero mayor o con menos borde, y con otra mutación**, con más semillas y valores entre el 3 % y el 10 %.
 - **Quitar los ataques al final**, para ver si las colonias se mantienen sin lo que las trajo (en el alga de Herron y otros se mantuvieron).
 - **Borde e interior:** si crían igual unos y otros. No se midió.
