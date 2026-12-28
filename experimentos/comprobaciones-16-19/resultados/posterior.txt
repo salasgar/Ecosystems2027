@@ -84,6 +84,14 @@ Plantas fuera de sitio entre los cazadores de los 24 mundos nuevos: mediana, 77 
 12 semillas. Vuelta más marcada (segundo máximo de la autocorrelación): 430 [321, 539] días; por semillas, 560 720 250 680 550 420 430 310 240 480 240 280. La correlación en ella es de solo 0,08 [0,06, 0,09]: no hay una duración fija.
 Mejor retraso del arma tras el talón: 39 [37, 41] días (correlación, 0,53 [0,52, 0,55]).
 
+## C5. γ = 1,5: ¿hay una vuelta de duración fija? ¿Qué retraso lleva el arma respecto al talón (últimos 30 de 40 años)
+12 semillas. Vuelta más marcada (segundo máximo de la autocorrelación): 408 [297, 520] días; por semillas, 370 430 380 250 240 660 440 230 260 280 700 660. La correlación en ella es de solo 0,09 [0,07, 0,12]: no hay una duración fija.
+Mejor retraso del arma tras el talón: 70 [67, 73] días (correlación, 0,50 [0,46, 0,53]).
+
 ## Experimento 16, γ = 1, semillas 7 a 18: especialistas, generalistas y niveles tróficos (de los informes g1-a.txt y g1-b.txt)
 Especialistas, 19,3 [17,3, 21,3] % de los cazadores (testigo, 10,7); generalistas, 19,0 [18,0, 20,0] % (testigo, 30,7). Los dos pasan del 10 % en 12 de 12 semillas; los dos superan a su testigo en 0.
 Cazadores en la población, 13,4 [12,5, 14,4] %; de las presas, eran cazadores 13,4 [12,6, 14,3] %. Razón, 1,00 [0,99, 1,01].
+
+## Experimento 16, γ = 1,5, semillas 7 a 18: especialistas, generalistas y niveles tróficos (de los informes g1.5-a.txt y g1.5-b.txt)
+Especialistas, 32,5 [29,7, 35,2] % de los cazadores (testigo, 13,0); generalistas, 12,1 [11,0, 13,1] % (testigo, 30,6). Los dos pasan del 10 % en 11 de 12 semillas; los dos superan a su testigo en 0.
+Cazadores en la población, 26,8 [24,2, 29,4] %; de las presas, eran cazadores 25,0 [22,7, 27,4] %. Razón, 0,94 [0,92, 0,95].

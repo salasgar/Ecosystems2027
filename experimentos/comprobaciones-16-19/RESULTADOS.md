@@ -1,7 +1,7 @@
 # Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo «Callejones con puerta trasera»: resultados
 
 **Hechas el 27 y el 28-12-2026.** Preguntas, criterios y predicciones: [PLAN.md](PLAN.md), comiteado antes de simular (`09d32fc`). Después solo se ha cambiado en él la hora
-límite, del 28 al 30-12, cuando ya se habían visto C1 y C2. No influyó: la última tanda acabó antes de la hora original. Sin revisar por Juan Luis.
+límite, del 28 al 30-12, cuando ya se habían visto C1 y C2. No influyó: todas las tandas acabaron antes de la hora original. Sin revisar por Juan Luis.
 
 | | Qué se ponía a prueba | Veredicto, con el criterio escrito antes | Simulaciones |
 |---|---|---|---|
@@ -13,9 +13,9 @@ límite, del 28 al 30-12, cuando ya se habían visto C1 y C2. No influyó: la ú
 | C3b | Depende de la tabla | **No concluyente** (p = 0,5) | 12, 4, 4 y 4 |
 | C4 | 19.1: en 120 años no hay una longitud única | **Se confirma** | 12 por partida |
 | C4 | 19.1: la longitud de partida deja huella | **De 20 a 40 letras, sí. De 40 a 80, no concluyente** | 12 por partida |
-| C5 | 16: hay persecución entre armas y talones | **Se confirma con γ = 1.** **Con γ = 1,5, sin simular:** pendiente de una tanda corta | 12 |
+| C5 | 16: hay persecución entre armas y talones | **Se confirma con γ = 1 y con γ = 1,5** | 12 por γ |
 
-**Lo que usa el artículo (C2, C2b y C3) está completo.** Solo falta C5 con γ = 1,5, que es del experimento 16.
+**Está todo simulado.** C5 con γ = 1,5 no cupo en las tres tandas previstas y se hizo después, en una corta, con la misma orden y los mismos criterios.
 
 Los intervalos son del 95 % salvo donde se dice otra cosa. «Posterior» marca lo que se ha mirado después de ver los datos: ayuda a leerlos, pero no cambia ningún veredicto.
 
@@ -141,30 +141,34 @@ tenga) está pendiente del visto bueno de Juan Luis y no está en `main`. **Nada
 
 ## C5. Experimento 16: ¿hay persecución entre armas y talones?
 
-**Medido con γ = 1** (3 armas, últimos 30 de 40 años, semillas 7 a 18). El *giro* mide si el arma sube después de que suba el talón que aprovecha y si el talón baja después de que suba el arma; 0 es
+**Medido** (3 armas, últimos 30 de 40 años, semillas 7 a 18 con cada γ). El *giro* mide si el arma sube después de que suba el talón que aprovecha y si el talón baja después de que suba el arma; 0 es
 que no hay orden en el tiempo.
 
-| Retrasos de hasta | Giro | En los repartos testigo |
-|---|---|---|
-| **60 días (decide)** | 0,702 [0,686, 0,718] | −0,013 [−0,033, 0,007] |
-| 120 días | 0,499 [0,487, 0,512] | −0,019 [−0,050, 0,012] |
-| 360 días | 0,146 [0,139, 0,154] | −0,043 [−0,098, 0,012] |
+| γ | Retrasos de hasta | Giro | En los repartos testigo | Diferencia |
+|---|---|---|---|---|
+| **1** | **60 días (decide)** | 0,702 [0,686, 0,718] | −0,013 [−0,033, 0,007] | 0,715 [0,689, 0,740] |
+| 1 | 120 días | 0,499 [0,487, 0,512] | −0,019 [−0,050, 0,012] | 0,519 [0,486, 0,551] |
+| 1 | 360 días | 0,146 [0,139, 0,154] | −0,043 [−0,098, 0,012] | 0,189 [0,134, 0,244] |
+| **1,5** | **60 días (decide)** | 0,686 [0,662, 0,710] | 0,000 [−0,015, 0,016] | 0,686 [0,654, 0,718] |
+| 1,5 | 120 días | 0,641 [0,621, 0,662] | 0,003 [−0,023, 0,030] | 0,638 [0,603, 0,673] |
+| 1,5 | 360 días | 0,163 [0,152, 0,174] | 0,015 [−0,037, 0,066] | 0,149 [0,090, 0,207] |
 
-El arma más eficaz cambia de un año al siguiente 20,0 veces de 29 [18,0, 22,0]. Sorteándola saldrían 19,3; en los testigos, 11,8 [9,4, 14,1].
+El criterio pedía que el giro estuviera por encima de 0 y del de los testigos, y que el intervalo no quedara entero por debajo de 0,1. Se cumple con los dos valores de γ.
 
-**Lectura.** Hay persecución, y clara. Va más deprisa que un año: por eso, mirando de año en año, parecía un sorteo. La auditoría tenía razón en que contar cambios anuales no lo demostraba; la conclusión de la
-ficha era correcta, pero no por el motivo que daba.
+El arma más eficaz cambia de un año al siguiente 20,0 veces de 29 [18,0, 22,0] con γ = 1 y 20,3 [18,6, 21,9] con 1,5. Sorteándola saldrían 19,3; en los testigos, 11,8 [9,4, 14,1] y 9,8 [8,3, 11,4].
 
-**Posterior.** El arma va unos 39 días detrás del talón [37, 41]. No se ve una vuelta de duración fija.
+**Lectura.** Hay persecución, y clara, con los dos valores. Va más deprisa que un año: por eso, mirando de año en año, parecía un sorteo. La auditoría tenía razón en que contar cambios anuales no lo demostraba; la conclusión de la
+ficha era correcta en estas dos combinaciones, pero no por el motivo que daba. Las otras ocho no se han comprobado.
 
-**Predicción** (giro de 0,05 a 0,2): el signo, acertado; el tamaño, muy corto.
+**Posterior.** El arma va detrás del talón unos 39 días [37, 41] con γ = 1 y unos 70 [67, 73] con 1,5. No se ve una vuelta de duración fija con ninguno.
 
-**γ = 1,5: sin veredicto, porque no se ha simulado.** No cupo en la tercera tanda. El plan le da veredicto propio, así que queda pendiente de una tanda corta, que está en la cola como `comp16-19-resto`, detrás de las demás. No la usa el artículo.
+**Predicción** (con γ = 1, giro de 0,05 a 0,2; con 1,5, algo mayor; el testigo cambia de arma menos veces): el signo y lo del testigo, acertados; el tamaño, muy corto; y con γ = 1,5 no sale mayor en la ventana que decide.
 
-**Posterior: dos cosas más del 16 con estas 12 simulaciones** (γ = 1):
+**Posterior: dos cosas más del 16 con estas simulaciones** (12 por γ):
 
-- **Especialistas y generalistas están presentes a la vez en las 12:** el 19,3 % y el 19,0 % de los cazadores. Pero los generalistas son menos que en su testigo (30,7 %) y los especialistas, más (10,7 %).
-- **A los cazadores se los comen en proporción a los que hay:** son el 13,4 % de la población y el 13,4 % de las presas (razón, 1,00 [0,99, 1,01]). No hay señal de niveles tróficos.
+- **Especialistas y generalistas están presentes a la vez.** Con γ = 1 son el 19,3 % y el 19,0 % de los cazadores, y los dos pasan del 10 % en las 12; con 1,5, el 32,5 % y el 12,1 %, y pasan en 11 de 12 (en la otra, los generalistas son el 9,8 %).
+  Pero los generalistas son siempre menos que en su testigo (30,7 % y 30,6 %) y los especialistas, siempre más (10,7 % y 13,0 %).
+- **A los cazadores se los comen en proporción a los que hay:** con γ = 1 son el 13,4 % de la población y el 13,4 % de las presas (razón, 1,00 [0,99, 1,01]); con 1,5, el 26,8 % y el 25,0 %, algo menos (0,94 [0,92, 0,95]). No hay señal de niveles tróficos.
 
 ## Cambios que propongo en los hallazgos 16.x a 19.x
 
@@ -174,9 +178,9 @@ No he tocado ninguno: lo decide Juan Luis. «Auditoría» es `notas/jornada-2026
 
 | Frase actual | Propuesta | En qué se apoya |
 |---|---|---|
-| «no salen especialistas y generalistas conviviendo en ninguna de las diez combinaciones» | «La selección no favorece a la vez a especialistas y generalistas en ninguna de las diez. Con 3 armas y γ de 1 a 1,5 los dos están presentes (más del 10 % de los cazadores cada uno), pero hay menos generalistas de los que habría sin selección» | Auditoría, 6 semillas; con γ = 1, 12 de 12 semillas nuevas (posterior) |
-| «Persecución: sí, en las diez. Sigue sin comprobarse cuántos cambios de arma daría el azar solo» | «Persecución: confirmada con 3 armas y γ = 1 (giro de 0,70 frente a −0,01 en los testigos). Los cambios anuales no la demuestran: son los de un sorteo. En las otras nueve no está comprobada» | C5, 12 semillas |
-| «Niveles tróficos: sí, salvo con γ = 0,5» | «No hay señal de niveles tróficos: a los cazadores se los comen en proporción a los que hay, con razones de 0,81 a 1,16» | Auditoría, 6 semillas por combinación; con γ = 1, 1,00 [0,99, 1,01] en 12 semillas nuevas (posterior) |
+| «no salen especialistas y generalistas conviviendo en ninguna de las diez combinaciones» | «La selección no favorece a la vez a especialistas y generalistas en ninguna de las diez. Con 3 armas y γ de 1 a 1,5 los dos están presentes (más del 10 % de los cazadores cada uno en casi todas las semillas), pero hay menos generalistas de los que habría sin selección» | Auditoría, 6 semillas; en las nuevas, 12 de 12 con γ = 1 y 11 de 12 con 1,5 (posterior) |
+| «Persecución: sí, en las diez. Sigue sin comprobarse cuántos cambios de arma daría el azar solo» | «Persecución: confirmada con 3 armas y γ de 1 y 1,5 (giro de 0,70 y 0,69; en los testigos, −0,01 y 0,00). Los cambios anuales no la demuestran: son los de un sorteo. En las otras ocho no está comprobada» | C5, 12 semillas por γ |
+| «Niveles tróficos: sí, salvo con γ = 0,5» | «No hay señal de niveles tróficos: a los cazadores se los comen en proporción a los que hay, con razones de 0,81 a 1,16» | Auditoría, 6 semillas por combinación; en 12 semillas nuevas por γ, 1,00 [0,99, 1,01] con 1 y 0,94 [0,92, 0,95] con 1,5 (posterior) |
 | «Hay quien vive de cazar: solo con γ ≤ 1» | «La caza aporta más del 10 % de la energía en todas las semillas solo con γ ≤ 1; con γ = 0,5 la hacen casi toda plantas armadas» | Auditoría |
 | «de γ = 1 en adelante, solo los especialistas» | Añadir: «con 5 armas y γ = 1 o 2, la diferencia con el testigo no se distingue de cero» | Auditoría: +0,3 [−0,2, 0,8] y +3,2 [−0,3, 6,7] puntos |
 
@@ -210,6 +214,8 @@ gráfica de `descripcion.html`, que lo dan por hecho.
 
 ### Artículo «Callejones con puerta trasera»
 
+**Ya recogidas en la tercera versión del artículo** (`ca1a64a`, 28-12-2026). La lista queda como constancia: las líneas y las frases «actuales» son las de la versión anterior.
+
 Las líneas son de `articulos/callejones-evolutivos/index.html`; como lo genera `generar.mjs`, hay que cambiar ese (su línea, entre paréntesis). **Todas las cifras son con el umbral del ecuador, el del artículo,**
 salvo donde se dice. Las de «dos montones» con ese umbral son posteriores a los datos.
 
@@ -227,7 +233,7 @@ salvo donde se dice. Las de «dos montones» con ese umbral son posteriores a lo
 
 ## Límites
 
-- C2 y C3 son un solo juego de parámetros, con cromosomas de 30 letras. C1 y C4, el tablero de 64 × 32 y la tabla de código 0. C5, una combinación de las diez del 16.
+- C2 y C3 son un solo juego de parámetros, con cromosomas de 30 letras. C1 y C4, el tablero de 64 × 32 y la tabla de código 0. C5, dos combinaciones de las diez del 16.
 - Lo de «cazador», «expuesta» y «protegida» son cortes puestos por nosotros, no grupos encontrados en los datos.
 - C1 podría decidirse con más semillas, pero no las he añadido: seguir hasta que salga algo favorece que salga. Haría falta un plan nuevo con el número fijado antes.
 
