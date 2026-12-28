@@ -3,7 +3,7 @@
 //   node experimentos/comprobaciones-16-19/posterior.mjs > experimentos/comprobaciones-16-19/resultados/posterior.txt
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { media, varianza, intervalo, diferencia } from './calculos.mjs';
+import { media, varianza, intervalo, diferencia, proporcion, beta, tDe, convivencia, dosMontones } from './calculos.mjs';
 
 const R = fileURLToPath(new URL('./resultados', import.meta.url));
 const PUBLICADO = fileURLToPath(new URL('../19-longitud-del-cromosoma', import.meta.url));
@@ -25,6 +25,18 @@ di(`tóxicos: publicadas, ${ic(intervalo(tox1))}; nuevas, ${ic(intervalo(tox2))}
 di(`base publicada menos tóxicos publicados: ${ic(diferencia(base1, tox1))}. Nutrientes publicados: ${ic(intervalo(nut1))}`);
 di(`las 18 juntas (incluyen las que dieron la idea): base menos tóxicos, ${ic(diferencia([...base1, ...base2], [...tox1, ...tox2]))}`);
 
+{ // Welch: error típico, grados de libertad y la cola de la t
+  const partes = (x, y) => { const a = varianza(x) / x.length, b = varianza(y) / y.length; return { e: Math.sqrt(a + b), gl: (a + b) ** 2 / (a ** 2 / (x.length - 1) + b ** 2 / (y.length - 1)) }; };
+  const cola = (t, gl) => { const dos = beta(gl / 2, 0.5, gl / (gl + t * t)); return t > 0 ? dos / 2 : 1 - dos / 2; };
+  const b = partes(base1, base2);
+  di(`base publicada menos base nueva: p = ${f(2 * cola((media(base1) - media(base2)) / b.e, b.gl), 3)}`);
+  const n = partes(base2, tox2), ve = (d) => cola(tDe(n.gl) - d / n.e, n.gl);
+  di(`con la dispersión de las semillas nuevas, C1 habría confirmado una diferencia real de 17,5 letras el ${pct(ve(17.5))} de las veces, y una de 8,75, el ${pct(ve(8.75))} (aproximado)`);
+  di('Las demás comparaciones publicadas del 19 con esa base (años 20 a 40; serie | base publicada menos serie | base nueva menos serie | las 18 de la base menos serie):');
+  for (const s of ['coste-0.005', 'coste-0.02', 'nutrientes', 'gratis', 'mas-luz', 'poco-recambio', 'desde-20', 'desde-80', 'solo-luz']) { const v = letras(publicadas(s)); di(`${s} (${v.length} semillas) | ${ic(diferencia(base1, v))} | ${ic(diferencia(base2, v))} | ${ic(diferencia([...base1, ...base2], v))}`); }
+  di(`gasto 0,005 menos gasto 0,02 (no usa la base): ${ic(diferencia(letras(publicadas('coste-0.005')), letras(publicadas('coste-0.02'))))}`);
+}
+
 // --- C4: letras útiles y de más; y las 18 semillas juntas en los años 90 a 120
 di('', '## C4. Letras útiles y de más, años 60 a 120, 12 semillas nuevas');
 const partidas = { 20: 'desde-20', 40: 'base', 80: 'desde-80' }, n120 = (k) => nuevas(`${partidas[k]}-120`), p120 = (k) => publicadas(partidas[k], 'resultados-120');
@@ -41,6 +53,31 @@ di('Años 50 a 60, 80 menos 40 y 40 menos 20 (publicadas; nuevas):');
   const a50 = (rutas) => { const g = new Map(); for (const r of rutas) for (const l of readFileSync(r, 'utf8').trim().split('\n').slice(1)) { const x = l.split(';'), a = num(x[1]); if (a > 50 && a <= 60) { if (!g.has(x[0])) g.set(x[0], []); g.get(x[0]).push(num(x[3])); } } return [...g.values()].map(media); };
   const v = (k) => a50(['a', 'b'].map((m) => `${R}/longitud/${partidas[k]}-120-${m}.csv`)), w = (k) => a50([`${PUBLICADO}/resultados-120/${partidas[k]}.csv`]);
   for (const [a, b] of [[40, 80], [20, 40]]) di(`${b} menos ${a}: ${ic(diferencia(w(b), w(a)))}; ${ic(diferencia(v(b), v(a)))}`);
+}
+
+di('¿Siguen creciendo? Años 110 a 120 menos años 80 a 90, dentro de cada semilla nueva:');
+for (const k of [20, 40, 80]) {
+  const g = new Map();
+  for (const m of ['a', 'b']) for (const l of readFileSync(`${R}/longitud/${partidas[k]}-120-${m}.csv`, 'utf8').trim().split('\n').slice(1)) { const [q, a, , x] = l.split(';').map((t) => Number(t.replace(',', '.'))); if (!g.has(q)) g.set(q, []); g.get(q).push([a, x]); }
+  const entre = (v, a, b) => media(v.filter((x) => x[0] > a && x[0] <= b).map((x) => x[1]));
+  di(`desde ${k}: ${ic(intervalo([...g.values()].map((v) => entre(v, 110, 120) - entre(v, 80, 90))))}`);
+}
+
+// --- C2, C2b y C3 con cada umbral por separado
+di('', '## C2, C2b y C3 con cada umbral por separado (el plan decide con el de latitud; el artículo usa el del ecuador)');
+{
+  const niveles = (h) => Array.from({ length: 15 }, (_, k) => h[2 * k] + (h[2 * k + 1] ?? 0));
+  const leer = (t, s, q) => json(`${R}/mundos/t${t}-s${s}-formas.json`).muestras.map((x) => ({ a: x.a, N: x.N, ...x[q] }));
+  const grupos = { 'C2, 12 semillas nuevas': Array.from({ length: 12 }, (_, k) => [0, k + 2]), 'C3, tablas 1, 2 y 10': [1, 2, 10].flatMap((t) => [2, 3, 4, 5].map((s) => [t, s])), 'el mundo del artículo': [[0, 1]] };
+  const cuenta = (k, n) => { const p = proporcion(k, n); return `${k} de ${n} (de ${pct(p.min)} a ${pct(p.max)})`; };
+  for (const [q, nombre] of [['ecuador', 'ecuador'], ['fila', 'latitud']]) {
+    for (const [g, lista] of Object.entries(grupos)) {
+      const v = lista.map(([t, s]) => convivencia(leer(t, s, q), 0.05).parte);
+      di(`umbral de ${nombre} | ${g} | cumplen ${v.length > 1 ? cuenta(v.filter((x) => x > 0.5).length, v.length) : v[0] > 0.5 ? 'sí' : 'no'} | el que más, el ${pct(Math.max(...v))} del tiempo`);
+    }
+    const m = grupos['C2, 12 semillas nuevas'].map(([t, s]) => leer(t, s, q).filter((x) => x.a > 10)).map((v) => ({ v, con: v.filter((x) => x.u !== null) })).filter((x) => x.con.length / x.v.length >= 0.5);
+    di(`umbral de ${nombre} | C2b | dos montones más de la mitad del tiempo en ${cuenta(m.filter((x) => media(x.con.map((y) => (dosMontones(niveles(y.defensa), y.u) ? 1 : 0))) > 0.5).length, m.length)} mundos con cazadores`);
+  }
 }
 
 // --- C2 y C3: quiénes son los cazadores y qué forma falta

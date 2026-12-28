@@ -354,11 +354,14 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
 Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. **Sin revisar por Juan Luis.** Los hallazgos de
 arriba no se han cambiado: el informe propone cómo quedarían.
 
-- **C1. No está confirmado que con tóxicos el cromosoma sea más corto (19.5).** Con 12 semillas nuevas por serie, 48 letras frente a 51: 3,3 menos [−2,5, 9,1]. Lo publicado era 17,5. No concluyente.
-- **C2. La convivencia prolongada del mundo de las 03:32 no se repite:** 0 de 12 mundos con sus mismos parámetros (el intervalo llega al 26 %). Tampoco está claro que las plantas expuestas y las
-  protegidas sean dos grupos: lo parecen en 2 de 11. Lo que sí se repite son los linajes duraderos de cazadores, en 4 de 12.
-- **C3. Con otras tres tablas de código pasa en 1 de 12 mundos.** Si depende de la tabla, no se sabe: son cuatro mundos por tabla.
-- **C4. En 120 años no se llega a una longitud única (19.1): confirmado,** con 12 semillas nuevas por partida. Desde 20, 40 y 80 letras se llega a 60, 75 y 86. La de partida deja huella de 20 a 40; de 40 a 80 no
+- **C1. No está confirmado que con tóxicos el cromosoma sea más corto (19.5).** Con 12 semillas nuevas por serie, 48 letras frente a 51: 3,3 menos [−2,5, 9,1]. No concluyente. Si es más corto, es por 9 letras
+  como mucho, no por las 17,5 publicadas: la base de aquellas seis semillas era más larga de lo normal, y eso afecta también a las otras comparaciones del 19 con ella (visto después).
+- **C2. La convivencia prolongada del mundo de las 03:32 no se repite:** 0 de 12 mundos con sus mismos parámetros (el intervalo llega al 26 %), se decida quién vive de la luz con lo que hace falta en su
+  latitud o, como en el artículo, en el ecuador. El que más, convivió el 24 % y el 4 % del tiempo. El de las 02:57, casi igual, tampoco cumple en ninguna de sus 8 semillas (como mucho, el 46 % y el 15 %). No está claro que las plantas expuestas
+  y las protegidas sean dos grupos: lo parecen en 2 de 11 mundos con el umbral de latitud y en 1 de 8 con el del ecuador. Lo que sí se repite son los linajes duraderos de cazadores, en 4 de 12.
+- **C3. Con otras tres tablas de código es, como mucho, poco frecuente:** con el umbral de latitud, el del plan, pasa en 1 de 12 mundos y por poco (51 % del tiempo); con el del ecuador, el del artículo, en ninguno (como mucho, el 37 %).
+  Con el de latitud tampoco cumple el propio mundo del artículo (47 %). Si depende de la tabla, no se sabe: son cuatro mundos por tabla.
+- **C4. En 120 años no se llega a una longitud única (19.1): confirmado,** con 12 semillas nuevas por partida. Empezando en 20, 40 y 80 letras, en los años 90 a 120 hay 60, 75 y 86, y las dos primeras siguen creciendo. La de partida deja huella de 20 a 40; de 40 a 80 no
   es concluyente, y la distancia se va reduciendo.
 - **C5. En el experimento 16 hay persecución entre armas y talones,** con 3 armas y γ = 1 (12 semillas): el arma sube después de que suba el talón que aprovecha, y en los repartos que no hacen nada no pasa. Va
   más deprisa que un año. Con γ = 1,5 falta simularlo.

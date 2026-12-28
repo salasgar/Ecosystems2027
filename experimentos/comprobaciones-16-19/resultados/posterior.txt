@@ -5,6 +5,19 @@ base: publicadas, 61,6 [55,2, 67,9]; nuevas, 51,3 [46,6, 56,1]; publicadas menos
 tóxicos: publicadas, 44,1 [37,1, 51,1]; nuevas, 48,0 [44,2, 51,9]; publicadas menos nuevas, -3,9 [-11,2, 3,4]
 base publicada menos tóxicos publicados: 17,4 [9,2, 25,7]. Nutrientes publicados: 51,2 [47,0, 55,4]
 las 18 juntas (incluyen las que dieron la idea): base menos tóxicos, 8,0 [2,9, 13,1]
+base publicada menos base nueva: p = 0,009
+con la dispersión de las semillas nuevas, C1 habría confirmado una diferencia real de 17,5 letras el 100 % de las veces, y una de 8,75, el 85 % (aproximado)
+Las demás comparaciones publicadas del 19 con esa base (años 20 a 40; serie | base publicada menos serie | base nueva menos serie | las 18 de la base menos serie):
+coste-0.005 (6 semillas) | 8,0 [1,5, 14,5] | -2,2 [-7,5, 3,1] | 1,2 [-3,6, 6,0]
+coste-0.02 (6 semillas) | 15,6 [7,4, 23,9] | 5,4 [-2,3, 13,1] | 8,8 [1,3, 16,3]
+nutrientes (6 semillas) | 10,4 [3,6, 17,1] | 0,1 [-5,6, 5,9] | 3,5 [-1,9, 9,0]
+gratis (6 semillas) | 4,1 [-8,8, 17,1] | -6,1 [-18,8, 6,7] | -2,7 [-15,4, 10,0]
+mas-luz (6 semillas) | -1,2 [-11,6, 9,1] | -11,5 [-21,5, -1,4] | -8,1 [-18,0, 1,9]
+poco-recambio (6 semillas) | 19,2 [12,2, 26,1] | 8,9 [2,9, 14,9] | 12,3 [6,7, 18,0]
+desde-20 (6 semillas) | 26,0 [18,6, 33,3] | 15,7 [9,2, 22,3] | 19,1 [12,9, 25,4]
+desde-80 (6 semillas) | -10,7 [-22,2, 0,8] | -20,9 [-32,1, -9,7] | -17,5 [-28,7, -6,3]
+solo-luz (6 semillas) | 28,1 [21,5, 34,7] | 17,9 [12,4, 23,4] | 21,3 [16,2, 26,4]
+gasto 0,005 menos gasto 0,02 (no usa la base): 7,6 [0,5, 14,7]
 
 ## C4. Letras útiles y de más, años 60 a 120, 12 semillas nuevas
 desde 20: útiles 45,7 [44,1, 47,3]; de más 9,8 [7,9, 11,8]
@@ -23,6 +36,20 @@ desde 80: 85,4 [79,0, 91,9] (publicadas, 83,5; nuevas, 86,4)
 Años 50 a 60, 80 menos 40 y 40 menos 20 (publicadas; nuevas):
 80 menos 40: 0,6 [-12,8, 14,0]; 25,4 [18,4, 32,5]
 40 menos 20: 31,4 [21,7, 41,1]; 14,9 [9,2, 20,6]
+¿Siguen creciendo? Años 110 a 120 menos años 80 a 90, dentro de cada semilla nueva:
+desde 20: 7,4 [3,1, 11,6]
+desde 40: 7,1 [2,3, 11,8]
+desde 80: 3,8 [-3,9, 11,5]
+
+## C2, C2b y C3 con cada umbral por separado (el plan decide con el de latitud; el artículo usa el del ecuador)
+umbral de ecuador | C2, 12 semillas nuevas | cumplen 0 de 12 (de 0 % a 26 %) | el que más, el 4 % del tiempo
+umbral de ecuador | C3, tablas 1, 2 y 10 | cumplen 0 de 12 (de 0 % a 26 %) | el que más, el 37 % del tiempo
+umbral de ecuador | el mundo del artículo | cumplen sí | el que más, el 63 % del tiempo
+umbral de ecuador | C2b | dos montones más de la mitad del tiempo en 1 de 8 (de 0 % a 53 %) mundos con cazadores
+umbral de latitud | C2, 12 semillas nuevas | cumplen 0 de 12 (de 0 % a 26 %) | el que más, el 24 % del tiempo
+umbral de latitud | C3, tablas 1, 2 y 10 | cumplen 1 de 12 (de 0 % a 38 %) | el que más, el 51 % del tiempo
+umbral de latitud | el mundo del artículo | cumplen no | el que más, el 47 % del tiempo
+umbral de latitud | C2b | dos montones más de la mitad del tiempo en 2 de 11 (de 2 % a 52 %) mundos con cazadores
 
 ## C2 y C3. Quiénes son los «cazadores» y qué forma falta (años 10 a 20)
 mundo | cazadores con el umbral por fila, parte de la población | de ellos, los que en el ecuador serían plantas | energía de los cazadores que viene de presas (clasificación del artículo; al menos) | muestras con menos del 5 %: cazadores / expuestas / protegidas (con menos de 50 cazadores no se separan las plantas, y cuentan como que faltan las dos)
