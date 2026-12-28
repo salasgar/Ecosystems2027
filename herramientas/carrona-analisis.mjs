@@ -106,6 +106,9 @@ function resumirTramo(M, p, desde, hasta) {
   const porCasilla = total((x) => x.carronaGenerada) / (V.length * DIAS_MUESTRA * p.ciclosPorDia * p.columnas * p.filas);
   const gasto = p.mantenimiento + p.costeCapacidad * de((x) => x.cap) + (total((x) => x.nacimientos) / pasos) * (p.costeCriaFijo + (1 + p.costeCriaProporcional) * de((x) => x.reserva));
   const podria = (g) => (9 * porCasilla * g) / (g + 9 * p.descomposicion) / gasto;
+  // Posterior a los datos: carroña que hay por casilla, y la que habría si nadie la comiera (la que cae entre la parte que se pierde).
+  r.hayPorCasilla = de((x) => (x.carronaEnTablero === undefined ? NaN : x.carronaEnTablero / (p.columnas * p.filas)));
+  r.habriaSinNadie = porCasilla / p.descomposicion;
   r.podriaPuro = podria(1);
   r.podriaMedio = podria(0.5 ** p.exponenteCarronero);
   r.comida = r.generada > 0 ? r.carrona / r.generada : NaN;
@@ -203,6 +206,9 @@ function resumir(j) {
     r.ramaTodos = sin.N / con.N - 1;
     r.ramaDos = sin.dos;
     r.ramaAltos = 1 - sin.demasParte;
+    // Posterior a los datos: días desde la bifurcación hasta que los de cifra alta son menos del 0,1 %.
+    const t = j.sin.muestras.find((x) => sum(x.h.carronero.slice(CORTE)) < 0.001 * x.N);
+    r.ramaDias = t ? t.dia - j.bifurca * A : NaN;
     r.ramaAltosCon = 1 - con.demasParte;
   }
   return r;
@@ -414,6 +420,12 @@ if (porEstacion.size) {
   }
   if (series.has('nada-estaciones') && series.has('s3-estaciones')) di(`  exceso de la cifra carroñera, con carroña menos sin ella: ${ver(diferencia(de('s3-estaciones', 'exceso'), de('nada-estaciones', 'exceso')))}`);
 }
+
+di('10. Posterior a los datos: carroña por casilla, la que hay y la que habría si nadie la comiera; y mundos con dos grupos');
+for (const s of ['s1', 's2', 's2.5', 's3', 's3-d0.002', 's3-mitad', 's3-cuerpo0', 's3-d0.003', 's3-d0.01', 'minima']) {
+  if (series.has(s)) di(`- ${s}: hay ${ver(intervalo(de(s, 'hayPorCasilla')))}, habría ${ver(intervalo(de(s, 'habriaSinNadie')))} · ${validas(s).filter((r) => r.conviven).length} de ${validas(s).length}`);
+}
+if (de('s3', 'ramaDias').length) di(`- en la rama sin carroña de s3, los de cifra ≥ 25 ya son menos del 0,1 % a los ${Math.max(...de('s3', 'ramaDias'))} días como mucho (la primera muestra es a los 20)`);
 
 const informe = lineas.join('\n') + '\n';
 process.stdout.write(informe);
