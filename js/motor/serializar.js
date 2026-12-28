@@ -6,6 +6,7 @@
 // array aparece como { __array: tipo, desde, n }.
 
 import { rederivarCromosomas } from './cromosoma.js';
+import { estadoDeTrueque, restaurarTrueque } from './trueque.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 import { estadoDeCarrona, restaurarCarrona } from './carrona.js';
@@ -37,6 +38,7 @@ export function estadoDeMundo(mundo) {
   };
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
   for (const c of CAMPOS_ENTEROS) e.campos[c] = mundo[c].slice(0, mundo.N);
+  if (mundo.trueque !== null) e.trueque = estadoDeTrueque(mundo); // experimento 26
   if (mundo.cromosoma !== null) {
     // Cromosoma circular (experimento 8): las letras de cada organismo y su fundador.
     e.cromosoma = mundo.cromosoma.slice(0, mundo.N * mundo.largoCromosoma);
@@ -85,6 +87,7 @@ export function mundoDeEstado(e) {
   const campos = e.campos.testigoVel || !e.campos.testigo ? e.campos : { ...e.campos, testigoVel: e.campos.testigo };
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (campos[c]) mundo[c].set(campos[c]);
   for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
+  if (mundo.trueque !== null && e.trueque) restaurarTrueque(mundo, e.trueque); // experimento 26
   // Cromosoma circular (experimento 8): letras y fundador de cada organismo.
   if (mundo.cromosoma !== null && e.cromosoma) {
     mundo.cromosoma.set(e.cromosoma);

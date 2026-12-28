@@ -11,6 +11,7 @@
 export const GRUPOS = [
   { clave: 'tablero', nombre: 'Tablero y calendario' },
   { clave: 'energia', nombre: 'Energía' },
+  { clave: 'trueque', nombre: 'Minerales y trueque (experimento 26)' },
   { clave: 'movimiento', nombre: 'Desplazamiento' },
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
   { clave: 'cuerpo', nombre: 'Tamaño del cuerpo (experimento 31)' },
@@ -65,6 +66,34 @@ export const DEFINICIONES = [
   { clave: 'costeTestigos', grupo: 'energia', nombre: 'Coste de los genes testigo', defecto: 'si', cambio: 'derivados',
     opciones: [['si', 'Pagan lo mismo que su gen'], ['no', 'Gratis']],
     ayuda: 'Solo con un testigo por gen. Con coste, lo que un gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. Gratis, los testigos solo derivan y no le quitan energía a nadie.' },
+
+  // --- Dos minerales y trueque (experimento 26). Con «No», nada de este grupo interviene.
+  { clave: 'trueque', grupo: 'trueque', nombre: 'Dos minerales y trueque entre vecinos', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: hacen falta los dos para criar y se pueden cambiar con un vecino']],
+    ayuda: 'En unas zonas del tablero abunda el mineral A y en las otras el B. Cada organismo lleva el gen de disposición al trueque: la probabilidad de ofrecer y la de aceptar. Un trato solo se cierra si los dos quieren y a cada uno le sobra lo que da. No funciona con la cadena trófica.' },
+  { clave: 'contrasteMinerales', grupo: 'trueque', nombre: 'Contraste entre zonas', defecto: 0.8, min: 0, max: 1, cambio: 'reiniciar',
+    ayuda: 'Con 0, todas las casillas dan lo mismo de los dos. Con 0,8, cada zona da 1,8 partes del suyo y 0,2 del otro. La suma de los dos es siempre la misma. Con 1, en cada zona falta del todo uno de los dos.' },
+  { clave: 'franjasMinerales', grupo: 'trueque', nombre: 'Parejas de zonas', defecto: 1, min: 1, max: 512, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 1, medio tablero para cada mineral (y dos fronteras, porque el tablero da la vuelta). Con más, zonas más estrechas que se alternan. Conviene que el doble de este número divida a las columnas.' },
+  { clave: 'aporteMineral', grupo: 'trueque', nombre: 'Lo que da una casilla de cada mineral por ciclo, de media', defecto: 0.1, min: 0, max: 1e6, cambio: 'reiniciar' },
+  { clave: 'mineralPorCria', grupo: 'trueque', nombre: 'Lo que gasta una cría de cada mineral', defecto: 10, min: 0, max: 1e6, cambio: 'nada',
+    ayuda: 'Sin esa cantidad de los dos no se puede criar. La cría nace sin nada guardado.' },
+  { clave: 'reservaMineral', grupo: 'trueque', nombre: 'Lo que se puede guardar de cada mineral', defecto: 40, min: 0, max: 1e6, cambio: 'reiniciar' },
+  { clave: 'frecuenciaTrueque', grupo: 'trueque', nombre: 'Ofertas por ciclo con disposición 1', defecto: 0.1, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'En cada ciclo, un organismo ofrece a un vecino con esta probabilidad multiplicada por su disposición.' },
+  { clave: 'loteTrueque', grupo: 'trueque', nombre: 'Lo que se cambia en cada trato', defecto: 2, min: 1e-6, max: 1e6, cambio: 'nada' },
+  { clave: 'turnoTrueque', grupo: 'trueque', nombre: 'Ofrecer cuesta el turno', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí: quien ofrece no puede criar en ese ciclo'], ['no', 'No: ofrecer es gratis']] },
+  { clave: 'truequeMueve', grupo: 'trueque', nombre: 'Los tratos mueven los minerales', defecto: 'si', cambio: 'nada',
+    opciones: [['si', 'Sí'], ['no', 'No: control, se hacen los tratos pero no cambia nada de manos']] },
+  { clave: 'tipoCambio', grupo: 'trueque', nombre: 'Tipo de cambio', defecto: 'fijo', cambio: 'reiniciar',
+    opciones: [['fijo', 'Uno por uno'], ['heredable', 'Un gen: cuánto pide cada uno por unidad']],
+    ayuda: 'Con el gen, hay trato si el producto de lo que piden los dos no pasa de 1, y se cierra en el punto medio. Muta con la σ logarítmica de los otros genes.' },
+  { clave: 'precioInicial', grupo: 'trueque', nombre: 'Precio que pide cada uno al empezar', defecto: 0.5, min: 1e-3, max: 1e3, cambio: 'reiniciar' },
+  { clave: 'sigmaTrueque', grupo: 'trueque', nombre: 'Mutación de la disposición (σ)', defecto: 0.05, min: 0, max: 1, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 1 rebota hacia dentro. Su testigo muta igual y no hace nada.' },
+  { clave: 'truequeInicialMin', grupo: 'trueque', nombre: 'Disposición al empezar: mínimo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
+  { clave: 'truequeInicialMax', grupo: 'trueque', nombre: 'Disposición al empezar: máximo', defecto: 0, min: 0, max: 1, cambio: 'reiniciar' },
 
   // --- Desplazamiento
   { clave: 'costeMovimiento', grupo: 'movimiento', nombre: 'Coste del salto (k)', defecto: 5e-4, min: 0, max: 1000, cambio: 'derivados',
@@ -602,6 +631,9 @@ export function validar(entrada = {}) {
   if (p.fraccionHerederosAnimales + p.fraccionTramosAnimales + p.fraccionGiroAnimales > 1) {
     p.fraccionGiroAnimales = 1 - p.fraccionHerederosAnimales - p.fraccionTramosAnimales;
   }
+  // Minerales y trueque (experimento 26): no están pensados para dos capas de organismos.
+  if (p.cadenaTrofica === 'si') p.trueque = 'no';
+  if (p.truequeInicialMin > p.truequeInicialMax) [p.truequeInicialMin, p.truequeInicialMax] = [p.truequeInicialMax, p.truequeInicialMin];
   p.diaInicial = p.diaInicial % p.diasPorAnio;
   return p;
 }

@@ -287,3 +287,16 @@ test('carroña: el mapa enseña la cifra carroñera y la carroña de cada casill
     assert.deepEqual([colorConSentido(modo, quieto), colorConSentido(modo, apagada)], [true, false]);
   }
 });
+
+test('carroña: con el trueque (experimento 26) encendido a la vez, los invariantes cuadran y guardar y cargar continúa igual', () => {
+  const m = crearMundo({ ...base, trueque: 'si', truequeInicialMax: 1 }, 11);
+  sembrar(m);
+  avanzar(m, 4000);
+  assert.ok(m.carrona !== null && m.trueque !== null && m.N > 0 && m.cont.ingresoCarrona > 0);
+  assert.deepEqual(comprobarInvariantes(m), []);
+  const otro = cargarSimulacion(guardarSimulacion(m, null)).mundo;
+  avanzar(m, 1500);
+  avanzar(otro, 1500);
+  assert.deepEqual(guardarSimulacion(otro, null), guardarSimulacion(m, null));
+  assert.deepEqual(comprobarInvariantes(otro), []);
+});

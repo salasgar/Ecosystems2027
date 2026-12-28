@@ -605,6 +605,24 @@ sus puntos de dos en dos y siguen, así que cubren toda la historia sin crecer.
 Con el salto a ciegas, ningún individuo puede seguir al sol a propósito. Lo que se observa
 es migración de linaje: sobreviven y se reproducen los que casualmente fueron hacia la luz.
 
+## Dos minerales y trueque (experimento 26)
+
+Con `trueque = si` (por defecto, `no`: nada cambia y no se gasta azar). El código está en `js/motor/trueque.js`.
+
+- **Minerales.** Hay dos, A y B. El tablero se parte en `2 · franjasMinerales` zonas de columnas que se alternan. En cada
+  ciclo, antes de los turnos, cada organismo recoge de su casilla `aporteMineral · (1 + c)` del mineral de su zona y
+  `aporteMineral · (1 − c)` del otro, con c = `contrasteMinerales`. Guarda hasta `reservaMineral` de cada uno.
+- **Criar** gasta `mineralPorCria` de A y otro tanto de B, además de la energía de siempre. Sin los dos no se cría. La cría
+  nace sin nada guardado. Los minerales no se devuelven al morir ni se agotan en la casilla.
+- **Gen `disposicion`**, entre 0 y 1, con su testigo. Muta con una normal de desviación `sigmaTrueque` y rebota en 0 y en 1.
+- **Trueque.** Después de recoger y antes de los turnos, en el orden de los turnos, cada organismo ofrece con probabilidad
+  `frecuenciaTrueque · disposición` a una de sus 8 vecinas al azar. Si `turnoTrueque = si`, en ese ciclo ya no puede criar. El vecino acepta con
+  probabilidad igual a su disposición. Hay trato si a uno le sobra A (tiene más A que B) y al otro le sobra B, los dos tienen para
+  dar y a los dos les cabe lo que reciben. Se cambian `loteTrueque` por `loteTrueque`.
+- **`tipoCambio = heredable`** añade el gen `precio`, con su testigo: lo que pide por cada unidad que da. Hay trato si el producto
+  de los dos precios no pasa de 1. Se cierra en la media geométrica de lo que pide uno y lo máximo que daría el otro.
+- **`truequeMueve = no`** es un control: los tratos se hacen y se cuentan, pero nada cambia de manos.
+
 ## Suelo que hacen los muertos (experimento 30; `suelo = si`)
 
 Con `suelo = no` (por defecto) nada de esto interviene ni gasta azar. El código está en `js/motor/suelo.js`.

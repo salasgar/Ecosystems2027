@@ -1,0 +1,43 @@
+<!-- Descripción del experimento 26 (trueque), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-trueque.mjs. Mapa: node herramientas/capturas.mjs
+     (parámetros de la ficha, semilla 1, año 3, color «disposicion», escala 6). -->
+<h3>26 · ¿Evoluciona el trueque?</h3>
+<p class="pregunta">Si para criar hacen falta dos minerales y cada uno abunda en una mitad del tablero, ¿acaban los organismos cambiándolos con sus vecinos?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Hay dos minerales, A y B, y para criar hacen falta los dos.</strong> En medio tablero abunda A y escasea B; en el otro medio, al revés. Como el tablero da la vuelta, hay dos fronteras: una en el centro y otra en los bordes izquierdo y derecho.</li>
+    <li><strong>Un gen, la disposición al trueque,</strong> dice cuánto se ofrecen cambios a los vecinos y cuánto se aceptan los que ofrecen ellos. Todos empiezan en 0. El que ofrece no puede criar en ese ciclo: ese es el coste.</li>
+    <li><strong>Con el tablero lleno, el trueque aparece junto a la frontera.</strong> La disposición sube a 0,63. Un gen que no hace nada se queda en 0,48, y si los tratos cuestan pero no mueven nada, en 0,33. Lejos de la frontera no compensa.</li>
+    <li><strong>Hace falta mucha diferencia entre las dos mitades.</strong> El contraste va de 0 (los dos minerales por igual en todas partes) a 1 (en cada mitad, solo uno). Con 0,8 compensa; con 0,7 o menos, no.</li>
+    <li><strong>Da igual cómo se empiece.</strong> Si todos están dispuestos desde el principio, se acaba en el mismo sitio (probado con contrastes de 0,8 y 0,6).</li>
+    <li><strong>Con huecos en el tablero sube en todas partes,</strong> pero ahí ofrecer casi no cuesta. Los minerales cruzan la frontera a pie, y parte se cambia después al otro lado: con contraste 0,8, el 89 % de los tratos se hace dentro de una misma zona. No hemos medido si alguien se especializa en llevarlos.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>El mapa enseña la disposición al trueque. Al principio todos están en 0, en morado oscuro, y hay muchas casillas vacías, que se llenan enseguida. En dos o tres años se ven valores altos a los lados de las dos fronteras, en el centro y en los bordes izquierdo y derecho, y manchas que entran unas columnas hacia dentro. No es una raya limpia: también hay manchas altas lejos de la frontera, por azar. En «Color» está además el testigo, un gen que muta igual y no hace nada. Al pulsar una casilla se ve cuánto guarda ese organismo de cada mineral y cuántos tratos ha hecho.</p>
+<figure>
+  <img class="mapa" src="imagenes/mapa-3.png" alt="Mapa del tablero en el año 3: los valores altos se juntan en el centro y en los bordes izquierdo y derecho" width="384" height="192">
+  <figcaption>Disposición al trueque en el año 3 (semilla 1). En amarillo, los más dispuestos; en morado, los que menos.</figcaption>
+</figure>
+<p>Prueba a poner «Contraste entre zonas» en 0 y reinicia: ya no hay nada que cambiar, y la disposición se queda baja.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>12 mundos en cada caso, de 12 años.</p>
+<figure>
+  <img src="imagenes/tiempo.svg" alt="Disposición junto a la frontera a lo largo de los años" width="680">
+  <figcaption>Las líneas que salen de 0 empiezan con todos sin comerciar; las que salen de 1, con todos dispuestos a todo. Con cada contraste se llega al mismo sitio por los dos lados.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/umbral.svg" alt="Disposición junto a la frontera según el contraste: baja hasta 0,7 y alta con 0,8 y 0,9" width="680">
+  <figcaption>Cada punto es un mundo, y la línea une las medias. Por encima de 0, la disposición supera a la del gen que no hace nada.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/distancia.svg" alt="Disposición según la distancia a la frontera" width="680">
+  <figcaption>Contraste 0,8. «Sin mover nada» son mundos en los que ofrecer cuesta igual, pero los tratos no cambian nada de manos.</figcaption>
+</figure>
+<p>Mirado después de ver los datos, con el tablero lleno y contraste 0,8: los que tocan la frontera crían un 25 % más que los de dentro, pero un 7 % ya sale cuando los tratos no mueven nada. Los de la columna siguiente pierden: crían un 9 % menos que los de dentro (un 2 % menos sin efecto de los tratos). El conjunto no gana: nacen los mismos con trueque que sin él, porque solo hay sitio cuando alguien muere.</p>
+<p>Dos preguntas quedaron sin contestar: si en el mismo sitio y momento deja más descendientes el más dispuesto, y si con huecos se corre más para ir a buscar minerales.</p>
+<p>Resultados sin revisar por Juan Luis. La ventaja de cambiar y el acto de cambiar están puestos en las reglas: el resultado dice que esa ventaja basta para que la disposición suba desde cero, no que el comercio aparezca de la nada. Que sin diferencia entre zonas no haya trueque, y que con el tablero lleno los tratos se queden en la frontera, también sale de las reglas. Lo que no se sabía es si compensaba el coste y desde qué contraste: la cuenta hecha antes decía 0,5. La ficha tiene los criterios, fijados antes de la tanda, y las predicciones que fallaron. Todo vale para un tablero pequeño (64 × 32), luz uniforme y un solo gen para ofrecer y aceptar.</p>

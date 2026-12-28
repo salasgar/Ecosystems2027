@@ -21,6 +21,7 @@ import { campoConRgb, histogramaTriangulo } from './capacidades.js';
 import { MODOS_PARASITOS, campoDeParasitos } from './parasitos.js';
 import { MODOS_UNIONES, campoDeUniones } from './uniones.js';
 import { MODOS_LUZ, campoDeLuz } from './luz.js';
+import { MODOS_TRUEQUE, campoDeTrueque } from './trueque.js';
 import { MODOS_SUELO, campoDeSuelo } from './suelo.js';
 import { MODOS_CARRONA, campoDeCarrona } from './carrona.js';
 import { MODOS_RUTAS, campoDeRutas, combinacionesCorrientes } from './rutas.js';
@@ -214,6 +215,7 @@ const ACCIONES = {
     else if (MODOS_PARASITOS.includes(modo)) campoDeParasitos(mundo, salida);
     else if (MODOS_UNIONES.includes(modo)) campoDeUniones(mundo, modo, salida);
     else if (MODOS_LUZ.includes(modo)) campoDeLuz(mundo, modo, salida);
+    else if (MODOS_TRUEQUE.includes(modo)) campoDeTrueque(mundo, modo, salida);
     else if (MODOS_SUELO.includes(modo)) campoDeSuelo(mundo, modo, salida);
     else if (MODOS_CARRONA.includes(modo)) campoDeCarrona(mundo, modo, salida);
     else campoConRgb(mundo, modo, salida, colores);

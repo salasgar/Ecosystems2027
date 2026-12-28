@@ -22,7 +22,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 |---|---|---|---|---|
 | **1. Biodiversidad** | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
 |  | 24 | [Parásitos con un hospedador modelo](24-parasitos/EXPERIMENTO.md) (también de la 6 y de la D) | Si cada parásito solo infecta a los que se parecen a su modelo, ¿ser raro protege y da biodiversidad? | — |
-| **2. Cooperación y comercio** | | *ninguno propio; la tocan el 6, con el gen de parentesco, y el 27, que mira si se deja pasar luz a los parientes* | | |
+| **2. Cooperación y comercio** | 26 | [¿Evoluciona el trueque?](26-trueque/EXPERIMENTO.md) (la tocan también el 6, con el gen de parentesco, y el 27, que mira si se deja pasar luz a los parientes) | Si hacen falta dos minerales y cada uno abunda en una mitad del tablero, ¿acaban cambiándolos con los vecinos, aunque ofrecer cueste? | — |
 | **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
 |  | 27 | [Competencia por la luz](27-competencia-por-la-luz/EXPERIMENTO.md) (también de la 2) | Si la luz se reparte por zonas y por orden, ¿se acapara más de lo que conviene a todos? ¿Se deja pasar a los parientes? ¿Qué para la carrera por ser el más alto? | — |
 | **4. Pluricelularidad** | 25 | [Quedarse pegado a la madre](25-colonias/EXPERIMENTO.md) (toca de refilón la 2) | Si las hijas pueden nacer unidas a su madre y los unidos se defienden, ¿evoluciona el quedarse pegado? ¿Cómo de grande tiene que ser la ventaja? | — |

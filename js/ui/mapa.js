@@ -9,6 +9,7 @@ import { ESCALAS_PARASITOS } from './parasitos.js';
 import { ESCALAS_UNIONES } from './uniones.js';
 import { ESCALAS_LUZ } from './luz.js';
 import { ESCALAS_SUELO } from './suelo.js';
+import { ESCALAS_TRUEQUE } from './trueque.js';
 import { ESCALAS_CARRONA } from './carrona.js';
 import { ESCALAS_CUERPO } from './cuerpo.js';
 
@@ -48,6 +49,7 @@ export const ESCALAS = {
   ...ESCALAS_UNIONES,
   ...ESCALAS_LUZ,
   ...ESCALAS_SUELO,
+  ...ESCALAS_TRUEQUE,
   ...ESCALAS_CARRONA,
   ...ESCALAS_CUERPO,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
