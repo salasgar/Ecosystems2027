@@ -333,6 +333,27 @@ la madre tiene que volver a probar. A una hija unida, que nace al lado, le pasa 
   tiene que subir más con 16 y menos con 64.
 - **Toca también a la pregunta 6.** En un tablero sin bordes, nacer unido costaría algo más, y el umbral podría estar algo más arriba. La comparación con `lejos-ancla` tiene los mismos bordes en las dos series, así que el sí de la 1 no depende de esto.
 
+## Ampliación: ¿son los bordes?
+
+**Escrita el 2026-12-28, antes de simularla pero después de ver la tanda.** No cambia ningún veredicto de los de arriba. Sirve para saber cómo hay que leer el +0,111 de `r8-ancla`.
+
+**Qué se simula** (`bordes.sh`): `r8-ancla` con las mismas 2 048 casillas en otra forma, 128 × 16 y 32 × 64. Son 6 semillas por tablero (21 a 26, sin usar) y 30 años, y se mira el exceso de los años 21 a 30, como en la tanda. Con
+16 filas hay el doble de borde que en la tanda, y con 64, la mitad.
+
+**Qué espero.** Más exceso cuanto más borde: hacia 0,25 con 16 filas y cerca de 0 con 64. No es una predicción a ciegas. El revisor de las conclusiones hizo antes una **prueba corta** (8 años, media de los años 4 a 8, 2 semillas por
+tablero) y le salió 0,249 con 16 filas y 0,000 con 64; la tanda, en esos años, da 0,102 con 32 filas (6 semillas).
+
+**Cómo se leerá** (`herramientas/colonias-bordes.mjs`; intervalos del 95 %, los tableros comparados como muestras independientes):
+
+- **a.** El exceso de 128 × 16 es mayor que el de 32 × 64: el intervalo de la diferencia queda entero por encima de 0.
+- **b.** El de 32 × 64 es menor que el de 64 × 32, también con el intervalo entero por encima de 0, y su media es la mitad o menos.
+- **Los bordes son la causa principal** si se cumplen a y b. **Influyen**, sin que se vea que sean la principal, si solo se cumple a. **No son los bordes** si el intervalo de la diferencia de a cabe entre −0,05 y 0,05. Si queda entero
+  por debajo de 0, es al revés de lo previsto. Con cualquier otro resultado, no concluyente.
+
+**Lo que no dirá:** si los bordes actúan por los intentos de cría que se pierden fuera o porque junto a los polos hay menos vecinos que ataquen. Tampoco dónde queda el umbral de la pregunta 6 en un tablero con menos borde.
+
+**Estado:** en la cola. Sin resultado todavía.
+
 ## Hallazgos
 
 Sin revisar por Juan Luis. Todo vale para 64 × 32 casillas, 30 años y un solo tamaño de mutación del apego (0,05).
