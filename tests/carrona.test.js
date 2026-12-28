@@ -2,13 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal, cambiarParametros, reponerArranque } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal, cambiarParametros, reponerArranque, organismoEn } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { intentarAtaque, numeroDeParejas, nacerConCapacidades } from '../js/motor/capacidades.js';
 import { carronaTotal, comerCarrona, descomponer, dejarCarrona } from '../js/motor/carrona.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { DEFINICIONES, validar } from '../js/motor/parametros.js';
-import { clavesVisibles } from '../js/ui/visibles.js';
+import { clavesVisibles, colorConSentido } from '../js/ui/visibles.js';
+import { MODOS_CARRONA, campoDeCarrona } from '../js/trabajador/carrona.js';
+import { detalleCarrona, ESCALAS_CARRONA } from '../js/ui/carrona.js';
 
 const ficha = JSON.parse(readFileSync(new URL('../experimentos/28-carrona/parametros.json', import.meta.url), 'utf8')).parametros;
 const base = { ...ficha, columnas: 16, filas: 16, poblacionArranque: 40, cuerpoCarrona: 20 };
@@ -262,4 +264,26 @@ test('carroña: el panel enseña sus parámetros solo si está encendida, y el i
   assert.deepEqual(visibles({ carrona: 'no' }), [true, false, false]);
   assert.deepEqual(visibles({ cromosoma: 'si' }), [false, false, false]);
   assert.deepEqual(visibles({ cadenaTrofica: 'si' }), [false, false, false]);
+});
+
+test('carroña: el mapa enseña la cifra carroñera y la carroña de cada casilla, y la ficha, de qué ha vivido', () => {
+  const m = crearMundo(quieto, 1);
+  const i = colocar(m, 4, 3, genes({ carronero: 40 }), 50);
+  const c = 4 * 16 + 3;
+  m.carrona[c] = 12;
+  m.luzGanada[i] = 10; m.cazaDe[i] = 30; m.carronaDe[i] = 60;
+  const mapa = (mundo, modo) => campoDeCarrona(mundo, modo, new Float32Array(16 * 16));
+  assert.deepEqual([mapa(m, 'carronero')[c], mapa(m, 'carronaCasilla')[c]], [40, 12]);
+  assert.ok(Number.isNaN(mapa(m, 'carronero')[0]));
+  assert.equal(mapa(m, 'carronaCasilla')[0], 0);
+  assert.equal(detalleCarrona(organismoEn(m, c)), ' · carroñero 40 · ha vivido de luz 10 %, caza 30 % y carroña 60 % · carroña de la casilla 12');
+  assert.equal(detalleCarrona({ vel: 1 }), '');
+  const apagada = { ...quieto, carrona: 'no' };
+  assert.deepEqual(Object.keys(ESCALAS_CARRONA), MODOS_CARRONA);
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const modo of MODOS_CARRONA) {
+    assert.ok(mapa(crearMundo(apagada, 1), modo).every(Number.isNaN));
+    assert.ok(html.includes(`<option value="${modo}">`));
+    assert.deepEqual([colorConSentido(modo, quieto), colorConSentido(modo, apagada)], [true, false]);
+  }
 });

@@ -301,6 +301,8 @@ const REGLAS_COLORES = {
   pide: conSuelo,
   testigoPide: conSuelo,
   sueloCasilla: conSuelo,
+  carronero: conCarrona,
+  carronaCasilla: conCarrona,
   tamano: conTamano,
   testigoTamano: conTamano,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
