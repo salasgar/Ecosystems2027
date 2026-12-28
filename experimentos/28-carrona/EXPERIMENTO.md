@@ -333,7 +333,7 @@ Sin criterio previo; punto 10 del informe. Se buscaba por qué falló la predicc
 - **El análisis mide lo que dice esta ficha.** Se han vuelto a calcular, con un programa aparte, 14 cifras de cada una de las 186 simulaciones, y coinciden. En siete mundos finales se han medido a mano el reparto y la dieta, y
   coinciden con la última muestra. No ha aparecido ningún fallo. Solo se cambió un texto del informe («no hay dos grupos» salía también cuando la 2 no era concluyente); ningún veredicto cambia.
 - **El código, ya junto con el de los demás experimentos, reproduce la tanda.** Un mundo del año 10 de cada una de las 17 series, seguido 40 días con el código de la tanda y con el actual, da lo mismo número a número, y diez simulaciones se repiten desde cero en sus
-  primeros años (de uno y medio a tres).
+  primeros años (de uno y medio a tres; siete, antes de juntar el experimento 26, y tres, después).
 - **Con la carroña apagada no cambia nada.** Las 22 fichas de `main` (contando la del experimento 26, con su trueque encendido) dan lo mismo que `main`, número a número: dos semillas, tablero de 32 × 16, 100 días.
 - La cifra carroñera se copia ahora también en los clones del arranque, que en la tanda no había.
 
