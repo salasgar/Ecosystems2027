@@ -1,0 +1,44 @@
+luz 2, nutriente 2, tóxico 1, hasta 5 rutas, tablas 1-100
+coste | qué cambia entre zonas | tablas | con vida posible en todas | mejor conjunto distinto | ventaja ≥ 5 % | ventaja ≥ 20 % | sin generalista de hasta ese número de rutas
+0.1 | nutrientes | 100 | 69 | 62 | 26 | 4 | 2 | 38,40,45,84
+0.1 | toxico | 100 | 78 | 63 | 2 | 2 | 1 | 73,86
+0.1 | las dos cosas | 100 | 68 | 67 | 22 | 5 | 5 | 31,38,40,52,73
+0.2 | nutrientes | 100 | 57 | 52 | 22 | 9 | 4 | 22,23,27,42,60,67,84,87,95
+0.2 | toxico | 100 | 71 | 61 | 12 | 9 | 6 | 20,22,31,39,42,52,59,84,87
+0.2 | las dos cosas | 100 | 57 | 56 | 25 | 8 | 6 | 3,22,23,42,59,60,84,87
+0.3 | nutrientes | 100 | 48 | 43 | 18 | 14 | 4 | 9,13,27,28,43,48,56,60,64,65,67,70,82,95
+0.3 | toxico | 100 | 61 | 54 | 11 | 9 | 7 | 22,41,47,59,60,62,67,78,91
+0.3 | las dos cosas | 100 | 48 | 48 | 23 | 18 | 11 | 3,13,27,28,33,37,41,43,47,48,59,60,65,67,77,82,91,95
+luz 4, nutriente 2, tóxico 1, hasta 5 rutas, tablas 1-100
+coste | qué cambia entre zonas | tablas | con vida posible en todas | mejor conjunto distinto | ventaja ≥ 5 % | ventaja ≥ 20 % | sin generalista de hasta ese número de rutas
+0.1 | nutrientes | 100 | 85 | 78 | 17 | 0 | 0 | 
+0.1 | toxico | 100 | 91 | 75 | 2 | 1 | 0 | 79
+0.1 | las dos cosas | 100 | 84 | 84 | 10 | 2 | 0 | 5,79
+0.2 | nutrientes | 100 | 82 | 73 | 26 | 5 | 2 | 1,52,75,78,84
+0.2 | toxico | 100 | 87 | 77 | 8 | 5 | 4 | 1,5,44,51,89
+0.2 | las dos cosas | 100 | 82 | 82 | 28 | 7 | 5 | 1,5,23,26,38,75,89
+0.3 | nutrientes | 100 | 77 | 68 | 24 | 7 | 1 | 22,23,38,45,60,84,99
+0.3 | toxico | 100 | 79 | 70 | 12 | 5 | 3 | 22,31,39,69,89
+0.3 | las dos cosas | 100 | 72 | 72 | 30 | 12 | 8 | 4,22,23,26,38,39,40,52,60,69,84,89
+luz 1, nutriente 3, tóxico 1, hasta 5 rutas, tablas 1-100
+coste | qué cambia entre zonas | tablas | con vida posible en todas | mejor conjunto distinto | ventaja ≥ 5 % | ventaja ≥ 20 % | sin generalista de hasta ese número de rutas
+0.1 | nutrientes | 100 | 60 | 56 | 27 | 3 | 2 | 3,45,98
+0.1 | toxico | 100 | 72 | 59 | 2 | 2 | 2 | 44,74
+0.1 | las dos cosas | 100 | 60 | 59 | 18 | 9 | 8 | 3,20,45,46,78,82,84,87,98
+0.2 | nutrientes | 100 | 48 | 46 | 27 | 14 | 6 | 21,22,27,28,31,33,38,56,60,67,68,75,86,95
+0.2 | toxico | 100 | 64 | 57 | 8 | 6 | 4 | 10,21,51,52,84,86
+0.2 | las dos cosas | 100 | 48 | 48 | 27 | 12 | 11 | 10,21,22,27,28,31,38,51,67,68,75,86
+0.3 | nutrientes | 100 | 39 | 37 | 25 | 16 | 9 | 2,4,9,22,23,27,31,37,43,56,60,65,68,70,86,95
+0.3 | toxico | 100 | 58 | 52 | 15 | 11 | 6 | 3,4,14,27,31,35,39,52,54,60,68
+0.3 | las dos cosas | 100 | 39 | 39 | 22 | 17 | 15 | 2,4,14,22,23,27,31,35,37,39,43,48,60,68,70,77,86
+luz 0, nutriente 4, tóxico 1, hasta 5 rutas, tablas 1-100
+coste | qué cambia entre zonas | tablas | con vida posible en todas | mejor conjunto distinto | ventaja ≥ 5 % | ventaja ≥ 20 % | sin generalista de hasta ese número de rutas
+0.1 | nutrientes | 100 | 52 | 52 | 23 | 2 | 0 | 33,68
+0.1 | toxico | 100 | 67 | 64 | 0 | 0 | 0 | 
+0.1 | las dos cosas | 100 | 52 | 52 | 13 | 3 | 2 | 22,45,68
+0.2 | nutrientes | 100 | 48 | 48 | 32 | 9 | 5 | 2,22,27,28,38,67,68,70,89
+0.2 | toxico | 100 | 65 | 63 | 8 | 4 | 3 | 2,27,51,68
+0.2 | las dos cosas | 100 | 48 | 48 | 27 | 9 | 9 | 2,22,27,28,38,67,68,77,89
+0.3 | nutrientes | 100 | 44 | 44 | 29 | 13 | 4 | 2,4,22,31,38,56,60,65,67,70,77,86,95
+0.3 | toxico | 100 | 61 | 60 | 12 | 9 | 8 | 3,10,22,33,35,51,67,74,84
+0.3 | las dos cosas | 100 | 42 | 42 | 26 | 14 | 12 | 10,20,22,23,35,37,38,43,65,67,75,86,88,95

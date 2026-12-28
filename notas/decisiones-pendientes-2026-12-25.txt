@@ -1,0 +1,288 @@
+DECISIONES PENDIENTES · Ecosystems2027 · 25-12-2026
+====================================================
+
+CÓMO CONTESTAR
+- Debajo de cada punto hay una línea «R:». Escribe ahí la letra de la opción, o lo que
+  quieras con tus palabras.
+- Si dejas «R:» vacío, vale la opción marcada con (propuesta).
+- Los puntos marcados con [HACE FALTA RESPUESTA] no tienen valor por defecto.
+- Cuando acabes, guarda y di en una sesión de este repositorio:
+  «he contestado notas/decisiones-pendientes-2026-12-25.txt».
+
+ORDEN, DE MÁS A MENOS PRISA
+  A. Experimentos 10, 11, 12 y 14: sus tareas de motor (09, 12, 15 y 19 del reparto
+     EXP) esperan a que contestes. Al aplicar tus respuestas se les quita la espera
+     «Juan Luis:» de su línea «Espera:».
+  B. Experimento 13: no se abre hasta que des el visto bueno.
+  C. Experimento 16: el motor ya está montado; quedan cuatro detalles sin revisar.
+  D. Simulaciones largas y experimento 9: no cambian ninguna regla.
+  E. Fusiones en main.
+  F. Experimento 15: nada que contestar ahora.
+
+El diseño completo de cada uno (corridas, medidas y criterios) está en
+reparto-experimentos/disenos/. Aquí va solo lo que es una elección.
+
+
+====================================================
+A. EXPERIMENTO 10 · LONGEVIDAD DE PAGO
+====================================================
+La regla: cada organismo lleva un gen «aguante» (λ, de 0 en adelante). Su probabilidad
+de morir al azar se multiplica por e^(−λ): cada unidad de aguante divide el riesgo
+entre 2,7. A cambio gasta costeLongevidad · λ de energía en cada ciclo. Hay un gen
+testigo que paga lo mismo y no protege de nada.
+Corridas: sobre el experimento 1 (errantes, con estaciones), tablero de 64 × 32,
+6 semillas, 40 años. Costes 0 / 0,005 / 0,02 / 0,08, con la mortalidad de siempre y
+con diez veces más. (Un sedentario del ecuador ingresa 1,2 por ciclo y gasta 1.)
+
+10.1 De qué protege el aguante
+  a) (propuesta) Solo de la muerte al azar. De morir de hambre no protege.
+  b) Otra cosa (dime cuál).
+R:
+
+10.2 No hay envejecimiento: el riesgo de morir no crece con la edad, y el aguante lo
+     baja por igual durante toda la vida
+  a) (propuesta) Así. El envejecimiento queda para otro experimento.
+  b) Que el riesgo crezca con la edad y el gen lo retrase. Es otra regla y hay que
+     rehacer el diseño.
+R:
+
+10.3 Cómo se paga
+  a) (propuesta) Un tanto en cada ciclo, proporcional al aguante.
+  b) De una vez, al nacer.
+R:
+
+10.4 Sobre qué experimento se monta
+  a) (propuesta) El 1, porque tiene latitudes y permite ver si la longevidad
+     seleccionada cambia con el clima.
+  b) El 6 (luz uniforme).
+R: Queda como opción para poner o quitar en cualquier experimento.
+
+
+====================================================
+A. EXPERIMENTO 11 · MUTABILIDAD HEREDABLE
+====================================================
+La regla: cada organismo lleva un gen «mutabilidad» (M). Cuando tiene una cría, todas
+las mutaciones de los genes de la cría se multiplican por la M del progenitor. La M
+también se hereda y muta, entre 0,05 y 20. Hay un gen testigo que muta igual y no
+multiplica nada. Con M = 1, todo como siempre.
+Corridas: sobre el experimento 6, tablero de 64 × 32, 6 semillas. Luz estable (60
+años); «catástrofe» (la luz pasa de 3 a 20 en el año 30), con la regla y sin ella; y
+luz 20 desde el principio, con la regla y sin ella.
+
+11.1 Cuántas mutabilidades
+  a) (propuesta) Una sola para todos los genes.
+  b) Una por grupo de genes («Genes en posición de cambio», tu nota de 2011). Más
+     complicado; mejor después, según lo que salga.
+R: De momento, una sola mutabilidad para todos los genes. Se deja como opción qué genes pueden mutar y qué genes no. Por ejemplo, en muchos experimentos dejaremos el gen "mutabilidad" como gen no mutable.
+
+11.2 Mutar mucho no cuesta energía (tu nota de 2011 proponía un coste)
+  a) (propuesta) Sin coste. Si la mutabilidad baja sola en ambiente estable, el coste
+     sobra; si no baja, eso ya es un resultado y el coste se prueba después.
+  b) Con coste desde el principio.
+R:
+
+11.3 La «catástrofe»
+  a) (propuesta) La luz pasa de 3 a 20 en un año, en el año 30.
+  b) Otro cambio (dime cuál).
+R:
+
+
+====================================================
+A. EXPERIMENTO 12 · EL MÚSCULO CUESTA EN REPOSO
+====================================================
+La regla: cada carnívoro gasta costeMusculoReposo · fuerza de energía en cada ciclo,
+además de su gasto fijo. Hay un gen testigo de la fuerza que pesa lo mismo y gasta lo
+mismo, pero no ayuda a cazar.
+Corridas: el experimento 4 tal cual (128 × 64), 10 semillas nuevas (301 a 310), 50
+años. Costes 0 / 0,01 / 0,03 / 0,1. Referencia: un carnívoro gasta 0,5 por ciclo en
+seguir vivo; con fuerza 4, el músculo añade 0,04 / 0,12 / 0,4.
+
+12.1 Forma del coste
+  a) (propuesta) Proporcional a la fuerza.
+  b) Que crezca más deprisa (fuerza al cuadrado).
+R:
+
+12.2 Valores del coste
+  a) (propuesta) 0 · 0,01 · 0,03 · 0,1.
+  b) Otros (dime cuáles).
+R:
+
+
+====================================================
+A. EXPERIMENTO 14 · DONAR A LOS VECINOS
+====================================================
+La regla: dos genes nuevos, «generosidad» (g, de 0 a 1) y «umbral de donación» (u, de
+0 a 33). Con probabilidad 0,05 en cada ciclo, el organismo mira una de las 8 casillas
+vecinas al azar. Si hay alguien con menos energía que él y con un grado de parentesco
+menor que u, le pasa g × la mitad de la diferencia (con g = 1 quedan igualados). El
+parentesco es la cadena de 32 bits del experimento 6: a cada cría le cambia un bit, y
+el grado es el número de bits distintos (1 entre padre e hijo, 2 entre hermanos, unos
+16 entre extraños). Cada gen tiene su testigo.
+Corridas: sobre el experimento 1 y sobre el 2, tablero de 64 × 32, 6 semillas, 60
+años. En cada uno: donación completa, donación a cualquiera (sin mirar parentesco) y
+sin donación.
+
+14.1 A quién mira
+  a) (propuesta) A un vecino al azar.
+  b) Al vecino con menos reservas de los 8, que es lo que decía tu nota de 2013.
+R: Probamos de las dos maneras: a un vecino al azar y al vecino con menos reservas de los 8. A ver qué descubrimos.
+
+14.2 Cuánto dona
+  a) (propuesta) g × la mitad de la diferencia de energía entre los dos.
+  b) Una fracción g de su propia reserva, sin mirar la diferencia.
+R:
+
+14.3 Pérdidas por el camino
+  a) (propuesta) Ninguna: lo que uno da, el otro lo recibe.
+  b) Se pierde una parte (hace más difícil que donar compense).
+R: En principio, ninguna. Si vemos que los individuos son claramente generosos, podemos ir añadiendo un pequeño coste y ver cuánto coste pueden soportar sin dejar de ser generosos.
+
+14.4 Cómo reconoce al pariente
+  a) (propuesta) Por la cadena de 32 bits, que no hace nada más (como en el 6).
+  b) Por el parecido de los genes de verdad («mirando si se parecen genéticamente»,
+     en tu nota). Es más fiel a la idea, pero mezcla parentesco con parecerse por
+     haber evolucionado hacia lo mismo.
+R:
+
+
+====================================================
+B. EXPERIMENTO 13 · LA VELOCIDAD DENTRO DEL REPARTO
+====================================================
+La idea es tuya (24-12): que la velocidad sea una cifra más del reparto y que moverse
+sea lo que provoca los ataques. Las reglas concretas las propuso Claude:
+
+  1. Una cifra más en el reparto, «movilidad». Las 100 unidades se reparten entre
+     ataque, defensa, fotosíntesis y movilidad.
+  2. La velocidad sale de la movilidad: 0,01 casillas por ciclo por cada unidad (con
+     las 100 unidades, una casilla por ciclo). El salto cuesta lo de siempre
+     (costeMovimiento · v³ · peso²), así que atacar ya cuesta algo.
+  3. Saltar a una casilla ocupada es atacar a quien la ocupa. Hoy ese salto se
+     revierte. Con la regla hay combate, con las reglas del 6: si gana el que salta,
+     se come al otro y se queda con su casilla; si pierde, vuelve a la suya.
+  4. Desaparece el sorteo de ataques (frecuenciaAtaque). Quien no se mueve no ataca.
+
+Corridas: sobre el experimento 6, tablero de 64 × 32, 6 semillas, 60 años, con luz 3,
+4, 10 y 20; combate determinista y al azar; movimiento diez veces más barato; y un
+tablero grande.
+
+13.1 El que ataca y pierde
+  a) (propuesta) No le pasa nada más que pagar el salto.
+  b) Pierde energía.
+  c) Muere.
+R:
+
+13.2 El que ataca y gana
+  a) (propuesta) Se queda con la casilla de la presa.
+  b) Vuelve a la suya (la casilla de la presa queda vacía).
+R:
+
+13.3 El movimiento
+  a) (propuesta) A ciegas, como los errantes (un salto al azar en cada ciclo).
+  b) Con rumbo, como en el experimento 2.
+R: 
+
+13.4 La escala
+  a) (propuesta) Movilidad 100 = una casilla por ciclo.
+  b) Otra (dime cuál).
+R: Movilidad 100 = 10 casillas por ciclo
+
+13.5 El gen de velocidad de siempre
+  a) (propuesta) Deja de usarse: la velocidad sale solo de la movilidad.
+  b) Se suman los dos.
+R:
+
+13.6 El ataque sin moverse
+  a) (propuesta) Desaparece del todo.
+  b) Queda, pero más raro que ahora.
+R: Queda como opción que se puede poner o quitar. Se pondría por defecto en el caso en que eliminemos los desplazamientos y todos los organismos sean inmóviles. Quizás queramos hacer esto para ahorrar computación, ya que desplazarse es de lo que más computación gasta.
+
+13.7 Cómo se cuenta quién es qué (fijado antes de mirar resultados)
+  a) (propuesta) «Planta» si fotosíntesis ≥ 60 y movilidad < 5; «cazador» si
+     movilidad ≥ 5 y ataque ≥ 20; «otro» en los demás casos.
+  b) Otros cortes (dime cuáles).
+R: En los casos en que definamos tipos de organismos con características diferentes, es posible que llamemos "planta" a alguno de esos tipos. Pero si todos los organismos son del mismo tipo y todos tienen la posibilidad de hacer la fotosíntesis y cazar (si sus genes y su entorno se lo permiten), entonces no es necesario distinguir entre "plantas" y "no plantas". Podemos, eso sí, establecer categorías o "especies" al estudiar un ecosistema concreto en un momento concreto.
+
+13.8 [HACE FALTA RESPUESTA] ¿Das el visto bueno para que se abra la tarea 22 (programar
+     el experimento 13) con lo que hayas contestado arriba? La otra condición, que el
+     trabajo del experimento 6 estuviera en main, ya se cumple.
+R: Sí, doy el visto bueno.
+
+
+====================================================
+C. EXPERIMENTO 16 · ESPECIALISTAS Y GENERALISTAS
+====================================================
+Estado: el motor está montado y con tests (39); no hay nada simulado. Según la ficha,
+diste por buenas el 25-12 las reglas principales:
+  - dos repartos que suman 100: fotosíntesis + armas, y vulnerabilidades;
+  - el arma i tiene eficacia (armamento total / 100)^γF · (su parte del armamento)^γ;
+  - probabilidad de comerse al vecino: suma de eficacia × vulnerabilidad, entre 100;
+  - atacar no cuesta nada y el atacante no cambia de casilla (como en el 6);
+  - la defensa de pago (tu idea) como fase 3: vulnerabilidad total = 1 / (1 + m / k).
+La ficha entera, con ejemplos y corridas, está en
+.claude/worktrees/experimento-16/experimentos/16-especialistas-y-generalistas/EXPERIMENTO.md
+
+Lo que decidió Claude al montar el motor y no has revisado:
+
+16.1 Opción de sembrar solo plantas (todos empiezan sin armas), para ver si los
+     cazadores aparecen por mutación
+  a) (propuesta) Que exista la opción; la siembra normal sigue siendo al azar.
+  b) Quitarla.
+R:
+
+16.2 Valores de la defensa de pago: k = 0,2 (gastar 0,2 de energía por ciclo reduce
+     la vulnerabilidad a la mitad; seguir vivo cuesta 1 por ciclo), mutación del gasto
+     0,02, y todos empiezan gastando 0
+  a) (propuesta) Esos. En la fase 3 se prueban además k = 0,05 y k = 1.
+  b) Otros (dime cuáles).
+R:
+
+16.3 Número de armas
+  a) (propuesta) De 1 a 8 como máximo; las corridas usan 3 y 5.
+  b) Otro tope.
+R:
+
+16.4 Sin gen de parentesco: se ataca a cualquiera, también a las crías propias
+  a) (propuesta) Así, para no mezclar dos mecanismos.
+  b) Con el gen de parentesco del 6.
+R: Con la opción de que haya un gen de parentesco y un umbral de parentesco, pero con la opción apagada por defecto.
+
+
+====================================================
+D. SIMULACIONES LARGAS (3 Y 6) Y EXPERIMENTO 9
+====================================================
+No cambian ninguna regla. Las largas alargan a 1 000 años la fidelidad del experimento
+3 y la «paz armada» del 6. El 9 mide el ritmo de la evolución sobre los experimentos
+2, 3 y 6, siguiendo a los antepasados.
+
+D.1 Tablero de las simulaciones largas
+  a) (propuesta) 64 × 32: cada punto tarda entre 40 y 90 minutos. Ojo: el
+     parametros.json del experimento 3 es de 128 × 64, así que la fidelidad a 1 000
+     años no será la continuación exacta de la que ya tienes a 200.
+  b) 128 × 64: unas cuatro veces más lento.
+R:
+
+D.2 ¿Algo que quieras cambiar o añadir en las medidas del experimento 9 o de las
+    largas? (Están en reparto-experimentos/disenos/09-ritmo.md y largas.md.)
+R: Cuando estemos ejecutando una simulación, es conveniente echarle un vistazo cada cierto tiempo para ver si merece la pena seguir con ella o si ya se ve que se va a quedar como está durante miles de años.
+
+
+====================================================
+E. FUSIONES EN MAIN
+====================================================
+E.1 [HACE FALTA RESPUESTA] Hoy la norma del proyecto es «ninguna fusión ni subida sin
+    que lo pida Juan Luis», y por eso el experimento 8 estaba terminado en su rama
+    esperándote. ¿Cómo lo quieres a partir de ahora?
+  a) Como hasta ahora: me lo dices tú cada vez.
+  b) Fusión en main sin preguntar cuando el experimento esté terminado, los tests en
+     verde y los experimentos anteriores den lo mismo número a número. Subir a GitHub
+     sigue siendo cosa tuya. (Es lo que recomiendo.)
+  c) Lo de b) y además subir a GitHub.
+R: Opción c)
+
+
+====================================================
+F. EXPERIMENTO 15 · INVASORAS
+====================================================
+Nada que contestar ahora. Depende de las conclusiones del experimento 5, que se sacan
+contigo (tarea 10 del reparto ECO). La ficha de esa tarea lleva anotado que, al
+cerrarla, se te pregunte si procede el 15.

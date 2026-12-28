@@ -34,6 +34,10 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    rutas al azar, ¿se quedan con las que los hacen viables?
 19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
    cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
+31. **Tamaño, superficie y volumen.** Lo que se capta crece con el cuadrado del tamaño y lo que se gasta, con el
+   cubo. Si el tamaño se hereda, ¿en cuál se queda la población? ¿Es el que sale de una cuenta a mano?
+32. **Rutas metabólicas con nutrientes y tóxicos.** Como el 17, pero el medio da sustancias distintas
+   según el sitio y una de ellas es tóxica si se acumula. ¿Aparece un metabolismo propio de cada zona?
 
 En los experimentos 1 a 3 todos los organismos son autótrofos: viven de la luz, no se comen ni
 se matan entre ellos y solo compiten por el sitio. El 4 añade herbívoros y carnívoros, y el 6, la
@@ -284,6 +288,9 @@ decisiones y quién las tomó, está en la
   1 más la prima por cada letra de nivel que coincide; la prima empieza en 1 y se reduce a la
   mitad con cada letra que no coincide, y se deja de contar cuando baja de 0,01. Sin el código,
   0; con las 17 letras, 14; con varias copias, la mejor.
+- **Copias que se suman** (`copiasGen = suma`, experimento 18; por defecto, `mejor`): el nivel es la
+  mayor suma de copias que no comparten letras (cada una ocupa 17). No pasa de 14,
+  salvo en el ataque, la defensa y la movilidad.
 - **Dos capacidades:** la fotosíntesis (`1024 1023100201103`), cuya cifra `fotosintesis` vale
   `100 · nivel / 14` y multiplica la luz como en el experimento 6, y una sin efecto
   (`4012 0130211002031`), cuya cifra `neutra` no interviene en nada. El ataque y la defensa
@@ -303,6 +310,23 @@ decisiones y quién las tomó, está en la
   - `reproduccionCromosoma = si`: en el paso 7 del turno, quien pasa de su umbral solo intenta
     criar con probabilidad `probCriaSinCodigo + (1 − probCriaSinCodigo) · nivel / 14`
     (`1240 3101001213020`); gasta un número al azar por organismo y ciclo en que pasa del umbral.
+- **Cinco genes que se pueden leer del cromosoma**, cada uno con su opción (apagadas, todo va igual,
+  número a número). El valor va en línea recta del de «sin el código» al del nivel 14 y sustituye al
+  gen de siempre, que deja de heredarse como cifra y de mutar con `sigmaLog`:
+
+  | Opción | Qué pone el nivel | Sin el código → nivel 14 (por defecto) | Secuencia |
+  |---|---|---|---|
+  | `almacenCromosoma` | la capacidad `cap` (reserva máxima) | `almacenSinCodigo` 500 → `almacenNivelMaximo` 3000 | `0124 3322000100111` |
+  | `umbralCromosoma` | el umbral de reproducción | `umbralSinCodigo` 400 → `umbralNivelMaximo` 110 | `2104 0302210001311` |
+  | `reservaCromosoma` | la energía que recibe la cría | `reservaSinCodigo` 30 → `reservaNivelMaximo` 150 | `3133 2020011030113` |
+  | `distanciaCromosoma` | la distancia de nacimiento (la regla de `distanciaHeredable`) | `distanciaSinCodigo` 1 → `distanciaNivelMaximo` 8 | `1333 2030110231001` |
+  | `longevidadCromosoma` | por cuánto se multiplica la probabilidad `k/8` del paso 5 | 1 → `riesgoNivelMaximo` 0,1 | `3331 0110003311220` |
+
+  Con las cuatro letras del código de la nota solo cabían dos códigos más. Los demás usan otras
+  letras: se toman los de probabilidad más parecida a la del de la fotosíntesis (con
+  `semillaCodigo = 0`, 0,91 veces la suya). Los organismos al azar siguen entrando con la energía
+  sorteada en el rango inicial del umbral, sin pasar de su capacidad. La longevidad no protege del
+  hambre ni de los ataques.
 - **Al encenderlo**, `capacidades` pasa a `absolutas` y `caracteristicaNeutra` a `si`, y se
   apagan los dos tipos de ataque y la cadena trófica. `parentesco` se apaga salvo con
   `ataqueCromosoma = si`.
@@ -335,6 +359,11 @@ decisiones y quién las tomó, está en la
   desde la última reposición.
 - Contabilidad: se añade `clonados`; cada organismo lleva `fundador`, el organismo al azar del
   que desciende.
+- **Reparto del genoma** (solo se mide si la longitud cambia; `js/motor/genoma.js`). Una letra codifica una
+  capacidad si está en las 17 de la copia que cuenta, la de más nivel, aunque no coincida con la secuencia.
+  Los genes pueden solaparse, así que puede codificar varias. Es **ADN basura** la que no codifica ninguna:
+  también las copias peores de un gen repetido y el gen de la capacidad sin efecto. Se da la fracción del
+  cromosoma que codifica 0, 1, 2 y 3 capacidades o más, de media entre los organismos.
 
 ## Rutas metabólicas al azar (experimento 17)
 
@@ -350,7 +379,7 @@ y quién las tomó, está en la
   de cada una, el reactivo, el producto (otra sustancia) y el rendimiento, uniforme entre 0 y 1.
   Hay además `rutasTestigo` rutas que cuestan lo mismo y no hacen nada.
 - **El genoma** es qué rutas y testigos tiene el organismo (una máscara de hasta 32 bits). Al
-  sembrar, cada una entra con probabilidad 1/2.
+  sembrar, cada una entra con probabilidad `probRutaInicial` (1/2 por defecto).
 - **Metabolismo.** Al principio de cada ciclo, antes de los turnos, cada ruta de cada organismo
   transforma hasta `capacidadRuta` unidades de su reactivo en `rendimiento` veces esa cantidad de
   su producto; si varias piden la misma sustancia y no hay para todas, se la reparten a partes
@@ -369,6 +398,54 @@ y quién las tomó, está en la
   `quemaRutas` (lo que gastan de la reserva las rutas que la tienen de reactivo, que se resta en
   el balance) y `gastoRutas` (la parte de `gastoFijo` debida a `costeRuta`). Cada organismo
   lleva `fundador`, como con cromosoma.
+
+### Sustancias en el medio (experimento 32)
+
+Con `medio = no` (por defecto) nada de esto interviene. No gasta azar en ningún caso. La
+[ficha del experimento 32](experimentos/32-nutrientes-y-toxicos/EXPERIMENTO.md) da las razones.
+
+- **Qué hay en cada casilla.** Con `medio = zonas`, A en la mitad oeste, B en la este y, además, C en
+  la mitad sur. Con `uniforme`, la mitad de cada una en todas las casillas: en total, lo mismo.
+- **Entran solas.** Al final del metabolismo de cada ciclo, cada organismo recibe en sus reservas
+  `aporteNutriente` unidades de A o de B y `aporteToxico` de C, según su casilla, tenga o no rutas que
+  las gasten. Las usa en el ciclo siguiente. Lo que pasa de su capacidad se pierde. El medio no se agota.
+- **El tóxico.** En cada ciclo se pierde `toxicidad` × la C que se llevaba al empezarlo, venga del medio
+  o de las propias rutas, y como mucho toda la energía que quede. Se anota en `danoToxico`, aparte del gasto fijo.
+- Hacen falta al menos 5 sustancias; si se piden menos, se ponen 5.
+
+## Uniones entre madre e hija (experimento 25)
+
+Se encienden con `uniones = si`; apagadas (por defecto) no gastan azar ni cambian nada. No funcionan con la cadena trófica ni con la
+distancia de nacimiento heredable (sea un gen o se lea del cromosoma): en esos casos se apagan. El código está en `js/motor/uniones.js`.
+
+- Cada organismo lleva el gen `apego`, entre 0 y 1, y su testigo `testigoApego`. Los dos mutan sumándoles `sigmaApego` · normal, con rebote en 0 y en 1.
+- En cada intento de criar, y antes de mirar la casilla, se sortea con probabilidad `apego` de la madre si la hija nacerá unida. Si sale que sí, se prueba una de las 8
+  casillas vecinas; si no, una del cuadrado de radio `radioCria`.
+- Una unión se deshace al morir uno de los dos o al cambiar uno de casilla. Una colonia es un grupo conectado por uniones.
+- `defensaUnida = si`: el atacante que ha ganado a la presa tiene que superar además la mayor de las defensas de los que están unidos directamente a ella, sin contarse
+  él. Con combate al azar cada uno saca su número, y con capacidades proporcionales se multiplica por su reserva. No hay reconocimiento de colonia.
+  Con `probDefensaUnida` menor que 1, en cada ataque se sortea antes, para cada unido, si defiende.
+- `anclaUnida = si`: quien está unido a alguien ni salta ni paga el salto.
+- `apegoInicialMin` y `apegoInicialMax`: rango del gen y del testigo en la siembra (por defecto, 0 y 0).
+
+Contadores: `nacidosUnidos` y `defendidos` (ataques que habrían ganado a la presa sola).
+
+## Competencia por la luz (experimento 27)
+
+Se enciende con `zonasLuz = si`; apagada (por defecto) no gasta azar ni cambia nada. Con rutas metabólicas se apaga; en la cadena trófica solo
+cuenta para las plantas. El código está en `js/motor/luz.js`.
+
+- El tablero se parte en zonas de `ladoZona` × `ladoZona` casillas. En cada ciclo, antes de los turnos, llega a cada zona la suma de la luz de todas
+  sus casillas, ocupadas o no, y se reparte por orden: cada uno captura su fracción (el gen `captura`, o `capturaFija` si es mayor que 0) de la que queda.
+- De lo capturado aprovecha como mucho `aprovechamientoLuz`. El exceso se pierde (`excesoLuz = pierde`) o queda para los siguientes (`vuelve`).
+- El orden (`ordenLuz`): de más a menos `altura + suerteAltura · s`; por edad, el más viejo primero; o por sorteo, de más a menos `s`. `s` es un número entre 0 y 1 que
+  se saca al nacer y no se hereda; también deshace los empates.
+- Los dos genes cuestan por ciclo `costeCaptura · captura + costeAltura · altura` (partida `gastoLuz`, dentro de `gastoFijo`).
+- La captura muta con una normal de desviación `sigmaCaptura` y rebota en 0 y en 1; la altura, con `sigmaAltura`, y rebota en 0. Cada una lleva un testigo gratis
+  que muta igual. Los rangos de la siembra son `capturaInicialMin/Max` y `alturaInicialMin/Max`.
+- Con capacidades, lo aprovechado se multiplica después por la fotosíntesis, como la luz de siempre.
+
+Contadores: `luzLlega`, `luzCapturada`, `luzAprovechada` y `gastoLuz`.
 
 ## Recursos que se agotan (experimento 29)
 
@@ -415,13 +492,80 @@ número al azar por ciclo al comer, y ocho por nacimiento (con dos recursos o m�
 - **Sondeo único.** En la reproducción se prueba una sola casilla por ciclo. En una zona
   medio llena, la tasa de nacimientos es proporcional a la fracción de casillas libres.
 
+## Reproducción sexual y ambiente que cambia (experimento 23)
+
+Dos opciones del cromosoma circular, apagadas por defecto. El porqué está en la
+[ficha del experimento 23](experimentos/23-sexo-en-el-cromosoma/EXPERIMENTO.md). En resumen:
+
+- **`sexo`.** Al criar, con la energía y la casilla ya aseguradas, un organismo puede cruzarse con otro: siempre
+  (`siempre`) o con probabilidad nivel/14 de una capacidad más del cromosoma (`gen`). La pareja es un organismo
+  vivo al azar del cuadrado de radio `radioPareja`; sin nadie, o con un cromosoma de otra longitud, la cría es
+  asexual y no paga. Con `gen` y `parejaSexo = dispuesta`, la pareja acepta con la probabilidad que le dé su nivel.
+- **Recombinación.** Se sortean dos cortes distintos: la cría lleva de la pareja el arco que va del primero al
+  segundo (de 1 a L − 1 letras, todas igual de probables) y del progenitor el resto. Después muta. Con
+  `mezclaSexo = entero` (control), lleva el cromosoma entero de uno de los dos, a cara o cruz.
+- **`costeSexo`.** Lo paga el progenitor por cada cría sexual y va a la partida `reproduccion`. Si no le llega, no
+  cría en ese ciclo; se mira antes de preguntar a la pareja si quiere. Con el sexo encendido hay dos contadores más: `nacimientosSexuales` y `gastoSexo`.
+- **`aniosAmbiente` y `letrasAmbiente`.** Cada tantos años cambian esas letras de la secuencia de nivel de cada
+  capacidad útil encendida (ni la capacidad sin efecto, ni la del sexo, ni la movilidad), y se releen todos los
+  cromosomas. El sorteo depende de la semilla y del número del cambio, y no gasta azar de la simulación. Si la
+  capacidad de almacenar también sale del cromosoma y baja con el cambio, la energía que ya no cabe se pierde y va a
+  la partida `recorteCria`.
+- **Con otras opciones.** El nivel del sexo sigue la regla de `copiasGen`, sin pasar de 14. Su secuencia no esquiva las de
+  los cinco genes opcionales (almacén, umbral, reserva, distancia y longevidad) y se estorba con la del umbral: mejor no
+  encender a la vez `sexo = gen` y `umbralCromosoma`.
+
+## Tóxicos que aparecen un año (experimento 21)
+
+Dos parámetros del cromosoma circular, a 0 por defecto (los tóxicos están desde el principio, con todo su coste). El porqué está en la
+[ficha del experimento 21](experimentos/21-fosiles-de-transicion/EXPERIMENTO.md).
+
+- **`inicioToxicos`.** Hasta que empieza ese año, los tóxicos no cuestan nada. Las capacidades de resistirlos ya existen, pero no sirven.
+- **`aniosSubidaToxicos`.** Desde ese año, el coste sube en línea recta, de 0 al entero, durante esos años. Se recalcula al empezar cada día; con 0, llega de golpe.
+- No gastan azar. Valen a la vez para los dos tóxicos, y se multiplican por lo que cueste el tóxico en cada casilla y por lo que no se resista.
+
+## Parásitos con un hospedador modelo (experimento 24)
+
+Apagados por defecto (`parasitos = no`); solo con el cromosoma circular. El porqué está en la
+[ficha del experimento 24](experimentos/24-parasitos/EXPERIMENTO.md), y el código, en `js/motor/parasitos.js`.
+
+- **Un parásito no ocupa casilla:** vive dentro de un organismo y muere con él. Caben `parasitosPorHospedador`. Lleva un modelo (una cadena de letras tan larga como el cromosoma), el
+  gen del robo, un testigo del robo y una reserva.
+- **En cada ciclo, antes de los turnos de los organismos,** pasa a su reserva la parte de la energía de su hospedador que diga su gen (`tipoRobo = fraccion`) o esa cantidad
+  (`cantidad`), sin pasar de la que haya. Con `energiaCriaParasito` en la reserva, la gasta en una cría.
+- **La cría** muta el modelo (`mutacionModelo` por letra) y el robo (`sigmaRobo`). Entra en un organismo al azar, de los que haya a `radioContagio` casillas o menos con sitio y que se
+  diferencien de su modelo en menos de `umbralInfeccion` de las letras, posición a posición. Si no hay ninguno, se pierde, y la energía también.
+- **Aparecen** al empezar el año `anioParasitos`, o al acabar el arranque si es más tarde: `parasitosIniciales`, cada uno con el cromosoma de su hospedador de modelo.
+- **`transmisionVertical`.** Probabilidad de que cada parásito pase a la cría de su hospedador, sin gastar energía. Con 0, las crías nacen sanas.
+- **`vecinasMinimas`** (en «mortalidad», y vale sin parásitos): cuántas vecinas se cuentan como mínimo para la muerte al azar. Con 8, todos mueren con la misma probabilidad.
+- **Energía.** Lo robado (`robado`) se resta de la energía de los organismos. Se queda en las reservas de los parásitos, se gasta en sus crías (`gastoCriasParasitos`) o se pierde cuando
+  mueren (`energiaParasitosMuertos`).
+
+## Tamaño del cuerpo (experimento 31)
+
+Se enciende con `tamano = si`; apagado (por defecto) no gasta azar ni cambia nada. No actúa con la cadena trófica ni con las rutas
+metabólicas. El código está en `js/motor/tamano.js`.
+
+- Cada organismo lleva el gen `tamano`, *s*, y su testigo `testigoTamano`. Los dos se siembran con el logaritmo uniforme entre `tamanoInicialMin` y
+  `tamanoInicialMax`, y mutan al nacer multiplicándose por *e* elevado a una normal de desviación `sigmaTamano`. No cambian en vida.
+- La luz recibida se multiplica por *s*^`expCaptacion`. Se aplica al final: después de la fotosíntesis y del suelo y, con `zonasLuz`, a lo que ya le ha tocado en el
+  reparto de su zona (los contadores de la luz por zonas no lo incluyen).
+- El mantenimiento se multiplica por *s*^`expMantenimiento`.
+- La reserva de la cría es `reservaCriaTamano` · *s*^`expCria`. El umbral es lo que cuesta una cría, K(*s*) = `costeCriaFijo` + (1 + `costeCriaProporcional`) ·
+  reserva, y la capacidad, `almacenTamano` · K(*s*). Los tres sustituyen a los genes sueltos, que siguen existiendo pero no actúan. Si el
+  cromosoma los leía, sus lecturas se apagan (`almacenCromosoma`, `umbralCromosoma`, `reservaCromosoma`).
+- Con capacidades, el ataque y la defensa se multiplican por *s*^`expFuerza` al compararlos. La defensa que prestan los unidos (`defensaUnida`)
+  no se multiplica.
+- En cada ciclo se cobra primero la luz, hasta la capacidad, y después se paga el gasto. Por eso, si `almacenTamano` es pequeño, quien gasta por
+  ciclo más de (`almacenTamano` − 1) · K(*s*) no llega nunca al umbral y no cría.
+
 ## Contabilidad de energía
 
 `mundo.cont` acumula cada partida. Siempre se cumple:
 
 ```
 energía total = energía inicial + ingreso − gastoFijo − movimiento − testigos
-                − reproduccion − recorteCria − energiaMuertos
+                − reproduccion − recorteCria − energiaMuertos − robado
 ```
 
 - `ingreso`: luz realmente almacenada. `desperdicio`: luz que no cupo.
@@ -465,3 +609,17 @@ sus puntos de dos en dos y siguen, así que cubren toda la historia sin crecer.
 
 Con el salto a ciegas, ningún individuo puede seguir al sol a propósito. Lo que se observa
 es migración de linaje: sobreviven y se reproducen los que casualmente fueron hacia la luz.
+
+## Suelo que hacen los muertos (experimento 30; `suelo = si`)
+
+Con `suelo = no` (por defecto) nada de esto interviene ni gasta azar. El código está en `js/motor/suelo.js`.
+
+- Cada casilla tiene una cantidad de suelo. La roca suelta `rocaPorCiclo` por casilla y ciclo; lo que no coge el ocupante en ese ciclo se pierde.
+- Cada organismo hereda `pide`, lo que intenta coger por ciclo (mutación normal de desviación `sigmaPedir`, con rebote en 0). Coge primero de la roca y
+  después del suelo de su casilla, y nada que no le sirva. Un gen testigo se sortea y muta igual, no cuesta y no hace nada.
+- De la luz que llega, L, aprovecha `luzSinSuelo`·L + `rendimientoSuelo`·(lo cogido), como mucho L.
+- Paga `costePedir`·`pide` por ciclo, encuentre suelo o no. Va en `gastoFijo`, y aparte en `gastoPedir`.
+- Lo cogido se queda en el cuerpo. Al acabar el ciclo en que muere, por la causa que sea, `restosSuelo` de ello (`restosTierraNueva` en la tierra nueva) pasa al suelo de su
+  casilla y el resto se pierde. Quien pide menos que `restosDesde` no deja nada. Las crías nacen sin nada.
+- La tierra nueva son las últimas `tierraNueva`·columnas: no se siembra en ella y su suelo empieza en `sueloTierraNueva`; el del resto, en `sueloInicial`.
+- Cuenta: suelo + cuerpos = suelo inicial + cogido de la roca − perdido al morir (`comprobarInvariantes`).

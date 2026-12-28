@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Reserva que se da a cada cría (años 91-120, equinoccio de otoño)">
+<title>Reserva que se da a cada cría (años 91-120, equinoccio de otoño)</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; } .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; } .eje { stroke: #8f949b; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .p0 { stroke: #257de0; } .p1 { stroke: #f47230; } .f0 { fill: #257de0; } .f1 { fill: #f47230; }
+  .testigo { stroke: #8f949b; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; }
+    .p0 { stroke: #338ced; } .p1 { stroke: #e76624; } .f0 { fill: #338ced; } .f1 { fill: #e76624; }
+  }</style>
+<text x="10" y="18" class="titulo">Reserva que se da a cada cría (años 91-120, equinoccio de otoño)</text>
+<rect x="10" y="30" width="14" height="3" class="f0"/><text x="28" y="36">con estaciones</text>
+<rect x="140" y="30" width="14" height="3" class="f1"/><text x="158" y="36">sin estaciones</text>
+<line x1="270" x2="290" y1="32" y2="32" class="testigo"/><text x="296" y="36">gen testigo (con estaciones)</text>
+<text x="44" y="66" class="titulo">Noches de 50 ciclos</text>
+<line x1="44" x2="334" y1="270" y2="270" class="eje"/>
+<text x="38" y="274" text-anchor="end" class="suave">0</text>
+<line x1="44" x2="334" y1="242.85714285714286" y2="242.85714285714286" class="rejilla"/>
+<text x="38" y="246.85714285714286" text-anchor="end" class="suave">20</text>
+<line x1="44" x2="334" y1="215.71428571428572" y2="215.71428571428572" class="rejilla"/>
+<text x="38" y="219.71428571428572" text-anchor="end" class="suave">40</text>
+<line x1="44" x2="334" y1="188.57142857142856" y2="188.57142857142856" class="rejilla"/>
+<text x="38" y="192.57142857142856" text-anchor="end" class="suave">60</text>
+<line x1="44" x2="334" y1="161.42857142857144" y2="161.42857142857144" class="rejilla"/>
+<text x="38" y="165.42857142857144" text-anchor="end" class="suave">80</text>
+<line x1="44" x2="334" y1="134.28571428571428" y2="134.28571428571428" class="rejilla"/>
+<text x="38" y="138.28571428571428" text-anchor="end" class="suave">100</text>
+<line x1="44" x2="334" y1="107.14285714285714" y2="107.14285714285714" class="rejilla"/>
+<text x="38" y="111.14285714285714" text-anchor="end" class="suave">120</text>
+<line x1="44" x2="334" y1="80" y2="80" class="rejilla"/>
+<text x="38" y="84" text-anchor="end" class="suave">140</text>
+<text x="69" y="288" text-anchor="middle" class="suave">0-22,5°</text>
+<text x="149" y="288" text-anchor="middle" class="suave">22,5-45°</text>
+<text x="229" y="288" text-anchor="middle" class="suave">45-67,5°</text>
+<text x="309" y="288" text-anchor="middle" class="suave">67,5-90°</text>
+<text x="189" y="306" text-anchor="middle" class="suave">latitud (ecuador → polo)</text>
+<polyline class="linea testigo" points="69,180.95012112434637 149,194.57417634985575 229,194.3988592941477 309,195.2067409952284"/>
+<polyline class="linea p1" points="69,137.31472336994273 149,142.48207699224008 229,143.51087048677084 309,138.51971356617693"/>
+<circle cx="69" cy="137.31472336994273" r="4" class="f1"><title>0-22,5°: 97,8</title></circle>
+<circle cx="149" cy="142.48207699224008" r="4" class="f1"><title>22,5-45°: 94,0</title></circle>
+<circle cx="229" cy="143.51087048677084" r="4" class="f1"><title>45-67,5°: 93,2</title></circle>
+<circle cx="309" cy="138.51971356617693" r="4" class="f1"><title>67,5-90°: 96,9</title></circle>
+<polyline class="linea p0" points="69,141.04717374301555 149,153.9702792358434 229,167.14796810881342 309,173.99676130270223"/>
+<circle cx="69" cy="141.04717374301555" r="4" class="f0"><title>0-22,5°: 95,0</title></circle>
+<circle cx="149" cy="153.9702792358434" r="4" class="f0"><title>22,5-45°: 85,5</title></circle>
+<circle cx="229" cy="167.14796810881342" r="4" class="f0"><title>45-67,5°: 75,8</title></circle>
+<circle cx="309" cy="173.99676130270223" r="4" class="f0"><title>67,5-90°: 70,7</title></circle>
+<text x="404" y="66" class="titulo">Noches de 5 ciclos</text>
+<line x1="404" x2="694" y1="270" y2="270" class="eje"/>
+<text x="398" y="274" text-anchor="end" class="suave">0</text>
+<line x1="404" x2="694" y1="242.85714285714286" y2="242.85714285714286" class="rejilla"/>
+<text x="398" y="246.85714285714286" text-anchor="end" class="suave">20</text>
+<line x1="404" x2="694" y1="215.71428571428572" y2="215.71428571428572" class="rejilla"/>
+<text x="398" y="219.71428571428572" text-anchor="end" class="suave">40</text>
+<line x1="404" x2="694" y1="188.57142857142856" y2="188.57142857142856" class="rejilla"/>
+<text x="398" y="192.57142857142856" text-anchor="end" class="suave">60</text>
+<line x1="404" x2="694" y1="161.42857142857144" y2="161.42857142857144" class="rejilla"/>
+<text x="398" y="165.42857142857144" text-anchor="end" class="suave">80</text>
+<line x1="404" x2="694" y1="134.28571428571428" y2="134.28571428571428" class="rejilla"/>
+<text x="398" y="138.28571428571428" text-anchor="end" class="suave">100</text>
+<line x1="404" x2="694" y1="107.14285714285714" y2="107.14285714285714" class="rejilla"/>
+<text x="398" y="111.14285714285714" text-anchor="end" class="suave">120</text>
+<line x1="404" x2="694" y1="80" y2="80" class="rejilla"/>
+<text x="398" y="84" text-anchor="end" class="suave">140</text>
+<text x="429" y="288" text-anchor="middle" class="suave">0-22,5°</text>
+<text x="509" y="288" text-anchor="middle" class="suave">22,5-45°</text>
+<text x="589" y="288" text-anchor="middle" class="suave">45-67,5°</text>
+<text x="669" y="288" text-anchor="middle" class="suave">67,5-90°</text>
+<text x="549" y="306" text-anchor="middle" class="suave">latitud (ecuador → polo)</text>
+<polyline class="linea testigo" points="429,187.89274570816377 509,177.45027256155885 589,168.14182833830682 669,172.3441090312013"/>
+<polyline class="linea p1" points="429,216.75606657686126 509,224.28274415588794 589,225.03478685708967 669,220.28653528557177"/>
+<circle cx="429" cy="216.75606657686126" r="4" class="f1"><title>0-22,5°: 39,2</title></circle>
+<circle cx="509" cy="224.28274415588794" r="4" class="f1"><title>22,5-45°: 33,7</title></circle>
+<circle cx="589" cy="225.03478685708967" r="4" class="f1"><title>45-67,5°: 33,1</title></circle>
+<circle cx="669" cy="220.28653528557177" r="4" class="f1"><title>67,5-90°: 36,6</title></circle>
+<polyline class="linea p0" points="429,97.11979953259689 509,139.82781963922497 589,193.19297602375448 669,214.96550003545028"/>
+<circle cx="429" cy="97.11979953259689" r="4" class="f0"><title>0-22,5°: 127,4</title></circle>
+<circle cx="509" cy="139.82781963922497" r="4" class="f0"><title>22,5-45°: 95,9</title></circle>
+<circle cx="589" cy="193.19297602375448" r="4" class="f0"><title>45-67,5°: 56,6</title></circle>
+<circle cx="669" cy="214.96550003545028" r="4" class="f0"><title>67,5-90°: 40,6</title></circle>
+</svg>
