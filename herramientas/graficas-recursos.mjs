@@ -96,5 +96,5 @@ ${cuerpo}
     return `<circle class="${v === 'un oficio' ? 'fb' : 'fa'}" cx="${x}" cy="${y}" r="8"/>`;
   }).join('');
   const ley = [['fa', 'tres grupos que vuelven'], ['fb', 'no pasa el criterio de dos grupos'], ['g', 'no concluyente']].map(([k, t], q) => `<circle class="${k}"${k === 'g' ? ' fill="none" stroke-width="2"' : ''} cx="${[176, 352, 572][q] - 10}" cy="30" r="5"/>${texto([176, 352, 572][q], 34, t, 'start', 'suave')}`).join('');
-  guardar('umbral', 'Cuanto más cerca se come, más tiene que costar ser generalista para que salgan grupos. A 3 casillas basta entre 1,1 y 1,25; a 2, entre 1,2 y 1,5; a 1 no salen estables ni con 2,25', c + puntos + ley);
+  guardar('umbral', 'Cuanto más cerca se come, más tiene que costar ser generalista para que salgan grupos. A 3 casillas basta entre 1,1 y 1,25; a 2, entre 1,2 y 1,5; a 1, con la medida fijada, no salen estables ni con 2,25', c + puntos + ley);
 }

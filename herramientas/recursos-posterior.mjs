@@ -62,25 +62,25 @@ for (const n of ['completo', 'comun', 'sin-agotar', 'desde-uno', 'comun-desde-un
 }
 
 // 3. Descendientes que pasan de un grupo a otro (sin contar los sueltos), con los dos grupos separados.
-T.push('', '## ¿Cambian de grupo los linajes?', '', 'De los descendientes de cada grupo un año después, cuántos están en un grupo cuyo recurso principal es otro. No cuentan los que quedan sueltos ni los grupos de menos del 5 %.', '',
+T.push('', '## ¿Cambian de grupo los linajes?', '', 'De los descendientes de cada grupo un año después, cuántos están en un grupo cuyo recurso principal es otro. No cuentan los que quedan sueltos ni los grupos de menos del 5 %, ni de origen ni de destino. Segunda mitad de cada simulación, salvo donde dice «entera». Los grupos se apuntan por primera vez al acabar el año 1: lo que pasa antes no se ve aquí.', '',
   '| Serie | Cambian al año | Años en que pasa alguno | Semillas en que pasa alguno |', '|---|---|---|---|');
 const principal = (c) => c.indexOf(Math.max(...c));
-for (const n of ['completo', 'comun', 's1.25', 'radio2', 's2', 'comida-x1.5', 'comida-x2']) {
+for (const [n, entera] of [['completo'], ['completo', true], ['comun'], ['s1.25'], ['radio2'], ['s2'], ['desde-uno'], ['desde-uno', true], ['comida-x1.5'], ['comida-x2']]) {
   let hijos = 0, otros = 0, anios = 0, con = 0, semillas = 0;
   for (const x of sims(n)) {
     let alguno = 0;
-    for (const a of x.anuales.slice(Math.floor(x.anuales.length / 2))) {
+    for (const a of x.anuales.slice(entera ? 0 : Math.floor(x.anuales.length / 2))) {
       if (a.antes.length < 2) continue;
       let este = 0;
       a.centrosAntes.forEach((c, q) => {
         if (a.antes[q] < 0.05 * a.N0) return;
-        a.centros.forEach((d, r) => { hijos += a.tabla[q][r]; if (principal(c) !== principal(d)) este += a.tabla[q][r]; });
+        a.centros.forEach((d, r) => { if (a.tabla.reduce((s, f) => s + f[r], 0) < 0.05 * a.N) return; hijos += a.tabla[q][r]; if (principal(c) !== principal(d)) este += a.tabla[q][r]; });
       });
       otros += este; anios++; if (este > 0) { con++; alguno = 1; }
     }
     semillas += alguno;
   }
-  T.push(`| \`${n}\` | ${otros} de ${hijos} (${pct(otros / hijos, 3)}) | ${con} de ${anios} | ${semillas} de 8 |`);
+  T.push(`| \`${n}\`${entera ? ', entera' : ''} | ${otros} de ${hijos} (${pct(otros / hijos, 3)}) | ${con} de ${anios} | ${semillas} de 8 |`);
 }
 
 // 4. La vuelta: parte del grupo enrarecido, cuarto a cuarto, y la media en vez del que menos.
@@ -104,7 +104,7 @@ T.push('', '## Diez años sin mutación, desde el final de `completo`', '', `Gru
 // 6. Dieta: el grupo peor de cada serie.
 T.push('', '## De qué comen los grupos de `completo` al acabar', '');
 const dietas = sims('completo').flatMap((x) => { const u = x.muestras.at(-1); return grandes(u).map((g) => { const c = g.centro.map((a, q) => a ** x.parametros.exponenteRecursos * u.existencias[q]); return Math.max(...c) / c.reduce((a, b) => a + b, 0); }); });
-T.push(`Parte de la comida que sale del recurso principal, en los ${dietas.length} grupos: ${rango(dietas, 3)}.`);
+T.push(`Calculada con el reparto medio de cada grupo y las existencias medias: parte de la comida que sale del recurso principal, en los ${dietas.length} grupos: ${rango(dietas, 3)}.`);
 
 // Grupos por fecha, para la gráfica.
 const filas = ['serie;anio;semilla;grupos'];

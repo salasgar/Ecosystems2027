@@ -48,15 +48,18 @@ Muestras: las de la segunda mitad, una cada medio año. Entre semillas, en el or
 
 ## ¿Cambian de grupo los linajes?
 
-De los descendientes de cada grupo un año después, cuántos están en un grupo cuyo recurso principal es otro. No cuentan los que quedan sueltos ni los grupos de menos del 5 %.
+De los descendientes de cada grupo un año después, cuántos están en un grupo cuyo recurso principal es otro. No cuentan los que quedan sueltos ni los grupos de menos del 5 %, ni de origen ni de destino. Segunda mitad de cada simulación, salvo donde dice «entera». Los grupos se apuntan por primera vez al acabar el año 1: lo que pasa antes no se ve aquí.
 
 | Serie | Cambian al año | Años en que pasa alguno | Semillas en que pasa alguno |
 |---|---|---|---|
 | `completo` | 0 de 95395 (0,000 %) | 0 de 96 | 0 de 8 |
-| `comun` | 0 de 76321 (0,000 %) | 0 de 77 | 0 de 8 |
-| `s1.25` | 165 de 62378 (0,265 %) | 33 de 64 | 8 de 8 |
-| `radio2` | 267 de 61264 (0,436 %) | 36 de 64 | 8 de 8 |
+| `completo`, entera | 0 de 182806 (0,000 %) | 0 de 184 | 0 de 8 |
+| `comun` | 0 de 76132 (0,000 %) | 0 de 77 | 0 de 8 |
+| `s1.25` | 160 de 62334 (0,257 %) | 33 de 64 | 8 de 8 |
+| `radio2` | 247 de 61173 (0,404 %) | 35 de 64 | 8 de 8 |
 | `s2` | 0 de 63705 (0,000 %) | 0 de 64 | 0 de 8 |
+| `desde-uno` | 0 de 63294 (0,000 %) | 0 de 64 | 0 de 8 |
+| `desde-uno`, entera | 665 de 118979 (0,559 %) | 2 de 120 | 2 de 8 |
 | `comida-x1.5` | 0 de 66216 (0,000 %) | 0 de 48 | 0 de 8 |
 | `comida-x2` | 0 de 82357 (0,000 %) | 0 de 48 | 0 de 8 |
 
@@ -84,4 +87,4 @@ Grupos en cada semilla: 3 3 3 3 3 3 3 3. Parte de cada grupo: 0,32 a 0,35.
 
 ## De qué comen los grupos de `completo` al acabar
 
-Parte de la comida que sale del recurso principal, en los 24 grupos: 0,966 a 0,977.
+Calculada con el reparto medio de cada grupo y las existencias medias: parte de la comida que sale del recurso principal, en los 24 grupos: 0,966 a 0,977.

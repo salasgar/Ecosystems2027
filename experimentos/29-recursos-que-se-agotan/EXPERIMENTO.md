@@ -4,8 +4,9 @@
 
 **Estado (2026-12-28):** hecho y analizado. **Sin revisar por Juan Luis.** Los criterios y las predicciones se comitearon antes de la tanda (`3e9d67b`) y no se han tocado.
 
-**En pocas palabras:** sí. La población se parte sola en tres oficios de un tercio cada uno, y si uno se enrarece, vuelve (8 semillas de 8). Hace falta que cada recurso se agote por su lado, que la comida escasee, que ser generalista cueste y comer a más de una casilla. Que
-sean tres como mucho está puesto en las reglas.
+**En pocas palabras:** sí. La población se parte sola en tres oficios de un tercio cada uno, y si uno se enrarece, vuelve (8 semillas de 8). Con el coste
+de la serie principal (s = 1,5) hace falta que cada recurso se agote por su lado, que la comida escasee (con el doble siguen los tres; con diez veces más, no), que ser generalista cueste y comer a más de una casilla.
+Que los oficios que viven de un solo recurso sean tres como mucho está puesto en las reglas.
 
 Los experimentos 6, 8 y 16 buscaron biodiversidad en un tablero igual en todas partes y no la encontraron: con las mismas reglas para todos,
 una forma de vida acababa quedándose con todo. Aquí el tablero también es igual en todas partes, pero hay **tres recursos que se agotan**. Si muchos
@@ -17,7 +18,7 @@ viven quietos en su casilla y solo compiten con los de alrededor.
 
 **Lo que este experimento no puede demostrar.** Los tres recursos y el coste de ser generalista están puestos en las reglas. Un sí querrá decir que
 con eso basta para que una población de generalistas iguales se parta sola en oficios que conviven, no que los oficios salgan de la nada. Y
-el número de oficios no puede pasar de tres.
+el número de oficios que viven de un solo recurso no puede pasar de tres.
 
 ## Preguntas
 
@@ -169,7 +170,7 @@ simulación, en `resultados/medidas.tar.gz`. Los criterios son los de arriba, si
 | **`completo`** | 8 de 8 | 0,97 [0,95; 0,98] | oficios estables |
 | **`comun`** | 5 de 8 | −0,15 [−0,30; −0,00], solo 5 semillas: no se mira | no concluyente |
 | `completo-2` | 8 de 8 | 0,97 [0,96; 0,99] | oficios estables |
-| **`comun-2`** | 8 de 8 | −0,26 [−0,35; −0,16] | oficios sin equilibrio |
+| **`comun-2`** | 8 de 8 | −0,26 [−0,35; −0,16] (la media de todos los grupos, mirada después: −0,08 [−0,20; 0,04]) | oficios sin equilibrio |
 | `sin-coste`, `abundante`, `neutro` | 0 de 8 | – | un oficio |
 | `s1.1` | 0 de 8 | – | un oficio |
 | `s1.2` | 6 de 8 | 0,94 [0,91; 0,97], 7 semillas | no concluyente |
@@ -190,24 +191,28 @@ El testigo no da dos grupos en ninguna semilla de ninguna serie.
 ### Respuestas a las preguntas
 
 1. **¿Se parte la población?** Sí, en `completo`: tres grupos en las 8 semillas, desde el año 1 hasta el 24 (unas 1270 generaciones). Cada uno tiene entre el 31 y el 35 % de la población en todas las muestras de la segunda mitad y
-   saca de un solo recurso el 97 % de lo que come. La aptitud principal media es 0,89 (el testigo, 0,61).
+   saca de un solo recurso el 96 % de lo que come (no está medido: se calcula con las aptitudes de cada organismo al acabar). La aptitud principal media es 0,89 (el testigo, 0,61).
 2. **¿Hay equilibrio?** Sí. Un grupo dejado en el 8 % está en el 33 % un cuarto de año después, en las 24 ramas (de 0,32 a 0,35). Tras diez años sin mutación siguen los tres en las 8 semillas: no los mantiene la mutación.
-3. **¿Qué ingredientes hacen falta, con s = 1,5?** Los cuatro, según el criterio fijado:
-   - **Que cada recurso se agote por su lado.** Lo contesta `comun-2`: hay grupos, pero el que se enrarece no vuelve (del 8,7 % pasa al 6,3 % en dos años). `comun` por sí sola queda en «no concluyente», porque a los 24 años solo 5 semillas conservan varios grupos.
+3. **¿Qué ingredientes hacen falta, con s = 1,5?** Los tres de la pregunta y también comer lejos, según el criterio fijado:
+   - **Que cada recurso se agote por su lado.** Lo contesta `comun-2`: hay grupos, pero el que se enrarece no vuelve (del 8,7 % pasa al 6,3 % en dos años). `comun` por sí sola queda en «no concluyente», porque solo 5 semillas conservan varios grupos toda la segunda mitad. Que no vuelvan sale casi de la propia regla (ver abajo).
    - **Que la comida escasee** (`abundante`, con diez veces más), **que ser generalista cueste** (`sin-coste`) y **comer a 3 casillas y no a 1** (`radio1`): sin cualquiera de ellos, un solo oficio en las 8 semillas. El doble de comida no basta para quitar los oficios.
-4. **¿Cuánto tiene que costar?** Comiendo a 3 casillas, el umbral está entre 1,1 y 1,25 (con 1,2, no concluyente). A 2 casillas, entre 1,2 y 1,5. A 1 casilla no se ha encontrado: ni con 2,25 salen oficios estables.
+4. **¿Cuánto tiene que costar?** Comiendo a 3 casillas, el umbral está entre 1,1 y 1,25 (con 1,2, no concluyente). A 2 casillas, entre 1,2 y 1,5. Los dos intervalos se solapan: lo que dice que a 2 hace falta más es s = 1,2, con dos grupos en 6 semillas de 8 a 3 casillas y en 0 de 8 a 2.
+   A 1 casilla, con la medida fijada, no hay oficios estables ni con 2,25. **Pero eso depende del corte de 0,1 con el que se separan los grupos** (ver «Posterior a los datos»). Con s = 1,5 no depende: hay un solo grupo con todos los cortes.
 
 ### Qué sale de las propias reglas y qué no
 
 **Por aritmética, sin necesidad de simular:**
 
-- Que haya tres oficios como mucho: hay tres recursos.
+- Que haya como mucho tres oficios que vivan de un solo recurso: hay tres recursos. La medida cuenta grupos de aptitudes, sean de uno o de varios recursos, y de esos podría haber más.
 - Que con s = 1 y las mismas existencias de los tres dé igual un reparto que otro.
 - Que con comida de sobra las aptitudes casi no cuenten (`abundante`): todos están llenos.
 - Que un recurso que comen pocos se gaste menos, y que eso premie a quien vive de él. Lo que no dice la cuenta es si el premio basta para que ningún grupo se pierda.
+- **Que en `comun` los grupos no vuelvan.** Como lo comido se descuenta de los tres por igual, las existencias de los tres recursos son siempre idénticas. Lo que come cada uno no depende de cuántos haya de su oficio, y solo queda el azar.
+  El «no» de `comun-2` estaba casi asegurado: comprueba que el control hace lo que tenía que hacer. Lo informativo es la otra mitad, que en `completo` el premio baste.
+- Que en `comun` rinda especializarse: con las mismas existencias de todo y s mayor que 1, come más quien se dedica a uno solo.
 
-**No se sigue de esas cuentas:** que una población de generalistas idénticos se parta ella sola, con mutaciones pequeñas, en grupos separados; dónde cae el umbral del coste y cuánto depende de la distancia a la que se come; que a 1 casilla no
-se estabilicen los grupos; y que, sin premio al raro, también salgan especialistas aunque después se vayan perdiendo.
+**No se sigue de esas cuentas:** que una población de generalistas idénticos se parta ella sola, con mutaciones pequeñas, en grupos separados; dónde cae el umbral del coste y cuánto depende de la distancia a la que se come; que
+con s = 1,5 y a 1 casilla nadie se especialice; y que, sin premio al raro, salgan casi siempre varios oficios a la vez y tarden tanto en perderse.
 
 ### Predicciones
 
@@ -219,38 +224,46 @@ se estabilicen los grupos; y que, sin premio al raro, también salgan especialis
 | 2 | `sin-agotar`, como `comun` | parecido: queda uno solo en 4 de 8 |
 | 3 y 4 | `sin-coste`, `abundante` y `neutro`: un grupo; en `abundante`, las aptitudes como el testigo | acertadas (0,61 y 0,61) |
 | 5 | `radio1`, un oficio de generalistas | acertada |
-| 5 | A 1 casilla con s = 2 espero varios | **fallada**: 0 de 8 |
+| 5 | A 1 casilla con s = 2 espero varios | **fallada** con la medida fijada (0 de 8); con un corte más fino, no |
 | 6 | `desde-uno` acaba como `completo`; `comun-desde-uno`, con un solo oficio, casi siempre el del principio | acertada; se quedan en el del principio las 8 |
 | 7 | A 3 casillas, umbral entre 1,17 y 1,25 (repite los pilotos) | compatible: entre 1,1 y 1,25 |
-| 7 | A 1 casilla, umbral entre 1,5 y 2 (repite los pilotos) | **fallada**: ni con 2 ni con 2,25 |
-| 7 | A 2 casillas, con 1,2 un oficio y con 1,5 oficios estables | acertada, pero vale poco: el intervalo es ancho, y uno de los dos datos de los que salía, el de 1 casilla, ha resultado falso |
+| 7 | A 1 casilla, umbral entre 1,5 y 2 (repite los pilotos) | **fallada** con la medida fijada: ni con 2 ni con 2,25; con un corte más fino, hay grupos ya con 2 |
+| 7 | A 2 casillas, con 1,2 un oficio y con 1,5 oficios estables | acertada, pero vale poco: el intervalo es ancho, y uno de los dos datos de los que salía, el de 1 casilla, depende de cómo se cuenten los grupos |
 | 8 | `comida-x1.5`: estables, con unos 1500 organismos | acertada en los oficios; son 1381 organismos |
 | 8 | `comida-x2`: dudaba | estables, con 1717 organismos |
 
 ### Posterior a los datos
 
-Lo de este apartado se decidió mirar **después** de ver los resultados. Describe; no prueba nada. Las cifras están en [resultados/posterior.md](resultados/posterior.md).
+Lo de este apartado se decidió mirar **después** de ver los resultados. Describe; no prueba nada. Las cifras están en [resultados/posterior.md](resultados/posterior.md) y, las del corte entre
+grupos, en [resultados/corte-de-grupos.md](resultados/corte-de-grupos.md). Ninguna cambia un veredicto.
 
-- **Un linaje no cambia de oficio con s = 1,5, y sí con costes menores.** La característica 1 pide que de tarde en tarde un linaje cambie de grupo. En `completo`, de 95 395 descendientes mirados al cabo de un año, ninguno estaba en otro oficio que el de su antepasado
-  (8 semillas). Con s = 1,25 cambia el 0,26 % al año y comiendo a 2 casillas, el 0,44 %, en las 8 semillas de cada una, y los tres oficios siguen estables. *Hipótesis:* cuanto menos cuesta ser generalista, menos se paga por pasar por en medio.
-- **«No vuelven» no quiere decir que ser raro perjudique.** El −0,26 de `comun-2` es de la peor rama de cada mundo, y elegir la peor lo baja. La media de todas es −0,08 [−0,20; 0,04]: ni premio ni castigo, que es lo que se espera del azar.
-- **`s1.2` no concluye porque los grupos se tocan, no porque desaparezcan.** El número de grupos cambia 7,4 veces de media en 15 intervalos de medio año. Cuando se cuentan dos, uno suele tener el centro a medio camino entre dos recursos, así que parecen dos oficios unidos por intermedios.
-- **`radio1-s2.25` es «un oficio» por el criterio, pero no es un mundo quieto.** Hay dos grupos o más en entre el 31 y el 75 % de las muestras, según la semilla, y al acabar los hay en 4 de 8. Aparecen y desaparecen. Con s = 2 pasa menos: entre el 0 y el 13 % de las muestras.
+- **A 1 casilla, que haya grupos o no depende del corte entre grupos** (lo encontró la revisión de las conclusiones; la cuenta está rehecha aquí). El criterio separa los grupos con un hueco de 0,1 y da un solo oficio. Con un hueco de 0,075, al acabar hay dos grupos o más
+  en las 8 semillas con s = 2 y en las 8 con 2,25, y tres en 12 de las 16. No es solo por afinar: con ese hueco el testigo sigue en un grupo en 7 semillas de 8 con s = 2 y en las 8 con 2,25, y `neutro`, `abundante` y `radio1` (s = 1,5) dan un grupo en las 8. Con 0,06 el testigo ya se parte en muchas series: ese corte no vale.
+  - **Son oficios de otra clase.** Donde hay tres, cada uno vive de **dos** recursos y deja el tercero: por ejemplo, (0,45; 0,08; 0,48), (0,46; 0,47; 0,07) y (0,07; 0,49; 0,44). No son mezclas de especialistas: uno a uno, cerca del 90 % de los organismos de esos grupos también vive de dos.
+  - **Siguen ahí, al menos dos años más.** Con 0,075 hay dos grupos o más en 30 de 32 muestras con s = 2 y en 32 de 32 con 2,25. Con 0,1, en esos mismos mundos, en 0 y en 16 de 32. Los grupos quedan casi pegados, y el corte de 0,1 los junta y los separa: que con 2,25 el criterio vea dos grupos en unas muestras
+    (entre el 31 y el 75 % de las de la tanda, según la semilla) y en otras no es probablemente cosa de la medida.
+  - **Lo que no se sabe:** si vuelven al enrarecerlos. No se ha probado, así que no se puede decir que sean estables; tampoco que no los haya.
+- **`s1.2` no concluye porque los grupos se tocan, no porque desaparezcan.** El número de grupos cambia 7,4 veces de media en 15 intervalos de medio año. Con un hueco de 0,075 hay tres especialistas al acabar en las 8 semillas.
+- **En las series que deciden, el corte no importa.** En `completo`, `comun`, `completo-2`, `comun-2`, `sin-coste`, `abundante`, `radio1`, `radio2`, `radio2-s1.2` y `s1.1`, el número de grupos al acabar es el mismo con 0,075, 0,1 y 0,125.
+- **Cambios de oficio.** La característica 1 pide que de tarde en tarde un linaje cambie de grupo. En `completo`, con los tres oficios ya formados, no se ha visto ninguno: 0 de 95 395 descendientes mirados al cabo de un año, en 8 semillas. Con s = 1,25 a 3 casillas cambia el 0,26 % al año, y a 2 casillas con s = 1,5, el 0,40 %,
+  en las 8 semillas de cada una, y los tres oficios siguen estables. Con s = 1,5 a 3 casillas también se cambia cuando hay oficios vacíos: en `desde-uno` todos empiezan viviendo del mismo recurso y acaban en los tres oficios en 8 semillas de 8. *Hipótesis:* frenan el cambio lo que se pierde al pasar por en medio y que el oficio de llegada ya esté ocupado.
+- **«No vuelven» no quiere decir que ser raro perjudique.** El −0,26 de `comun-2` es del grupo que peor vuelve de cada mundo, y elegir el peor lo baja. La media de todos es −0,08 [−0,20; 0,04]: compatible con que no haya ni premio ni castigo.
+- **Dónde vive cada oficio.** En `completo` están mezclados por todo el tablero, sin zonas grandes: es del mismo oficio el 52 % de los vecinos inmediatos, y a 2 casillas ya solo el 30 % (por azar, 33 %).
 
 ## Hallazgos
 
 Los mismos que en [HALLAZGOS.md](../HALLAZGOS.md). Sin revisar por Juan Luis.
 
 - **29.1.** Con tres recursos que se agotan, una población de generalistas iguales se parte sola en tres oficios que conviven en equilibrio.
-- **29.2.** Lo que da el equilibrio es que cada recurso se agote por su lado. Si se gastan los tres a la vez también salen especialistas, pero los que escasean no vuelven.
-- **29.3.** Con ese coste también hacen falta la escasez, que ser generalista cueste y comer a más de una casilla.
-- **29.4.** Cuanto más cerca se come, más tiene que costar ser generalista. A 1 casilla no salen oficios estables ni con el coste mayor probado.
-- **29.5 (posterior a los datos).** Con un coste bajo o comiendo a 2 casillas, los tres oficios siguen y algún linaje cambia de oficio de vez en cuando; en la serie principal no se ha visto ninguno.
+- **29.2.** Lo que da el equilibrio es que cada recurso se agote por su lado. Si se gastan los tres a la vez también salen especialistas, pero los que escasean no vuelven; esto último sale casi de la propia regla.
+- **29.3.** Con s = 1,5 también hacen falta la escasez (con diez veces más comida no hay oficios; con el doble, sí), que ser generalista cueste y comer a más de una casilla.
+- **29.4.** Cuanto más cerca se come, más tiene que costar ser generalista. A 1 casilla, con la medida fijada, no hay oficios estables ni con el coste mayor probado, pero eso depende del corte entre grupos: con uno algo más fino sí se ven grupos, y donde hay tres cada uno vive de dos recursos (posterior a los datos; no se ha probado si vuelven).
+- **29.5 (posterior a los datos).** En la serie principal, con los tres oficios ya formados, no se ha visto a ningún linaje cambiar de oficio. Con s = 1,25, o comiendo a 2 casillas, alguno cambia de vez en cuando y los tres siguen.
 
-**Hipótesis sin comprobar.** Que a 1 casilla no se partan porque un especialista vive rodeado de sus crías, que agotan lo mismo que él. Encaja con que el umbral suba al comer más cerca, pero no se ha medido cuánto se quitan los parientes, y la cuenta
-que salía de ahí falló a 1 casilla.
+**Hipótesis sin comprobar.** Que con s = 1,5 y a 1 casilla no se partan porque un especialista vive rodeado de sus crías, que agotan lo mismo que él. Encaja con que el umbral suba al comer más cerca, y con que en `completo` el 52 % de los vecinos inmediatos sean del mismo
+oficio (por azar sería un 33 %), pero no se ha medido cuánto se quitan los parientes.
 
-**Qué queda.** Medir ese efecto de los parientes; probar con más recursos; ver si los tres oficios aguantan cuando alguien se los puede comer; y que los recursos los produzcan los propios organismos, para que el número de oficios no esté puesto de antemano
+**Qué queda.** Probar si los grupos de dos recursos que asoman a 1 casilla vuelven al enrarecerlos, con un criterio fijado antes; medir ese efecto de los parientes; probar con más recursos; ver si los tres oficios aguantan cuando alguien se los puede comer; y que los recursos los produzcan los propios organismos, para que el número de oficios no esté puesto de antemano
 ([IDEAS.md](../IDEAS.md)).
 
 ## Límites conocidos de antemano
@@ -272,6 +285,8 @@ bash experimentos/29-recursos-que-se-agotan/lanza.sh 6
 
 La tanda tardó 37 minutos con 6 hilos. Deja los datos en `/tmp/eco-cola/exp29-crudos` y el informe en `resultados/`. Las medidas de aquella tanda están en `resultados/medidas.tar.gz`; los mundos del final no se guardan en git. Se puede cortar y volver a lanzar: no repite lo que ya está.
 Lo posterior a los datos y las gráficas salen de esas medidas: `node herramientas/recursos-posterior.mjs` y `node herramientas/graficas-recursos.mjs`.
+La tabla del corte entre grupos (`node herramientas/recursos-corte.mjs`) sale de `resultados/organismos-final.bin.gz`, que tiene la casilla y las aptitudes de todos los organismos del final de las 168 simulaciones. **Solo el seguimiento de 2 años a 1 casilla necesita
+los mundos completos (`.eco`), que no están en git:** para rehacerlo hay que repetir antes `radio1-s2` y `radio1-s2.25`, que salen iguales con la misma semilla. Sus cifras están en `resultados/seguimiento-*.csv`.
 Una simulación suelta: `node herramientas/recursos.mjs --parametros experimentos/29-recursos-que-se-agotan/parametros.json --serie prueba --semillas 901 --anios 8 --rama 2 --ramasin 0 exponenteRecursos=2`.
 
 ## Decisiones tomadas
