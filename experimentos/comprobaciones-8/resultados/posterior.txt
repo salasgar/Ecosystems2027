@@ -109,3 +109,11 @@ defensa con 34 letras, tabla 1 menos tabla 0: 2,18 [1,23 a 3,13] (n = 6)
 defensa con 34 letras, tabla 2 menos tabla 0: 5,25 [3,56 a 6,95] (n = 6)
 reproducción con 34 letras, tabla 1 menos tabla 0: 2,72 [−1,41 a 6,84] (n = 6)
 reproducción con 34 letras, tabla 2 menos tabla 0: 1,56 [−2,75 a 5,88] (n = 6)
+
+== 10. Quién lleva las dos resistencias a la vez (aunque sea con poco nivel), años 50 a 100 (8.22), y suma de los niveles con 34 letras (8.10)
+34 letras: tabla 0, 0,0 %; tabla 1, 1,7 %; tabla 2, 17,6 %
+75 letras: tabla 0, 2,1 %; tabla 1, 9,8 %; tabla 2, 31,0 %
+150 letras: tabla 0, 3,4 %; tabla 1, 28,8 %; tabla 2, 52,9 %
+suma con 34 letras, tabla 1 menos tabla 0: 5,3 [−0,1 a 10,7] (n = 6)
+suma con 34 letras, tabla 2 menos tabla 0: 7,9 [2,5 a 13,3] (n = 6)
+suma, 150 menos 34 letras, tabla 0: 17,2 [11,3 a 23,1] (n = 6)

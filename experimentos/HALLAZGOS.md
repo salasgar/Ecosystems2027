@@ -368,6 +368,19 @@ arriba no se han cambiado: el informe propone cómo quedarían.
 
 C1 y C4 son con la regla publicada de mutación de longitud (al nacer y por letra).
 
+## Comprobaciones de los hallazgos 8.10 a 8.13 y 8.19 a 8.23 con otras tablas de código
+
+Informe: [RESULTADOS.md](comprobaciones-8/RESULTADOS.md). Hechas el 28-12-2026 con las tablas de código 1 y 2, en las que los códigos son 9 y 13,5 veces más corrientes que en la de la nota, ocho semillas nuevas por condición y los criterios escritos antes de simular. **Sin revisar por Juan Luis.** Los hallazgos de
+arriba no se han cambiado: el informe propone cómo quedarían. Entre corchetes o paréntesis, intervalos del 95 %.
+
+- **Con 34 letras sí se puede salir de la zona sin tóxicos (8.21).** Con la tabla de la nota no pasa en ninguna de 6 simulaciones; con la 1, en 6 de 8 (35-97 %), y con la 2, en 5 de 8 (24-91 %). El criterio pedía 6 con las dos, así que en conjunto es no concluyente, pero «con 34 letras nadie sale» no vale como regla general.
+- **Con más letras hay más nichos (8.21): confirmado,** 1,60 [0,86 a 2,35] y 1,95 [1,11 a 2,79] más con 150 letras que con 34. No se sabe si es por el sitio: alargar el cromosoma da también más ocasiones de encontrar un código.
+- **Que convivan los especialistas de los dos tóxicos (8.19) es lo normal con estas tablas:** más de la mitad del tiempo en 14 de 16 simulaciones con 75 letras (62-98 %) y en 15 de 16 con 150 (70-100 %). Con la de la nota eran 3 y 4 de 6.
+- **La especialización por zonas sale con el tablero desigual (8.20): confirmado.** Cada resistencia es de media 4,45 [3,91 a 5,00] y 3,87 [3,19 a 4,54] niveles más alta donde sirve que donde sirve la otra. Con los tóxicos por igual no hay diferencia, pero no podía haberla: ese control solo mide el ruido.
+- **El cuarto con los dos tóxicos no necesita 300 letras (8.23).** Con estas tablas se puebla en 8 de 16 simulaciones con 150 letras (25-75 %) y en 1 de 16 con 75 (0-30 %).
+- **Qué se pierde con poco sitio depende de la tabla (8.11).** Con la 1, más de la mitad de la defensa, y las 8 poblaciones conservan la reproducción; con la 2, menos de la mitad de la defensa, y sobre la reproducción no se puede decidir. Lo de la defensa con la tabla 2 depende de excluir, como mandaba el plan, una simulación que se extinguió.
+- **Los cazadores no se mantienen (8.12), salvo en 1 de 48 simulaciones** (0-11 %): no concluyente. **Hay más tipos con el cromosoma largo (8.13): confirmado,** aunque la medida cuenta códigos.
+
 ## Sobre el propio simulador
 
 23. **Con `costeMovimiento = 0` nadie salta**, tenga la velocidad que tenga. La

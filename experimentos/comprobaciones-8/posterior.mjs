@@ -138,3 +138,8 @@ for (const t of [0, 1, 2]) {
   di(`tabla ${t}: defensa ${c2(v(a, 'defensa'), 1)} de ${c2(v(b, 'defensa'), 1)} (${pct(v(a, 'defensa') / v(b, 'defensa'))}); reproducción ${c2(v(a, 'reproduccion'), 1)} de ${c2(v(b, 'reproduccion'), 1)} (${pct(v(a, 'reproduccion') / v(b, 'reproduccion'))}); con 34 letras, por semilla, defensa/reproducción: ${a.map((x) => `${c2(x.defensa, 1)}/${c2(x.reproduccion, 1)}`).join(' · ')}`);
 }
 for (const [c, q] of [['defensa', 'defensa'], ['reproduccion', 'reproducción']]) for (const t of [1, 2]) di(`${q} con 34 letras, tabla ${t} menos tabla 0: ${ic(diferencia(cap(t, 34).map((x) => x.m[c]), cap(0, 34).map((x) => x.m[c])))}`);
+
+di('\n== 10. Quién lleva las dos resistencias a la vez (aunque sea con poco nivel), años 50 a 100 (8.22), y suma de los niveles con 34 letras (8.10)');
+for (const l of [34, 75, 150]) di(`${l} letras: ${[0, 1, 2].map((t) => `tabla ${t}, ${c2(100 * media(S[`${t}-${l}`].map(({ m }) => m.generalistas)), 1)} %`).join('; ')}`);
+for (const t of [1, 2]) di(`suma con 34 letras, tabla ${t} menos tabla 0: ${ic(diferencia(cap(t, 34).map((x) => x.m.suma), cap(0, 34).map((x) => x.m.suma)), 1)}`);
+di(`suma, 150 menos 34 letras, tabla 0: ${ic(diferencia(cap(0, 150).map((x) => x.m.suma), cap(0, 34).map((x) => x.m.suma)), 1)}`);
