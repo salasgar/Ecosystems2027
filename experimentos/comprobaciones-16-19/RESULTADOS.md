@@ -167,7 +167,7 @@ ficha era correcta en estas dos combinaciones, pero no por el motivo que daba. L
 **Posterior: dos cosas más del 16 con estas simulaciones** (12 por γ):
 
 - **Especialistas y generalistas están presentes a la vez.** Con γ = 1 son el 19,3 % y el 19,0 % de los cazadores, y los dos pasan del 10 % en las 12; con 1,5, el 32,5 % y el 12,1 %, y pasan en 11 de 12 (en la otra, los generalistas son el 9,8 %).
-  Pero los generalistas son siempre menos que en su testigo (30,7 % y 30,6 %) y los especialistas, de media, más (10,7 % y 13,0 %).
+  Pero los generalistas son siempre menos que en su testigo (30,7 % y 30,6 %) y los especialistas, siempre más (10,7 % y 13,0 %).
 - **A los cazadores se los comen en proporción a los que hay:** con γ = 1 son el 13,4 % de la población y el 13,4 % de las presas (razón, 1,00 [0,99, 1,01]); con 1,5, el 26,8 % y el 25,0 %, algo menos (0,94 [0,92, 0,95]). No hay señal de niveles tróficos.
 
 ## Cambios que propongo en los hallazgos 16.x a 19.x
@@ -178,7 +178,7 @@ No he tocado ninguno: lo decide Juan Luis. «Auditoría» es `notas/jornada-2026
 
 | Frase actual | Propuesta | En qué se apoya |
 |---|---|---|
-| «no salen especialistas y generalistas conviviendo en ninguna de las diez combinaciones» | «La selección no favorece a la vez a especialistas y generalistas en ninguna de las diez. Con 3 armas y γ de 1 a 1,5 los dos están presentes (más del 10 % de los cazadores cada uno), pero hay menos generalistas de los que habría sin selección» | Auditoría, 6 semillas; en las nuevas, 12 de 12 con γ = 1 y 11 de 12 con 1,5 (posterior) |
+| «no salen especialistas y generalistas conviviendo en ninguna de las diez combinaciones» | «La selección no favorece a la vez a especialistas y generalistas en ninguna de las diez. Con 3 armas y γ de 1 a 1,5 los dos están presentes (más del 10 % de los cazadores cada uno en casi todas las semillas), pero hay menos generalistas de los que habría sin selección» | Auditoría, 6 semillas; en las nuevas, 12 de 12 con γ = 1 y 11 de 12 con 1,5 (posterior) |
 | «Persecución: sí, en las diez. Sigue sin comprobarse cuántos cambios de arma daría el azar solo» | «Persecución: confirmada con 3 armas y γ de 1 y 1,5 (giro de 0,70 y 0,69; en los testigos, −0,01 y 0,00). Los cambios anuales no la demuestran: son los de un sorteo. En las otras ocho no está comprobada» | C5, 12 semillas por γ |
 | «Niveles tróficos: sí, salvo con γ = 0,5» | «No hay señal de niveles tróficos: a los cazadores se los comen en proporción a los que hay, con razones de 0,81 a 1,16» | Auditoría, 6 semillas por combinación; en 12 semillas nuevas por γ, 1,00 [0,99, 1,01] con 1 y 0,94 [0,92, 0,95] con 1,5 (posterior) |
 | «Hay quien vive de cazar: solo con γ ≤ 1» | «La caza aporta más del 10 % de la energía en todas las semillas solo con γ ≤ 1; con γ = 0,5 la hacen casi toda plantas armadas» | Auditoría |
