@@ -32,6 +32,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 |  | 17 | [Rutas metabólicas al azar](17-rutas-metabolicas/EXPERIMENTO.md) | Con una química sorteada al azar, ¿se quedan los organismos con las rutas que los hacen viables? | — |
 |  | 32 | [Rutas metabólicas con nutrientes y tóxicos](32-nutrientes-y-toxicos/EXPERIMENTO.md) | Si el medio da sustancias distintas según el sitio, ¿aparece un metabolismo propio de cada zona? | — |
 | **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
+|  | 28 | [Carroña](28-carrona/EXPERIMENTO.md) (también de la 1) | Si los muertos se quedan en el tablero y se pueden comer, ¿sale un grupo que viva de ellos? ¿Cuánto tiene que compensar especializarse? | — |
 |  | 30 | [Sucesión ecológica en tierra nueva](30-sucesion-ecologica/EXPERIMENTO.md) | Si los muertos van haciendo el suelo, ¿se coloniza la roca por etapas? ¿Abren los primeros la puerta a los siguientes? | — |
 | **7. Reproducción sexual** | 23 | [Sexo en el cromosoma](23-sexo-en-el-cromosoma/EXPERIMENTO.md) | Si una cría mezcla el cromosoma de dos organismos, ¿se queda el gen que lo hace? ¿Hasta qué coste, y en qué ambientes? | — |
 | **8. Ritmo de la evolución** | 19 | [La longitud del cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md) | Si se insertan y borran letras y cada una cuesta, ¿qué longitud es la óptima en cada ecosistema? | sin etiqueta; está en `main` |

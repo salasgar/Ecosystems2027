@@ -37,9 +37,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
-**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más. En el [experimento 30](30-sucesion-ecologica/EXPERIMENTO.md) la roca pelada la ocupan primero los que piden poco suelo y después los que piden mucho (con el criterio fijado, no concluyente en la serie principal); los primeros ayudan por el suelo que dejan, pero solo a los que piden bastante (hallazgos 30.1-30.7, sin revisar por Juan Luis).
+**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más. En el [experimento 30](30-sucesion-ecologica/EXPERIMENTO.md) la roca pelada la ocupan primero los que piden poco suelo y después los que piden mucho (con el criterio fijado, no concluyente en la serie principal); los primeros ayudan por el suelo que dejan, pero solo a los que piden bastante (hallazgos 30.1-30.7, sin revisar por Juan Luis). En el [experimento 28](28-carrona/EXPERIMENTO.md) los muertos se pueden comer: casi siempre los come un poco todo el mundo, y solo si especializarse compensa mucho y la carroña dura días sale un grupo que vive de ella, sin dejar de cazar (hallazgos 28.1-28.7, sin revisar por Juan Luis).
 
-- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#-sucesión-ecológica-en-tierra-nueva) (hecho en el [30](30-sucesion-ecologica/EXPERIMENTO.md); quedan sus continuaciones) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
+- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#-sucesión-ecológica-en-tierra-nueva) (hecho en el [30](30-sucesion-ecologica/EXPERIMENTO.md); quedan sus continuaciones) · [Carroñeros](#carroñeros) (hecho en el [28](28-carrona/EXPERIMENTO.md); quedan sus continuaciones) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
 **7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, a los 4 años no se distingue del azar gratis o con un coste de 50, y se pierde con 200 (con 100, claro en el ambiente estable y justo en el límite en el que cambia). Mezclar sirve, pero tener pareja al azar estorba casi lo mismo: no se ha visto que el sexo acelere la adaptación, y en el ambiente estable y en el rápido baja los niveles (hallazgos 23.1-23.5, sin revisar por Juan Luis). Sigue sin haber dos sexos, elección de pareja ni alelos.
 
@@ -550,6 +550,13 @@ Al morir, un individuo se convierte en un cadáver que se va descomponiendo y qu
 ciertas especies. Su contenido depende de cómo era en vida y de lo que se comió el depredador.
 Casi ninguna especie real es solo depredadora o solo carroñera, así que esa proporción puede ser
 un gen.
+
+**Hecho en el [experimento 28](28-carrona/EXPERIMENTO.md)** (hallazgos 28.1-28.7, sin revisar por Juan Luis), con la proporción como gen y
+sin fijar quién puede comerla. Lo que queda:
+- que evolucionen el alcance o la movilidad: en la naturaleza, los que viven solo de carroña son los que recorren mucho terreno gastando poco;
+- que su contenido dependa de lo que se comió el depredador y de cómo era el muerto en vida (aquí el cuerpo vale igual para todos);
+- que comerla pueda contagiar algo;
+- afinar los umbrales: descomposiciones entre el 0,1 y el 0,2 % por ciclo, y exponentes entre 2 y 3.
 
 #### Especies invasoras
 
