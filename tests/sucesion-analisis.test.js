@@ -3,11 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { corteDeRoca, clase, primeraVez, gruposDe, medir, media, razon, velocidad, avance, veredictoOrden, veredictoPareja, veredictoSuelo, veredictoCuenta, seInstalan, veredictoColonos, veredictoBorrada } from '../herramientas/sucesion-analisis.mjs';
+import { corteDeRoca, clase, primeraVez, gruposDe, medir, media, razon, velocidad, avance, veredictoOrden, veredictoPareja, veredictoSuelo, veredictoCuenta, seInstalan, veredictoColonos, veredictoBorrada, informar } from '../herramientas/sucesion-analisis.mjs';
 import { lava, simular, mundoConColonos } from '../herramientas/sucesion.mjs';
 import { crearMundo, sembrar, comprobarInvariantes } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const FICHA = JSON.parse(readFileSync(new URL('../experimentos/30-sucesion-ecologica/parametros.json', import.meta.url), 'utf8')).parametros;
 
@@ -163,4 +165,26 @@ test('sucesión: borrar la tierra vieja conserva el rastro; veredictos de colono
   assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => vuelve)), 'pierden terreno');
   const cae = { ...avanza, muestras: avanza.muestras.slice(0, 6).concat(avanza.muestras.slice(0, 1)) };
   assert.equal(veredictoBorrada(Array.from({ length: 8 }, () => cae)), 'pierden terreno');
+});
+
+test('sucesión: en el informe, todas las semillas se miden igual, sea cual sea su puesto', () => {
+  const carpeta = mkdtempSync(join(tmpdir(), 'sucesion-'));
+  try {
+    const crudos = join(carpeta, 'crudos');
+    mkdirSync(crudos);
+    // Doce simulaciones iguales: todas tienen relevo, y todas a la misma velocidad.
+    for (let semilla = 1; semilla <= 12; semilla++) {
+      const d = { ...inventada(20), serie: 'base', semilla, parametros: FICHA };
+      d.muestras = d.muestras.map((m, k) => ({ ...m, ciclo: 1000 * k }));
+      writeFileSync(join(crudos, `base-${semilla}.json`), JSON.stringify(d));
+    }
+    informar(crudos, carpeta, null);
+    const [cabecera, ...filas] = readFileSync(join(carpeta, 'semillas.csv'), 'utf8').trim().split('\n').map((l) => l.split(';'));
+    const de = (campo) => filas.map((f) => f[cabecera.indexOf(campo)]);
+    assert.deepEqual(de('relevo'), Array(12).fill('1'));
+    assert.deepEqual(de('retraso'), Array(12).fill('20000'));
+    assert.match(readFileSync(join(carpeta, 'informe.md'), 'utf8'), /mismo orden:\*\* SÍ/);
+  } finally {
+    rmSync(carpeta, { recursive: true });
+  }
 });

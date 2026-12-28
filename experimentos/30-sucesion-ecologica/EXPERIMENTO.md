@@ -2,7 +2,7 @@
 
 **Característica:** 6 (complejidad de los ecosistemas).
 
-**Estado:** diseño corregido tras una revisión independiente, antes de la tanda. Sin resultados.
+**Estado:** tanda hecha (432 simulaciones, 28-12-2026) y analizada. Conclusiones sin revisar por Juan Luis.
 
 ## La pregunta
 
@@ -216,13 +216,147 @@ umbral que predice r/(1 − f) = 0,4 pasa a f = 0,75. Ese primer piloto no está
 - **Con el suelo ya hecho** los que más piden son los primeros en llegar, y después lo pedido baja: el orden contrario.
 - **E.** En el piloto 101 el testigo forma dos grupos durante 17 muestras seguidas, por los linajes. Si en lo pedido aparecen grupos, no bastará con verlos.
 
-## Límites que ya se conocen
+## Resultados
+
+La tanda está completa: 36 series, 432 simulaciones, 12 semillas en todas, sin cortes ni errores (28-12-2026, 24 minutos con 6 hilos, commit `7f41fe7`). El informe entero está en [resultados/informe.md](resultados/informe.md) y cada semilla en `semillas.csv`.
+Entre corchetes, el intervalo del 95 % entre semillas. Los criterios se han aplicado como estaban escritos.
+
+**Un fallo de programa, arreglado después de la tanda.** El primer informe daba relevo en 1 de 12 semillas aunque lo pedido subía de 0,13 a 1,09. El programa del análisis pasaba el puesto de cada semilla en la lista como si fuera el corte de «pedir mucho», así que solo la primera
+se medía bien. Estaba en el código comiteado antes de la tanda y ningún test lo veía. Está corregido, con un test que falla sin el arreglo, y el informe se ha rehecho desde los mismos datos. No ha cambiado ningún criterio ni se ha vuelto a simular nada.
+
+| Criterio | Cifra | Veredicto |
+|---|---|---|
+| **A.** Hay relevo, siempre en el mismo orden | lo pedido, en 12 de 12 semillas; **el testigo, en 9 de 12**, y el criterio admitía 3 | **no concluyente** |
+| **B1.** Hace falta lo que dejan los muertos | — | **no se puede evaluar**: exigía A = SÍ |
+| **B2.** Con el suelo ya hecho sobra la espera | — | **no se puede evaluar**: exigía A = SÍ |
+| **B3.** Si pedir no sirve, no hay relevo | 0 de 12; lo pedido acaba en 0,06 [0,06; 0,06] | **NO**, como se esperaba |
+| **B4.** ¿Abren la puerta los primeros? | tabla de abajo | **sí con 0,9, 1,1 y 1,3; no concluyente con 0,7; da igual con 0,5** |
+| **B5.** ¿Es su suelo lo que ayuda? | sin su suelo no llega a la franja 5 ninguna de 12 semillas en 90 000 ciclos; con él, las 12, en unos 45 000 | **SÍ**, con 0,7 y con 1,1 |
+| **B6.** ¿Entran sin una tierra vieja que los mande? | tabla de abajo | **con 1,1, no entran siendo pocos y se mantienen siendo muchos**; los primeros abren la puerta a los que llegan siendo pocos |
+| **B7.** ¿Siguen necesitando la tierra vieja? | borrada en el ciclo 20 000 o 30 000: 12 de 12 llegan a la franja 5. Borrada en el 5000: 11 de 12 pierden terreno | **siguen avanzando solos; si se borra pronto, pierden terreno** |
+| **C.** Lo pedido al final sigue a r/(1 − f) | tabla de abajo | **sí**, en los seis valores. Son mayoría los que piden mucho **a partir de un f entre 0,7 y 0,8** |
+| **D.** El criterio A tras una lava, con una población asentada | lo pedido, en 12 de 12; el testigo, en 1 de 12 | **SÍ** |
+| **E.** Dos grupos separados a la vez | 0 de 12 semillas (el testigo, 6 de 12) | **NO** |
+
+En `base`, los primeros en llegar piden 0,13 [0,12; 0,13], y al final se pide 1,09 [1,07; 1,11]. Entre que una franja se llena y los que piden mucho son mayoría pasan 21 600 ciclos [20 900; 22 300], unas 22 vidas. Tras la lava, de 0,15 a 0,80, con el mismo
+retraso (21 600 [21 200; 22 000]); ahí lo pedido aún subía al acabar.
+
+**B4.** Miles de ciclos hasta tener la mitad de la franja 5. «Veces antes»: tiempo solos dividido por tiempo con los primeros.
+
+| Los segundos piden | con los primeros | solos | veces antes | razón de velocidades | veredicto |
+|---|---|---|---|---|---|
+| 0,5 | 49,7 [47,7; 51,7] | 42,8 [42,5; 43,0] | 0,86 [0,83; 0,90] | 1,03 [0,97; 1,09] | da igual |
+| 0,7 | 45,8 [44,4; 47,1] | 45,3 [45,0; 45,6] | 0,99 [0,96; 1,02] | 1,28 [1,22; 1,36] | no concluyente |
+| 0,9 | 43,3 [42,0; 44,7] | 52,9 [52,6; 53,2] | 1,22 [1,18; 1,26] | 1,74 [1,67; 1,82] | abren la puerta |
+| 1,1 | 44,5 [43,3; 45,7] | 64,3 [64,0; 64,5] | 1,45 [1,41; 1,49] | 2,18 [2,08; 2,30] | abren la puerta |
+| 1,3 | 44,6 [43,5; 45,7] | 87,4 [87,0; 87,8] | 1,96 [1,91; 2,01] | 3,31 [3,19; 3,43] | abren la puerta |
+
+«Da igual» con 0,5 es lo que dice el criterio, que daba un margen de 0,8 a 1,25; dentro de él, llegan algo más tarde con los primeros delante. Con las franjas 3, 4 y 6 (no deciden): con 1,1 y 1,3, lo mismo en todas; con 0,9, lo mismo en la 4 y la 6, y en la 3 no está claro que lleguen
+antes; con 0,7, no concluyente en todas; con 0,5, no concluyente en la 3 y la 4, y da igual en la 6.
+
+**B6.** Colonos en un tablero sin tierra vieja. Se cuentan las semillas en que se instalan.
+
+| Llegan a | suelo por casilla | 12 que piden 1,1 | 1440 que piden 1,1 | 12 que piden 0,7 | 1440 que piden 0,7 |
+|---|---|---|---|---|---|
+| roca pelada (los «1440» son medio tablero sembrado) | 0 | 0 de 12 | 0 de 12 | 0 de 12 | 0 de 12 |
+| donde los que piden 0,1 llevan 5000 ciclos | 334 | **1 de 12** | **12 de 12** | 10 de 12 | 12 de 12 |
+| 7500 ciclos | 557 | 10 de 12 | — | — | — |
+| 10 000 ciclos | 780 | 12 de 12 | — | — | — |
+| 20 000 ciclos | 1673 | 12 de 12 | — | 12 de 12 | — |
+
+Con 1,1 y siendo 12, el paso de NO a SÍ está entre 5000 y 7500 ciclos de los primeros. Los ceros en roca pelada son una cuenta de las reglas, no un descubrimiento.
+
+**C.** Lo que dejan los muertos en la tierra nueva.
+
+| parte que queda (f) | 0 | 0,5 | 0,7 | 0,8 | 0,9 | 0,95 |
+|---|---|---|---|---|---|---|
+| r/(1 − f), con el tope de la luz | 0,10 | 0,20 | 0,33 | 0,50 | 1,00 | 1,65 |
+| lo pedido al final | 0,11 [0,11; 0,11] | 0,24 [0,23; 0,24] | 0,37 [0,37; 0,37] | 0,53 [0,52; 0,54] | 1,09 [1,07; 1,11] | 1,39 [1,36; 1,41] |
+| casillas con los que piden mucho | 0,00 | 0,09 | 0,41 [0,40; 0,42] | 0,75 [0,74; 0,76] | 0,99 | 1,00 |
+
+El sí de 0,5 y el de 0,95 pasan cerca del límite: el primero, un 18 % por encima de la cuenta; el segundo, un 16 % por debajo y subiendo todavía un 3 % entre las dos últimas ventanas, así que su valor final no se conoce.
+
+### Las predicciones, una a una
+
+| Predicción | Cuándo se escribió | Resultado |
+|---|---|---|
+| 1. Primero piden menos de 0,3 y al final alrededor de 1; relevo del orden de diez vidas | antes de nada | **acertada** en el orden y en el final; el relevo tarda **el doble**, unas 22 vidas |
+| 2. Con f = 0, lo pedido en 0,1 y nadie que pida mucho | antes de nada | **acertada** |
+| 3. Con el suelo ya hecho, sin retraso | antes de nada | **acertada**: retraso 0 en las 12 semillas |
+| 4. Si pedir no sirve, baja a 0 | antes de nada | **acertada**: 0,06, lo que mantienen las mutaciones |
+| 5. Solos avanzan, pero al menos el doble de despacio | antes de nada | **fallada** como regla general: se cumple con 1,1 y 1,3, y no con 0,5, 0,7 ni 0,9 |
+| 6. Lo pedido sigue a r/(1 − f); mayoría a partir de f = 0,75 (cifra rehecha al cambiar la luz, antes de la tanda) | antes de nada, y tras el primer piloto | **acertada**, con el margen del 20 % |
+| 7. Sin grupos separados | antes de nada | **acertada** |
+| A = SÍ, B1 = SÍ y B2 = SÍ | tras los pilotos | **falladas**: A, no concluyente; B1 y B2, sin poder evaluarse. No conté con que el testigo cambiara tanto |
+| Abren la puerta con 1,1 y 1,3 | tras los pilotos | **acertada** |
+| Estorban con 0,5 | tras los pilotos | **fallada**: da igual, con el margen fijado |
+| Con 0,7 y 0,9, estorban al principio y ayudan después | tras los pilotos | **fallada**: con 0,9 abren la puerta y con 0,7 no es concluyente |
+| `mudos`: más despacio que con su suelo y que solos; B5 = SÍ | antes de sus pilotos | **acertada**; no llega ninguna, así que solo hay una cota |
+| Colonos en roca pelada: no queda nadie | antes de simularlo | **acertada** (es una cuenta) |
+| `tras-20000`, SÍ; el cambio con 1,1, entre 5000 y 10 000 ciclos | antes de simularlo | **acertada** |
+| `borrada`: siguen solos; `borrada-pronto`: pierden terreno | antes de simularlo | **acertadas** |
+| `tras-5000-muchos-1.1`, `tras-5000-0.7`, `tras-5000-muchos-0.7`, `tras-7500-1.1` y `tras-10000-1.1`: SÍ | antes de simularlo | **acertadas** las cinco |
+
+### Mirado después (posterior a los datos)
+
+No cambia ningún veredicto. Sale de `herramientas/sucesion-posterior.mjs` y está en [resultados/posterior.md](resultados/posterior.md).
+
+- **Por qué A no es concluyente.** El control estaba mal pensado. El gen testigo no hace nada, pero viaja con quien lo lleva: cuando unos linajes sustituyen a otros, el testigo de la franja cambia aunque no tenga que ver. Se ve sin mutación: con primeros y segundos cambia en 39 de 60
+  simulaciones (`con-X`); con los segundos solos, en 10 de 60 (`solos-X`). Que el testigo cambie no es, pues, una señal de que el relevo sea azar. Además se contaba en los dos sentidos y durante 150 000 ciclos.
+- **Otras tres formas de mirarlo.** (1) *Hacia dónde:* lo pedido sube en 12 de 12, 0,96 [0,94; 0,98]; el testigo sube en 10 y baja en 2, 0,12 [0,04; 0,19]. Que suba algo puede venir de que rebota en 0 y no tiene techo; no lo he comprobado. (2) *A tiempo:* solo en 1 de 12 semillas cambia el testigo no más tarde que lo
+  pedido. (3) *Con `base` cortada en el ciclo 80 000*, lo que dura `lava`, el testigo cambia en 3 de 12, justo lo que admitía el criterio. Por eso parte de la diferencia entre el SÍ de D y el no concluyente de A es que D dura menos.
+- **Lo que habrían medido B1 y B2.** Sin lo que dejan los muertos, los que piden mucho tienen el 0,0 % de las casillas; con ello, el 99,2 % [99,0; 99,4]. Con el suelo ya hecho, el retraso es 0 en las 12 semillas; en la roca, de 19 800 a 23 400 ciclos.
+- **Con el suelo ya hecho, el orden es el contrario, y también se repite.** Llegan pidiendo 1,55 y al final piden 0,74 [0,74; 0,75]; baja en 12 de 12. No es el final: toca fondo hacia el ciclo 40 000 (0,69) y vuelve a subir.
+- **Con los primeros delante, todos llegan casi a la vez.** A la franja 5, entre 43 300 y 49 700 ciclos, pidan 0,5 o 1,3; solos, entre 42 800 y 87 400. *Hipótesis:* detrás de los primeros manda el ritmo al que ellos hacen suelo; sin ellos, el suelo que tienen que hacer los propios segundos.
+- **Al principio los primeros siempre retrasan.** Para llenar media franja 1 los segundos tardan de 12 800 a 20 300 ciclos con ellos y de 4 900 a 7 000 sin ellos, según lo que pidan.
+- **Si los primeros no dejan suelo, cierran la puerta.** A los 90 000 ciclos los que piden 1,1 tienen 56 casillas [48; 64] de las 2160 de la tierra nueva; solos la llenan. Con 0,7, 268 [255; 281], en la franja 1.
+- **Donde llegan pocos, a veces entran.** En `tras-5000-1.1` se instalan en una semilla (731 casillas) y en las otras 11 no queda ninguno. En `borrada-pronto-1.1` una semilla sigue avanzando (560 casillas) y 11 acaban a cero. Todo o nada, como cuando son pocos y el azar decide.
+
+## Hallazgos
+
+Sin revisar por Juan Luis. Valen para un tablero de 96 × 40 con luz uniforme, un solo gen que evoluciona y un solo ritmo de la roca. Que en la roca pierda quien pide mucho está puesto en las reglas.
+
+- **30.1. En la tierra nueva entran primero los que piden poco y después los que piden mucho.** Lo pedido pasa de 0,13 a 1,09, con unas 22 vidas de retraso, en 12 semillas de 12; tras una lava que borra parte de un tablero ya asentado, de 0,15 a 0,80, también en 12 de 12. Con el criterio fijado antes de simular, lo segundo
+  es un sí y lo primero queda en **no concluyente**, porque el gen testigo también cambió en 9 de 12. Mirado después, el testigo era un mal control: viaja con los linajes que se relevan.
+- **30.2. Cuánto se pide al final lo decide cuánto dejan los muertos.** Sigue a la cuenta r/(1 − f), con un margen del 20 %, en los seis valores probados. Los que piden mucho son mayoría a partir de un punto entre el 70 y el 80 % de lo cogido. Si los muertos no dejan nada, no entra ninguno (12 semillas en cada valor).
+- **30.3. Que los primeros ayuden depende de cuánto pidan los segundos.** Hasta 25-30 columnas, los que piden 0,9, 1,1 y 1,3 llegan 1,22, 1,45 y 1,96 veces antes con los primeros delante. Con 0,7 no es concluyente y con 0,5 da igual. Los segundos también entran sin ellos, si tienen al lado una población con suelo (12 semillas en cada caso).
+- **30.4. Lo que ayuda es el suelo que dejan. Sin él, los primeros estorban.** Si ocupan el sitio y no dejan suelo, los que piden 0,7 o 1,1 no llegan a esa distancia en 90 000 ciclos en ninguna semilla; con el suelo llegan en unos 45 000, y solos, en 45 000 y 64 000 (12 semillas en cada caso).
+- **30.5. Con poco suelo hecho, ser muchos decide.** Donde los primeros llevan 5000 ciclos, 12 colonos que piden 1,1 se instalan en 1 semilla de 12, y 1440, en 12 de 12. Con 7500 ciclos o más bastan 12. Con los que piden 0,7 bastan 12 ya a los 5000 (10 de 12). En roca pelada no se queda nadie, sean los que sean, pero eso es una cuenta de las reglas.
+- **30.6. Una vez dentro, siguen solos; recién llegados, no.** Si se borra la tierra vieja cuando ya tienen unas 750 casillas, avanzan igual de deprisa que si siguiera. Si se borra en el ciclo 5000, pierden terreno en 11 de 12.
+- **30.7. Las etapas no son grupos separados.** Lo pedido sube poco a poco, sin dos grupos a la vez (0 semillas de 12). De los que piden mucho cuando llega el relevo, el 54 % [51; 56] desciende de los primeros que ocuparon esa misma franja: la mitad del relevo es cambio en el sitio y la otra mitad, gente de fuera.
+
+## Lo que dicen otros
+
+- **Connell y Slatyer (1977)** ([doi](https://doi.org/10.1086/283241), leído solo el resumen) distinguen tres vías: que los primeros preparen el sitio (*facilitación*), que den igual (*tolerancia*) o que estorben (*inhibición*). Aquí sale facilitación si los segundos piden 0,9 o más, y algo parecido a la tolerancia si piden 0,5, aunque
+  ellos la explican porque los segundos aguantan con menos recurso, y aquí no es eso. Con `mudos` sale inhibición. El mismo primero hace las dos cosas, y gana una u otra según lo que pidan los segundos.
+- **Koffel y otros (2018)**, *Ecology Letters* 21, 1010-1021 ([HAL](https://hal.sorbonne-universite.fr/hal-02273135), leído sin los apéndices). Con suelo pobre esperan facilitación y un orden repetible: es lo que sale. Hablan de especies que no entran si son pocas y se mantienen si son muchas: sale con 1,1 y 5000 ciclos de suelo (30.5).
+  Con suelo rico esperan un orden imprevisible; aquí, con el suelo ya hecho, el orden se repite, al revés. No los desmiente: en su modelo las especies llegan de una en una y al azar, y aquí la tierra vieja las manda todas a la vez. Otra diferencia: allí hay plantas que fabrican el recurso, y aquí nadie lo fabrica; lo suelta la roca y solo se queda si hay alguien.
+- **Kylafis y Loreau (2008)** ([doi](https://doi.org/10.1111/j.1461-0248.2008.01220.x), solo el resumen): quien mejora su suelo sobrevive donde no podría, si empieza siendo bastante. Es lo mismo que 30.5.
+- **Tilman (1985)** ([doi](https://doi.org/10.1086/284382), solo el resumen) explica el relevo porque unos dan sombra a otros. Aquí la luz es uniforme, así que esa vía no puede salir.
+
+La mayor parte es, por tanto, una **reproducción** con reglas muy simples de cosas conocidas.
+
+## Límites
+
+Los cinco primeros estaban escritos antes de la tanda.
 
 - El orden es el esperable por cómo están hechas las reglas. Lo que la tanda puede decir es si el suelo se hace, si basta, quién lo hace y con qué valores deja de pasar.
 - Los que piden mucho salen de una tierra vieja que ya los tiene. No se estudia de dónde salen la primera vez.
 - Solo se varían la parte que dejan los muertos y lo que piden los segundos. El ritmo de la roca, el coste y el tamaño del tablero están fijos.
 - La cría no hereda nada del suelo del padre, y nadie coge de la casilla de al lado.
 - «Líquenes» y «árboles» son una comparación: aquí solo cambia un número.
+- El criterio A usaba como control un gen testigo que se mueve con los linajes. Habría hecho falta pedir que cambiara en el mismo sentido y en el mismo plazo.
+- En `base`, `restos-0.95`, `lava` y `suelo-hecho` lo pedido todavía cambia algo al acabar: las cifras del final son las de ese momento.
+- `mudos` quita el suelo de los primeros en las dos tierras, y ninguna semilla llega: solo se sabe que tardan más de 1,9 veces lo que con su suelo.
+- «Muchos» y «pocos» son solo 1440 y 12; no se ha buscado el número a partir del cual entran.
+
+## Lo que queda para después
+
+- Buscar cuántos colonos hacen falta según el suelo que haya (entre 12 y 1440).
+- Quitar valores intermedios de lo pedido, y no solo a los primeros: es la prueba que propone Koffel para distinguir ayuda de competencia.
+- Borrados de distinto tamaño: ¿a partir de cuál no se recupera el suelo?
+- Coger también del suelo de las casillas vecinas, como las raíces; y crías que hereden parte del suelo del padre.
+- Atacar (experimento 6) sobre tierra nueva: ¿llegan los que comen a otros después que los que piden mucho?
 
 ## Cómo repetirlo
 
@@ -231,11 +365,15 @@ bash experimentos/30-sucesion-ecologica/lanza.sh 6
 ```
 
 Se puede cortar y volver a lanzar. El informe solo: `node herramientas/sucesion-analisis.mjs /tmp/eco-cola/exp30-crudos experimentos/30-sucesion-ecologica/resultados experimentos/30-sucesion-ecologica/series.json`.
+Las cuentas posteriores: `node herramientas/sucesion-posterior.mjs /tmp/eco-cola/exp30-crudos experimentos/30-sucesion-ecologica/resultados`. Las gráficas: `node herramientas/graficas-sucesion.mjs`.
 Una serie suelta: `node herramientas/sucesion.mjs --parametros experimentos/30-sucesion-ecologica/parametros.json --plan experimentos/30-sucesion-ecologica/series.json --solo base --salida CARPETA`.
+
+**Los datos.** `resultados/semillas.csv` tiene lo de cada semilla que usan los veredictos, y `franjas.csv`, la media de cada franja cada 2000 ciclos. Los JSON de las 432 simulaciones y sus mundos finales (`crudos.tar.gz`, 86 MB, junto a esta ficha en el Mac de Juan Luis) no están en git; hacen falta para el informe
+y las cuentas posteriores, y se rehacen en unos 25 minutos con 6 hilos.
 
 ## Decisiones tomadas
 
-Todas de Claude, 2026-12-26, sin revisar por Juan Luis.
+Todas de Claude, del 26 al 28-12-2026, sin revisar por Juan Luis.
 
 | decisión | alternativa |
 |---|---|
@@ -248,3 +386,4 @@ Todas de Claude, 2026-12-26, sin revisar por Juan Luis.
 | Quitar el suelo de los primeros sin quitarlos a ellos (`mudos-X`, parámetro `restosDesde`) | conformarse con tenerlos o no tenerlos |
 | Todos los demás genes iguales y sin mutación | dejarlos evolucionar |
 | Que los muertos no dejen nada solo en la tierra nueva | en todo el tablero |
+| Dejar A en «no concluyente» y explicar aparte por qué el testigo era un mal control | cambiar el criterio después de ver los datos |

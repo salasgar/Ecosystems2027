@@ -268,6 +268,11 @@ export function casillasDeMucho(d, k, todo = false) {
   return d.muestras[k].franjas.slice(todo ? 0 : 1).reduce((a, f) => a + f.clases[2], 0);
 }
 
+/** Suelo por casilla en todo el tablero en la muestra `k`. */
+function sueloMedio(d, k) {
+  return d.muestras[k].franjas.reduce((a, f, b) => a + f.suelo * d.casillas[b], 0) / d.casillas.reduce((a, c) => a + c, 0);
+}
+
 /**
  * Los colonos se instalan si al final tienen al menos diez veces las casillas con que llegaron. Si llegan
  * a muchas a la vez (más de una de cada diez), si tienen al menos tantas; si se siembran en roca, si queda alguno.
@@ -333,7 +338,7 @@ export function informar(crudos, salida, plan) {
   for (const s of por.values()) {
     s.sims.sort((a, b) => a.semilla - b.semilla);
     if (s.semillas && s.sims.length < s.semillas.length) { incompletas.push(`${s.serie} (${s.sims.length} de ${s.semillas.length})`); continue; }
-    s.medidas = s.sims.map(medir);
+    s.medidas = s.sims.map((d) => medir(d)); // map(medir) le pasaría el puesto como corte
   }
   const de = (n) => por.get(n)?.medidas ?? [];
   const L = ['# Experimento 30: informe de la tanda', '', `Hecho por herramientas/sucesion-analisis.mjs. Series completas: ${[...por.values()].filter((s) => s.medidas.length).length} de ${por.size}.`];
@@ -378,8 +383,7 @@ export function informar(crudos, salida, plan) {
     '| serie | qué es | semillas en que se instalan | casillas al final | suelo por casilla al llegar | ¿se instalan? |', '|---|---|---|---|---|---|');
   for (const x of por.values()) {
     if (!x.medidas.length || !x.sims[0].colonos) continue;
-    const suelo = (d) => d.muestras[0].franjas.reduce((a, f, b) => a + f.suelo * d.casillas[b], 0) / d.casillas.reduce((a, c) => a + c, 0);
-    L.push(`| ${x.serie} | ${x.que} | ${cuantos(x.sims, seInstalan)} de ${x.sims.length} | ${conIC(media(x.sims.map((d) => casillasDeMucho(d, d.muestras.length - 1, true))), 0)} | ${conIC(media(x.sims.map(suelo)), 0)} | ${veredictoColonos(x.sims)} |`);
+    L.push(`| ${x.serie} | ${x.que} | ${cuantos(x.sims, seInstalan)} de ${x.sims.length} | ${conIC(media(x.sims.map((d) => casillasDeMucho(d, d.muestras.length - 1, true))), 0)} | ${conIC(media(x.sims.map((d) => sueloMedio(d, 0))), 0)} | ${veredictoColonos(x.sims)} |`);
   }
   L.push('', '### B7. Si se borra la tierra vieja cuando ya han entrado', '', '| X | casillas al borrarla | casillas al final | simulaciones que llegan a la franja 5 | veces antes que sin borrarla | veredicto |', '|---|---|---|---|---|---|');
   for (const x of por.values()) {
@@ -402,11 +406,16 @@ export function informar(crudos, salida, plan) {
   writeFileSync(join(salida, 'informe.md'), `${L.join('\n')}\n`);
 
   const campos = ['conDatos', 'relevo', 'relevoTestigo', 'retraso', 'sinRelevo', 'primeros', 'pedidoFinal', 'pedidoAntes', 'parteFinal', 'testigoFinal', 'sueloFinal', 'ocupacionFinal', 'maximoMedio', 'dosGrupos', 'dosGruposTestigo', 'deDentro'];
-  const S = [['serie', 'semilla', ...campos, 'ocupadas', 'relevos'].join(';')];
+  const S = [['serie', 'semilla', ...campos, 'ocupadas', 'relevos', 'piden_mucho_al_final', 'piden_mucho_al_borrar', 'suelo_al_empezar'].join(';')];
   const F = [['serie', 'ciclo', 'franja', 'ocupacion', 'suelo', 'pedido', 'testigo', 'piden_poco', 'piden_algo', 'piden_mucho'].join(';')];
   for (const s of por.values()) {
     if (!s.medidas.length) continue;
-    for (const x of s.medidas) S.push([s.serie, x.semilla, ...campos.map((c) => csv(typeof x[c] === 'boolean' ? Number(x[c]) : x[c])), x.franjas.map((f) => (f.kO < 0 ? '-' : f.kO)).join(' '), x.franjas.map((f) => (f.kE < 0 ? '-' : f.kE)).join(' ')].join(';'));
+    // Las tres últimas columnas (casillas, casillas y unidades por casilla) son las de B6 y B7. Al final: con colonos, de todo el tablero; si no, de la tierra nueva.
+    s.medidas.forEach((x, k) => {
+      const d = s.sims[k];
+      S.push([s.serie, x.semilla, ...campos.map((c) => csv(typeof x[c] === 'boolean' ? Number(x[c]) : x[c])), x.franjas.map((f) => (f.kO < 0 ? '-' : f.kO)).join(' '), x.franjas.map((f) => (f.kE < 0 ? '-' : f.kE)).join(' '),
+        casillasDeMucho(d, d.muestras.length - 1, Boolean(d.colonos)), d.borrarVieja ? casillasDeMucho(d, d.borrarVieja / d.cada) : '', csv(sueloMedio(d, 0))].join(';'));
+    });
     // Media entre semillas, cada 2000 ciclos: para las gráficas.
     const d0 = s.sims[0];
     for (let k = 0; k < d0.muestras.length; k += 2) {
