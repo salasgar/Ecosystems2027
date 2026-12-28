@@ -37,9 +37,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
-**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
+**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más. En el [experimento 30](30-sucesion-ecologica/EXPERIMENTO.md) la roca pelada la ocupan primero los que piden poco suelo y después los que piden mucho (con el criterio fijado, no concluyente en la serie principal); los primeros ayudan por el suelo que dejan, pero solo a los que piden bastante (hallazgos 30.1-30.7, sin revisar por Juan Luis).
 
-- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
+- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#-sucesión-ecológica-en-tierra-nueva) (hecho en el [30](30-sucesion-ecologica/EXPERIMENTO.md); quedan sus continuaciones) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
 **7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, a los 4 años no se distingue del azar gratis o con un coste de 50, y se pierde con 200 (con 100, claro en el ambiente estable y justo en el límite en el que cambia). Mezclar sirve, pero tener pareja al azar estorba casi lo mismo: no se ha visto que el sexo acelere la adaptación, y en el ambiente estable y en el rápido baja los niveles (hallazgos 23.1-23.5, sin revisar por Juan Luis). Sigue sin haber dos sexos, elección de pareja ni alelos.
 
@@ -575,7 +575,7 @@ barrera.
 Dos especies no pueden coexistir en un medio si no hay entre ellas alguna diferencia ecológica:
 una acaba desplazando a la otra. 🔗 El experimento 2 (dos especies) ya toca esto.
 
-#### Sucesión ecológica en tierra nueva
+#### ✅ Sucesión ecológica en tierra nueva
 
 **Característica:** 6.
 
@@ -585,6 +585,16 @@ Una isla volcánica nueva la colonizan primero los líquenes y al final los árb
 «roca» de la que solo se disuelven nutrientes poco a poco, así que empiezan plantas pequeñas, y
 los muertos van haciendo suelo. Una variante pone un «grado de rotura del suelo» que favorece el
 enraizamiento y que las plantas van aumentando.
+
+**Hecho en el [experimento 30](30-sucesion-ecologica/EXPERIMENTO.md)** (hallazgos 30.1-30.7, sin revisar por Juan Luis), con un
+solo gen: cuánto suelo pide cada uno. La variante del suelo que se rompe sigue sin hacer. Continuaciones que han salido de ahí
+(propuestas por Claude, 2026-12-28):
+
+- **¿Cuántos colonos hacen falta?** Con poco suelo hecho, 12 no se instalan y 1440 sí: buscar el número según el suelo que haya.
+- **Quitar valores intermedios** de lo que se pide, y no solo a los primeros: si cada etapa abre la siguiente, el relevo se retrasa.
+- **Golpes de distinto tamaño** (incendios, lava): ¿a partir de cuál no vuelve el suelo? ¿Se mantienen así para siempre los que piden poco?
+- **Raíces:** coger también del suelo de las casillas vecinas. Y crías que hereden parte del suelo del padre, como una semilla con reservas.
+- **Quien se come a otros** (experimento 6) sobre tierra nueva: ¿llega después que los que piden mucho?
 
 #### Red de colonias
 

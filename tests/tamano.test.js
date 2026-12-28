@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { crearMundo, sembrar, colocar, cambiarParametros, campo, energiaTotal, organismoEn } from '../js/motor/mundo.js';
+import { recalcularDerivados } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { DEFINICIONES, validar } from '../js/motor/parametros.js';
 import { estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
@@ -177,4 +178,21 @@ test('tamaño: el mapa, la ficha del organismo y el panel lo enseñan solo si el
     assert.equal(colorConSentido(modo, sin), false);
   }
   assert.ok(clavesVisibles(m.p).has('expCaptacion') && !clavesVisibles(sin).has('expCaptacion') && clavesVisibles(sin).has('tamano'));
+});
+
+test('tamaño: con la luz por zonas, con suelo o con uniones, guardar y cargar continúa igual y los gastos salen lo mismo al nacer que al recalcularlos', () => {
+  for (const extra of [{ zonasLuz: 'si' }, { suelo: 'si', sueloInicial: 5, luzSinSuelo: 1 }, { uniones: 'si', apegoInicialMax: 1, capacidades: 'absolutas', frecuenciaAtaque: 0.01, defensaUnida: 'si' }]) {
+    const a = crearMundo(validar({ ...ficha, ...extra, costeCriaFijo: 5, mantenimiento: 0.2, columnas: 24, filas: 16 }), 9);
+    sembrar(a);
+    avanzar(a, 1500);
+    const cual = Object.keys(extra)[0];
+    assert.ok(a.cont.nacimientos > 50, `${cual}: ${a.cont.nacimientos} nacimientos`);
+    verificarEstado(a, cual);
+    const b = mundoDeEstado(estadoDeMundo(a));
+    avanzar(a, 500); avanzar(b, 500);
+    assert.deepEqual(instantanea(b), instantanea(a), cual);
+    const antes = [a.gastoFijo, a.umbral, a.cap, a.captacion].map((v) => v.slice(0, a.N));
+    recalcularDerivados(a);
+    assert.deepEqual([a.gastoFijo, a.umbral, a.cap, a.captacion].map((v) => v.slice(0, a.N)), antes, cual);
+  }
 });

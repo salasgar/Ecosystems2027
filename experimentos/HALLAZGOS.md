@@ -568,6 +568,23 @@ El orden lo decide un sorteo al nacer en 27.1 y 27.2, y la altura en los demás.
   compartidas, las muertes no se distinguen (6,0 y 6,4; diferencia −0,37 [−0,89; 0,14]). 12 semillas; las muertes en zonas de dos y la comparación con el segundo, miradas después.
 - **27.6 (exploratorio). Si todos capturan poco y siempre lo mismo (0,125), la carrera acaba con la población:** quedan tres organismos o menos en 12 mundos de 12, y 6 se extinguen. Por qué ahí es peor que cuando la captura evoluciona no está medido.
 
+## Experimento 30: sucesión ecológica en tierra nueva
+
+Ficha: [30-sucesion-ecologica/EXPERIMENTO.md](30-sucesion-ecologica/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cada organismo hereda cuánto suelo pide a su casilla. Con suelo aprovecha más la luz, pedir cuesta, y los muertos dejan en la casilla casi todo lo que cogieron. La tierra nueva es roca pelada junto a una franja con suelo. «Piden mucho» son los que piden 0,4 o más,
+que en la roca pierden energía: eso está puesto en las reglas. Todo vale para 96 × 40 casillas, luz uniforme, un solo gen que evoluciona y un solo ritmo de la roca.
+El informe se rehízo después de la tanda por un fallo del programa, sin cambiar criterios ni volver a simular; la ficha dice qué veredictos cambiaron.
+
+- **30.1. En la tierra nueva entran primero los que piden poco y después los que piden mucho, aunque con el criterio fijado la serie principal queda en «no concluyente».** Lo pedido pasa de 0,13 a 1,09, con unas 22 vidas de retraso, en 12 semillas de 12, pero un gen testigo que no hace nada también cambió en 9 de 12, y se admitían 3.
+  Tras una lava que borra parte de un tablero ya asentado, de 0,15 a 0,80, también en 12 de 12, y el criterio da que sí (testigo, 1 de 12). Las dos series no duran lo mismo: con la principal cortada a los 80 000 ciclos de la lava, el criterio también habría dado que sí (testigo, 3 de 12; mirado después), así que la lava no es una
+  prueba más fuerte. *Hipótesis:* el testigo es un mal control porque viaja con los linajes que se relevan. No está separado del azar: a igual duración cambia en tantas semillas como en la serie sin restos, donde no hay relevo.
+- **30.2. Cuánto se pide al final lo decide cuánto dejan los muertos.** Sigue a la cuenta r/(1 − f), sin pasar del tope que pone la luz (1,65) y con un margen del 20 %, en los seis valores probados; con el 95 % aún subía al acabar. Los que piden mucho son mayoría a partir de un punto entre el 70 y el 80 % de lo cogido. Si los muertos no dejan nada, no entra ninguno (12 semillas en cada valor).
+- **30.3. Que los primeros ayuden depende de cuánto pidan los segundos.** Hasta 25-30 columnas, los que piden 0,9, 1,1 y 1,3 llegan 1,22, 1,45 y 1,96 veces antes con los primeros delante. Con 0,7 no es concluyente y con 0,5 da igual (llegan un 16 % más tarde, dentro del margen fijado). Los segundos también entran sin ellos, si tienen al lado una población con suelo (12 semillas en cada caso).
+- **30.4. Lo que ayuda es el suelo que dejan. Sin él, los primeros estorban.** Si ocupan el sitio y no dejan suelo, los que piden 0,7 o 1,1 no llegan a esa distancia en 90 000 ciclos en ninguna semilla; con el suelo llegan en unos 45 000, y solos, en 45 000 y 64 000 (12 semillas en cada caso). Solo se ha probado con esos dos valores, y quitando el suelo de los primeros en las dos tierras. Que estorban sale de comparar con los que van solos, que estaba en la predicción pero no tenía criterio.
+- **30.5. Con poco suelo hecho, ser muchos decide.** Donde los primeros llevan 5000 ciclos, 12 colonos que piden 1,1 se instalan en 1 semilla de 12, y 1440, en 12 de 12. Con 7500 ciclos o más bastan 12. Con los que piden 0,7 bastan 12 ya a los 5000 (10 de 12). En roca pelada no se queda nadie, sean los que sean, pero eso es una cuenta de las reglas.
+- **30.6. Una vez dentro, siguen solos; recién llegados, no.** Si se borra la tierra vieja cuando ya tienen unas 750 casillas, avanzan igual de deprisa que si siguiera. Si se borra en el ciclo 5000, pierden terreno en 11 de 12 (probado solo con los que piden 1,1).
+- **30.7. Las etapas no son grupos separados.** Lo pedido sube poco a poco, sin dos grupos a la vez (0 semillas de 12). De los que piden mucho cuando llega el relevo, el 54 % [51; 56] desciende de los primeros que ocuparon esa misma franja: la mitad del relevo es cambio en el sitio y la otra mitad, gente de fuera.
+
 ## Experimento 31: tamaño, superficie y volumen
 
 Ficha: [31-tamano-superficie-volumen/EXPERIMENTO.md](31-tamano-superficie-volumen/EXPERIMENTO.md). **Sin revisar por Juan Luis.**

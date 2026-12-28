@@ -12,6 +12,7 @@ import { derivarRutas } from './rutas.js';
 import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
 import { ponerAmbiente, cambiosDeAmbiente } from './ambiente.js';
 import { CAMPOS_LUZ, derivarLuz } from './luz.js';
+import { estadoDeSuelo, restaurarSuelo } from './suelo.js';
 
 const TIPOS = {
   Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
@@ -60,6 +61,7 @@ export function estadoDeMundo(mundo) {
     e.luz = {};
     for (const c of CAMPOS_LUZ) e.luz[c] = mundo[c].slice(0, mundo.N);
   }
+  if (mundo.suelo !== null) e.suelo = estadoDeSuelo(mundo); // experimento 30
   return e;
 }
 
@@ -109,6 +111,7 @@ export function mundoDeEstado(e) {
     for (const c of CAMPOS_LUZ) mundo[c].set(e.luz[c]);
     for (let i = 0; i < mundo.N; i++) derivarLuz(mundo, i);
   }
+  if (mundo.suelo !== null && e.suelo) restaurarSuelo(mundo, e.suelo); // experimento 30
   return mundo;
 }
 

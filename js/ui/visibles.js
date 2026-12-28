@@ -32,6 +32,8 @@ export const conParasitos = (p) => conCromosoma(p) && p.parasitos === 'si';
 export const conUniones = (p) => p.uniones === 'si';
 /** La luz se reparte por zonas (experimento 27). */
 export const conLuzPorZonas = (p) => p.zonasLuz === 'si';
+/** Los muertos hacen suelo, y aprovechar la luz depende de él (experimento 30). */
+export const conSuelo = (p) => p.suelo === 'si';
 /** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
 export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
 export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
@@ -185,6 +187,9 @@ const REGLAS = {
   // Experimento 27. Con rutas metabólicas, la luz la reparte el metabolismo.
   zonasLuz: (p) => !conRutas(p),
   suerteAltura: (p) => conLuzPorZonas(p) && p.ordenLuz === 'altura',
+  // Suelo (experimento 30): lo de la tierra nueva, si la hay.
+  restosTierraNueva: (p) => conSuelo(p) && p.tierraNueva > 0,
+  sueloTierraNueva: (p) => conSuelo(p) && p.tierraNueva > 0,
 
   // Rutas metabólicas
   semillaRutas: conRutas,
@@ -235,6 +240,7 @@ const MECANISMOS = {
   parasitos: ['parasitos', conParasitos], // experimento 24
   uniones: ['uniones', conUniones],       // experimento 25
   luz: ['zonasLuz', conLuzPorZonas],      // experimento 27
+  suelo: ['suelo', conSuelo],             // experimento 30
   cuerpo: ['tamano', conTamano],          // experimento 31
 };
 for (const d of DEFINICIONES) {
@@ -287,6 +293,9 @@ const REGLAS_COLORES = {
   testigoCaptura: conLuzPorZonas,
   altura: conLuzPorZonas,
   testigoAltura: conLuzPorZonas,
+  pide: conSuelo,
+  testigoPide: conSuelo,
+  sueloCasilla: conSuelo,
   tamano: conTamano,
   testigoTamano: conTamano,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,

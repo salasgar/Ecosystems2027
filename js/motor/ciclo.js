@@ -14,6 +14,9 @@
 //      Con zonas de luz (experimento 27), lo que recibe es lo que le ha tocado en el reparto de
 //      su zona, hecho también antes de los turnos (luz.js, repartirLuz). En 2 paga además por sus
 //      genes de captura y de altura.
+//      Con suelo (experimento 30), la luz que aprovecha depende de lo que coja de su
+//      casilla (suelo.js, cogerSuelo); lo que cuesta pedir va en el gasto fijo, y los
+//      muertos dejan sus restos al acabar el ciclo.
 //   2. gasto fijo (mantenimiento + capacidad)
 //   3. coste del salto (k·v^α·peso^β, con el peso ya actualizado)
 //      Con un testigo por gen que paga (testigos = cinco, costeTestigos = si),
@@ -54,6 +57,7 @@ import { vivirParasitos, nacerConParasitos, enterrarParasitos, moverParasitos } 
 import { repartirLuz, anotarLuz, nacerConLuz, moverLuz } from './luz.js';
 import { conTamano, nacerConTamano, ponerCuerpo } from './tamano.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { cogerSuelo, dejarRestos, nacerConSuelo, moverSuelo, gastoPorPedir } from './suelo.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
@@ -138,6 +142,7 @@ export function avanzar(mundo, nCiclos) {
   const luzDe = mundo.luz === null ? null : mundo.luzDe;
   const { gastoLuz } = mundo;
   let cGenesLuz = 0;
+  const conSuelo = mundo.suelo !== null; // suelo que hacen los muertos (experimento 30)
   const mant = p.mantenimiento;
   const bCap = p.costeCapacidad;
   const kMov = p.costeMovimiento;
@@ -341,6 +346,7 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      if (conSuelo) gan = cogerSuelo(mundo, i, f * n + cl, gan);
       if (conCuerpo) gan *= captacion[i]; // la luz, según la superficie del cuerpo
       // Nutrientes de la casilla: se suman a la luz, según lo que el organismo absorba.
       let nut = 0;
@@ -862,6 +868,7 @@ export function avanzar(mundo, nCiclos) {
                 if (uniones !== null) nacerConUniones(mundo, i, j, naceUnida, vecinaUnida, est);
                 if (conParasitos) nacerConParasitos(mundo, i, j, est);
                 if (luzDe !== null) nacerConLuz(mundo, i, j, est);
+                if (conSuelo) nacerConSuelo(mundo, i, j, est);
                 if (conCuerpo) nacerConTamano(mundo, i, j, est);
                 ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
 
@@ -896,8 +903,9 @@ export function avanzar(mundo, nCiclos) {
                 }
                 if (cLetra > 0) gastoFijo[j] += cLetra * letras[j];
                 if (conRutas) gastoFijo[j] += mundo.costeRutas[j]; // lo que cuestan sus rutas
-                kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 if (conCuerpo) cRecorte += ponerCuerpo(mundo, j); // capacidad, umbral, reserva y gasto, según su tamaño
+                if (conSuelo) gastoFijo[j] += mundo.suelo.coste[j]; // lo que cuesta pedir
+                kv3[j] = kMov * (alfa === 3 ? hv * hv * hv : Math.pow(hv, alfa));
                 candidato[j] = hCandidato;
                 nacimiento[j] = t;
                 yRef[j] = yRef[i];
@@ -937,6 +945,8 @@ export function avanzar(mundo, nCiclos) {
     }
 
     if (conParasitos && nMuertos > 0) enterrarParasitos(mundo, muertos, nMuertos);
+    if (conSuelo) dejarRestos(mundo, nMuertos);
+
     // --- Compactación: cada hueco se rellena con el último organismo vivo.
     for (let h = 0; h < nMuertos; h++) {
       const hueco = muertos[h];
@@ -973,6 +983,7 @@ export function avanzar(mundo, nCiclos) {
         if (uniones !== null) moverUniones(mundo, hueco, u);
         if (conParasitos) moverParasitos(mundo, hueco, u);
         if (luzDe !== null) moverLuz(mundo, hueco, u);
+        if (conSuelo) moverSuelo(mundo, hueco, u);
         (nivel[hueco] === PLANTA ? rejilla : rejillaAnimal)[celda[hueco]] = hueco;
         N--;
       }
@@ -1028,6 +1039,12 @@ export function avanzar(mundo, nCiclos) {
     cont.gastoCapacidad -= sumas[3];
     cont.danoToxico += sumas[4];
     sumas.fill(0);
+  }
+  if (conSuelo) {
+    // Lo que cuesta pedir ha ido en el gasto fijo y de ahí a `gastoCapacidad`: a su partida.
+    const gasto = gastoPorPedir(mundo);
+    cont.gastoPedir += gasto;
+    cont.gastoCapacidad -= gasto;
   }
   return mundo;
 }
