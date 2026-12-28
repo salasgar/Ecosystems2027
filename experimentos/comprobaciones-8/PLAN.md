@@ -138,6 +138,38 @@ No cabe en las dos tandas de esta jornada. Queda escrita para quien quiera lanza
   cola; «hay que cambiar la frase» si sin ataque pasa en tantas como con él o en más; lo demás, no concluyente. Si la frecuencia real fuera la vista hasta ahora (3 de 11), saldría que sí el
   57 % de las veces: con 18 semillas la prueba es floja, y eso también es una razón para no darle prioridad.
 
+## Cuarta comprobación: la depredación con uno y con cuatro tipos de ataque (8.26)
+
+**Añadida el 2026-12-28, después de ver los resultados de las dos primeras y antes de simular esta.** No depende de ellas: sale de la auditoría de 8.26 a 8.30 (`notas/jornada-2026-12-26/auditoria-hallazgos-8-26-a-30.md`).
+
+- **Texto actual:** «Cada tipo de ataque añade depredación. Las muertes por depredación pasan del 5-6 % con un tipo al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Todos siguen viviendo de la luz».
+- **La duda** no es si sube, que se ve de sobra, sino **cuánto**. Lo publicado promedia los porcentajes de cada muestra, y eso deja corta la cifra cuando hay oleadas. La auditoría estimó un 46 % [33 a 59] y un 36 % [31 a 42] con 1 muestra de
+  cada 20 y solo 5 y 4 simulaciones supervivientes.
+- **Por qué semillas nuevas.** Repetir las publicadas guardando todas las muestras daría la cifra exacta de esas mismas simulaciones, pero ninguna información sobre otras. Con semillas nuevas y los acumulados exactos (`--detalle si`) se contestan las dos cosas.
+- **Series:** la misma orden que las publicadas (tabla de la nota, mutación 0,005, 100 años, ventana de los años 50 a 100), con 150 y 300 letras. Un tipo, semillas 201 a 208. **Cuatro tipos, 201 a 212**, porque una de cada cuatro se extinguía. Son 40, y no se añadirán más según lo que salga.
+- **Medidas** (`ataques.mjs`, comiteado con esto): entre la primera y la última muestra de la ventana, comidos y demás muertes por día; su cociente es la parte de las muertes por depredación. Media entre las simulaciones que no se extinguen.
+
+| Nº | Pregunta, aparte con 150 y con 300 letras | Respuestas |
+|---|---|---|
+| 4A | Puntos que añaden cuatro tipos sobre uno | «Se confirma» si el intervalo de la diferencia queda entero sobre 0; «es al revés», entero bajo 0; si no, no concluyente. **Casi seguro que se confirma**: es una repetición, no una prueba dura |
+| 4B | ¿Se queda corta la cifra publicada con cuatro tipos (31 % y 25 %)? | «Se queda corta» si el intervalo queda entero por encima; «se pasa», entero por debajo. Si la contiene y también la de la auditoría (46 % y 36 %), no concluyente; si solo contiene la publicada, «la publicada cabe» |
+| 4C | Comidos al día, cuatro tipos entre uno | Estimación. Se dirá si caben en el intervalo las 15 y las 7 veces de la auditoría |
+| 4D | Las demás muertes al día, cuatro tipos entre uno | «No cambian» si el intervalo del cociente cabe entre 0,9 y 1,1; «cambian» si queda entero fuera; si no, no concluyente |
+
+No hay veredicto con una longitud si faltan simulaciones suyas o si en alguna condición sobreviven menos de 6. Sin criterio, para describir: la parte que vive de la luz, la energía de presas, y cuántas se extinguen ya asentadas (8.30). *Arranque fallido*: no llegar nunca a 1 000
+organismos en las muestras guardadas (1 de cada 10); es la definición que propuso la auditoría.
+
+**Límites que ya se saben.** Pasar de uno a cuatro tipos trae dos cosas juntas: más ataques posibles y más defensas que mantener. Una sola tabla de código: con las otras, los tipos 2 a 4 no son igual de fáciles de encontrar que el 1.
+
+**Predicciones de Claude** (vistas las cifras publicadas y las de la auditoría; de estas semillas, solo los dos primeros años de cuatro condiciones, para probar el programa): 4A se confirma en las dos. 4B, «se queda corta» en las dos (ocho de cada diez con 150 letras, nueve de cada diez con 300), con un 40 a 50 % y
+un 32 a 40 %. 4C, de 11 a 18 veces y de 6 a 9. 4D, no cambian (siete de cada diez). Extinguidas ya asentadas, de 2 a 5 de las 24 con cuatro tipos.
+
+```
+HASTA=202612301330 bash cola.sh compC-3 120 -- bash experimentos/comprobaciones-8/lanza-ataques.sh 6 112
+```
+
+**Coste:** unos 80 minutos con el Mac libre (con cuatro tipos y 150 letras, 14 años en 100 s con un hilo). No empieza ninguna que no fuera a acabar dentro de los 112 minutos o antes de la hora límite. Va por semillas: si no cabe todo, falta lo último y se repite la misma orden.
+
 ## Tandas y coste
 
 Una sola lista, en `lanza.sh`, por semillas completas: primero toda la primera comprobación, después la segunda con 34 y 150 letras, y al final la de 51 letras, que solo usa 2C (si no se completa, no se usa). Es reanudable: `compC-1` y `compC-2` son la
@@ -165,7 +197,8 @@ letras, 16 años en 106 s (de 550 a 1 550 organismos, de 5 a 14 s por año). Lo 
 nadie había salido de la zona sin tóxicos en 35 años; con 150, una zona con tóxico se pobló hacia el año 10; con 75, al menos una hacia el 12 y otra hacia el 15.
 
 **Margen:** la primera comprobación, que es la que decide, cabe con un 28 % o más. Todo junto no lo tiene: si se alarga, lo que se queda sin las ocho semillas, y sin veredicto, es la
-segunda. Haría falta entonces una `compC-3` con la misma orden. No se encola ahora: contando los topes de lo que tiene delante, no acabaría antes del lunes 28 a las 11:00.
+segunda. Haría falta entonces otra tanda con la misma orden. No se encola ahora: contando los topes de lo que tiene delante, no acabaría antes de la hora límite. (Esa hora era el lunes 28 a las 11:00 y se amplió
+después al miércoles 30-12 a las 13:30. No hizo falta: las dos tandas acabaron el 28 a las 14:30 con las 112 simulaciones hechas. El nombre `compC-3` es ahora el de la [cuarta comprobación](#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826).)
 
 Son 112 simulaciones: 64 de la primera comprobación (de 130 a 155 minutos con 6 hilos), 32 de la segunda (unos 45) y 16 de 51 letras (unos 25). Entre 200 y 225 minutos,
 para unos 215 útiles: lo que puede quedarse sin hacer son las de 51 letras. Son estimaciones, hechas con el Mac cargado.
@@ -176,6 +209,7 @@ para unos 215 útiles: lo que puede quedarse sin hacer son las de 51 letras. Son
 |---|---|---|
 | Ocho semillas y no doce | Claude, 2026-12-26 | Doce, dejando fuera la segunda comprobación. Repartiendo las simulaciones sueltas entre los hilos, ocho cuestan dos tercios que doce |
 | El control, de 60 años | Claude, 2026-12-26 | 100 años, 25 minutos más. Con los tóxicos por igual, la diferencia entre zonas no tiene por qué crecer con el tiempo |
+| La cuarta comprobación, con semillas nuevas y 12 de cuatro tipos | Claude, 2026-12-28 | Repetir las publicadas con todas las muestras (50 minutos): recalcula la cifra, pero no la comprueba |
 | La tercera comprobación, fuera | Claude, según las prioridades del encargo | Encolarla otro día |
 | Exigir lo mismo a las dos tablas | Claude, 2026-12-26 | Juntarlas: más fuerza, pero taparía que dependiera de la tabla |
 

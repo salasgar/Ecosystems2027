@@ -161,3 +161,19 @@ export function fisher(k, n, j, m) {
   for (let x = Math.max(0, t - m); x <= Math.min(n, t); x++) if (p(x) <= visto * (1 + 1e-7)) s += p(x);
   return Math.min(1, s);
 }
+/** Muertes de una simulación entre los años `desde` y `hasta`, con las columnas acumuladas del CSV (--detalle si). */
+export function medirMuertes(filas, desde, hasta) {
+  const v = filas.filter((f) => f.anio > desde && f.anio <= hasta && f.organismos > 0);
+  const d = (c) => (v.length < 2 ? NaN : (v[v.length - 1][c] - v[0][c]) / (v[v.length - 1].dia - v[0].dia));
+  const comidos = d('total_depredacion'), otras = d('total_inanicion') + d('total_azar');
+  return {
+    parte: comidos / (comidos + otras), comidos, otras,
+    deLuz: media(v.map((f) => f.plantas + f.mixtos)), presas: presas(v), organismos: media(v.map((f) => f.organismos)),
+    maximo: Math.max(...filas.map((f) => f.organismos)), ultimo: filas[filas.length - 1].anio,
+  };
+}
+/** Cociente de medias geométricas (u / v) e intervalo del 95 %: Welch sobre los logaritmos. */
+export function cociente(u, v) {
+  const d = diferencia(u.map(Math.log), v.map(Math.log));
+  return { m: Math.exp(d.m), a: Math.exp(d.a), b: Math.exp(d.b), n: d.n };
+}
