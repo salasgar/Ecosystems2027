@@ -305,7 +305,7 @@ descubrimiento. En 27.2 sale lo contrario de lo que esperaba leyendo a Taylor. N
 
 ## Límites
 
-Los seis primeros y el último estaban escritos antes de la tanda.
+Los seis primeros y el último estaban escritos antes de la tanda; el tercero y el cuarto se han corregido después, y al último se le ha añadido la cifra.
 
 - **La recompensa del primero está en las reglas, y es total:** un pelo más alto y va delante. Por eso la carrera estaba casi cantada, y lo informativo es cuánta suerte hace falta para pararla.
 - **La altura se tiene entera al nacer.** No se crece.

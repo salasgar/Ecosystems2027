@@ -1,6 +1,6 @@
 # Traspaso: experimento 27 (competencia por la luz)
 
-**Estado (28-12-2026):** tanda hecha (354 simulaciones) y analizada, con `origin/main` (`18d2b4e`) ya juntado en la rama `experimento-27`. La revisión independiente de las conclusiones dio «se puede fusionar con cambios» (de texto, ya hechos; `notas/jornada-2026-12-26/revisiones/conclusiones-27.md`, en el árbol principal). **Falta la segunda pasada, y después fusionar en `main` y subir.** Sin revisar por Juan Luis.
+**Estado (28-12-2026):** tanda hecha (354 simulaciones) y analizada, con `origin/main` (`18d2b4e`) ya juntado en la rama `experimento-27`. Conclusiones revisadas por otro agente en dos pasadas (`notas/jornada-2026-12-26/revisiones/conclusiones-27.md`, en el árbol principal); los cambios que pidió están hechos, y el último commit revisado es `efa0290`. **Fusionado en `main` y subido el 28-12-2026.** Sin revisar por Juan Luis.
 
 - Ficha, criterios, resultados y hallazgos: `experimentos/27-competencia-por-la-luz/EXPERIMENTO.md`. Los criterios se fijaron en `68282e3`, antes de la tanda, y no se han tocado. Lo mirado después está aparte y marcado.
 - Motor: `js/motor/luz.js`, con enganches en `ciclo.js`, `mundo.js`, `parametros.js` y `serializar.js`. Apagado por defecto (`zonasLuz = no`) y sin gastar azar.
