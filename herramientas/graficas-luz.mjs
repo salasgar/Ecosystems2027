@@ -79,11 +79,11 @@ function puntos(nombre, titulo, { filas, x: [x0, x1, marcas], rotuloX, izquierda
   const fijas = [0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.7, 0.9].map((q) => [X(q), Y(media(de(`fija${q}`, 'aprovechada')))]);
   c += `<path class="linea a" d="${fijas.map((q, k) => `${k ? 'L' : 'M'}${r1(q[0])},${r1(q[1])}`).join('')}"/>`;
   for (const [x, y] of fijas) c += `<circle class="fa" cx="${r1(x)}" cy="${r1(y)}" r="4"/>`;
-  c += texto(X(0.15) + 12, Y(0.9) - 8, 'lo mejor para todos: 0,15') + texto(X(0.42), Y(0.62), 'todos con la misma captura');
+  c += texto(X(0.15) + 12, Y(0.9) - 8, 'la que más luz aprovecha: 0,15') + texto(X(0.42), Y(0.62), 'todos con la misma captura');
   const e = semillas.filter((r) => r.serie === 'sorteo');
   for (const r of e) c += `<circle class="punto fb" cx="${r1(X(r.captura))}" cy="${r1(Y(r.aprovechada))}" r="4"/>`;
   c += texto(X(media(de('sorteo', 'captura'))), Y(0.17), 'adonde lleva la evolución: 0,69', 'middle');
-  guardar('tragedia', alto, 'Luz aprovechada según la captura. Lo mejor para todos es capturar 0,15, y se aprovecha el 90 %; la evolución lleva a 0,69, y se aprovecha el 32 %', c);
+  guardar('tragedia', alto, 'Luz aprovechada según la captura. La captura que más aprovecha es 0,15, con el 90 %; la evolución lleva a 0,69, y se aprovecha el 32 %', c);
 }
 
 // 2. La captura según a quién le cae la sombra.

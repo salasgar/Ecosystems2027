@@ -118,7 +118,7 @@ export const DEFINICIONES = [
     ayuda: 'Unidades de energía por ciclo y organismo. Lo que se captura de más no le sirve a quien lo captura.' },
   { clave: 'excesoLuz', grupo: 'luz', nombre: 'Qué pasa con la luz capturada de más', defecto: 'pierde', cambio: 'nada',
     opciones: [['pierde', 'Se pierde: es sombra para los de detrás'], ['vuelve', 'Vuelve a la zona, para los siguientes (control)']],
-    ayuda: 'Para saber si se captura de más por hacer sombra: si la captura es la misma cuando el exceso vuelve, quitarles la luz a los demás no tenía nada que ver.' },
+    ayuda: 'Control: con «Vuelve», lo que se captura de más no hace sombra a los de detrás. Comparar las dos opciones no basta para saber por qué se captura más o menos, porque también cambia lo que cada uno gana para sí; está explicado en la ficha del experimento 27.' },
   { clave: 'costeAltura', grupo: 'luz', nombre: 'Coste de la altura por ciclo', defecto: 0.1, min: 0, max: 1000, cambio: 'derivados',
     ayuda: 'Energía por ciclo y por unidad de altura.' },
   { clave: 'costeCaptura', grupo: 'luz', nombre: 'Coste de la captura por ciclo', defecto: 0, min: 0, max: 1000, cambio: 'derivados',

@@ -2,7 +2,7 @@
 //
 //   node herramientas/luz-posterior.mjs CARPETA_CRUDOS CARPETA_RESULTADOS
 //
-// Escribe posterior.txt e interes-propio.csv en la carpeta de resultados, de donde lee semillas.csv y anios.csv.
+// Escribe posterior.txt, interes-propio.csv y tamano-de-zona.csv en la carpeta de resultados, de donde lee semillas.csv y anios.csv.
 //
 // 1. ¿Explica el interés propio que se capture menos cuando el exceso se pierde? En el mundo final de cada semilla (SERIE-SEMILLA.eco) se cambia un poco la captura de cada organismo, de uno en uno y sin tocar a los
 // demás ni el orden, y se repite el reparto de su zona. Se apunta, por unidad de captura y en unidades de luz por ciclo:
@@ -13,6 +13,8 @@
 // 2. Captura y parentesco según lo lejos que nacen las crías.
 // 3. Selección de la captura dentro de la zona y entre zonas en todas las series que se comparan.
 // 4. Población año a año con altura y captura fija.
+// 5. Crías y muertes del primero, el segundo y el último según cuántos hay en la zona, en `altura` (pedido por la revisión de las
+//    conclusiones: el informe solo daba las muertes de las zonas de tres o más).
 // No simula nada.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -107,8 +109,38 @@ for (const s of [...SERIES, 'altura', 'altura-r16', 'altura-vuelve']) {
 di('');
 di('## 4. Organismos vivos con altura y captura fija 0,125, media de cada año (cada semilla; 0, extinguida)');
 for (const y of [1, 2, 4, 8, 12]) di(`- año ${y}: ${Array.from({ length: 12 }, (_, k) => cifras(anios.find((r) => r.serie === 'altura-fija' && r.semilla === k + 1 && r.anio === y)?.poblacion ?? 0)).join(' · ')}`);
+di('');
+di('## 5. Con altura que cuesta (serie altura), según cuántos hay en la zona: crías y muertes por organismo y año');
+const tamanos = [];
+for (const a of readdirSync(crudos).filter((x) => /^altura-\d+\.json$/.test(x))) {
+  const j = JSON.parse(readFileSync(join(crudos, a), 'utf8'));
+  const A = j.parametros.ciclosPorDia * j.parametros.diasPorAnio;
+  const q = j.medida.puestos; // [cuántos en la zona, puesto, presencia, nacimientos, muertes, …]
+  const zonas = (cual) => q.filter((x) => x[1] === 1 && cual(x[0])).reduce((s, x) => s + x[2], 0);
+  const gente = (cual) => q.filter((x) => cual(x[0])).reduce((s, x) => s + x[2], 0);
+  for (const [enZona, cual] of [['1', (k) => k === 1], ['2', (k) => k === 2], ['3 o más', (k) => k > 2]]) {
+    const tasas = (puesto) => { const v = q.filter((x) => cual(x[0]) && x[1] === (puesto ?? x[0])); const d = v.reduce((s, x) => s + x[2], 0); return [3, 4].map((c) => (v.reduce((s, x) => s + x[c], 0) / d) * A); };
+    const [p, s, u] = [tasas(1), enZona === '1' ? [NaN, NaN] : tasas(2), tasas(null)];
+    tamanos.push({ serie: 'altura', semilla: j.semilla, enZona, zonasOcupadas: zonas(cual) / zonas(() => true), zonasCompartidas: enZona === '1' ? NaN : zonas(cual) / zonas((k) => k > 1), organismos: gente(cual) / gente(() => true),
+      criaPrimero: p[0], criaSegundo: s[0], criaUltimo: u[0], muerePrimero: p[1], muereSegundo: s[1], muereUltimo: u[1] });
+  }
+}
+tamanos.sort((x, z) => x.semilla - z.semilla);
+for (const k of ['1', '2', '3 o más']) {
+  const v = tamanos.filter((f) => f.enZona === k);
+  const d = (f) => ver(v.map(f));
+  const parte = `${v.length} semillas; parte de las zonas ocupadas ${d((f) => f.zonasOcupadas)}${k === '1' ? '' : `, de las compartidas ${d((f) => f.zonasCompartidas)}`}, y de los organismos ${d((f) => f.organismos)}`;
+  di(`- zonas de ${k} (${parte}):`);
+  if (k === '1') { di(`  crías ${d((f) => f.criaPrimero)} · muertes ${d((f) => f.muerePrimero)}`); continue; }
+  di(`  crías del primero ${d((f) => f.criaPrimero)}, del segundo ${d((f) => f.criaSegundo)}${k === '2' ? '' : ` y del último ${d((f) => f.criaUltimo)}`} · muertes ${d((f) => f.muerePrimero)}, ${d((f) => f.muereSegundo)}${k === '2' ? '' : ` y ${d((f) => f.muereUltimo)}`}`);
+  di(`  muertes del primero menos las del segundo ${d((f) => f.muerePrimero - f.muereSegundo)} · crías por cada muerte: primero ${d((f) => f.criaPrimero / f.muerePrimero)}, segundo ${d((f) => f.criaSegundo / f.muereSegundo)}${k === '2' ? '' : `, último ${d((f) => f.criaUltimo / f.muereUltimo)}`}`);
+}
 const informe = `${lineas.join('\n')}\n`;
 process.stdout.write(informe);
 writeFileSync(join(resultados, 'posterior.txt'), informe);
-const campos = Object.keys(filas[0]);
-writeFileSync(join(resultados, 'interes-propio.csv'), `${[campos.join(';'), ...filas.map((f) => campos.map((k) => (typeof f[k] === 'number' ? numeroCsv(f[k]) : f[k])).join(';'))].join('\n')}\n`);
+const guardar = (nombre, tabla) => {
+  const campos = Object.keys(tabla[0]);
+  writeFileSync(join(resultados, nombre), `${[campos.join(';'), ...tabla.map((f) => campos.map((k) => (typeof f[k] === 'number' ? numeroCsv(f[k]) : f[k])).join(';'))].join('\n')}\n`);
+};
+guardar('interes-propio.csv', filas);
+guardar('tamano-de-zona.csv', tamanos);
