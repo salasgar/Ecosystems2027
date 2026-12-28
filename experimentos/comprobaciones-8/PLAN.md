@@ -159,6 +159,10 @@ No cabe en las dos tandas de esta jornada. Queda escrita para quien quiera lanza
 No hay veredicto con una longitud si faltan simulaciones suyas o si en alguna condición sobreviven menos de 6. Sin criterio, para describir: la parte que vive de la luz, la energía de presas, y cuántas se extinguen ya asentadas (8.30). *Arranque fallido*: no llegar nunca a 1 000
 organismos en las muestras guardadas (1 de cada 10); es la definición que propuso la auditoría.
 
+**Añadido el 2026-12-28 por la revisión independiente** (`notas/jornada-2026-12-26/revisiones/conclusiones-compC.md`), **antes de que empezara la tanda; no cambia las simulaciones, los criterios ni las predicciones.** 4B compara con lo publicado, y ahí se mezclan dos cosas: otras semillas y otra forma de medir. Por eso se
+da también, sin veredicto, la medida antigua (la media de los porcentajes de cada muestra, que ya viene en el informe de cada simulación) sobre las mismas simulaciones. La resta entre las dos medidas dice cuánto rebaja la antigua; la antigua frente al 31 % y al 25 %, cuánto se debe a las semillas.
+Y junto a las cifras se dirá que son de las simulaciones que sobreviven: las que se extinguen ya asentadas pueden ser las de más depredación (suposición, por el caso del 8.30).
+
 **Límites que ya se saben.** Pasar de uno a cuatro tipos trae dos cosas juntas: más ataques posibles y más defensas que mantener. Una sola tabla de código: con las otras, los tipos 2 a 4 no son igual de fáciles de encontrar que el 1.
 
 **Predicciones de Claude** (vistas las cifras publicadas y las de la auditoría; de estas semillas, solo los dos primeros años de cuatro condiciones, para probar el programa): 4A se confirma en las dos. 4B, «se queda corta» en las dos (ocho de cada diez con 150 letras, nueve de cada diez con 300), con un 40 a 50 % y

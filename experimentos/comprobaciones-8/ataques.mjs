@@ -6,7 +6,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { intervalo, diferencia, cociente, clopper, leer, medirMuertes, fracasa } from './medidas.mjs';
+import { intervalo, diferencia, cociente, clopper, leer, medirMuertes, parteDelInforme, fracasa } from './medidas.mjs';
 
 const op = (n) => process.argv.indexOf(n);
 const R = op('--carpeta') > 0 ? pathToFileURL(process.argv[op('--carpeta') + 1]) : new URL('./resultados/ataques/', import.meta.url);
@@ -27,20 +27,22 @@ const deN = (k, n) => `${k} de ${n} (IC ${clopper(k, n).map((x) => c(100 * x, 0)
 
 const vivas = {}, faltan = [];
 for (const l of LETRAS) for (const t of [1, 4]) {
-  console.log(`\n${l} letras, ${t} ${t === 1 ? 'tipo' : 'tipos'} de ataque, años ${DESDE} a ${HASTA}\nsemilla | muertes por depredación | comidos al día | otras muertes al día | viven de la luz | energía de presas | organismos`);
+  console.log(`\n${l} letras, ${t} ${t === 1 ? 'tipo' : 'tipos'} de ataque, años ${DESDE} a ${HASTA}\nsemilla | muertes por depredación | ídem, con la medida antigua | comidos al día | otras muertes al día | viven de la luz | energía de presas | organismos`);
   const sims = [];
   for (const s of SEMILLAS[t]) {
     const base = new URL(`L${l}-t${t}-s${s}`, R).href;
     if (!existsSync(new URL(`${base}.txt`))) { faltan.push(`L${l}-t${t}-s${s}`); continue; }
     const m = medirMuertes(leer(new URL(`${base}.csv`)), DESDE, HASTA);
-    m.fracasa = fracasa(readFileSync(new URL(`${base}.txt`), 'utf8'));
+    const informe = readFileSync(new URL(`${base}.txt`), 'utf8');
+    m.fracasa = fracasa(informe);
+    m.antigua = parteDelInforme(informe);   // media de los porcentajes de cada muestra, como lo publicado
     sims.push(m);
     console.log(m.fracasa ? `${s} | ${m.maximo < ARRANCA ? 'arranque fallido' : 'EXTINGUIDA ya asentada'}: última muestra, año ${c(m.ultimo)}; llegó a ${m.maximo} organismos`
-      : [s, `${c(100 * m.parte)} %`, c(m.comidos), c(m.otras), `${c(100 * m.deLuz)} %`, `${c(100 * m.presas)} %`, c(m.organismos, 0)].join(' | '));
+      : [s, `${c(100 * m.parte)} %`, `${c(100 * m.antigua)} %`, c(m.comidos), c(m.otras), `${c(100 * m.deLuz)} %`, `${c(100 * m.presas)} %`, c(m.organismos, 0)].join(' | '));
   }
   const v = vivas[`${l}-${t}`] = sims.filter((m) => !m.fracasa);
   const col = (k) => intervalo(v.map((m) => m[k]));
-  console.log(`medias de ${v.length} [IC 95 %]: depredación ${ic(col('parte'), 1, 100)} % · comidos ${ic(col('comidos'))} · otras ${ic(col('otras'))} · de la luz ${ic(col('deLuz'), 1, 100)} % · energía de presas ${ic(col('presas'), 2, 100)} %`);
+  console.log(`medias de ${v.length} [IC 95 %]: depredación ${ic(col('parte'), 1, 100)} % · con la medida antigua ${ic(col('antigua'), 1, 100)} % · comidos ${ic(col('comidos'))} · otras ${ic(col('otras'))} · de la luz ${ic(col('deLuz'), 1, 100)} % · energía de presas ${ic(col('presas'), 2, 100)} %`);
   const asentadas = sims.filter((m) => m.maximo >= ARRANCA);
   console.log(`extinguidas ya asentadas: ${asentadas.length ? deN(asentadas.filter((m) => m.fracasa).length, asentadas.length) : '—'} · arranques fallidos: ${sims.length - asentadas.length} de ${sims.length}`);
 }
@@ -55,6 +57,9 @@ for (const l of LETRAS) {
   const p = intervalo(col(b, 'parte')), P = PUBLICADO[l], dentro = (x, i) => x >= i.a && x <= i.b;
   di('4B. Parte de las muertes con cuatro tipos', `${ic(p, 1, 100)} %; publicado, ${c(100 * P, 0)} %; estimado por la auditoría, ${c(100 * ESTIMADO[l], 0)} %`,
     p.a > P ? `la cifra publicada SE QUEDA CORTA${dentro(ESTIMADO[l], p) ? '; la de la auditoría cabe en el intervalo' : '; la de la auditoría tampoco cabe en el intervalo'}` : p.b < P ? 'la cifra publicada SE PASA' : dentro(ESTIMADO[l], p) ? 'NO CONCLUYENTE: caben las dos' : 'la publicada CABE y la de la auditoría no');
+  // Descriptivo, añadido por la revisión antes de simular: sin veredicto. Las dos medidas son de la misma simulación, así que se restan una a una.
+  const vieja = intervalo(col(b, 'antigua')), rebaja = intervalo(b.map((m) => m.parte - m.antigua));
+  console.log(`   De dónde sale la distancia con lo publicado, ${l} letras (sin veredicto): con la medida antigua, estas simulaciones dan ${ic(vieja, 1, 100)} % (publicado, ${c(100 * P, 0)} %); dividiendo totales sale ${ic(rebaja, 1, 100)} puntos más`);
   const v = cociente(col(b, 'comidos'), col(a, 'comidos')), o = cociente(col(b, 'otras'), col(a, 'otras'));
   di('4C. Comidos al día, veces', ic(v), `la estimación de la auditoría (por ${VECES[l]}) ${dentro(VECES[l], v) ? 'cabe' : 'NO cabe'} en el intervalo`);
   di('4D. Las demás muertes al día, veces', ic(o, 2), o.a > 0.9 && o.b < 1.1 ? 'NO CAMBIAN' : o.a > 1.1 || o.b < 0.9 ? 'CAMBIAN' : 'NO CONCLUYENTE');

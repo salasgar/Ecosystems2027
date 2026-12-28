@@ -177,3 +177,9 @@ export function cociente(u, v) {
   const d = diferencia(u.map(Math.log), v.map(Math.log));
   return { m: Math.exp(d.m), a: Math.exp(d.a), b: Math.exp(d.b), n: d.n };
 }
+/** La medida antigua de la depredación: media de los porcentajes de cada muestra, tal como la da el informe de una simulación. De 0 a 1. */
+export function parteDelInforme(informe) {
+  const m = informe.match(/muertes por depredación ([\d.]+) ± /);
+  if (!m) throw new Error('El informe no dice la parte de muertes por depredación');
+  return Number(m[1]) / 100;
+}

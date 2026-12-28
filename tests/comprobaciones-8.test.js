@@ -1,7 +1,7 @@
 // Las cuentas de experimentos/comprobaciones-8, con datos inventados de respuesta conocida.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { intervalo, diferencia, clopper, t975, deTexto, medirSustancias, medirCapacidades, fracasa, paraMedias, fisher, medirMuertes, cociente } from '../experimentos/comprobaciones-8/medidas.mjs';
+import { intervalo, diferencia, clopper, t975, deTexto, medirSustancias, medirCapacidades, fracasa, paraMedias, fisher, medirMuertes, cociente, parteDelInforme } from '../experimentos/comprobaciones-8/medidas.mjs';
 
 const cerca = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} no es ${b}`);
 
@@ -79,5 +79,6 @@ test('comprobaciones 8: las muertes por día salen de restar acumulados dentro d
   const f = (anio, dia, dep, ina, azar) => ({ anio, dia, organismos: 1000, total_depredacion: dep, total_inanicion: ina, total_azar: azar, plantas: 0.5, mixtos: 0.4, total_ingreso: dia, total_ingreso_presas: 0 });
   const m = medirMuertes([f(10, 0, 5000, 0, 0), f(51, 100, 6000, 100, 100), f(80, 150, 6300, 150, 150), f(100, 200, 6600, 200, 300)], 50, 100);
   cerca(m.comidos, 6); cerca(m.otras, 3); cerca(m.parte, 2 / 3); cerca(m.deLuz, 0.9); assert.equal(m.ultimo, 100);
+  cerca(parteDelInforme('x · muertes por depredación 30.9 ± 3.2 % · brotes 43.1'), 0.309); assert.throws(() => parteDelInforme('nada'));
   const c = cociente([2, 8], [1, 1, 4, 4]); cerca(c.m, 2); assert.ok(c.a < 2 && c.b > 2); cerca(c.a * c.b, 4);
 });
