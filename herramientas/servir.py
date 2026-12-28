@@ -26,9 +26,13 @@ class SinCache(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+class Servidor(ThreadingHTTPServer):
+    request_queue_size = 128  # con la cola de 5 por defecto se cortaban conexiones: la página pide más de 30 módulos a la vez
+
+
 def main():
     puerto = int(sys.argv[1]) if len(sys.argv) > 1 else 8027
-    servidor = ThreadingHTTPServer(('127.0.0.1', puerto), partial(SinCache, directory=str(RAIZ)))
+    servidor = Servidor(('127.0.0.1', puerto), partial(SinCache, directory=str(RAIZ)))
     print(f'Sirviendo {RAIZ} en http://127.0.0.1:{puerto}/ (Ctrl+C para parar)', flush=True)
     try:
         servidor.serve_forever()

@@ -33,7 +33,12 @@
           <span class="leyenda-extremo" id="leyenda-min"></span>
           <canvas id="leyenda-barra" width="256" height="10"></canvas>
           <span class="leyenda-extremo" id="leyenda-max"></span>
-          <canvas id="leyenda-triangulo" width="150" height="150" hidden aria-label="Triángulo de color: rojo es ataque, verde fotosíntesis y azul defensa"></canvas>
+          <canvas id="leyenda-triangulo" width="180" height="150" hidden aria-label="Triángulo de color"></canvas>
+          <span class="leyenda-colores" id="leyenda-colores" hidden title="Qué capacidad representa cada color. Si eliges una que ya está en otro color, se intercambian.">
+            <label><i class="rojo"></i>Rojo <select data-canal="rojo"></select></label>
+            <label><i class="verde"></i>Verde <select data-canal="verde"></select></label>
+            <label><i class="azul"></i>Azul <select data-canal="azul"></select></label>
+          </span>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
           <span class="leyenda-categorias" id="leyenda-sustancias" hidden></span>
           <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
@@ -60,21 +65,34 @@
               <option value="umbral">Umbral de reproducción</option>
               <option value="reserva">Reserva al nacer</option>
               <option value="testigoVel">Testigo de la velocidad</option>
-              <option value="testigoCap" data-testigos="cinco">Testigo de la capacidad</option>
-              <option value="testigoUmbral" data-testigos="cinco">Testigo del umbral</option>
-              <option value="testigoReserva" data-testigos="cinco">Testigo de la reserva al nacer</option>
+              <option value="testigoCap">Testigo de la capacidad</option>
+              <option value="testigoUmbral">Testigo del umbral</option>
+              <option value="testigoReserva">Testigo de la reserva al nacer</option>
               <option value="fidelidad">Fidelidad al rumbo</option>
-              <option value="testigoFidelidad" data-testigos="cinco">Testigo de la fidelidad</option>
-              <option value="distCria" data-distancia="si">Distancia de nacimiento</option>
-              <option value="testigoDistCria" data-distancia="si">Testigo de la distancia de nacimiento</option>
+              <option value="testigoFidelidad">Testigo de la fidelidad</option>
+              <option value="distCria">Distancia de nacimiento</option>
+              <option value="testigoDistCria">Testigo de la distancia de nacimiento</option>
               <option value="edad">Edad</option>
               <option value="especie">Especie</option>
               <option value="cadena">Cadena trófica (nivel y modalidad)</option>
-              <option value="rgb">Ataque, fotosíntesis y defensa (RGB)</option>
-              <option value="resistencias" data-toxicos="si">Resistencia a los tóxicos</option>
-              <option value="letras" data-longitud="si">Letras del cromosoma</option>
-              <option value="tipoAtaque" data-tipos-ataque="si">Ataque de más nivel (tipo)</option>
-              <option value="tipoDefensa" data-tipos-ataque="si">Defensa de más nivel (tipo)</option>
+              <option value="rgb">Tres capacidades (RGB)</option>
+              <option value="resistencias">Resistencia a los tóxicos</option>
+              <option value="rutas">Combinación de rutas</option>
+              <option value="numeroRutas">Número de rutas</option>
+              <option value="letras">Letras del cromosoma</option>
+              <option value="parasitos">Parásitos</option>
+              <option value="colonia">Tamaño de la colonia</option>
+              <option value="apego">Apego a la madre</option>
+              <option value="testigoApego">Testigo del apego</option>
+              <option value="captura">Captura de luz</option>
+              <option value="testigoCaptura">Testigo de la captura</option>
+              <option value="altura">Altura</option>
+              <option value="testigoAltura">Testigo de la altura</option>
+              <option value="pide">Suelo que pide</option>
+              <option value="testigoPide">Testigo de lo que pide</option>
+              <option value="sueloCasilla">Suelo de la casilla</option>
+              <option value="tipoAtaque">Ataque de más nivel (tipo)</option>
+              <option value="tipoDefensa">Defensa de más nivel (tipo)</option>
               <option value="ataque">Ataque</option>
               <option value="fotosintesis">Fotosíntesis</option>
               <option value="defensa">Defensa</option>
@@ -116,7 +134,7 @@
         </div>
 
         <div class="hoja" data-hoja="genes" hidden>
-          <p class="nota">Cada columna es el reparto de la población en ese momento. Debajo de cada gen va su testigo, que muta igual que él pero no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con un solo testigo (por defecto) solo está el de la velocidad, y es gratis. Con uno por gen, cada testigo paga lo mismo que su gen (salvo que se pongan gratis): lo que el gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. El umbral no cuesta nada, así que su testigo solo deriva.</p>
+          <p class="nota">Cada columna es el reparto de la población en ese momento. <span data-explica="g-gen-testigoVel g-gen-testigoCap g-gen-testigoUmbral g-gen-testigoReserva">Debajo de cada gen va su testigo, que muta igual que él pero no hace nada: si un gen se mueve igual que su testigo, es deriva y no selección. Con un solo testigo (por defecto) solo está el de la velocidad, y es gratis. Con uno por gen, cada testigo paga lo mismo que su gen (salvo que se pongan gratis): lo que el gen se separe de su testigo se debe a lo que el gen hace, no a lo que cuesta. El umbral no cuesta nada, así que su testigo solo deriva.</span></p>
           <canvas class="grafica" id="g-gen-vel"></canvas>
           <canvas class="grafica" id="g-gen-testigoVel"></canvas>
           <canvas class="grafica" id="g-gen-cap"></canvas>
@@ -127,6 +145,23 @@
           <canvas class="grafica" id="g-gen-testigoReserva"></canvas>
           <canvas class="grafica" id="g-gen-distCria"></canvas>
           <canvas class="grafica" id="g-gen-testigoDistCria"></canvas>
+          <p class="nota" data-explica="g-gen-fotosintesis">Las capacidades van de 0 a 100. Dos franjas separadas en la misma gráfica suelen ser dos clases de organismos, y eso no se ve en las medias de la pestaña «Capacidades». Las que se leen del cromosoma solo pueden tener 15 valores, uno por nivel (de 0 a 14).</p>
+          <canvas class="grafica" id="g-gen-fotosintesis"></canvas>
+          <canvas class="grafica" id="g-gen-ataque"></canvas>
+          <canvas class="grafica" id="g-gen-defensa"></canvas>
+          <canvas class="grafica" id="g-gen-ataque2"></canvas>
+          <canvas class="grafica" id="g-gen-defensa2"></canvas>
+          <canvas class="grafica" id="g-gen-ataque3"></canvas>
+          <canvas class="grafica" id="g-gen-defensa3"></canvas>
+          <canvas class="grafica" id="g-gen-ataque4"></canvas>
+          <canvas class="grafica" id="g-gen-defensa4"></canvas>
+          <canvas class="grafica" id="g-gen-reproduccion"></canvas>
+          <canvas class="grafica" id="g-gen-longevidad"></canvas>
+          <canvas class="grafica" id="g-gen-toxico1"></canvas>
+          <canvas class="grafica" id="g-gen-toxico2"></canvas>
+          <canvas class="grafica" id="g-gen-nutriente1"></canvas>
+          <canvas class="grafica" id="g-gen-nutriente2"></canvas>
+          <canvas class="grafica" id="g-gen-neutra"></canvas>
         </div>
 
         <div class="hoja" data-hoja="latitud" hidden>
@@ -141,10 +176,27 @@
           <canvas class="grafica" id="g-lat-densidad"></canvas>
           <canvas class="grafica" id="g-lat-vel"></canvas>
           <canvas class="grafica" id="g-lat-cap"></canvas>
+          <p class="nota" data-explica="g-lat-fotosintesis">Cada capacidad va de 0 a 100, y se ve la media de los organismos de esa latitud. Cada mapa tiene su propia escala de color, de 0 a lo más alto que ha llegado: antes de comparar dos, mira la barra de la derecha.</p>
+          <canvas class="grafica" id="g-lat-fotosintesis"></canvas>
+          <canvas class="grafica" id="g-lat-ataque"></canvas>
+          <canvas class="grafica" id="g-lat-defensa"></canvas>
+          <canvas class="grafica" id="g-lat-ataque2"></canvas>
+          <canvas class="grafica" id="g-lat-defensa2"></canvas>
+          <canvas class="grafica" id="g-lat-ataque3"></canvas>
+          <canvas class="grafica" id="g-lat-defensa3"></canvas>
+          <canvas class="grafica" id="g-lat-ataque4"></canvas>
+          <canvas class="grafica" id="g-lat-defensa4"></canvas>
+          <canvas class="grafica" id="g-lat-reproduccion"></canvas>
+          <canvas class="grafica" id="g-lat-longevidad"></canvas>
+          <canvas class="grafica" id="g-lat-toxico1"></canvas>
+          <canvas class="grafica" id="g-lat-toxico2"></canvas>
+          <canvas class="grafica" id="g-lat-nutriente1"></canvas>
+          <canvas class="grafica" id="g-lat-nutriente2"></canvas>
+          <canvas class="grafica" id="g-lat-neutra"></canvas>
         </div>
 
         <div class="hoja" data-hoja="migracion" hidden>
-          <p class="nota">Con el salto a ciegas nadie puede seguir al sol a propósito. Lo que se mide es cuánto se ha desplazado cada linaje desde el último solsticio, y cuánto de eso se debe a saltos y no a dónde nacen las crías.</p>
+          <p class="nota" data-explica="g-mig-linaje">Con el salto a ciegas nadie puede seguir al sol a propósito. Lo que se mide es cuánto se ha desplazado cada linaje desde el último solsticio, y cuánto de eso se debe a saltos y no a dónde nacen las crías.</p>
           <canvas class="grafica" id="g-mig-latitud"></canvas>
           <canvas class="grafica" id="g-mig-linaje"></canvas>
           <canvas class="grafica" id="g-mig-velocidad"></canvas>
@@ -172,9 +224,9 @@
         </div>
 
         <div class="hoja" data-hoja="capacidades" hidden>
-          <p class="nota" id="cap-apagado" hidden>El reparto entre ataque, fotosíntesis y defensa está apagado. Para encenderlo, pon «Reparto en ataque, fotosíntesis y defensa» en «Sí» (o carga el experimento 6) y reinicia.</p>
           <canvas class="grafica" id="g-cap-medias"></canvas>
-          <canvas class="grafica" id="g-cap-letras" hidden></canvas>
+          <canvas class="grafica" id="g-cap-letras"></canvas>
+          <canvas class="grafica" id="g-cap-genoma"></canvas>
           <canvas class="grafica" id="g-cap-muertes"></canvas>
           <canvas class="grafica cuadrada" id="g-cap-triangulo"></canvas>
           <canvas class="grafica" id="g-cap-parentesco"></canvas>
@@ -204,21 +256,41 @@
           <optgroup label="Orden a partir del caos">
             <option value="08-cromosoma-circular">8 · Cromosoma circular</option>
             <option value="17-rutas-metabolicas">17 · Rutas metabólicas al azar</option>
+            <option value="32-nutrientes-y-toxicos">32 · Rutas metabólicas con nutrientes y tóxicos</option>
           </optgroup>
           <optgroup label="Complejidad">
             <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
+            <option value="30-sucesion-ecologica">30 · Sucesión ecológica en tierra nueva</option>
           </optgroup>
           <optgroup label="Ritmo de la evolución">
             <option value="19-longitud-del-cromosoma">19 · La longitud del cromosoma</option>
+            <option value="21-fosiles-de-transicion">21 · La escasez de fósiles de transición</option>
+          </optgroup>
+          <optgroup label="Reproducción sexual">
+            <option value="23-sexo-en-el-cromosoma">23 · Sexo en el cromosoma</option>
+          </optgroup>
+          <optgroup label="Ciclo vital">
+            <option value="22-crias-baratas-o-caras">22 · Crías baratas o caras según la latitud</option>
           </optgroup>
           <optgroup label="Biodiversidad">
             <option value="06-ataque-fotosintesis-defensa">6 · Ataque, fotosíntesis y defensa</option>
             <!-- Una parte de un experimento con entrada propia: su subcarpeta, con sus parámetros y su descripción. -->
             <option value="08-cromosoma-circular/capacidades" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma">8 · Segunda parte: capacidades que compiten por el cromosoma</option>
             <option value="08-cromosoma-circular/sustancias" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes">8 · Tercera parte: tóxicos en medio tablero</option>
+            <option value="24-parasitos">24 · Parásitos con un hospedador modelo</option>
+          </optgroup>
+          <optgroup label="El medio físico">
+            <option value="27-competencia-por-la-luz">27 · Competencia por la luz</option>
+          </optgroup>
+          <optgroup label="El camino hacia la pluricelularidad">
+            <option value="25-colonias">25 · Quedarse pegado a la madre</option>
+          </optgroup>
+          <optgroup label="Callejones evolutivos sin salida">
+            <option value="18-callejones">18 · Callejones en el cromosoma</option>
           </optgroup>
         </select>
       </label>
+      <p class="nota">Aparte, sin este motor: <a href="automatas.html">20 · El Juego de la Vida con depredadores</a>.</p>
       <button id="b-restaurar" type="button" class="restaurar" hidden title="Vuelve a poner los parámetros y la semilla de la ficha, y reinicia.">Restaurar el experimento</button>
       <div class="fila-semilla">
         <label>Semilla <input type="number" id="i-semilla" value="1" min="0" step="1"></label>

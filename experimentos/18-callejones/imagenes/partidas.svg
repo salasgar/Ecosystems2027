@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 150" width="720" height="150" role="img" aria-label="Cromosomas de partida: en el pegado, la reproducción ocupa el sitio de las siete letras que le faltan a la fotosíntesis; en el libre está lejos">
+<title>Cromosomas de partida: en el pegado, la reproducción ocupa el sitio de las siete letras que le faltan a la fotosíntesis; en el libre está lejos</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; } .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; } .error { stroke: #1f2328; stroke-width: 1.5; }
+  .linea { fill: none; stroke-width: 2.2; stroke-linejoin: round; } .fina { fill: none; stroke-width: 1; opacity: 0.3; }
+  .libre { stroke: #257de0; } .pegado { stroke: #f47230; } .flibre { fill: #257de0; } .fpegado { fill: #f47230; }
+  .fmejor { fill: #6b4fb3; } .fsuma { fill: #008a17; } .fondo { fill: #ece9e1; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .error { stroke: #e6e3dc; }
+    .libre { stroke: #338ced; } .pegado { stroke: #e76624; } .flibre { fill: #338ced; } .fpegado { fill: #e76624; }
+    .fmejor { fill: #a68bea; } .fsuma { fill: #0aac23; } .fondo { fill: #2a2f36; }
+  }</style>
+<text x="10" y="20" text-anchor="start" class="titulo">Los dos cromosomas de partida (150 letras, que en realidad se cierran en círculo)</text><text x="80" y="59" text-anchor="end" class="">pegado</text><rect x="90" y="44" width="600" height="20" class="fondo"/><rect x="90" y="44" width="40" height="20" class="flibre"/><rect x="130" y="44" width="68" height="20" class="fpegado"/><text x="80" y="103" text-anchor="end" class="">libre</text><rect x="90" y="88" width="600" height="20" class="fondo"/><rect x="90" y="88" width="40" height="20" class="flibre"/><rect x="390" y="88" width="68" height="20" class="fpegado"/><rect x="130" y="89" width="28" height="18" fill="none" stroke-dasharray="3 3" class="libre"/><rect x="90" y="124" width="11" height="11" class="flibre"/><text x="106" y="134" text-anchor="start" class="">fotosíntesis (10 letras de 17)</text><rect x="300" y="124" width="11" height="11" class="fpegado"/><text x="316" y="134" text-anchor="start" class="">reproducción (entera)</text><rect x="470" y="124" width="11" height="11" fill="none" stroke-dasharray="3 3" class="libre"/><text x="486" y="134" text-anchor="start" class="">sitio para las 7 que faltan</text>
+</svg>

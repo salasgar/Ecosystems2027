@@ -279,6 +279,45 @@ simular.
   población de arranque, nadie muere y no entra nadie más: pasa en 2 de 48 ejecuciones, y en 3 de 6 con luz 6.
   Juan Luis decidió el 2026-12-26 dejar la regla como está.
 
+**Réplica de la «puerta trasera»** (hallazgos sin revisar por Juan Luis). Ficha:
+[REPLICA.md](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md). El artículo «Callejones con puerta trasera» vio, después de mirar los datos,
+que algunas plantas salían del tope que les pone el solape de dos genes descendiendo de cazadoras que habían perdido la fotosíntesis. Aquí los criterios se
+escribieron antes: 25 mundos nuevos con la mitad de la población topada, seguidos 10 años (o hasta dos años después de escapar). *Escapar*: que el 5 % de la población
+tenga más defensa de la que permitía el tope de sus antepasadas. Un solo juego de parámetros y una tabla de código, cromosomas de 30 letras. Del artículo solo se comprueba esa salida, con los parámetros de las 02:57: ni la convivencia de
+tres formas de vida, ni los linajes duraderos de cazadores, ni los parámetros de las 02:23.
+
+- **8.P1. La puerta trasera existe en mundos nuevos.** En 10 de 25 (del 23 al 59 %) se escapa pasando por la caza.
+- **8.P2. Tapiarla reduce los escapes.** Matando a quien vuelve de la caza a ser planta con más techo, escapan 7 de 25 en vez de 15. En 8 mundos solo se escapa con la
+  puerta abierta, y en ninguno solo tapiada (p = 0,004). Lo que enseña es que los otros caminos no la sustituyen en diez años. Depende del listón: era el 5 % de la población; con el 10 % (6 mundos frente a 1; p = 0,06) y el
+  20 % (4 frente a 1; p = 0,19) la diferencia no es significativa (visto después de mirar los datos).
+- **8.P3. No se ha demostrado que sea el camino habitual ni que haga falta.** Son 10 de los 15 escapes (p = 0,15); los otros 5 lo hacen sin dejar de ser plantas, y tapiada
+  sigue escapando el 28 %.
+- **8.P4. Con la regla escrita antes cuenta como cruzar un valle, pero no se sabe si a los linajes que cruzaron les costó algo.** Contando a todos los que pierden la fotosíntesis, la etapa deja menos organismos vivos a los diez días (ellos incluidos) que quedarse topada: en 24 de 25
+  mundos; mediana, 0,91. Lo caro es la entrada (0,23). Tres salvedades: contando solo los nacidos es al revés (1,22; más en 19 mundos de 25, recuento posterior), porque las cazadoras crían más y mueren más; en los 10 mundos en que se escapa por ella la mediana es 0,98 (posterior); y casi todos los linajes que cruzaron
+  cazaban ya antes de perderla: 60 de 68 aperturas venían de topadas con un ataque de 2 o más (en 9 de los 10 mundos; en el otro, ninguna) (posterior).
+- **8.P5. Sin ataques no escapó nadie:** 0 de 8 mundos (el intervalo del 95 % llega al 32 %), frente a 6 de esos 8 con ataques. No dice por cuál de las dos cosas: sin ataques no hay puerta, pero tampoco motivo para defenderse.
+
+## Experimento 18: callejones evolutivos en el cromosoma
+
+Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
+
+- **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
+  7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
+- **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
+  linaje:** 0 salidas de 20, menos de un 0,21 % por año.
+- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años. A 12 letras va más
+  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con otras tres tablas, a 10 letras, salen 12 de 12.
+- **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
+  la prueba no informa, porque el libre no llega al techo.
+- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la
+  reproducción (visto después de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y
+  40 años no se puede decir que la tasa de salida sea distinta.
+- **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
+  reproducción, que es el que va delante.
+- **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
+  vale para otras tablas; en todo caso, solo está medido con la de la nota.
+
 ## Experimento 19: la longitud del cromosoma
 
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
@@ -296,6 +335,38 @@ ecosistema. Sin revisar por Juan Luis.
   que siempre sobraban letras.)
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
   casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
+
+Ampliación del 2026-12-27 ([longitud según el gasto](19-longitud-del-cromosoma/optimo-por-gasto/PLAN.md)): otro mundo,
+tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
+
+- **19.6. Con letras caras hay una longitud óptima, y es más corta cuanto más cuesta la letra.** En un mundo de más
+  recambio (mortalidad 0,001, luz 12, mutación de longitud 0,02), desde 20 y desde 80 letras se llega a 100, 71, 47,5 y
+  32 letras con gastos de 0,01, 0,02, 0,04 y 0,08. Se ajusta a unas 8 × gasto^−0,55. Con 0,005 o menos, en 8000
+  generaciones no se juntan y siguen creciendo.
+- **19.7. El gasto quita sobre todo letras de más:** de 231 a 2. Las útiles bajan de 55 a 30, porque los genes se
+  solapan más y se pierden en parte la defensa y el ataque.
+- **19.8. Con más mutación de longitud, el cromosoma queda más corto, no más largo:** con 0,05 por letra, 51 letras
+  frente a 100, y con menos letras útiles y menos organismos. Con luz 6 también queda más corto (46). Por qué, no está
+  comprobado.
+
+## Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo de los callejones
+
+Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. **Sin revisar por Juan Luis.** Los hallazgos de
+arriba no se han cambiado: el informe propone cómo quedarían.
+
+- **C1. No está confirmado que con tóxicos el cromosoma sea más corto (19.5).** Con 12 semillas nuevas por serie, 48 letras frente a 51: 3,3 menos [−2,5, 9,1]. No concluyente. Si es más corto, es por 9 letras
+  como mucho, no por las 17,5 publicadas: la base de aquellas seis semillas era más larga de lo normal, y eso afecta también a las otras comparaciones del 19 con ella (visto después).
+- **C2. La convivencia prolongada del mundo de las 03:32 no se repite:** 0 de 12 mundos con sus mismos parámetros (el intervalo llega al 26 %), se decida quién vive de la luz con lo que hace falta en su
+  latitud o, como en el artículo, en el ecuador. El que más, convivió el 24 % y el 4 % del tiempo. El de las 02:57, casi igual, tampoco cumple en ninguna de sus 8 semillas (como mucho, el 46 % y el 15 %). No está claro que las plantas expuestas
+  y las protegidas sean dos grupos: lo parecen en 2 de 11 mundos con el umbral de latitud y en 1 de 8 con el del ecuador. Lo que sí se repite son los linajes duraderos de cazadores, en 4 de 12.
+- **C3. Con otras tres tablas de código es, como mucho, poco frecuente:** con el umbral de latitud, el del plan, pasa en 1 de 12 mundos y por poco (51 % del tiempo); con el del ecuador, el del artículo, en ninguno (como mucho, el 37 %).
+  Con el de latitud tampoco cumple el propio mundo del artículo (47 %). Si depende de la tabla, no se sabe: son cuatro mundos por tabla.
+- **C4. En 120 años no se llega a una longitud única (19.1): confirmado,** con 12 semillas nuevas por partida. Empezando en 20, 40 y 80 letras, en los años 90 a 120 hay 60, 75 y 86, y las dos primeras siguen creciendo. La de partida deja huella de 20 a 40; de 40 a 80 no
+  es concluyente, y la distancia se va reduciendo.
+- **C5. En el experimento 16 hay persecución entre armas y talones,** con 3 armas y γ = 1 o 1,5 (12 semillas en cada caso): el arma sube después de que suba el talón que aprovecha, y en los repartos que no hacen nada no pasa. Va
+  más deprisa que un año. Las otras ocho combinaciones no se han comprobado.
+
+C1 y C4 son con la regla publicada de mutación de longitud (al nacer y por letra).
 
 ## Sobre el propio simulador
 
@@ -347,5 +418,169 @@ ecosistema. Sin revisar por Juan Luis.
   está medido.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
+- **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
+  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar, a lo difícil
+  que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
+- **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
+- **En la réplica de la puerta trasera (8.P1 a 8.P5), ¿qué decide si un mundo escapa por la caza, sin dejar de ser planta, o no escapa?** Los 5 que escaparon directamente tenían los dos
+  genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9. Es una pista floja: no la cumplen un mundo del artículo
+  ni varios casos de estos mismos datos (1038; 1025 y 1047 tapiadas; aperturas de la 1003 y la 1068). Harían falta semillas nuevas y apuntar la disposición de todos.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80 letras?** A los 40
   años, no; dos de las tres series seguían creciendo. Hacen falta corridas de 120 años o más.
+- **En el experimento 23, ¿ganaría el sexo si la pareja no fuera cualquiera?** Mezclar sube los niveles y heredar de un vecino al
+  azar los baja casi lo mismo (23.4). Falta probar que la pareja tenga que haber reunido energía o que se pueda elegir.
+- **En el experimento 23, ¿ayuda el sexo a salir de los callejones?** Sin sexo se quedaron atascadas 3 semillas de 16; con sexo, ninguna.
+  Son pocas para saberlo.
+
+## Experimento 21: la escasez de fósiles de formas de transición
+
+Ficha: [21-fosiles-de-transicion/EXPERIMENTO.md](21-fosiles-de-transicion/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras en el que un año aparece un tóxico en todo el tablero; 40 años. Salvo que se diga otra cosa, tablero de 64 × 32 y de 12 a 24 semillas.
+
+- **21.1. En los tramos de cambio rápido solo hay bastante menos población si la presión llega de golpe, y ni así mueren menos al año:** 1,77 veces menos organismos (entre 1,21 y 1,77 según dónde empiecen las
+  ventanas; 10 semillas salvadas de 12), y las mismas muertes por año (×1,02 ± 0,06; esto y el intervalo, vistos después de los datos). Si sube en 20 años, los mismos organismos; si sube hasta exigir una capacidad nueva, 1,04 veces menos (22 de 24).
+  La transición deja pocos fósiles porque dura poco: en parte por definición, al elegir los tramos rápidos (×3 también sin tóxico), y en parte por el tóxico (×64 de golpe, ×5 hasta exigir
+  resistencia). Que dure poco es lo mismo que decir que va deprisa, y eso también lo predice la hipótesis; aquí no se sabe si va deprisa por quedar pocos o por la presión.
+- **21.2. Si la presión llega de golpe, el hundimiento no deja pocos muertos:** 0,84 veces los del mismo tiempo antes del tóxico (10 crisis; hacía falta menos de 0,5). Si sube hasta exigir resistencia, 0,61 veces, con 7
+  crisis: no concluyente.
+- **21.3. En los hundimientos de golpe se cambia mucho más deprisa, también por generación (10 de 10), pero eligiendo entre lo que ya había.** El antepasado de los supervivientes tenía ya
+  3,1 ± 0,3 niveles más de fotosíntesis que la media. Las cinco poblaciones que se extinguieron no tenían a nadie capaz de pagar el tóxico; de las 19 que se salvaron, 18 sí (tableros de 64 × 32 y 32 × 16; visto después de los datos).
+- **21.4. Si hace falta una capacidad nueva, la consigue mejor el tablero grande (lleno):** se salvan 9 de 24 mundos de 512 casillas y 22 de 24 de 2 048 (p = 0,0002). Con 8 192, 6 de 6, que no contradice la tendencia
+  pero no la prueba. No se ha visto que el pequeño llegue antes. No dice nada de una población hundida, que es de lo que habla la hipótesis.
+- **21.5. Con una presión que crece hasta exigir una capacidad nueva, 22 de 24 mundos de 2 048 casillas la consiguen y siguen vivos cinco años después; los otros 2 se extinguen.** (Que los salvados puedan vivir así es
+  obligado: si no, no estarían. Uno tenía ya algo de resistencia antes.) Sin tóxico, no sale en ninguno de 24.
+
+## Experimento 22: crías baratas o caras según la latitud
+
+Ficha: [22-crias-baratas-o-caras/EXPERIMENTO.md](22-crias-baratas-o-caras/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Mundo del experimento 1 en un tablero de 64 × 64, 6 semillas y 120 años; cifras de los años 91-120.
+
+- **22.1. Con noches cortas, la reserva que se da a cada cría es tres veces mayor en el ecuador que en el polo** (127
+  frente a 41), y sin estaciones no hay diferencia. No se sabe la causa: puede ser un efecto de repartir la luz en días
+  de solo 10 ciclos, que dejan columnas sin luz bastante (detectado en la revisión, después de los datos). Con noches
+  normales (95 frente a 71) no se cumple el criterio fijado: descontado el gen testigo, la diferencia no se distingue de
+  la que hay sin estaciones.
+- **22.2. Sin estaciones, la reserva es de 93-98 con noches de 50 ciclos y de 33-39 con noches de 5;** en el segundo
+  caso hay dos columnas estériles que pueden influir.
+- **22.3. Con noches de 50 ciclos no conviven dos estrategias** de cría en ninguna franja de latitud. Con noches cortas
+  no se puede decir: el testigo tiene dos jorobas aún más a menudo que el gen y el criterio no distinguía ese caso.
+- **22.4. Donde la tierra se vacía cada año quedan muchos menos linajes** (8 frente a 50 en 100 organismos, nueve años
+  después de marcarlos; sin estaciones, el polo conserva 46; es descriptivo), pero la variedad de los genes neutros baja poco y no pasa el criterio (ecuador/polo 1,21, en 3
+  de 6 semillas).
+
+## Experimento 20: el Juego de la Vida con depredadores
+
+Ficha: [20-automatas-presa-depredador/EXPERIMENTO.md](20-automatas-presa-depredador/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Autómata propio, sin azar: tres estados y cuatro reglas. Las partes valen solo para la familia de 11 340 reglas que se ha recorrido.
+
+- **20.1. En una de cada tres reglas (3 919 de 11 340), presa y depredador conviven sin que el tablero se pare ni se
+  repita** en 6 000 pasos, con 4 sopas por regla. Hay caos en 11 de las 12 elegidas al azar: la mitad o más de los
+  cambios de una casilla acaban en un tablero que no tiene nada que ver. En las demás no se ha medido.
+- **20.2. El depredador detrás de la presa sale también con reglas sin azar.** En cinco de las ocho reglas elegidas por oscilar va cerca de un
+  cuarto de ciclo detrás (0,18-0,23), en tableros de 128 × 128 y 6 sopas. Son raras (45 de las 3 919 pasan el criterio en
+  el barrido), y en un tablero grande la oscilación del conjunto se borra, porque cada zona va por su cuenta.
+  El caos puede estar haciendo el papel del azar; no se ha comprobado.
+- **20.3. La persecución más pequeña son dos presas en columna con los depredadores detrás: entre cuatro y diez casillas,
+  según la regla, que no se acaban nunca.** Si los depredadores no aguantan ni un paso sin comer (`h0`), ninguno de sus
+  organismos dura más de dos pasos. Existe en las 2 016 reglas en las que las presas nacen con dos vecinas y no con una, y
+  basta con uno o dos depredadores para comerse una (comprobado una a una, después de la tanda).
+- **20.4. En el Juego de la Vida tal cual, los depredadores no se mantienen activos.** En 540 sopas de sus 27 variantes (30 %
+  de presas y 5 % de depredadores al empezar), desaparecen en 478 y en las otras 62 quedan de 1 a 9, quietos para siempre.
+- **20.5. La característica 11 sale a medias.** Hay caos en 11 de las 12 reglas elegidas al azar; naves u osciladores de
+  presas y depredadores que salgan solos se han visto en 2, y hacían falta 3. El censo solo ve figuras sueltas, y en las
+  otras 10 casi todo el tablero suele ser un solo trozo: «no se han visto», no «no salen».
+
+## Experimento 23: sexo en el cromosoma
+
+Ficha: [23-sexo-en-el-cromosoma/EXPERIMENTO.md](23-sexo-en-el-cromosoma/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 75 letras con dos genes útiles; 16 semillas por serie. «±» es un error típico. Todo vale para una tabla del
+código, un tablero de 64 × 32 y una mutación de 0,002.
+
+- **23.1. Si la pareja puede ser cualquier vecino, el gen del sexo desaparece aunque el sexo sea gratis** (16 semillas de
+  16, con el ambiente estable y con uno que cambia). Entrega medio cromosoma a quien no hace lo mismo por él. Es un coste ya conocido.
+- **23.2. Si los dos tienen que querer, el gen no se distingue del azar cuando el sexo es gratis o cuesta 50, y se pierde con 200.** Con 100 se pierde en el
+  ambiente estable; en el que cambia cumple el criterio justo en el límite (−0,12 ± 0,06 a los 4 años), aunque a los 2 la pérdida es clara (−0,17 ± 0,04). Con 50, en el que
+  cambia, también iba perdiendo a los 2 años (−0,09 ± 0,03). No se ha visto que se seleccione en ningún caso, y el gen se estropea solo a la mitad en unos dos años.
+- **23.3. No se ha visto que un ambiente que cambia una letra por gen al año favorezca al sexo** (+0,17 ± 0,10 en la parte del gen; 11
+  semillas de 16). No es concluyente.
+- **23.4. Mezclar genes sirve, pero tener pareja estorba casi lo mismo.** Con el ambiente que cambia, recombinar sube la suma de los niveles de los dos genes
+  1,34 ± 0,21 (16 de 16) frente a heredar entero el cromosoma de uno de los dos progenitores, y eso último la baja 1,50 ± 0,26 (16 de 16) frente a criar solo. En total,
+  con ese ambiente no se ha visto que el sexo acelere la adaptación (−0,16 ± 0,15); en el estable y en el rápido, los niveles bajan (−0,74 ± 0,09 y −0,33 ± 0,11). Todo
+  esto es con una pareja tomada al azar entre los vecinos, que sale algo peor que quien cría (−0,30 ± 0,01 de nivel; 16 de 16). No es que faltara qué juntar: sin sexo
+  hay letras buenas compitiendo en el 76 % de las muestras (medida añadida después). Mezclar las junta, pero no se ha visto que lleguen antes al 95 % de los organismos.
+- **23.5. Dos poblaciones de origen distinto se cruzan mal, porque a cada una los genes le salieron en otro sitio.** El 23 % de sus crías es inviable y el 58 %,
+  peor que sus dos progenitores. Puestas en contacto dos mitades iguales salvo en el sitio de los genes, el intercambio baja a la mitad o menos (0,48 del normal tal como se fijó la
+  medida; 0,36 al quitarle un suelo falso que se vio después), sin cortarse: no son dos especies. No se ha probado si dos poblaciones que vienen de una misma llegan a eso.
+
+## Experimento 24: parásitos con un hospedador modelo
+
+Ficha: [24-parasitos/EXPERIMENTO.md](24-parasitos/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cromosoma de 150 letras con la fotosíntesis como única capacidad útil; los parásitos entran en el año 5. Todo vale para una tabla del código, 0,0005 mutaciones por
+letra, 64 × 32 casillas y 50 años como mucho.
+
+- **24.1. Con la mortalidad normal y el contagio a una casilla, los parásitos que solo infectan a los parecidos a su modelo se extinguen con umbrales de hasta 0,2** (36 semillas de 36: 8, 8, 8 y 12), y tanto
+  más tarde cuanto más ancho es el umbral. Con 0,3 siguen en 4 de 8 a los 50 años, y en 3 de esas 4 iban a menos. Con 0,2 y la mortalidad partida por 4 siguen en 6 de 6 a los 30 años, pero en muchas menos generaciones.
+  Los que infectan a cualquiera siguen en 12 de 12.
+- **24.2. No se sabe si ser raro protege, si da biodiversidad ni si hay carrera sin fin**: con el criterio fijado, sin contestar. Mirado después, con umbral 0,2 y mientras hay parásitos, los raros
+  dejan más descendencia (+0,39 y +0,41 frente a los dos controles; 11 semillas de 12). La muestra está sesgada: falta la semilla en la que antes escaparon los hospedadores.
+- **24.3. Con umbral 0,2 no se ha visto más diversidad que sin parásitos; con umbrales más estrechos sí, y solo los primeros años.** Con 0,2, los tipos son 0,65 veces los de los mundos sin parásitos en los años 25 a 35, mientras se van
+  extinguiendo, y no se distinguen después (1,09; de 0,97 a 1,23; 12 semillas). Con umbrales de 0,05 a 0,15 hay de 1,3 a 1,8 veces los tipos de los mundos sin parásitos en los años 5 a 10, y 2,3 si además el modelo muta cuatro veces más (8 semillas en cada caso).
+  Con 0,1 y 0,15, en los años 15 a 20 ya no se nota la diferencia, sobre todo porque los mundos sin parásitos los alcanzan; con 0,05 no se sabe, porque las corridas se cortaron antes. Todo esto se ha mirado después de ver los datos. Si infectan a cualquiera, 0,64 veces (0,59 a 0,70; 12 semillas; exploratorio).
+- **24.4. El robo se queda en un valor intermedio:** 1,64 % de la energía por ciclo, el mismo en las 12 semillas y empezando de otra manera, justo por debajo del que no deja criar al hospedador (1,8 %).
+- **24.5. Más mortalidad de los hospedadores no da más robo, y un contagio que llega más lejos da menos.** De un cuarto de la mortalidad normal a la normal no se nota diferencia; al doble baja un 3 % y al cuádruple, un 10 % (6 y 5 semillas,
+  frente a 12; ese desglose, mirado después). Con el contagio a todo el tablero, 0,82 veces (6 semillas). La ficha predecía que subiría con la mortalidad, y Boots y Sasaki (1999), que subiría con el alcance.
+- **24.6. Los parásitos pueden acabar con los hospedadores, y siempre ha sido en menos de un año:** en 7 corridas, con luz constante (2 de 6), contagio lejos (2 de 6 con radio 4; 2 de 6 con umbral 0,2 y radio 2) o robo inicial alto (1 de 6).
+
+## Experimento 25: quedarse pegado a la madre
+
+Ficha: [25-colonias/EXPERIMENTO.md](25-colonias/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Primer paso de la característica 4: vivir en colonia, sin reparto del trabajo. La defensa compartida está puesta en las reglas, y defender no cuesta nada. Todo vale para 64 × 32
+casillas, salvo donde se dice otra forma, 30 años y un solo tamaño de mutación del apego (0,05). El apego es la probabilidad de que cada hija nazca unida a su madre. Con una defensa tan grande y gratis, un sí en 25.1 era casi seguro; lo informativo es 25.2.
+
+- **25.1. Si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero:** el apego sube de 0 a 0,893 (0,891 a 0,896) en las 12 semillas, y se llega a lo mismo empezando en 1 (6 semillas). Sin esa defensa, y con las hijas sueltas a 3 casillas o menos, se queda
+  en 0,427 (12 semillas), por debajo de un gen que no hace nada (0,503). Si las hijas sueltas nacen siempre al lado, sale igual (0,893; 12 semillas).
+- **25.2. Cuanto más defienden los unidos, más sube el apego, sin un salto.** Con el 10 % de las veces ya se cumple el criterio fijado, por poco (0,172 por encima del gen que no hace nada; se pedía 0,15); con el 3 %, no: compensa el
+  coste de nacer unido y poco más (6 semillas en cada caso). Con el 10 %, cada unido quita alrededor de un 9 % del riesgo de ser comido. En un tablero con menos borde, el 10 % podría no llegar.
+- **25.3. Como era de esperar, porque la ventaja solo existe si alguien ataca, sin ataques no evoluciona:** el apego queda por debajo de su testigo (−0,136 si las sueltas nacen a 3 casillas o menos, 12 semillas; −0,043 si nacen al lado, 6).
+- **25.4. Si los unidos se defienden y hay ataques, al que nace unido le va mucho mejor:** a los 30 días vive el 55 %, frente al 7 % de los que nacen sueltos. Contándolo a él, quedan 0,63 vivos más (0,59 a 0,66), de los que 0,15 son
+  descendientes (12 semillas).
+- **25.5. Con colonias, las muertes por ataque casi desaparecen:** de 118 comidos por organismo y año en los mundos sin esa defensa a 3,75 en los que la tienen. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el
+  ataque y en parte porque los genes acaban siendo otros (el de ataque, 1,49 en vez de 4,45; el de defensa, 41 en vez de 33). El 72 % vive en colonias de 5 o más; la mayor de los diez últimos años tiene 46, y la mayor de los 30 años, 61 (12 semillas).
+- **25.6. Nacer unido, sin defensa pero con ataques, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas), y la causa principal son los bordes del tablero.**
+  Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo, pero después de ver el 0,111 y una prueba corta con el mismo resultado. Cómo ayudan los bordes es una
+  hipótesis: los intentos de poner una hija suelta más allá de un polo se pierden, y a las unidas les pasa menos. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.
+
+## Experimento 27: competencia por la luz
+
+Ficha: [27-competencia-por-la-luz/EXPERIMENTO.md](27-competencia-por-la-luz/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+La luz llega a zonas de 4 × 4 casillas y cada uno toma, por orden, una parte de la que queda. Lo capturado por encima de 4 unidades se pierde: es sombra para los de detrás. Todo vale para 64 × 32 casillas, luz uniforme, de 2,5 a 16 años y los demás genes quietos.
+El orden lo decide un sorteo al nacer en 27.1 y 27.2, y la altura en los demás.
+
+- **27.1. La selección lleva a capturar mucha más luz de la que conviene a todos.** Captura 0,689, cuando, de las ocho capturas fijas probadas, la que más luz aprovecha es 0,15; se aprovecha el 32 % de la luz en vez del 90 %. No es el azar: un gen que no hace nada se queda en 0,51 (12 semillas; 6 en cada captura fija).
+- **27.2. Se contienen cuando las crías nacen al lado y la sombra cae sobre parientes.** Con las crías al lado capturan 0,104 menos si lo capturado de más se pierde que si vuelve a la zona; con las crías lejos, 0,066 más (12 semillas en cada una de las cuatro series). Se contienen, pero siguen capturando
+  más de cuatro veces lo que convendría. Criar lejos cambia a la vez el parentesco y dónde se compite por el sitio, y este diseño no los separa; una parte de la diferencia puede venir del interés propio. Con las crías al lado, medido en luz por ciclo en el mundo final, el interés propio empuja
+  al revés de lo que se ve (mirado después). *Hipótesis:* donde se acapara vive menos gente, y si los de la zona son familia, eso lo paga el propio gen.
+- **27.3. La carrera por la altura se come el 99 % de lo que les sobra,** y, con el exceso perdido, la población cae a 109 organismos, frente a 1 260 si la altura es gratis. Se aprovecha el 11 % de la luz en vez del 43 % (12 semillas en cada caso). Si el exceso vuelve a la zona, la misma carrera se lleva el 98 % y deja 851
+  organismos (exploratorio, 12 semillas): la caída a 109 necesita las dos cosas. Ir delante por ser más alto está puesto en las reglas y la ventaja es total: que hubiera carrera era casi seguro.
+- **27.4. Si la altura decide sola el orden, subir su coste no para la carrera; la para que ser más alto no asegure ir delante.** Lo primero sale de las propias reglas: solo cuenta quién es más alto, y basta con que todos midan menos. Las series con coste 0,1, 0,5 y 5 encajan (gastan el 99,6, el 99,1 y el 92 %, y viven
+  80, 109 y 175 organismos), pero no son una prueba aparte. Con suerte en el orden, el gasto baja de la mitad cuando la suerte puede sacarle al primero entre 0,38 y 0,56 unidades de altura (W entre 64 y 128), y deja de haber carrera entre 0,56 y 0,94 (W entre 128 y 256). Si no hay nadie más en la zona, no la hay (12 semillas en cada caso).
+- **27.5. En plena carrera, el más alto cría menos al año que el último:** 10 crías frente a 26 en zonas de tres o más, y 7 frente a 21 en las de dos. En las de tres o más muere mucho menos que el último (8 muertes por organismo y año frente a 120), pero no menos que el segundo (6,5). En las de dos, que son tres de cada cuatro zonas
+  compartidas, las muertes no se distinguen (6,0 y 6,4; diferencia −0,37 [−0,89; 0,14]). 12 semillas; las muertes en zonas de dos y la comparación con el segundo, miradas después.
+- **27.6 (exploratorio). Si todos capturan poco y siempre lo mismo (0,125), la carrera acaba con la población:** quedan tres organismos o menos en 12 mundos de 12, y 6 se extinguen. Por qué ahí es peor que cuando la captura evoluciona no está medido.
+
+## Experimento 30: sucesión ecológica en tierra nueva
+
+Ficha: [30-sucesion-ecologica/EXPERIMENTO.md](30-sucesion-ecologica/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+Cada organismo hereda cuánto suelo pide a su casilla. Con suelo aprovecha más la luz, pedir cuesta, y los muertos dejan en la casilla casi todo lo que cogieron. La tierra nueva es roca pelada junto a una franja con suelo. «Piden mucho» son los que piden 0,4 o más,
+que en la roca pierden energía: eso está puesto en las reglas. Todo vale para 96 × 40 casillas, luz uniforme, un solo gen que evoluciona y un solo ritmo de la roca.
+El informe se rehízo después de la tanda por un fallo del programa, sin cambiar criterios ni volver a simular; la ficha dice qué veredictos cambiaron.
+
+- **30.1. En la tierra nueva entran primero los que piden poco y después los que piden mucho, aunque con el criterio fijado la serie principal queda en «no concluyente».** Lo pedido pasa de 0,13 a 1,09, con unas 22 vidas de retraso, en 12 semillas de 12, pero un gen testigo que no hace nada también cambió en 9 de 12, y se admitían 3.
+  Tras una lava que borra parte de un tablero ya asentado, de 0,15 a 0,80, también en 12 de 12, y el criterio da que sí (testigo, 1 de 12). Las dos series no duran lo mismo: con la principal cortada a los 80 000 ciclos de la lava, el criterio también habría dado que sí (testigo, 3 de 12; mirado después), así que la lava no es una
+  prueba más fuerte. *Hipótesis:* el testigo es un mal control porque viaja con los linajes que se relevan. No está separado del azar: a igual duración cambia en tantas semillas como en la serie sin restos, donde no hay relevo.
+- **30.2. Cuánto se pide al final lo decide cuánto dejan los muertos.** Sigue a la cuenta r/(1 − f), sin pasar del tope que pone la luz (1,65) y con un margen del 20 %, en los seis valores probados; con el 95 % aún subía al acabar. Los que piden mucho son mayoría a partir de un punto entre el 70 y el 80 % de lo cogido. Si los muertos no dejan nada, no entra ninguno (12 semillas en cada valor).
+- **30.3. Que los primeros ayuden depende de cuánto pidan los segundos.** Hasta 25-30 columnas, los que piden 0,9, 1,1 y 1,3 llegan 1,22, 1,45 y 1,96 veces antes con los primeros delante. Con 0,7 no es concluyente y con 0,5 da igual (llegan un 16 % más tarde, dentro del margen fijado). Los segundos también entran sin ellos, si tienen al lado una población con suelo (12 semillas en cada caso).
+- **30.4. Lo que ayuda es el suelo que dejan. Sin él, los primeros estorban.** Si ocupan el sitio y no dejan suelo, los que piden 0,7 o 1,1 no llegan a esa distancia en 90 000 ciclos en ninguna semilla; con el suelo llegan en unos 45 000, y solos, en 45 000 y 64 000 (12 semillas en cada caso). Solo se ha probado con esos dos valores, y quitando el suelo de los primeros en las dos tierras. Que estorban sale de comparar con los que van solos, que estaba en la predicción pero no tenía criterio.
+- **30.5. Con poco suelo hecho, ser muchos decide.** Donde los primeros llevan 5000 ciclos, 12 colonos que piden 1,1 se instalan en 1 semilla de 12, y 1440, en 12 de 12. Con 7500 ciclos o más bastan 12. Con los que piden 0,7 bastan 12 ya a los 5000 (10 de 12). En roca pelada no se queda nadie, sean los que sean, pero eso es una cuenta de las reglas.
+- **30.6. Una vez dentro, siguen solos; recién llegados, no.** Si se borra la tierra vieja cuando ya tienen unas 750 casillas, avanzan igual de deprisa que si siguiera. Si se borra en el ciclo 5000, pierden terreno en 11 de 12 (probado solo con los que piden 1,1).
+- **30.7. Las etapas no son grupos separados.** Lo pedido sube poco a poco, sin dos grupos a la vez (0 semillas de 12). De los que piden mucho cuando llega el relevo, el 54 % [51; 56] desciende de los primeros que ocuparon esa misma franja: la mitad del relevo es cambio en el sitio y la otra mitad, gente de fuera.

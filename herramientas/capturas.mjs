@@ -18,6 +18,7 @@ import { deflateSync } from 'node:zlib';
 
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { campoConRgb } from '../js/trabajador/capacidades.js';
+import { MODOS_SUELO, campoDeSuelo } from '../js/trabajador/suelo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { Mapa, ESCALAS } from '../js/ui/mapa.js';
 import { fondoSustancias } from '../js/ui/capacidades.js';
@@ -116,7 +117,8 @@ for (const fecha of [...opciones.fechas].sort((a, b) => a - b)) {
   while (mundo.t < objetivo && mundo.N > 0) {
     avanzar(mundo, Math.min(objetivo - mundo.t, mundo.p.ciclosPorDia));
   }
-  campoConRgb(mundo, opciones.color, valores); // como campo, y además el modo 'rgb' del experimento 6
+  if (MODOS_SUELO.includes(opciones.color)) campoDeSuelo(mundo, opciones.color, valores);
+  else campoConRgb(mundo, opciones.color, valores); // como campo, y además el modo 'rgb' del experimento 6
   mapa.dibujar(valores, sinNoche, 0, escala);
   const archivo = `${opciones.salida}-${String(fecha).replace('.', '_')}.png`;
   writeFileSync(archivo, png(ultimaImagen.data, mundo.n, mundo.m, opciones.escala));
