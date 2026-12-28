@@ -3,7 +3,7 @@
 // las medidas y los criterios de la ficha: ¿hay quien vive de cazar?, ¿conviven
 // especialistas y generalistas?, ¿hay persecución entre armas y talones?
 //
-//   node herramientas/armas.mjs [--parametros archivo.json] [--semillas 1,2,3,4,5,6]
+//   node herramientas/armas-talones.mjs [--parametros archivo.json] [--semillas 1,2,3,4,5,6]
 //        [--anios 40] [--muestra 10] [--media 10] [--persecucion 30] [--hilos N]
 //        [--salida archivo.csv] [--mapas archivo.txt] [clave=valor ...]
 //
@@ -13,7 +13,7 @@
 //   --salida       CSV con una fila por semilla y año
 //   --mapas        el talón dominante de cada casilla al final de cada año, por semilla
 //
-// Ejemplo: node herramientas/armas.mjs --parametros experimentos/16-especialistas-y-generalistas/parametros.json
+// Ejemplo: node herramientas/armas-talones.mjs --parametros experimentos/16-especialistas-y-generalistas/parametros.json
 //
 // Por la salida de errores va el seguimiento (una línea por semilla y año); por
 // la estándar, el informe final. Misma semilla y mismos parámetros dan el mismo

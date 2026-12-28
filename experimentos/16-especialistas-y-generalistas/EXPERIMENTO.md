@@ -7,9 +7,9 @@
 28-12-2026 con una auditoría y con 12 semillas nuevas para 3 armas y `γ` = 1 y 1,5 (`experimentos/comprobaciones-16-19/RESULTADOS.md`,
 en `main`); cambios aprobados por Juan Luis. Todo lo que esta ficha dice que «pasará» es una
 predicción, escrita antes de simular. El mecanismo está en
-`js/motor/armas.js` y sus tests en `tests/armas.test.js` (43; los 39 primeros, escritos a partir de
+`js/motor/armas.js` y sus tests en `tests/armas-talones.test.js` (43; los 39 primeros, escritos a partir de
 esta ficha y no del código); con `armas = 0` los experimentos
-anteriores dan lo mismo, número a número. La herramienta de medida es `herramientas/armas.mjs`.
+anteriores dan lo mismo, número a número. La herramienta de medida es `herramientas/armas-talones.mjs`.
 Faltan la interfaz y las fases 1 a 4 (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
 dio por buenas las decisiones el 2026-12-25 (ver «Decisiones»).
 
@@ -279,7 +279,7 @@ se replantean.
 
 ### Órdenes
 
-Todas con `herramientas/armas.mjs`, que saca el informe con las medidas y los criterios de abajo
+Todas con `herramientas/armas-talones.mjs`, que saca el informe con las medidas y los criterios de abajo
 (por la salida estándar; el seguimiento año a año va por la de errores). Hace falta crear antes la
 carpeta `resultados/`.
 
@@ -289,13 +289,13 @@ R=experimentos/16-especialistas-y-generalistas/resultados
 
 # Fase 0 (piloto): 8 combinaciones, 3 semillas, 20 años
 for g in 4 10; do for a in 0.5 1; do for fr in 0.05 0.2; do
-  node herramientas/armas.mjs --parametros $P --semillas 1,2,3 --anios 20 --persecucion 20 \
+  node herramientas/armas-talones.mjs --parametros $P --semillas 1,2,3 --anios 20 --persecucion 20 \
        ganancia=$g aprovechamientoPresa=$a frecuenciaAtaque=$fr > $R/piloto-g$g-a$a-f$fr.txt
 done; done; done
 
 # Fase 1 (barrido): 10 combinaciones, 6 semillas, 40 años. ELEGIDA = la combinación que salga de la fase 0
 for n in 3 5; do for gm in 0.5 1 1.5 2 3; do
-  node herramientas/armas.mjs --parametros $P $ELEGIDA armas=$n exponenteArmas=$gm \
+  node herramientas/armas-talones.mjs --parametros $P $ELEGIDA armas=$n exponenteArmas=$gm \
        --salida $R/barrido-n$n-g$gm.csv --mapas $R/barrido-n$n-g$gm-mapas.txt > $R/barrido-n$n-g$gm.txt
 done; done
 ```
