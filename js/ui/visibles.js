@@ -32,6 +32,8 @@ export const conParasitos = (p) => conCromosoma(p) && p.parasitos === 'si';
 export const conUniones = (p) => p.uniones === 'si';
 /** La luz se reparte por zonas (experimento 27). */
 export const conLuzPorZonas = (p) => p.zonasLuz === 'si';
+/** Hay dos minerales y trueque entre vecinos (experimento 26). */
+export const conTrueque = (p) => p.trueque === 'si';
 /** Los muertos hacen suelo, y aprovechar la luz depende de él (experimento 30). */
 export const conSuelo = (p) => p.suelo === 'si';
 export const conRecursos = (p) => p.recursos > 0;
@@ -244,6 +246,7 @@ for (const d of DEFINICIONES) if (d.grupo === 'cadena') REGLAS[d.clave] ??= conC
 const MECANISMOS = {
   parasitos: ['parasitos', conParasitos], // experimento 24
   uniones: ['uniones', conUniones],       // experimento 25
+  trueque: ['trueque', conTrueque],       // experimento 26
   luz: ['zonasLuz', conLuzPorZonas],      // experimento 27
   recursos: ['recursos', conRecursos],    // experimento 29
   suelo: ['suelo', conSuelo],             // experimento 30
@@ -295,6 +298,8 @@ const REGLAS_COLORES = {
   colonia: conUniones,
   apego: conUniones,
   testigoApego: conUniones,
+  disposicion: conTrueque,
+  testigoDisposicion: conTrueque,
   captura: conLuzPorZonas,
   testigoCaptura: conLuzPorZonas,
   altura: conLuzPorZonas,

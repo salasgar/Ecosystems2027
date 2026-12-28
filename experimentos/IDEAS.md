@@ -23,9 +23,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas del 2026-12-28: [Recursos que se agotan: lo que queda](#-recursos-que-se-agotan-lo-que-queda) (continuaciones del 29).
 
-**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando las crías nacen al lado y la sombra cae sobre parientes, aunque no está separado de dónde se compite por el sitio (hallazgo 27.2, sin revisar por Juan Luis). De comercio, nada.
+**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando las crías nacen al lado y la sombra cae sobre parientes, aunque no está separado de dónde se compite por el sitio (hallazgo 27.2, sin revisar por Juan Luis). De comercio, un primer paso: en el [experimento 26](26-trueque/EXPERIMENTO.md) la disposición al trueque sube desde cero junto a la frontera entre dos zonas con minerales distintos, si la diferencia es grande. La ventaja de cambiar está puesta en las reglas: el resultado dice que basta para que la disposición se extienda. Con huecos, los minerales cruzan a pie y parte se cambia después al otro lado; no se ha medido si alguien se especializa en llevarlos (hallazgos 26.1-26.6, sin revisar por Juan Luis).
 
-- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#-competencia-por-la-luz) (las plantas que dejan luz a sus congéneres; hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md)) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque; el dinero, las empresas y los seguros van más allá).
+- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#-competencia-por-la-luz) (las plantas que dejan luz a sus congéneres; hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md)) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque, hecho en el [26](26-trueque/EXPERIMENTO.md); el dinero, las empresas y los seguros van más allá).
 
 **3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar. El [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) reparte la luz por zonas: se acapara mucho más de lo que conviene a todos, y la carrera por ser el más alto se come el 99 % de lo que sobra (hallazgos 27.1-27.6, sin revisar por Juan Luis).
 
@@ -1167,6 +1167,18 @@ compiten. Después vendrían empresas, acciones y seguros.
 *`DESCRIPCION DE EXPERIMENTOS/Inversores en bolsa.txt` (2014)* es la misma idea sin ecosistema:
 inversores con estrategias en sus genes, que mueren al arruinarse y se reproducen al ser de los
 más ricos.
+
+✅ El primer paso, el trueque entre vecinos con dos minerales, está hecho en el [experimento 26](26-trueque/EXPERIMENTO.md)
+(hallazgos 26.1-26.6, sin revisar por Juan Luis). Aparece junto a la frontera si las dos zonas son muy distintas. Con
+sitio para moverse, los minerales cruzan a pie y parte se cambia después al otro lado. El tipo de cambio propio se probó en una serie pequeña y no se movió.
+
+Quedan estas ideas, de Claude (2026-12-28):
+- **¿Hay transportistas?** Medir, en el mundo con huecos, si unos pocos hacen casi todo el transporte y si eso va en sus genes. No se ha medido.
+- **El dinero:** un tercer mineral que no sirva para nada y se guarde sin límite. ¿Se acepta?
+- **Un muro de una casilla** por el que se pueda tratar y no pasar, o una franja en medio sin ninguno de los dos minerales. Ahí sí haría falta alguien que los llevara.
+- **Elegir con quién se trata:** recordar con quién fue bien, o preferir al que pide menos. Sin eso no es un mercado.
+- **Dos genes,** uno para ofrecer y otro para aceptar: ¿sale quien espera a que le ofrezcan y se ahorra el coste?
+- **Poder engañar:** primero entrega uno y después el otro.
 
 ### Medio físico
 

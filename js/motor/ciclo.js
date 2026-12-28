@@ -48,6 +48,9 @@
 // y en un sentido al azar. Para cualquier par, cada uno actúa antes que el otro
 // la mitad de las veces. Las crías se añaden al final y no actúan en el ciclo
 // en que nacen.
+//
+// Con trueque (experimento 26), para criar hacen falta además dos minerales, que se
+// recogen y se cambian antes de los turnos (trueque.js, comerciarTodos).
 
 import { intentarAtaque, nacerConCapacidades } from './capacidades.js';
 import { nacerConCromosoma, moverCromosoma, tieneOtroAtaque, parteDeToxicos } from './cromosoma.js';
@@ -59,6 +62,7 @@ import { vivirParasitos, nacerConParasitos, enterrarParasitos, moverParasitos } 
 import { repartirLuz, anotarLuz, nacerConLuz, moverLuz } from './luz.js';
 import { conTamano, nacerConTamano, ponerCuerpo } from './tamano.js';
 import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { comerciarTodos, puedeCriar, nacerConTrueque, moverTrueque } from './trueque.js';
 import { cogerSuelo, dejarRestos, nacerConSuelo, moverSuelo, gastoPorPedir } from './suelo.js';
 import { comerTodos, nacerConRecursos, moverRecursos } from './recursos.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
@@ -139,6 +143,7 @@ export function avanzar(mundo, nCiclos) {
   // (una por ciclo, el nacimiento y la compactación).
   const conRutas = mundo.rutasDe !== null;
   let gRutas = g;
+  const conTrueque = mundo.trueque !== null; // dos minerales y trueque (experimento 26)
   const conRecursos = mundo.recursos !== null; // recursos que se agotan (experimento 29)
   if (conRutas) { g = 0; gMitad = 0; gElev = 0; }
   const conParasitos = mundo.parasitos !== null; // parásitos (experimento 24): tampoco hay ninguna rama en el turno
@@ -309,6 +314,7 @@ export function avanzar(mundo, nCiclos) {
     if (conParasitos) vivirParasitos(mundo, N0, t);
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
+    if (conTrueque) comerciarTodos(mundo, N0, i, sentido, est);
     if (conRecursos) { mundo.t = t; comerTodos(mundo, N0, i, sentido, est); }
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
     let nMuertos = 0;
@@ -648,7 +654,7 @@ export function avanzar(mundo, nCiclos) {
 
         // 7. Reproducción. Con la capacidad de reproducirse leída del cromosoma, quien
         // pasa del umbral solo lo intenta con la probabilidad que le dé su nivel.
-        let cria = E > umbral[i];
+        let cria = E > umbral[i] && (!conTrueque || puedeCriar(mundo, i));
         if (cria && umbralCria !== null) {
           tt = (((ra + rb) | 0) + rd) | 0;
           rd = (rd + 1) | 0;
@@ -869,6 +875,7 @@ export function avanzar(mundo, nCiclos) {
                   ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
+                if (conTrueque) nacerConTrueque(mundo, i, j, hc, est);
                 if (conRutas) nacerConRutas(mundo, i, j, est);
                 if (uniones !== null) nacerConUniones(mundo, i, j, naceUnida, vecinaUnida, est);
                 if (conParasitos) nacerConParasitos(mundo, i, j, est);
@@ -980,6 +987,7 @@ export function avanzar(mundo, nCiclos) {
         parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
         preferenciaAtaque1[hueco] = preferenciaAtaque1[u];
+        if (conTrueque) moverTrueque(mundo, hueco, u);
         if (conCromosoma) moverCromosoma(mundo, hueco, u);
         if (conCuerpo) {
           tamano[hueco] = tamano[u]; testigoTamano[hueco] = testigoTamano[u];

@@ -10,7 +10,7 @@ ingredientes hacen falta. Característica 1 de `FILOSOFIA.md`.
 ## Estado actual
 
 - **Hecho y comiteado en la rama:** mecanismo, tests, herramientas, tanda completa (21 series, 168 simulaciones, 28-12), análisis con los criterios fijados antes, ficha con resultados,
-  hallazgos 29.1 a 29.5, ideas, descripción, gráficas y el color «Aptitudes para cada recurso» en el mapa de la app. `origin/main` (`4623f12`) está juntado.
+  hallazgos 29.1 a 29.5, ideas, descripción, gráficas y el color «Aptitudes para cada recurso» en el mapa de la app. `origin/main` (`269deda`, con el experimento 26) está juntado.
 - **Resultado:** tres oficios en equilibrio en 8 semillas de 8; sin que cada recurso se agote por su lado, los que escasean no vuelven (casi por construcción).
 - **Revisión de las conclusiones atendida** (28-12). Lo más importante: a 1 casilla, que haya grupos o no depende del corte de 0,1 entre grupos; el veredicto no cambia y lo otro va como posterior (`resultados/corte-de-grupos.md`).
 - **Nada fusionado ni subido.** Falta la segunda pasada de la revisión.

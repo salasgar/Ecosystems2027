@@ -7,7 +7,7 @@ import { CIFRAS, medianaDeCifra } from '../motor/cifras.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
-import { clavesVisibles, colorConSentido, conLoVivido, conLuzPorZonas, conParasitos, conRecursos, conSuelo, conUniones } from './visibles.js';
+import { clavesVisibles, colorConSentido, conLoVivido, conLuzPorZonas, conParasitos, conRecursos, conSuelo, conTrueque, conUniones } from './visibles.js';
 import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -22,6 +22,7 @@ import { detalleParasitos } from './parasitos.js';
 import { detalleUniones, ESCALAS_UNIONES } from './uniones.js';
 import { detalleLuz, ESCALAS_LUZ } from './luz.js';
 import { detalleSuelo, ESCALAS_SUELO } from './suelo.js';
+import { detalleTrueque, ESCALAS_TRUEQUE } from './trueque.js';
 import { detalleCuerpo, ESCALAS_CUERPO } from './cuerpo.js';
 import { detalleRecursos, ESCALAS_RECURSOS } from './recursos.js';
 import { conTamano } from '../motor/tamano.js';
@@ -365,7 +366,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleSuelo(datos)}${detalleCuerpo(datos)}${detalleRecursos(datos)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleTrueque(datos)}${detalleSuelo(datos)}${detalleCuerpo(datos)}${detalleRecursos(datos)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -816,6 +817,14 @@ async function cargarExperimento(carpeta) {
       }
       abrirGrupo($('formulario'), 'luz');
     }
+    // Con trueque, la disposición a cambiar.
+    if (conTrueque(experimento.parametros)) {
+      if (!Object.hasOwn(ESCALAS_TRUEQUE, $('s-color').value)) {
+        $('s-color').value = 'disposicion';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'trueque');
+    }
     // Con suelo, lo que pide cada uno.
     if (conSuelo(experimento.parametros)) {
       if (!Object.hasOwn(ESCALAS_SUELO, $('s-color').value)) {
@@ -860,6 +869,7 @@ async function cargarExperimento(carpeta) {
       || (modoColor === 'parasitos' && !conParasitos(experimento.parametros))
       || (Object.hasOwn(ESCALAS_UNIONES, modoColor) && !conUniones(experimento.parametros))
       || (Object.hasOwn(ESCALAS_LUZ, modoColor) && !conLuzPorZonas(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_TRUEQUE, modoColor) && !conTrueque(experimento.parametros))
       || (Object.hasOwn(ESCALAS_SUELO, modoColor) && !conSuelo(experimento.parametros))
       || (Object.hasOwn(ESCALAS_CUERPO, modoColor) && !conTamano(experimento.parametros))
       || (Object.hasOwn(ESCALAS_RECURSOS, modoColor) && !conRecursos(experimento.parametros))

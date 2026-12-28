@@ -4,6 +4,7 @@
 import { validar } from './parametros.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
+import { prepararTrueque, sortearTrueque, ponerTrueque, datosTrueque, fallosDeTrueque } from './trueque.js';
 import { sortearCapacidades, TOTAL_CAPACIDADES } from './capacidades.js';
 import { prepararCromosomas, ponerCromosoma, letrasDeClon, parentescoDeClon, cromosomaDe, fallosDeCromosoma, LETRAS, LARGO_MINIMO } from './cromosoma.js';
 import { prepararUniones, ponerUniones, fallosDeUniones, cuantosUnidos } from './uniones.js';
@@ -217,6 +218,8 @@ export function crearMundo(parametros, semilla = 1) {
     // archivo guardado antes de que se anotaran.
     historial: { completo: true, cambios: [] },
     // Cromosoma circular (experimento 8; ver cromosoma.js). Sin él, null.
+    // (El estado de los minerales y el trueque, experimento 26, en trueque.js. Sin él, null.)
+    trueque: null,
     cromosoma: null,
     fundador: null,
     largoCromosoma: 0,
@@ -287,6 +290,7 @@ export function crearMundo(parametros, semilla = 1) {
   };
   for (const c of CAMPOS_REALES) mundo[c] = new Float64Array(capacidad);
   for (const c of CAMPOS_ENTEROS) mundo[c] = new Int32Array(capacidad);
+  if (p.trueque === 'si') prepararTrueque(mundo);
   if (p.cromosoma === 'si') {
     prepararCromosomas(mundo);
     // El arranque no acaba sin que haya nacido alguien: ver reponerArranque.
@@ -455,6 +459,7 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.candidato[i] = mundo.t - 1 + geometrica(mundo.azar, 8 * mundo.p.mortalidad);
   if (mundo.rastro) mundo.rastro.fill(-1, i * mundo.rastroLargo, (i + 1) * mundo.rastroLargo);
   if (mundo.vida) mundo.vida.fill(0, 4 * i, 4 * i + 4);
+  if (mundo.trueque !== null) ponerTrueque(mundo, i, genes);
   // Con cromosoma, las cifras del reparto se leen de él: el de `genes.cromosoma` o,
   // sin él, uno al azar (es lo último que se sortea).
   if (mundo.cromosoma !== null) ponerCromosoma(mundo, i, genes.cromosoma, genes.fundador);
@@ -560,6 +565,7 @@ export function genesAlAzar(mundo) {
       genes.fidelidad = entre(p.fidelidadInicialMin, p.fidelidadInicialMax);
     }
   }
+  if (p.trueque === 'si') Object.assign(genes, sortearTrueque(p, entre));
   // Con cromosoma no se sortean cifras: salen del cromosoma, que se sortea al colocarlo.
   if (p.capacidades !== 'no' && p.cromosoma !== 'si') {
     Object.assign(genes, sortearCapacidades(p, s));
@@ -672,6 +678,7 @@ function clonarVivos(mundo, cuantos, vivos) {
       cromosoma: mundo.cromosoma !== null ? letrasDeClon(mundo, o) : undefined,
       fundador: mundo.fundador[o],
       ...parentescoDeClon(mundo, o),
+      ...(mundo.trueque !== null ? { ...datosTrueque(mundo, o), mineralA: undefined, mineralB: undefined } : {}),
     };
     if (mundo.rutasDe !== null) genes.rutas = rutasDeClon(mundo, o);
     if (mundo.uniones !== null) { genes.apego = mundo.apego[o]; genes.testigoApego = mundo.testigoApego[o]; }
@@ -901,7 +908,7 @@ export function energiaTotal(mundo) {
  * (vacía si todo está bien). Para tests y depuración; no se usa en el bucle.
  */
 export function comprobarInvariantes(mundo) {
-  const fallos = mundo.recursos !== null ? fallosDeRecursos(mundo) : [];
+  const fallos = [...(mundo.trueque !== null ? fallosDeTrueque(mundo) : []), ...(mundo.recursos !== null ? fallosDeRecursos(mundo) : [])];
   const { n, m, N } = mundo;
   let ocupadas = 0;
   for (const [nombre, rejilla, animal] of [['plantas', mundo.rejilla, false], ['animales', mundo.rejillaAnimal, true]]) {
@@ -1105,6 +1112,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     // Con genes leídos del cromosoma: el nivel (0 a 14) de todas las capacidades encendidas.
     ...(mundo.genesLeidos.length > 0 ? { niveles: nivelesDe(mundo, i) } : {}),
     ...(mundo.cromosoma !== null ? { cromosoma: cromosomaDe(mundo, i), fundador: mundo.fundador[i] } : {}),
+    ...(mundo.trueque !== null ? { trueque: datosTrueque(mundo, i) } : {}),
     ...(mundo.cria !== null ? { cria: mundo.cria[i] } : {}),
     ...(mundo.probSexo !== null ? { sexo: 100 * mundo.probSexo[i] } : {}), // como `cria`, de 0 a 100
     // Con varios tipos de ataque leídos del cromosoma: las cifras de cada tipo, por orden.
