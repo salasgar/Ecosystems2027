@@ -2,12 +2,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal, cambiarParametros } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, colocar, comprobarInvariantes, energiaTotal, cambiarParametros, reponerArranque } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { intentarAtaque, numeroDeParejas, nacerConCapacidades } from '../js/motor/capacidades.js';
 import { carronaTotal, comerCarrona, descomponer, dejarCarrona } from '../js/motor/carrona.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { DEFINICIONES, validar } from '../js/motor/parametros.js';
+import { clavesVisibles } from '../js/ui/visibles.js';
 
 const ficha = JSON.parse(readFileSync(new URL('../experimentos/28-carrona/parametros.json', import.meta.url), 'utf8')).parametros;
 const base = { ...ficha, columnas: 16, filas: 16, poblacionArranque: 40, cuerpoCarrona: 20 };
@@ -158,7 +159,7 @@ test('carroña: al simular, los invariantes y el balance de energía cuadran', (
       - c.gastoFijo - c.movimiento - c.reproduccion - c.recorteCria - c.energiaMuertos, 1e-7);
     cerca(c.carronaGenerada, c.ingresoCarrona + c.carronaDescompuesta + carronaTotal(m), 1e-7);
     // Lo que ha ingresado cada uno en su vida: nunca negativo, y no más que lo de todos juntos.
-    assert.ok(suma(m.luzDe.subarray(0, m.N)) <= c.ingreso);
+    assert.ok(suma(m.luzGanada.subarray(0, m.N)) <= c.ingreso);
     assert.ok(suma(m.carronaDe.subarray(0, m.N)) <= c.ingresoCarrona * (1 + 1e-9));
     assert.ok(suma(m.propiaDe.subarray(0, m.N)) > 0 && suma(m.restosDe.subarray(0, m.N)) > suma(m.altosDe.subarray(0, m.N)));
   }
@@ -183,11 +184,11 @@ test('carroña: la cría empieza con sus ingresos a cero y la marca de su progen
   const m = crearMundo({ ...quieto }, 6);
   colocar(m, 8, 8, genes({ umbral: 100, cap: 5000, carronero: 30 }), 1000);
   m.marcaCarrona[0] = 7;
-  m.luzDe[0] = 5; m.cazaDe[0] = 6; m.carronaDe[0] = 8;
+  m.luzGanada[0] = 5; m.cazaDe[0] = 6; m.carronaDe[0] = 8;
   while (m.N === 1) avanzar(m, 1);
   assert.equal(m.marcaCarrona[1], 7);
-  assert.deepEqual([m.luzDe[1], m.cazaDe[1], m.carronaDe[1]], [0, 0, 0]);
-  assert.deepEqual([m.luzDe[0], m.cazaDe[0], m.carronaDe[0]], [5, 6, 8]);
+  assert.deepEqual([m.luzGanada[1], m.cazaDe[1], m.carronaDe[1]], [0, 0, 0]);
+  assert.deepEqual([m.luzGanada[0], m.cazaDe[0], m.carronaDe[0]], [5, 6, 8]);
 });
 
 test('carroña: se anota si la que se come es de presas propias, de presas ajenas o de otros muertos', () => {
@@ -239,4 +240,26 @@ test('carroña: guardar y cargar continúa igual, y las dos ramas de una bifurca
   assert.equal(new Set(m.numeroCarrona.subarray(0, m.N)).size, m.N); // un número para cada uno
   assert.deepEqual(comprobarInvariantes(sin), []);
   assert.ok(sin.cont.carronaGenerada < m.cont.carronaGenerada);
+});
+
+test('carroña: los clones del arranque llevan la cifra carroñera del organismo que copian', () => {
+  // Los clones solo existen con cromosoma o con rutas, y con cromosoma no hay carroña.
+  const rutas = JSON.parse(readFileSync(new URL('../experimentos/17-rutas-metabolicas/parametros.json', import.meta.url), 'utf8')).parametros;
+  const p = { ...rutas, columnas: 16, filas: 16, capacidades: 'absolutas', caracteristicaNeutra: 'si', cadenaTrofica: 'no', carrona: 'si', poblacionArranque: 40, clonesArranque: 'si' };
+  const m = crearMundo(p, 3);
+  assert.notEqual(m.carrona, null);
+  for (let k = 0; k < 10; k++) colocar(m, k, k, genes({ carronero: 37 }), 500);
+  reponerArranque(m);
+  assert.ok(m.cont.clonados > 0);
+  const deClones = Array.from(m.carronero.slice(m.N - m.cont.clonados, m.N));
+  assert.ok(deClones.every((g) => g === 37), String(deClones));
+  assert.deepEqual(comprobarInvariantes(m), []);
+});
+
+test('carroña: el panel enseña sus parámetros solo si está encendida, y el interruptor solo si puede encenderse', () => {
+  const visibles = (p) => ['carrona', 'cuerpoCarrona', 'exponenteCarronero'].map((k) => clavesVisibles(validar({ ...base, ...p })).has(k));
+  assert.deepEqual(visibles({}), [true, true, true]);
+  assert.deepEqual(visibles({ carrona: 'no' }), [true, false, false]);
+  assert.deepEqual(visibles({ cromosoma: 'si' }), [false, false, false]);
+  assert.deepEqual(visibles({ cadenaTrofica: 'si' }), [false, false, false]);
 });

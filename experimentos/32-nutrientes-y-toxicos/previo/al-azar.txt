@@ -1,0 +1,10 @@
+luz 2, nutriente 2, tóxico 1: viables de 5000 organismos al azar por tabla, cada ruta con probabilidad 0.5
+coste 0.2 | oeste | mediana 0.000 % | tablas con alguno 15 de 100
+coste 0.2 | este | mediana 0.000 % | tablas con alguno 12 de 100
+coste 0.2 | oeste con tóxico | mediana 0.000 % | tablas con alguno 24 de 100
+coste 0.2 | este con tóxico | mediana 0.000 % | tablas con alguno 25 de 100
+luz 2, nutriente 2, tóxico 1: viables de 5000 organismos al azar por tabla, cada ruta con probabilidad 0.125
+coste 0.2 | oeste | mediana 0.440 % | tablas con alguno 71 de 100
+coste 0.2 | este | mediana 0.500 % | tablas con alguno 68 de 100
+coste 0.2 | oeste con tóxico | mediana 0.340 % | tablas con alguno 70 de 100
+coste 0.2 | este con tóxico | mediana 0.300 % | tablas con alguno 71 de 100

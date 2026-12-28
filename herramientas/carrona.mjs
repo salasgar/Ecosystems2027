@@ -101,7 +101,7 @@ function seguir(m, anios) {
     const via = new Int8Array(N).fill(-1);
     const partes = [new Array(TRAMOS + 1).fill(0), new Array(TRAMOS + 1).fill(0)];
     for (let i = 0; i < N; i++) {
-      const l = m.luzDe[i];
+      const l = m.luzGanada[i];
       const c = m.cazaDe[i];
       const s = m.carronaDe[i];
       const w = franjas[Math.floor((m.fila[i] * FRANJAS) / m.m)];

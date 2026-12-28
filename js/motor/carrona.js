@@ -38,7 +38,7 @@ const RESTO_MINIMO = 1e-6;
 export const G_ALTA = 25;
 
 /** Arrays con un dato por organismo. `carronero` es un gen; los demás son anotaciones. */
-const INGRESOS = ['luzDe', 'cazaDe', 'carronaDe', 'propiaDe', 'dudosaDe', 'restosDe', 'altosDe'];
+const INGRESOS = ['luzGanada', 'cazaDe', 'carronaDe', 'propiaDe', 'dudosaDe', 'restosDe', 'altosDe'];
 export const CAMPOS_CARRONA = ['carronero', ...INGRESOS, 'marcaCarrona', 'numeroCarrona'];
 /** Arrays con un dato por casilla: de quién es la carroña que hay. */
 const CAMPOS_CASILLA = ['parteCaza', 'parteAltos', 'parteDudosa'];

@@ -71,3 +71,42 @@ Escrito el 2026-12-26, con todas las corridas terminadas. Los informes están en
 - **03:32, semilla 1** (exploración; es el mundo exportado hasta el año 10,6): convivencia en el 63 % de las
   muestras de los años 10 a 20, el único mundo de 18 que cumple el criterio. En él la puerta no se cierra
   (cociente de H2, 1,34).
+
+## Añadido tras una revisión
+
+Escrito el 2026-12-26 por la noche, después de ver todos los datos. Nada de esto es comprobación: es otra lectura de los mismos 18 mundos.
+
+- **No consta en git que el protocolo sea anterior a los datos**: entraron en el mismo commit (`4a5b014`).
+- **Convivencia:** solo 15 mundos llegan al año 10, así que es 1 de 15. En el 03:32 depende del mínimo que se pida a cada forma: 82 % de las
+  muestras con el 3 %, 63 % con el 5 % (el fijado), 34 % con el 7 % y 15 % con el 10 %.
+- **Umbral de luz:** el protocolo dice «la luz le cubre gastos» sin decir en qué latitud. Se usó el del ecuador. Con el de cada latitud, el 03:32
+  baja al 47,4 %, y ningún mundo cumple el criterio (`datos/umbral-por-latitud.txt`).
+- **Sitios nuevos del gen de la fotosíntesis:** 17 llegaron al 5 % de la población. H3 se miró en 12; los otros 5 venían de organismos
+  sembrados al azar al principio.
+- **Salidas del techo de defensa:** la medida 5 solo seguía el gen de la fotosíntesis. Siguiendo también el de la defensa hay cuatro mundos en que
+  se sale, no tres: en 02:57, semilla 8, se salió sin dejar de ser planta (`datos/salidas-del-techo.txt`).
+- **Herencia de «protegida» y «expuesta»:** se compara (parte que sigue − azar) / (1 − azar), a un año. Es peor en las protegidas en 6 de los 8
+  mundos con linajes duraderos, y prácticamente igual en 03:32 (0,90 y 0,90) y en 02:57, semilla 1 (0,93 y 0,95).
+
+## Comprobación con mundos nuevos
+
+Escrito el 2026-12-28. Las dos comprobaciones las diseñaron y corrieron otras sesiones, con el plan y los criterios comiteados antes de simular;
+aquí solo se recoge lo que dicen. Informes copiados en `datos/` (`replica-puerta-trasera*.txt` y `convivencia-repetida*.txt`); lo que lleva
+`-posterior` se contó después de ver los datos y es exploración.
+
+- **Salida del techo pasando por la caza** (`experimentos/08-cromosoma-circular/replica-puerta-trasera/REPLICA.md`; hallazgos 8.P1 a 8.P5).
+  Parámetros de las 02:57; 25 mundos con la mitad de la población topada (techo menor que 7), copiados con la puerta abierta y tapiada y
+  seguidos 10 años como mucho; escapar es que el 5 % de la población supere el techo de sus antepasadas. Con la puerta abierta escapan 15 de
+  25, 10 por la caza (40 %; IC 95 %: 23-59 %); tapiada, 7 (28 %; 14-48 %); 8 mundos escapan solo con ella abierta y ninguno al revés
+  (p = 0,004). Por la caza son 10 de 15 escapes (p = 0,15): no se demuestra que sea el camino habitual ni que haga falta. Sin ataques (8
+  mundos), ninguno escapa. Quién es planta se decide con el umbral de cada fila: estas cifras no existen con el del ecuador.
+  Posterior: con listones del 10 y el 20 % la diferencia entre abierta y tapiada no es significativa (p = 0,06 y 0,19); 60 de las 68
+  aperturas por la caza venían de topadas con ataque de 2 o más.
+- **Convivencia** (`experimentos/comprobaciones-16-19/PLAN.md`, apartados C2, C2b y C3). Parámetros de las 03:32, 20 años. Con el umbral
+  del ecuador, el de este artículo: 0 de 12 semillas nuevas cumplen la medida 1 (IC 95 %: 0-26 %; el que más, el 4 % del tiempo) y 0 de 12
+  con las tablas de código 1, 2 y 10 (el que más, el 37 %). Con el de cada fila, que es el que decide en aquel plan: 0 de 12 y 1 de 12.
+  Linaje duradero (H1), en 4 de 12 y en 4 de 12. Dos montones de defensa separados por el ataque típico: 2 de 11 mundos con el umbral de
+  fila (el fijado) y 1 de 8 con el del ecuador (posterior): no concluyente. Por el criterio de aquel plan, el artículo deja de decir «tres
+  formas de vida» y dice «cazadores y plantas a los dos lados de su ataque típico».
+- **Resultado para este protocolo.** La medida 1 (convivencia) no se repite. H1 se repite en otros mundos. H3 seguía desmentida; la
+  comprobación añade que la salida por la caza existe y que cerrarla reduce las salidas, sin ser la única.

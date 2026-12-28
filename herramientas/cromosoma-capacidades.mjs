@@ -12,6 +12,9 @@
 //   --muestra  cada cuántos días simulados se toma una muestra
 //   --cadaCsv  en el CSV se escribe una de cada tantas muestras (1: todas). No cambia el
 //              informe, que se calcula siempre con todas
+//   --detalle  «si» añade al final del CSV los acumulados de muertes y de energía (para dividir totales en
+//              vez de promediar cocientes) y, con sustancias, la fracción exacta de tres nichos: NO+NE, NO+SO
+//              y ninguna, estén o no entre los tres más frecuentes. No cambia nada más
 //   --armas    1: mide además qué ataques sirven de arma y cuántos armamentos distintos
 //              conviven (ver armas.mjs). Vale también con un solo tipo de ataque
 //   --resumenes archivo.json   guarda el resumen de cada semilla, para comparar series
@@ -85,11 +88,13 @@ const NOMBRES = {
   movilidad: 'movilidad', reproduccion: 'reproducción',
   toxico1: 'resistencia 1', toxico2: 'resistencia 2', nutriente1: 'absorción 1', nutriente2: 'absorción 2',
   ataque2: 'ataque 2', defensa2: 'defensa 2', ataque3: 'ataque 3', defensa3: 'defensa 3', ataque4: 'ataque 4', defensa4: 'defensa 4',
+  almacen: 'almacén', umbral: 'umbral', reserva: 'dote', distancia: 'distancia', longevidad: 'longevidad',
 };
 const LETRA = {
   fotosintesis: 'F', ataque: 'A', defensa: 'D', movilidad: 'M', reproduccion: 'R',
   toxico1: '1', toxico2: '2', nutriente1: 'a', nutriente2: 'b',
   ataque2: 'A₂', defensa2: 'D₂', ataque3: 'A₃', defensa3: 'D₃', ataque4: 'A₄', defensa4: 'D₄',
+  almacen: 'C', umbral: 'U', reserva: 'E', distancia: 'L', longevidad: 'V',
 };
 // Las capacidades de las sustancias, con el nombre corto de cada sustancia.
 const SUSTANCIAS = { toxico1: 'T1', toxico2: 'T2', nutriente1: 'N1', nutriente2: 'N2' };
@@ -315,6 +320,7 @@ function medir(mundo, azar, caps) {
       nichosEfectivos: N > 0 ? 1 / simpsonNichos : NaN,
       nichosConviven: N > 0 ? (nichosConviven >= 2 ? 1 : 0) : NaN,
       nichos: [...nichos].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, CLASES_FINALES).map(([t, k]) => [t, k / N]),
+      soloToxico1: porN(nichos.get('NO+NE') ?? 0), soloToxico2: porN(nichos.get('NO+SO') ?? 0), sinNicho: porN(nichos.get('ninguna') ?? 0),
       enSuNicho: porN(enSuNicho), anchoNicho: porN(anchoNicho),
       distanciaDentro, distanciaEntre,
       gastoToxicos: c.gastoToxicos, ingresoNutrientes: c.ingresoNutrientes, pasos: c.pasos,
@@ -394,6 +400,7 @@ if (!isMainThread) {
     hilos: Math.max(1, Math.min(availableParallelism() - 2, 6)),
     salida: null,
     cadaCsv: 1,
+    detalle: 'no',
     armas: 0,
     resumenes: null,
   });
@@ -753,7 +760,9 @@ if (!isMainThread) {
       ...(haySustancias ? ['clases_efectivas', 'clases_conviven', 'ajustados', 'les_falta', 'les_sobra', 'generalistas',
         'distancia_dentro', 'distancia_entre', 'energia_nutrientes', 'toxico_por_ciclo', 'clase_1', 'fraccion_clase_1', 'clase_2', 'fraccion_clase_2',
         'nichos_efectivos', 'nichos_conviven', 'en_su_nicho', 'zonas_por_nicho', 'nicho_1', 'fraccion_nicho_1', 'nicho_2', 'fraccion_nicho_2', 'nicho_3', 'fraccion_nicho_3',
-        ...zonas.flatMap((zona) => [`organismos_${zona.nombre}`, ...caps.map((c) => `nivel_${c}_${zona.nombre}`)])] : [])];
+        ...zonas.flatMap((zona) => [`organismos_${zona.nombre}`, ...caps.map((c) => `nivel_${c}_${zona.nombre}`)])] : []),
+      ...(opciones.detalle === 'si' ? ['total_nacimientos', 'total_depredacion', 'total_inanicion', 'total_azar', 'total_ingreso', 'total_ingreso_presas',
+        ...(haySustancias ? ['nicho_solo_toxico1', 'nicho_solo_toxico2', 'nicho_ninguna'] : [])] : [])];
     const filas = [cab.join(';')];
     for (const s of semillas) {
       for (const [k, m] of muestras.get(s).entries()) {
@@ -774,6 +783,8 @@ if (!isMainThread) {
             m.nichos[0]?.[0] ?? '', num(m.nichos[0]?.[1] ?? NaN), m.nichos[1]?.[0] ?? '', num(m.nichos[1]?.[1] ?? NaN), m.nichos[2]?.[0] ?? '', num(m.nichos[2]?.[1] ?? NaN),
             ...m.zonas.flatMap((z) => [z.n, ...caps.map((c) => num(z.nivel[c]))]),
           ] : []),
+          ...(opciones.detalle === 'si' ? [m.nacimientos, m.depredacion, m.inanicion, m.azar, num(m.ingreso), num(m.ingresoPresas),
+            ...(haySustancias ? [num(m.soloToxico1), num(m.soloToxico2), num(m.sinNicho)] : [])] : []),
         ].join(';'));
       }
     }
