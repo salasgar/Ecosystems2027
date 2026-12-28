@@ -238,7 +238,7 @@ intervalos en las tres series en que se repitieron.
 ### (a) ¿Hay un tamaño intermedio estable? **Sí**
 
 Desde pequeños, 0,990 [0,989; 0,991]; desde grandes, 0,989 [0,988; 0,990] (12 semillas cada uno). La diferencia, en
-logaritmo, es 0,001 [−0,001; 0,002]. En la segunda mitad no se mueve. Llegan en unos 100 días los pequeños y 40 los grandes. El
+logaritmo, es 0,001 [−0,001; 0,002]. En la segunda mitad no se mueve. Llegan en unos 100 días los pequeños y 40 los grandes (mirado después). El
 testigo, que muta igual, se queda en cada semilla en un sitio distinto. Se cumplen los cuatro puntos.
 
 ### (b) ¿Desaparece el óptimo si todo crece igual? **Sí**
@@ -327,8 +327,8 @@ la población baja: 471 de media mientras el tamaño medio está entre 0,9 y 1,3
 - Con caza hay **un solo tamaño** más frecuente, no grandes y pequeños conviviendo.
 - Con caza las crías que nacen son algo menores que los vivos (−0,03 en logaritmo con `caza-0.016`) y los comidos, menores aún (−0,07): criar favorece a los
   pequeños y no ser comido, a los grandes.
-- Con la mortalidad entre 4 y el almacén de 1,2 no cabe el 25 % de la luz; con el almacén para 10, el 1 %. El tamaño sale casi igual, 0,976 y 0,974: el almacén
-  solo importa si no deja criar.
+- Con la mortalidad entre 4 y el almacén de 1,2 no cabe el 25 % de la luz; con el almacén para 10, el 1 %. El tamaño sale casi igual, 0,976 y 0,974: en esa
+  comparación, perder energía por falta de sitio no lo mueve.
 
 ## Hallazgos
 
