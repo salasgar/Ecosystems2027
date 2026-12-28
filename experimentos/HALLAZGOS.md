@@ -590,7 +590,7 @@ El informe se rehízo después de la tanda por un fallo del programa, sin cambia
 Ficha: [31-tamano-superficie-volumen/EXPERIMENTO.md](31-tamano-superficie-volumen/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
 Cada organismo hereda su tamaño, *s*. La luz que capta va como *s*², lo que gasta en vivir y lo que da a la cría, como *s*³, y cada cría tiene además un coste fijo. Esos exponentes están puestos en las reglas. Todo vale para 64 × 32 casillas, luz uniforme, sin
 movimiento, con cuerpos que no crecen y 6 años.
-**31.1, 31.2 y los aciertos de 31.3 se deducen de las reglas**, y la cuenta estaba hecha antes de simular: la simulación los comprueba, no los descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». Lo único que la cuenta no esperaba es 31.5.
+**31.1, 31.2 y los aciertos de 31.3 se deducen de las reglas**, y la cuenta estaba hecha antes de simular: la simulación los comprueba, no los descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». La cuenta no esperaba dos cosas: el fallo de 31.3, que también sale de las reglas (el almacén, que se dejó fuera), y 31.5.
 Los dos arranques de cada serie usan los mismos números de semilla.
 
 - **31.1. La población se queda en un tamaño intermedio, el mismo empiece pequeña o grande.** 0,990 [0,989; 0,991] desde 0,3 y 0,989 [0,988; 0,990] desde 1,8 (12 semillas cada uno). Si todo crece como el cubo, no hay óptimo: de media en los años 3 a 6 es 34 y 46, y sigue subiendo (47 y 68 el último día; 12 y 12). Desde un tamaño de 5 casi no hay selección, y lo que sube después se debe sobre todo a la mutación.

@@ -18,7 +18,7 @@ la segunda y muy lejos de la primera. Las dos cosas se deducen de las reglas: la
 `unico-b2.5`, porque se dejó fuera el almacén, que ahí no permite criar a los grandes. Con caza en la que gana el mayor,
 el tamaño sube un 13 % con pocos ataques y un 34 % con cuatro veces más. Con dieciséis veces más, la serie queda «no concluyente» por el
 criterio fijado antes, porque una simulación se extinguió; lo que se ve en ella es que el tamaño llega a donde la luz solo da para mantenerse y
-quedan 10 organismos o menos en las 16 simulaciones. Es lo único que la cuenta no esperaba.
+quedan 10 organismos o menos en las 16 simulaciones. Eso no lo esperaba la cuenta.
 
 **La pregunta.** Lo que un cuerpo capta crece con su superficie (el cuadrado del tamaño) y lo que gasta, con
 su volumen (el cubo). Si el tamaño se hereda y muta, ¿se queda la población en un tamaño intermedio? ¿Es el
@@ -348,7 +348,7 @@ Al final quedan 10 o menos en las 16, y una se extinguió.
 Sin revisar por Juan Luis. Todo vale para un tablero de 64 × 32 con luz uniforme, sin movimiento, con cuerpos que no crecen y 6 años.
 
 **31.1, 31.2 y los aciertos de 31.3 se deducen de las reglas**, y la cuenta estaba hecha antes de simular. La simulación comprueba que la mutación, el espacio y el
-azar no lo estropean; no lo descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». Lo único que la cuenta no esperaba es 31.5.
+azar no lo estropean; no lo descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». La cuenta no esperaba dos cosas: el fallo de 31.3, que también sale de las reglas (el almacén, que se dejó fuera), y 31.5.
 
 - **31.1.** Si se capta como el cuadrado del tamaño, se gasta como el cubo y cada cría tiene un coste fijo, la población se queda en un tamaño intermedio, el mismo
   desde pequeños que desde grandes: 0,99. Si todo crece como el cubo, no hay óptimo y el tamaño sube.
