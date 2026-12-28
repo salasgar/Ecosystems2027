@@ -1,6 +1,6 @@
 # Traspaso: experimento 31 (tamaño, superficie y volumen)
 
-**Estado (28-12-2026):** tanda hecha (320 simulaciones) y analizada, con `origin/main` (`6264232`, con el experimento 30) ya juntado en la rama `experimento-31`. **Conclusiones revisadas por otro agente en una pasada (`notas/jornada-2026-12-26/revisiones/conclusiones-31.md`), con los cambios que pidió ya hechos; falta la segunda pasada. Sin fusionar en `main` y sin subir.** Sin revisar por Juan Luis.
+**Estado (28-12-2026):** tanda hecha (320 simulaciones) y analizada, con `origin/main` (`e0626a3`) ya juntado en la rama `experimento-31`. Conclusiones revisadas por otro agente en dos pasadas (`notas/jornada-2026-12-26/revisiones/conclusiones-31.md`); los cambios que pidió están hechos, y el último commit revisado es `cfb493e`. **Fusionado en `main` y subido el 28-12-2026.** Sin revisar por Juan Luis.
 
 - Ficha, criterios, resultados y hallazgos (31.1-31.5): `experimentos/31-tamano-superficie-volumen/EXPERIMENTO.md`. Los criterios se fijaron en `0bacb70`, antes de escribir la regla, y el (c) se corrigió en `606f7bf`, antes de la tanda; después no se han tocado. Lo mirado después está aparte y marcado.
 - Motor: `js/motor/tamano.js`, con enganches en `ciclo.js`, `mundo.js`, `capacidades.js` y `parametros.js`. Apagado por defecto (`tamano = no`) y sin gastar azar. Con el tamaño encendido, `validar` apaga `almacenCromosoma`, `umbralCromosoma` y `reservaCromosoma`: sin eso, guardar y cargar cambiaría la simulación.

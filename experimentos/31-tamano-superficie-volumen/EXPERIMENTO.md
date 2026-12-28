@@ -248,8 +248,9 @@ testigo, que muta igual, se queda en cada semilla en un sitio distinto. Se cumpl
 ### (b) ¿Desaparece el óptimo si todo crece igual? **Sí**
 
 Con los tres exponentes a 3, el tamaño medio de los años 3 a 6 es 34 [27; 44] desde pequeños y 46 [35; 61] desde grandes, y sigue subiendo: el último
-día es 47 y 68, con mundos entre 25 y 158 (12 semillas cada uno). La ecuación con mutación decía 15,4. Todos han pasado de 5 antes del día 200, y como se
-avisó antes de simular, desde ahí casi no hay selección: lo que sube después se debe sobre todo a la mutación, que solo encuentra pared por abajo. Como (a) y (b) son «sí», el criterio permite decir que **en estas reglas el óptimo se debe a que lo que
+día es 47 y 68, con mundos entre 25 y 158 (12 semillas cada uno). La ecuación con mutación decía 15,4. Todos han pasado de 5 el día 200, y
+desde ahí la ventaja de ser mayor es muy pequeña. La mutación sola no explica que siga subiendo, porque sube y baja por igual, y el testigo, que muta igual, acaba más alto que al
+empezar en 10 mundos de 24. Puede ser que la mutación siga dando pequeños y que esos críen menos; no se ha medido. Como (a) y (b) son «sí», el criterio permite decir que **en estas reglas el óptimo se debe a que lo que
 se gana crece menos que lo que se gasta, junto con un coste fijo por cría**. La otra mitad concuerda: sin
 coste fijo, el tamaño baja, y no se para en ningún sitio intermedio (0,007 de media en los años 3 a 6; 8 semillas por arranque).
 
@@ -278,7 +279,7 @@ mortalidad cambia por 12 entre las dos primeras y la ocupación pasa del 99 % al
 estas reglas no podía salir otra cosa. `despensa` se desplaza a 1,068 [1,068; 1,069]: cuenta también la primera cría, como se
 esperaba, aunque se predecía 1,11. `sin-coste-fijo` cumple su criterio (por debajo de 0,3): 0,007 en los dos arranques. Pero el
 criterio lo llamaba «baja hasta donde deja el ciclo», y ha bajado mucho más. El ciclo deja de distinguir tamaños hacia 0,1, y por ahí pasan todos antes del día
-210. Lo que baja después no lo explica la cuenta: lo más probable es que sea sobre todo mutación, sin nada que la frene.
+210. Lo que baja después no se ha medido a qué se debe; la mutación sola no basta, porque sube y baja por igual.
 
 ### (d) Depredación, exploratoria
 
@@ -330,7 +331,7 @@ Al final quedan 10 o menos en las 16, y una se extinguió.
 
 - **Control nuevo:** los mismos ataques, pero ganando siempre quien ataca, para que el tamaño no sirva en la pelea (8 + 8 simulaciones). El tamaño se queda en 0,968
   desde pequeños y 0,967 desde grandes, y en los años 3 a 6 viven 318 [317; 319] organismos de media, nunca menos de 265. Desde
-  pequeños, antes bajan todas a entre 44 y 130, y se recuperan. **No los hunde que haya tantos ataques, sino que gane el mayor.**
+  pequeños, antes bajan todas a entre 44 y 66, y se recuperan. **No los hunde que haya tantos ataques, sino que gane el mayor.**
 - Que no se extingan del todo es cosa de las reglas: la muerte al azar crece con los vecinos, así que quien se queda solo no muere.
 - Se parece a la carrera de tamaño del hallazgo 6.10. Allí el freno era que un cuerpo mayor costara más; aquí ya cuesta más, y con
   bastantes ataques ese freno no llega.
@@ -348,7 +349,7 @@ Al final quedan 10 o menos en las 16, y una se extinguió.
 Sin revisar por Juan Luis. Todo vale para un tablero de 64 × 32 con luz uniforme, sin movimiento, con cuerpos que no crecen y 6 años.
 
 **31.1, 31.2 y los aciertos de 31.3 se deducen de las reglas**, y la cuenta estaba hecha antes de simular. La simulación comprueba que la mutación, el espacio y el
-azar no lo estropean; no lo descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». La cuenta no esperaba dos cosas: el fallo de 31.3, que también sale de las reglas (el almacén, que se dejó fuera), y 31.5.
+azar no lo estropean; no lo descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». Lo que la cuenta no esperaba: el fallo de 31.3, que también sale de las reglas (el almacén, que se dejó fuera), 31.5 y cuánto sube el tamaño si todo crece como el cubo (decía 15,4; el último día son 47 y 68).
 
 - **31.1.** Si se capta como el cuadrado del tamaño, se gasta como el cubo y cada cría tiene un coste fijo, la población se queda en un tamaño intermedio, el mismo
   desde pequeños que desde grandes: 0,99. Si todo crece como el cubo, no hay óptimo y el tamaño sube.
@@ -396,7 +397,7 @@ aquí se empieza desde los dos lados y con un testigo. En vida artificial no hem
 | Mundo sin noche, sin estaciones y sin movimiento | ídem |
 | Caza con reparto fijo: solo evoluciona el tamaño | ídem |
 | Correcciones del análisis pedidas por la revisión independiente, aceptadas todas, antes de los datos | ídem |
-| Las dos pruebas posteriores (`unico-b2.5` con almacén para 2 crías y el control de `caza-0.064`) | Claude, 2026-12-28, después de ver los datos |
+| Las dos pruebas posteriores, de 16 simulaciones cada una (`unico-b2.5` con almacén para 2 crías y el control de `caza-0.064`; las dos primeras se repitieron dentro de las 32, así que se lanzaron 34), y ocho cortas, de año y medio, para describir lo que se ve en la app | Claude, 2026-12-28, después de ver los datos |
 | Correcciones de las conclusiones pedidas por un revisor independiente (solo texto; ningún veredicto cambia) | Claude, 2026-12-28 |
 | Series `almacen-10` y `caza-0.064`, añadidas tras los pilotos y antes de la tanda | ídem |
 
