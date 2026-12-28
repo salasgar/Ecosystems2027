@@ -13,7 +13,7 @@ límite, del 28 al 30-12, cuando ya se habían visto C1 y C2. No influyó: la ú
 | C3b | Depende de la tabla | **No concluyente** (p = 0,5) | 12, 4, 4 y 4 |
 | C4 | 19.1: en 120 años no hay una longitud única | **Se confirma** | 12 por partida |
 | C4 | 19.1: la longitud de partida deja huella | **De 20 a 40 letras, sí. De 40 a 80, no concluyente** | 12 por partida |
-| C5 | 16: hay persecución entre armas y talones | **Se confirma con γ = 1.** Con γ = 1,5 falta simular | 12 |
+| C5 | 16: hay persecución entre armas y talones | **Se confirma con γ = 1.** **Con γ = 1,5, sin simular:** pendiente de una tanda corta | 12 |
 
 **Lo que usa el artículo (C2, C2b y C3) está completo.** Solo falta C5 con γ = 1,5, que es del experimento 16.
 
@@ -56,7 +56,7 @@ Con la dispersión de las semillas nuevas, una diferencia de 17,5 letras se habr
 | Doble de luz | −1,2 [−11,6, 9,1] | −11,5 [−21,5, −1,4] | −8,1 [−18,0, 1,9] |
 | Poca mortalidad | 19,2 [12,2, 26,1] | 8,9 [2,9, 14,9] | 12,3 [6,7, 18,0] |
 
-Con el gasto de 0,02 y con poca mortalidad el acortamiento aguanta con las 18, pero es menor. Con nutrientes y con el gasto de 0,005 deja de verse. El 19.2 y el 19.4 no usan esta base.
+Con el gasto de 0,02 y con poca mortalidad el acortamiento aguanta con las 18, pero es menor. Lo de la poca mortalidad es **a los mismos años**: lleva muchas menos generaciones, y la ficha del 19 ya dice que «va más despacio, no a otro sitio». Con nutrientes y con el gasto de 0,005 deja de verse. El 19.2 y el 19.4 no usan esta base.
 
 **Predicción** (se confirma, con unas 17 letras): fallada.
 
@@ -159,7 +159,7 @@ ficha era correcta, pero no por el motivo que daba.
 
 **Predicción** (giro de 0,05 a 0,2): el signo, acertado; el tamaño, muy corto.
 
-**γ = 1,5: sin veredicto, porque no se ha simulado.** No cupo en la tercera tanda. El plan le da veredicto propio, así que está en la cola como `comp16-19-resto`, detrás de las demás. No la usa el artículo.
+**γ = 1,5: sin veredicto, porque no se ha simulado.** No cupo en la tercera tanda. El plan le da veredicto propio, así que queda pendiente de una tanda corta, que está en la cola como `comp16-19-resto`, detrás de las demás. No la usa el artículo.
 
 **Posterior: dos cosas más del 16 con estas 12 simulaciones** (γ = 1):
 
@@ -184,7 +184,7 @@ No he tocado ninguno: lo decide Juan Luis. «Auditoría» es `notas/jornada-2026
 
 | Frase actual | Propuesta | En qué se apoya |
 |---|---|---|
-| 17.1: «Con una química sorteada, la vida se enciende» | «En las 4 tablas de 100 que solo admiten cadenas de varias rutas, tienen tres o más maneras de vivir y en las que es viable menos de 1 de cada 10 000 organismos al azar, la vida se enciende en 46 de 48 ejecuciones» | `al-azar.txt.gz` del 17: solo cadenas, 32 tablas; de ellas, 14 con menos de 1 viable de cada 10 000; de esas, 4 con tres o más maneras. **La redacción de la auditoría no vale:** olvida esta última condición |
+| 17.1: «Con una química sorteada, la vida se enciende» | «En las 4 tablas de 100 que solo admiten cadenas de varias rutas, tienen tres o más maneras de vivir y en las que es viable menos de 1 de cada 10 000 organismos al azar, la vida se enciende en 46 de 48 ejecuciones» | `al-azar.txt.gz` del 17: solo cadenas, 32 tablas; de ellas, 19 con menos de 1 viable de cada 10 000 (14, entre 1 de cada 10 000 y 1 de cada 10 millones, que es la regla de la ficha); de esas, 4 con tres o más maneras. **La redacción de la auditoría no vale:** olvida esta última condición |
 | 17.2: «menos de lo que se fijó como criterio» | «…de 5 a 15 veces menos; con estas semillas no se puede decir si llega a las 10 que pedía el criterio» | Con 12 semillas, los cuatro intervalos contienen las 10 veces |
 | 17.3: «con luz 6, 3 veces menos» | «En la tabla 88, la ventaja pasa de unas 8 veces con luz 4 a unas 300 con luz 2. Con luz 5 o 6, de 2 a 3 de cada 6 ejecuciones se atascan» | La cifra de luz 6 deja fuera 3 de 6 ejecuciones |
 | **17.4: «en la 88 no [es la más fácil por azar]». Es un error** | «En la 88, donde por azar caería en ella el 55 %, la llevan 11 de 12. En las otras tres el azar ya la da entre el 67 y el 99,7 % y no se distingue» | En la 88 también es la más fácil: 0,546; la siguiente, 0,241. El error está también en la ficha del 17 (líneas 187-188 y 467) y en su `descripcion.html` (línea 25) |
@@ -198,7 +198,7 @@ Ninguno: no estaba en la auditoría ni lo he comprobado.
 | Frase actual | Propuesta | En qué se apoya |
 |---|---|---|
 | 19.1: «desde 20, 40 y 80 letras se llega a 57, 71 y 84. […] la longitud de partida deja huella» | «empezando en 20, 40 y 80 letras, en los años 90 a 120 hay 59, 74 y 85 (18 semillas por partida: las 6 de antes y 12 nuevas), y las dos primeras siguen creciendo. La diferencia está sobre todo en las letras de más. La de partida deja huella de 20 a 40; la de 80 se va acercando a las otras, y no se sabe si acaban juntándose» | C4 |
-| 19.3: «el cromosoma se alarga aunque las letras cuesten […] Solo con el gasto más alto crece menos» | «Partiendo de 40 letras, el cromosoma crece en 40 años con cualquier gasto probado. Con 0,02 queda más corto que con 0,01, unas 9 letras. Con gastos menores no se ve que se acorte» | Auditoría y C1 (posterior): 0,01 menos 0,02, 8,8 letras [1,3, 16,3] con 18 semillas de la base y 6 de la otra; con la base publicada eran 15,6 |
+| 19.3: «el cromosoma se alarga aunque las letras cuesten […] Solo con el gasto más alto crece menos» | «Partiendo de 40 letras, el cromosoma crece en 40 años con cualquier gasto probado. Con 0,02 queda más corto que con 0,01: 8,8 letras [1,3, 16,3] con las 18 semillas de la base, pero 5,4 [−2,3, 13,1] solo con las 12 nuevas, que no se distingue de cero. Con gastos menores no se ve que se acorte» | Auditoría y C1 (posterior): con la base publicada eran 15,6. Sin usar la base, 0,005 menos 0,02 da 7,6 [0,5, 14,7] (6 semillas por serie) |
 | **19.5: «Con tóxicos, el cromosoma es más corto: 44 letras frente a 62»** | «No está confirmado que con tóxicos el cromosoma sea más corto. Salió con las semillas 1 a 6 (44 letras frente a 62), pero con otras 12 la diferencia es de 3 letras, y puede ser cero (48 frente a 51). Sí hace falta más fotosíntesis: 13 frente a 10,5» | C1 |
 | Ficha del 19, «Los demás ecosistemas»: con nutrientes, «la longitud sale 11 letras menor que en la base y no sabemos por qué» | «Con nutrientes no está claro que sea más corto: la diferencia sale de una base más larga de lo normal» | C1 (posterior): 10,4 letras con la base publicada, 0,1 [−5,6, 5,9] con la nueva y 3,5 [−1,9, 9,0] con las 18 |
 | Ficha del 19: «Doble de luz: igual que la base» | «Con el doble de luz no se sabe si es más largo» | C1 (posterior): 11,5 letras más [1,4, 21,5] con la base nueva; 8,1 [−1,9, 18,0] con las 18 |
@@ -222,7 +222,8 @@ salvo donde se dice. Las de «dos montones» con ese umbral son posteriores a lo
 | 134 (174): «Queda por saber si las plantas protegidas y las expuestas son dos grupos o los extremos de uno solo» | Añadir: «En los mundos nuevos tampoco se ha podido decidir: la defensa forma dos montones en 1 de los 8 con cazadores suficientes» |
 | 143 (183): «Todos los mundos usan la misma tabla de claves para los genes. No se sabe qué pasaría con otra» | «Los 18 mundos usan la misma tabla de claves para los genes. Con otras tres, en 12 mundos con los parámetros de las 03:32, la convivencia no llegó al listón en ninguno; el que más, el 37 % del tiempo. Los linajes duraderos de cazadores salen en 4 de esos 12. Lo demás no se ha mirado con otras tablas» |
 | 144 (184): «Con ese criterio [el de cada latitud], ningún mundo llegaría al listón» | Añadir: «De los nuevos, tampoco ninguno de los 12 con los mismos parámetros (el que más, el 24 %); con otras tablas, 1 de 12 y por poco (51 %)» |
-| 150 (190): «Hay una repetición preparada, con mundos nuevos, para comprobar la convivencia y la salida por la caza» | «Se han repetido con mundos nuevos la convivencia, que no vuelve a salir en 12, y la salida por la caza, que sale en 10 de 25» (esto último, hallazgo 8.P1) |
+| 150 (190): «Hay una repetición preparada, con mundos nuevos, para comprobar la convivencia y la salida por la caza» | «Se han repetido con mundos nuevos la convivencia, que no vuelve a salir en 12, y la salida por la caza, que sale en 10 de 25» (esto último, hallazgo 8.P1, con los parámetros de las 02:57; la convivencia, con los de las 03:32) |
+| 86 (123), 128 (168) y 134 (174): siguen diciendo «las tres formas» | Si se cambia la 54, unificarlas: «cazadores y plantas a los dos lados de su ataque típico», o «los tres grupos» si antes se ha dicho que dos de ellos son los lados de un corte. C2b no permite presentarlas como tres formas de vida |
 
 ## Límites
 

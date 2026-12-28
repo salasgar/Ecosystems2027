@@ -364,7 +364,7 @@ arriba no se han cambiado: el informe propone cómo quedarían.
 - **C4. En 120 años no se llega a una longitud única (19.1): confirmado,** con 12 semillas nuevas por partida. Empezando en 20, 40 y 80 letras, en los años 90 a 120 hay 60, 75 y 86, y las dos primeras siguen creciendo. La de partida deja huella de 20 a 40; de 40 a 80 no
   es concluyente, y la distancia se va reduciendo.
 - **C5. En el experimento 16 hay persecución entre armas y talones,** con 3 armas y γ = 1 (12 semillas): el arma sube después de que suba el talón que aprovecha, y en los repartos que no hacen nada no pasa. Va
-  más deprisa que un año. Con γ = 1,5 falta simularlo.
+  más deprisa que un año. **Con γ = 1,5 no se ha simulado:** está pendiente de una tanda corta.
 
 C1 y C4 son con la regla publicada de mutación de longitud (al nacer y por letra).
 
