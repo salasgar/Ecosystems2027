@@ -1,0 +1,54 @@
+diff --git a/herramientas/armas.mjs b/herramientas/armas.mjs
+index 7abe1d4..b62f279 100644
+--- a/herramientas/armas.mjs
++++ b/herramientas/armas.mjs
+@@ -142,6 +142,8 @@ function medir(mundo, semilla, dia, dif, comidas) {
+   let nefTalones = 0, nefTalonesT = 0;
+   const e = new Array(n).fill(0);
+   const v = new Array(n).fill(0);
++  const te = new Array(n).fill(0); // eficacia que darían los repartos testigo con el mismo armamento
++  const tv = new Array(n).fill(0);
+   const histF = new Array(TRAMOS_F).fill(0);
+   const dominante = new Array(n).fill(0);
+   const talon = new Int8Array(N);
+@@ -160,6 +162,10 @@ function medir(mundo, semilla, dia, dif, comidas) {
+     for (let a = 0; a < n; a++) {
+       e[a] += A.eficacia[b + a];
+       v[a] += A.v[b + a];
++      if (conTestigos) {
++        te[a] += Math.pow(W / 100, mundo.p.exponenteFotosintesis) * Math.pow(A.testigoW[b + a] / 100, mundo.p.exponenteArmas);
++        tv[a] += A.testigoV[b + a];
++      }
+       expuesta += A.expuesta[b + a];
+       if (A.v[b + a] > mayor) { mayor = A.v[b + a]; cual = a; }
+     }
+@@ -183,6 +189,7 @@ function medir(mundo, semilla, dia, dif, comidas) {
+     F: sumaF / d, W: sumaW / d, plantas, gasto: sumaGasto / d, V: sumaV / d,
+     nefTalones: nefTalones / d, nefTalonesT: nefTalonesT / d,
+     e: e.map((x) => x / d), v: v.map((x) => x / d),
++    te: te.map((x) => x / d), tv: tv.map((x) => x / d),
+     histF, dominante, grupos,
+     mosaico: mosaico(mundo, talon),
+     mosaicoT: conTestigos ? mosaico(mundo, talonT) : { parejas: 0, iguales: 0 },
+@@ -313,6 +320,7 @@ if (!isMainThread) {
+     hilos: Math.max(1, Math.min(availableParallelism() - 2, 6)),
+     salida: null,
+     mapas: null,
++    series: null,
+   });
+   const { anios, muestra, media: aniosMedia, persecucion, hilos, salida, mapas } = opciones;
+   const semillas = [...opciones.semillas].sort((a, b) => a - b); // el informe va siempre ordenado por semilla
+@@ -560,6 +568,13 @@ if (!isMainThread) {
+     writeFileSync(salida, filas.join('\n') + '\n');
+     console.error(`Serie anual guardada en ${salida}`);
+   }
++  if (opciones.series) {
++    // Todas las muestras, con las mismas medidas en los repartos testigo (comprobaciones del 2026-12-26).
++    const cab = ['semilla', 'dia', 'N', ...['e', 'v', 'te', 'tv'].flatMap((l) => Array.from({ length: n }, (_, a) => `${l}${a + 1}`))];
++    const filas = [cab.join(';')];
++    for (const s of semillas) for (const m of muestras.get(s)) filas.push([s, m.dia, m.N, ...[...m.e, ...m.v, ...m.te, ...m.tv].map(num)].join(';'));
++    writeFileSync(opciones.series, filas.join('\n') + '\n');
++  }
+   if (mapas) {
+     const trozos = [];
+     for (const s of semillas) for (const { anio, filas } of mapasDe.get(s)) trozos.push(`# semilla ${s}, año ${f(anio)}`, ...filas, '');

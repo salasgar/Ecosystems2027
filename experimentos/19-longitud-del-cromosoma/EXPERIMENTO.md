@@ -217,6 +217,39 @@ ANIOS=120 TOPE=5400 SOLAS="base desde-20 desde-80 solo-luz" \
 vuelta, así que 17 no es el mínimo para tener la fotosíntesis. Esos organismos la tienen incompleta (nivel
 medio 9,6).
 
+## Longitud óptima según el gasto por letra
+
+Pedido por Juan Luis el 2026-12-26: «Me interesa saber cuál es la longitud óptima del cromosoma en función de cuánto
+cuesta mantener cada letra». Plan, criterios y predicciones, escritos antes de simular, y resultados completos:
+[`optimo-por-gasto/PLAN.md`](optimo-por-gasto/PLAN.md). Analizado el 2026-12-27; sin revisar por Juan Luis.
+
+**Otro mundo, para que la evolución vaya más deprisa:** el de este experimento con mortalidad 0,001, luz 12 y mutación de
+longitud 0,02. Siete gastos por letra, de 0,00125 a 0,08, partiendo de 20 y de 80 letras, 8000 generaciones (unos 25
+años). Se hicieron 57 de las 80 simulaciones: tres semillas por partida en cada gasto. Se mide el último cuarto.
+
+| Gasto por letra | Letras | ¿Desde 20 y desde 80 se juntan? | Útiles | De más |
+|---|---|---|---|---|
+| 0,00125 | 286 ± 62 | no, y siguen creciendo | 55 | 231 |
+| 0,0025 | 198 ± 34 | no, y siguen creciendo | 53 | 145 |
+| 0,005 | 188 ± 25 | no, y siguen creciendo | 53 | 135 |
+| 0,01 | 100 ± 7 | sí (diferencia −4 ± 15) | 51,5 | 49 |
+| 0,02 | 71 ± 3 | sí (−1 ± 7) | 47,6 | 23 |
+| 0,04 | 47,5 ± 0,5 | sí (−1,2 ± 1,0) | 41,3 | 6 |
+| 0,08 | 31,9 ± 0,5 | sí (−0,9 ± 1,0) | 30,3 | 1,6 |
+
+![Longitud del cromosoma según el gasto por letra](optimo-por-gasto/longitud-segun-gasto.svg)
+
+- **Con 0,01 por letra o más, hay longitud óptima, y es más corta cuanto más cuesta la letra.** Se ajusta a unas
+  8,1 × gasto^−0,55: al doblar el gasto, el cromosoma se acorta casi un tercio. Es un ajuste a cuatro gastos, no una ley.
+  Con 0,01 el acuerdo entre partidas es débil (no se descarta una diferencia de 30 letras), y en todos el óptimo es una
+  franja por la que la longitud va y viene (de 65 a 150 letras con 0,01; de 28 a 35 con 0,08).
+- **Con 0,005 o menos, no hay óptimo en 8000 generaciones:** 16 de las 18 simulaciones seguían creciendo.
+- **El gasto quita sobre todo letras de más** (de 231 a 2). Las útiles bajan menos (de 55 a 30): los genes se solapan
+  más y menos organismos tienen defensa y ataque.
+- **Depende también de la mutación de longitud y de la luz, al revés de lo que predije para la mutación.** Con 0,01 por
+  letra: mutación de longitud 0,05, 51 letras (frente a 100), con menos genes útiles y menos organismos; luz 6, 46. Con
+  0,005, la tasa publicada, no se distingue y tampoco se juntan en 8000 generaciones, como en las corridas de 120 años.
+
 ## Hallazgos
 
 - **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
@@ -232,6 +265,18 @@ medio 9,6).
 - **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una fotosíntesis de
   casi 13, y lo probable es que quede poca energía para letras; no está comprobado.
 
+Ampliación del 2026-12-27, [longitud según el gasto](#longitud-óptima-según-el-gasto-por-letra), sin revisar por Juan Luis:
+
+- **19.6. Con letras caras hay una longitud óptima, y es más corta cuanto más cuesta la letra.** En un mundo de más
+  recambio (mortalidad 0,001, luz 12, mutación de longitud 0,02), desde 20 y desde 80 letras se llega a 100, 71, 47,5 y
+  32 letras con gastos de 0,01, 0,02, 0,04 y 0,08. Se ajusta a unas 8 × gasto^−0,55. Con 0,005 o menos, en 8000
+  generaciones no se juntan y siguen creciendo.
+- **19.7. El gasto quita sobre todo letras de más:** de 231 a 2. Las útiles bajan de 55 a 30, porque los genes se
+  solapan más y se pierden en parte la defensa y el ataque.
+- **19.8. Con más mutación de longitud, el cromosoma queda más corto, no más largo:** con 0,05 por letra, 51 letras
+  frente a 100, y con menos letras útiles y menos organismos. Con luz 6 también queda más corto (46). Por qué, no está
+  comprobado.
+
 ## Notas y límites
 
 - **Entre series hay más diferencia de la que dice el error típico.** El gasto de 0,005 da 56,0 ± 1,1 y el de 0,01,
@@ -246,4 +291,4 @@ medio 9,6).
 1. **Por qué no se juntan:** ver si las letras de más se mueven al azar una vez que la población está en una
    longitud, o si hay algo que las sujeta. Las corridas largas de 120 años ya están hechas.
 2. `gratis` con más semillas, para separar las dos explicaciones de por qué crece.
-3. Otra tasa de `mutacionLongitud`: si las letras de más dependen de ella, son cosa de la mutación.
+3. Otra tasa de `mutacionLongitud`: si las letras de más dependen de ella, son cosa de la mutación. (Probadas 0,005 y 0,05 en otro mundo, con 0,01 por letra: hallazgo 19.8.)

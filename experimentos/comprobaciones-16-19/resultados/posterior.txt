@@ -1,0 +1,89 @@
+Análisis posteriores a los datos: no estaban en PLAN.md y no cambian ningún veredicto.
+
+## C1. Letras de media en los años 20 a 40: semillas publicadas (1 a 6) y nuevas (7 a 18)
+base: publicadas, 61,6 [55,2, 67,9]; nuevas, 51,3 [46,6, 56,1]; publicadas menos nuevas, 10,2 [3,1, 17,4]
+tóxicos: publicadas, 44,1 [37,1, 51,1]; nuevas, 48,0 [44,2, 51,9]; publicadas menos nuevas, -3,9 [-11,2, 3,4]
+base publicada menos tóxicos publicados: 17,4 [9,2, 25,7]. Nutrientes publicados: 51,2 [47,0, 55,4]
+las 18 juntas (incluyen las que dieron la idea): base menos tóxicos, 8,0 [2,9, 13,1]
+base publicada menos base nueva: p = 0,009
+con la dispersión de las semillas nuevas, C1 habría confirmado una diferencia real de 17,5 letras el 100 % de las veces, y una de 8,75, el 85 % (aproximado)
+Las demás comparaciones publicadas del 19 con esa base (años 20 a 40; serie | base publicada menos serie | base nueva menos serie | las 18 de la base menos serie):
+coste-0.005 (6 semillas) | 8,0 [1,5, 14,5] | -2,2 [-7,5, 3,1] | 1,2 [-3,6, 6,0]
+coste-0.02 (6 semillas) | 15,6 [7,4, 23,9] | 5,4 [-2,3, 13,1] | 8,8 [1,3, 16,3]
+nutrientes (6 semillas) | 10,4 [3,6, 17,1] | 0,1 [-5,6, 5,9] | 3,5 [-1,9, 9,0]
+gratis (6 semillas) | 4,1 [-8,8, 17,1] | -6,1 [-18,8, 6,7] | -2,7 [-15,4, 10,0]
+mas-luz (6 semillas) | -1,2 [-11,6, 9,1] | -11,5 [-21,5, -1,4] | -8,1 [-18,0, 1,9]
+poco-recambio (6 semillas) | 19,2 [12,2, 26,1] | 8,9 [2,9, 14,9] | 12,3 [6,7, 18,0]
+desde-20 (6 semillas) | 26,0 [18,6, 33,3] | 15,7 [9,2, 22,3] | 19,1 [12,9, 25,4]
+desde-80 (6 semillas) | -10,7 [-22,2, 0,8] | -20,9 [-32,1, -9,7] | -17,5 [-28,7, -6,3]
+solo-luz (6 semillas) | 28,1 [21,5, 34,7] | 17,9 [12,4, 23,4] | 21,3 [16,2, 26,4]
+gasto 0,005 menos gasto 0,02 (no usa la base): 7,6 [0,5, 14,7]
+
+## C4. Letras útiles y de más, años 60 a 120, 12 semillas nuevas
+desde 20: útiles 45,7 [44,1, 47,3]; de más 9,8 [7,9, 11,8]
+desde 40: útiles 50,7 [49,3, 52,2]; de más 20,3 [15,3, 25,3]
+desde 80: útiles 51,9 [51,4, 52,5]; de más 34,4 [27,2, 41,6]
+40 menos 20: útiles 5,0 [3,0, 7,1]; de más 10,4 [5,2, 15,7]
+80 menos 40: útiles 1,2 [-0,3, 2,7]; de más 14,2 [5,8, 22,5]
+80 menos 20: útiles 6,2 [4,6, 7,9]; de más 24,6 [17,3, 31,9]
+Años 90 a 120, las 6 semillas publicadas y las 12 nuevas juntas (18 por partida):
+desde 20: 58,8 [55,2, 62,4] (publicadas, 57,1; nuevas, 59,6)
+desde 40: 73,8 [68,5, 79,1] (publicadas, 71,3; nuevas, 75,1)
+desde 80: 85,4 [79,0, 91,9] (publicadas, 83,5; nuevas, 86,4)
+40 menos 20: 15,0 [7,3, 22,7] (98,3 %)
+80 menos 40: 11,6 [1,6, 21,6] (98,3 %)
+80 menos 20: 26,6 [17,7, 35,6] (98,3 %)
+Años 50 a 60, 80 menos 40 y 40 menos 20 (publicadas; nuevas):
+80 menos 40: 0,6 [-12,8, 14,0]; 25,4 [18,4, 32,5]
+40 menos 20: 31,4 [21,7, 41,1]; 14,9 [9,2, 20,6]
+¿Siguen creciendo? Años 110 a 120 menos años 80 a 90, dentro de cada semilla nueva:
+desde 20: 7,4 [3,1, 11,6]
+desde 40: 7,1 [2,3, 11,8]
+desde 80: 3,8 [-3,9, 11,5]
+
+## C2, C2b y C3 con cada umbral por separado (el plan decide con el de latitud; el artículo usa el del ecuador)
+umbral de ecuador | C2, 12 semillas nuevas | cumplen 0 de 12 (de 0 % a 26 %) | el que más, el 4 % del tiempo
+umbral de ecuador | C3, tablas 1, 2 y 10 | cumplen 0 de 12 (de 0 % a 26 %) | el que más, el 37 % del tiempo
+umbral de ecuador | el mundo del artículo | cumplen sí | el que más, el 63 % del tiempo
+umbral de ecuador | C2b | dos montones más de la mitad del tiempo en 1 de 8 (de 0 % a 53 %) mundos con cazadores
+umbral de latitud | C2, 12 semillas nuevas | cumplen 0 de 12 (de 0 % a 26 %) | el que más, el 24 % del tiempo
+umbral de latitud | C3, tablas 1, 2 y 10 | cumplen 1 de 12 (de 0 % a 38 %) | el que más, el 51 % del tiempo
+umbral de latitud | el mundo del artículo | cumplen no | el que más, el 47 % del tiempo
+umbral de latitud | C2b | dos montones más de la mitad del tiempo en 2 de 11 (de 2 % a 52 %) mundos con cazadores
+
+## C2 y C3. Quiénes son los «cazadores» y qué forma falta (años 10 a 20)
+mundo | cazadores con el umbral por fila, parte de la población | de ellos, los que en el ecuador serían plantas | energía de los cazadores que viene de presas (clasificación del artículo; al menos) | muestras con menos del 5 %: cazadores / expuestas / protegidas (con menos de 50 cazadores no se separan las plantas, y cuentan como que faltan las dos)
+t0-s1 | 25,6 % | 4 % | 89 % | 16 % / 0 % / 37 %
+t0-s2 | 4,8 % | 38 % | 100 % | 62 % / 7 % / 61 %
+t0-s3 | 0,7 % | 9 % | 100 % | 100 % / 39 % / 31 %
+t0-s4 | 0,5 % | 97 % | 100 % | 100 % / 39 % / 36 %
+t0-s5 | 1,6 % | 94 % | 100 % | 90 % / 25 % / 9 %
+t0-s6 | 0,1 % | 61 % | 100 % | 100 % / 84 % / 73 %
+t0-s7 | 1,7 % | 58 % | 100 % | 88 % / 16 % / 34 %
+t0-s8 | 1,7 % | 98 % | 80 % | 99 % / 78 % / 23 %
+t0-s9 | 2,1 % | 48 % | 100 % | 96 % / 2 % / 33 %
+t0-s10 | 0,6 % | 45 % | 100 % | 100 % / 0 % / 16 %
+t0-s11 | 2,7 % | 95 % | 99 % | 76 % / 4 % / 4 %
+t0-s12 | 2,7 % | 93 % | 98 % | 97 % / 0 % / 0 %
+t0-s13 | 1,7 % | 33 % | 100 % | 100 % / 0 % / 100 %
+t1-s2 | 0,3 % | 79 % | 93 % | 100 % / 52 % / 31 %
+t1-s3 | 0,2 % | 85 % | 99 % | 100 % / 54 % / 53 %
+t1-s4 | 0,2 % | 75 % | 100 % | 100 % / 42 % / 40 %
+t1-s5 | 5,2 % | 21 % | 81 % | 49 % / 0 % / 0 %
+t2-s2 | 1,6 % | 90 % | 100 % | 96 % / 6 % / 7 %
+t2-s3 | 0,5 % | 89 % | 100 % | 100 % / 10 % / 10 %
+t2-s4 | 1,9 % | 45 % | 100 % | 97 % / 11 % / 5 %
+t2-s5 | 2,6 % | 35 % | 99 % | 100 % / 0 % / 0 %
+t10-s2 | 1,0 % | 72 % | 100 % | 96 % / 59 % / 13 %
+t10-s3 | 2,0 % | 98 % | 100 % | 100 % / 50 % / 19 %
+t10-s4 | 0,8 % | 88 % | 100 % | 100 % / 37 % / 17 %
+t10-s5 | 3,2 % | 99 % | 94 % | 84 % / 0 % / 0 %
+Plantas fuera de sitio entre los cazadores de los 24 mundos nuevos: mediana, 77 %; de 9 % a 99 %; más de la mitad en 16 de 24.
+
+## C5. γ = 1: ¿hay una vuelta de duración fija? ¿Qué retraso lleva el arma respecto al talón (últimos 30 de 40 años)
+12 semillas. Vuelta más marcada (segundo máximo de la autocorrelación): 430 [321, 539] días; por semillas, 560 720 250 680 550 420 430 310 240 480 240 280. La correlación en ella es de solo 0,08 [0,06, 0,09]: no hay una duración fija.
+Mejor retraso del arma tras el talón: 39 [37, 41] días (correlación, 0,53 [0,52, 0,55]).
+
+## Experimento 16, γ = 1, semillas 7 a 18: especialistas, generalistas y niveles tróficos (de los informes g1-a.txt y g1-b.txt)
+Especialistas, 19,3 [17,3, 21,3] % de los cazadores (testigo, 10,7); generalistas, 19,0 [18,0, 20,0] % (testigo, 30,7). Los dos pasan del 10 % en 12 de 12 semillas; los dos superan a su testigo en 0.
+Cazadores en la población, 13,4 [12,5, 14,4] %; de las presas, eran cazadores 13,4 [12,6, 14,3] %. Razón, 1,00 [0,99, 1,01].

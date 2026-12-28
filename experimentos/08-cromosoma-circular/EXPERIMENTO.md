@@ -15,6 +15,9 @@ defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en
 zonas del tablero y no en otras) está hecha y en `main` desde el 2026-12-26, también con entrada propia.
 Faltan las corridas largas con nutrientes.
 
+**La [réplica de la «puerta trasera»](replica-puerta-trasera/REPLICA.md)** (característica 12) comprueba, con criterios escritos antes de simular y 25 mundos nuevos, la
+salida del tope que contó el artículo [«Callejones con puerta trasera»](../../articulos/callejones-evolutivos/index.html). No comprueba lo demás que cuenta: la convivencia de tres formas de vida y los linajes duraderos de cazadores. Hecha el 2026-12-28 (hallazgos 8.P1 a 8.P5).
+
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
 [IDEAS.md](../IDEAS.md)):
@@ -553,6 +556,14 @@ primera parte, número a número.
 | `velocidadCromosoma` | 0,5 | velocidad con el nivel 14 de movilidad |
 | `reproduccionCromosoma` | `no` | `si`: la probabilidad de intentar criar se lee del cromosoma |
 | `probCriaSinCodigo` | 0,002 | probabilidad por ciclo de intentar criar sin el código de la reproducción |
+
+Desde el 2026-12-26 se pueden leer también del cromosoma, cada una con su opción, el almacenamiento
+(`almacenCromosoma`), el umbral de reproducción (`umbralCromosoma`), la energía que se da a la cría
+(`reservaCromosoma`), la distancia de nacimiento (`distanciaCromosoma`) y la longevidad
+(`longevidadCromosoma`). Las pidió Juan Luis («que más capacidades dependan del cromosoma»); la lista
+concreta y los valores por defecto son de Claude, **sin revisar por Juan Luis**. En las corridas de
+esta ficha están apagadas y no hay nada medido con ellas. Las reglas, en
+[ESPECIFICACION.md](../../ESPECIFICACION.md).
 
 **Decisiones**
 
@@ -1132,8 +1143,8 @@ tipo**, y entonces todo da lo mismo que antes, número a número.
   «Capacidades» dibuja la media de cada tipo, y al pulsar en un organismo salen todos sus niveles.
 - **Para medir:** `herramientas/cromosoma-capacidades.mjs` añade cuántos ataques y cuántas defensas
   lleva cada organismo, y qué parte de las peleas y de los comidos es de cada tipo.
-- **Sin corridas todavía.** Solo se ha comprobado que funciona (dos semillas, 3 años, 150 letras, tres
-  tipos): no hay resultados sobre si con más tipos hay más biodiversidad.
+- **Sin resultados todavía.** La comparación de 1, 2, 3 y 4 tipos está preparada (ver
+  [«Corridas de los tipos de ataque»](#corridas-de-los-tipos-de-ataque)).
 - Tests: `tests/cromosoma-tipos-ataque.test.js` (18).
 
 | Decisión | Quién | Por qué |
@@ -1142,6 +1153,173 @@ tipo**, y entonces todo da lo mismo que antes, número a número.
 | Hasta cuatro tipos | Claude, revisable | Con las letras de la nota hay 24 códigos posibles, y con cuatro tipos ya se usan 16 |
 | Solo se ataca con los ataques que se tienen | Claude, revisable | En el experimento 6 el tipo se sortea aunque no se tenga ese ataque; aquí, el que se especializara en uno perdería casi todos los intentos |
 | Al azar entre los que tiene, por defecto | Claude, revisable | Es lo más parecido al experimento 6. La otra regla queda como opción |
+
+#### Corridas de los tipos de ataque
+
+**Estado (2026-12-26): hechas.** Pedidas por Juan Luis; el diseño es de Claude, revisable. Los hallazgos
+(8.26 a 8.30) están sin revisar por Juan Luis.
+
+**Preguntas**
+
+1. Con más tipos de ataque, cada uno con su defensa, ¿hay más biodiversidad?
+2. ¿Hay más depredación? Para estar a salvo hacen falta más defensas.
+3. ¿Depende de que quepan en el cromosoma?
+4. ¿Cambia con los años el ataque que más mata, porque la población se defiende del que manda?
+
+**Diseño.** La base es la de la segunda parte (tablero de 64 × 32, luz 4, mortalidad 3,5 · 10⁻⁵,
+combate determinista, sin parentesco), con lo que Juan Luis decidió para la tercera: 100 años y
+mutación de 0,005 por letra, para dar tiempo a que aparezcan los códigos. Semillas 1 a 6. El resumen
+de cada semilla es la media de los años 50 a 100.
+
+| Nº | Qué | Series |
+|---|---|---|
+| 18 | 1, 2, 3 y 4 tipos, con 150 y con 300 letras | 8 |
+| 19 | Control: 4 tipos con `frecuenciaAtaque=0`, con 150 y con 300 letras | 2 |
+| 20 | 4 tipos con `usoAtaques=mejor`, con 150 y con 300 letras | 2 |
+
+- **Las dos longitudes** separan el efecto de los tipos del de la falta de sitio. Contando la que no
+  hace nada, con 1, 2, 3 y 4 tipos hay 6, 8, 10 y 12 capacidades, que enteras ocupan 102, 136, 170 y
+  204 letras: en 150 caben las de 1 y 2 tipos y no las de 3 y 4; en 300 caben todas.
+- **El control** hace falta porque con más tipos hay más códigos, y el número de tipos de organismo
+  sube solo con eso (hallazgo 8.13). En el control los códigos están, mutan y se heredan, pero nadie
+  ataca. Como allí los tipos no hacen nada, la misma serie sirve para 1, 2, 3 y 4: se cuentan solo los
+  primeros. Límite: sin ataques tampoco hay muertes por depredación, así que el tablero está más lleno.
+
+```
+bash herramientas/series-tipos-ataque.sh 6        # 6 hilos; en resultados/tipos/
+node herramientas/comparar-tipos-ataque.mjs       # la comparación; vale con el lote a medias
+```
+
+El lote se puede cortar y volver a lanzar: se salta las series terminadas. Para que empiece solo cuando
+acaben las simulaciones de otras sesiones: `bash herramientas/esperar-mac-libre.sh ORDEN`.
+
+**Medidas, fijadas antes de lanzarlas.** Las de la segunda parte, y además:
+
+- **Arma:** un ataque que supera la defensa de su tipo de al menos el 10 % de la población. Tener el
+  código no basta: tiene que servir de algo en ese momento.
+- **Armamento** de un organismo: qué armas lleva, o ninguna. No se fijan grupos de antemano, salen de
+  esa cuenta.
+- **Número efectivo de armamentos** (`1 / Σ fracción²`, con «ninguno» como uno más) y **conviven armas**
+  (parte de las muestras con dos armamentos distintos, los dos con algún arma, de al menos el 10 % de
+  la población cada uno).
+- **Parejas comibles:** parte de las parejas al azar en que el primero podría comerse al segundo.
+- **Relevos:** en cada año con al menos el 10 % de muertes por depredación, manda el ataque con más de
+  la mitad de los comidos; se cuentan las veces que cambia el que manda.
+
+**Criterios, fijados antes de lanzarlas.** Una diferencia, o la pendiente por cada tipo más, *se ve* si
+pasa del doble de su error típico; entre una y dos veces, *apunta a*.
+
+- **Pregunta 1. Hay biodiversidad de armas** con un número de tipos si conviven dos armamentos en más de
+  la mitad de las muestras, en 4 semillas de 6 o más, **y** el número efectivo de armamentos se ve mayor
+  que en el control contando los mismos tipos. Con un tipo no puede salir: solo hay un arma. Se dirá que
+  **más tipos dan más biodiversidad** si además la distancia genética, que no depende de cuántos códigos
+  haya, sube con el número de tipos. El número efectivo de tipos de la segunda parte se da, pero no decide.
+- **Pregunta 2.** Sube la parte de muertes por depredación. Las parejas comibles la acompañan.
+- **Pregunta 3.** El resultado de la pregunta 1 es distinto con 150 y con 300 letras.
+- **Pregunta 4** es exploratoria: se dan los relevos, sin veredicto.
+- Son 16 medidas en dos longitudes: alguna puede pasar del doble por azar. Las que deciden son la
+  convivencia de armas, el número efectivo de armamentos, la distancia genética y las muertes por
+  depredación; las demás ayudan a entenderlas.
+
+**Qué se espera** (predicciones de Claude, escritas antes de lanzarlas, viendo ya los tres primeros
+años de dos pilotos con 4 tipos):
+
+- Más depredación con más tipos, y más con 150 letras que con 300, porque no caben todas las defensas.
+- Con 300 letras y 100 años, casi todos con todas las defensas: la paz armada de siempre, y sin
+  convivencia de armas.
+- Con 150 letras y 3 o 4 tipos, defensas más flojas y menos reproducción. Es el caso con más
+  posibilidades de que convivan armas distintas.
+- `mejor` da más depredación que `azar`.
+
+**Los pilotos** (semillas 101 y 102, que no se cuentan) solo sirven para comprobar que las medidas
+funcionan.
+
+#### Resultados de los tipos de ataque
+
+Medias de los años 50 a 100 ± error típico, 6 semillas. La tabla entera, con las 16 medidas y los
+veredictos, en `resultados/tipos/comparacion.txt`; cada serie, en `resultados/tipos/`.
+
+| Con 150 letras | 1 tipo | 2 tipos | 3 tipos | 4 tipos | Sin ataques (4 códigos) |
+|---|---|---|---|---|---|
+| Muertes por depredación | 5,4 ± 0,3 % | 12,7 ± 0,3 % | 19,3 ± 1,9 % | 30,9 ± 3,2 % | 0 |
+| Conviven armas (parte de las muestras) | 0 | 7,3 ± 1,3 % | 13,4 ± 4,1 % | 23,6 ± 3,3 % | 0 |
+| Armamentos (número efectivo) | 1,18 ± 0,01 | 1,34 ± 0,02 | 1,53 ± 0,08 | 1,78 ± 0,08 | 1,20 ± 0,02 |
+| Parejas comibles | 2,2 ± 0,1 % | 4,6 ± 0,1 % | 6,4 ± 0,7 % | 9,9 ± 1,0 % | 8,5 ± 0,8 % |
+| Nivel medio de sus defensas (de 14) | 11,2 ± 0,7 | 8,3 ± 0,6 | 6,4 ± 0,5 | 5,2 ± 0,1 | 0,05 ± 0,01 |
+| Nivel de reproducción | 12,4 ± 0,3 | 10,4 ± 0,8 | 8,3 ± 1,0 | 8,4 ± 1,0 | 13,0 ± 0,01 |
+| Distancia genética | 42,2 ± 0,7 % | 35,3 ± 0,8 % | 34,2 ± 1,3 % | 30,9 ± 0,7 % | 52,2 ± 0,2 % |
+
+| Con 300 letras | 1 tipo | 2 tipos | 3 tipos | 4 tipos | Sin ataques (4 códigos) |
+|---|---|---|---|---|---|
+| Muertes por depredación | 5,9 ± 0,4 % | 11,8 ± 0,6 % | 19,6 ± 0,8 % | 24,8 ± 1,0 % | 0 |
+| Conviven armas (parte de las muestras) | 0 | 5,2 ± 1,2 % | 11,0 ± 1,0 % | 14,9 ± 1,7 % | 4,5 ± 4,4 % |
+| Armamentos (número efectivo) | 1,16 ± 0,02 | 1,33 ± 0,02 | 1,55 ± 0,02 | 1,63 ± 0,06 | 1,61 ± 0,11 |
+| Parejas comibles | 2,2 ± 0,1 % | 4,4 ± 0,2 % | 6,7 ± 0,1 % | 8,0 ± 0,3 % | 20,5 ± 2,4 % |
+| Nivel medio de sus defensas (de 14) | 10,5 ± 0,8 | 8,7 ± 0,6 | 7,3 ± 0,3 | 6,1 ± 0,2 | 0,09 ± 0,01 |
+| Nivel de reproducción | 12,8 ± 0,04 | 11,9 ± 0,2 | 10,5 ± 0,4 | 10,1 ± 0,2 | 12,6 ± 0,4 |
+| Distancia genética | 49,8 ± 0,6 % | 44,4 ± 0,9 % | 37,5 ± 0,8 % | 34,5 ± 1,0 % | 57,4 ± 1,0 % |
+
+La columna «sin ataques» cuenta los cuatro tipos. El comparador, para el criterio, la recalcula con los
+mismos tipos que cada serie.
+
+**Extinciones.** Tres de las 60 simulaciones con ataques, todas con 4 tipos y la regla `azar`. Solo una es de la
+depredación: con 150 letras, semilla 6, un linaje armado se come a una población ya asentada (del 78 % al 95 % de las
+muertes) y desaparece el año 23. Las otras dos, con 300 letras, son arranques fallidos: la semilla 5
+muere antes del primer año, y la 3 vive cinco años con un solo linaje cuya fotosíntesis, 7,06, no llega a
+los 7,07 que hacen falta. Las medias de 4 tipos son, por eso, de 5 y de 4 semillas.
+
+**Las cuatro preguntas**
+
+1. **¿Más biodiversidad?** Con el criterio fijado, no: en ninguna semilla conviven dos armamentos en más de
+   la mitad de las muestras (la que más, un 32 %). Sí conviven más a menudo cuantos más tipos hay. La otra
+   parte del criterio, la distancia genética, baja en vez de subir, pero no vale como prueba de menos
+   diversidad (ver los límites).
+2. **¿Más depredación?** Sí, y mucho: cada tipo añade 8,2 ± 0,8 puntos a las muertes por depredación con 150
+   letras y 6,5 ± 0,3 con 300.
+3. **¿Depende del sitio?** La respuesta a la primera pregunta es la misma con 150 y con 300. Lo único que
+   cambia es que, con 4 tipos, las armas conviven más con 150 letras (23,6 % frente a 14,9 %, 2,3 veces el
+   error); con 2 y con 3 no se ve diferencia.
+4. **¿Cambia el ataque que más mata?** Sí, de 6 a 12 veces en cien años con dos tipos o más. No basta para
+   decir que la población se defiende del que manda: con dos tipos, si cada año mandara uno al azar, saldrían
+   unos 10 cambios, y salen 9,7 ± 1,8 y 6,2 ± 0,9.
+
+**La otra regla (`mejor`).** Atacar siempre con el ataque más ventajoso da más muertes por depredación con
+300 letras (29,8 ± 1,5 % frente a 24,8 ± 1,0 %) y no se ve diferencia con 150. No hace que convivan más armas.
+
+#### Hallazgos de los tipos de ataque
+
+- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con un tipo
+  al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Aun así todos siguen viviendo de la luz: las
+  presas dan como mucho el 1,4 % de la energía.
+- **8.27. No dan una biodiversidad de armas que dure.** Dos armamentos distintos conviven en el 24 ± 3 % de las
+  muestras con cuatro tipos y 150 letras, y en el 15 ± 2 % con 300; el criterio pedía más de la mitad. Con más
+  tipos conviven más a menudo, pero a ratos.
+- **8.28. Se llevan todas las defensas, pero flojas.** Con cuatro tipos, el 71 ± 4 % (150 letras) y el
+  84 ± 1 % (300) tienen el código de las cuatro, pero su nivel medio baja de 11 a 5 y 6 sobre 14.
+- **8.29. No es solo por falta de sitio.** Con 300 letras caben todas las capacidades enteras y las defensas
+  también se aflojan (de 10,5 a 6,1) y la reproducción baja (de 12,8 a 10,1). Con 150 se aflojan algo más.
+- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18. Pasa en 1 de las 10
+  simulaciones con cuatro tipos y la regla `azar` que superan el arranque. Un solo caso no da una frecuencia.
+
+**Las predicciones.** Más depredación con más tipos: sí. Más con 150 letras que con 300: solo apunta a ello, y
+solo con cuatro tipos. La paz armada con 300 letras: no; casi todos llevan todas las defensas, pero una de
+cada cuatro muertes es por depredación. Que con 300 no convivan armas: sí, según el criterio. Defensas más
+flojas y menos reproducción con 150: sí en las defensas con cuatro tipos; en la reproducción, apunta a ello.
+Que `mejor` dé más depredación: con 300 sí, con 150 no.
+
+**Notas y límites**
+
+- **La distancia genética no era una buena medida para esto.** El criterio la daba por independiente del
+  número de códigos, y no lo es: con más defensas hay más letras que la selección conserva iguales en todos,
+  y eso baja la distancia aunque haya la misma diversidad. Con un tipo se conservan tres capacidades (51
+  letras) y con cuatro, seis (102): si las demás letras variaran igual, la distancia bajaría del 42 % al
+  20 % con 150 letras y del 50 % al 40 % con 300. Baja al 31 % y al 34 %. Haría falta medirla solo en las
+  letras que no codifican nada. Se deja el criterio como estaba: el resultado es «no» sin contar con ella.
+- **Por qué se aflojan las defensas con sitio de sobra no está medido.** Una posibilidad es que, con una
+  mutación de 0,005 por letra, cueste más mantener seis capacidades a la vez que tres.
+- El comparador contaba las simulaciones extinguidas en «años de caza» y «relevos». Se corrigió después de ver
+  los resultados; no toca ninguna medida de las que deciden.
+- Una sola tabla del código, una mutación y una mortalidad.
 
 ## Tercera parte: un biotopo que no es igual en todas partes
 

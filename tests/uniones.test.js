@@ -271,3 +271,26 @@ test('uniones: con la cadena trófica o la distancia heredable se apagan', () =>
   assert.equal(validar({ uniones: 'si', distanciaHeredable: 'si' }).uniones, 'no');
   assert.equal(validar({ uniones: 'si' }).uniones, 'si');
 });
+
+test('uniones: con la distancia leída del cromosoma se apagan; con el cromosoma solo, no', () => {
+  const con = { ...base, cromosoma: 'si', capacidades: 'no' };
+  assert.equal(validar(con).uniones, 'si');
+  assert.equal(validar({ ...con, distanciaCromosoma: 'si' }).uniones, 'no');
+});
+
+test('uniones con parásitos y sexo (experimentos 23 y 24): nada se descuadra y guardar y cargar continúa igual', () => {
+  const p24 = JSON.parse(readFileSync(new URL('../experimentos/24-parasitos/parametros.json', import.meta.url), 'utf8')).parametros;
+  const p = { ...p24, columnas: 32, filas: 32, anioParasitos: 0.2, umbralInfeccion: 1, sexo: 'todos',
+    uniones: 'si', defensaUnida: 'si', anclaUnida: 'si', apegoInicialMin: 0.5, apegoInicialMax: 1 };
+  const m = crearMundo(p, 1);
+  sembrar(m);
+  avanzar(m, 20000);
+  assert.ok(m.cont.nacidosUnidos > 0 && m.cont.criasParasitos > 0, 'las dos reglas han actuado');
+  assert.deepEqual(comprobarInvariantes(m), []);
+  assert.deepEqual(fallosDeUniones(m), []);
+  const otro = cargarSimulacion(guardarSimulacion(m, null)).mundo;
+  avanzar(m, 3000);
+  avanzar(otro, 3000);
+  assert.deepEqual(Array.from(otro.azar), Array.from(m.azar));
+  assert.equal(energiaTotal(otro), energiaTotal(m));
+});
