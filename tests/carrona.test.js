@@ -276,7 +276,7 @@ test('carroña: el mapa enseña la cifra carroñera y la carroña de cada casill
   assert.deepEqual([mapa(m, 'carronero')[c], mapa(m, 'carronaCasilla')[c]], [40, 12]);
   assert.ok(Number.isNaN(mapa(m, 'carronero')[0]));
   assert.equal(mapa(m, 'carronaCasilla')[0], 0);
-  assert.equal(detalleCarrona(organismoEn(m, c)), ' · carroñero 40 · ha vivido de luz 10 %, caza 30 % y carroña 60 % · carroña de la casilla 12');
+  assert.equal(detalleCarrona(organismoEn(m, c)), ' · cifra carroñera 40 · ha vivido de luz 10 %, caza 30 % y carroña 60 % · carroña de la casilla 12');
   assert.equal(detalleCarrona({ vel: 1 }), '');
   const apagada = { ...quieto, carrona: 'no' };
   assert.deepEqual(Object.keys(ESCALAS_CARRONA), MODOS_CARRONA);

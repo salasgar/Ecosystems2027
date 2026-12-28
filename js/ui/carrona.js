@@ -15,5 +15,5 @@ export function detalleCarrona(datos) {
   const todo = datos.luzGanada + datos.cazaDe + datos.carronaDe;
   const parte = (v) => `${entero((100 * v) / todo)} %`;
   const vias = todo > 0 ? ` · ha vivido de luz ${parte(datos.luzGanada)}, caza ${parte(datos.cazaDe)} y carroña ${parte(datos.carronaDe)}` : '';
-  return ` · carroñero ${entero(datos.carronero)}${vias} · carroña de la casilla ${entero(datos.carrona)}`;
+  return ` · cifra carroñera ${entero(datos.carronero)}${vias} · carroña de la casilla ${entero(datos.carrona)}`;
 }

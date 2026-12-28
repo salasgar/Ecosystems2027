@@ -8,10 +8,10 @@ solo carroñera, así que esa proporción puede ser un gen.
 y las predicciones se comitearon antes de la tanda (`bb8941c` y `8e1db8f`) y después de los [pilotos](#pilotos); desde entonces no se han tocado. Lo que se ha mirado después va
 aparte y marcado. Una [revisión independiente](#cambios-tras-la-revisión) del diseño obligó a cambiar criterios, series y lo que se guarda, también antes de la tanda.
 
-**En resumen.** Lo normal es que la carroña la coma un poco todo el mundo. Solo sale un grupo aparte que vive de ella si especializarse compensa mucho (s = 3; no con s = 1 ni 2, y
+**En resumen.** Si especializarse compensa poco o nada y hay bastante carroña, la mayoría come un poco (el 89 % con s = 1 y el 67 % con s = 2). Solo sale un grupo aparte que vive de ella si especializarse compensa mucho (s = 3; no con s = 1 ni 2, y
 con 2,5 no se sabe) y si la carroña dura días (0,1 % por ciclo, no 0,2 %). Entonces aparece en los 12 mundos, también si la carroña llega a una población que evolucionó sin ella, y desaparece
-antes de 20 días si se quita. Dos tercios de su energía salen de muertos que no mató él. **Pero no deja de cazar:** es el 9 % de la población y hace el 38 % de las capturas, y casi la mitad de los muertos
-que se come los mató él o alguien de su grupo. **Todo depende de dos cosas puestas por Claude,** el exponente s y el cuerpo de 30 que deja cada muerto. Sin el cuerpo no hay grupo.
+antes de 20 días si se quita. Dos tercios de su energía salen de muertos que no mató él. **Pero no deja de cazar:** es el 9 % de la población y hace el 38 % de las capturas, y casi la mitad de la energía
+que saca de la carroña (el 45 %) es de muertos que mató él o alguien de su grupo. **Todo depende de tres cosas puestas por Claude:** el exponente s, el cuerpo de 30 que deja cada muerto y lo que dura la carroña. Sin el cuerpo no hay grupo, y con s = 3 un especialista era lo esperable.
 
 ## Preguntas
 
@@ -206,7 +206,8 @@ bibliografía de la jornada; los conozco por resúmenes de buscador, y los resul
 
 ## Resultados
 
-Todas las series acabaron, sin extinciones. Cada cifra es la media de los años 6 a 10 y, entre corchetes, el intervalo del 95 % entre mundos. Salen de
+Todas las series acabaron, sin extinciones. Cada cifra es la media de los años 6 a 10 y, entre corchetes, el intervalo del 95 % entre mundos, menos en la
+pregunta 6, que es de los años 8 a 10 y al 97,5 %, como estaba fijado. Salen de
 [`resultados/informe.txt`](resultados/informe.txt). 12 mundos por serie, salvo las tres de 6.
 
 | Serie | Exceso (1) | Dos grupos (2) | Oficio (3) | Quién la come (3c) |
@@ -235,9 +236,12 @@ Todas las series acabaron, sin extinciones. Cada cifra es la media de los años 
 - **4a. Cuánto tiene que compensar especializarse:** hay dos grupos con s = 3 y no con 1 ni 2; con 2,5 no se sabe. Ese caso depende de lo hondo que se pida el hueco: si se pide menos
   hondo (0,7) contarían 11 mundos, y si se pide más (0,3), 3. Con s = 3 salen 12 con cualquiera de los umbrales, y con s = 2, 0.
 - **4b. Cuánto tiene que durar:** hay dos grupos si se pierde el 0,1 % por ciclo (la mitad en 7 días), y no con el 0,2 % (3,5 días), el 0,3 % ni el 1 %.
-- **5. ¿Hace falta quien ataque? No concluyente.** La carroña quedó bien igualada (1,04 veces la de `s3`), pero sin ataques salen dos grupos en 7 mundos de 12. **5b: no procede**, por lo mismo.
-- **6. ¿Cambia la vida de los demás? No concluyente.** Al quitar la carroña, su defensa sube 0,28 [0,02; 0,55], menos de la unidad pedida; se los comen un 8,7 % menos [6,0; 11,4], y el límite era el 10 %.
-- **7. Aparece si la carroña llega tarde:** SÍ con s = 3 (12 de 12), NO con s = 2 (0 de 6).
+- **5. ¿Hace falta quien ataque? No concluyente.** La carroña quedó bien igualada (1,04 veces la de `s3`), pero sin ataques salen dos grupos en 7 mundos de 12.
+  **Depende por completo del umbral:** con el hueco más hondo (0,3) contarían 0 mundos y la respuesta sería SÍ; con el menos hondo (0,7), 12 y sería NO. Con el 1 o el 5 % a cada lado siguen siendo 7. Los otros 5 tuvieron dos grupos algún año antes.
+  **5b: no procede**, porque la 2 no es concluyente.
+- **6. ¿Cambia la vida de los demás? No concluyente.** Al quitar la carroña, su defensa sube 0,28 [0,02; 0,55], menos de la unidad pedida; se los comen un 8,7 % menos [6,0; 11,4], y el límite era el 10 %
+  (años 8 a 10, intervalos del 97,5 %).
+- **7. Aparece si la carroña llega tarde:** SÍ con s = 3 (12 de 12), NO con s = 2 (0 de 6). Con s = 2 tampoco hay grupo desde el principio, así que ese NO no se debe a llegar tarde.
 - **8. Es la carroña lo que lo mantiene: SÍ.** Sin ella, 0 %; con ella, 8,7 % [8,2; 9,1]. En la primera muestra, a los 20 días de quitarla, ya son menos del 0,1 % en los 12 mundos.
 
 ### Cómo es el grupo de `s3`
@@ -246,7 +250,8 @@ Todas las series acabaron, sin extinciones. Cada cifra es la media de los años 
 - **Tiene más ataque que los demás y poca fotosíntesis:** ataque 17,2, fotosíntesis 8,5 y defensa 26,3, frente a 2,8, 61,6 y 31,1.
 - **Hace el 38,4 % [37,2; 39,7] de las capturas.** Con carroña se come más gente: 119 comidos por organismo y año, frente a 95,5 en `nada`.
 - **Se hereda.** El 98 % desciende de alguien que un año antes ya estaba en el grupo.
-- **Casi nadie vive solo de carroña.** Mirando organismo a organismo, y no el grupo, el 4,9 % saca de ella más de la mitad de su energía, y el 1,05 % [0,98; 1,13], el 90 % o más.
+- **Uno a uno, casi todos viven de la carroña, y uno de cada cinco, casi solo de ella.** De los de G de 25 o más con un día o más, el 96 % [94; 97] saca de ella más de la mitad de su energía, y el 21 % [19; 23], el 90 % o más. De todos los organismos, son el 4,9 % y el
+  1,05 % [0,98; 1,13]. (Lo de dentro del grupo está mirado después; punto 10 del informe.)
 - **No está en los refugios:** en las franjas de los polos vive el 17 % del grupo y el 25 % de todos.
 
 ### Al quitar la carroña (`s3`, dos ramas desde el mismo año 5)
@@ -261,7 +266,7 @@ Sin veredicto, porque no tenía criterio: a todos juntos se los comen un 20 % me
 
 ### Estaciones y latitud (exploratorio, 6 mundos)
 
-Con noche y estaciones el grupo es mucho mayor: el 28 % de la población [26; 30] y el 59 % de las capturas. Es más frecuente en latitudes altas en su verano (del 29 al 38 % de los que viven allí, frente al 19-26 % cerca del
+Con noche y estaciones el grupo pesa el triple: el 28 % de la población [26; 30] y el 59 % de las capturas. En número es 1,8 veces mayor (315 organismos frente a 179), porque hay poco más de la mitad de gente (1121 frente a 2024). Es más frecuente en latitudes altas en su verano (del 29 al 38 % de los que viven allí, frente al 19-26 % cerca del
 ecuador).
 
 ### ¿Podría vivir un carroñero puro?
@@ -299,10 +304,11 @@ De la 4 a la 9 son réplicas de los pilotos: acertarlas vale menos.
 
 - **Está puesto en las reglas** que especializarse compense (s mayor que 1), el cuerpo de 30 y lo que dura la carroña. **Que con s = 3 haya un especialista era lo esperable** (Ruxton y Houston, y los pilotos).
   También sale de ellas que sin carroña el grupo desaparezca: con esa cifra no tiene de qué vivir.
-- **No está puesto** a partir de qué valores aparece, que siga cazando tanto y dependa de lo que matan los suyos, ni que surja desde cero en una población asentada.
-- «Vivir de la carroña» es una medida de lo que hace cada uno, no un tipo de organismo: todos tienen las mismas cifras y las mismas reglas.
-- **Encaja con lo publicado que se ha podido comprobar.** Kane y otros (2017, *Ecography* 40, 324) describen cazar y comer carroña como un continuo. Mellard y otros (2021, [resumen](https://doi.org/10.1002/ece3.7525)) esperan que comer carroña
-  suba las capturas, que es lo que pasa aquí (de 95,5 a 119).
+- **No está puesto** a partir de qué valores aparece, que siga cazando tanto y dependa de lo que matan los suyos, ni que surja desde cero en una población asentada. Pero las reglas favorecen que siga cazando: solo la carroña
+  lleva exponente, y el combate es al azar para que un ataque pequeño sirva de algo. Y ya se había visto en los pilotos.
+- El grupo se delimita por el gen (un hueco en el reparto de G) y después se mide de qué vive. No es un tipo de organismo: todos tienen las mismas cifras y las mismas reglas.
+- **Frente a lo publicado que se ha podido comprobar.** Kane y otros (2017, *Ecography* 40, 324) describen cazar y comer carroña como un continuo; el grupo de `s3` también hace las dos cosas. Mellard y otros (2021, [resumen](https://doi.org/10.1002/ece3.7525))
+  dicen que lo más probable es que comer carroña suba las capturas, pero que con las poblaciones fijas casi no influye. Aquí suben (de 95,5 a 119 comidos por organismo y año) con una población que casi no cambia (2037 y 2024): coincide con lo primero, no con lo segundo.
 
 ## Mirado después de ver los datos
 
@@ -315,9 +321,11 @@ Sin criterio previo; punto 10 del informe. Se buscaba por qué falló la predicc
 | Mundos con dos grupos | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 - **Medido:** el grupo de `s3` deja sin comer 78,6 [76,4; 80,7] unidades por casilla. En las tres series siguientes, sin que la coma nadie, apenas hay más que eso.
-- **Hipótesis, sin probar:** esas 79 unidades son lo mínimo con lo que el grupo se mantiene, y con 84 no queda sitio para un 3 % de la población. La cuenta de la predicción 2 suponía que se seguiría dejando la misma carroña, y
+- **Hipótesis, sin probar y solo para estas condiciones (s = 3, luz uniforme y con ataques):** esas 79 unidades son lo mínimo con lo que el grupo se mantiene, y con 84 no queda sitio para un 3 % de la población. La cuenta de la predicción 2 suponía que se seguiría dejando la misma carroña, y
   se deja menos: si el grupo no está, se caza menos (0,168 por organismo y ciclo, frente a 0,223). Se probaría con descomposiciones entre el 0,1 y el 0,2 %.
-- **En `s3-d0.002` el grupo nace y se pierde.** El primer año, los de G de 25 o más son el 17 % de media; el quinto, el 1,2 %, y desde el sexto, menos del 1 %. En un mundo vuelven al 3,9 % en el año 9 y bajan otra vez. Los 12 tuvieron dos grupos algún
+- **En contra de que 79 sea un mínimo general:** en `s3-estaciones` el grupo se mantiene en los 6 mundos con 35,7 [32,9; 38,6] unidades por casilla. No refuta la hipótesis, porque cambian la luz y los huecos libres, pero la limita. Y sin ataques la falta de grupo no
+  es por falta de carroña: en `s3-sin-ataque` habría 387 sin nadie que la comiera, y no hay dos grupos en ningún mundo.
+- **En `s3-d0.002` el grupo nace y se pierde,** y también en 5 mundos de 12 de `s3-d0.003`. En `s3-d0.002`, el primer año, los de G de 25 o más son el 17 % de media; el quinto, el 1,2 %, y desde el sexto, menos del 1 %. En un mundo vuelven al 3,9 % en el año 9 y bajan otra vez. Los 12 tuvieron dos grupos algún
   año, antes de los que se miden.
 
 ## Comprobaciones del análisis
@@ -329,15 +337,17 @@ Sin criterio previo; punto 10 del informe. Se buscaba por qué falló la predicc
 
 ## Hallazgos
 
-- **28.1. Si especializarse no compensa mucho, la carroña la come un poco casi todo el mundo.** Con s = 1 hay un solo grupo en los 12 mundos y el 89 % de los organismos saca de ella entre el 5 y el 50 % de su energía; con s = 2, el 67 %. Con la regla más simple
+- **28.1. Si especializarse compensa poco o nada y hay bastante carroña, la mayoría come un poco.** Con s = 1 hay un solo grupo en los 12 mundos y el 89 % de los organismos saca de ella entre el 5 y el 50 % de su energía; con s = 2, también un solo grupo, y el 67 % (un 31 % apenas la prueba). Con la regla más simple
   también se aprovecha, pero poco (exceso de 1,28), y no llega a la mitad (43,5 %).
-- **28.2. Si compensa mucho y la carroña dura, sale un grupo aparte que vive de ella, pero que sigue cazando.** Con s = 3, en 12 mundos de 12. Es el 8,8 % de la población, saca de muertos que no mató él el 66 % de su energía y hace el 38 % de las capturas. Depende
+- **28.2. Si compensa mucho y la carroña dura, sale un grupo aparte que vive de ella, pero que sigue cazando.** Con s = 3, en 12 mundos de 12. Es el 8,8 % de la población, saca de muertos que no mató él el 66 % de su energía y hace el 38 % de las capturas. Uno a uno, el 96 % de los del grupo (con un día o más)
+  saca de la carroña más de la mitad de su energía, y uno de cada cinco, el 90 % o más. Depende
   en parte de lo que cazan los suyos: solo el 42 % de su energía sale de muertos que no mató nadie de su grupo. Que saliera con s = 3 era lo esperable. Con s = 2,5 no es concluyente (7 de 12).
 - **28.3. Depende de cuánta carroña hay, y con la mitad de duración ya no se mantiene.** Con el 0,2 % por ciclo en vez del 0,1 %, con la mitad de carroña o sin el cuerpo de 30, 0 mundos de 12. Con el 0,2 % la predicción era que sí.
-- **28.4. Aparece desde cero y se va enseguida.** Si la carroña llega el tercer año a una población que evolucionó sin ella, el grupo sale en 12 mundos de 12 con s = 3 y en 0 de 6 con s = 2. Si se quita, desaparece antes de 20 días (12 de 12).
-- **28.5. Que cambie la vida de los demás queda sin decidir.** Sin carroña se los comen un 8,7 % menos [6,0; 11,4], justo por debajo del 10 % fijado, y su defensa sube 0,28. Entre ellos se comen un 27 % más (sin criterio previo).
-- **28.6. Que haga falta quien ataque también queda sin decidir.** Sin ataques y con la misma carroña salen dos grupos en 7 mundos de 12, y en ellos el de cifra alta saca de ella solo el 30 % de su energía. Con más carroña, un solo grupo que vive de las dos cosas (12 de 12).
-- **28.7 (exploratorio). Con noche y estaciones el grupo es el triple de grande:** el 28 % de la población y el 59 % de las capturas (6 mundos).
+- **28.4. Aparece también si la carroña llega tarde, y se va enseguida si se quita.** Si llega el tercer año a una población que evolucionó sin ella, el grupo sale en 12 mundos de 12 con s = 3. Con s = 2 no sale (0 de 6), pero eso no se debe a llegar tarde: tampoco sale
+  con carroña desde el principio. Si se quita, desaparece antes de 20 días (12 de 12); que se vaya sale de las propias reglas, porque se queda sin comida.
+- **28.5. Que cambie la vida de los demás queda sin decidir.** Sin carroña se los comen un 8,7 % menos [6,0; 11,4], con el 10 % fijado dentro del intervalo, y su defensa sube 0,28 (años 8 a 10, intervalo del 97,5 %). Entre ellos se comen un 27 % más (sin criterio previo).
+- **28.6. Que haga falta quien ataque también queda sin decidir.** Sin ataques y con la misma carroña salen dos grupos en 7 mundos de 12, y la cuenta depende del umbral: serían 0 de 12 pidiendo el hueco más hondo (0,3) y 12 de 12 pidiéndolo menos hondo (0,7). En esos 7, el de cifra alta saca de ella solo el 30 % de su energía. Con más carroña, un solo grupo que vive de las dos cosas (12 de 12).
+- **28.7 (exploratorio). Con noche y estaciones el grupo pesa el triple en la población:** es el 28 % y hace el 59 % de las capturas. En número es solo 1,8 veces mayor (315 organismos frente a 179), porque con estaciones hay menos (6 mundos, sin criterio).
 
 ## Límites
 
@@ -385,7 +395,7 @@ porque una de sus anotaciones cambió de nombre al juntar las ramas (`luzDe` es 
 ## Lo que queda para después
 
 - Leer a Yoshida (2026).
-- Descomposiciones entre el 0,1 y el 0,2 % y s entre 2 y 3, para saber dónde está cada umbral y probar lo de las 79 unidades.
+- Descomposiciones entre el 0,1 y el 0,2 % y s entre 2 y 3, para saber dónde está cada umbral y probar lo de las 79 unidades (que ya se sabe que no valen con estaciones).
 - Más mundos de `s2.5` y `s3-sin-ataque-igual`, que han quedado sin decidir.
 - Que el alcance o la movilidad evolucionen: es lo que, según Ruxton y Houston, hace posible al carroñero.
 - Que haya carroña de varias clases, o que quien la come contagie algo.

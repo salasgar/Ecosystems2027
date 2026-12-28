@@ -333,4 +333,12 @@ dos grupos en la cifra carroñera: en 12 de 12 semillas (parte de las muestras c
 - s3-d0.003: hay 53.6 [53.1; 54.1], habría 54.6 [54.1; 55.2] · 0 de 12
 - s3-d0.01: hay 16.5 [16.3; 16.6], habría 16.5 [16.4; 16.7] · 0 de 12
 - minima: hay 2.47 [2.44; 2.5], habría 9.73 [9.63; 9.82] · 0 de 12
+- s3-tarde: hay 80.2 [78.5; 81.9], habría 221 [217; 225] · 12 de 12
+- s3-estaciones: hay 35.7 [32.9; 38.6], habría 269 [265; 273] · 6 de 6
+- s3-sin-ataque: hay 9.4 [9.06; 9.74], habría 387 [382; 393] · 0 de 12
+- s3-sin-ataque-igual: hay 45.8 [43.2; 48.4], habría 230 [227; 234] · 7 de 12
+- s2-tarde: hay 18.2 [17.2; 19.3], habría 228 [225; 231] · 0 de 6
 - en la rama sin carroña de s3, los de cifra ≥ 25 ya son menos del 0,1 % a los 20 días como mucho (la primera muestra es a los 20)
+- s3: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía 0.958 [0.945; 0.971], y el 90 % o más, 0.208 [0.19; 0.225] · organismos del grupo alto 179 [171; 186]
+- s3-tarde: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía 0.966 [0.961; 0.97], y el 90 % o más, 0.228 [0.216; 0.241] · organismos del grupo alto 178 [173; 184]
+- s3-estaciones: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía 0.865 [0.81; 0.919], y el 90 % o más, 0.196 [0.154; 0.238] · organismos del grupo alto 315 [292; 338]

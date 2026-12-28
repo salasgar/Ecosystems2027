@@ -121,6 +121,10 @@ function resumirTramo(M, p, desde, hasta) {
     const dietas = conDieta.map((x) => x.parteDeCarrona[0].map((v, k) => v + x.parteDeCarrona[1][k]));
     const entre = (a, b) => media(dietas.map((d) => sum(d.slice(a, b)) / sum(d)));
     r.dietaNada = entre(0, 2); r.dietaAlgo = entre(2, 11); r.dietaMucha = entre(11, 19); r.dietaSolo = entre(19, 21);
+    // Posterior a los datos: lo mismo, solo entre los de cifra de 25 o más.
+    const deAltos = (a, b) => sum(conDieta.flatMap((x) => x.parteDeCarrona[1].slice(a, b)));
+    const altos = deAltos(0, 21);
+    r.altosMitad = altos ? deAltos(11, 21) / altos : NaN; r.altosSolo = altos ? deAltos(19, 21) / altos : NaN;
     r.dosDietas = media(dietas.map((d) => (hueco([d[0] + d[1], ...d.slice(2)]) >= 0 ? 1 : 0)));
     r.vecinosIguales = sum(conDieta.map((x) => x.vecinos[2])) / sum(conDieta.map((x) => x.vecinos[1]));
   }
@@ -422,10 +426,14 @@ if (porEstacion.size) {
 }
 
 di('10. Posterior a los datos: carroña por casilla, la que hay y la que habría si nadie la comiera; y mundos con dos grupos');
-for (const s of ['s1', 's2', 's2.5', 's3', 's3-d0.002', 's3-mitad', 's3-cuerpo0', 's3-d0.003', 's3-d0.01', 'minima']) {
+for (const s of ['s1', 's2', 's2.5', 's3', 's3-d0.002', 's3-mitad', 's3-cuerpo0', 's3-d0.003', 's3-d0.01', 'minima', 's3-tarde', 's3-estaciones', 's3-sin-ataque', 's3-sin-ataque-igual', 's2-tarde']) {
   if (series.has(s)) di(`- ${s}: hay ${ver(intervalo(de(s, 'hayPorCasilla')))}, habría ${ver(intervalo(de(s, 'habriaSinNadie')))} · ${validas(s).filter((r) => r.conviven).length} de ${validas(s).length}`);
 }
 if (de('s3', 'ramaDias').length) di(`- en la rama sin carroña de s3, los de cifra ≥ 25 ya son menos del 0,1 % a los ${Math.max(...de('s3', 'ramaDias'))} días como mucho (la primera muestra es a los 20)`);
+
+for (const s of ['s3', 's3-tarde', 's3-estaciones']) {
+  if (series.has(s)) di(`- ${s}: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía ${ver(intervalo(de(s, 'altosMitad')))}, y el 90 % o más, ${ver(intervalo(de(s, 'altosSolo')))} · organismos del grupo alto ${ver(intervalo(validas(s).map((r) => r.altoParte * r.N)))}`);
+}
 
 const informe = lineas.join('\n') + '\n';
 process.stdout.write(informe);
