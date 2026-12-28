@@ -581,6 +581,18 @@ El orden lo decide un sorteo al nacer en 27.1 y 27.2, y la altura en los demás.
   compartidas, las muertes no se distinguen (6,0 y 6,4; diferencia −0,37 [−0,89; 0,14]). 12 semillas; las muertes en zonas de dos y la comparación con el segundo, miradas después.
 - **27.6 (exploratorio). Si todos capturan poco y siempre lo mismo (0,125), la carrera acaba con la población:** quedan tres organismos o menos en 12 mundos de 12, y 6 se extinguen. Por qué ahí es peor que cuando la captura evoluciona no está medido.
 
+## Experimento 29: recursos que se agotan
+
+Ficha: [29-recursos-que-se-agotan/EXPERIMENTO.md](29-recursos-que-se-agotan/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+En todas las casillas hay tres recursos, que se gastan al comer y se reponen despacio. Cada organismo hereda un reparto de aptitudes entre los tres y come en una casilla al azar de su alrededor. Todos empiezan de generalistas iguales. **Los tres recursos y el coste de ser generalista están puestos en las reglas**, así que
+no pueden salir más de tres oficios. Son 8 semillas por serie, en 64 × 32 casillas (unos 1000 organismos), sin luz, sin ataques y sin movimiento. Østman, Lin y Adami (2014) ya habían visto algo así en organismos digitales sin espacio.
+
+- **29.1. La población se parte sola en tres oficios, y conviven en equilibrio.** Hay tres desde el año 1 hasta el 24 (unas 1270 generaciones); en la segunda mitad, cada uno tiene entre el 31 y el 35 % de la población y saca de un solo recurso el 97 % de lo que come (8 semillas de 8). Si uno se deja en el 8 %, en un cuarto de año está en el 33 %: recupera 0,97 [0,95; 0,98] de lo perdido, contando en cada mundo el que menos vuelve.
+- **29.2. El equilibrio viene de que cada recurso se agote por su lado.** Si lo comido se descuenta de los tres por igual, la comida escasea lo mismo y también salen especialistas, pero el que se enrarece no vuelve: −0,26 [−0,35; −0,16], frente a 0,97 [0,96; 0,99] (8 y 8 semillas, en el año 2). Se van perdiendo despacio: a los 24 años queda un solo oficio en 3 semillas de 8. Esperaba al menos 4.
+- **29.3. Con ese coste (s = 1,5) también hacen falta que la comida escasee, que ser generalista cueste y comer lejos.** Con diez veces más comida, sin coste o comiendo a 1 casilla en vez de a 3, queda un solo grupo (0 semillas de 8 en cada caso). Con el doble de comida siguen los tres (8 de 8). Los dos primeros casos salen casi de las propias reglas; el de comer lejos, no.
+- **29.4. Cuanto más cerca se come, más tiene que costar ser generalista.** Un generalista come (1/3)^(s − 1) de lo que comería un especialista. A 3 casillas los oficios estables empiezan entre s = 1,1 y 1,25; a 2, entre 1,2 y 1,5; a 1 no salen ni con 2,25, y esperaba que bastara con 2 (8 semillas por valor). *Hipótesis sin comprobar:* un especialista vive rodeado de sus crías, que agotan lo mismo que él.
+- **29.5 (descripción posterior a los datos). Los linajes cambian de oficio de tarde en tarde si especializarse compensa menos.** En la serie principal, ninguno de 95 395 descendientes mirados al cabo de un año. Con s = 1,25, el 0,26 % al año, y comiendo a 2 casillas, el 0,44 % (en las 8 semillas de cada una), sin que dejen de ser tres.
+
 ## Experimento 30: sucesión ecológica en tierra nueva
 
 Ficha: [30-sucesion-ecologica/EXPERIMENTO.md](30-sucesion-ecologica/EXPERIMENTO.md). **Sin revisar por Juan Luis.**

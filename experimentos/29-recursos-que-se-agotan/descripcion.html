@@ -1,0 +1,44 @@
+<!-- Descripción del experimento 29 (recursos que se agotan), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-recursos.mjs. Mapas: herramientas/capturas.mjs
+     (parametros.json, semilla 1, fechas 0.05,0.3,0.6,2, color aptitudes). -->
+<h3>29 · Recursos que se agotan: ¿salen varios oficios a la vez?</h3>
+<p class="pregunta">Si todos viven de lo mismo, eso se acaba. A quien viva de otra cosa le irá mejor. ¿Basta con eso para que una población de iguales se parta sola en oficios distintos, y para que convivan?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El tablero es igual en todas partes.</strong> En cada casilla hay tres recursos, que se gastan al comer y se reponen despacio.</li>
+    <li><strong>Cada organismo nace con un reparto de aptitudes</strong> entre los tres recursos, casi igual que el de su madre. Todos empiezan de generalistas idénticos. No hay tipos puestos de antemano, pero sí un coste: el generalista come algo más de la mitad que un especialista con la misma comida delante.</li>
+    <li><strong>La población se parte sola en tres oficios</strong>, de un tercio cada uno, en un año o menos (unas 53 generaciones), y ahí siguen a los 24 años. Pasa en los 8 mundos.</li>
+    <li><strong>Es un equilibrio.</strong> Si uno de los oficios se deja en la cuarta parte, en un cuarto de año ha vuelto a su tercio.</li>
+    <li><strong>Lo que los mantiene es que cada recurso se gaste por su lado.</strong> Si lo que come cada uno se descuenta de los tres por igual, también salen especialistas, pero los que escasean no se recuperan.</li>
+    <li><strong>También hace falta que la comida escasee, que ser generalista cueste y comer un poco lejos de casa.</strong> Quitando una sola de esas cosas, queda un solo grupo.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>El color del mapa dice a qué recursos se dedica cada organismo: azul, naranja y verde son los tres especialistas, y los tonos grisáceos, los que se reparten. Al empezar, todo es gris. Hacia los 10 000 ciclos (un tercio de año) aparecen los primeros colores, y hacia los 35 000 (un año) casi todo es azul, naranja o verde. Los tres oficios quedan mezclados por todo el tablero, sin zonas propias. Al pulsar una casilla se ven las aptitudes de ese organismo. En «Color» está también el testigo, un reparto que se hereda igual y no hace nada: sus colores cambian al azar.</p>
+<p>Prueba a cambiar «Los recursos se agotan» a «Control: lo comido se descuenta por igual de todos», o a poner en 1 el coste de ser generalista, y reinicia.</p>
+<figure>
+  <img src="imagenes/mapa-0_05.png" alt="Mapa a los 1 800 ciclos: la mitad de las casillas, ocupadas, todas en tonos grisáceos" width="384">
+  <img src="imagenes/mapa-0_6.png" alt="Mapa a los 21 400 ciclos: ya hay muchos organismos azules, naranjas y verdes, y todavía bastantes de tonos intermedios" width="384">
+  <img src="imagenes/mapa-2.png" alt="Mapa a los 71 200 ciclos: casi todos los organismos son azules, naranjas o verdes, mezclados por todo el tablero" width="384">
+  <figcaption>El mismo mundo a los 1 800, 21 400 y 71 200 ciclos (dos años).</figcaption>
+</figure>
+
+<h4>Qué se ha encontrado</h4>
+<p>168 simulaciones, 8 mundos en cada caso.</p>
+<figure>
+  <img src="imagenes/grupos.svg" alt="Cuántos grupos hay con el tiempo. Si cada recurso se agota por su lado, tres desde el primer año hasta el 24; si los tres se gastan por igual, salen casi tres y van quedando menos" width="680">
+  <figcaption>Salir, salen de las dos maneras, porque ser especialista rinde. Conservarse es otra cosa: si los tres recursos se gastan por igual, a los 24 años queda un solo oficio en 3 mundos de 8.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/vuelta.svg" alt="Un grupo dejado en la cuarta parte vuelve a su tercio en un cuarto de año si cada recurso se agota por su lado; si los tres se gastan por igual, no vuelve" width="680">
+  <figcaption>La prueba que decide. En el segundo año se deja un oficio en la cuarta parte y se espera. La línea es la media y la banda va del peor caso al mejor.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/umbral.svg" alt="Con qué coste salen los grupos. A 3 casillas basta un coste entre 1,1 y 1,25; a 2, entre 1,2 y 1,5; a 1 casilla no salen estables ni con 2,25" width="680">
+  <figcaption>Cuanto más cerca se come, más tiene que costar ser generalista. A 1 casilla no salen oficios estables ni con el coste mayor que se ha probado, aunque ahí aparecen y desaparecen grupos.</figcaption>
+</figure>
+<p>Con un coste bajo (1,25), o comiendo a 2 casillas, siguen los tres oficios y además, de tarde en tarde, los descendientes de un organismo cambian de oficio. En el caso principal no se ha visto ningún cambio (esto se miró después de ver los datos).</p>
+<p>Resultados sin revisar por Juan Luis. <strong>Que haya como mucho tres oficios no es un hallazgo: hay tres recursos porque los hemos puesto.</strong> Tampoco es una idea nueva: Østman, Lin y Adami lo vieron en 2014 con organismos digitales sin espacio. La ficha tiene los criterios, fijados antes de la tanda, y las predicciones que fallaron.</p>
