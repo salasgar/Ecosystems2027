@@ -7,6 +7,10 @@ cromosoma sale de la mutación y del coste. Es una variante del
 **Estado (2026-12-26): hecho.** Motor, tests, trece series de 40 años y cuatro de 120. Con 120 años tampoco
 aparece una longitud óptima única ([corridas largas](#corridas-de-120-años)).
 
+**Comprobado el 28-12-2026 con 12 semillas nuevas** ([informe](../comprobaciones-16-19/RESULTADOS.md)): la
+base de las semillas 1 a 6 salió más larga de lo normal (62 letras; 51 con las nuevas), y lo que se
+comparaba con ella se afloja. Los hallazgos ya lo recogen; las tablas de «Resultados» siguen siendo las de las seis semillas.
+
 **La pregunta.** Se añade una mutación que inserta o borra una letra del cromosoma, y un gasto de energía
 por cada letra. ¿Cuál es la longitud óptima del cromosoma en cada ecosistema?
 
@@ -148,7 +152,8 @@ falta para cubrir gastos sube, y el que tienen sube con él.
 
 Hasta 0,01 no se ve que el gasto acorte el cromosoma, pero con seis semillas tampoco se puede
 descartar: entre gratis y 0,01 hay −4,9 letras, con un intervalo del 95 % de [−19,8; 10,0]. Con
-0,02 también crece, pero se queda más corto, y ahí la fotosíntesis ya está cerca de su tope de 14:
+0,02 también crece, pero se queda más corto (con las 12 semillas nuevas de la base no se distingue:
+ver 19.3), y ahí la fotosíntesis ya está cerca de su tope de 14:
 queda poco con que compensar. Que sea esa la causa no está comprobado.
 
 ### Por qué crece aunque cueste
@@ -167,17 +172,19 @@ Dos explicaciones, ninguna comprobada del todo:
 
 ### Los demás ecosistemas
 
-- **Tóxicos: más corto, no más largo.** Las resistencias apenas aparecen (las tienen el 16 % y el
+- **Tóxicos: no está confirmado que sea más corto.** Con estas seis semillas lo es; con otras 12 la
+  diferencia es de 3,3 letras [−2,5; 9,1]. Las resistencias apenas aparecen (las tienen el 16 % y el
   5 %, con un nivel medio de 0,2 a 0,3). Aguantan el tóxico con una fotosíntesis casi entera
-  (12,9), y puede que les sobre poca energía para letras; no está comprobado, y con nutrientes
-  también sale más corto. Lo que acorta es que los tóxicos cuesten, no que haya dos capacidades
-  más en el código: con `costeToxico=0` la simulación sale idéntica a la base (comprobado con las
+  (12,9), y puede que les sobre poca energía para letras; no está comprobado. Si algo
+  acorta, es que los tóxicos cuesten, no que haya dos capacidades más en el código: con `costeToxico=0` la simulación sale idéntica a la base (comprobado con las
   semillas 1, 250 días, y 101, 2 años, en la revisión y en `comprobaciones-16-19`). Al final la
   longitud ya casi no se mueve (deriva 0,1 ± 0,9).
-- **Nutrientes:** apenas se usan (los absorbe el 3 % y el 10 %). La longitud sale 11 letras menor
-  que en la base (10,3 [3,5; 17,2]) y no sabemos por qué. Entre tóxicos y nutrientes hay 7,2
+- **Nutrientes:** apenas se usan (los absorbe el 3 % y el 10 %). Con nutrientes no está claro que
+  sea más corto: la diferencia sale de una base más larga de lo normal (10,4 letras con la base
+  publicada, 0,1 [−5,6; 5,9] con la nueva y 3,5 [−1,9; 9,0] con las 18 semillas). Entre tóxicos y nutrientes hay 7,2
   letras [−0,1; 14,5] (en los años 30 a 40, 9,5 [2,0; 16,9]).
-- **Doble de luz:** igual que la base. La luz de más no se gasta en letras, sino en dejar caer la fotosíntesis
+- **Doble de luz:** no se sabe si es más largo: 11,5 letras más [1,4; 21,5] con la base nueva y 8,1
+  [−1,9; 18,0] con las 18 semillas. La luz de más no se gasta en letras, sino en dejar caer la fotosíntesis
   a 6,6.
 - **Poca mortalidad:** 43 letras, pero en 40 años hay 595 generaciones y no 1 611. En la misma
   ventana de generaciones la base tenía 47,5: la diferencia es de 4,3 letras [−1,4; 10,0]. **Es
@@ -187,7 +194,7 @@ Dos explicaciones, ninguna comprobada del todo:
 
 (1) *Gratis, vaga sin rumbo*: a medias. Cada semilla acaba en un sitio (de 47 a 85), pero las seis suben.
 (2) *Más gasto, más corto*: con solo fotosíntesis, sí; con cinco capacidades, solo de 0,01 a 0,02. (3) *Solo luz < cinco < tóxicos o nutrientes*: lo primero sí;
-lo segundo salió al revés. (4) *Más luz, más largo*: no. (5) *Menos recambio, más largo*: no. (6) *Con solo luz
+lo segundo, no: ni con tóxicos ni con nutrientes sale más largo. (4) *Más luz, más largo*: no se sabe. (5) *Menos recambio, más largo*: no. (6) *Con solo luz
 no se queda en 17*: sí, de momento. El control `solo-luz-gratis`: acertada.
 
 ## Corridas de 120 años
@@ -223,7 +230,9 @@ ANIOS=120 TOPE=5400 SOLAS="base desde-20 desde-80 solo-luz" \
 - **La diferencia está sobre todo en las letras de más** (10, 22 y 31). Las útiles se parecen
   mucho más (44, 51 y 52), y las capacidades que se tienen son las mismas. No sabemos si es que se
   juntan mucho más despacio, que hay toda una franja de longitudes igual de buenas por la que las
-  poblaciones vagan o que la longitud de partida deja huella (en revisión).
+  poblaciones vagan o que la longitud de partida deja huella.
+- **Con 12 semillas nuevas por partida** no se ve ese ir y venir: las distancias se reducen poco a
+  poco. Con las 18, en los años 90 a 120 hay 59, 74 y 85 letras. La partida deja huella de 20 a 40.
 - **Con solo fotosíntesis, sigue bajando:** de 32 letras a los 40 años a una media de 18 en los años 110-120.
   Una semilla acaba con 15, menos de lo que mide un gen.
 
@@ -267,31 +276,26 @@ años). Se hicieron 57 de las 80 simulaciones: tres semillas por partida en cada
 ## Hallazgos
 
 - **19.1. No se ha encontrado una longitud óptima única, ni en 120 años.** Con cinco capacidades,
-  desde 20, 40 y 80 letras se llega a 57, 71 y 84. La diferencia está sobre todo en las letras de
-  más. *En revisión: que la longitud de partida deje huella no está demostrado. Las series de 40 y
-  80 letras coinciden en los años 50 a 60 (diferencia, 0,6 [−12,8; 14,0]) y se separan después
-  (11,9 [0,7; 23,1] en los años 110 a 120); la de 20 sigue más corta que la de 40, pero la
-  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]). Falta repetir las tres con 12
-  semillas nuevas (tanda `comprobaciones-16-19`).*
+  empezando en 20, 40 y 80 letras, en los años 90 a 120 hay 59, 74 y 85 (18 semillas por partida:
+  las 6 de antes y 12 nuevas), y las dos primeras siguen creciendo. La diferencia está sobre todo
+  en las letras de más. La de partida deja huella de 20 a 40; la de 80 se va acercando a las
+  otras, y no se sabe si acaban juntándose.
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** A los
   40 años, 43, 32 y 23 letras con gastos de 0, 0,01 y 0,02. No son cifras de equilibrio: con gasto
   seguían bajando.
 - **19.3. Con cinco capacidades y partiendo de 40 letras, el cromosoma crece en 40 años con
   cualquier gasto probado.** Los organismos se quedan con tres genes y compensan el gasto con más
-  fotosíntesis (del nivel 8,4 al 12,2). Con el gasto de 0,02 queda más corto que con 0,005 y 0,01.
-  El efecto de los gastos menores no se puede medir con seis semillas: entre gratis y 0,01 hay
-  −4,9 letras [−19,8; 10,0], y con 0,005 sale más corto que con 0,01 (8,6 [1,6; 15,6]), al revés
-  de lo que haría el gasto.
+  fotosíntesis (del nivel 8,4 al 12,2). Con 0,02 queda más corto que con 0,01: 8,8 letras [1,3;
+  16,3] con las 18 semillas de la base, pero 5,4 [−2,3; 13,1] solo con las 12 nuevas, que no se
+  distingue de cero. Con gastos menores no se ve que se acorte.
 - **19.4. Con un solo gen que sirva, el cromosoma puede acabar más corto que el gen.** A los 120 años la media es de
   unas 18 letras y sigue bajando; una semilla está en 15. Se lee dando más de una vuelta. (A los 40 años parecía
   que siempre sobraban letras.)
-- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una
-  fotosíntesis de casi 13, y puede que quede poca energía para letras; no está comprobado. *En
-  revisión: con dos nutrientes, que apenas se usan, también sale más corto (51; diferencia en los
-  años 20 a 40, 10,3 [3,5; 17,2]), y no se sabe por qué. Tener dos capacidades más en el código no
-  acorta nada por sí solo: con tóxicos que no cuestan, la simulación sale idéntica a la base.
-  Falta repetirlo con semillas nuevas y ver si basta un gasto parecido que nadie pueda resistir
-  (tanda `comprobaciones-16-19`).*
+- **19.5. No está confirmado que con tóxicos el cromosoma sea más corto.** Salió con las semillas
+  1 a 6 (44 letras frente a 62), pero con otras 12 la diferencia es de 3 letras, y puede ser cero
+  (48 frente a 51; 3,3 [−2,5; 9,1]). Sí hace falta más fotosíntesis: 13 frente a 10,5. Tener dos
+  capacidades más en el código no acorta nada por sí solo: con tóxicos que no cuestan, la
+  simulación sale idéntica a la base.
 
 Ampliación del 2026-12-27, [longitud según el gasto](#longitud-óptima-según-el-gasto-por-letra), sin revisar por Juan Luis:
 

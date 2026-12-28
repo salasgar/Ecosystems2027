@@ -16,23 +16,23 @@
     <li><strong>Movilidad:</strong> a más nivel, más velocidad; moverse cuesta energía.</li>
     <li><strong>Reproducción:</strong> sin el código, quien tiene reserva de sobra intenta criar una vez cada cinco días; con las 17 letras, en todos los ciclos.</li>
     <li><strong>Lo que se cambia:</strong> la longitud del cromosoma. En 34 letras caben dos capacidades enteras; en 51, tres; en 68, cuatro; en 102, todas; en 150 y 300 sobra sitio.</li>
-    <li><strong>Lo que sale: la competencia por el sitio existe, pero no da formas de vida distintas que duren.</strong> Con poco sitio todos se quedan con la fotosíntesis y casi pierden la defensa; la reproducción, unos la conservan y otros no. Con cualquier longitud, casi todos viven de la luz.</li>
+    <li><strong>Lo que sale: la competencia por el sitio existe, pero no da formas de vida distintas que duren.</strong> Con poco sitio todos se quedan con la fotosíntesis; qué más se pierde depende de la tabla de código. Con la de esta simulación, casi toda la defensa. Con cualquier longitud, casi todos viven de la luz.</li>
   </ul>
 </div>
 
 <h4>Qué se ha encontrado</h4>
 <p>Tablero de 64 × 32, seis semillas y 40 años por longitud, con diez veces más mortalidad que la base para que haya unas diez generaciones al año. Las cifras son de los años 20 a 40.</p>
 <ol>
-  <li><strong>Las capacidades compiten por el sitio.</strong> Sumando los niveles de las cinco, un cromosoma de 34 letras llega a 15 y uno de 300, a 37. <em>En revisión: en un cromosoma largo también es más fácil encontrar un código, y no está separado.</em></li>
-  <li><strong>Con poco sitio, todos conservan la fotosíntesis y casi pierden la defensa.</strong> La fotosíntesis se queda entre 10,2 y 11,4 con todas las longitudes. La defensa baja de 12 (300 letras) a 1 (34 letras). La reproducción baja de media de 10 a 3,5, pero con 34 letras depende de la semilla: de 0 a 9,9.</li>
+  <li><strong>Las capacidades compiten por el sitio.</strong> Sumando los niveles de las cinco, un cromosoma de 34 letras llega a 15 y uno de 300, a 37. Con otras dos tablas de código también crece, pero en 34 letras solo caben dos genes enteros, así que tenía que crecer.</li>
+  <li><strong>Con poco sitio se conserva la fotosíntesis, y lo demás que se pierde depende de la tabla de código.</strong> La fotosíntesis se queda entre 10,2 y 11,4 con todas las longitudes. La defensa baja de 12 (300 letras) a 1 (34 letras). La reproducción baja de media de 10 a 3,5, pero con 34 letras depende de la semilla: de 0 a 9,9. Eso es con la tabla de esta simulación: con otras dos, con 34 letras queda el 29 % y el 74 % de la defensa que hay con 150, en vez del 11 %.</li>
 </ol>
 <figure>
   <img src="../imagenes/capacidades-niveles.svg" alt="Líneas del nivel medio de cada capacidad según las letras del cromosoma, de 34 a 300: la fotosíntesis se queda entre 10 y 11; la defensa sube de 1 a 12; la reproducción, de 3,5 a 10; el ataque, de 0,2 a 3,9; la movilidad y la capacidad sin efecto se quedan cerca de 0" width="640" height="360">
   <figcaption>Nivel medio de cada capacidad (de 0 a 14) según la longitud del cromosoma.</figcaption>
 </figure>
 <ol start="3">
-  <li><strong>No salen formas de vida distintas.</strong> Los tipos que conviven son la misma planta con el código del ataque o sin él. Los cazadores que no viven de la luz no pasan de media del 0,6 % con ninguna longitud; hay oleadas en que superan el 20 %, pero son cortas.</li>
-  <li><strong>Hay más tipos con el cromosoma largo que con el corto</strong>, al revés de lo que se esperaba: con sitio de sobra se acumulan códigos que apenas hacen nada.</li>
+  <li><strong>No salen formas de vida distintas que duren, salvo excepción.</strong> Los tipos que conviven son la misma planta con el código del ataque o sin él. Los cazadores que no viven de la luz no pasan de media del 0,6 % con ninguna longitud; hay oleadas en que superan el 20 %, pero son cortas. Con otras dos tablas de código se mantuvieron en una simulación de 48: fueron la cuarta parte de la población durante 24 años y desaparecieron.</li>
+  <li><strong>Hay más tipos con el cromosoma largo que con el corto</strong>, al revés de lo que se esperaba: en un cromosoma largo aparecen más códigos, aunque no sirvan. Se repite con otras dos tablas de código.</li>
 </ol>
 <figure>
   <img src="../imagenes/capacidades-tipos.svg" alt="Puntos por semilla del número efectivo de tipos según las letras del cromosoma: la media sube de 1,37 con 34 letras a 2,38 con 300" width="640" height="358">
@@ -79,7 +79,7 @@
 <h4>Lo que no se sabe todavía</h4>
 <ul>
   <li><strong>Qué mantiene juntos a los que llevan el ataque y a los que no.</strong> No parece solo azar: el código del ataque lo lleva entre el 20 % y el 52 % de la población, y el de la capacidad que no hace nada, entre el 1 % y el 12 %. Quizá los que atacan viven en parte de los que pierden la defensa por mutación. No está medido.</li>
-  <li><strong>Si daría formas de vida distintas un mundo que no sea igual en todas partes</strong> (sustancias tóxicas o nutrientes repartidos de forma desigual): cada sitio premiaría una manera distinta de repartir el cromosoma. Aquí todas las casillas son iguales y todos reparten igual.</li>
+  <li><strong>Si daría formas de vida distintas un mundo que no sea igual en todas partes</strong> (sustancias tóxicas o nutrientes repartidos de forma desigual): cada sitio premiaría una manera distinta de repartir el cromosoma. Aquí todas las casillas son iguales. Con tóxicos sí salen: es la tercera parte.</li>
   <li><strong>Las otras maneras de leer el cromosoma</strong> que propone la idea original (al revés, saltando letras), con las que una misma letra serviría a dos capacidades.</li>
 </ul>
 

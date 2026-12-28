@@ -134,9 +134,9 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 ## Cambios que propongo en los hallazgos 8.10 a 8.24
 
-No he tocado ninguno: lo decide Juan Luis. Las «frases actuales» son las de `main`.
+**Aprobados por Juan Luis el 28-12-2026 y aplicados**, junto con las correcciones de `correcciones-auditoria` (lo que esa rama decía de más se ha conservado). Las «frases actuales» son las de `main` antes de aplicarlos.
 
-**Ojo:** la rama `correcciones-auditoria`, sin fusionar, reescribe estos mismos hallazgos, así que con ella las «frases actuales» ya no coincidirían, y les pone avisos «en revisión». Todos piden repetirlo con otras tablas de código, y eso ya está hecho. Algunos dicen algo más, que hay que conservar: en 8.10, que no están separados el sitio y las posiciones donde puede aparecer un código; en 8.13, que la diferencia la sostienen los extremos;
+**Al escribir la lista:** la rama `correcciones-auditoria`, entonces sin fusionar, reescribía estos mismos hallazgos, así que con ella las «frases actuales» ya no coincidirían, y les pone avisos «en revisión». Todos piden repetirlo con otras tablas de código, y eso ya está hecho. Algunos dicen algo más, que hay que conservar: en 8.10, que no están separados el sitio y las posiciones donde puede aparecer un código; en 8.13, que la diferencia la sostienen los extremos;
 en 8.19, que el criterio de antemano, leído de forma estricta, no se cumple con 75 ni 102 letras; en 8.21, que 100 años pueden ser pocos y que con la tabla de la nota no se distinguen 75, 102 y 150 letras;
 en 8.23, que 2 de 6 con 300 letras es poco. El del 8.20 (el control no podía dar otra cosa) queda recogido en la propuesta. Esa rama ya choca hoy con `main` en varios archivos.
 

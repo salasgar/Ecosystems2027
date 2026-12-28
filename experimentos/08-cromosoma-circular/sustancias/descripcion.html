@@ -6,7 +6,7 @@
        --salida experimentos/08-cromosoma-circular/imagenes/sustancias-mapa
      y el de 300 letras, con longitudCromosoma=300 --semilla 1 --fechas 70 y sustancias-mapa-300 en la salida. -->
 <h3>8 · Tercera parte: tóxicos en medio tablero</h3>
-<p class="pregunta">En la segunda parte, varias capacidades competían por el sitio del cromosoma y no salían formas de vida distintas: todas las casillas eran iguales y todos acababan repartiendo el cromosoma igual. Aquí el tablero ya no es igual en todas partes: hay dos sustancias tóxicas, cada una en una mitad, y resistir cada una es una capacidad más. ¿Sale una forma de vida para cada sitio? ¿Y depende de que en el cromosoma no quepa todo?</p>
+<p class="pregunta">En la segunda parte, varias capacidades competían por el sitio del cromosoma y no salían formas de vida distintas que duraran: todas las casillas eran iguales. Aquí el tablero ya no es igual en todas partes: hay dos sustancias tóxicas, cada una en una mitad, y resistir cada una es una capacidad más. ¿Sale una forma de vida para cada sitio? ¿Y depende de que en el cromosoma no quepa todo?</p>
 
 <div class="resumen">
   <h4>En resumen</h4>
@@ -14,8 +14,8 @@
     <li><strong>Cuatro zonas.</strong> El tóxico 1 está en la mitad este y el 2 en la mitad sur: queda un cuarto sin tóxicos (noroeste), dos con uno solo y uno con los dos (sureste).</li>
     <li><strong>El tóxico quita energía:</strong> sin resistencia, tanta como cuesta seguir vivo; con las 17 letras de la resistencia, nada.</li>
     <li><strong>Lo demás es como en la segunda parte:</strong> cromosomas al azar al principio, y fotosíntesis, ataque, defensa, movilidad y reproducción leídas de las letras. Resistir no cuesta energía, solo sitio.</li>
-    <li><strong>Lo que sale: sí hay formas de vida distintas.</strong> Con 75 letras o más conviven, en 5 o 6 simulaciones de cada 6, organismos que pueden vivir en zonas distintas. Los especialistas de los dos tóxicos a la vez, cada uno en su zona, están durante más de la mitad del tiempo en 3 de 6 con 75 letras y en 5 de 6 con 300.</li>
-    <li><strong>Pero no porque falte sitio.</strong> Cuanto más largo es el cromosoma, más formas de vida hay. Lo que las da es que el tablero sea desigual. <em>(En revisión: todo esto es con una sola tabla de código.)</em></li>
+    <li><strong>Lo que sale: sí hay formas de vida distintas.</strong> Con 75 letras o más conviven, en 5 o 6 simulaciones de cada 6, organismos que pueden vivir en zonas distintas. Los especialistas de los dos tóxicos a la vez, cada uno en su zona, están durante más de la mitad del tiempo en 3 de 6 con 75 letras y en 5 de 6 con 300. Con otras dos tablas de código, en las que los códigos salen más a menudo, es lo normal: 14 de 16 con 75 letras.</li>
+    <li><strong>No hace falta que falte sitio.</strong> Cuanto más largo es el cromosoma, más formas de vida hay, aunque no se sabe si es por el sitio o porque se encuentran más códigos. Los especialistas de cada zona los da el tablero desigual.</li>
   </ul>
 </div>
 
@@ -37,8 +37,8 @@
 </div>
 <ol>
   <li><strong>Cada zona tiene sus especialistas.</strong> Donde hay un tóxico viven organismos con la resistencia a ese tóxico y casi sin la otra. No son versiones mejores y peores de lo mismo: los especialistas de un tóxico no pueden vivir en la zona del otro.</li>
-  <li><strong>Se debe a que el tablero es desigual.</strong> Con la misma cantidad de tóxico repartida por igual, casi todos acaban siendo capaces de vivir en todas partes, y la resistencia media es la misma en las cuatro zonas; con el tablero desigual cambia de unas a otras 2 puntos o más. Aun así, no todos llevan las mismas resistencias.</li>
-  <li><strong>Con el cromosoma corto hay menos, no más.</strong> Con 34 letras nadie sale del cuarto sin tóxicos en 100 años; con 300, las dos zonas con un tóxico se llenan en las seis simulaciones.</li>
+  <li><strong>El tablero desigual da especialistas de cada zona.</strong> Cada resistencia es más alta donde sirve que donde sirve la otra: 2 puntos o más, y unos 4 con otras dos tablas de código. Con la misma cantidad de tóxico repartida por igual las cuatro zonas son idénticas y no puede haber especialistas de zona, aunque tampoco entonces son todos iguales.</li>
+  <li><strong>Con el cromosoma corto hay menos, no más.</strong> Con la tabla de código de esta simulación y 34 letras, nadie sale del cuarto sin tóxicos en 100 años; con 300, las dos zonas con un tóxico se llenan en las seis simulaciones. Con otras dos tablas, de códigos más corrientes, los de 34 letras sí salen en 11 de 16.</li>
 </ol>
 <figure>
   <img src="../imagenes/sustancias-nichos.svg" alt="Puntos por simulación del número efectivo de nichos según las letras del cromosoma: la media sube de 1,02 con 34 letras a 3,42 con 300; con los tóxicos repartidos por igual se queda en 1" width="640" height="374">
@@ -46,7 +46,7 @@
 </figure>
 <figure>
   <img src="../imagenes/sustancias-ocupacion.svg" alt="Líneas de la parte de casillas ocupadas según las letras del cromosoma: sin tóxicos, casi el 100 % siempre; con un tóxico, del 3 % con 34 letras al 98 % con 300; con los dos, casi 0 % salvo con 300, 33 %" width="640" height="360">
-  <figcaption>El cuarto con los dos tóxicos solo se puebla con 300 letras, y en dos simulaciones de seis.</figcaption>
+  <figcaption>El cuarto con los dos tóxicos es el que más cuesta poblar: aquí, solo con 300 letras y en dos simulaciones de seis. Con otras dos tablas de código se puebla en 8 de 16 con 150 letras.</figcaption>
 </figure>
 <ol start="4">
   <li><strong>Hay especialistas aunque quepa todo.</strong> En 300 letras sobra sitio para las dos resistencias, y aun así, entre los años 50 y 100, solo las tiene uno de cada cuatro (aunque cada vez son más). Lo más probable es que en cada zona se pierda por mutación la que no sirve.</li>
@@ -71,7 +71,7 @@
 
 <h4>Lo que no se sabe todavía</h4>
 <ul>
-  <li><strong>Por qué los cromosomas cortos no salen de la zona sin tóxicos.</strong> Un especialista cabe en unas 22 letras. Quizá les falten letras libres donde ensayar un código nuevo, o quizá solo necesiten más de 100 años.</li>
+  <li><strong>Por qué los cromosomas cortos no salen de la zona sin tóxicos.</strong> Con códigos más corrientes sí salen, en 11 de 16 simulaciones en 100 años. Con la tabla de esta simulación el código llega a aparecer, pero no prospera. No está separado si lo que falta son ocasiones de encontrarlo, sitio o las dos cosas.</li>
   <li><strong>Si pasa lo mismo con nutrientes</strong> repartidos de forma desigual. Las reglas están puestas (en el mismo grupo del panel), pero solo se han hecho pruebas de 20 años.</li>
 </ul>
 

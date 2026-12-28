@@ -9,7 +9,8 @@ auditoría de los datos; la mayoría de las cifras que se han vuelto a calcular 
 `herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)), y las
 demás, de los guiones de los auditores: los intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y
 los ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el 19. Las tandas `comprobaciones-…`
-son las simulaciones, en marcha el 26-12-2026, que tienen que resolver los avisos. De la
+son las simulaciones que tienen que resolver los avisos: las de los experimentos 8 (menos el 8.26) y
+19 ya lo han hecho, y sus hallazgos no llevan aviso. De la
 característica 12 (callejones evolutivos) están los hallazgos 18.1 a 18.7 y 8.P1 a 8.P5, y el artículo
 [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html).
 
@@ -247,32 +248,39 @@ reproducción, cada una con su secuencia de 17 letras. Ninguna cuesta energía: 
 sitio. Se cambia la longitud del cromosoma (34, 51, 68, 102, 150 y 300 letras; en 34 caben dos
 capacidades enteras y en 102, todas). Mortalidad diez veces la de la base, 40 años, 6 semillas;
 las cifras son medias de los años 20 a 40 ± error típico. Con 102 letras son 5 semillas, porque la
-2 se extingue el día 1 126. Todo es con una sola tabla de código. Las muertes por depredación se
+2 se extingue el día 1 126. Todo es con la tabla de código de la nota (la 0) salvo que se diga otra. Las muertes por depredación se
 han vuelto a calcular el 26-12-2026 como cociente de los totales, no como media de los cocientes
 de cada muestra, que las rebajaba.
 
 - **8.10. Las capacidades compiten por el sitio del cromosoma.** La suma de los niveles de las
   cinco va de 15 con 34 letras a 37 con 300. Al quitar el ataque y la defensa de un cromosoma de
-  51 letras, la reproducción sube de 5,4 a 10,9; en uno de 150, de 8,1 a 10,1. *En revisión:
-  alargar el cromosoma da más sitio y también más posiciones donde puede aparecer un código, y no
-  está separado; falta repetirlo con otras tablas de código.*
-- **8.11. Con poco sitio, todos conservan la fotosíntesis y casi pierden la defensa; la
-  reproducción depende de la semilla.** La fotosíntesis se queda entre 10,2 y 11,4 con todas las
+  51 letras, la reproducción sube de 5,4 a 10,9; en uno de 150, de 8,1 a 10,1. Con otras dos
+  tablas, de códigos más corrientes, también crece: 15,7 [12,4 a 19,1] y 10,9 [8,6 a 13,2] puntos
+  de 34 a 150 letras. Pero con 34 solo caben dos genes enteros, así que tenía que crecer. Alargar
+  el cromosoma da más sitio y también más posiciones donde puede aparecer un código, y no está
+  separado.
+- **8.11. Con poco sitio se conserva la fotosíntesis, y lo demás que se pierde depende de la tabla
+  de código.** Con la de la nota, la fotosíntesis se queda entre 10,2 y 11,4 con todas las
   longitudes; la defensa baja de 12,0 (300 letras) a 1,1 (34), y la reproducción, de 10,0 a 3,5.
-  Con 34 letras, la reproducción sale 9,9, 4,3, 0, 5,7, 0,9 y 0 según la semilla. *En revisión:
-  falta repetirlo con otras tablas de código.*
-- **8.12. Esa competencia no da formas de vida distintas que duren.** El 99,9 % de los organismos
-  tiene el código de la fotosíntesis con todas las longitudes, y el 99 % o más cubre sus gastos
-  con la luz. El criterio de biodiversidad fijado (dos tipos con el 10 % o más) se cumple con
-  cinco de las seis longitudes, pero esos tipos son la misma planta con el código del ataque o sin
-  él. Los cazadores (con ataque y sin luz bastante) son de media el 0,7 % o menos; hay oleadas
-  cortas en que pasan del 20 %, en 10 de 40 simulaciones, y no se mantienen. *En revisión: falta
-  repetirlo con otras tablas de código.*
+  Con 34 letras queda, de la defensa que hay con 150, el 11 % con la tabla de la nota, el 29 % con
+  la 1 y el 74 % con la 2. La reproducción la conservan las 8 poblaciones con la tabla 1; con las
+  otras varía mucho de unas a otras (con la de la nota, 9,9, 4,3, 0, 5,7, 0,9 y 0 según la
+  semilla). El 74 % sale de 7 simulaciones, sin una que se extinguió; con ella no se puede
+  decidir. La tabla 2 cambia también lo fácil que es subir de nivel. Los porcentajes se han
+  calculado después de ver los datos.
+- **8.12. Esa competencia no da formas de vida distintas que duren, salvo excepción.** El 99,9 %
+  de los organismos tiene el código de la fotosíntesis con todas las longitudes, y el 99 % o más
+  cubre sus gastos con la luz. El criterio de biodiversidad fijado (dos tipos con el 10 % o más)
+  se cumple con cinco de las seis longitudes, pero esos tipos son la misma planta con el código
+  del ataque o sin él. Los cazadores (con ataque y sin luz bastante) son de media el 0,7 % o
+  menos; hay oleadas cortas en que pasan del 20 %, en 10 de 40 simulaciones, y no se mantienen.
+  Con otras dos tablas se mantienen en 1 de 48 simulaciones (de 0 a 11 %): fueron la cuarta parte
+  de la población durante 24 años y desaparecieron.
 - **8.13. Hay más tipos con el cromosoma largo que con el corto,** al revés de lo esperado: número
-  efectivo de tipos 1,57 ± 0,07 con 34, 51 y 68 letras y 2,14 ± 0,19 con 150 y 300. *En revisión:
-  la medida cuenta códigos, y en un cromosoma largo aparecen más aunque apenas sirvan; la
-  diferencia la sostienen los extremos, 34 y 300 letras. Falta repetirlo con otras tablas de
-  código.*
+  efectivo de tipos 1,57 ± 0,07 con 34, 51 y 68 letras y 2,14 ± 0,19 con 150 y 300. La diferencia
+  la sostienen los extremos, 34 y 300 letras. Se repite con otras dos tablas: de 34 a 150 letras,
+  0,78 [0,27 a 1,30] y 0,99 [0,57 a 1,41] tipos más. La medida cuenta códigos, y en un cromosoma
+  largo aparecen más aunque no sirvan.
 - **8.14. Con 51 y 150 letras, todos los tipos salen del ataque y la defensa.** Sin ellos hay un
   solo tipo. Con otras longitudes, que no se han probado sin ataque, hay también tipos que se
   diferencian en la movilidad (68 y 300 letras) o en la reproducción (34).
@@ -300,39 +308,43 @@ de cada muestra, que las rebajaba.
 cruzadas del tablero (el 1 al este y el 2 al sur), y dos capacidades más en el cromosoma: resistir
 a cada uno. Sin resistencia, estar en una casilla con un tóxico cuesta 1 de energía por ciclo, lo
 mismo que seguir vivo. Cromosomas de 34 a 300 letras, mutación de 0,005 por letra, 100 años, 6
-semillas; medias de los años 50 a 100. Una sola tabla de código. *Nicho*: las zonas en las que un
+semillas; medias de los años 50 a 100. Tabla de código de la nota salvo que se diga otra. *Nicho*: las zonas en las que un
 organismo ganaría energía sin cazar.
 
-- **8.19. Un tablero desigual da formas de vida distintas.** Con 75 letras o más, en 5 o 6
-  semillas de 6 conviven organismos que pueden vivir en zonas distintas (dos nichos o más). Los
-  especialistas de los dos tóxicos a la vez, durante más de la mitad del tiempo, están en 3
-  semillas de 6 con 75 y 102 letras, en 4 con 150 y en 5 con 300 (en 1 con 51). *En revisión:
-  leído de forma estricta, el criterio fijado de antemano se cumple con 150 y 300 letras, y no con
-  75 ni 102; falta repetirlo con otras tablas de código.*
-- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los
-  mismos tóxicos repartidos por igual hay un solo nicho en las 12 simulaciones. *En revisión: esa
-  medida no podía dar otra cosa, porque con los tóxicos por igual las cuatro zonas son iguales y
-  solo caben dos nichos, «todas» o «ninguna». La idea se apoya en otras cifras, miradas después de
-  ver los datos: con 75 letras, la resistencia cambia de unas zonas a otras 2,3 ± 0,9 y 2,5 ± 0,7
-  puntos si el tablero es desigual y 0,00 ± 0,04 y −0,05 ± 0,13 si es igual, y hay más clases de
-  organismos (2,30 frente a 1,36), aunque en el tablero igual tampoco hay una sola. Falta medir
-  con otras tablas de código cuánto se especializan las zonas (tanda `comprobaciones-8`); el
-  tablero igual solo puede decir cuánto ruido tiene esa medida.*
-- **8.21. La falta de sitio en el cromosoma no la favorece: es al revés.** El número efectivo de
-  nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300. Con 34 letras nadie sale de la
-  zona sin tóxicos en 100 años. *En revisión: con 75, 102 y 150 letras no se distingue. Y no se
-  sabe si es por el sitio, porque en un cromosoma corto cuesta más encontrar un código nuevo o
-  porque 100 años son pocos. Falta repetirlo con tablas en que los códigos sean más corrientes
-  (tanda `comprobaciones-8`); más años no se han previsto.*
+- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas
+  y 75 letras o más, en 5 o 6 semillas de 6 conviven organismos que pueden vivir en zonas
+  distintas (dos nichos o más). Los especialistas de los dos tóxicos están a la vez, cada uno en
+  su zona, más de la mitad del tiempo en 3 de 6 simulaciones con 75 y 102 letras, en 4 con 150 y
+  en 5 con 300 (en 1 con 51). Con otras dos tablas, de códigos más corrientes, es lo normal: 14 de
+  16 con 75 letras (62-98 %) y 15 de 16 con 150 (70-100 %). Leído de forma estricta, el criterio
+  fijado de antemano se cumple con 150 y 300 letras, y no con 75 ni 102.
+- **8.20. El tablero desigual da especialistas de cada zona.** Con 150 letras y otras dos tablas,
+  cada resistencia es de media 4,45 [3,91 a 5,00] y 3,87 [3,19 a 4,54] niveles más alta donde
+  sirve que donde sirve la otra. Con los tóxicos por igual, −0,07 [−0,27 a 0,13] y −0,35 [−0,95 a
+  0,25]: ahí las zonas son idénticas, no puede haber especialistas de zona y solo se ve el ruido.
+  Por eso el «un solo nicho» de ese control tenía que salir. Tampoco entonces son todos iguales:
+  conviven varias clases. Con la tabla de la nota y 75 letras pasa lo mismo: 2,3 ± 0,9 y 2,5 ± 0,7
+  puntos de diferencia entre zonas con el tablero desigual, y 0,00 ± 0,04 y −0,05 ± 0,13 con el
+  igual (mirado después de ver los datos).
+- **8.21. Con más letras hay más nichos, pero no se sabe si es por el sitio.** Con la tabla de la
+  nota, el número efectivo de nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300;
+  entre 75, 102 y 150 letras no se distingue. De 34 a 150 letras hay 1,67, 1,60 y 1,95 nichos más
+  con las tablas 0 (la de la nota), 1 y 2, sin contar a quienes no vivirían en ninguna zona.
+  Alargar da más sitio y también más ocasiones de encontrar un código. Con la tabla de la nota,
+  con 34 letras nadie sale de la zona sin tóxicos en 100 años (0 de 6); con códigos más corrientes
+  salen en 6 de 8 (35-97 %) y 5 de 8 (24-91 %), con la fotosíntesis casi entera y poco más que el
+  código de la resistencia (esto último, visto después). Cien años pueden ser pocos.
 - **8.22. Hay especialistas aunque quepa todo.** Con 300 letras, entre los años 50 y 100, solo el
   23 ± 8 % lleva las dos resistencias, y esa parte ha ido creciendo (3, 9, 20 y 25 % en los cuatro
   cuartos de siglo). Lo más probable es que en cada zona se pierda por mutación la que no sirve;
-  no está medido.
-- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo:** en 2 semillas
-  de 6 con 300 letras. Con 150 o menos no pasa del 5 % de media. *En revisión: dos de seis es poco
-  (intervalo del 95 %, del 4 % al 78 %), y son 100 años. Falta ver si con otras tablas de código
-  se puebla también con 75 o 150 letras (tanda `comprobaciones-8`); con 300 harían falta más
-  semillas, que no están previstas.*
+  no está medido. Con otras dos tablas y 150 letras lleva los dos códigos, aunque sea con
+  poco nivel, el 29 % y el 53 % de la población, frente al 3 % con la de la nota (visto después).
+- **8.23. El cuarto con los dos tóxicos es el que más cuesta poblar.** Con la tabla de la nota
+  solo pasa con 300 letras, en 2 de 6 (del 4 % al 78 %, son pocas); con 150 o menos no pasa del 5
+  % de media. Con otras dos, de códigos más corrientes, se puebla en 8 de 16 con 150 letras (25-75
+  %) y en 1 de 16 con 75 (0-30 %). Con estas tablas y 150 letras, cada zona con un solo tóxico se
+  puebla en las 16. Todo en 100 años. Que sea el que más cuesta se ha mirado después de ver los
+  datos.
 - **8.24. La depredación puede deshacer la diversidad.** Con ataque, en 8 de las 24 simulaciones
   en que se puebla alguna zona con un tóxico se vacía después al menos una (13 de 47 zonas), casi
   siempre tras una época de mucha depredación, y a veces se repuebla; sin ataque, en ninguna de 12
@@ -354,8 +366,8 @@ son lecturas hechas después de ver los datos.
   estimado con una muestra de cada 20). Casi todos, el 99 %, siguen viviendo de la luz. *En
   revisión: esos porcentajes son una estimación. Los publicados al principio, del 5-6 % al
   31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de cada muestra y estaban rebajados. Falta
-  la cifra con todas las muestras: repetir las series de 1 y 4 tipos con `--cadaCsv 1`, pendiente
-  de encolar en `comprobaciones-8`.*
+  la cifra con todas las muestras: repetir las series de 1 y 4 tipos con `--cadaCsv 1`, hecho el
+  28-12-2026 (tanda `comprobaciones-8`) y sin analizar todavía.*
 - **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con
   armas distintas en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio
   pedía más de la mitad, y ninguna simulación pasa del 32 %. Con 300 letras, además, no se ven más
@@ -383,8 +395,9 @@ vivir o más y muy pocos organismos viables al azar. Los criterios se fijaron an
 según la ficha; en git no se puede comprobar, porque diseño y resultados entraron en el mismo
 commit (`d36fb52`).
 
-- **17.1. En las 4 tablas de cada 100 que exigen cadenas y donde vivir es muy improbable, la vida
-  se enciende.** En 46 de 48 ejecuciones, cuando solo es viable 1 de cada 15 500 a 38 800
+- **17.1. En las 4 tablas de 100 que solo admiten cadenas de varias rutas, tienen tres o más
+  maneras de vivir y en las que es viable menos de 1 de cada 10 000 organismos al azar, la vida se
+  enciende en 46 de 48 ejecuciones.** En esas tablas es viable 1 de cada 15 500 a 38 800
   organismos al azar. Las 46 poblaciones siguen vivas 20 años después de dejar de sembrar. De las
   100 tablas, 21 no admiten vida y 47 tienen un atajo de una sola ruta.
 - **17.2. Se enciende antes que sorteando, de 5 a 15 veces antes; no se puede decir si se llega a
@@ -456,35 +469,31 @@ Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según 
 ## Experimento 19: la longitud del cromosoma
 
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40
-años por ecosistema; 120 en cuatro series, de las que salen 19.1 y 19.4. Una sola tabla de código.
+años por ecosistema (19.1, 19.3 y 19.5 llevan además 12 semillas nuevas); 19.1 y 19.4 son de 120 años.
+Una sola tabla de código.
 Entre corchetes, el intervalo del 95 %. Sin revisar por Juan Luis.
 
 - **19.1. No se ha encontrado una longitud óptima única, ni en 120 años.** Con cinco capacidades,
-  desde 20, 40 y 80 letras se llega a 57, 71 y 84. La diferencia está sobre todo en las letras de
-  más. *En revisión: que la longitud de partida deje huella no está demostrado. Las series de 40 y
-  80 letras coinciden en los años 50 a 60 (diferencia, 0,6 [−12,8; 14,0]) y se separan después
-  (11,9 [0,7; 23,1] en los años 110 a 120); la de 20 sigue más corta que la de 40, pero la
-  distancia ha bajado a la mitad (de 31,4 a 14,1 [1,6; 26,5]). Falta repetir las tres con 12
-  semillas nuevas (tanda `comprobaciones-16-19`).*
+  empezando en 20, 40 y 80 letras, en los años 90 a 120 hay 59, 74 y 85 (18 semillas por partida:
+  las 6 de antes y 12 nuevas), y las dos primeras siguen creciendo. La diferencia está sobre todo
+  en las letras de más. La de partida deja huella de 20 a 40; la de 80 se va acercando a las
+  otras, y no se sabe si acaban juntándose.
 - **19.2. Con un solo gen que sirva, cuanto más cuesta la letra, más corto el cromosoma.** A los
   40 años, 43, 32 y 23 letras con gastos de 0, 0,01 y 0,02. No son cifras de equilibrio: con gasto
   seguían bajando.
 - **19.3. Con cinco capacidades y partiendo de 40 letras, el cromosoma crece en 40 años con
   cualquier gasto probado.** Los organismos se quedan con tres genes y compensan el gasto con más
-  fotosíntesis (del nivel 8,4 al 12,2). Con el gasto de 0,02 queda más corto que con 0,005 y 0,01.
-  El efecto de los gastos menores no se puede medir con seis semillas: entre gratis y 0,01 hay
-  −4,9 letras [−19,8; 10,0], y con 0,005 sale más corto que con 0,01 (8,6 [1,6; 15,6]), al revés
-  de lo que haría el gasto.
+  fotosíntesis (del nivel 8,4 al 12,2). Con 0,02 queda más corto que con 0,01: 8,8 letras [1,3;
+  16,3] con las 18 semillas de la base, pero 5,4 [−2,3; 13,1] solo con las 12 nuevas, que no se
+  distingue de cero. Con gastos menores no se ve que se acorte.
 - **19.4. Con un solo gen que sirva, el cromosoma puede acabar más corto que el gen.** A los 120 años la media es de
   unas 18 letras y sigue bajando; una semilla está en 15. Se lee dando más de una vuelta. (A los 40 años parecía
   que siempre sobraban letras.)
-- **19.5. Con tóxicos, el cromosoma es más corto:** 44 letras frente a 62. Aguantarlos pide una
-  fotosíntesis de casi 13, y puede que quede poca energía para letras; no está comprobado. *En
-  revisión: con dos nutrientes, que apenas se usan, también sale más corto (51; diferencia en los
-  años 20 a 40, 10,3 [3,5; 17,2]), y no se sabe por qué. Tener dos capacidades más en el código no
-  acorta nada por sí solo: con tóxicos que no cuestan, la simulación sale idéntica a la base.
-  Falta repetirlo con semillas nuevas y ver si basta un gasto parecido que nadie pueda resistir
-  (tanda `comprobaciones-16-19`).*
+- **19.5. No está confirmado que con tóxicos el cromosoma sea más corto.** Salió con las semillas
+  1 a 6 (44 letras frente a 62), pero con otras 12 la diferencia es de 3 letras, y puede ser cero
+  (48 frente a 51; 3,3 [−2,5; 9,1]). Sí hace falta más fotosíntesis: 13 frente a 10,5. Tener dos
+  capacidades más en el código no acorta nada por sí solo: con tóxicos que no cuestan, la
+  simulación sale idéntica a la base.
 
 Ampliación del 2026-12-27 ([longitud según el gasto](19-longitud-del-cromosoma/optimo-por-gasto/PLAN.md)): otro mundo,
 tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
@@ -501,8 +510,8 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
 
 ## Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo de los callejones
 
-Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. **Sin revisar por Juan Luis.** Los hallazgos de
-arriba no se han cambiado: el informe propone cómo quedarían.
+Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. Juan Luis aprobó el 28-12-2026 los cambios
+que proponía el informe, y los hallazgos de arriba ya los llevan.
 
 - **C1. No está confirmado que con tóxicos el cromosoma sea más corto (19.5).** Con 12 semillas nuevas por serie, 48 letras frente a 51: 3,3 menos [−2,5, 9,1]. No concluyente. Si es más corto, es por 9 letras
   como mucho, no por las 17,5 publicadas: la base de aquellas seis semillas era más larga de lo normal, y eso afecta también a las otras comparaciones del 19 con ella (visto después).
@@ -520,8 +529,8 @@ C1 y C4 son con la regla publicada de mutación de longitud (al nacer y por letr
 
 ## Comprobaciones de los hallazgos 8.10 a 8.13 y 8.19 a 8.23 con otras tablas de código
 
-Informe: [RESULTADOS.md](comprobaciones-8/RESULTADOS.md). Hechas el 28-12-2026 con las tablas de código 1 y 2, en las que los códigos son 9 y 13,5 veces más corrientes que en la de la nota, ocho semillas nuevas por condición y los criterios escritos antes de simular. **Sin revisar por Juan Luis.** Los hallazgos de
-arriba no se han cambiado: el informe propone cómo quedarían. Entre corchetes o paréntesis, intervalos del 95 %.
+Informe: [RESULTADOS.md](comprobaciones-8/RESULTADOS.md). Hechas el 28-12-2026 con las tablas de código 1 y 2, en las que los códigos son 9 y 13,5 veces más corrientes que en la de la nota, ocho semillas nuevas por condición y los criterios escritos antes de simular. Juan Luis aprobó el 28-12-2026 los cambios
+que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchetes o paréntesis, intervalos del 95 %.
 
 - **Con 34 letras sí se puede salir de la zona sin tóxicos (8.21).** Con la tabla de la nota no pasa en ninguna de 6 simulaciones; con la 1, en 6 de 8 (35-97 %), y con la 2, en 5 de 8 (24-91 %). El criterio pedía 6 con las dos, así que en conjunto es no concluyente, pero «con 34 letras nadie sale» no vale como regla general.
 - **Con más letras hay más nichos (8.21): confirmado,** 1,60 [0,86 a 2,35] y 1,95 [1,11 a 2,79] más con 150 letras que con 34; con la de la nota, 1,67 [1,11 a 2,22]. No se sabe si es por el sitio: alargar el cromosoma da también más ocasiones de encontrar un código.
@@ -581,8 +590,9 @@ arriba no se han cambiado: el informe propone cómo quedarían. Entre corchetes 
   por mutación; no está medido.
 - **¿Por qué, en la tercera parte del experimento 8, los cromosomas cortos no pueblan las zonas con
   tóxico?** Un especialista cabe en unas 22 letras y el código de la resistencia aparece también con 34.
-  Quizá falten letras libres donde ensayar un código nuevo, o quizá solo tarden más de 100 años. No
-  está medido.
+  Con códigos más corrientes sí las pueblan, en 11 de 16 simulaciones en 100 años. Con la tabla de la
+  nota el código llega a aparecer, pero no prospera. No está separado si lo que falta son ocasiones de
+  encontrarlo, sitio o las dos cosas.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
 - **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
@@ -593,8 +603,8 @@ arriba no se han cambiado: el informe propone cómo quedarían. Entre corchetes 
   genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9. Es una pista floja: no la cumplen un mundo del artículo
   ni varios casos de estos mismos datos (1038; 1025 y 1047 tapiadas; aperturas de la 1003 y la 1068). Harían falta semillas nuevas y apuntar la disposición de todos.
 - **En el experimento 19, ¿se juntan a la larga los cromosomas que empiezan con 20, 40 y 80
-  letras?** A los 120 años, no; pero la de 20 se va acercando, y entre las de 40 y 80 la
-  diferencia va y viene (hallazgo 19.1). Harían falta más semillas o corridas más largas.
+  letras?** A los 120 años tampoco, aunque la de 80 se va acercando (hallazgo 19.1). Hacen falta
+  corridas más largas.
 - **En el experimento 23, ¿ganaría el sexo si la pareja no fuera cualquiera?** Mezclar sube los niveles y heredar de un vecino al
   azar los baja casi lo mismo (23.4). Falta probar que la pareja tenga que haber reunido energía o que se pueda elegir.
 - **En el experimento 23, ¿ayuda el sexo a salir de los callejones?** Sin sexo se quedaron atascadas 3 semillas de 16; con sexo, ninguna.

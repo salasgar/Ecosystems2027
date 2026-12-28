@@ -81,7 +81,7 @@ momento en el panel:
 
 - «Copiar enlace a esta configuración» da uno corto, con lo que cambia respecto a la ficha del
   experimento. Si más adelante se cambia la ficha, el enlace abre otra cosa, y la app lo avisa.
-- «Copiar enlace completo, para publicar» da uno de unos 2600 caracteres, con todos los
+- «Copiar enlace completo, para publicar» da uno de unos 4700 caracteres, con todos los
   parámetros: abre siempre los mismos, aunque se cambie la ficha.
 
 También se pueden escribir a mano. Tres ejemplos:
