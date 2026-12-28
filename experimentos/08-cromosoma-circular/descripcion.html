@@ -13,7 +13,7 @@
     <li><strong>Un gen:</strong> si en el cromosoma aparece el código <code>1024</code>, el organismo hace la fotosíntesis, y la hace mejor cuanto más se parezcan las 13 letras siguientes a una secuencia fija. El nivel va de 0 a 14.</li>
     <li><strong>Para vivir hace falta un nivel de más de 7.</strong> Lo tiene 1 cromosoma al azar de cada 100 000.</li>
     <li><strong>Siembra continua:</strong> se empieza con 500 organismos al azar. Cada día se repone hasta 500 con más organismos al azar y otros tantos clones de los que siguen vivos, hasta que la población se mantiene sola un mes seguido.</li>
-    <li><strong>Lo que sale: se enciende.</strong> Al cabo de unas semanas o unos meses aparece un organismo que cubre gastos, cría y llena el tablero. Han hecho falta unos 6 500 organismos, quince veces menos que sorteando hasta acertar. Sin herencia no se enciende nunca.</li>
+    <li><strong>Lo que sale: se enciende.</strong> Al cabo de unas semanas o unos meses aparece un organismo que cubre gastos, cría y llena el tablero. Han hecho falta unos 10 000 organismos, unas ocho veces menos que sorteando hasta acertar (en un tablero de 64 × 32, unos 6 500: entre diez y trece veces menos). Con esta luz, sin herencia no se enciende en 20 años.</li>
   </ul>
 </div>
 
@@ -57,8 +57,8 @@
 <h4>Qué se ha encontrado</h4>
 <p>Casi todo se ha simulado en un tablero de 64 × 32, con seis semillas. La luz decide el nivel que hace falta para vivir: con más luz basta un nivel bajo, que muchos cromosomas al azar tienen; con menos, hace falta casi la secuencia entera.</p>
 <ol>
-  <li><strong>La vida se enciende sola.</strong> Con luz 4, en las seis semillas, y también en las cuatro del tablero grande. La población dura después 40 años sin que se siembre nada.</li>
-  <li><strong>Cuanto más difícil, más se nota la selección.</strong> Con luz 4 vale 1 cromosoma al azar de cada 100 000, y se enciende tras crear unos 6 500 organismos. Con luz 2,4 vale 1 de cada 34 millones, y bastan 45 000. Con luz 2,1 hacen falta las 17 letras exactas (1 de cada 1 000 millones): se enciende en tres de las seis semillas, con unos 100 000 organismos.</li>
+  <li><strong>La vida se enciende sola.</strong> Con luz 4, en las seis semillas, y también en las cuatro del tablero grande. En las cuatro que se han seguido 40 años, la población dura todo ese tiempo sin que se siembre nada.</li>
+  <li><strong>Cuanto más difícil, más se nota la selección.</strong> Con luz 4 vale 1 cromosoma al azar de cada 100 000, y se enciende tras crear unos 6 500 organismos. Con luz 2,4 vale 1 de cada 34 millones, y bastan 45 000. Con luz 2,1 hacen falta las 17 letras exactas (1 de cada 1 000 millones): se enciende en tres de las seis semillas, con unos 100 000 organismos (contando las que no, un encendido por cada 330 000).</li>
 </ol>
 <figure>
   <img src="imagenes/creados-por-luz.svg" alt="Puntos en escala logarítmica: con luz 20, 10 y 6, los organismos creados hasta el primer nacimiento son más o menos los que harían falta al azar; con luz 4, 3, 2,4 y 2,1 la línea del azar sube de cien mil a mil millones, y los puntos de la simulación se quedan entre cinco mil y trescientos mil" width="640" height="380">
@@ -66,10 +66,10 @@
 </figure>
 <ol start="3">
   <li><strong>Hace falta herencia.</strong> Si la cría recibe un cromosoma al azar en vez del de su progenitor, con luz 6 o menos no se enciende en ninguna semilla en 20 años. Con mucha luz sí queda una población, porque salen muchos cromosomas válidos por azar, pero no mejora.</li>
-  <li><strong>Los clones no son imprescindibles, pero ahorran diez veces.</strong> Sin ellos también se enciende con luz 4, con unos 65 000 organismos: los que corresponden a esperar a que salga el cromosoma bueno. Con ellos, el linaje que acaba criando pasa antes unos nueve meses sin criar, mejorando letra a letra mientras la clonación lo mantiene.</li>
-  <li><strong>Todos descienden de un solo organismo al azar</strong> cuando la luz es poca.</li>
-  <li><strong>Lo que no sirve no se selecciona.</strong> La capacidad sin efecto solo aparece en la población cuando la traía ese primer organismo (una semilla de 39), y su nivel no sube.</li>
-  <li><strong>Con el tablero lleno la mejora se para, salvo que haya recambio.</strong> Con la mortalidad de la base, el nivel medio se queda en 9 durante 40 años. Con diez veces más muertes al azar sigue subiendo, hasta 11,5, y aparece la secuencia entera.</li>
+  <li><strong>Los clones no son imprescindibles, pero ahorran unas diez veces</strong> cuando el cromosoma bueno es raro. Sin ellos también se enciende con luz 4, con unos 65 000 organismos: los que corresponden a esperar a que salga el cromosoma bueno. Con ellos, el linaje que acaba criando pasa antes unos nueve meses sin criar, mejorando letra a letra mientras la clonación lo mantiene.</li>
+  <li><strong>Todos descienden de un solo organismo al azar</strong> cuando la luz es poca. Sin clones, o con secuencias más fáciles de encontrar, a veces quedan descendientes de dos o más.</li>
+  <li><strong>Lo que no sirve no se selecciona.</strong> La capacidad sin efecto solo aparece en la población cuando la traía ese primer organismo (una semilla de 39). Con otras secuencias, más corrientes, la lleva a menudo casi toda la población, pero con un nivel bajo.</li>
+  <li><strong>Con el tablero lleno la mejora se para, salvo que haya recambio.</strong> Con la mortalidad de la base, el nivel medio se queda en 9 durante 40 años. Con diez veces más muertes al azar, y por tanto unas nueve veces más nacimientos, sigue subiendo, hasta 11,5.</li>
 </ol>
 <figure>
   <img src="imagenes/nivel-por-anios.svg" alt="Líneas a lo largo de 40 años: con la mortalidad de la base el nivel medio se queda plano en 9,1; con diez veces más mortalidad sube de 8 a 11,5" width="640" height="320">
@@ -77,7 +77,7 @@
 </figure>
 <ol start="8">
   <li><strong>El gen se conserva y el resto del cromosoma cambia.</strong> A los 40 años, con más mortalidad, dos organismos cualesquiera se diferencian en el 44 % de sus letras, pero casi todos tienen iguales las primeras letras del gen, que son las que más puntos dan.</li>
-  <li><strong>No depende de la secuencia elegida ni de la tasa de mutación.</strong> Se enciende igual con otras seis secuencias sorteadas y con mutaciones de la cuarta parte a quince veces la de la base; con más mutación, antes.</li>
+  <li><strong>Se enciende con todas las secuencias y mutaciones probadas, pero no con el mismo esfuerzo:</strong> de 125 a 19 000 organismos creados según la secuencia, y cinco veces menos con la mutación más alta que con la más baja.</li>
 </ol>
 
 <h4>Qué mirar en la app</h4>

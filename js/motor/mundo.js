@@ -545,9 +545,7 @@ export function anotarRastro(mundo, s) {
 export function sembrar(mundo) {
   const p = mundo.p;
   const s = mundo.azar;
-  const entre = (a, b) => a + (b - a) * uniforme(s);
-  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
-  if (p.cadenaTrofica === 'si') return sembrarCadena(mundo, entre, entreLog);
+  if (p.cadenaTrofica === 'si') return sembrarCadena(mundo);
   for (let f = 0; f < mundo.m; f++) {
     for (let c = 0; c < mundo.n; c++) {
       if (uniforme(s) >= p.densidadInicial) continue;
@@ -650,7 +648,8 @@ function sortearTestigos(mundo, genes, animal) {
 /**
  * Añade organismos al azar (como los de la siembra, en casillas libres al azar)
  * hasta que haya `poblacionArranque`. Devuelve cuántos ha añadido. Si el tablero
- * está tan lleno que no encuentra sitio, deja de intentarlo.
+ * está tan lleno que no encuentra sitio, deja de intentarlo. Con la cadena trófica,
+ * los añadidos al azar son plantas como las sembradas.
  *
  * Con cromosoma o con rutas, y `clonesArranque` = «si», después añade otros tantos clones de
  * los que ya estaban vivos (ver `clonarVivos`), que también cuenta. Al sembrar
@@ -665,7 +664,7 @@ function completarPoblacion(mundo, conClones = true) {
     const f = Math.floor(uniforme(mundo.azar) * m);
     const c = Math.floor(uniforme(mundo.azar) * n);
     if (mundo.rejilla[f * n + c] !== -1) continue;
-    const genes = genesAlAzar(mundo);
+    const genes = p.cadenaTrofica === 'si' ? genesPlanta(mundo) : genesAlAzar(mundo);
     const i = colocar(mundo, f, c, genes, genes.umbral);
     if (i < 0) continue;
     mundo.cont.energiaRepuestos += mundo.energia[i];
@@ -701,6 +700,12 @@ function clonarVivos(mundo, cuantos, vivos) {
       testigoFidelidad: mundo.testigoFidelidad[o],
       ...(mundo.conCuerpo ? { tamano: mundo.tamano[o], testigoTamano: mundo.testigoTamano[o] } : {}),
       especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
+      distCria: mundo.distCria[o], testigoDistCria: mundo.testigoDistCria[o],
+      // Con cromosoma, el reparto se vuelve a leer del suyo; sin él (rutas), es este.
+      ataque: mundo.ataque[o], defensa: mundo.defensa[o], ataque2: mundo.ataque2[o], defensa2: mundo.defensa2[o],
+      neutra: mundo.neutra[o], preferenciaAtaque1: mundo.preferenciaAtaque1[o],
+      nivel: mundo.nivel[o], fuerza: mundo.fuerza[o], distSemilla: mundo.distSemilla[o],
+      tramo: mundo.tramo[o], giro: mundo.giro[o],
       cromosoma: mundo.cromosoma !== null ? letrasDeClon(mundo, o) : undefined,
       fundador: mundo.fundador[o],
       ...parentescoDeClon(mundo, o),
@@ -758,28 +763,41 @@ export function reponerArranque(mundo) {
  * Siembra de la cadena trófica: plantas con la densidad inicial (inmóviles, con su
  * distancia de semilla uniforme en su rango) y, encima, herbívoros y carnívoros.
  */
-function sembrarCadena(mundo, entre, entreLog) {
+function sembrarCadena(mundo) {
   const p = mundo.p;
   const s = mundo.azar;
   for (let f = 0; f < mundo.m; f++) {
     for (let c = 0; c < mundo.n; c++) {
       if (uniforme(s) >= p.densidadInicial) continue;
-      const genes = {
-        vel: 0,
-        cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
-        umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
-        reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
-        testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
-        nivel: PLANTA,
-        distSemilla: entre(p.distanciaInicialMin, p.distanciaInicialMax),
-      };
-      sortearTestigos(mundo, genes, false);
+      const genes = genesPlanta(mundo);
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
   sembrarAnimales(mundo, HERBIVORO, p.densidadHerbivoros);
   sembrarAnimales(mundo, CARNIVORO, p.densidadCarnivoros);
   return mundo.N;
+}
+
+/**
+ * Genes de una planta nueva de la cadena trófica, sorteados en los rangos iniciales:
+ * inmóvil y con su distancia de semilla. Los usan la siembra y la reposición del arranque.
+ */
+function genesPlanta(mundo) {
+  const p = mundo.p;
+  const s = mundo.azar;
+  const entre = (a, b) => a + (b - a) * uniforme(s);
+  const entreLog = (a, b) => Math.exp(entre(Math.log(a), Math.log(b)));
+  const genes = {
+    vel: 0,
+    cap: entreLog(p.capacidadInicialMin, p.capacidadInicialMax),
+    umbral: entreLog(p.umbralInicialMin, p.umbralInicialMax),
+    reserva: entreLog(p.reservaInicialMin, p.reservaInicialMax),
+    testigoVel: entre(p.velocidadInicialMin, p.velocidadInicialMax),
+    nivel: PLANTA,
+    distSemilla: entre(p.distanciaInicialMin, p.distanciaInicialMax),
+  };
+  sortearTestigos(mundo, genes, false);
+  return genes;
 }
 
 /**
