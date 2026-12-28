@@ -633,7 +633,8 @@ export function avisos(parametros) {
   }
   const noche = p.ciclosPorDia / 2;
   const gastoMin = p.mantenimiento + p.costeCapacidad * p.capacidadInicialMin;
-  if (p.modoLuz !== 'elevacion' && p.ganancia <= 2 * p.mantenimiento) {
+  // Con recursos (experimento 29) se vive de ellos y no de la luz.
+  if (!(p.recursos > 0) && p.modoLuz !== 'elevacion' && p.ganancia <= 2 * p.mantenimiento) {
     lista.push('Con g ≤ 2 × el gasto por seguir vivo, ningún organismo inmóvil cubre su año: solo aguantan los que siguen al verano.');
   }
   if (p.capacidadInicialMax < noche * gastoMin) {

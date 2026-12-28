@@ -8,6 +8,12 @@ import { comerTodos, cambiarAptitud, datosRecursos, existenciasMedias, nacerConR
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { buscarGrupos, distancia, masCercano, seguirGrupos } from '../herramientas/recursos-grupos.mjs';
 import { haceFalta, juzgar, medir } from '../herramientas/recursos-analisis.mjs';
+import { MODOS_RECURSOS, campoDeRecursos, mezclar } from '../js/trabajador/recursos.js';
+import { ESCALAS_RECURSOS, detalleRecursos } from '../js/ui/recursos.js';
+import { clavesVisibles, colorConSentido } from '../js/ui/visibles.js';
+import { organismoEn } from '../js/motor/mundo.js';
+import { avisos } from '../js/motor/parametros.js';
+import { readFileSync } from 'node:fs';
 import { mundoMudo, genes, verificarEstado, instantanea, colocar, energiaTotal } from './ayudas.js';
 
 const CON = { recursos: 3, reposicionRecurso: 0.2, topeRecurso: 20, voracidadRecurso: 0.25, exponenteRecursos: 2, radioRecurso: 0 };
@@ -293,4 +299,31 @@ test('recursos, análisis: un grupo mejor que los demás, sea raro o no, no cuen
   const x = medir({ ...inventada(), ramas });
   assert.ok(x.recuperacionMedia > 0.5 && x.recuperacion < 0, `${x.recuperacionMedia} ${x.recuperacion}`);
   assert.equal(juzgar(Array.from({ length: 8 }, () => x)).veredicto, 'oficios sin equilibrio');
+});
+
+test('recursos: el mapa, la ficha del organismo y el panel lo enseñan solo con la regla encendida', () => {
+  const m = mundoMudo(CON);
+  colocar(m, 4, 4, genes({ aptitud: [0.5, 0.25, 0.25], testigoAptitud: [0, 1, 0] }), 100);
+  const c = 4 * m.n + 4;
+  const mapa = (w, modo) => campoDeRecursos(w, modo, new Float32Array(w.n * w.m));
+  assert.equal(mapa(m, 'aptitudes')[c], mezclar([0.5, 0.25, 0.25]));
+  assert.equal(mapa(m, 'testigoAptitudes')[c], 244 * 65536 + 114 * 256 + 48);
+  assert.ok(Number.isNaN(mapa(m, 'aptitudes')[0]));
+  assert.match(detalleRecursos(organismoEn(m, c)), /aptitudes 0,5 \/ 0,25 \/ 0,25 \(testigo 0 \/ 1 \/ 0\)$/);
+  assert.equal(detalleRecursos({ vel: 1 }), '');
+  const con = m.p;
+  const sin = { ...con, recursos: 0 };
+  assert.ok(MODOS_RECURSOS.every((modo) => mapa(mundoMudo({}), modo).every(Number.isNaN)));
+  assert.deepEqual(Object.keys(ESCALAS_RECURSOS), MODOS_RECURSOS);
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const modo of MODOS_RECURSOS) {
+    assert.ok(html.includes(`<option value="${modo}">`));
+    assert.deepEqual([colorConSentido(modo, con), colorConSentido(modo, sin)], [true, false]);
+  }
+  const ve = (p) => ['recursos', 'reposicionRecurso', 'exponenteRecursos', 'topeRecurso'].map((k) => clavesVisibles(p).has(k));
+  assert.deepEqual(ve(con), [true, true, true, true]);
+  assert.deepEqual(ve({ ...con, agotamientoRecursos: 'no', efectoRecursos: 'no' }), [true, false, false, true]);
+  assert.deepEqual(ve(sin), [true, false, false, false]);
+  const avisa = (p) => avisos(p).some((a) => a.includes('cubre su año'));
+  assert.deepEqual([avisa(con), avisa({ ...sin, ganancia: 0 })], [false, true]);
 });
