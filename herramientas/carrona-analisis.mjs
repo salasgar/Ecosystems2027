@@ -332,7 +332,7 @@ for (const [s, nombre] of Object.entries(NOMBRES)) {
     const mitad = (bajo, alto) => (bajo.a > 0.5 ? 'SÍ' : alto.b < 0.5 ? 'NO' : 'NO CONCLUYENTE');
     o.oficio = mitad(o.iOficio, o.iNoPropia);
     o.grupo = mitad(o.iGrupo, o.iGrupo);
-  } else o.oficio = 'NO PROCEDE: no hay dos grupos';
+  } else o.oficio = `NO PROCEDE: la 2 da ${o.dos}`;
   // 3c. Especialistas aparte o todos un poco: por la dieta de cada organismo, no por la media del grupo.
   o.iAlgo = intervalo(de(s, 'dietaAlgo'));
   o.kDietas = ok.filter((r) => r.dosDietas >= DURA).length;
