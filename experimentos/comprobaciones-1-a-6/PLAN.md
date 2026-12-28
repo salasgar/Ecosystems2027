@@ -261,3 +261,9 @@ de arriba pero con fidelidad inicial de 0 a 0,1, semillas 11 a 22, 150 años.
 **Predicción:** sube por encima de 0,5, hasta 0,55-0,68, sin alcanzar a la de arriba: lo más probable es que «¿se juntan?» salga no
 concluyente. Mi duda es la bajada inicial del hallazgo 20: si con fidelidad baja heredar el rumbo perjudica, podría quedarse abajo.
 Coste, con lo medido en las otras dos tandas: 13 minutos el 6.11, 10 la vida y 24 esta serie; unos 47 en total.
+
+**Repaso del análisis (28-12), a ciegas.** `enteras.py` comprueba que las simulaciones están completas y `repaso.py` rehace todas las cuentas de
+`analiza.mjs` por otro camino y dice solo si coinciden, sin enseñar cifras. Coinciden todas. Se vio, eso sí, una cosa que conviene saber
+al leer el hallazgo 12: en la serie de recambio igualado los 12 mundos se quedan con una sola especie antes del año 60 (entre el 17 y el
+57), y uno de los 12 con estaciones, en el 57. La herramienta para ahí, y el análisis usa ese último año en lugar del 60, como ya decía el código
+antes de simular. El cambio queda entonces limitado por el 0,5 que se suma, así que su tamaño no se puede leer como una velocidad.
