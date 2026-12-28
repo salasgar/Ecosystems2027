@@ -242,7 +242,7 @@
         </div>
       </div>
 
-      <section class="panel panel-descripcion" id="descripcion" aria-labelledby="descripcion-titulo" hidden>
+      <section class="panel panel-descripcion" id="descripcion" tabindex="-1" aria-labelledby="descripcion-titulo" hidden>
         <h2 id="descripcion-titulo">Sobre este experimento</h2>
         <div class="descripcion" id="descripcion-contenido"></div>
       </section>
@@ -321,6 +321,12 @@
         <button id="b-exportar-csv" type="button">Exportar series (CSV)</button>
         <button id="b-guardar" type="button">Guardar simulación</button>
         <button id="b-cargar" type="button">Cargar simulación</button>
+        <button id="b-copiar-enlace" class="todo-el-ancho" type="button" title="Copia una dirección que abre la app con el experimento, los parámetros y la semilla que hay ahora en el panel.">Copiar enlace a esta configuración</button>
+        <button id="b-copiar-enlace-completo" class="todo-el-ancho" type="button" title="Como el anterior, pero con todos los parámetros: abre siempre lo mismo, aunque se cambie la ficha del experimento. Es mucho más largo.">Copiar enlace completo, para publicar</button>
+        <div id="enlace-copiado" class="todo-el-ancho" hidden>
+          <input type="text" id="t-enlace" readonly aria-label="Enlace a esta configuración">
+          <p class="nota" id="mensaje-enlace" role="status"></p>
+        </div>
         <input type="file" id="f-parametros" accept="application/json,.json" hidden>
         <input type="file" id="f-simulacion" accept=".eco" hidden>
       </div>
