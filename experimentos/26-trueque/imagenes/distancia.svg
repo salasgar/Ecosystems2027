@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Disposición según la distancia a la frontera. Con el tablero lleno solo sube cerca de la frontera; con huecos, en todas partes">
+<title>Disposición según la distancia a la frontera. Con el tablero lleno solo sube cerca de la frontera; con huecos, en todas partes</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .fina { stroke-width: 1.2; stroke-opacity: 0.7; }
+  .media { stroke: #1f2328; stroke-width: 2; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .hueco { fill: none; stroke: #5d646d; stroke-width: 1.5; }
+  .punto { fill-opacity: 0.75; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; } .media { stroke: #e6e3dc; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; } .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; } .hueco { stroke: #a0a6ae; }
+  }
+</style>
+<text x="4" y="14" text-anchor="start" class="suave">disposición al trueque (media de 12 mundos)</text><line class="eje" x1="48" x2="520" y1="274" y2="274"/><text x="41" y="278" text-anchor="end" class="suave">0</text><line class="rejilla" x1="48" x2="520" y1="213" y2="213"/><text x="41" y="217" text-anchor="end" class="suave">0,25</text><line class="rejilla" x1="48" x2="520" y1="152" y2="152"/><text x="41" y="156" text-anchor="end" class="suave">0,5</text><line class="rejilla" x1="48" x2="520" y1="91" y2="91"/><text x="41" y="95" text-anchor="end" class="suave">0,75</text><line class="rejilla" x1="48" x2="520" y1="30" y2="30"/><text x="41" y="34" text-anchor="end" class="suave">1</text><text x="48" y="291" text-anchor="middle" class="suave">1</text><text x="79.5" y="291" text-anchor="middle" class="suave">2</text><text x="142.4" y="291" text-anchor="middle" class="suave">4</text><text x="205.3" y="291" text-anchor="middle" class="suave">6</text><text x="268.3" y="291" text-anchor="middle" class="suave">8</text><text x="331.2" y="291" text-anchor="middle" class="suave">10</text><text x="394.1" y="291" text-anchor="middle" class="suave">12</text><text x="457.1" y="291" text-anchor="middle" class="suave">14</text><text x="520" y="291" text-anchor="middle" class="suave">16</text><text x="284" y="312" text-anchor="middle" class="suave">columnas hasta la frontera (1: la que la toca)</text><path class="linea b" d="M48,80.5L79.5,80.3L110.9,80.3L142.4,80.8L173.9,80.2L205.3,81L236.8,80.8L268.3,80.6L299.7,80.5L331.2,81.4L362.7,81L394.1,81.4L425.6,80.8L457.1,81.2L488.5,81.4L520,81.3"/><path class="linea a" d="M48,117.9L79.5,121.2L110.9,127.9L142.4,135.1L173.9,142.7L205.3,149L236.8,154.5L268.3,159.4L299.7,163.7L331.2,166.7L362.7,169.7L394.1,172.2L425.6,174.2L457.1,176L488.5,177.4L520,177.7"/><path class="linea g" d="M48,158.4L79.5,158.1L110.9,158.4L142.4,158.3L173.9,158.2L205.3,158.1L236.8,157.9L268.3,158L299.7,157.8L331.2,158.1L362.7,157.8L394.1,157.2L425.6,156.5L457.1,156L488.5,155.7L520,155.3"/><path class="linea media" d="M48,193.4L79.5,193.4L110.9,193.2L142.4,193.3L173.9,193.3L205.3,192.8L236.8,192.6L268.3,193.3L299.7,193.6L331.2,193.9L362.7,193.9L394.1,194.4L425.6,194.6L457.1,194L488.5,193.9L520,193.9"/><text x="528" y="85.2" text-anchor="start">con huecos</text><text x="528" y="181.6" text-anchor="start">tablero lleno</text><text x="528" y="158.4" text-anchor="start" class="suave">gen que no hace nada</text><text x="528" y="202.4" text-anchor="start">lleno, sin mover nada</text>
+</svg>
