@@ -211,6 +211,15 @@ seguro('Hallazgo 19: dónde se detiene la fidelidad, desde arriba (64 × 32)', (
   veredicto(ok, `frente a la mutación sola: ${m.a > 0.64 ? 'queda por encima: la selección la sostiene' : m.b < 0.54 ? 'no queda por encima' : 'no concluyente'}${alta.a > 16 ? '; la décima más alta tiene más del 16 %: lo favorecido sigue siendo heredar casi siempre' : ''}`);
 });
 
+seguro('Hallazgo 19: y desde abajo (64 × 32)', () => {
+  const series = ['3-fidelidad-desde-arriba', '3-fidelidad-desde-abajo'], ok = completas(series, S);
+  const [arriba, abajo] = series.map((serie) => conDatos(serie, S).map((s) => media(especies(serie, s).filter((x) => x.anio > 130 && x.anio <= 150).map((x) => x.fidelidad))));
+  const m = una(abajo), d = dos(arriba, abajo);
+  di(`  años 131-150, desde abajo: ${ic(m)}; desde arriba − desde abajo: ${ic(d)}`);
+  veredicto(ok, `¿se juntan?: ${d.a > -0.1 && d.b < 0.1 ? 'un solo punto de llegada' : d.a > 0.1 ? 'a los 150 años no se han juntado' : 'no concluyente'}`);
+  veredicto(ok, `¿sube por selección?: ${m.a > 0.5 ? 'la selección la sube también desde abajo' : m.b < 0.36 ? 'desde abajo la selección no la sube' : 'no concluyente'}`);
+});
+
 seguro('Hallazgo 20: ¿baja la fidelidad los primeros 10 años? (128 × 64)', () => {
   const serie = '3-bajada-inicial', ok = completas([serie], S);
   const d = conDatos(serie, S).map((s) => { const t = especies(serie, s); return t.find((x) => x.anio === 10).fidelidad - t[0].fidelidad; }), r = una(d);

@@ -99,4 +99,6 @@ for s in $(semillas 11 22); do echo "3-fidelidad-desde-arriba $s 22 especies $E3
 [ -n "$ENSAYO" ] || parentesco 23 28 | bloque 8
 # 9. Extra que no decide (hallazgo 14): las dos especies juntas, sin estaciones.
 for s in $(semillas 11 22); do echo "2-vida-juntos-sin-estaciones $s 7 desplazamiento $VIDA inclinacion=0"; done | bloque 9
+# 10. La otra mitad del hallazgo 19, desde abajo (añadida para la tercera tanda; criterio en PLAN.md, antes de simularla).
+for s in $(semillas 11 22); do echo "3-fidelidad-desde-abajo $s 22 especies $E3 --anios $(a 150 2) $CHICO $SOLO fidelidadInicialMin=0 fidelidadInicialMax=0.1"; done | bloque 10
 echo "$(date '+%H:%M:%S') fin; simulaciones hechas: $(ls "$SALIDA"/*/s*.txt | wc -l)"

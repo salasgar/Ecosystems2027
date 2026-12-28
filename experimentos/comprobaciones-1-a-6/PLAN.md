@@ -12,7 +12,7 @@ toca el motor, y el resultado será una propuesta de redacción para `HALLAZGOS.
 - **Orden única**, por la cola, para las dos tandas (120 minutos de tope cada una, 6 hilos):
   `bash experimentos/comprobaciones-1-a-6/lanza.sh 6 114`. La segunda sigue donde se quedó la primera.
   Cada semilla es un proceso con su archivo. Ninguna simulación empieza si no va a caber antes del
-  minuto 114, ni del lunes 28 a las 10:45. El informe (`resultados/informe.txt`) se rehace tras cada bloque.
+  minuto 114, ni del miércoles 30-12 a las 13:30 (al escribir el plan era el lunes 28 a las 10:45; la cola se retrasó). El informe (`resultados/informe.txt`) se rehace tras cada bloque.
 - **Las órdenes exactas** son las de `lanza.sh` (una línea por simulación); abajo, lo que cambia en cada
   una respecto a los parámetros de su experimento. Las herramientas son las que ya existían.
 - **Semillas nuevas**: ninguna es de las que dieron el hallazgo.
@@ -239,3 +239,25 @@ estaciones) y repetir el 12 y el 14 en 128 × 64: su resultado valdrá para 64 �
 | 19 | «Se detiene» si el cambio no se distinguía de 0; sin referencia; serie desde abajo | Intervalo dentro de ±0,1 por siglo; comparación con la mutación sola; sin serie desde abajo |
 | 6.11 | «No hay selección apreciable» si cabía en ±3 | «Se descarta una bajada de 3» |
 | 20 | 15 años | 10, que es lo que usa el análisis |
+
+## Tercera tanda (añadido el 28-12)
+
+Escrito cuando ya habían corrido las dos primeras (192 simulaciones), **sin haber abierto el informe ni leído ningún
+veredicto**. La máquina fue muy cargada y no cupieron 24 simulaciones: las de luz 4 de la ampliación del 6.11 (semillas 23 a 28, con y sin
+ataque) y las 12 de `2-vida-juntos-sin-estaciones`. `compA-3` las termina: `lanza.sh 6 84`, 90 minutos de tope. Con la
+ampliación entera, el 6.11 se analiza con 18 semillas, como estaba dicho. Los criterios de arriba no cambian.
+
+**Se recupera la serie desde abajo del hallazgo 19**, que se había quitado por falta de tiempo: `3-fidelidad-desde-abajo`, igual que la
+de arriba pero con fidelidad inicial de 0 a 0,1, semillas 11 a 22, 150 años.
+
+**Criterio** (medida: fidelidad media de los años 131 a 150). El primero ya estaba en la versión `f2887d6`; el segundo es nuevo.
+
+- *¿Se juntan?* «Un solo punto de llegada» si el intervalo de «desde arriba − desde abajo» cabe entre −0,1 y 0,1; «a los 150 años no se
+  han juntado» si queda por encima de 0,1; si no, no concluyente.
+- *¿Sube por selección?* La mutación sola la acercaría a 0,5 desde abajo sin pasarlo (0,46 en el año 140, o 0,36 si fuera la mitad de
+  rápida). «La selección la sube también desde abajo» si el intervalo queda por encima de 0,5; «desde abajo la selección no la sube» si
+  queda por debajo de 0,36; si no, no concluyente.
+
+**Predicción:** sube por encima de 0,5, hasta 0,55-0,68, sin alcanzar a la de arriba: lo más probable es que «¿se juntan?» salga no
+concluyente. Mi duda es la bajada inicial del hallazgo 20: si con fidelidad baja heredar el rumbo perjudica, podría quedarse abajo.
+Coste, con lo medido en las otras dos tandas: 13 minutos el 6.11, 10 la vida y 24 esta serie; unos 47 en total.
