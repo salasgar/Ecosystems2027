@@ -7,4 +7,7 @@ experimentos/**/resultados/**/*.log
 experimentos/**/resultados/**/*.pid
 experimentos/19-longitud-del-cromosoma/resultados/*.log
 experimentos/19-longitud-del-cromosoma/resultados/*.parcial
+experimentos/25-colonias/crudos.tar.gz
+experimentos/20-automatas-presa-depredador/resultados/.hechas-*
+experimentos/24-parasitos/crudos.tar.gz
 experimentos/27-competencia-por-la-luz/crudos.tar.gz

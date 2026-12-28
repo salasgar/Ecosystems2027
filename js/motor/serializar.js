@@ -9,6 +9,8 @@ import { rederivarCromosomas } from './cromosoma.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
 import { derivarRutas } from './rutas.js';
+import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
+import { ponerAmbiente, cambiosDeAmbiente } from './ambiente.js';
 import { CAMPOS_LUZ, derivarLuz } from './luz.js';
 
 const TIPOS = {
@@ -47,6 +49,12 @@ export function estadoDeMundo(mundo) {
     e.fundador = mundo.fundador.slice(0, mundo.N);
     e.nFundadores = mundo.nFundadores;
   }
+  if (mundo.uniones !== null) {
+    // Uniones entre madre e hija (experimento 25): las de cada casilla y los genes.
+    e.uniones = mundo.uniones.mascara.slice();
+    for (const c of ['apego', 'testigoApego', 'apegoMadre', 'nacioUnido']) e[c] = mundo[c].slice(0, mundo.N);
+  }
+  if (mundo.parasitos !== null) e.parasitos = estadoDeParasitos(mundo); // experimento 24
   if (mundo.luz !== null) {
     // Luz por zonas (experimento 27): los genes, sus testigos y el número del sorteo.
     e.luz = {};
@@ -81,6 +89,7 @@ export function mundoDeEstado(e) {
     else mundo.letras.fill(mundo.p.longitudCromosoma, 0, mundo.N);
     mundo.fundador.set(e.fundador);
     mundo.nFundadores = e.nFundadores;
+    if (mundo.cambiosAmbiente !== null) ponerAmbiente(mundo, cambiosDeAmbiente(mundo.p, mundo.diaVisto));
     rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
   }
   // Rutas metabólicas (experimento 17). El coste de las rutas es un derivado: se recalcula.
@@ -91,6 +100,11 @@ export function mundoDeEstado(e) {
     mundo.nFundadores = e.nFundadores;
     for (let i = 0; i < mundo.N; i++) derivarRutas(mundo, i);
   }
+  if (mundo.uniones !== null && e.uniones) {
+    mundo.uniones.mascara.set(e.uniones);
+    for (const c of ['apego', 'testigoApego', 'apegoMadre', 'nacioUnido']) mundo[c].set(e[c]);
+  }
+  if (mundo.parasitos !== null && e.parasitos) restaurarParasitos(mundo, e.parasitos);
   if (mundo.luz !== null && e.luz) {
     for (const c of CAMPOS_LUZ) mundo[c].set(e.luz[c]);
     for (let i = 0; i < mundo.N; i++) derivarLuz(mundo, i);

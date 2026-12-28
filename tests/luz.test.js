@@ -7,6 +7,8 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { activarMedidaLuz, anotarMuerteLuz } from '../js/motor/luz.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { DEFINICIONES, validar } from '../js/motor/parametros.js';
+import { MODOS_LUZ, campoDeLuz } from '../js/trabajador/luz.js';
+import { detalleLuz, ESCALAS_LUZ } from '../js/ui/luz.js';
 import { mundoMudo, genes, instantanea, contCercana } from './ayudas.js';
 
 const ficha = JSON.parse(readFileSync(new URL('../experimentos/27-competencia-por-la-luz/parametros.json', import.meta.url), 'utf8')).parametros;
@@ -226,4 +228,17 @@ test('luz por zonas: los datos de una casilla traen los genes', () => {
   assert.equal(o.captura, 0.5);
   assert.equal(o.altura, 1);
   assert.equal(o.luzDe, 4);
+});
+
+test('luz por zonas: el mapa y la ficha del organismo enseñan los dos genes', () => {
+  const m = zona([{ captura: 0.25, altura: 3, testigoCaptura: 0.5, testigoAltura: 1 }]);
+  for (const [gen, valor] of [['captura', 0.25], ['altura', 3], ['testigoCaptura', 0.5], ['testigoAltura', 1]]) {
+    const mapa = campoDeLuz(m, gen, new Float32Array(256));
+    assert.equal(mapa[0], valor);
+    assert.ok(Number.isNaN(mapa[1]));
+  }
+  assert.deepEqual(Object.keys(ESCALAS_LUZ).sort(), [...MODOS_LUZ].sort());
+  assert.ok(campoDeLuz(mundoMudo({ columnas: 16, filas: 16 }), 'altura', new Float32Array(256)).every(Number.isNaN)); // apagada
+  assert.match(detalleLuz(organismoEn(m, 0)), /captura 0,25 \(testigo 0,5\) · altura 3 \(testigo 1\) · luz que aprovechó en el último ciclo 4$/);
+  assert.equal(detalleLuz({ vel: 1 }), '');
 });
