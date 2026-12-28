@@ -263,7 +263,9 @@ concluyente. Mi duda es la bajada inicial del hallazgo 20: si con fidelidad baja
 Coste, con lo medido en las otras dos tandas: 13 minutos el 6.11, 10 la vida y 24 esta serie; unos 47 en total.
 
 **Repaso del análisis (28-12), a ciegas.** `enteras.py` comprueba que las simulaciones están completas y `repaso.py` rehace todas las cuentas de
-`analiza.mjs` por otro camino y dice solo si coinciden, sin enseñar cifras. Coinciden todas. Se vio, eso sí, una cosa que conviene saber
+`analiza.mjs` por otro camino y dice solo si coinciden, sin enseñar cifras. Coinciden todas. No fue ciego del todo: al
+contar dónde acaba cada simulación se ve ya en cuáles del 4.2 se quedan sin animales. Eso fue después de fijar todos los criterios,
+incluido el de la serie desde abajo. Y se vio una cosa que conviene saber
 al leer el hallazgo 12: en la serie de recambio igualado los 12 mundos se quedan con una sola especie antes del año 60 (entre el 17 y el
 57), y uno de los 12 con estaciones, en el 57. La herramienta para ahí, y el análisis usa ese último año en lugar del 60, como ya decía el código
 antes de simular. El cambio queda entonces limitado por el 0,5 que se suma, así que su tamaño no se puede leer como una velocidad.
