@@ -1,0 +1,48 @@
+semilla 1 · día 1130 · sin · linajes 20973 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 115 · defensa 3.73 · umbral 0.00 · perdonados 0 % · 97 s
+semilla 1 · día 1130 · fijo · linajes 27170 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 139 · defensa 4.10 · umbral 5.00 · perdonados 38 % · 167 s
+semilla 1 · día 1130 · hered · linajes 29731 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 155 · defensa 4.96 · umbral 6.03 · perdonados 34 % · 243 s
+semilla 2 · día 2131 · sin · linajes 28577 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 136 · defensa 3.95 · umbral 0.00 · perdonados 0 % · 94 s
+semilla 2 · día 2131 · fijo · linajes 33746 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 171 · defensa 4.74 · umbral 5.00 · perdonados 36 % · 164 s
+semilla 2 · día 2131 · hered · linajes 32168 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 151 · defensa 4.20 · umbral 5.44 · perdonados 35 % · 232 s
+semilla 3: en 3000 días no llega a 100 cazadores
+semilla 4 · día 2356 · sin · linajes 25616 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 144 · defensa 2.47 · umbral 0.00 · perdonados 0 % · 102 s
+semilla 4 · día 2356 · fijo · linajes 30024 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 172 · defensa 3.59 · umbral 5.00 · perdonados 36 % · 163 s
+semilla 4 · día 2356 · hered · linajes 27471 · duran 30 días 0 · con pico de 10 o más 1, duran 8.6 días · cazadores 168 · defensa 2.33 · umbral 5.97 · perdonados 41 % · 223 s
+semilla 5 · día 1160 · sin · linajes 31266 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 165 · defensa 4.31 · umbral 0.00 · perdonados 0 % · 89 s
+semilla 5 · día 1160 · fijo · linajes 36797 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 180 · defensa 5.05 · umbral 5.00 · perdonados 37 % · 148 s
+semilla 5 · día 1160 · hered · linajes 38943 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 191 · defensa 5.17 · umbral 5.84 · perdonados 40 % · 200 s
+semilla 6: en 3000 días no llega a 100 cazadores
+semilla 7 · día 1058 · sin · linajes 24754 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 133 · defensa 3.78 · umbral 0.00 · perdonados 0 % · 100 s
+semilla 7 · día 1058 · fijo · linajes 28739 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 147 · defensa 4.39 · umbral 5.00 · perdonados 37 % · 156 s
+semilla 7 · día 1058 · hered · linajes 27528 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 138 · defensa 4.01 · umbral 6.11 · perdonados 40 % · 214 s
+semilla 8 · día 1357 · sin · linajes 26438 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 150 · defensa 2.85 · umbral 0.00 · perdonados 0 % · 95 s
+semilla 8 · día 1357 · fijo · linajes 31254 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 164 · defensa 3.28 · umbral 5.00 · perdonados 39 % · 147 s
+semilla 8 · día 1357 · hered · linajes 31878 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 172 · defensa 3.69 · umbral 5.33 · perdonados 39 % · 201 s
+semilla 9 · día 1045 · sin · linajes 31383 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 157 · defensa 4.14 · umbral 0.00 · perdonados 0 % · 81 s
+semilla 9 · día 1045 · fijo · linajes 35343 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 182 · defensa 4.20 · umbral 5.00 · perdonados 39 % · 119 s
+semilla 9 · día 1045 · hered · linajes 35808 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 181 · defensa 4.23 · umbral 5.51 · perdonados 38 % · 148 s
+semilla 10 · día 660 · sin · linajes 21555 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 124 · defensa 3.53 · umbral 0.00 · perdonados 0 % · 66 s
+semilla 10 · día 660 · fijo · linajes 25060 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 147 · defensa 3.60 · umbral 5.00 · perdonados 46 % · 101 s
+semilla 10 · día 660 · hered · linajes 26447 · duran 30 días 0 · con pico de 10 o más 0, duran NaN días · cazadores 145 · defensa 3.01 · umbral 5.70 · perdonados 44 % · 140 s
+
+Resumen: medias de las ocho semillas ± error típico; entre corchetes, la diferencia con «sin» por semilla ± su error típico, su cociente y en cuántas semillas sube.
+Semillas: [1, 2, 4, 5, 7, 8, 9, 10]
+1' duracion media (días)   sin 0.497±0.0046 fijo 0.4941±0.0066 [-0.00293±0.0034, -0.8, suben 3/8] hered 0.495±0.0047 [-0.00199±0.0026, -0.8, suben 5/8]
+2' % llega a 3             sin 0.4418±0.12 fijo 0.2942±0.033 [-0.148±0.092, -1.6, suben 1/8] hered 0.2887±0.041 [-0.153±0.093, -1.7, suben 2/8]
+3 cazadores                sin 140.4±5.9 fijo 162.8±5.8 [+22.4±2.5, +8.9, suben 8/8] hered 162.6±6.5 [+22.2±3.5, +6.4, suben 8/8]
+linajes                    sin 2.632e+04±1.4e+03 fijo 3.102e+04±1.4e+03 [+4.7e+03±3.2e+02, +14.7, suben 8/8] hered 3.125e+04±1.6e+03 [+4.93e+03±8.3e+02, +5.9, suben 8/8]
+mediana (días)             sin 0.5075±0.014 fijo 0.4738±0.01 [-0.0337±0.006, -5.7, suben 0/8] hered 0.4825±0.011 [-0.025±0.005, -5.0, suben 0/8]
+percentil 99 (días)        sin 2.026±0.11 fijo 1.984±0.063 [-0.0425±0.077, -0.6, suben 4/8] hered 1.955±0.05 [-0.0712±0.075, -1.0, suben 4/8]
+más largo (días)           sin 9.084±0.85 fijo 9.42±1.3 [+0.336±1.2, +0.3, suben 4/8] hered 7.32±0.68 [-1.76±0.67, -2.6, suben 1/8]
+n pico>=2                  sin 614.2±1.1e+02 fijo 720±52 [+106±69, +1.5, suben 6/8] hered 652.4±70 [+38.1±62, +0.6, suben 4/8]
+n pico>=3                  sin 118.1±33 fijo 91.25±11 [-26.9±23, -1.2, suben 4/8] hered 90.12±14 [-28±24, -1.2, suben 3/8]
+n pico>=5                  sin 3.75±1.4 fijo 2.25±0.41 [-1.5±1.2, -1.2, suben 3/8] hered 2.75±0.67 [-1±1.4, -0.7, suben 3/8]
+n pico>=10                 sin 0±0 fijo 0±0 [+0±0, +0.0, suben 0/8] hered 0.125±0.12 [+0.125±0.12, +1.0, suben 1/8]
+mayor pico                 sin 5.25±0.25 fijo 5.5±0.33 [+0.25±0.37, +0.7, suben 3/8] hered 6±0.65 [+0.75±0.56, +1.3, suben 3/8]
+n >=30 días                sin 0±0 fijo 0±0 [+0±0, +0.0, suben 0/8] hered 0±0 [+0±0, +0.0, suben 0/8]
+defensa                    sin 3.596±0.22 fijo 4.118±0.22 [+0.523±0.13, +4.0, suben 8/8] hered 3.95±0.33 [+0.354±0.21, +1.7, suben 6/8]
+cazas/día                  sin 3303±3.1e+02 fijo 5949±3.3e+02 [+2.65e+03±2.6e+02, +10.0, suben 8/8] hered 5107±4.7e+02 [+1.8e+03±2.4e+02, +7.4, suben 8/8]
+umbral                     sin 0±0 fijo 5±0 [+5±0, +0.0, suben 8/8] hered 5.741±0.1 [+5.74±0.1, +55.7, suben 8/8]
+% hambre                   sin 33.99±1.4 fijo 29.8±0.8 [-4.19±0.81, -5.2, suben 1/8] hered 31.44±0.94 [-2.55±0.71, -3.6, suben 1/8]
+% comidos                  sin 12±1.4 fijo 20.54±1.3 [+8.54±1.1, +7.5, suben 8/8] hered 17.38±1.3 [+5.38±0.87, +6.2, suben 8/8]
+% azar                     sin 54.01±0.72 fijo 49.67±1.2 [-4.34±0.53, -8.1, suben 0/8] hered 51.18±1 [-2.83±0.42, -6.7, suben 0/8]

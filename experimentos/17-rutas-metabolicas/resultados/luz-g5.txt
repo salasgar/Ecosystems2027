@@ -1,0 +1,23 @@
+# Rutas metabólicas al azar (experimento 17)
+# tablero 64 × 32, población de arranque 125, luz 2,5 por ciclo, 6 sustancias, 24 rutas y 4 testigos, capacidadRuta 4, costeRuta 0,1, mutacionRuta 0,01, herenciaRutas si, clonesArranque si
+# tablas 88; semillas 1, 2, 3, 4, 5, 6; años que se espera al arranque, como mucho: 20; años que sigue después: 0
+
+## Tabla 88
+Organismos al azar viables: 1 de cada 178 957 (137 subconjuntos de rutas). Sorteando haría falta crear 124 044 para dar con el primero (mediana).
+Maneras mínimas de vivir: 1. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (0,684; 1): 9: C → energía (0,98) · 15: luz → B (0,83) · 18: B → C (0,98)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 1.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;50;6655;3390;90;3742;3617;91;fin;1330;—;—;M1;99,9 %;95 %;4,99;2,9;1;39
+2;0;26;3453;1789;66;1997;1872;67;fin;1350;—;—;M1;100 %;95,8 %;6,24;0,995;1;58
+3;0;10;1300;900;51;1128;628;52;fin;540;—;—;M1;100 %;93,7 %;7,74;0,926;1;23
+4;0;1;373;249;40;469;344;41;fin;1497;—;—;M1;99,9 %;95,2 %;5,63;2,08;1;49
+5;0;51;5788;3019;96;3211;2961;97;fin;1620;—;—;M1;99,9 %;95,1 %;4,66;0,993;1;75
+6;0;9;1249;687;50;927;802;51;fin;1506;—;—;M1;100 %;94,7 %;6,65;1,04;1;64
+
+Se encienden 6 de 6. Primer nacimiento: en 6 de 6; día 18 y 2 377 organismos creados (medianas). Sorteando, 124 044: se crean 0,0192 veces los que harían falta sorteando (1 de cada 52,2).
+
+## Resumen
+tabla;se encienden;creados hasta el primer nacimiento (mediana);harían falta sorteando;cociente
+88;6 de 6;2 377;124 044;0,0192

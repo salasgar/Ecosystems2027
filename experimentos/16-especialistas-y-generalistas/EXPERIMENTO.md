@@ -2,16 +2,18 @@
 
 **Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-25): motor montado y probado con tests; hecha la fase 0 (piloto).** Hecha también la fase 1:
-**la selección no favorece a la vez a especialistas y generalistas** en ninguna de las diez combinaciones. Corregido el
-28-12-2026 con una auditoría y con 12 semillas nuevas para 3 armas y `γ` = 1 y 1,5 (`experimentos/comprobaciones-16-19/RESULTADOS.md`,
-en `main`); cambios aprobados por Juan Luis. Todo lo que esta ficha dice que «pasará» es una
-predicción, escrita antes de simular. El mecanismo está en
-`js/motor/armas.js` y sus tests en `tests/armas-talones.test.js` (43; los 39 primeros, escritos a partir de
-esta ficha y no del código); con `armas = 0` los experimentos
-anteriores dan lo mismo, número a número. La herramienta de medida es `herramientas/armas-talones.mjs`.
-Faltan la interfaz y las fases 1 a 4 (ver «Lo que falta»). Las reglas las propuso Claude a partir de la idea de Juan Luis, que
-dio por buenas las decisiones el 2026-12-25 (ver «Decisiones»).
+**Estado: cerrado el 2026-12-29 con resultado negativo, decidido por Juan Luis.** Hechas la fase 0 (piloto) y la 1
+(barrido): **la selección no favorece a la vez a especialistas y generalistas** en ninguna de las diez combinaciones. Una
+cuenta posterior dice que, con estas reglas, el criterio casi no se podía cumplir (ver «¿Se podía cumplir el criterio?»).
+Las fases 2 a 4 no se corren. Hallazgos 16.1 a 16.6 en [HALLAZGOS.md](../HALLAZGOS.md).
+
+Los textos de la fase 1 se corrigieron el 28-12-2026 con una auditoría y con 12 semillas nuevas para 3 armas y `γ` = 1 y 1,5
+([RESULTADOS.md](../comprobaciones-16-19/RESULTADOS.md), C5); cambios aprobados por Juan Luis. Lo que esta ficha dice que
+«pasará» son predicciones escritas antes de simular. El mecanismo está en `js/motor/armas.js` y sus tests en
+`tests/armas-talones.test.js` (los 39 primeros, escritos a partir de esta ficha y no del código); con `armas = 0` los demás
+experimentos dan lo mismo, número a número. La herramienta de medida es `herramientas/armas-talones.mjs`; hasta la fusión en
+`main` se llamaba `armas.mjs`, y con ese nombre la citan las comprobaciones. Las reglas las propuso Claude a partir de la idea
+de Juan Luis, que dio por buenas las decisiones el 2026-12-25 (ver «Decisiones»).
 
 La idea es de Juan Luis (conversación del 2026-12-25):
 
@@ -65,7 +67,8 @@ Todo lo de [ESPECIFICACION.md](../../ESPECIFICACION.md) sigue igual. Lo nuevo se
 parámetro `armas` (número de tipos de arma, `n`, de 1 a 8); con `armas = 0`, su valor por defecto,
 nada de esto interviene, no se gasta ni un número al azar y el motor hace lo mismo que antes. No
 se puede encender a la vez que el reparto del experimento 6 ni que la cadena trófica del 4: con
-`armas > 0`, `capacidades` y `cadenaTrofica` quedan en `no`.
+`armas > 0`, `capacidades` y `cadenaTrofica` quedan en `no`. Desde la fusión en `main` (2026-12-29), también el
+cromosoma, las rutas metabólicas y las uniones.
 
 ### Los genes
 
@@ -446,14 +449,40 @@ que supera a su testigo.
 
 **Frente a las predicciones:** la 2 no se cumple. No sale «solo generalistas» con `γ ≤ 1` ni «solo
 especialistas» con `γ` grande: `γ` desplaza la población hacia un lado u otro, y los intermedios son el
-grupo mayor salvo con 3 armas y `γ = 3`. La 3 se ha comprobado solo en dos de las diez, y ahí se cumple; la 4 no: no hay señal de niveles tróficos. Con 5 armas
+grupo mayor salvo con 3 armas y `γ = 3`. La 1 (persecución) se ha comprobado solo en dos de las diez, y ahí se cumple. La 3 (el talón no coincide con el arma propia) se cumple en las diez. La 4 no: no hay señal de niveles tróficos. Con 5 armas
 casi no hay especialistas.
 
 **Lectura (de Claude, sin comprobar):** `γ` parece decidir solo hacia dónde empuja la selección, igual
 para todos; para que los dos extremos ganen a la vez haría falta algo que premie ser distinto del vecino o
 del conjunto, que este montaje no da con fuerza suficiente. El ancho del histograma no sirve de prueba.
 
-**Fases 2 a 4: sin correr.** La fase 1 no da convivencia y la ficha dice que entonces se anota y se replantean.
+### ¿Se podía cumplir el criterio? (cuenta posterior a los datos, 2026-12-29)
+
+El criterio no se cambia: se fijó antes de simular y el resultado sigue siendo negativo. Esto ayuda a leerlo. Sale de
+`herramientas/armas-talones-criterio.mjs`, que no simula nada ([salida](resultados/criterio-alcanzable.txt)).
+
+**Lo que es cuenta.** Sin selección, con 3 armas hay un 12 % de especialistas y un 30 % de generalistas; con 5, un 0,8 % y un
+13 %. Con 5 armas, llegar al 10 % de especialistas pedía multiplicarlos por 12.
+
+**Lo que sale de un modelo sencillo.** Supone que la ventaja de un arma es solo lo que caza.
+
+- **Con `γ ≥ 1` (8 de las 10 combinaciones) el criterio no se puede cumplir.** Lo que se caza, `Σ sᵢ^γ · vᵢ`, es entonces una
+  función recta o curvada hacia arriba del reparto `s`. Haciendo la media de zonas con talones distintos, el reparto igualado es
+  siempre el que menos gana, así que los generalistas no pueden superar a su testigo.
+- **Con `γ` entre 0,5 y 0,9 es posible, pero con una selección fuerte y justo en las zonas adecuadas:** cumplen de 20 a 28
+  casos de 594 con 3 armas, y de 5 a 19 con 5.
+- **Con una selección como la de las corridas, no se ve margen.** Los casos del modelo que más se parecen a lo medido dan, hacia
+  `γ` = 0,6, un 11-12 % de especialistas y un 31-32 % de generalistas: casi lo mismo que sin selección. El parecido con lo
+  medido es solo aproximado.
+
+**El ruido.** Las diferencias con el testigo varían mucho de una semilla a otra. Con 3 armas, para pasar en 5 de 6 semillas ocho
+de cada diez veces harían falta unos 9 puntos de ventaja en los dos grupos a la vez; con 5 armas, unos 6.
+
+**Lo que no está medido.** Que los dos estén presentes no prueba que sean dos grupos. El histograma del número efectivo de armas
+tiene un solo montón, con la mayoría en medio, y no se ha mirado si un linaje de especialistas sigue siéndolo.
+
+**Fases 2 a 4: no se corren.** La 2 cambia la relación entre plantas y cazadores, y la 3 cambia la defensa contra todas las armas
+por igual: ninguna premia a los dos extremos a la vez. La 4 comprobaba la robustez de una convivencia que no ha salido.
 
 ## Decisiones
 
@@ -470,10 +499,12 @@ del conjunto, que este montaje no da con fuerza suficiente. El ancho del histogr
 | La opción `siembraArmas = plantas`; los valores por defecto `costeDefensaMitad = 0,2` y `sigmaGastoDefensa = 0,02` (en la fase 3 se prueban además `k` = 0,05 y 1); hasta 8 armas | Claude, 2026-12-25; propuesta aceptada por Juan Luis ese día (16.1, 16.2 y 16.3 de `notas/decisiones-pendientes-2026-12-25.txt`) |
 | Gen de parentesco con su umbral, como opción apagada por defecto | Juan Luis, 2026-12-25 (16.4 del mismo archivo) |
 | La fase 1 se hace con `ganancia=10 aprovechamientoPresa=0.5 frecuenciaAtaque=0.2`, sin cambiar el criterio de convivencia | Propuesta de Claude, elegida por Juan Luis el 2026-12-25 |
+| Cerrar con el resultado negativo, sin correr las fases 2 a 4, y apuntar «premiar ser distinto» como idea para un experimento nuevo | Propuesta de Claude, aprobada por Juan Luis el 2026-12-29 |
+| Al fusionar en `main`: las armas apagan también el cromosoma, las rutas y las uniones; herramienta y tests renombrados | Claude, 2026-12-29; **sin revisar por Juan Luis** |
 | Número 16 | Claude, 2026-12-25: del 9 al 15 están reservados para el reparto EXP y el 7 quedó sin dueño claro al pasar el cromosoma circular al 8 |
 
 ## Lo que falta
 
-1. **Replantear**, con Juan Luis, a la vista de la fase 1: las fases 2 a 4 están sin correr.
-2. **Interfaz**: los parámetros ya salen en el panel de la app, pero falta pintar en el mapa las
-   armas y los talones, la opción del selector «Experimento» y la `descripcion.html`.
+- **La interfaz.** El experimento se abre desde el selector y sus parámetros salen en el panel, pero no hay modos del mapa ni
+  gráficas para las armas y los talones.
+- **La pregunta sigue abierta.** La continuación está en [IDEAS.md](../IDEAS.md#premiar-ser-distinto-especialistas-y-generalistas-segundo-intento).

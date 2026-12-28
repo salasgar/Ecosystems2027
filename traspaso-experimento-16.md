@@ -1,55 +1,22 @@
 # Traspaso — Ecosystems2027, experimento 16 (especialistas y generalistas)
 
-Actualizado: 2026-12-29 · Sesiones previas: 4
+Actualizado: 2026-12-29 · Sesiones previas: 5
+
+**Cerrado el 2026-12-29 con resultado negativo, por decisión de Juan Luis, y fusionado en `main`.** No queda trabajo pendiente del 16.
+Este archivo se conserva por las decisiones y lo descartado.
 
 ## Objetivo
 
-Diseñar y hacer el experimento 16 de Ecosystems2027: un ecosistema en el que, con las mismas reglas
-para todos los organismos, la selección natural dé cazadores especialistas, generalistas e
-intermedios que convivan. La idea es de Juan Luis (2026-12-25): varias armas y varias defensas, con
-un «talón de Aquiles» obligado. Sirve a la característica 1 (biodiversidad) de `FILOSOFIA.md`.
+Un ecosistema en el que, con las mismas reglas para todos los organismos, la selección natural dé cazadores
+especialistas, generalistas e intermedios que convivan. La idea es de Juan Luis (2026-12-25).
 
-## Estado actual
+## Cómo acabó
 
-Todo está en la rama `experimento-16`, en el worktree
-`/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-16`. Último commit, `72710670`
-(29-12-2026); después solo se ha tocado este archivo. Nada se ha fusionado en `main` ni se ha hecho push: el
-experimento no está terminado. No queda ninguna simulación del 16 corriendo.
-
-- **Motor, tests y herramienta de medida: hechos.** El gen de parentesco es una opción, apagada por defecto.
-- **Fase 0 (piloto): hecha** el 25-12-2026. Informes en `resultados/piloto-*.txt`.
-- **Fase 1 (barrido de `γ` × número de armas): hecha** el 25 y 26-12-2026 y comiteada. Resultado negativo con el
-  criterio fijado: en ninguna de las diez combinaciones favorece la selección a la vez a especialistas y generalistas.
-- **Textos de la fase 1 corregidos** el 28-12-2026 con una auditoría y 12 semillas nuevas para 3 armas y `γ` = 1 y
-  1,5; cambios aprobados por Juan Luis. Persecución: confirmada en esas dos combinaciones, sin comprobar en las otras
-  ocho. Niveles tróficos: sin señal.
-- **Fases 2 (corte entre plantas y animales, `γF`), 3 (defensa de pago) y 4, e interfaz: sin empezar.** La ficha dice
-  que, si la fase 1 no da convivencia, se anota y se replantean.
-
-## Siguiente paso
-
-1. **Explicarle a Juan Luis lo del 16. Lo ha pedido él (29-12-2026): es lo primero, antes de proponer simulaciones o
-   tocar nada.** En el chat, en llano y sin dar por sabido el vocabulario (`γ`, testigo, talón, `W`): se le dijo solo
-   que el resultado era negativo, que había tres caminos y que convenía revisar si el criterio se podía cumplir. Contarle:
-   - Qué se probó: varias armas, un talón de Aquiles que se reparte pero no se quita, y `γ`, lo que se pierde por
-     repartir el armamento entre varias armas. Y para qué sirve el reparto testigo, que muta igual y no hace nada.
-   - Qué salió, con uno o dos ejemplos de la tabla de la fase 1. Con 3 armas y `γ` = 1 hay un 18 % de especialistas
-     (12 en el testigo) y un 20 % de generalistas (31 en el testigo).
-   - **Por qué «negativo» no quiere decir que no convivan.** El criterio pide dos cosas: que cada grupo sea al menos el
-     10 % de los cazadores, y que los dos superen a su testigo, en 5 de 6 semillas. La primera se cumple en las 6 semillas
-     con 3 armas y `γ` = 1 o 1,5; en las 12 nuevas, en 12 y en 11. Falla la segunda, que pregunta otra cosa: si la
-     selección favorece a los dos extremos a la vez.
-   - **Si el criterio se podía cumplir**, que está sin comprobar. Dos pistas: no es imposible por aritmética, porque los
-     dos extremos pueden subir a costa de los intermedios; y con 5 armas el 10 % de especialistas es casi inalcanzable
-     sin una selección muy fuerte, porque en un reparto uniforme son el 0,8 %. Mirarlo antes de explicárselo, con una
-     cuenta y sin simular, y separar lo medido de lo supuesto.
-2. **Que él decida**, con una recomendación razonada: (a) cerrar el experimento con el resultado negativo; (b) correr
-   la fase 2 o la 3 de todos modos; (c) añadir una regla que premie ser distinto del vecino o del conjunto. No cambiar
-   el criterio por cuenta propia: se fijó antes de simular.
-3. Según lo que decida, seguir. Si se cierra, fusionar en `main` (ver «Contexto»: hay conflictos) y numerar los hallazgos.
-
-Banda de modelo para retomar: ALTO (Opus 5.6, esfuerzo Alto) — interpretar un resultado negativo, juzgar el criterio
-y replantear el diseño.
+- La fase 1 no da convivencia según el criterio fijado, y una cuenta posterior dice que casi no podía darla
+  (ficha, «¿Se podía cumplir el criterio?»). Hallazgos 16.1 a 16.6 en `experimentos/HALLAZGOS.md`.
+- Las fases 2 a 4 no se corren.
+- La idea para un experimento nuevo, «Premiar ser distinto», está en `experimentos/IDEAS.md`, con las reglas sin decidir.
+- Sin hacer: colores del mapa y gráficas para las armas y los talones.
 
 ## Decisiones tomadas
 
@@ -85,7 +52,7 @@ y replantear el diseño.
 
 ## Archivos
 
-Rutas relativas al worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-16/`.
+Rutas relativas a la raíz del repositorio.
 
 | Archivo | Qué es |
 |---|---|
@@ -93,12 +60,13 @@ Rutas relativas al worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claud
 | `experimentos/16-especialistas-y-generalistas/parametros.json` | La base de las corridas: la del experimento 6 con tablero de 64 × 32, tres armas y repartos testigo |
 | `js/motor/armas.js` | El mecanismo entero |
 | `js/motor/ciclo.js`, `js/motor/mundo.js`, `js/motor/parametros.js`, `js/motor/serializar.js` | Enganches pequeños (buscar `armas` o `conArmas`) |
-| `tests/armas.test.js` | Los 43 tests |
+| `tests/armas-talones.test.js` | Los tests |
 | `experimentos/16-especialistas-y-generalistas/resultados/piloto-*.txt` | Los ocho informes de la fase 0 |
 | `experimentos/16-especialistas-y-generalistas/resultados/barrido-*` | Fase 1: informe, serie y mapas de cada combinación (30 archivos) |
-| `/Users/salasgar/Documents/git/Ecosystems2027/experimentos/comprobaciones-16-19/RESULTADOS.md` | En `main`: apartado C5 (persecución) y los cambios del 16 aprobados |
-| `/Users/salasgar/Documents/git/Ecosystems2027/notas/jornada-2026-12-26/auditoria-hallazgos-16-17-19.md` | La auditoría; para el criterio de convivencia, el apartado 16-a |
-| `herramientas/armas.mjs` | La herramienta de medida; su cabecera dice cómo se usa |
+| `experimentos/comprobaciones-16-19/RESULTADOS.md` | Apartado C5 (persecución) y los cambios del 16 aprobados |
+| `notas/jornada-2026-12-26/auditoria-hallazgos-16-17-19.md` | La auditoría; para el criterio de convivencia, el apartado 16-a |
+| `herramientas/armas-talones.mjs` | La herramienta de medida; su cabecera dice cómo se usa |
+| `herramientas/armas-talones-criterio.mjs` | La cuenta de si el criterio se podía cumplir |
 | `experimentos/IDEAS.md`, `experimentos/README.md`, `ESPECIFICACION.md` | La idea, la fila de la tabla y el apartado del mecanismo |
 
 ## Preferencias para este proyecto
@@ -116,18 +84,6 @@ Rutas relativas al worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claud
 
 ## Contexto que no está en los archivos
 
-- **Otras sesiones trabajan a la vez en el repositorio**, en el árbol principal y en otros worktrees, y el lanzador
-  abre sesiones del reparto EXP. No usar `git stash` a secas.
-- **La rama se ha quedado atrás y choca con `main` en nueve archivos** (fusión de prueba del 29-12-2026):
-  `ESPECIFICACION.md`, `IDEAS.md`, `README.md`, `ciclo.js`, `mundo.js`, `parametros.js`, `serializar.js`,
-  `herramientas/armas.mjs` y `tests/armas.test.js`. Los dos últimos son archivos distintos con el mismo nombre: los de
-  `main` son del experimento 8 (tipos de ataque). Habrá que renombrar los del 16.
-- La fila del 16 en el `experimentos/README.md` de la rama dice todavía «motor montado y piloto hecho».
-- **Node no está en el PATH**: `export PATH=/opt/homebrew/bin:$PATH`. Los tests, con `npm test`.
-- **Aviso sobre la vara de medir** (está en la ficha): el reparto testigo de las armas acaba con la
-  misma distribución que el de verdad si no hay selección, pero se mueve más despacio; la
-  comparación vale en el equilibrio, no en linajes jóvenes.
-- **Falta también la interfaz**: los parámetros ya salen en el panel de la app, pero no hay modos del
-  mapa para armas y talones, ni opción en el selector «Experimento», ni `descripcion.html`. Juan Luis
-  tiene pedido que, si se montan reglas que la web publicada no permite probar, se le ofrezca
-  incluirlas allí.
+- Al fusionar, la herramienta y los tests pasaron a llamarse `herramientas/armas-talones.mjs` y `tests/armas-talones.test.js`:
+  `main` ya tenía otros `armas.mjs` y `armas.test.js`, del experimento 8. Las comprobaciones del 27 y 28-12 los citan con el nombre
+  antiguo, porque se hicieron desde una copia de la rama.

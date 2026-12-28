@@ -2,22 +2,34 @@
 // leyenda en triángulo, pestaña «Capacidades», inspector y aviso del arranque.
 
 import { color } from './paletas.js';
-import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
+import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
+import { medioEn } from '../motor/rutas.js';
+import { conMedio } from './visibles.js';
+import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
+import { dibujarApiladas } from './graficas/apiladas.js';
 
 const $ = (id) => document.getElementById(id);
 const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
 
-/** Colores de las tres capacidades, como en el mapa RGB: rojo, verde y azul. */
+/** Colores de las tres capacidades en las gráficas: los que tienen en el mapa RGB si no se eligen otros. */
 export const COLOR_ATAQUE = '#e03a3a';
 export const COLOR_FOTOSINTESIS = '#2da44e';
 export const COLOR_DEFENSA = '#2f6fdb';
 
+// Colores de los tipos de ataque 1 a 4 (y de sus defensas) en el mapa; delante, el de no tener ninguno.
+const COLORES_TIPO = ['#3f4650', '#e03a3a', '#e8a13a', '#8e5bd0', '#1fa8b8'];
+const categoriasDeTipo = (ninguno, nombre) => COLORES_TIPO.map((c, k) => ({ nombre: k === 0 ? ninguno : `${nombre} ${k}`, color: c }));
+
+/** Cuántos tipos de ataque leídos del cromosoma hay en el mundo en marcha (0 sin cromosoma). */
+export const tiposEnCromosoma = (p) => (p && p.cromosoma === 'si' ? tiposDeAtaque(p) : 0);
+
 /** Escalas de mapa que se suman a las de `mapa.js`. */
 export const ESCALAS_CAPACIDADES = {
   // `rgb`: el Worker manda rojo·65536 + verde·256 + azul en cada casilla (ver trabajador/capacidades.js).
-  rgb: { nombre: 'Ataque, fotosíntesis y defensa (RGB)', rgb: true, min: 0, max: 1, paleta: 'secuencial' },
+  // Qué capacidad es cada color se elige junto al triángulo de la leyenda.
+  rgb: { nombre: 'Tres capacidades (RGB)', rgb: true, min: 0, max: 1, paleta: 'secuencial' },
   ataque: { nombre: 'Ataque', min: 0, max: 100, log: false, paleta: 'secuencial' },
   fotosintesis: { nombre: 'Fotosíntesis', min: 0, max: 100, log: false, paleta: 'secuencial' },
   defensa: { nombre: 'Defensa', min: 0, max: 100, log: false, paleta: 'secuencial' },
@@ -26,6 +38,21 @@ export const ESCALAS_CAPACIDADES = {
   neutra: { nombre: 'Característica sin efecto', min: 0, max: 100, log: false, paleta: 'secuencial' },
   preferenciaAtaque1: { nombre: 'Preferencia por el ataque 1', min: 0, max: 1, log: false, paleta: 'secuencial' },
   umbralParentesco: { nombre: 'Umbral de parentesco', min: 0, max: 33, log: false, paleta: 'secuencial' },
+  // Categórica (experimento 8, tercera parte): qué resistencias a los tóxicos tiene cada organismo.
+  // El valor lo calcula trabajador/capacidades.js: 1 por la resistencia 1 más 2 por la resistencia 2.
+  resistencias: {
+    nombre: 'Resistencia a los tóxicos',
+    categorias: [
+      { nombre: 'Ninguna', color: '#3f4650' },
+      { nombre: 'Solo al 1', color: '#6a4ce2' },
+      { nombre: 'Solo al 2', color: '#f47230' },
+      { nombre: 'A los dos', color: '#00b894' },
+    ],
+  },
+  // Categóricas (experimento 8 con varios tipos de ataque): en qué tipo tiene más nivel cada
+  // organismo. El valor, de 0 (ninguno) a 4, lo calcula trabajador/capacidades.js.
+  tipoAtaque: { nombre: 'Ataque de más nivel', categorias: categoriasDeTipo('Sin ataque', 'Ataque') },
+  tipoDefensa: { nombre: 'Defensa de más nivel', categorias: categoriasDeTipo('Sin defensa', 'Defensa') },
 };
 
 // ---------------------------------------------------------------- Triángulo
@@ -62,12 +89,13 @@ function trazarTriangulo(ctx, g) {
 }
 
 /**
- * Pinta un triángulo de color: cada punto, con el rojo de su ataque, el verde de su
- * fotosíntesis y el azul de su defensa. Sirve de leyenda del mapa RGB.
+ * Pinta un triángulo de color: cada vértice es una capacidad (`rotulos`: { rojo, verde, azul })
+ * y cada punto lleva la mezcla de las tres que le toca. Un color sin usar (rótulo null) se
+ * queda en negro. Sirve de leyenda del mapa RGB.
  */
-function pintarTrianguloDeColor(lienzo) {
+function pintarTrianguloDeColor(lienzo, rotulos) {
   const dpr = window.devicePixelRatio || 1;
-  const w = 150;
+  const w = 180;
   const h = 150;
   lienzo.width = Math.round(w * dpr);
   lienzo.height = Math.round(h * dpr);
@@ -76,8 +104,10 @@ function pintarTrianguloDeColor(lienzo) {
   const ctx = lienzo.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
-  const g = geometria(w, h, { x: 22, arriba: 16, abajo: 16 });
+  const g = geometria(w, h, { x: 37, arriba: 16, abajo: 16 });
   const paso = 2;
+  // En la geometría, `a` es el vértice de abajo a la izquierda (rojo), `f` el de arriba (verde) y `d` el de abajo a la derecha (azul).
+  const intensidad = (canal, unidades) => (rotulos[canal] === null ? 0 : Math.round(unidades * 2.55));
   ctx.save();
   trazarTriangulo(ctx, g);
   ctx.clip();
@@ -85,7 +115,7 @@ function pintarTrianguloDeColor(lienzo) {
     for (let x = 0; x < w; x += paso) {
       const c = composicionEn(g, x + paso / 2, y + paso / 2);
       if (!c) continue;
-      ctx.fillStyle = `rgb(${Math.round(c.a * 2.55)},${Math.round(c.f * 2.55)},${Math.round(c.d * 2.55)})`;
+      ctx.fillStyle = `rgb(${intensidad('rojo', c.a)},${intensidad('verde', c.f)},${intensidad('azul', c.d)})`;
       ctx.fillRect(x, y, paso, paso);
     }
   }
@@ -100,36 +130,55 @@ function pintarTrianguloDeColor(lienzo) {
   const [ax, ay] = g.punto(100, 0);
   const [dx, dy] = g.punto(0, 100);
   const [fx, fy] = g.punto(0, 0);
-  ctx.textBaseline = 'top';
-  ctx.textAlign = 'left';
-  ctx.fillText('Ataque', Math.max(0, ax - 18), ay + 3);
-  ctx.textAlign = 'right';
-  ctx.fillText('Defensa', Math.min(w, dx + 18), dy + 3);
   ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText(rotulos.rojo ?? '—', ax, ay + 3);
+  ctx.fillText(rotulos.azul ?? '—', dx, dy + 3);
   ctx.textBaseline = 'bottom';
-  ctx.fillText('Fotosíntesis', fx, fy - 3);
+  ctx.fillText(rotulos.verde ?? '—', fx, fy - 3);
+}
+
+/** Rellena los tres selectores de color con las capacidades del mundo y marca la de cada uno. */
+function rellenarSelectores(caja, capacidades, colores) {
+  const opciones = [...capacidades, { clave: SIN_CAPACIDAD, nombre: 'Nada' }];
+  const firma = JSON.stringify(opciones);
+  for (const canal of CANALES_RGB) {
+    const selector = caja.querySelector(`[data-canal="${canal}"]`);
+    // Solo si han cambiado: rehacer la lista cerraría el desplegable que esté abierto.
+    if (selector._firma !== firma) {
+      selector._firma = firma;
+      selector.replaceChildren(...opciones.map((o) => new Option(o.nombre, o.clave)));
+    }
+    selector.value = colores[canal];
+  }
 }
 
 /**
  * Gancho de `actualizarLeyenda`: con el mapa RGB sustituye la escala por el triángulo
- * de color y devuelve true. Con cualquier otro, lo oculta y devuelve false.
+ * de color, con los selectores de lo que es cada color (`colores`, los de `coloresEnMundo`),
+ * y devuelve true. Con cualquier otro, los oculta y devuelve false.
  */
-export function leyendaRgb(escala, enMundo) {
+export function leyendaRgb(escala, enMundo, colores) {
   const lienzo = $('leyenda-triangulo');
+  const selectores = $('leyenda-colores');
   lienzo.hidden = !escala.rgb;
+  selectores.hidden = !escala.rgb;
   if (!escala.rgb) return false;
-  let nombre = 'Ataque, fotosíntesis y defensa';
-  if (enMundo && enMundo.tiposAtaque === 'dos') nombre += ' (rojo y azul suman los dos tipos)';
-  if (enMundo && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
+  const capacidades = capacidadesRgb(enMundo);
+  const rotulos = {};
+  for (const canal of CANALES_RGB) rotulos[canal] = capacidades.find((c) => c.clave === colores[canal])?.corto ?? null;
+  rellenarSelectores(selectores, capacidades, colores);
+  let nombre = escala.nombre;
+  const lasDeSiempre = CANALES_RGB.every((canal) => Object.values(COLORES_RGB).includes(colores[canal]));
+  if (lasDeSiempre && enMundo && enMundo.cromosoma !== 'si' && enMundo.caracteristicaNeutra === 'si') nombre += ': más oscuro cuanta más característica sin efecto (las tres no suman 100)';
   $('leyenda-nombre').textContent = nombre;
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max', 'leyenda-categorias']) $(id).hidden = true;
-  pintarTrianguloDeColor(lienzo);
+  lienzo.setAttribute('aria-label', `Triángulo de color: ${CANALES_RGB.map((canal) => `${canal}, ${rotulos[canal] ?? 'nada'}`).join('; ')}`);
+  pintarTrianguloDeColor(lienzo, rotulos);
   return true;
 }
 
 // ---------------------------------------------------------------- Pestaña «Capacidades»
-
-const IDS = ['g-cap-medias', 'g-cap-muertes', 'g-cap-triangulo', 'g-cap-parentesco', 'g-cap-perdonados'];
 
 function dibujarTriangulo(canvas, tri) {
   const { ctx, w, h } = prepararCanvas(canvas);
@@ -238,60 +287,192 @@ function dibujarTriangulo(canvas, tri) {
 
 /**
  * Dibuja la pestaña. `ctx`: { s (series recibidas), x (tiempos), e (canal de los
- * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X) }.
+ * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X),
+ * lineasDe (dibuja una gráfica de líneas si está a la vista, con las que enseñan algo) }.
+ * Qué se ve y qué no lo deciden las reglas de visibles-graficas.js.
  */
-export function dibujarCapacidades({ s, x, e, enMundo, X }) {
-  const apagado = !enMundo || enMundo.capacidades === 'no';
-  $('cap-apagado').hidden = !apagado;
-  const conParentesco = !apagado && enMundo.parentesco === 'si';
-  const visibles = apagado ? [] : conParentesco ? IDS : IDS.slice(0, 3);
-  for (const id of IDS) $(id).hidden = !visibles.includes(id);
-  if (apagado) return;
-
+export function dibujarCapacidades({ s, x, e, enMundo, X, lineasDe }) {
   const medias = [
-    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
+    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE, canal: 'ataqueMedia' },
     { nombre: 'Fotosíntesis', y: e('fotosintesisMedia'), color: COLOR_FOTOSINTESIS },
-    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA },
+    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA, canal: 'defensaMedia' },
   ];
-  if (enMundo.tiposAtaque === 'dos') {
-    medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
-    if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
+  if (tiposEnCromosoma(enMundo) === 0) {
+    medias.push(
+      { nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a', canal: 'ataque2Media' },
+      { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8', canal: 'defensa2Media' },
+      { nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0', canal: 'preferenciaAtaque1Media' },
+    );
   }
-  if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
-  dibujarLineas($('g-cap-medias'), {
+  const COLORES_MAS_TIPOS = [['#e8913a', '#27a4b8'], ['#b0487e', '#6f86c9'], ['#8c5a2b', '#5a4fb0']];
+  for (let k = 2; k <= tiposEnCromosoma(enMundo); k++) {
+    const [deAtaque, deDefensa] = COLORES_MAS_TIPOS[k - 2];
+    medias.push({ nombre: `Ataque ${k}`, y: e(`ataque${k}Media`), color: deAtaque }, { nombre: `Defensa ${k}`, y: e(`defensa${k}Media`), color: deDefensa });
+  }
+  medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98', canal: 'neutraMedia' });
+  lineasDe('g-cap-medias', {
     x,
     series: medias,
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
-  dibujarLineas($('g-cap-muertes'), {
+  // Longitud del cromosoma, si puede cambiar (experimento 19).
+  lineasDe('g-cap-letras', {
+    x,
+    series: [
+      { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
+      { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
+      { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
+    ],
+    etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
+  });
+  if (!$('g-cap-genoma').hidden) {
+    dibujarApiladas($('g-cap-genoma'), {
+      x,
+      series: [
+        { nombre: 'ADN basura', y: e('genomaBasura'), color: '#8a8f98' },
+        { nombre: 'Una capacidad', y: e('genomaUna'), color: '#257de0' },
+        { nombre: 'Dos a la vez', y: e('genomaDos'), color: '#d28e05' },
+        { nombre: 'Tres o más', y: e('genomaTres'), color: '#b0487e' },
+      ],
+      etiquetaX: X, etiquetaY: 'Porcentaje del genoma', titulo: 'Cuántas capacidades codifica cada parte del genoma', normalizar: true,
+    });
+  }
+  lineasDe('g-cap-muertes', {
     x,
     series: [
       { nombre: 'Inanición', y: e('muertesInanicion'), color: '#d28e05' },
-      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98' },
+      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98', canal: 'muertesAzar' },
       { nombre: 'Depredación', y: e('muertesDepredacion'), color: COLOR_ATAQUE },
     ],
     etiquetaX: X, etiquetaY: 'Por día', titulo: 'Muertes por día según la causa',
   });
-  dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
-  if (conParentesco) {
-    dibujarLineas($('g-cap-parentesco'), {
-      x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
-      etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
-      titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
-    });
-    dibujarLineas($('g-cap-perdonados'), {
-      x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
-      etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
-      titulo: 'Encuentros en que no se ataca por parentesco',
-    });
+  if (!$('g-cap-triangulo').hidden) dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
+  lineasDe('g-cap-parentesco', {
+    x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
+    etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
+    titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
+  });
+  lineasDe('g-cap-perdonados', {
+    x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
+    etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
+    titulo: 'Encuentros en que no se ataca por parentesco',
+  });
+}
+
+// ---------------------------------------------------------------- Sustancias en el mapa
+
+const VACIO = [226, 223, 214]; // el color de una casilla vacía de día (el de mapa.js)
+// Lo que cambia ese color cada sustancia: los tóxicos lo tiñen de malva y de naranja (los dos
+// juntos, de rojizo); los nutrientes, de verde y de azul.
+const TINTE = {
+  toxico1: [-10, -38, -6],
+  toxico2: [0, -22, -48],
+  nutriente1: [-40, -4, -16],
+  nutriente2: [-30, -22, 12],
+};
+
+/** Las sustancias de una casilla, con los nombres de TINTE: las del experimento 8 o las del medio de las rutas (32). */
+function hayEnCasilla(p, f, c, n, m) {
+  if (!conMedio(p)) return sustanciasEn(p, f, c, n, m);
+  const hay = medioEn(p, f, c, n, m);
+  const da = p.aporteNutriente > 0 ? 1 : 0;
+  return { toxico1: 0, toxico2: p.aporteToxico > 0 ? hay.C : 0, nutriente1: da * hay.A, nutriente2: da * hay.B };
+}
+
+/**
+ * Color de las casillas vacías de un tablero con tóxicos o nutrientes (experimento 8, tercera
+ * parte, y experimento 32): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
+ */
+export function fondoSustancias(enMundo, n, m) {
+  if (!enMundo) return null;
+  if (!conMedio(enMundo) && (enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0))) return null;
+  const fondo = new Uint8ClampedArray(n * m * 3);
+  for (let f = 0; f < m; f++) {
+    for (let c = 0; c < n; c++) {
+      const hay = hayEnCasilla(enMundo, f, c, n, m);
+      for (let k = 0; k < 3; k++) {
+        let v = VACIO[k];
+        for (const s in TINTE) v += hay[s] * TINTE[s][k];
+        fondo[3 * (f * n + c) + k] = v;
+      }
+    }
+  }
+  return fondo;
+}
+
+const NOMBRE_SUSTANCIA = { toxico1: 'tóxico 1', toxico2: 'tóxico 2', nutriente1: 'nutriente 1', nutriente2: 'nutriente 2' };
+const NOMBRE_EN_MEDIO = { toxico2: 'C (tóxico)', nutriente1: 'A', nutriente2: 'B' };
+
+/** Leyenda de esos colores: una entrada por cada mezcla de sustancias que hay en el tablero. */
+export function leyendaSustancias(enMundo) {
+  const caja = $('leyenda-sustancias');
+  if (!caja) return;
+  const fondo = enMundo ? fondoSustancias(enMundo, 2, 2) : null; // una casilla por cuarto
+  caja.hidden = fondo === null;
+  caja.replaceChildren();
+  if (fondo === null) return;
+  const nombres = conMedio(enMundo) ? NOMBRE_EN_MEDIO : NOMBRE_SUSTANCIA;
+  const vistas = new Set();
+  for (let k = 0; k < 4; k++) {
+    const hay = hayEnCasilla(enMundo, k >> 1, k & 1, 2, 2);
+    const presentes = Object.keys(TINTE).filter((s) => hay[s] > 0);
+    const texto = presentes.length > 0 ? presentes.map((s) => nombres[s]).sort().join(' y ') : 'sin sustancias';
+    if (vistas.has(texto)) continue;
+    vistas.add(texto);
+    const entrada = document.createElement('span');
+    const muestra = document.createElement('i');
+    muestra.style.background = `rgb(${fondo.slice(3 * k, 3 * k + 3).join(', ')})`;
+    entrada.append(muestra, `Vacía, ${texto}`);
+    caja.append(entrada);
   }
 }
 
 // ---------------------------------------------------------------- Inspector y arranque
 
+// Las capacidades que dan valor a un gen (cromosoma.js, GENES_LEIDOS); la longevidad, la última.
+const NOMBRE_GEN = {
+  almacen: 'de almacenamiento', umbral: 'del umbral de reproducción', reserva: 'de energía para la cría',
+  distancia: 'de distancia de nacimiento', longevidad: 'de longevidad',
+};
+
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
 export function detalleCapacidades(datos, enMundo) {
   if (!datos || !enMundo || enMundo.capacidades === 'no') return '';
+  if (enMundo.cromosoma === 'si') {
+    // Con cromosoma (experimento 8), las cifras son niveles de 0 a 14 leídos de sus letras.
+    const nivel = (cifra) => decimal((cifra * 14) / 100, 2);
+    let texto = ` · nivel de fotosíntesis ${nivel(datos.fotosintesis)} de 14 · nivel de la capacidad sin efecto ${nivel(datos.neutra)}`;
+    // Las capacidades que se encienden por separado (ataque y defensa, movilidad y reproducción).
+    if (enMundo.ataqueCromosoma === 'si') texto += ` · nivel de ataque ${nivel(datos.ataque)} · nivel de defensa ${nivel(datos.defensa)}`;
+    if (datos.ataques !== undefined) {
+      for (let k = 1; k < datos.ataques.length; k++) texto += ` · ataque ${k + 1}: ${nivel(datos.ataques[k])} · defensa ${k + 1}: ${nivel(datos.defensas[k])}`;
+    }
+    if (enMundo.movilidadCromosoma === 'si' && enMundo.velocidadCromosoma > 0) {
+      texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
+    }
+    if (enMundo.reproduccionCromosoma === 'si' && datos.cria !== undefined) texto += ` · nivel de reproducción ${nivel(datos.cria)}`;
+    if (datos.sexo !== undefined) texto += ` · nivel de sexo ${nivel(datos.sexo)}`; // experimento 23
+    // Sustancias repartidas por el tablero (tercera parte): resistencias y absorciones.
+    if (datos.resistencia1 !== undefined) {
+      texto += ` · resistencia al tóxico 1: ${datos.resistencia1}`;
+      if (enMundo.toxicos >= 2) texto += ` · resistencia al tóxico 2: ${datos.resistencia2}`;
+    }
+    if (datos.absorcion1 !== undefined) {
+      texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
+      if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
+    }
+    // Genes que se leen del cromosoma: su valor ya sale en la ficha; aquí, el nivel que lo da.
+    if (datos.niveles !== undefined) {
+      for (const [clave, nombre] of Object.entries(NOMBRE_GEN)) {
+        if (datos.niveles[clave] !== undefined) texto += ` · nivel ${nombre} ${decimal(datos.niveles[clave], 2)}`;
+      }
+      if (datos.niveles.longevidad !== undefined) {
+        const riesgo = 1 + ((enMundo.riesgoNivelMaximo - 1) * datos.niveles.longevidad) / 14;
+        texto += ` (riesgo de morir al azar: ${decimal(100 * riesgo, 0)} % del normal)`;
+      }
+    }
+    return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma de ${datos.cromosoma.length} letras: ${datos.cromosoma}`;
+  }
   let texto = ` · ataque ${decimal(datos.ataque)} · fotosíntesis ${decimal(datos.fotosintesis)} · defensa ${decimal(datos.defensa)}`;
   if (enMundo.tiposAtaque === 'dos') {
     texto += ` · ataque 2 ${decimal(datos.ataque2)} · defensa 2 ${decimal(datos.defensa2)}`;

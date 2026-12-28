@@ -1,0 +1,136 @@
+# Experimento 25, análisis POSTERIOR: pensado después de ver los datos. No decide ningún criterio.
+# Entre corchetes, intervalo del 95 % entre semillas (t de Student).
+
+## 1. Semilla a semilla: exceso (apego − testigo) de los años 21 a 30
+serie · semillas · mínimo · máximo · cuántas por encima de 0 · cuántas de 0,15 o más · apego mínimo y máximo
+cerca-ancla · 12 · -0.0466 · 0.055 · 8 · 0 · 0.466 a 0.547
+cerca-defensa · 12 · 0.379 · 0.564 · 12 · 12 · 0.885 a 0.898
+cerca-neutro · 12 · -0.0396 · 0.0487 · 6 · 0 · 0.46 a 0.546
+cerca-sin-ataque · 6 · -0.0743 · -0.0257 · 0 · 0 · 0.43 a 0.488
+lejos-ancla · 12 · -0.133 · -0.0156 · 0 · 0 · 0.409 a 0.447
+lejos-ataque-alto · 6 · 0.437 · 0.568 · 6 · 6 · 0.888 a 0.902
+lejos-ataque-bajo · 6 · 0.443 · 0.594 · 6 · 6 · 0.864 a 0.878
+lejos-def0.03 · 6 · -0.0301 · 0.0623 · 4 · 0 · 0.506 a 0.551
+lejos-def0.1 · 6 · 0.129 · 0.183 · 6 · 5 · 0.674 a 0.694
+lejos-def0.3 · 6 · 0.267 · 0.38 · 6 · 6 · 0.819 a 0.826
+lejos-defensa · 12 · 0.364 · 0.619 · 12 · 12 · 0.886 a 0.898
+lejos-desde1 · 6 · 0.221 · 0.356 · 6 · 6 · 0.892 a 0.9
+lejos-sin-ancla · 6 · 0.441 · 0.495 · 6 · 6 · 0.889 a 0.898
+lejos-sin-ataque · 12 · -0.187 · -0.0889 · 0 · 0 · 0.344 a 0.372
+r8-ancla · 6 · 0.0865 · 0.138 · 6 · 0 · 0.577 a 0.617
+r8-defensa · 6 · 0.462 · 0.6 · 6 · 6 · 0.892 a 0.901
+
+## 2. Tamaño de la colonia en la que vive un organismo, con los años
+serie · 0-0,5 · 0,5-1 · 1-2 · 2-3 · 3-5 · 5-10 · 10-20 · 20-30 · años 1 a 3 menos años 20 a 30, en el mismo mundo
+cerca-ancla · 1.38 · 1.63 · 1.73 · 1.8 · 1.79 · 1.82 · 1.79 · 1.81 · -0.0463 [-0.0947; 0.00199]
+cerca-defensa · 5.06 · 8.58 · 8.65 · 8.28 · 8.16 · 8.06 · 7.9 · 7.88 · 0.579 [0.329; 0.829]
+cerca-neutro · 1.27 · 1.43 · 1.52 · 1.6 · 1.58 · 1.58 · 1.61 · 1.6 · -0.0441 [-0.0874; -0.000774]
+cerca-sin-ataque · 1.3 · 1.52 · 1.64 · 1.69 · 1.71 · 1.66 · 1.68 · 1.7 · -0.0333 [-0.0707; 0.00415]
+lejos-ancla · 1.37 · 1.51 · 1.6 · 1.63 · 1.66 · 1.68 · 1.68 · 1.65 · -0.0321 [-0.0647; 0.000496]
+lejos-ataque-alto · 8.99 · 11.8 · 11.6 · 11.3 · 11.1 · 10.5 · 10.5 · 10.5 · 0.976 [0.615; 1.34]
+lejos-ataque-bajo · 1.61 · 2.28 · 3.23 · 3.91 · 4.29 · 4.65 · 4.9 · 4.85 · -1.28 [-1.46; -1.09]
+lejos-def0.03 · 1.4 · 1.63 · 1.74 · 1.87 · 1.88 · 1.86 · 1.87 · 1.87 · -0.0572 [-0.116; 0.00155]
+lejos-def0.1 · 1.41 · 1.83 · 2.11 · 2.24 · 2.22 · 2.28 · 2.29 · 2.29 · -0.117 [-0.164; -0.0695]
+lejos-def0.3 · 1.87 · 2.77 · 3.07 · 3.12 · 3.16 · 3.14 · 3.18 · 3.18 · -0.0797 [-0.137; -0.0225]
+lejos-defensa · 5.45 · 8.26 · 8.42 · 8.29 · 8.17 · 8.06 · 7.92 · 7.88 · 0.472 [0.275; 0.668]
+lejos-desde1 · 9.13 · 9.75 · 8.99 · 8.56 · 8.43 · 7.99 · 7.96 · 7.95 · 0.823 [0.435; 1.21]
+lejos-sin-ancla · 4.56 · 7.02 · 7.31 · 7.43 · 7.4 · 7.43 · 7.32 · 7.32 · 0.0449 [-0.125; 0.215]
+lejos-sin-ataque · 1.27 · 1.39 · 1.48 · 1.51 · 1.5 · 1.5 · 1.51 · 1.5 · -0.00864 [-0.0414; 0.0241]
+r8-ancla · 1.49 · 1.78 · 1.96 · 2.01 · 2 · 2.02 · 2 · 2.02 · -0.0356 [-0.0973; 0.0261]
+r8-defensa · 6.08 · 8.73 · 8.32 · 8.21 · 8.39 · 8.02 · 7.92 · 7.94 · 0.32 [0.102; 0.538]
+
+## 3. ¿Ayudan los polos a nacer unido?
+Parte de los sorteos que cae fuera del tablero, contando las casillas (madre en una fila cualquiera por igual):
+- 32 filas: unida 0.0234, suelta con radio 1 0.0234: la unida acierta 1 veces lo que la suelta
+- 32 filas: unida 0.0234, suelta con radio 3 0.0547: la unida acierta 1.033 veces lo que la suelta
+- 32 filas: unida 0.0234, suelta con radio 8 0.133: la unida acierta 1.126 veces lo que la suelta
+- con 16 filas y radio 8: 1.298 veces
+- con 64 filas y radio 8: 1.059 veces
+
+Hijas que nacen unidas entre las que tocarían por el apego de su madre (cohortes de los años 21 a 30): medido, y lo que darían solo los polos
+cerca-ancla (radio 1): 0.9985 [0.9961; 1.001]; solo por los polos, 1
+cerca-defensa (radio 1): 1.002 [0.9981; 1.006]; solo por los polos, 1
+cerca-neutro (radio 1): 1.001 [0.998; 1.003]; solo por los polos, 1
+cerca-sin-ataque (radio 1): 0.9994 [0.9948; 1.004]; solo por los polos, 1
+lejos-ancla (radio 3): 1.023 [1.021; 1.026]; solo por los polos, 1.014
+lejos-ataque-alto (radio 3): 1.015 [1.005; 1.024]; solo por los polos, 1.003
+lejos-ataque-bajo (radio 3): 1.02 [1.011; 1.028]; solo por los polos, 1.004
+lejos-def0.03 (radio 3): 1.017 [1.011; 1.024]; solo por los polos, 1.011
+lejos-def0.1 (radio 3): 1.011 [1.008; 1.014]; solo por los polos, 1.008
+lejos-def0.3 (radio 3): 1.012 [1.011; 1.014]; solo por los polos, 1.005
+lejos-defensa (radio 3): 1.016 [1.01; 1.022]; solo por los polos, 1.003
+lejos-desde1 (radio 3): 1.019 [1.003; 1.034]; solo por los polos, 1.003
+lejos-sin-ancla (radio 3): 1.016 [1.013; 1.019]; solo por los polos, 1.003
+lejos-sin-ataque (radio 3): 1.017 [1.014; 1.02]; solo por los polos, 1.016
+r8-ancla (radio 8): 1.043 [1.037; 1.05]; solo por los polos, 1.036
+r8-defensa (radio 8): 1.024 [1.021; 1.028]; solo por los polos, 1.012
+
+Exceso el último día, según la distancia al polo más cercano (filas 0 a 3 y filas 8 a 15), y la diferencia en el mismo mundo
+cerca-ancla: junto al polo 0.00743 [-0.048; 0.0628]; en el centro 0.0206 [-0.0137; 0.0549]; diferencia -0.0132 [-0.0717; 0.0453]
+cerca-defensa: junto al polo 0.456 [0.396; 0.515]; en el centro 0.494 [0.442; 0.546]; diferencia -0.0382 [-0.0866; 0.0101]
+cerca-neutro: junto al polo 0.00491 [-0.0468; 0.0566]; en el centro 0.0383 [-0.0096; 0.0863]; diferencia -0.0334 [-0.0911; 0.0243]
+cerca-sin-ataque: junto al polo -0.114 [-0.249; 0.0203]; en el centro -0.0612 [-0.179; 0.0568]; diferencia -0.053 [-0.123; 0.0171]
+lejos-ancla: junto al polo -0.0221 [-0.0807; 0.0366]; en el centro -0.0775 [-0.148; -0.00672]; diferencia 0.0554 [0.0168; 0.094]
+lejos-ataque-alto: junto al polo 0.488 [0.42; 0.556]; en el centro 0.486 [0.422; 0.55]; diferencia 0.00182 [-0.0834; 0.0871]
+lejos-ataque-bajo: junto al polo 0.508 [0.45; 0.566]; en el centro 0.51 [0.464; 0.557]; diferencia -0.00226 [-0.0685; 0.064]
+lejos-def0.03: junto al polo 0.0434 [-0.0395; 0.126]; en el centro -0.00856 [-0.0687; 0.0516]; diferencia 0.052 [-0.0381; 0.142]
+lejos-def0.1: junto al polo 0.199 [0.135; 0.263]; en el centro 0.12 [0.0723; 0.168]; diferencia 0.0789 [0.0195; 0.138]
+lejos-def0.3: junto al polo 0.314 [0.212; 0.417]; en el centro 0.275 [0.213; 0.336]; diferencia 0.0395 [-0.0194; 0.0985]
+lejos-defensa: junto al polo 0.516 [0.448; 0.584]; en el centro 0.493 [0.435; 0.551]; diferencia 0.0233 [-0.0307; 0.0772]
+lejos-desde1: junto al polo 0.294 [0.245; 0.344]; en el centro 0.289 [0.239; 0.34]; diferencia 0.00529 [-0.0502; 0.0608]
+lejos-sin-ancla: junto al polo 0.453 [0.415; 0.491]; en el centro 0.41 [0.377; 0.444]; diferencia 0.0429 [-0.0181; 0.104]
+lejos-sin-ataque: junto al polo -0.127 [-0.158; -0.0956]; en el centro -0.194 [-0.247; -0.141]; diferencia 0.0673 [0.0244; 0.11]
+r8-ancla: junto al polo 0.181 [0.119; 0.244]; en el centro 0.112 [0.039; 0.185]; diferencia 0.0692 [0.0379; 0.101]
+r8-defensa: junto al polo 0.504 [0.418; 0.589]; en el centro 0.48 [0.383; 0.576]; diferencia 0.024 [-0.0766; 0.125]
+
+## 4. Cuentas pedidas por la revisión de las conclusiones (años 21 a 30, si no se dice otra cosa)
+Apego por encima del de lejos-ancla:
+- lejos-def0.03: 0.0975 [0.0795; 0.115]
+- lejos-def0.1: 0.256 [0.248; 0.265]
+- lejos-def0.3: 0.393 [0.387; 0.4]
+- lejos-defensa: 0.466 [0.459; 0.473]
+Exceso 0, interpolando entre q = 0 y q = 0,03: q = 0.025
+Testigo de lejos-ancla menos el de lejos-defensa: 0.124 [0.0736; 0.175]
+Exceso con ataques menos sin ataques, sin defensa en ninguno: radio 3 0.061 [0.0316; 0.0904]; radio 1 0.047 [0.0216; 0.0724]
+Para que la media de lejos-def0.1 bajara de 0,15 con 8 semillas, las dos nuevas tendrían que dar de media 0.084 o menos (la menor de las seis: 0.129)
+
+Ataques por organismo y año (un ataque es probar con un vecino), genes y la colonia mayor
+serie · ataques · ganarían a la presa sola · de esos, los paran los unidos · comidos · gen de ataque · gen de defensa · mayor en los años 21 a 30 · mayor en los 30 años
+cerca-ancla · 1721 · 127.2 · 0 · 127 · 4.67 · 32.7 · 18 · 18
+cerca-defensa · 1738 · 32.25 · 28.4 (88.1 %) · 3.84 · 1.5 · 41 · 43 · 56
+cerca-neutro · 1722 · 127.4 · 0 · 127 · 4.67 · 32.7 · 15 · 17
+cerca-sin-ataque · 0 · 0 · 0 · 0 · 5.66 · 5.67 · 17 · 17
+lejos-ancla · 1725 · 117.7 · 0 · 118 · 4.45 · 33.4 · 17 · 17
+lejos-ataque-alto · 6950 · 93.85 · 85.9 (91.5 %) · 7.96 · 1.12 · 41.8 · 64 · 64
+lejos-ataque-bajo · 173.8 · 6.123 · 4.78 (78 %) · 1.35 · 2.64 · 38.3 · 26 · 31
+lejos-def0.03 · 1725 · 117.3 · 1.41 (1.2 %) · 116 · 4.44 · 33.5 · 22 · 22
+lejos-def0.1 · 1726 · 114.6 · 6.14 (5.36 %) · 108 · 4.37 · 33.9 · 17 · 19
+lejos-def0.3 · 1730 · 97.32 · 20.3 (20.8 %) · 77 · 3.89 · 35.6 · 24 · 25
+lejos-defensa · 1738 · 31.83 · 28.1 (88.2 %) · 3.75 · 1.49 · 41.2 · 46 · 61
+lejos-desde1 · 1738 · 32.2 · 28.5 (88.3 %) · 3.75 · 1.48 · 40.6 · 41 · 61
+lejos-sin-ancla · 1738 · 33.79 · 29.2 (86.5 %) · 4.58 · 1.56 · 40.6 · 41 · 45
+lejos-sin-ataque · 0 · 0 · 0 · 0 · 5.49 · 5.48 · 16 · 16
+r8-ancla · 1725 · 116.8 · 0 · 117 · 4.44 · 33.6 · 16 · 16
+r8-defensa · 1738 · 31.92 · 28.2 (88.5 %) · 3.67 · 1.48 · 40.9 · 41 · 45
+
+Descendientes vivos de más del que nace unido, sin contarlo a él (como la ventaja de la ficha, dentro de cada décima del apego de la madre)
+cerca-ancla: a los 30 días -0.00191 [-0.0222; 0.0184]; a los 90, 0.0127 [-0.0188; 0.0442]
+cerca-defensa: a los 30 días 0.172 [0.154; 0.19]; a los 90, 0.345 [0.317; 0.374]
+cerca-neutro: a los 30 días 0.000204 [-0.0136; 0.014]; a los 90, -0.00233 [-0.0283; 0.0236]
+cerca-sin-ataque: a los 30 días 0.0165 [-0.0642; 0.0972]; a los 90, 0.021 [-0.134; 0.176]
+lejos-ancla: a los 30 días -0.00149 [-0.0353; 0.0324]; a los 90, -0.0154 [-0.0529; 0.0221]
+lejos-ataque-alto: a los 30 días 0.209 [0.178; 0.239]; a los 90, 0.26 [0.223; 0.298]
+lejos-ataque-bajo: a los 30 días 0.0374 [-0.00506; 0.0798]; a los 90, 0.156 [0.0701; 0.243]
+lejos-def0.03: a los 30 días 0.0179 [-0.0152; 0.051]; a los 90, -0.0138 [-0.0718; 0.0443]
+lejos-def0.1: a los 30 días 0.00488 [-0.0307; 0.0405]; a los 90, -0.00146 [-0.0449; 0.042]
+lejos-def0.3: a los 30 días 0.133 [0.0834; 0.182]; a los 90, 0.138 [0.0706; 0.206]
+lejos-defensa: a los 30 días 0.151 [0.133; 0.17]; a los 90, 0.309 [0.292; 0.325]
+lejos-desde1: a los 30 días 0.168 [0.149; 0.186]; a los 90, 0.316 [0.282; 0.351]
+lejos-sin-ancla: a los 30 días 0.171 [0.132; 0.211]; a los 90, 0.334 [0.271; 0.396]
+lejos-sin-ataque: a los 30 días -0.0109 [-0.0396; 0.0178]; a los 90, -0.00258 [-0.0585; 0.0533]
+r8-ancla: a los 30 días -0.0144 [-0.0548; 0.026]; a los 90, -0.0483 [-0.135; 0.0387]
+r8-defensa: a los 30 días 0.162 [0.136; 0.188]; a los 90, 0.309 [0.247; 0.371]
+
+Exceso en los años 4 a 8 (para comparar con las pruebas cortas del revisor en otros tableros)
+r8-ancla: exceso 0.102 [0.0624; 0.141]; apego 0.596 [0.58; 0.613]
+lejos-def0.1: exceso 0.203 [0.139; 0.266]; apego 0.673 [0.658; 0.687]

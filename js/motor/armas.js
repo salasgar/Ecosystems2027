@@ -221,7 +221,7 @@ export function atacarConArmas(mundo, i, k, f, c, E, C, t, est) {
   cont.muertesDepredacion++;
   if (mundo.alMorir !== null) {
     A.atacante = i;
-    mundo.alMorir(j, t, false, false, true);
+    mundo.alMorir(j, t, false, false, true, i, comido);
     A.atacante = -1;
   }
   mundo.rejilla[mundo.celda[j]] = -1;

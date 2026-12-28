@@ -113,8 +113,9 @@ test('registro: los histogramas de genes y el 2D suman 1', () => {
     const serie = e.genes[gen.clave];
     assert.equal(serie.canales, INTERVALOS);
     // Con testigos = uno (por defecto), solo hay testigo de la velocidad: los
-    // histogramas de los otros testigos quedan sin dato.
-    if (gen.testigoDe && gen.clave !== 'testigoVel') {
+    // histogramas de los otros testigos quedan sin dato. Lo mismo los de la
+    // distancia de nacimiento sin distanciaHeredable.
+    if (gen.distancia || (gen.testigoDe && gen.clave !== 'testigoVel')) {
       assert.ok(Array.from(serie.datos.subarray(0, serie.longitud * INTERVALOS)).every(Number.isNaN), gen.clave);
       continue;
     }

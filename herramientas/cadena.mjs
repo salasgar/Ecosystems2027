@@ -37,6 +37,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { validar } from '../js/motor/parametros.js';
 import { estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 /** Las especies que se siguen: [nivel, especie, nombre corto]. */
 const MOVIMIENTOS = [0, 2, 3, 4]; // errante, heredero, por tramos, con giro (no «con rumbo»)
@@ -47,7 +48,7 @@ for (const nv of [HERBIVORO, CARNIVORO]) {
 }
 void CON_RUMBO;
 
-const mediana = (a) => {
+export const mediana = (a) => {
   if (a.length === 0) return NaN;
   a.sort((x, y) => x - y);
   const k = a.length >> 1;
@@ -55,7 +56,7 @@ const mediana = (a) => {
 };
 
 /** Censo y medianas de los genes de cada especie seguida. */
-function resumen(mundo) {
+export function resumen(mundo) {
   const censo = censoCadena(mundo);
   const genes = SEGUIDAS.map(() => ({ vel: [], fid: [], tramo: [], giro: [], fuerza: [], dist: [] }));
   const indice = new Map(SEGUIDAS.map(([nv, e], k) => [nv * 10 + e, k]));
@@ -126,8 +127,10 @@ if (!isMainThread) {
     seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'unica');
   }
   parentPort.postMessage({ tipo: 'fin', semilla, filas, arranque });
-} else {
-  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
+}
+
+export async function programa(argumentos) {
+  const { parametros, opciones: o } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6], anios: 20, hilos: Math.max(1, availableParallelism() - 2),
     salida: null, 'pareja-anio': -1, 'pareja-densidad': 0.01, 'censo-dias': 0,
   });
@@ -220,3 +223,5 @@ if (!isMainThread) {
   }
   void f; void NIVELES; void ESPECIES;
 }
+
+if (isMainThread && esPrograma(import.meta.url)) await programa(process.argv.slice(2));

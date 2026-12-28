@@ -2,8 +2,10 @@
 // series de memoria acotada. Sin DOM.
 
 import { avanzar } from './ciclo.js';
-import { gananciaEnDia } from './mundo.js';
+import { gananciaEnDia, conDistanciaHeredable } from './mundo.js';
 import { SerieDiezmada, SerieReciente } from './serie.js';
+import { genomaMedio } from './genoma.js';
+import { cifrasEn, escalaDeCifras, intervaloDeCifra } from './cifras.js';
 
 /** Número de intervalos de los histogramas de genes. */
 export const INTERVALOS = 44;
@@ -24,6 +26,9 @@ export const GENES = [
   { clave: 'testigoCap', nombre: 'Testigo de la capacidad', min: 10, max: 1e5, testigoDe: 'cap' },
   { clave: 'testigoUmbral', nombre: 'Testigo del umbral', min: 10, max: 1e5, testigoDe: 'umbral' },
   { clave: 'testigoReserva', nombre: 'Testigo de la reserva al nacer', min: 1, max: 1e4, testigoDe: 'reserva' },
+  // Solo con distanciaHeredable = si.
+  { clave: 'distCria', nombre: 'Distancia de nacimiento', min: 1, max: 1000, distancia: true },
+  { clave: 'testigoDistCria', nombre: 'Testigo de la distancia de nacimiento', min: 1, max: 1000, testigoDe: 'distCria', distancia: true },
 ];
 /** Cuántos genes de GENES tienen histograma con `testigos = uno` (los primeros). */
 const GENES_CON_UNO = 5;
@@ -69,6 +74,18 @@ export const ESCALARES = [
   'testigoCapMediana', 'testigoUmbralMediana', 'testigoReservaMediana',
   'testigoFidelidadMedia', // media del testigo de la fidelidad entre los herederos
   'gastoTestigos',         // lo que cuestan los genes testigo, por organismo y ciclo
+  'distCriaMedia', 'testigoDistCriaMedia', // medias (distanciaHeredable = si; sin ella, sin dato)
+  // Tipos de ataque 3 y 4 leídos del cromosoma (experimento 8); sin ellos, sin dato:
+  'ataque3Media', 'defensa3Media', 'ataque4Media', 'defensa4Media',
+  'muertesTipo3', 'muertesTipo4', // comidos ese día por un ataque de ese tipo
+  // Longitud del cromosoma (experimento 19); sin cromosoma, sin dato:
+  'letrasMedia', 'letrasMinima', 'letrasMaxima',
+  'gastoCromosoma',        // lo que cuestan las letras, por organismo y ciclo
+  // Qué parte del cromosoma no codifica nada (ADN basura) y cuál codifica una, dos y tres
+  // capacidades o más: fracciones que suman 1. Si la longitud no cambia, sin dato:
+  'genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres',
+  // Rutas metabólicas con sustancias en el medio (experimento 32):
+  'gastoToxico',           // energía perdida por el tóxico acumulado, por organismo y ciclo
 ];
 const IDX = Object.fromEntries(ESCALARES.map((nombre, i) => [nombre, i]));
 
@@ -79,6 +96,13 @@ function intervalo(valor, lnMin, factor, total) {
   if (!(valor > 0)) return 0;
   const k = Math.floor((Math.log(valor) - lnMin) * factor);
   return k < 0 ? 0 : k >= total ? total - 1 : k;
+}
+
+/** Media de los `N` primeros valores de un array. */
+function mediaDe(valores, N) {
+  let suma = 0;
+  for (let i = 0; i < N; i++) suma += valores[i];
+  return suma / N;
 }
 
 /** Cuantil q de un histograma de frecuencias, interpolado en escala log. */
@@ -117,7 +141,13 @@ export class Registro {
     const reciente = Math.min(2 * mundo.p.diasPorAnio, 1024);
     this.latitud = {};
     this.reciente = {};
-    for (const clave of ['densidad', 'vel', 'cap']) {
+    // Las capacidades que hay en este mundo: el reparto de cada una y su media por latitud.
+    this.capacidades = cifrasEn(mundo.p);
+    this.escalaCifras = escalaDeCifras(mundo.p);
+    this.repartos = {};
+    for (const c of this.capacidades) this.repartos[c.clave] = new SerieDiezmada(this.escalaCifras.intervalos, cap);
+    this.clavesLatitud = ['densidad', 'vel', 'cap', ...this.capacidades.map((c) => c.clave)];
+    for (const clave of this.clavesLatitud) {
       this.latitud[clave] = new SerieDiezmada(this.bandas, cap);
       this.reciente[clave] = new SerieReciente(this.bandas, reciente);
     }
@@ -135,6 +165,9 @@ export class Registro {
     this._sumaVel = new Float64Array(this.bandas);
     this._sumaLnCap = new Float64Array(this.bandas);
     this._banda = [new Float32Array(this.bandas), new Float32Array(this.bandas), new Float32Array(this.bandas)];
+    this._reparto = new Float32Array(this.escalaCifras.intervalos);
+    this._sumaCifra = new Float64Array(this.bandas);
+    this._mediaCifra = new Float32Array(this.bandas);
   }
 
   /**
@@ -182,10 +215,13 @@ export class Registro {
     let sumaAtaque2 = 0, sumaDefensa2 = 0, sumaNeutra = 0, sumaPreferencia = 0;
     const arrays = GENES.map((g) => mundo[g.clave]);
     const cinco = p.testigos === 'cinco';
-    const nGenes = cinco ? GENES.length : GENES_CON_UNO;
+    const distancia = conDistanciaHeredable(p);
+    const hay = GENES.map((g, k) => (g.distancia ? distancia : cinco || k < GENES_CON_UNO));
+    let sumaDist = 0, sumaTestigoDist = 0;
     let sumaTestigoFid = 0;
     for (let i = 0; i < N; i++) {
-      for (let k = 0; k < nGenes; k++) {
+      for (let k = 0; k < GENES.length; k++) {
+        if (!hay[k]) continue;
         this._hist[k][intervalo(arrays[k][i], escalas[k].lnMin, escalas[k].factor, INTERVALOS)]++;
       }
       const v = mundo.vel[i];
@@ -208,6 +244,8 @@ export class Registro {
         sumaTestigoFid += mundo.testigoFidelidad[i];
       }
       sumaTestigo += mundo.testigoVel[i];
+      sumaDist += mundo.distCria[i];
+      sumaTestigoDist += mundo.testigoDistCria[i];
       sumaAtaque += mundo.ataque[i];
       sumaFoto += mundo.fotosintesis[i];
       sumaDefensa += mundo.defensa[i];
@@ -223,8 +261,8 @@ export class Registro {
       if (v === 0) ceros++;
       if (v < 0.01) casiCeros++;
     }
-    // Con un solo testigo, los histogramas de los demás quedan sin dato.
-    for (let k = nGenes; k < GENES.length; k++) this._hist[k].fill(NaN);
+    // Los histogramas de los genes que no existen quedan sin dato.
+    for (let k = 0; k < GENES.length; k++) if (!hay[k]) this._hist[k].fill(NaN);
     if (N > 0) {
       for (const h of this._hist) for (let k = 0; k < INTERVALOS; k++) h[k] /= N;
       for (let k = 0; k < this.hist2d.length; k++) this.hist2d[k] /= N;
@@ -262,7 +300,7 @@ export class Registro {
     esc[IDX.ingreso] = porPaso('ingreso');
     esc[IDX.desperdicio] = porPaso('desperdicio');
     esc[IDX.gastoCapacidad] = porPaso('gastoCapacidad');
-    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad)) / pasos : NaN;
+    esc[IDX.gastoBase] = pasos > 0 ? ((c.gastoFijo - a.gastoFijo) - (c.gastoCapacidad - a.gastoCapacidad) - (c.gastoCromosoma - a.gastoCromosoma)) / pasos : NaN;
     esc[IDX.movimiento] = porPaso('movimiento');
     esc[IDX.reproduccion] = porPaso('reproduccion');
     esc[IDX.recorteCria] = porPaso('recorteCria');
@@ -294,6 +332,31 @@ export class Registro {
     esc[IDX.testigoReservaMediana] = cinco ? cuantil(this._hist[7], 0.5, GENES[7]) : NaN;
     esc[IDX.testigoFidelidadMedia] = cinco && cuentaEsp[2] > 0 ? sumaTestigoFid / cuentaEsp[2] : NaN;
     esc[IDX.gastoTestigos] = porPaso('testigos');
+    esc[IDX.distCriaMedia] = distancia ? sinPoblacion * (sumaDist / N) : NaN;
+    esc[IDX.testigoDistCriaMedia] = distancia ? sinPoblacion * (sumaTestigoDist / N) : NaN;
+    for (const tipo of [3, 4]) {
+      const existe = mundo.ataques !== null && mundo.ataques.length >= tipo;
+      esc[IDX[`ataque${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.ataques[tipo - 1], N) : NaN;
+      esc[IDX[`defensa${tipo}Media`]] = existe ? sinPoblacion * mediaDe(mundo.defensas[tipo - 1], N) : NaN;
+      esc[IDX[`muertesTipo${tipo}`]] = existe ? c[`muertesTipo${tipo}`] - a[`muertesTipo${tipo}`] : NaN;
+    }
+    let sumaLetras = 0, pocas = Infinity, muchas = -Infinity;
+    if (mundo.letras !== null) {
+      for (let i = 0; i < N; i++) {
+        const L = mundo.letras[i];
+        sumaLetras += L;
+        if (L < pocas) pocas = L;
+        if (L > muchas) muchas = L;
+      }
+    }
+    const hayLetras = mundo.letras !== null && N > 0;
+    esc[IDX.letrasMedia] = hayLetras ? sumaLetras / N : NaN;
+    esc[IDX.letrasMinima] = hayLetras ? pocas : NaN;
+    esc[IDX.letrasMaxima] = hayLetras ? muchas : NaN;
+    esc[IDX.gastoCromosoma] = porPaso('gastoCromosoma');
+    esc[IDX.gastoToxico] = porPaso('danoToxico');
+    const genoma = mundo.cambiaLongitud ? genomaMedio(mundo) : null;
+    ['genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres'].forEach((nombre, k) => { esc[IDX[nombre]] = genoma ? genoma[k] : NaN; });
     this.contAnterior = { ...c };
     this.anotarExtinciones(mundo, cuentaEsp);
 
@@ -314,12 +377,37 @@ export class Registro {
     this.reciente.densidad.agregar(dens);
     this.reciente.vel.agregar(vel);
     this.reciente.cap.agregar(cap);
+    this.muestrearCapacidades(mundo);
     this.muestras++;
+  }
+
+  /** El reparto y la media por latitud de cada capacidad. Usa la cuenta por bandas de `muestrear`. */
+  muestrearCapacidades(mundo) {
+    const { N, fila } = mundo;
+    const B = this.bandas;
+    const reparto = this._reparto;
+    const suma = this._sumaCifra;
+    const media = this._mediaCifra;
+    for (const { clave, leer } of this.capacidades) {
+      const { valores, cero, factor } = leer(mundo);
+      reparto.fill(0);
+      suma.fill(0);
+      for (let i = 0; i < N; i++) {
+        const cifra = cero + factor * valores[i];
+        reparto[intervaloDeCifra(cifra, this.escalaCifras)]++;
+        suma[Math.min(B - 1, Math.floor(fila[i] / this.filasPorBanda))] += cifra;
+      }
+      if (N > 0) for (let k = 0; k < reparto.length; k++) reparto[k] /= N;
+      for (let b = 0; b < B; b++) media[b] = this._cuenta[b] > 0 ? suma[b] / this._cuenta[b] : NaN;
+      this.repartos[clave].agregar(reparto);
+      this.latitud[clave].agregar(media);
+      this.reciente[clave].agregar(media);
+    }
   }
 
   /**
    * Copia de lo pedido para enviarla al hilo principal. `partes` puede incluir
-   * 'escalares', 'genes', 'latitud', 'reciente' y 'hist2d'.
+   * 'escalares', 'genes' (con el reparto de las capacidades), 'latitud', 'reciente' y 'hist2d'.
    */
   exportar(partes = ['escalares', 'genes', 'latitud', 'reciente', 'hist2d']) {
     const salida = {
@@ -333,11 +421,14 @@ export class Registro {
     if (partes.includes('genes')) {
       salida.genes = {};
       for (const g of GENES) salida.genes[g.clave] = this.genes[g.clave].copia();
+      salida.escalaCifras = this.escalaCifras;
+      salida.repartos = {};
+      for (const { clave } of this.capacidades) salida.repartos[clave] = this.repartos[clave].copia();
     }
     for (const parte of ['latitud', 'reciente']) {
       if (!partes.includes(parte)) continue;
       salida[parte] = {};
-      for (const clave of ['densidad', 'vel', 'cap']) salida[parte][clave] = this[parte][clave].copia();
+      for (const clave of this.clavesLatitud) salida[parte][clave] = this[parte][clave].copia();
     }
     if (partes.includes('hist2d')) salida.hist2d = this.hist2d.slice();
     return salida;
@@ -349,13 +440,14 @@ export class Registro {
       bandas: this.bandas, diaPrimera: this.diaPrimera, muestras: this.muestras,
       cicloMuestra: this.cicloMuestra,
       contAnterior: { ...this.contAnterior },
-      escalares: this.escalares.estado(), genes: {}, latitud: {}, reciente: {},
+      escalares: this.escalares.estado(), genes: {}, repartos: {}, latitud: {}, reciente: {},
       hist2d: this.hist2d.slice(),
       extinciones: this.extinciones.map((x) => ({ ...x })),
       presentes: this.presentes ? this.presentes.slice() : null,
     };
     for (const g of GENES) e.genes[g.clave] = this.genes[g.clave].estado();
-    for (const clave of ['densidad', 'vel', 'cap']) {
+    for (const { clave } of this.capacidades) e.repartos[clave] = this.repartos[clave].estado();
+    for (const clave of this.clavesLatitud) {
       e.latitud[clave] = this.latitud[clave].estado();
       e.reciente[clave] = this.reciente[clave].estado();
     }
@@ -378,9 +470,14 @@ export class Registro {
       const guardado = e.genes[g.clave] ?? (g.clave === 'testigoVel' ? e.genes.testigo : undefined);
       r.genes[g.clave] = guardado ? SerieDiezmada.deEstado(guardado) : SerieDiezmada.sinDatosComo(e.genes.vel, INTERVALOS);
     }
-    for (const clave of ['densidad', 'vel', 'cap']) {
-      r.latitud[clave] = SerieDiezmada.deEstado(e.latitud[clave]);
-      r.reciente[clave] = SerieReciente.deEstado(e.reciente[clave]);
+    // Las capacidades, igual: un archivo anterior no traía ni su reparto ni su latitud.
+    for (const { clave } of r.capacidades) {
+      const guardado = e.repartos?.[clave];
+      r.repartos[clave] = guardado ? SerieDiezmada.deEstado(guardado) : SerieDiezmada.sinDatosComo(e.genes.vel, r.escalaCifras.intervalos);
+    }
+    for (const clave of r.clavesLatitud) {
+      r.latitud[clave] = e.latitud[clave] ? SerieDiezmada.deEstado(e.latitud[clave]) : SerieDiezmada.sinDatosComo(e.latitud.vel, r.bandas);
+      r.reciente[clave] = e.reciente[clave] ? SerieReciente.deEstado(e.reciente[clave]) : SerieReciente.sinDatosComo(e.reciente.vel);
     }
     r.hist2d.set(e.hist2d);
     // Un archivo anterior a las extinciones no las trae: se empieza a anotar desde aquí.

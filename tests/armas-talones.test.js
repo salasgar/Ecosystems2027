@@ -877,3 +877,9 @@ test('parentesco: guardar, cargar y continuar da lo mismo que no haber parado', 
   assert.deepEqual(Array.from(b.parentesco.subarray(0, b.N)), Array.from(a.parentesco.subarray(0, a.N)));
   assert.deepEqual(Array.from(b.umbralParentesco.subarray(0, b.N)), Array.from(a.umbralParentesco.subarray(0, a.N)));
 });
+
+test('armas: apagan los mecanismos que no están pensados para ellas', () => {
+  const p = validar({ armas: 3, capacidades: 'absolutas', cadenaTrofica: 'si', cromosoma: 'si', rutas: 'si', uniones: 'si', carrona: 'si', parasitos: 'si' });
+  for (const clave of ['capacidades', 'cadenaTrofica', 'cromosoma', 'rutas', 'uniones', 'carrona', 'parasitos']) assert.equal(p[clave], 'no', clave);
+  assert.equal(p.armas, 3);
+});
