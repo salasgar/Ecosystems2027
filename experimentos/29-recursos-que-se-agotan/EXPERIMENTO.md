@@ -190,8 +190,8 @@ El testigo no da dos grupos en ninguna semilla de ninguna serie.
 
 ### Respuestas a las preguntas
 
-1. **¿Se parte la población?** Sí, en `completo`: tres grupos en las 8 semillas, desde el año 1 hasta el 24 (unas 1270 generaciones). Cada uno tiene entre el 31 y el 35 % de la población en todas las muestras de la segunda mitad y
-   saca de un solo recurso el 96 % de lo que come (no está medido: se calcula con las aptitudes de cada organismo al acabar). La aptitud principal media es 0,89 (el testigo, 0,61).
+1. **¿Se parte la población?** Sí, en `completo`: tres grupos en las 8 semillas, desde el año 1 hasta el 24 (unas 1270 generaciones). Cada uno tiene entre el 31 y el 35 % de la población en todas las muestras de la segunda mitad.
+   De media, cada organismo saca de un solo recurso el 96 % de lo que come (no está medido: se calcula con las aptitudes de cada organismo al acabar). La aptitud principal media es 0,89 (el testigo, 0,61).
 2. **¿Hay equilibrio?** Sí. Un grupo dejado en el 8 % está en el 33 % un cuarto de año después, en las 24 ramas (de 0,32 a 0,35). Tras diez años sin mutación siguen los tres en las 8 semillas: no los mantiene la mutación.
 3. **¿Qué ingredientes hacen falta, con s = 1,5?** Los tres de la pregunta y también comer lejos, según el criterio fijado:
    - **Que cada recurso se agote por su lado.** Lo contesta `comun-2`: hay grupos, pero el que se enrarece no vuelve (del 8,7 % pasa al 6,3 % en dos años). `comun` por sí sola queda en «no concluyente», porque solo 5 semillas conservan varios grupos toda la segunda mitad. Que no vuelvan sale casi de la propia regla (ver abajo).
@@ -244,7 +244,7 @@ grupos, en [resultados/corte-de-grupos.md](resultados/corte-de-grupos.md). Ningu
     (entre el 31 y el 75 % de las de la tanda, según la semilla) y en otras no es probablemente cosa de la medida.
   - **Lo que no se sabe:** si vuelven al enrarecerlos. No se ha probado, así que no se puede decir que sean estables; tampoco que no los haya.
 - **`s1.2` no concluye porque los grupos se tocan, no porque desaparezcan.** El número de grupos cambia 7,4 veces de media en 15 intervalos de medio año. Con un hueco de 0,075 hay tres especialistas al acabar en las 8 semillas.
-- **En las series que deciden, el corte no importa.** En `completo`, `comun`, `completo-2`, `comun-2`, `sin-coste`, `abundante`, `radio1`, `radio2`, `radio2-s1.2` y `s1.1`, el número de grupos al acabar es el mismo con 0,075, 0,1 y 0,125.
+- **En las series que deciden, el corte no importa.** En `completo`, `comun`, `completo-2`, `comun-2`, `sin-coste`, `abundante`, `radio1`, `radio2`, `radio2-s1.2` y `s1.1`, el número de grupos al acabar es el mismo con 0,075, 0,1 y 0,125. En `s1.25`, con 0,125 bajan de tres a dos en 2 semillas; dos o más hay siempre.
 - **Cambios de oficio.** La característica 1 pide que de tarde en tarde un linaje cambie de grupo. En `completo`, con los tres oficios ya formados, no se ha visto ninguno: 0 de 95 395 descendientes mirados al cabo de un año, en 8 semillas. Con s = 1,25 a 3 casillas cambia el 0,26 % al año, y a 2 casillas con s = 1,5, el 0,40 %,
   en las 8 semillas de cada una, y los tres oficios siguen estables. Con s = 1,5 a 3 casillas también se cambia cuando hay oficios vacíos: en `desde-uno` todos empiezan viviendo del mismo recurso y acaban en los tres oficios en 8 semillas de 8. *Hipótesis:* frenan el cambio lo que se pierde al pasar por en medio y que el oficio de llegada ya esté ocupado.
 - **«No vuelven» no quiere decir que ser raro perjudique.** El −0,26 de `comun-2` es del grupo que peor vuelve de cada mundo, y elegir el peor lo baja. La media de todos es −0,08 [−0,20; 0,04]: compatible con que no haya ni premio ni castigo.

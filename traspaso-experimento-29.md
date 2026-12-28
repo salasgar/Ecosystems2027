@@ -13,13 +13,11 @@ ingredientes hacen falta. Característica 1 de `FILOSOFIA.md`.
   hallazgos 29.1 a 29.5, ideas, descripción, gráficas y el color «Aptitudes para cada recurso» en el mapa de la app. `origin/main` (`269deda`, con el experimento 26) está juntado.
 - **Resultado:** tres oficios en equilibrio en 8 semillas de 8; sin que cada recurso se agote por su lado, los que escasean no vuelven (casi por construcción).
 - **Revisión de las conclusiones atendida** (28-12). Lo más importante: a 1 casilla, que haya grupos o no depende del corte de 0,1 entre grupos; el veredicto no cambia y lo otro va como posterior (`resultados/corte-de-grupos.md`).
-- **Nada fusionado ni subido.** Falta la segunda pasada de la revisión.
+- **Revisión cerrada** (dos pasadas, 28-12) y experimento terminado: se fusiona en `main` con este mismo commit. **Sin revisar por Juan Luis.**
 
 ## Siguiente paso
 
-1. Segunda pasada de la revisión.
-2. Si `main` se ha movido, juntarlo, completar los parámetros (`herramientas/completar-parametros.mjs`), `npm test` y comprobar que con la regla apagada todo da lo mismo.
-3. Fusionar y subir.
+Nada obligado. Las continuaciones están en `experimentos/IDEAS.md`, «Recursos que se agotan: lo que queda».
 
 ## Trampas
 
