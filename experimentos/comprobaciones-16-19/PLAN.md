@@ -184,7 +184,7 @@ heredan igual y no hacen nada. Comprobado: con la semilla 1 da los mismos dos pr
 ## Presupuesto y orden
 
 Tres tandas de 120 minutos como mucho, `compB-1` a `compB-3`, con la misma orden: cada una sigue donde se quedó la anterior. Antes de cada simulación se mira
-si cabe; el informe se rehace tras cada bloque; y nada pasa del **miércoles 30 a las 13:30** (el plan decía el lunes 28; se amplió el 27-12-2026, antes de que corriera nada, porque la cola estaba retenida, sin tocar criterios ni predicciones). Orden: C1, C2, la semilla 1 del artículo, C3, C1b, C4 y C5. Los mundos van en una sola lista, para que ningún hilo espere al más lento, y el
+si cabe; el informe se rehace tras cada bloque; y nada pasa del **miércoles 30 a las 13:30** (el plan decía el lunes 28; se amplió el 27-12-2026, entre la primera tanda y la segunda, porque la cola estaba retenida, sin tocar criterios ni predicciones). Orden: C1, C2, la semilla 1 del artículo, C3, C1b, C4 y C5. Los mundos van en una sola lista, para que ningún hilo espere al más lento, y el
 informe se rehace tras cada uno.
 
 Estimación con 6 hilos: C1, 16 min; los 25 mundos, de 105 a 190; C1b, 8; C4, 90; C5, 50. En total, de 270 a 355 minutos, y no todos los 348 de las tres tandas se
