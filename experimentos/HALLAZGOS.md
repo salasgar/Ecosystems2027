@@ -589,8 +589,8 @@ Quien muere deja energía en su casilla, que se va perdiendo, y comerla es una c
 
 - **28.1. Si especializarse no compensa mucho, la carroña la come un poco casi todo el mundo.** Con s = 1 hay un solo grupo en los 12 mundos y el 89 % de los organismos saca de ella entre el 5 y el 50 % de su energía; con s = 2, el 67 %. Con la regla más simple
   también se aprovecha, pero poco (exceso de 1,28), y no llega a la mitad (43,5 %).
-- **28.2. Si compensa mucho y la carroña dura, sale un grupo aparte que vive de ella, pero que sigue cazando.** Con s = 3, en 12 mundos de 12. Es el 8,8 % de la población, saca de muertos que no mató él el 66 % de su energía y hace el 38 % de las capturas. No se
-  sostiene sin lo que cazan los suyos: sin esos muertos se queda en el 42 %. Que saliera con s = 3 era lo esperable. Con s = 2,5 no es concluyente (7 de 12).
+- **28.2. Si compensa mucho y la carroña dura, sale un grupo aparte que vive de ella, pero que sigue cazando.** Con s = 3, en 12 mundos de 12. Es el 8,8 % de la población, saca de muertos que no mató él el 66 % de su energía y hace el 38 % de las capturas. Depende
+  en parte de lo que cazan los suyos: solo el 42 % de su energía sale de muertos que no mató nadie de su grupo. Que saliera con s = 3 era lo esperable. Con s = 2,5 no es concluyente (7 de 12).
 - **28.3. Depende de cuánta carroña hay, y con la mitad de duración ya no se mantiene.** Con el 0,2 % por ciclo en vez del 0,1 %, con la mitad de carroña o sin el cuerpo de 30, 0 mundos de 12. Con el 0,2 % la predicción era que sí.
 - **28.4. Aparece desde cero y se va enseguida.** Si la carroña llega el tercer año a una población que evolucionó sin ella, el grupo sale en 12 mundos de 12 con s = 3 y en 0 de 6 con s = 2. Si se quita, desaparece antes de 20 días (12 de 12).
 - **28.5. Que cambie la vida de los demás queda sin decidir.** Sin carroña se los comen un 8,7 % menos [6,0; 11,4], justo por debajo del 10 % fijado, y su defensa sube 0,28. Entre ellos se comen un 27 % más (sin criterio previo).
