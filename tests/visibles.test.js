@@ -167,3 +167,38 @@ test('visibles: poner una mutación a 0 en marcha no esconde lo que ya ha cambia
   assert.ok(colorConSentido('cap', otraVezA0) && colorConSentido('vel', otraVezA0));
   assert.ok(clavesVisibles(quietos, otraVezA0).has('costeMovimiento'));
 });
+
+test('visibles: con luz uniforme, el día en que se empieza solo se ve si algo depende de la fecha', () => {
+  const uniforme = { ...PEQUENO, modoLuz: 'uniforme', diasPorAnio: 20, poblacionArranque: 80 };
+  const cromosoma = { ...uniforme, cromosoma: 'si' };
+  const ve = (cambios) => interviene('diaInicial', validar(cambios));
+  assert.ok(ve({ ...uniforme, modoLuz: 'binaria' }));
+  assert.ok(ve({ ...uniforme, modoLuz: 'elevacion' }));
+  assert.ok(!ve(uniforme));
+  assert.ok(!ve(cromosoma));
+  assert.ok(!ve({ ...cromosoma, toxicos: 1 })); // están desde el principio
+  // Medio año de diferencia, y se corre más de un año: escondido no cambia nada; a la vista, sí.
+  const correr = (cambios, diaInicial) => huella(validar({ ...cambios, diaInicial }), 30 * PEQUENO.ciclosPorDia);
+  for (const cambios of [uniforme, cromosoma, { ...cromosoma, toxicos: 1 }]) assert.deepEqual(correr(cambios, 10), correr(cambios, 0));
+  for (const cambios of [
+    { ...uniforme, aniosCambioLuz: 1, gananciaFinal: 6 },
+    { ...cromosoma, toxicos: 1, inicioToxicos: 1 },
+    { ...cromosoma, toxicos: 1, aniosSubidaToxicos: 1 },
+  ]) {
+    assert.ok(ve(cambios), JSON.stringify(cambios));
+    assert.notDeepEqual(correr(cambios, 10), correr(cambios, 0), JSON.stringify(cambios));
+  }
+  // En un mundo tan pequeño puede que nadie lo note: se mira si ha pasado ya, a los 2 días.
+  const trasDosDias = (cambios, diaInicial) => {
+    const mundo = crearMundo(validar({ ...cambios, diaInicial }), 7);
+    sembrar(mundo);
+    avanzar(mundo, 2 * PEQUENO.ciclosPorDia);
+    return mundo;
+  };
+  const ambiente = { ...cromosoma, aniosAmbiente: 1 };
+  assert.ok(ve(ambiente));
+  assert.deepEqual([0, 19].map((dia) => trasDosDias(ambiente, dia).cambiosAmbiente), [0, 1]);
+  const parasitos = { ...cromosoma, poblacionArranque: 0, parasitos: 'si', anioParasitos: 1 };
+  assert.ok(ve(parasitos));
+  assert.deepEqual([0, 19].map((dia) => Boolean(trasDosDias(parasitos, dia).parasitos.sembrados)), [false, true]);
+});

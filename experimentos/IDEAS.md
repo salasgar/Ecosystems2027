@@ -91,7 +91,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 > vuelve el ecosistema más estable o más inestable? ¿favorecen las barreras geográficas la deriva
 > genética?
 
-Estado: la herramienta se está haciendo en el reparto ECO ([../reparto/proyecto.md](../reparto/proyecto.md),
+Estado: la herramienta se está haciendo en el reparto ECO (`reparto/proyecto.md`, que no está en GitHub,
 tareas 01-04). La tarea 04 es el diseño del experimento. La idea ya aparecía en 2006 con más
 variantes (ver [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales)).
 
