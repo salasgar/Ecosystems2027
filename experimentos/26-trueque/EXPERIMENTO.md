@@ -250,7 +250,7 @@ Escritos antes de la tanda.
 La tanda está completa: las 19 series y las 198 semillas previstas, de 12 años, sin cortes, errores ni extinciones. Tardó 54 minutos con 6 hilos; el segundo turno no encontró nada por hacer. Las cifras son medias de los años 8 a 12 con su
 intervalo del 95 % entre semillas. El informe entero está en [resultados/informe.txt](resultados/informe.txt), y cada semilla, en `semillas.csv`.
 
-**Comprobación del análisis.** He rehecho las cuentas de las preguntas 1, 3, 5, 6, 7, 8 y 10, y la diferencia de velocidad de la 9, con otro programa escrito desde esta ficha: dan lo mismo. Es [comprobacion.py](comprobacion.py), junto a la ficha (lo guardé después de la revisión de las conclusiones). En cuatro mundos guardados he medido la disposición directamente, y encaja con
+**Comprobación del análisis.** He rehecho las cifras de partida de las preguntas 1, 3, 5, 6, 7, 8 y 10, y la diferencia de velocidad de la 9, con otro programa escrito desde esta ficha: dan lo mismo. No rehace la cuenta completa de cada una (faltan, por ejemplo, el cruce de la 3 y el «comerciar da ventaja» de la 6); esa la rehízo el revisor con su propio guion, y coincide. Es [comprobacion.py](comprobacion.py), junto a la ficha (lo guardé después de la revisión de las conclusiones). En cuatro mundos guardados he medido la disposición directamente, y encaja con
 las medias del último año; ese guion era de usar y tirar y no está guardado. No ha salido ningún fallo, y el programa de análisis es el que se comiteó antes de la tanda.
 
 | Criterio | Cifra | Veredicto |
@@ -284,7 +284,7 @@ entre 0,74 y 0,78. Es una mala vara. La otra mitad del criterio, la comparación
 
 - **El precio no se mueve** hacia 1: junto a la frontera, donde se hacen los tratos, 0,46 [0,42; 0,51], con su testigo en 0,51 [0,30; 0,72]. La disposición en F queda en 0,61.
 - **Con huecos y sin poder moverse** (`huecos-quietos`), la disposición sube junto a la frontera (0,78, testigo 0,49) y apenas dentro.
-- **Con huecos, sin contraste y con el mismo mineral** (`huecos-c0`) no hay tratos, y la disposición se queda como su testigo: 0,475 y 0,496.
+- **Con huecos, sin contraste y con el mismo mineral** (`huecos-c0`) no hay tratos, y la disposición se queda como su testigo: en todo el tablero, 0,475 y 0,496.
 - **Con 16 zonas de 4 columnas**, 0,73 (testigo 0,49). **Con tratos de 8**, 0,60 en F (testigo 0,48).
 
 ### Qué sale de las propias reglas y qué no
@@ -324,7 +324,7 @@ No cambia ningún veredicto. Sale de `herramientas/trueque-posterior.mjs` y est�
 
 - **La frontera se nota más lejos que los tratos.** Con contraste 0,8, el 99,95 % de los tratos se hace en las dos primeras columnas, pero la disposición supera a su testigo hasta la quinta. En la 12 ya está por debajo. *Hipótesis:* son descendientes de los de
   la frontera, que se extienden hacia dentro. Encaja con que los de la frontera dejan 1,8 veces los descendientes que les tocarían (1,2 en `sin-efecto`).
-- **Con huecos, la mayoría de los tratos se hace dentro de una zona.** Son el 89 % con contraste 0,8 y el 82 % con 0,4, y uno de los dos da el mineral que allí escasea. Más de la mitad (51 %) se hace a 3 columnas o más de la frontera. El trueque aporta como mucho el 42 % y el 19 % del mineral escaso que piden las crías.
+- **Con huecos, la mayoría de los tratos se hace dentro de una zona.** Son el 89 % con contraste 0,8 y el 82 % con 0,4, y uno de los dos da el mineral que allí escasea. Con 0,8, más de la mitad (51 %) se hace a 3 columnas o más de la frontera; con 0,4, el 33 %. El trueque aporta como mucho el 42 % y el 19 % del mineral escaso que piden las crías.
   Las 46 veces (10 con 0,4) comparan lo que cruza a pie con lo que cruza en un trato entre zonas, y no cuentan lo que uno pasa a pie y cambia después. El revisor siguió una semilla 60 días: quien más cruza da más veces el mineral escaso (correlación de 0,61; 0,34 si los tratos no mueven nada), pero no vio un grupo aparte que se
   dedique a eso. Es una prueba pequeña y suya, que no he repetido.
 - **Con contraste 0,9 la disposición es alta también dentro (0,25 sobre su testigo), y dentro no hay ni un trato.** El interior solo está lleno al 71 %, solo un 1 % está listo para criar, así que ofrecer casi no cuesta, y los de la frontera dejan 5,8 veces los
@@ -347,7 +347,7 @@ Sin revisar por Juan Luis. Valen para 64 × 32 casillas, luz uniforme, 12 años,
 - **26.4. Con huecos sube en todo el tablero, incluso con la mitad de contraste:** 0,792 con 0,8 y 0,717 con 0,4 (12 semillas en cada caso). Ahí ofrecer casi no cuesta (un 0,3 %), así que dice poco más que «algo útil y casi gratis se extiende».
 - **26.5. Con el tablero lleno no hay cadenas que lleven los minerales tierra adentro. Con huecos se llevan a pie, y parte se cambia después al otro lado.** Con contraste 0,8 cruza la frontera a pie 46 veces más mineral que en tratos entre las dos zonas (con 0,4, 10 veces), y si los tratos no mueven
   nada se corre algo más, no menos. Pero el 89 % de los tratos se hace dentro de una misma zona, donde uno de los dos da el mineral que allí escasea, y el trueque aporta como mucho el 42 % del mineral escaso de las crías (con 0,4, el 82 % y el 19 %). No se ha medido si alguien se especializa en llevarlo (12 semillas en cada caso).
-- **26.6. El trueque beneficia a la columna que toca la frontera y perjudica a la siguiente.** En las dos juntas se cría un 8,0 % más que dentro, pero un 2,7 % ya sale cuando los tratos no mueven nada: el trueque añade 5,3 puntos [4,7; 5,8]. Por separado (mirado después), añade 18,3 puntos [17,3; 19,2] en la primera
+- **26.6. Con el tablero lleno y contraste 0,8, el trueque beneficia a la columna que toca la frontera y perjudica a la siguiente.** En las dos juntas se cría un 8,0 % más que dentro, pero un 2,7 % ya sale cuando los tratos no mueven nada: el trueque añade 5,3 puntos [4,7; 5,8]. Por separado (mirado después), añade 18,3 puntos [17,3; 19,2] en la primera
   columna y quita 7,8 [7,1; 8,5] en la segunda. Con el tablero lleno, el conjunto no cría más (mirado después). Con huecos caben un 4 % más de organismos (12 semillas en cada caso).
 
 ## Antecedentes
