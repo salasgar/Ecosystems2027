@@ -104,5 +104,5 @@ function ejesLog({ alto, x0, x1, marcasX, y0, y1, marcasY, rotuloX, rotuloY, izq
   for (let s = 1; s <= 8; s++) c += linea(caza.filter((r) => r.arranque === 'p' && r.semilla === s && r.poblacion > 0).map((r) => [X(r.dia), Y(r.poblacion)]), 'b fina');
   for (const [serie, clase] of [['caza-0', 'g'], ['caza-0.016', 'a']]) c += linea(trayectorias.filter((r) => r.serie === serie && r.arranque === 'p').map((r) => [X(r.dia), Y(r.poblacion)]), clase);
   c += texto(X(2130), Y(1660), 'sin ataques: tamaño 0,99', 'end', 'suave') + texto(X(2130), Y(500), 'ataques 0,016: tamaño 1,33', 'end') + texto(X(2130), Y(270), 'ataques 0,064, mundo a mundo: el tamaño llega a 2', 'end');
-  guardar('caza', 320, 'Población con caza. Sin ataques o con 0,016 se mantiene; con 0,064 baja de unos 500 a 10 o menos en todos los mundos', c);
+  guardar('caza', 320, 'Población con caza. Sin ataques o con 0,016 se mantiene; con 0,064 baja de unos 500 a 10 o menos en los 8 mundos', c);
 }

@@ -49,16 +49,26 @@ unico-b2.5: la ecuación sin espacio, con mutación, a los 213 600 ciclos
   almacén 1,2, contando la pared: desde pequeños 2,1, desde grandes 3,63
   almacén 2, contando la pared: desde pequeños 2,42, desde grandes 2,42
   medido, almacén 1,2, desde grandes: nacimientos en toda la simulación 0-0; población inicial 615, final 246
-  medido, almacén 2: 16 simulaciones; tamaño desde pequeños 2,394 [2,39; 2,399], desde grandes 2,392 [2,387; 2,396]; población media de la 2.ª mitad 1980 [1980; 1980], el último día 1965-1990
+  medido, almacén 2: 16 simulaciones; tamaño desde pequeños 2,394 [2,39; 2,399], desde grandes 2,392 [2,387; 2,396]; población media de la 2.ª mitad 1980 [1980; 1980], el último día 1965-1990; la más baja desde el día 100, según la simulación, 238-1966
     razón con lo predicho (2,56): desde pequeños 0,9353 0,9335 0,937; desde grandes 0,9342 0,9325 0,936
 
 caza-0.064: la población se hunde
   población final, ordenada: 0 1 2 2 2 2 2 3 3 3 3 4 4 6 9 10
   desde pequeños: población máxima (desde el día 30) 421-530; día en que baja de 50: 220-1300; tamaño final (vivas) 1,99-2; nacimientos en la 2.ª mitad 1-13073
   desde grandes: población máxima (desde el día 30) 109-132; día en que baja de 50: 80-150; tamaño final (vivas) 1,97-2; nacimientos en la 2.ª mitad 1-95
-  control, los mismos ataques (0,064) pero gana siempre quien ataca: 16 simulaciones; tamaño desde pequeños 0,9684 [0,9642; 0,9726], desde grandes 0,9674 [0,9624; 0,9724]; población media de la 2.ª mitad 318 [317; 319], el último día 289-343
+  control, los mismos ataques (0,064) pero gana siempre quien ataca: 16 simulaciones; tamaño desde pequeños 0,9684 [0,9642; 0,9726], desde grandes 0,9674 [0,9624; 0,9724]; población media de la 2.ª mitad 318 [317; 319], el último día 289-343; la más baja desde el día 100, según la simulación, 44-288
   desde pequeños, población media según el tamaño medio de ese día (día 30 en adelante): 0,9-1,3: 471; 1,3-1,6: 253; 1,6-1,9: 128; 1,9-2,1: 8,93
 
 sin-coste-fijo: tamaño el último día, de 0,000227 a 0,0271
+  desde pequeños: el último día 0,00542 de media geométrica (la ecuación con mutación decía 0,0387); pasa de 0,1 entre los días 120 y 150; al año (día 360), de 0,0252 a 0,0578
+  desde grandes: el último día 0,00504 de media geométrica (la ecuación con mutación decía 0,0388); pasa de 0,1 entre los días 160 y 210; al año (día 360), de 0,0335 a 0,0747
 todo-al-cubo: tamaño el último día, de 25,1 a 158
+  desde pequeños: el último día 47 de media geométrica (la ecuación con mutación decía 15,4); pasa de 5 entre los días 150 y 200; al año (día 360), de 7,75 a 12,2
+  desde grandes: el último día 68 de media geométrica (la ecuación con mutación decía 15,4); pasa de 5 entre los días 100 y 160; al año (día 360), de 7,48 a 18
+
+Lo que se ve en la app, que empieza cerca de 0,3 (cada serie, sus semillas; tamaño medio y población)
+  tal cual (base, 12): día 30: 0,31-0,33, 367-426 | día 60: 0,39-0,62, 501-861 | día 100: 0,86-0,97, 1273-1435 | día 120: 0,95-0,98, 1365-1480 | día 150: 0,97-0,99, 1341-1443
+  gasto por seguir vivo 1,5 (gasto-1.5, 8): día 120: 0,32-0,35, 196-237 | día 240: 0,35-0,38, 198-254 | día 360: 0,37-0,41, 226-261 | día 480: 0,4-0,42, 216-259 | día 600: 0,39-0,42, 230-269
+  exponente de la captación 3 (simulaciones posteriores, 8, año y medio): día 0: 0,3-0,3, 597-629 | día 10: 0,3-0,3, 266-277 | día 60: 0,3-0,3, 166-189 | día 120: 0,3-0,31, 117-137 | día 180: 0,29-0,33, 98-119 | día 240: 0,3-2,1, 83-1942 | día 300: 0,31-4,2, 82-1983 | día 360: 0,36-5,7, 95-1986 | día 420: 2,2-6,8, 1960-1995 | día 480: 4,1-8, 1977-1988 | día 530: 5-9,2, 1961-1991
+
 Ocupación con caza: caza-0 0,685 [0,685; 0,686]; caza-0.004 0,613 [0,613; 0,614]; caza-0.016 0,408 [0,407; 0,409]; caza-ciega-0.016 0,395 [0,395; 0,396]

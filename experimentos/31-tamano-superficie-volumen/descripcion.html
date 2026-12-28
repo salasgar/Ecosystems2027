@@ -8,15 +8,15 @@
   <ul>
     <li><strong>Cada organismo tiene un gen de tamaño.</strong> Lo que capta crece con el cuadrado del tamaño; lo que gasta en vivir y lo que da a cada cría, con el cubo. Cada cría tiene además un coste fijo. Nadie se mueve, y la cría nace con el tamaño de su madre, un poco mutado, y no crece.</li>
     <li><strong>Se quedan en un tamaño intermedio,</strong> 0,99, empiecen pequeños (0,3) o grandes (1,8). Si todo crece con el cubo, ese óptimo desaparece y el tamaño sube.</li>
-    <li><strong>No gana el que más energía deja sobrante, sino el que antes junta la de una cría.</strong> A uno grande le sobra más, pero sus crías también cuestan más. Con las dos cuentas hechas antes de simular, la primera daba 1,33 y la segunda, 1.</li>
+    <li><strong>No gana el que más energía deja sobrante, sino el que antes junta la de una cría.</strong> A uno grande le sobra más, pero sus crías también cuestan más. Con las dos cuentas hechas antes de simular, la primera daba 1,33 y la segunda, 1. Esto se deduce de las reglas: la simulación lo comprueba, no lo descubre.</li>
     <li><strong>La cuenta acierta en seis casos de siete.</strong> Falla en uno en que los cuerpos grandes no pueden criar porque no les cabe la energía, y eso no se había tenido en cuenta.</li>
-    <li><strong>Si se cazan y gana el mayor, el tamaño sube.</strong> Con pocos ataques se para. Con muchos sube hasta que la luz solo da para mantenerse, y de cientos de organismos quedan 10 o menos.</li>
+    <li><strong>Si se cazan y gana el mayor, el tamaño sube.</strong> Con pocos ataques se para. Con muchos sube hasta que la luz solo da para mantenerse, y de unos 500 organismos quedan 10 o menos. Esto último no estaba previsto y, por el criterio fijado antes, esa serie queda «no concluyente», porque uno de sus mundos se extinguió.</li>
   </ul>
 </div>
 
 <h4>Qué mirar</h4>
-<p>El mapa enseña el tamaño. Empiezan con tamaños entre 0,5 y 2, y en unos meses casi todos rondan 1. En «Color» está también el testigo, un gen que muta igual y no hace nada: ese no va a ningún sitio en particular.</p>
-<p>Prueba a cambiar «Exponente de la captación de luz» de 2 a 3 y reinicia: ya no hay un tamaño mejor, y suben. O sube el mantenimiento a 1,5: el tamaño baja a 0,41.</p>
+<p>El mapa enseña el tamaño. Empiezan todos cerca de 0,3. La población baja al principio de unos 600 a unos 400, y en cuatro meses hay unos 1 400 y casi todos rondan 1. En «Color» está también el testigo, un gen que muta igual y no hace nada: ese no va a ningún sitio en particular.</p>
+<p>Prueba a poner «Exponente de la captación de luz» en 3 y reinicia: ya no hay un tamaño mejor. Hace falta paciencia: quedan unos 100 organismos durante meses, con el tamaño casi igual, hasta que de pronto crece y el tablero se llena. Con la semilla 1, la de la app, tarda algo más de un año; con otras, unos ocho meses. O pon «Gasto por seguir vivo» en 1,5 y reinicia: suben despacio, y tardan alrededor de un año en acercarse a 0,41.</p>
 
 <h4>Qué se ha encontrado</h4>
 <p>De 8 a 12 mundos desde pequeños y otros tantos desde grandes en cada caso, 6 años.</p>
@@ -29,7 +29,7 @@
   <figcaption>Cada punto es un mundo. Las dos cuentas solo se separan con claridad en los dos primeros casos. En el quinto, por encima de 2,70 no se puede criar: los que empiezan grandes no tienen ni una cría, y los que empiezan pequeños se quedan cortos (la causa se buscó después de ver los datos).</figcaption>
 </figure>
 <figure>
-  <img src="imagenes/caza.svg" alt="Población con caza. Sin ataques o con 0,016 se mantiene; con 0,064 baja de unos 500 a 10 o menos en todos los mundos" width="680">
-  <figcaption>Los ataques son intentos por organismo y ciclo. Con 0,064, si gana siempre quien ataca y el tamaño da igual, viven unos 320 organismos: lo que los hunde es que gane el mayor (comprobado después de ver los datos).</figcaption>
+  <img src="imagenes/caza.svg" alt="Población con caza. Sin ataques o con 0,016 se mantiene; con 0,064 baja de unos 500 a 10 o menos en los 8 mundos" width="680">
+  <figcaption>Los ataques son intentos por organismo y ciclo. Se ven los 8 mundos que empiezan en 0,3; los otros 8 empezaban ya en 1,8 y acaban igual. Con 0,064, si gana siempre quien ataca y el tamaño da igual, viven unos 320 organismos: lo que los hunde es que gane el mayor (comprobado después de ver los datos).</figcaption>
 </figure>
-<p>Resultados sin revisar por Juan Luis. Los exponentes los hemos puesto nosotros, y con ellos que haya un óptimo era casi seguro. La ficha tiene los criterios, fijados antes de simular, todas las cifras y lo que no se puede decir. Todo vale para un tablero pequeño (64 × 32), con luz uniforme y sin movimiento.</p>
+<p>Resultados sin revisar por Juan Luis. Los exponentes los hemos puesto nosotros, y de ellos se deduce que haya un óptimo. La ficha tiene los criterios, fijados antes de simular, todas las cifras y lo que no se puede decir. Todo vale para un tablero pequeño (64 × 32), con luz uniforme y sin movimiento.</p>

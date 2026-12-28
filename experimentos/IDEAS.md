@@ -68,7 +68,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 **Fuera de las numeradas.**
 
 - Comportamiento: [Cinemática: aceleración y rozamiento](#cinemática-aceleración-y-rozamiento) (las técnicas de caza y de huida) y los sistemas de decisión de [Herramientas de análisis](#herramientas-de-análisis).
-- Tamaño y forma del cuerpo: [Tamaño, superficie y volumen](#-tamaño-superficie-y-volumen) (hecho en el [31](31-tamano-superficie-volumen/EXPERIMENTO.md): sale un tamaño intermedio, el que antes junta la energía de una cría; hallazgos 31.1-31.5, sin revisar por Juan Luis; quedan sus continuaciones). Tiene relación con la carrera de tamaño del experimento 6 (hallazgo 6.10).
+- Tamaño y forma del cuerpo: [Tamaño, superficie y volumen](#-tamaño-superficie-y-volumen) (hecho en el [31](31-tamano-superficie-volumen/EXPERIMENTO.md): sale un tamaño intermedio, el que antes junta la energía de una cría, como decía una cuenta hecha antes; hallazgos 31.1-31.5, sin revisar por Juan Luis; quedan sus continuaciones). Tiene relación con la carrera de tamaño del experimento 6 (hallazgo 6.10).
 - Sin ecosistema: «Inversores en bolsa», en [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero).
 - Sin clasificar: [Ventaja de la velocidad](#ventaja-de-la-velocidad), porque falta la nota.
 - Las demás [Herramientas de análisis](#herramientas-de-análisis) no son características.
@@ -922,7 +922,7 @@ Ideas que han salido al hacerlo (Claude, 2026-12-28):
 - **Crías que nacen pequeñas y crecen:** entonces lo que se decide es cuándo dejar de crecer y empezar a criar.
 - **Que la muerte dependa del tamaño:** en el 31 no lo mira, y es lo que en teoría sí movería el óptimo.
 - **¿Cuándo una carrera de tamaño acaba con la población?** Con 0,016 ataques por ciclo se para en 1,33; con 0,064 quedan 10 organismos o
-  menos. Falta la gradación entre los dos. Es la misma pregunta que deja la altura del [27](27-competencia-por-la-luz/EXPERIMENTO.md).
+  menos, aunque esa serie no concluye por el criterio fijado antes. Falta la gradación entre los dos. Es la misma pregunta que deja la altura del [27](27-competencia-por-la-luz/EXPERIMENTO.md).
 - **Un tamaño de presa ideal para cada cazador:** en el modelo de Roy, Brännström y Dieckmann (2024) la población se parte así en varios tamaños.
 - **Un tablero vacío que se llena:** ¿ganan primero los pequeños y después los grandes?
 

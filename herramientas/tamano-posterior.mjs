@@ -4,7 +4,7 @@
 //   posterior.txt        lo que cita la ficha
 //   simulaciones.csv     una fila por simulación: nacimientos, población final, energía desperdiciada, cuándo llega
 //   histogramas.csv      por serie y clase de ln s: vivos, recién nacidos y muertos por causa (segunda mitad)
-//   ciega-0.064.csv y unico-b2.5-almacen-2.csv   simulaciones posteriores (en EXTRA)
+//   ciega-0.064.csv, unico-b2.5-almacen-2.csv y app-captacion-3.csv   simulaciones posteriores (en EXTRA)
 //   caza-0.064.csv       población y tamaño de cada simulación de esa serie, cada 10 días
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { SERIES, BASE } from './tamano-series.mjs';
@@ -24,17 +24,18 @@ const di = (t = '') => texto.push(t);
 
 // Simulaciones hechas DESPUÉS de ver los datos, cortas. Se guarda una fila de cada una; si se da la carpeta EXTRA, se rehacen:
 //   node herramientas/tamano.mjs --serie caza-ciega-0.016 --arranque p|g --semilla 1…8 --salida EXTRA/ciega-0.064 frecuenciaAtaque=0.064
+//   node herramientas/tamano.mjs --serie base --arranque p --semilla 1…8 --anios 1.5 --salida EXTRA/app-captacion-3 expCaptacion=3
 //   node herramientas/tamano.mjs --serie unico-b2.5 --arranque p|g --semilla 1…8 --salida EXTRA/unico-b2.5-almacen-2 almacenTamano=2
 function extra(nombre) {
   const archivo = `${destino}/${nombre}.csv`;
-  if (process.argv[4]) writeFileSync(archivo, `arranque;semilla;ln;tamano;poblacionMedia;poblacionFinal\n${leer(`${process.argv[4]}/${nombre}`).map((d) => [d.arranque, d.semilla, numeroCsv(d.ln), numeroCsv(Math.exp(d.ln)), numeroCsv(d.ocupacion * d.parametros.columnas * d.parametros.filas), d.muestras.at(-1).N].join(';')).join('\n')}\n`);
-  return readFileSync(archivo, 'utf8').trim().split('\n').slice(1).map((l) => l.split(';')).map(([arranque, ...x]) => { const [semilla, ln, , poblacion, final] = x.map((v) => Number(v.replace(',', '.'))); return { arranque, semilla, ln, poblacion, final }; });
+  if (process.argv[4]) writeFileSync(archivo, `arranque;semilla;ln;tamano;poblacionMedia;poblacionFinal;poblacionMinima\n${leer(`${process.argv[4]}/${nombre}`).map((d) => [d.arranque, d.semilla, numeroCsv(d.ln), numeroCsv(Math.exp(d.ln)), numeroCsv(d.ocupacion * d.parametros.columnas * d.parametros.filas), d.muestras.at(-1).N, Math.min(...d.muestras.filter((m) => m.dia > 100).map((m) => m.N))].join(';')).join('\n')}\n`);
+  return readFileSync(archivo, 'utf8').trim().split('\n').slice(1).map((l) => l.split(';')).map(([arranque, ...x]) => { const [semilla, ln, , poblacion, final, minima] = x.map((v) => Number(v.replace(',', '.'))); return { arranque, semilla, ln, poblacion, final, minima }; });
 }
 function resumenExtra(nombre) {
   const v = extra(nombre);
   const tam = (w) => { const i = intervalo(w.map((f) => f.ln)); return `${cif(Math.exp(i.m), 4)} [${cif(Math.exp(i.a), 4)}; ${cif(Math.exp(i.b), 4)}]`; };
   const n = intervalo(v.map((f) => f.poblacion));
-  return `${v.length} simulaciones; tamaño desde pequeños ${tam(v.filter((f) => f.arranque === 'p'))}, desde grandes ${tam(v.filter((f) => f.arranque === 'g'))}; población media de la 2.ª mitad ${cif(n.m)} [${cif(n.a)}; ${cif(n.b)}], el último día ${Math.min(...v.map((f) => f.final))}-${Math.max(...v.map((f) => f.final))}`;
+  return `${v.length} simulaciones; tamaño desde pequeños ${tam(v.filter((f) => f.arranque === 'p'))}, desde grandes ${tam(v.filter((f) => f.arranque === 'g'))}; población media de la 2.ª mitad ${cif(n.m)} [${cif(n.a)}; ${cif(n.b)}], el último día ${Math.min(...v.map((f) => f.final))}-${Math.max(...v.map((f) => f.final))}; la más baja desde el día 100, según la simulación, ${Math.min(...v.map((f) => f.minima))}-${Math.max(...v.map((f) => f.minima))}`;
 }
 
 const filas = sims.map((d) => {
@@ -130,10 +131,33 @@ di(`  control, los mismos ataques (0,064) pero gana siempre quien ataca: ${resum
 writeFileSync(`${destino}/caza-0.064.csv`, `arranque;semilla;dia;poblacion;tamano\n${sims.filter((d) => d.serie === 'caza-0.064').flatMap((d) => d.muestras.map((m) => [d.arranque, d.semilla, m.dia, m.N, m.N ? cif(Math.exp(m.ln), 4) : ''].join(';'))).join('\n')}\n`);
 
 di();
-for (const nombre of ['sin-coste-fijo', 'todo-al-cubo']) {
+for (const [nombre, limite] of [['sin-coste-fijo', 0.1], ['todo-al-cubo', 5]]) {
   const v = de(nombre).map((f) => f.tamanoFinal).sort((a, b) => a - b);
+  const serie = SERIES.find((s) => s.nombre === nombre);
   di(`${nombre}: tamaño el último día, de ${cif(v[0])} a ${cif(v.at(-1))}`);
+  for (const ar of ['p', 'g']) {
+    const s = sims.filter((d) => d.serie === nombre && d.arranque === ar);
+    const enDia = (dia) => s.map((d) => Math.exp(d.muestras.find((m) => m.dia === dia).ln));
+    const pasa = s.map((d) => d.muestras.find((m) => (limite < 1 ? Math.exp(m.ln) < limite : Math.exp(m.ln) > limite)).dia);
+    const m = conMutacion({ ...BASE, ...serie.cambios }, serie[ar], 213600);
+    di(`  ${ar === 'p' ? 'desde pequeños' : 'desde grandes'}: el último día ${cif(Math.exp(media(de(nombre, ar).map((f) => Math.log(f.tamanoFinal)))))} de media geométrica (la ecuación con mutación decía ${cif(Math.exp(m.at(-1)[1]))}); pasa de ${cif(limite)} entre los días ${Math.min(...pasa)} y ${Math.max(...pasa)}; al año (día 360), de ${cif(Math.min(...enDia(360)))} a ${cif(Math.max(...enDia(360)))}`);
+  }
 }
+
+// Lo que propone la descripción de la app: con sus parámetros se empieza en 0,3.
+di();
+di('Lo que se ve en la app, que empieza cerca de 0,3 (cada serie, sus semillas; tamaño medio y población)');
+const enDias = (muestras, dias) => dias.map((dia) => { const m = muestras.filter((x) => x.dia === dia); const s = m.map((x) => x.s); const n = m.map((x) => x.N); return `día ${dia}: ${cif(Math.min(...s), 2)}-${cif(Math.max(...s), 2)}, ${Math.min(...n)}-${Math.max(...n)}`; }).join(' | ');
+const deSerie = (nombre) => sims.filter((d) => d.serie === nombre && d.arranque === 'p').flatMap((d) => d.muestras.map((m) => ({ dia: m.dia, N: m.N, s: Math.exp(m.ln) })));
+di(`  tal cual (base, 12): ${enDias(deSerie('base'), [30, 60, 100, 120, 150])}`);
+di(`  gasto por seguir vivo 1,5 (gasto-1.5, 8): ${enDias(deSerie('gasto-1.5'), [120, 240, 360, 480, 600])}`);
+{
+  const archivo = `${destino}/app-captacion-3.csv`;
+  if (process.argv[4]) writeFileSync(archivo, `semilla;dia;poblacion;tamano\n${leer(`${process.argv[4]}/app-captacion-3`).flatMap((d) => d.muestras.map((m) => [d.semilla, m.dia, m.N, numeroCsv(Math.exp(m.ln))].join(';'))).join('\n')}\n`);
+  const v = readFileSync(archivo, 'utf8').trim().split('\n').slice(1).map((l) => l.split(';').map((x) => Number(x.replace(',', '.')))).map(([, dia, N, s]) => ({ dia, N, s }));
+  di(`  exponente de la captación 3 (simulaciones posteriores, 8, año y medio): ${enDias(v, [0, 10, 60, 120, 180, 240, 300, 360, 420, 480, 530])}`);
+}
+di();
 const orden = ['caza-0', 'caza-0.004', 'caza-0.016', 'caza-ciega-0.016'].map((n) => { const i = intervalo(sims.filter((d) => d.serie === n).map((d) => d.ocupacion)); return `${n} ${cif(i.m)} [${cif(i.a)}; ${cif(i.b)}]`; });
 di(`Ocupación con caza: ${orden.join('; ')}`);
 writeFileSync(`${destino}/posterior.txt`, `${texto.join('\n')}\n`);

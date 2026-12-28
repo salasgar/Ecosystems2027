@@ -2,7 +2,7 @@
 
 **Característica:** ninguna de las numeradas; trata del tamaño del cuerpo ([FILOSOFIA.md](../../FILOSOFIA.md)).
 Sale de la nota de 2011 «Crecimiendo cuadrático, cúbico, etc.»
-([IDEAS.md](../IDEAS.md#tamaño-superficie-y-volumen)) y del hallazgo 6.10, la carrera de tamaño del
+([IDEAS.md](../IDEAS.md#-tamaño-superficie-y-volumen)) y del hallazgo 6.10, la carrera de tamaño del
 [experimento 6](../06-ataque-fotosintesis-defensa/EXPERIMENTO.md).
 
 **Estado (2026-12-28): hecho y analizado. Resultados sin revisar por Juan Luis.** 320 simulaciones en 17 minutos, con los
@@ -14,10 +14,11 @@ independiente pidió corregir el criterio (c) y varias frases; se hizo **antes d
 **En resumen.** Con estas reglas la población se queda en un tamaño intermedio, el mismo empiece pequeña o grande: 0,99
 cuando la cuenta decía 1. Si todo crece igual, el óptimo desaparece. **No gana el que más energía deja sobrante, sino el
 que antes junta la de una cría**: en las dos series que distinguen entre las dos cuentas, el tamaño está a menos de un 2 % de
-la segunda y muy lejos de la primera. El conjunto se queda en **«vale en parte»**: la cuenta acierta en seis series de siete y falla en
+la segunda y muy lejos de la primera. Las dos cosas se deducen de las reglas: la simulación las comprueba, no las descubre. El conjunto se queda en **«vale en parte»**: la cuenta acierta en seis series de siete y falla en
 `unico-b2.5`, porque se dejó fuera el almacén, que ahí no permite criar a los grandes. Con caza en la que gana el mayor,
-el tamaño sube un 13 % con pocos ataques y un 34 % con cuatro veces más. Con dieciséis veces más, sube hasta donde ya no se puede vivir de la luz y
-quedan 10 organismos o menos en las 16 simulaciones.
+el tamaño sube un 13 % con pocos ataques y un 34 % con cuatro veces más. Con dieciséis veces más, la serie queda «no concluyente» por el
+criterio fijado antes, porque una simulación se extinguió; lo que se ve en ella es que el tamaño llega a donde la luz solo da para mantenerse y
+quedan 10 organismos o menos en las 16 simulaciones. Es lo único que la cuenta no esperaba.
 
 **La pregunta.** Lo que un cuerpo capta crece con su superficie (el cuadrado del tamaño) y lo que gasta, con
 su volumen (el cubo). Si el tamaño se hereda y muta, ¿se queda la población en un tamaño intermedio? ¿Es el
@@ -232,8 +233,11 @@ de cumplir, porque al testigo no lo frena nada: descarta la deriva, pero no es u
 La tanda está completa: 320 simulaciones, ninguna cortada. **Una se extinguió** (`caza-0.064`, desde pequeños, semilla 4). La
 ficha ya decía qué hacer: con menos de 8 vivas en un arranque, la serie queda «no concluyente». Ninguna otra serie pierde
 simulaciones. Los intervalos son del 95 % entre semillas. El informe entero, tal como salió, está en `resultados/informe.txt`. Una cuenta
-aparte, escrita en otro lenguaje a partir de los mismos datos, da los mismos tamaños en las 319 (difieren en menos de 0,00001) y los mismos
-intervalos en las tres series en que se repitieron.
+aparte, escrita en otro lenguaje a partir de los mismos datos (`comprobacion.py`), da los mismos tamaños en las 319 vivas (difieren en menos de 0,00001) y los mismos
+38 intervalos, uno por serie y arranque.
+
+Los dos arranques de una serie usan los mismos números de semilla, y empiezan con la misma población en los mismos sitios: «12 + 12» son 24
+simulaciones, no 24 semillas distintas.
 
 ### (a) ¿Hay un tamaño intermedio estable? **Sí**
 
@@ -243,10 +247,11 @@ testigo, que muta igual, se queda en cada semilla en un sitio distinto. Se cumpl
 
 ### (b) ¿Desaparece el óptimo si todo crece igual? **Sí**
 
-Con los tres exponentes a 3, desde pequeños llegan a 34 [27; 44] y desde grandes a 46 [35; 61], y a los 6 años siguen subiendo
-(12 semillas cada uno). Como (a) y (b) son «sí», el criterio permite decir que **en estas reglas el óptimo se debe a que lo que
+Con los tres exponentes a 3, el tamaño medio de los años 3 a 6 es 34 [27; 44] desde pequeños y 46 [35; 61] desde grandes, y sigue subiendo: el último
+día es 47 y 68, con mundos entre 25 y 158 (12 semillas cada uno). La ecuación con mutación decía 15,4. Todos han pasado de 5 antes del día 200, y como se
+avisó antes de simular, desde ahí casi no hay selección: lo que sube después se debe sobre todo a la mutación, que solo encuentra pared por abajo. Como (a) y (b) son «sí», el criterio permite decir que **en estas reglas el óptimo se debe a que lo que
 se gana crece menos que lo que se gasta, junto con un coste fijo por cría**. La otra mitad concuerda: sin
-coste fijo, el tamaño baja a 0,007 (8 semillas por arranque).
+coste fijo, el tamaño baja, y no se para en ningún sitio intermedio (0,007 de media en los años 3 a 6; 8 semillas por arranque).
 
 ### (c) ¿Acierta la cuenta? **La principal, sí. El conjunto, «vale en parte»**
 
@@ -269,9 +274,11 @@ coste fijo, el tamaño baja a 0,007 (8 semillas por arranque).
   un 2,5 % de lo medido en las seis.
 
 **Apoyo.** Aciertan `muerte-0.0005` (0,976 de lo predicho), `muerte-0.006` (0,984), `almacen-10` (0,974) y `todo-al-cuadrado` (1,026). La
-mortalidad cambia por 12 entre las dos primeras y la ocupación pasa del 99 % al 25 %, y el tamaño no se mueve ni un 1 %. Como se avisó, eso comprueba el motor: con
+mortalidad cambia por 12 entre las dos primeras y la ocupación pasa del 99 % al 25 %, y entre ellas el tamaño no cambia ni un 1 %; de la primera a la base hay un 1,4 %. Como se avisó, eso comprueba el motor: con
 estas reglas no podía salir otra cosa. `despensa` se desplaza a 1,068 [1,068; 1,069]: cuenta también la primera cría, como se
-esperaba, aunque se predecía 1,11. `sin-coste-fijo` baja hasta donde deja el ciclo (0,007 en los dos arranques).
+esperaba, aunque se predecía 1,11. `sin-coste-fijo` cumple su criterio (por debajo de 0,3): 0,007 en los dos arranques. Pero el
+criterio lo llamaba «baja hasta donde deja el ciclo», y ha bajado mucho más. El ciclo deja de distinguir tamaños hacia 0,1, y por ahí pasan todos antes del día
+210. Lo que baja después no lo explica la cuenta: lo más probable es que sea sobre todo mutación, sin nada que la frene.
 
 ### (d) Depredación, exploratoria
 
@@ -284,7 +291,8 @@ esperaba, aunque se predecía 1,11. `sin-coste-fijo` baja hasta donde deja el ci
 | `caza-0.064` | hasta 2 | — | **no concluyente** (una extinguida) |
 
 (16 simulaciones por serie.) `caza-0.016` queda 0,308 [0,307; 0,309] por encima de `caza-ciega-0.016`: por el criterio, la subida se
-atribuye a que gana el mayor y no a la caza en sí. La ecuación sin espacio había dicho 1,12, 1,33 y, para la ciega, 0,95.
+atribuye a que gana el mayor y no a la caza en sí. La ecuación sin espacio había dicho 1,12, 1,33 y, para la ciega, 0,95: que suba lo pone la
+regla, y cuánto, lo daba ya la ecuación.
 
 ### Lo que se predijo y no salió
 
@@ -293,6 +301,9 @@ atribuye a que gana el mayor y no a la caza en sí. La ecuación sin espacio hab
 - **`caza-0.064`.** La ecuación decía 1,49. El tamaño subió hasta 2 y la población se hundió.
 - **Los desvíos de (c)**, «de entre el 2 % y el 5 % hacia abajo». Solo es verdad en `gasto-1`, `unico-b3` y `unico-b4`. La base se aparta un 1 %,
   `gasto-1.5` un 5,4 %, y `gasto-0.125` un 1,7 % **hacia arriba**.
+- **`todo-al-cubo` y `sin-coste-fijo`, el valor.** Se acertó hacia dónde van, pero no cuánto. La ecuación con mutación daba 15,4 y 0,039 a los 6 años
+  (`resultados/prediccion.csv`). El último día son 47 y 68 en la primera, entre 3 y 4,4 veces más, y 0,0054 y 0,0050 en la segunda, entre 7 y 8 veces menos. Son las
+  dos series en que la selección se apaga, y no se ha mirado por qué se queda corta la ecuación.
 - **`despensa`.** La cuenta con primera cría decía 1,11 y el revisor 1,09; salió 1,07.
 
 ## Mirado después de ver los datos
@@ -312,12 +323,14 @@ paga el gasto. Ahí la cría cuesta 30 y caben 36, así que quien gasta más de 
 
 El veredicto no cambia: la cuenta que se comiteó no tenía la pared, y en esa serie falla.
 
-**Qué pasa en `caza-0.064`: ganar tamaño hunde a la población.** Desde pequeños, las 8 llegan a tener entre 421 y 530 organismos. Luego el tamaño sigue subiendo y
+**Qué pasa en `caza-0.064`: ganar tamaño hunde a la población.** Por el criterio, esta serie no concluye; esto es una descripción de lo que se ve. Desde pequeños, las 8 llegan a tener entre 421 y 530 organismos. Luego el tamaño sigue subiendo y
 la población baja: 471 de media mientras el tamaño medio está entre 0,9 y 1,3; 253 entre 1,3 y 1,6; 128 entre 1,6 y 1,9, y 9 por encima. El
-2 es el límite de vida: con ese tamaño la luz solo da para mantenerse. Al final quedan 10 o menos en las 16, y una se extinguió.
+2 es el límite de vida: con ese tamaño la luz solo da para mantenerse. Las otras 8 empezaban ya en 1,8, casi en el límite, y nunca pasan de 132 organismos después del primer mes.
+Al final quedan 10 o menos en las 16, y una se extinguió.
 
-- **Control nuevo:** los mismos ataques, pero ganando siempre quien ataca, para que el tamaño no sirva en la pelea (16 semillas). El tamaño se queda en 0,968
-  desde pequeños y 0,967 desde grandes, y viven 318 [317; 319] organismos los 6 años. **No los hunde que haya tantos ataques, sino que gane el mayor.**
+- **Control nuevo:** los mismos ataques, pero ganando siempre quien ataca, para que el tamaño no sirva en la pelea (8 + 8 simulaciones). El tamaño se queda en 0,968
+  desde pequeños y 0,967 desde grandes, y en los años 3 a 6 viven 318 [317; 319] organismos de media, nunca menos de 265. Desde
+  pequeños, antes bajan todas a entre 44 y 130, y se recuperan. **No los hunde que haya tantos ataques, sino que gane el mayor.**
 - Que no se extingan del todo es cosa de las reglas: la muerte al azar crece con los vecinos, así que quien se queda solo no muere.
 - Se parece a la carrera de tamaño del hallazgo 6.10. Allí el freno era que un cuerpo mayor costara más; aquí ya cuesta más, y con
   bastantes ataques ese freno no llega.
@@ -334,19 +347,23 @@ la población baja: 471 de media mientras el tamaño medio está entre 0,9 y 1,3
 
 Sin revisar por Juan Luis. Todo vale para un tablero de 64 × 32 con luz uniforme, sin movimiento, con cuerpos que no crecen y 6 años.
 
+**31.1, 31.2 y los aciertos de 31.3 se deducen de las reglas**, y la cuenta estaba hecha antes de simular. La simulación comprueba que la mutación, el espacio y el
+azar no lo estropean; no lo descubre. En 31.4, que el tamaño suba lo pone la regla «gana el mayor». Lo único que la cuenta no esperaba es 31.5.
+
 - **31.1.** Si se capta como el cuadrado del tamaño, se gasta como el cubo y cada cría tiene un coste fijo, la población se queda en un tamaño intermedio, el mismo
   desde pequeños que desde grandes: 0,99. Si todo crece como el cubo, no hay óptimo y el tamaño sube.
 - **31.2.** El tamaño que gana es el que antes junta la energía de una cría, no el que más energía deja sobrante. Las dos cuentas se separan en dos
   series (1 frente a 1,33; 1,43 frente a 5,33), y sale 0,99 y 1,45.
 - **31.3.** La cuenta a mano vale en parte: acierta a menos de un 6 % en seis series de siete. Falla en la que el almacén no deja criar a los cuerpos un poco
-  mayores que el óptimo (causa mirada después).
+  mayores que el óptimo (causa mirada después): ahí los que empiezan grandes no tienen ni una cría.
 - **31.4 (exploratorio).** Con caza en la que gana el mayor, el tamaño sube: 1,12 con pocos ataques y 1,33 con cuatro veces más. Si el tamaño no cuenta en la pelea, no sube.
-- **31.5 (exploratorio, y la causa mirada después).** Con dieciséis veces más ataques el tamaño sube hasta el límite de vida y quedan 10 organismos o menos en 16 simulaciones de 16.
-  Con los mismos ataques, si el tamaño no cuenta en la pelea, viven unos 320.
+- **31.5 (descripción posterior a los datos).** Por el criterio previo, la serie es «no concluyente», porque en un arranque quedan 7 vivas de 8. Con dieciséis veces más ataques, los 8 mundos que
+  empiezan en 0,3 crecen hasta el límite de vida, 2, y pasan de entre 421 y 530 organismos a 10 o menos. Los otros 8 empezaban ya en 1,8 y acaban igual. Con los mismos ataques, si el tamaño no cuenta en la
+  pelea, viven unos 320.
 
 ## Qué no se puede decir
 
-- **Que esto pase en los seres vivos.** Los exponentes 2 y 3 los hemos puesto nosotros. Que haya un óptimo sale casi solo de ellos; lo que no era evidente es cuál de las dos cuentas manda.
+- **Que esto pase en los seres vivos.** Los exponentes 2 y 3 los hemos puesto nosotros. Que haya un óptimo, y que sea el de quien antes junta la energía de una cría, se deduce de las reglas; la simulación lo comprueba, no lo descubre.
 - **Que la competencia no importe para el tamaño.** Aquí la muerte al azar no mira el tamaño y todos esperan hueco igual. Kozłowski y Weiner (1997) sacan el óptimo de la producción **y** de la mortalidad
   (solo he podido leer el resumen); aquí falta esa mitad.
 - **Cuánto pesa la selección con el tablero lleno.** Žliobaitė y Fortelius (2019) dicen que con todo ocupado el tamaño deja de importar. Dónde se para no
@@ -380,6 +397,7 @@ aquí se empieza desde los dos lados y con un testigo. En vida artificial no hem
 | Caza con reparto fijo: solo evoluciona el tamaño | ídem |
 | Correcciones del análisis pedidas por la revisión independiente, aceptadas todas, antes de los datos | ídem |
 | Las dos pruebas posteriores (`unico-b2.5` con almacén para 2 crías y el control de `caza-0.064`) | Claude, 2026-12-28, después de ver los datos |
+| Correcciones de las conclusiones pedidas por un revisor independiente (solo texto; ningún veredicto cambia) | Claude, 2026-12-28 |
 | Series `almacen-10` y `caza-0.064`, añadidas tras los pilotos y antes de la tanda | ídem |
 
 ## Cómo repetirlo
@@ -390,6 +408,7 @@ bash experimentos/31-tamano-superficie-volumen/lanza.sh 6                # la ta
 node herramientas/tamano-analisis.mjs /tmp/eco-cola/exp31-crudos experimentos/31-tamano-superficie-volumen/resultados
 node herramientas/tamano-posterior.mjs /tmp/eco-cola/exp31-crudos experimentos/31-tamano-superficie-volumen/resultados   # lo mirado después
 node herramientas/graficas-tamano.mjs                                    # las gráficas de la descripción
+python3 experimentos/31-tamano-superficie-volumen/comprobacion.py /tmp/eco-cola/exp31-crudos   # la cuenta aparte
 ```
 
 `tamano-posterior.mjs` lleva en un comentario las órdenes de las simulaciones posteriores. Los datos de cada simulación (`crudos.tar.gz`, 5,8 MB) no están en git;
