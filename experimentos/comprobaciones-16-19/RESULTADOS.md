@@ -220,7 +220,7 @@ salvo donde se dice. Las de «dos montones» con ese umbral son posteriores a lo
 | 87 (124): «es una sola semilla: no se sabe si otro mundo con los mismos parámetros haría lo mismo» | «Otros 12 mundos con los mismos parámetros no hicieron lo mismo: el que más, convivió el 4 % del tiempo» |
 | 128 (168): «Lo cumplió uno de los 15 mundos que llegaron al año 10, y ninguno de los diez de comprobación» | Añadir: «ni ninguno de otros 12 con sus mismos parámetros» |
 | 134 (174): «Queda por saber si las plantas protegidas y las expuestas son dos grupos o los extremos de uno solo» | Añadir: «En los mundos nuevos tampoco se ha podido decidir: la defensa forma dos montones en 1 de los 8 con cazadores suficientes» |
-| 143 (183): «Todos los mundos usan la misma tabla de claves para los genes. No se sabe qué pasaría con otra» | «Los 18 mundos usan la misma tabla de claves para los genes. Con otras tres, en 12 mundos con los parámetros de las 03:32, la convivencia no llegó al listón en ninguno; el que más, el 37 % del tiempo. Lo demás no se ha mirado con otras tablas» |
+| 143 (183): «Todos los mundos usan la misma tabla de claves para los genes. No se sabe qué pasaría con otra» | «Los 18 mundos usan la misma tabla de claves para los genes. Con otras tres, en 12 mundos con los parámetros de las 03:32, la convivencia no llegó al listón en ninguno; el que más, el 37 % del tiempo. Los linajes duraderos de cazadores salen en 4 de esos 12. Lo demás no se ha mirado con otras tablas» |
 | 144 (184): «Con ese criterio [el de cada latitud], ningún mundo llegaría al listón» | Añadir: «De los nuevos, tampoco ninguno de los 12 con los mismos parámetros (el que más, el 24 %); con otras tablas, 1 de 12 y por poco (51 %)» |
 | 150 (190): «Hay una repetición preparada, con mundos nuevos, para comprobar la convivencia y la salida por la caza» | «Se han repetido con mundos nuevos la convivencia, que no vuelve a salir en 12, y la salida por la caza, que sale en 10 de 25» (esto último, hallazgo 8.P1) |
 
@@ -235,5 +235,5 @@ salvo donde se dice. Las de «dos montones» con ese umbral son posteriores a lo
     node experimentos/comprobaciones-16-19/analisis.mjs     # los veredictos: resultados/informe.txt
     node experimentos/comprobaciones-16-19/posterior.mjs    # lo marcado «posterior»: resultados/posterior.txt
 
-Las simulaciones se repiten con `lanza.sh` (se salta lo hecho). En `resultados/` está todo lo que leen esos dos guiones. Los niveles de cada organismo (`*-crudo.br`, 139 MB) no van en git; solo sirven para volver a clasificar los mundos
+Las simulaciones se repiten con `lanza.sh` (se salta lo hecho). En `resultados/` está todo lo que leen esos dos guiones, salvo las series publicadas del experimento 19, que `posterior.mjs` lee de su carpeta. Los niveles de cada organismo (`*-crudo.br`, 139 MB) no van en git; solo sirven para volver a clasificar los mundos
 con otros criterios. El 16 se simuló desde una copia de su rama (`0e4a79d`) con `armas-series.patch`, que solo guarda más datos.
