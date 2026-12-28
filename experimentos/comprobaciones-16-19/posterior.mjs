@@ -95,10 +95,10 @@ fuera.sort((a, b) => a - b);
 di(`Plantas fuera de sitio entre los cazadores de los 24 mundos nuevos: mediana, ${pct((fuera[11] + fuera[12]) / 2)}; de ${pct(fuera[0])} a ${pct(fuera.at(-1))}; más de la mitad en ${fuera.filter((x) => x > 0.5).length} de 24.`);
 
 // --- C5: cuánto dura una vuelta
-di('', '## C5. γ = 1: ¿hay una vuelta de duración fija? ¿Qué retraso lleva el arma respecto al talón (últimos 30 de 40 años)');
-{
+for (const [gamma, nombre] of [['1', '1'], ['1.5', '1,5']]) {
+  di('', `## C5. γ = ${nombre}: ¿hay una vuelta de duración fija? ¿Qué retraso lleva el arma respecto al talón (últimos 30 de 40 años)`);
   const porSemilla = new Map();
-  for (const m of ['a', 'b']) for (const l of readFileSync(`${R}/armas/g1-${m}.csv`, 'utf8').trim().split('\n').slice(1)) {
+  for (const m of ['a', 'b']) for (const l of readFileSync(`${R}/armas/g${gamma}-${m}.csv`, 'utf8').trim().split('\n').slice(1)) {
     const x = l.split(';').map((q) => Number(q.replace(',', '.')));
     if (x[1] <= 3560 || x[1] % 10 || !(x[2] > 0)) continue;
     if (!porSemilla.has(x[0])) porSemilla.set(x[0], []);
@@ -119,10 +119,10 @@ di('', '## C5. γ = 1: ¿hay una vuelta de duración fija? ¿Qué retraso lleva 
 }
 
 // --- El 16 con las mismas simulaciones: ¿están presentes los dos grupos? ¿A los cazadores se los comen más que a los demás?
-di('', '## Experimento 16, γ = 1, semillas 7 a 18: especialistas, generalistas y niveles tróficos (de los informes g1-a.txt y g1-b.txt)');
-{
+for (const [gamma, nombre] of [['1', '1'], ['1.5', '1,5']]) {
+  di('', `## Experimento 16, γ = ${nombre}, semillas 7 a 18: especialistas, generalistas y niveles tróficos (de los informes g${gamma}-a.txt y g${gamma}-b.txt)`);
   const filas = (titulo, n) => ['a', 'b'].flatMap((m) => {
-    const l = readFileSync(`${R}/armas/g1-${m}.txt`, 'utf8').split('\n'), i = l.findIndex((x) => x.startsWith(titulo));
+    const l = readFileSync(`${R}/armas/g${gamma}-${m}.txt`, 'utf8').split('\n'), i = l.findIndex((x) => x.startsWith(titulo));
     return l.slice(i).filter((x) => /^\s+\d+\s/.test(x)).slice(0, 6).map((x) => x.match(/\d+(?:\.\d+)?/g).map(Number)).map((x) => x.slice(0, n));
   });
   // Tras «por muestra»: especialistas (testigo) intermedios (testigo) generalistas (testigo)
