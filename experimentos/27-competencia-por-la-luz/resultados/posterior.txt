@@ -1,0 +1,29 @@
+# Experimento 27. Mirado DESPUÉS de ver los datos. Medias, y entre corchetes el intervalo del 95 % entre semillas.
+
+## 1. Luz por ciclo que se gana o se pierde por unidad de captura de más, en el mundo final (media de los organismos)
+- sorteo (12 semillas, 6.25 [6.01; 6.49] por zona): propio 0.79 [0.742; 0.839] · vecinos -4.48 [-4.65; -4.3] | todos a 0,75: propio 0.401 [0.39; 0.412] · vecinos -2.75 [-2.82; -2.67]
+- sorteo-vuelve (12 semillas, 15.3 [15.3; 15.4] por zona): propio 0.365 [0.354; 0.376] · vecinos -0.365 [-0.376; -0.354] | todos a 0,75: propio 0.348 [0.346; 0.349] · vecinos -0.348 [-0.349; -0.346]
+- sorteo-r16 (12 semillas, 4.5 [4.35; 4.65] por zona): propio 0.444 [0.421; 0.468] · vecinos -5.68 [-5.94; -5.42] | todos a 0,75: propio 0.505 [0.499; 0.512] · vecinos -3.37 [-3.41; -3.33]
+- sorteo-vuelve-r16 (12 semillas, 15.3 [15.3; 15.4] por zona): propio 0.35 [0.337; 0.362] · vecinos -0.35 [-0.362; -0.337] | todos a 0,75: propio 0.348 [0.347; 0.349] · vecinos -0.348 [-0.348; -0.347]
+
+## 2. Cuanto más lejos nacen las crías, menos parentesco en la zona y más captura (sorteo, el exceso se pierde)
+- radio 1 (12 semillas): parentesco 0.701 [0.676; 0.726] · captura 0.689 [0.676; 0.701] · luz aprovechada 0.32 [0.312; 0.328]
+- radio 2 (6 semillas): parentesco 0.599 [0.562; 0.637] · captura 0.768 [0.732; 0.804] · luz aprovechada 0.274 [0.253; 0.294]
+- radio 4 (6 semillas): parentesco 0.372 [0.329; 0.415] · captura 0.842 [0.826; 0.858] · luz aprovechada 0.234 [0.226; 0.242]
+- radio 16 (12 semillas): parentesco 0.0122 [0.00964; 0.0148] · captura 0.875 [0.869; 0.881] · luz aprovechada 0.22 [0.216; 0.224]
+
+## 3. Selección de la captura por año, menos la de su testigo: dentro de la zona, entre zonas y la suma
+- sorteo: 6.39 [5.8; 6.98] · -5.68 [-6.33; -5.03] · 0.713 [0.445; 0.981]
+- sorteo-vuelve: 2.16 [1.9; 2.43] · -0.291 [-0.374; -0.209] · 1.87 [1.66; 2.08]
+- sorteo-r16: 5.4 [4.45; 6.36] · -2.17 [-2.79; -1.55] · 3.23 [2.35; 4.11]
+- sorteo-vuelve-r16: 1.89 [1.66; 2.12] · -0.125 [-0.173; -0.0767] · 1.76 [1.53; 2]
+- altura: 0.173 [0.134; 0.212] · -0.174 [-0.221; -0.126] · -0.000505 [-0.0209; 0.0199]
+- altura-r16: 0.47 [0.278; 0.663] · -0.299 [-0.509; -0.0899] · 0.171 [0.137; 0.205]
+- altura-vuelve: 0.106 [0.0942; 0.119] · 0.0375 [0.0315; 0.0434] · 0.144 [0.13; 0.158]
+
+## 4. Organismos vivos con altura y captura fija 0,125, media de cada año (cada semilla; 0, extinguida)
+- año 1: 211 · 214 · 215 · 210 · 214 · 220 · 215 · 221 · 210 · 225 · 214 · 216
+- año 2: 23.7 · 26.7 · 36 · 23.6 · 24.3 · 34 · 32.9 · 28.5 · 27.2 · 25.1 · 28.7 · 29.1
+- año 4: 4.4 · 10.4 · 8.5 · 1.2 · 5 · 9.7 · 13.2 · 9.7 · 5.5 · 4 · 7.6 · 6.6
+- año 8: 0 · 5 · 1.1 · 0 · 1.9 · 1.4 · 2.3 · 2.7 · 1 · 1.5 · 3.9 · 1
+- año 12: 0 · 3 · 1 · 0 · 1 · 0 · 1 · 0 · 1 · 0 · 3 · 0

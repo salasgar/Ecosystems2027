@@ -21,13 +21,13 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2 y la mortalidad normal, los parásitos especializados se extinguen, y queda sin contestar si ser raro protege; hallazgos 24.1-24.6, sin revisar por Juan Luis).
 
-**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada.
+**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando la sombra cae sobre parientes (hallazgo 27.2, sin revisar por Juan Luis). De comercio, nada.
 
-- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#competencia-por-la-luz) (las plantas que dejan luz a sus congéneres) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque; el dinero, las empresas y los seguros van más allá).
+- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#-competencia-por-la-luz) (las plantas que dejan luz a sus congéneres; hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md)) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque; el dinero, las empresas y los seguros van más allá).
 
-**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar.
+**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar. El [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) reparte la luz por zonas: se acapara mucho más de lo que conviene a todos, y la carrera por ser el más alto se come el 99 % de lo que sobra (hallazgos 27.1-27.6, sin revisar por Juan Luis).
 
-- Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#competencia-por-la-luz) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
+- Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#-competencia-por-la-luz) (hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md); quedan sus continuaciones) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
 
 **4. Pluricelularidad.** El [experimento 25](25-colonias/EXPERIMENTO.md) da el primer paso, vivir en colonia: si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero, y tanto más cuanto más defienden. Con que cada unido defienda el 10 % de las veces ya se cumple el criterio fijado, por poco (hallazgos 25.1-25.6, sin revisar por Juan Luis). No hay reparto del trabajo ni diferencias entre el borde y el interior.
 
@@ -1129,7 +1129,7 @@ más ricos.
 
 ### Medio físico
 
-#### Competencia por la luz
+#### ✅ Competencia por la luz
 
 **Característica:** 2 y 3.
 
@@ -1149,8 +1149,18 @@ La nota de 2013 añade:
 - hibernación en la época oscura;
 - plantas que crecen toda la vida hasta que mantenerse cuesta más de lo que da el sol.
 
-✅ Ecosystems2027 ya tiene la luz por estaciones y latitud. Faltan las nubes y el reparto de la
-luz de una zona entre varias plantas.
+✅ Ecosystems2027 ya tiene la luz por estaciones y latitud, y el reparto de la luz de una zona entre
+varias plantas, en el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) (hallazgos 27.1-27.6, sin
+revisar por Juan Luis). Faltan las nubes, la hibernación y las plantas que crecen.
+
+Ideas que han salido al hacerlo (Claude, 2026-12-28):
+
+- **Crecer:** que la altura se gane con la edad y cueste energía. Es la nota de 2013.
+- **Reconocer a los parientes:** capturar menos solo si el de detrás se parece a uno, en vez de siempre.
+- **La sombra que cae lejos:** que el exceso se reste de otra zona al azar. A uno mismo le daría igual y no caería
+  sobre su familia: separaría mejor el interés propio del parentesco.
+- **Suicidio evolutivo:** con la captura fija en 0,125, la carrera por la altura deja tres organismos o menos en 12 mundos
+  de 12. ¿Cuándo una carrera entre vecinos acaba con la población, y qué la salva?
 
 #### Barreras, zonas climáticas y reservas naturales
 

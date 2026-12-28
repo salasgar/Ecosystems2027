@@ -549,3 +549,19 @@ casillas, salvo donde se dice otra forma, 30 años y un solo tamaño de mutació
 - **25.6. Nacer unido, sin defensa pero con ataques, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas), y la causa principal son los bordes del tablero.**
   Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo, pero después de ver el 0,111 y una prueba corta con el mismo resultado. Cómo ayudan los bordes es una
   hipótesis: los intentos de poner una hija suelta más allá de un polo se pierden, y a las unidas les pasa menos. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.
+
+## Experimento 27: competencia por la luz
+
+Ficha: [27-competencia-por-la-luz/EXPERIMENTO.md](27-competencia-por-la-luz/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
+La luz llega a zonas de 4 × 4 casillas y cada uno toma, por orden, una parte de la que queda. Lo capturado por encima de 4 unidades se pierde: es sombra para los de detrás. Todo vale para 64 × 32 casillas, luz uniforme, de 2,5 a 16 años y los demás genes quietos.
+El orden lo decide un sorteo al nacer en 27.1 y 27.2, y la altura en los demás.
+
+- **27.1. La selección lleva a capturar mucha más luz de la que conviene a todos.** Captura 0,689, cuando la mejor para el conjunto, de las ocho probadas, es 0,15; se aprovecha el 32 % de la luz en vez del 90 %. No es el azar: un gen que no hace nada se queda en 0,51 (12 semillas).
+- **27.2. Se contienen cuando la sombra cae sobre parientes.** Con las crías al lado capturan 0,104 menos si lo capturado de más se pierde que si vuelve a la zona; con las crías lejos, 0,066 más (12 semillas en cada una de las cuatro series). Se contienen, pero siguen capturando
+  más de cuatro veces lo que convendría. El interés propio empuja al revés, así que no lo explica (mirado después). *Hipótesis:* donde se acapara vive menos gente, y si los de la zona son familia, eso lo paga el propio gen.
+- **27.3. La carrera por la altura se come el 99 % de lo que les sobra,** y la población cae a 109 organismos, frente a 1 260 si la altura es gratis. Se aprovecha el 11 % de la luz en vez del 43 % (12 semillas en cada caso). Ir delante por ser más alto está puesto en las reglas y la ventaja es total: que hubiera carrera
+  era casi seguro.
+- **27.4. La para que la altura no asegure ir delante, no que cueste más.** Sin suerte en el orden, con coste 0,1, 0,5 y 5 se gasta el 99,6, el 99,1 y el 92 %: si la altura cuesta más, miden menos. Con suerte en el orden deja de haber carrera cuando la suerte puede sacarle al primero entre 0,38 y 0,56 unidades de altura
+  (W entre 64 y 128). Si no hay nadie más en la zona, no la hay (12 semillas en cada caso).
+- **27.5. En plena carrera, el más alto cría menos que el último:** 10 crías al año frente a 26, en zonas de tres o más, pero muere mucho menos (8 muertes por organismo y año frente a 120; 12 semillas). Ir delante no le sirve para criar más, sino para seguir vivo.
+- **27.6 (exploratorio). Si todos capturan poco y siempre lo mismo (0,125), la carrera acaba con la población:** quedan tres organismos o menos en 12 mundos de 12, y 6 se extinguen. Por qué ahí es peor que cuando la captura evoluciona no está medido.

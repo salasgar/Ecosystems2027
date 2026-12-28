@@ -1,13 +1,19 @@
-// Experimento 27: análisis POSTERIOR A LOS DATOS. ¿Explica el interés propio que se capture menos cuando el exceso se pierde?
+// Experimento 27: análisis POSTERIORES A LOS DATOS. No cambian ningún veredicto de luz-analisis.mjs.
 //
-//   node herramientas/luz-posterior.mjs CARPETA_CRUDOS [archivo.csv]
+//   node herramientas/luz-posterior.mjs CARPETA_CRUDOS CARPETA_RESULTADOS
 //
-// En el mundo final de cada semilla (SERIE-SEMILLA.eco) se cambia un poco la captura de cada organismo, de uno en uno y sin tocar a los
+// Escribe posterior.txt e interes-propio.csv en la carpeta de resultados, de donde lee semillas.csv y anios.csv.
+//
+// 1. ¿Explica el interés propio que se capture menos cuando el exceso se pierde? En el mundo final de cada semilla (SERIE-SEMILLA.eco) se cambia un poco la captura de cada organismo, de uno en uno y sin tocar a los
 // demás ni el orden, y se repite el reparto de su zona. Se apunta, por unidad de captura y en unidades de luz por ciclo:
 //   propio   lo que cambia lo que aprovecha él;
 //   vecinos  lo que cambia lo que aprovechan entre todos los demás de su zona.
 // Se hace con las capturas que tiene cada uno, y otra vez poniendo a todos la misma (0,75), para comparar series a igual captura.
-// No simula nada. Solo vale para el orden por sorteo, con luz uniforme.
+// Solo vale para el orden por sorteo, con luz uniforme.
+// 2. Captura y parentesco según lo lejos que nacen las crías.
+// 3. Selección de la captura dentro de la zona y entre zonas en todas las series que se comparan.
+// 4. Población año a año con altura y captura fija.
+// No simula nada.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,7 +22,7 @@ import { cifras, numeroCsv } from './argumentos.mjs';
 
 const SERIES = ['sorteo', 'sorteo-vuelve', 'sorteo-r16', 'sorteo-vuelve-r16'];
 const PASO = 0.025; // a cada lado
-const T95 = { 11: 2.201 };
+const T95 = { 5: 2.571, 11: 2.201 };
 
 /** Lo que aprovecha cada uno, por orden, en una zona. */
 function reparto(capturas, luz, tope, vuelve) {
@@ -53,7 +59,15 @@ function medir(m, igual) {
   return { propio: propio / N, vecinos: vecinos / N, porZona: N / zonas.size };
 }
 
-const [crudos, salida] = process.argv.slice(2);
+const [crudos, resultados] = process.argv.slice(2);
+const leer = (n) => {
+  const [cab, ...f] = readFileSync(join(resultados, n), 'utf8').trim().split('\n').map((l) => l.split(';'));
+  return f.map((l) => Object.fromEntries(cab.map((c, k) => [c, c === 'serie' ? l[k] : l[k] === '' ? NaN : Number(l[k].replace(',', '.'))])));
+};
+const semillas = leer('semillas.csv');
+const anios = leer('anios.csv');
+const lineas = [];
+const di = (t) => lineas.push(t);
 const filas = [];
 for (const serie of SERIES) {
   for (const a of readdirSync(crudos).filter((x) => new RegExp(`^${serie}-\\d+\\.eco$`).test(x))) {
@@ -71,10 +85,30 @@ const ver = (v) => {
   const e = (T95[n - 1] ?? NaN) * Math.sqrt(v.reduce((x, z) => x + (z - m) ** 2, 0) / (n - 1) / n);
   return `${cifras(m)} [${cifras(m - e)}; ${cifras(m + e)}]`;
 };
-console.log('# POSTERIOR A LOS DATOS. Luz por ciclo que se gana o se pierde por unidad de captura de más (media de los organismos; IC 95 % entre semillas)');
+di('# Experimento 27. Mirado DESPUÉS de ver los datos. Medias, y entre corchetes el intervalo del 95 % entre semillas.');
+di('');
+di('## 1. Luz por ciclo que se gana o se pierde por unidad de captura de más, en el mundo final (media de los organismos)');
 for (const s of SERIES) {
   const v = filas.filter((f) => f.serie === s);
   const d = (c) => ver(v.map((f) => f[c]));
-  console.log(`${s} (${v.length} semillas, ${d('porZona')} por zona): propio ${d('propio')} · vecinos ${d('vecinos')} | todos a 0,75: propio ${d('propioIgual')} · vecinos ${d('vecinosIgual')}`);
+  di(`- ${s} (${v.length} semillas, ${d('porZona')} por zona): propio ${d('propio')} · vecinos ${d('vecinos')} | todos a 0,75: propio ${d('propioIgual')} · vecinos ${d('vecinosIgual')}`);
 }
-if (salida) { const c = Object.keys(filas[0]); writeFileSync(salida, `${[c.join(';'), ...filas.map((f) => c.map((k) => (typeof f[k] === 'number' ? numeroCsv(f[k]) : f[k])).join(';'))].join('\n')}\n`); }
+const col = (s, f) => semillas.filter((r) => r.serie === s).map(f);
+di('');
+di('## 2. Cuanto más lejos nacen las crías, menos parentesco en la zona y más captura (sorteo, el exceso se pierde)');
+for (const [s, radio] of [['sorteo', 1], ['sorteo-r2', 2], ['sorteo-r4', 4], ['sorteo-r16', 16]]) di(`- radio ${radio} (${col(s, (r) => r).length} semillas): parentesco ${ver(col(s, (r) => r.parentesco))} · captura ${ver(col(s, (r) => r.captura))} · luz aprovechada ${ver(col(s, (r) => r.aprovechada))}`);
+di('');
+di('## 3. Selección de la captura por año, menos la de su testigo: dentro de la zona, entre zonas y la suma');
+for (const s of [...SERIES, 'altura', 'altura-r16', 'altura-vuelve']) {
+  const d = (r) => r.dentroCaptura - r.dentroTestigoCaptura;
+  const e = (r) => r.entreCaptura - r.entreTestigoCaptura;
+  di(`- ${s}: ${ver(col(s, d))} · ${ver(col(s, e))} · ${ver(col(s, (r) => d(r) + e(r)))}`);
+}
+di('');
+di('## 4. Organismos vivos con altura y captura fija 0,125, media de cada año (cada semilla; 0, extinguida)');
+for (const y of [1, 2, 4, 8, 12]) di(`- año ${y}: ${Array.from({ length: 12 }, (_, k) => cifras(anios.find((r) => r.serie === 'altura-fija' && r.semilla === k + 1 && r.anio === y)?.poblacion ?? 0)).join(' · ')}`);
+const informe = `${lineas.join('\n')}\n`;
+process.stdout.write(informe);
+writeFileSync(join(resultados, 'posterior.txt'), informe);
+const campos = Object.keys(filas[0]);
+writeFileSync(join(resultados, 'interes-propio.csv'), `${[campos.join(';'), ...filas.map((f) => campos.map((k) => (typeof f[k] === 'number' ? numeroCsv(f[k]) : f[k])).join(';'))].join('\n')}\n`);
