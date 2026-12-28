@@ -34,6 +34,8 @@ los parámetros exactos, las órdenes para repetirlos y lo que se ha encontrado,
    rutas al azar, ¿se quedan con las que los hacen viables?
 19. **La longitud del cromosoma.** Variante del 8: una mutación inserta o borra letras y cada letra
    cuesta energía. ¿Qué longitud es la óptima en cada ecosistema?
+31. **Tamaño, superficie y volumen.** Lo que se capta crece con el cuadrado del tamaño y lo que se gasta, con el
+   cubo. Si el tamaño se hereda, ¿en cuál se queda la población? ¿Es el que sale de una cuenta a mano?
 32. **Rutas metabólicas con nutrientes y tóxicos.** Como el 17, pero el medio da sustancias distintas
    según el sitio y una de ellas es tóxica si se acumula. ¿Aparece un metabolismo propio de cada zona?
 
@@ -514,6 +516,24 @@ Apagados por defecto (`parasitos = no`); solo con el cromosoma circular. El porq
 - **`vecinasMinimas`** (en «mortalidad», y vale sin parásitos): cuántas vecinas se cuentan como mínimo para la muerte al azar. Con 8, todos mueren con la misma probabilidad.
 - **Energía.** Lo robado (`robado`) se resta de la energía de los organismos. Se queda en las reservas de los parásitos, se gasta en sus crías (`gastoCriasParasitos`) o se pierde cuando
   mueren (`energiaParasitosMuertos`).
+
+## Tamaño del cuerpo (experimento 31)
+
+Se enciende con `tamano = si`; apagado (por defecto) no gasta azar ni cambia nada. No actúa con la cadena trófica ni con las rutas
+metabólicas. El código está en `js/motor/tamano.js`.
+
+- Cada organismo lleva el gen `tamano`, *s*, y su testigo `testigoTamano`. Los dos se siembran con el logaritmo uniforme entre `tamanoInicialMin` y
+  `tamanoInicialMax`, y mutan al nacer multiplicándose por *e* elevado a una normal de desviación `sigmaTamano`. No cambian en vida.
+- La luz recibida se multiplica por *s*^`expCaptacion`. Se aplica al final: después de la fotosíntesis y del suelo y, con `zonasLuz`, a lo que ya le ha tocado en el
+  reparto de su zona (los contadores de la luz por zonas no lo incluyen).
+- El mantenimiento se multiplica por *s*^`expMantenimiento`.
+- La reserva de la cría es `reservaCriaTamano` · *s*^`expCria`. El umbral es lo que cuesta una cría, K(*s*) = `costeCriaFijo` + (1 + `costeCriaProporcional`) ·
+  reserva, y la capacidad, `almacenTamano` · K(*s*). Los tres sustituyen a los genes sueltos, que siguen existiendo pero no actúan. Si el
+  cromosoma los leía, sus lecturas se apagan (`almacenCromosoma`, `umbralCromosoma`, `reservaCromosoma`).
+- Con capacidades, el ataque y la defensa se multiplican por *s*^`expFuerza` al compararlos. La defensa que prestan los unidos (`defensaUnida`)
+  no se multiplica.
+- En cada ciclo se cobra primero la luz, hasta la capacidad, y después se paga el gasto. Por eso, si `almacenTamano` es pequeño, quien gasta por
+  ciclo más de (`almacenTamano` − 1) · K(*s*) no llega nunca al umbral y no cría.
 
 ## Contabilidad de energía
 

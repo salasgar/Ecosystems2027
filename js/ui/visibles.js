@@ -14,6 +14,7 @@
 
 import { DEFINICIONES } from '../motor/parametros.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
+import { conTamano } from '../motor/tamano.js';
 
 // --- Qué hay encendido. `p` son unos parámetros ya validados. Se exportan para que las
 // gráficas y las pestañas puedan decidir con las mismas reglas.
@@ -240,6 +241,7 @@ const MECANISMOS = {
   uniones: ['uniones', conUniones],       // experimento 25
   luz: ['zonasLuz', conLuzPorZonas],      // experimento 27
   suelo: ['suelo', conSuelo],             // experimento 30
+  cuerpo: ['tamano', conTamano],          // experimento 31
 };
 for (const d of DEFINICIONES) {
   const [interruptor, encendido] = MECANISMOS[d.grupo] ?? [];
@@ -294,6 +296,8 @@ const REGLAS_COLORES = {
   pide: conSuelo,
   testigoPide: conSuelo,
   sueloCasilla: conSuelo,
+  tamano: conTamano,
+  testigoTamano: conTamano,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
   tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,

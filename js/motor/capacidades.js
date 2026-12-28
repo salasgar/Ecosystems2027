@@ -107,6 +107,10 @@ export function intentarAtaque(mundo, i, k, f, c, E, C, t, est) {
     d = mundo.defensas[tipo][j];
     if (tipo > 0) cont[PELEAS_TIPO[tipo]]++;
   }
+  if (mundo.conCuerpo) { // tamaño (experimento 31): la fuerza de cada uno crece con su cuerpo
+    a *= mundo.fuerzaCuerpo[i];
+    d *= mundo.fuerzaCuerpo[j];
+  }
   if (p.combate === 'azar') {
     a *= entero32(est) / DOS32;
     d *= entero32(est) / DOS32;

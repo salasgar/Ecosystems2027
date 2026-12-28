@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Tamaño medio en el tiempo. Empiecen pequeños o grandes, en menos de medio año están en 0,99 y ahí se quedan">
+<title>Tamaño medio en el tiempo. Empiecen pequeños o grandes, en menos de medio año están en 0,99 y ahí se quedan</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .fina { stroke-width: 1.2; stroke-opacity: 0.7; }
+  .media { stroke: #1f2328; stroke-width: 2; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .hueco { fill: none; stroke: #5d646d; stroke-width: 1.5; }
+  .punto { fill-opacity: 0.75; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; } .media { stroke: #e6e3dc; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; } .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; } .hueco { stroke: #a0a6ae; }
+  }
+</style>
+<text x="4" y="14" text-anchor="start" class="suave">tamaño (media de 12 mundos; cada raya, el doble que la anterior)</text><line class="eje" x1="48" x2="656" y1="274" y2="274"/><text x="41" y="278" text-anchor="end" class="suave">0,25</text><line class="rejilla" x1="48" x2="656" y1="192.7" y2="192.7"/><text x="41" y="196.7" text-anchor="end" class="suave">0,5</text><line class="rejilla" x1="48" x2="656" y1="111.3" y2="111.3"/><text x="41" y="115.3" text-anchor="end" class="suave">1</text><line class="rejilla" x1="48" x2="656" y1="30" y2="30"/><text x="41" y="34" text-anchor="end" class="suave">2</text><text x="48" y="291" text-anchor="middle" class="suave">0</text><text x="200" y="291" text-anchor="middle" class="suave">100</text><text x="352" y="291" text-anchor="middle" class="suave">200</text><text x="504" y="291" text-anchor="middle" class="suave">300</text><text x="656" y="291" text-anchor="middle" class="suave">400</text><text x="352" y="312" text-anchor="middle" class="suave">días desde el principio</text><path class="linea g" d="M48,252.7L108.8,252.9L169.6,253.4L230.4,253.2L291.2,255.8L352,254.9L412.8,257.6L473.6,255.2L534.4,257.8L595.2,250.7L656,247.6"/><path class="linea a" d="M48,252.8L108.8,235.6L169.6,150.9L230.4,115.2L291.2,113L352,112.1L412.8,112.4L473.6,112.3L534.4,113.3L595.2,112.7L656,112.8"/><path class="linea g" d="M48,42.5L108.8,42.1L169.6,39.3L230.4,39.8L291.2,39.7L352,38.9L412.8,35.7L473.6,27.9L534.4,34.9L595.2,35.6L656,43.7"/><path class="linea b" d="M48,42.5L108.8,104.4L169.6,112L230.4,112.6L291.2,112.1L352,112.3L412.8,112.9L473.6,113.1L534.4,113.5L595.2,112.1L656,112.9"/><text x="93.6" y="67.7" text-anchor="start">empiezan grandes</text><text x="181.8" y="156.6" text-anchor="start">empiezan pequeños</text><text x="649.9" y="104.5" text-anchor="end">se quedan en 0,99</text><text x="649.9" y="239.7" text-anchor="end" class="suave">gen que no hace nada</text>
+</svg>

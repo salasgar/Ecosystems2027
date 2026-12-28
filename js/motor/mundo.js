@@ -12,6 +12,7 @@ import { prepararParasitos, ponerSinParasitos, fallosDeParasitos, parasitosDe } 
 import { nivelesDe } from './cromosoma.js';
 import { prepararLuz, ponerLuz, derivarLuz, fallosDeLuz } from './luz.js';
 import { prepararSuelo, sinSembrar, ponerSuelo, derivarSuelo, datosSuelo, fallosDeSuelo } from './suelo.js';
+import { conTamano, ponerCuerpo } from './tamano.js';
 
 /** Arrays con un dato por organismo. Los que se copian al compactar. */
 export const CAMPOS_REALES = [
@@ -49,6 +50,9 @@ export const CAMPOS_REALES = [
   'gastoTestigo',      // derivado: b·(testigo de la capacidad), si los testigos pagan
   'kv3Testigo',        // derivado: k·(testigo de la velocidad)^α, si los testigos pagan
   'pesoTestigo',       // derivado: a·(testigo de la capacidad), si los testigos pagan
+  // Tamaño del cuerpo (tamano = si; ver tamano.js). Sin él valen 0 y no se usan.
+  'tamano', 'testigoTamano', // gen y su testigo
+  'captacion', 'fuerzaCuerpo', // derivados: tamaño^expCaptacion y tamaño^expFuerza
 ];
 
 /**
@@ -245,6 +249,8 @@ export function crearMundo(parametros, semilla = 1) {
     campoNutriente2: null,
     absorcion1: null,
     absorcion2: null,
+    // Si hay gen de tamaño (experimento 31; ver tamano.js).
+    conCuerpo: conTamano(p),
     // Rutas metabólicas (experimento 17; ver rutas.js). Sin ellas, null.
     tablaRutas: null,
     rutasDe: null,
@@ -316,6 +322,7 @@ export function derivar(mundo, i) {
   mundo.gastoTestigo[i] = pagan ? p.costeCapacidad * tc : 0;
   mundo.kv3Testigo[i] = pagan && !planta ? p.costeMovimiento * (p.expVelocidad === 3 ? tv * tv * tv : Math.pow(tv, p.expVelocidad)) : 0;
   mundo.pesoTestigo[i] = pagan ? p.pesoCapacidad * tc : 0;
+  if (mundo.conCuerpo) ponerCuerpo(mundo, i); // capacidad, umbral, reserva y gasto salen del tamaño
   const conRumbo = mundo.especie[i] !== ERRANTE;
   mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
   mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
@@ -330,7 +337,11 @@ export function derivar(mundo, i) {
 
 /** Recalcula los derivados de todos (tras cambiar parámetros en caliente). */
 export function recalcularDerivados(mundo) {
-  for (let i = 0; i < mundo.N; i++) derivar(mundo, i);
+  for (let i = 0; i < mundo.N; i++) {
+    const antes = mundo.energia[i];
+    derivar(mundo, i);
+    mundo.cont.recorteCria += antes - mundo.energia[i]; // con tamaño, la capacidad nueva puede ser menor
+  }
 }
 
 /** Vuelve a sortear el próximo ciclo candidato a muerte por azar de todos. */
@@ -430,6 +441,9 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.testigoUmbral[i] = cinco ? (genes.testigoUmbral ?? 0) : 0;
   mundo.testigoReserva[i] = cinco ? (genes.testigoReserva ?? 0) : 0;
   mundo.testigoFidelidad[i] = cinco && mundo.especie[i] === HEREDERO ? (genes.testigoFidelidad ?? 0) : 0;
+  // Con tamaño, `derivar` (abajo) pone la capacidad que le toca y recorta la energía a ella.
+  mundo.tamano[i] = mundo.conCuerpo ? (genes.tamano ?? 1) : 0;
+  mundo.testigoTamano[i] = mundo.conCuerpo ? (genes.testigoTamano ?? mundo.tamano[i]) : 0;
   mundo.energia[i] = Math.min(energia, genes.cap);
   mundo.nacimiento[i] = mundo.t;
   mundo.yRef[i] = mundo.y[i];
@@ -565,6 +579,10 @@ export function genesAlAzar(mundo) {
     genes.altura = entre(p.alturaInicialMin, p.alturaInicialMax);
     genes.testigoAltura = entre(p.alturaInicialMin, p.alturaInicialMax);
   }
+  if (mundo.conCuerpo) {
+    genes.tamano = entreLog(p.tamanoInicialMin, p.tamanoInicialMax);
+    genes.testigoTamano = entreLog(p.tamanoInicialMin, p.tamanoInicialMax);
+  }
   return genes;
 }
 
@@ -644,6 +662,7 @@ function clonarVivos(mundo, cuantos, vivos) {
       testigoVel: mundo.testigoVel[o],
       testigoCap: mundo.testigoCap[o], testigoUmbral: mundo.testigoUmbral[o], testigoReserva: mundo.testigoReserva[o],
       testigoFidelidad: mundo.testigoFidelidad[o],
+      ...(mundo.conCuerpo ? { tamano: mundo.tamano[o], testigoTamano: mundo.testigoTamano[o] } : {}),
       especie: mundo.especie[o], rumbo: mundo.rumbo[o], fidelidad: mundo.fidelidad[o],
       cromosoma: mundo.cromosoma !== null ? letrasDeClon(mundo, o) : undefined,
       fundador: mundo.fundador[o],
@@ -976,7 +995,8 @@ export function cambiarParametros(mundo, cambios, definiciones) {
     tipos.add(d.cambio);
   }
   if (aplicados.length > 0) mundo.historial.cambios.push({ ciclo: mundo.t, cambios: anotados });
-  if (tipos.has('derivados')) recalcularDerivados(mundo);
+  // Con tamaño, la capacidad y el umbral dependen también del coste de la cría.
+  if (tipos.has('derivados') || mundo.conCuerpo) recalcularDerivados(mundo);
   if (tipos.has('mortalidad')) resortearCandidatos(mundo);
   if (tipos.has('luz')) mundo.diaLuz = -1;
   return { aplicados, requierenReinicio };
@@ -1002,7 +1022,7 @@ export const MODOS_DE_CAMPO = ['vel', 'cap', 'llenado', 'umbral', 'reserva', 'te
   'ataque', 'fotosintesis', 'defensa', 'umbralParentesco',
   'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1',
   'testigoCap', 'testigoUmbral', 'testigoReserva', 'fidelidad', 'testigoFidelidad',
-  'distCria', 'testigoDistCria'];
+  'distCria', 'testigoDistCria', 'tamano', 'testigoTamano'];
 
 /** Posición de cada modalidad de movimiento en el modo 'cadena' (la «con rumbo», con los herederos). */
 const MODALIDAD_EN_CADENA = [0, 1, 1, 2, 3];
@@ -1073,6 +1093,7 @@ export function organismoEn(mundo, celda, capa = 'animales') {
     nivel: mundo.nivel[i], fuerza: mundo.fuerza[i], distSemilla: mundo.distSemilla[i],
     distCria: mundo.distCria[i], testigoDistCria: mundo.testigoDistCria[i],
     tramo: mundo.tramo[i], giro: mundo.giro[i],
+    ...(mundo.conCuerpo ? { tamano: mundo.tamano[i], testigoTamano: mundo.testigoTamano[i] } : {}),
     edadDias: (mundo.t - mundo.nacimiento[i]) / mundo.p.ciclosPorDia,
     gastoFijo: mundo.gastoFijo[i],
     // Con genes leídos del cromosoma: el nivel (0 a 14) de todas las capacidades encendidas.

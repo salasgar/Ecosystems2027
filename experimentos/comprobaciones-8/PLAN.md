@@ -163,6 +163,8 @@ organismos en las muestras guardadas (1 de cada 10); es la definición que propu
 da también, sin veredicto, la medida antigua (la media de los porcentajes de cada muestra, que ya viene en el informe de cada simulación) sobre las mismas simulaciones. La resta entre las dos medidas dice cuánto rebaja la antigua; la antigua frente al 31 % y al 25 %, cuánto se debe a las semillas.
 Y junto a las cifras se dirá que son de las simulaciones que sobreviven: las que se extinguen ya asentadas pueden ser las de más depredación (suposición, por el caso del 8.30).
 
+**Motor de esta tanda** (añadido el 2026-12-28, antes de que empezara): el `js/` de `main` en `696786a`, con el tamaño del experimento 31 apagado; `capacidades/parametros.json` gana sus 10 líneas, con el valor por defecto. Cuatro simulaciones cortas (150 y 300 letras, 1 y 4 tipos, 3 o 6 años) dan lo mismo, número a número, antes y después de juntarlo.
+
 **Límites que ya se saben.** Pasar de uno a cuatro tipos trae dos cosas juntas: más ataques posibles y más defensas que mantener. Una sola tabla de código: con las otras, los tipos 2 a 4 no son igual de fáciles de encontrar que el 1.
 
 **Predicciones de Claude** (vistas las cifras publicadas y las de la auditoría; de estas semillas, solo los dos primeros años de cuatro condiciones, para probar el programa): 4A se confirma en las dos. 4B, «se queda corta» en las dos (ocho de cada diez con 150 letras, nueve de cada diez con 300), con un 40 a 50 % y

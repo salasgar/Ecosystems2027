@@ -22,6 +22,8 @@ import { detalleParasitos } from './parasitos.js';
 import { detalleUniones, ESCALAS_UNIONES } from './uniones.js';
 import { detalleLuz, ESCALAS_LUZ } from './luz.js';
 import { detalleSuelo, ESCALAS_SUELO } from './suelo.js';
+import { detalleCuerpo, ESCALAS_CUERPO } from './cuerpo.js';
+import { conTamano } from '../motor/tamano.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -361,7 +363,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleSuelo(datos)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleSuelo(datos)}${detalleCuerpo(datos)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -820,6 +822,14 @@ async function cargarExperimento(carpeta) {
       }
       abrirGrupo($('formulario'), 'suelo');
     }
+    // Con el tamaño como gen, lo que hay que ver de entrada es el tamaño.
+    if (conTamano(experimento.parametros)) {
+      if (!Object.hasOwn(ESCALAS_CUERPO, $('s-color').value)) {
+        $('s-color').value = 'tamano';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'cuerpo');
+    }
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
     ponerParametros(experimento.parametros);
@@ -841,6 +851,7 @@ async function cargarExperimento(carpeta) {
       || (Object.hasOwn(ESCALAS_UNIONES, modoColor) && !conUniones(experimento.parametros))
       || (Object.hasOwn(ESCALAS_LUZ, modoColor) && !conLuzPorZonas(experimento.parametros))
       || (Object.hasOwn(ESCALAS_SUELO, modoColor) && !conSuelo(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_CUERPO, modoColor) && !conTamano(experimento.parametros))
       || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))

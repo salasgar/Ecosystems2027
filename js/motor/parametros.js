@@ -13,6 +13,7 @@ export const GRUPOS = [
   { clave: 'energia', nombre: 'Energía' },
   { clave: 'movimiento', nombre: 'Desplazamiento' },
   { clave: 'reproduccion', nombre: 'Reproducción y mutación' },
+  { clave: 'cuerpo', nombre: 'Tamaño del cuerpo (experimento 31)' },
   { clave: 'mortalidad', nombre: 'Mortalidad' },
   { clave: 'luz', nombre: 'Competencia por la luz (experimento 27)' },
   { clave: 'capacidades', nombre: 'Ataque, fotosíntesis y defensa' },
@@ -97,6 +98,27 @@ export const DEFINICIONES = [
     ayuda: 'La cría nace a la distancia que diga el gen de su progenitor, en una dirección al azar; si esa casilla está ocupada o cae fuera por un polo, no nace. Sustituye al radio de nacimiento. El gen muta como los otros (σ logarítmica), no baja de 1 casilla, no cuesta energía y tiene un testigo. No actúa con la cadena trófica.' },
   { clave: 'distanciaCriaInicialMin', grupo: 'reproduccion', nombre: 'Distancia de nacimiento inicial, mínimo', defecto: 1, min: 1, max: 1000, cambio: 'reiniciar' },
   { clave: 'distanciaCriaInicialMax', grupo: 'reproduccion', nombre: 'Distancia de nacimiento inicial, máximo', defecto: 8, min: 1, max: 1000, cambio: 'reiniciar' },
+
+  // --- Tamaño del cuerpo (experimento 31; ver tamano.js). Con «No», nada de esto interviene.
+  { clave: 'tamano', grupo: 'cuerpo', nombre: 'Tamaño del cuerpo como gen', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: de él salen la captación, el gasto y lo que cuesta una cría']],
+    ayuda: 'Cada organismo hereda, con mutación, un tamaño s. La capacidad, el umbral y la reserva dejan de ser genes: los fija el tamaño. Lleva un testigo. No actúa con la cadena trófica ni con las rutas metabólicas.' },
+  { clave: 'expCaptacion', grupo: 'cuerpo', nombre: 'Exponente de la captación de luz', defecto: 2, min: 0, max: 6, cambio: 'derivados',
+    ayuda: 'La luz que se recibe se multiplica por s elevado a este número. 2: como la superficie.' },
+  { clave: 'expMantenimiento', grupo: 'cuerpo', nombre: 'Exponente del mantenimiento', defecto: 3, min: 0, max: 6, cambio: 'derivados',
+    ayuda: 'El gasto por seguir vivo se multiplica por s elevado a este número. 3: como el volumen.' },
+  { clave: 'expCria', grupo: 'cuerpo', nombre: 'Exponente del coste de la cría', defecto: 3, min: 0, max: 6, cambio: 'derivados',
+    ayuda: 'La reserva que recibe la cría, y con ella el coste proporcional, van como s elevado a este número. Con 0, todas las crías cuestan lo mismo.' },
+  { clave: 'expFuerza', grupo: 'cuerpo', nombre: 'Exponente de la fuerza', defecto: 3, min: 0, max: 6, cambio: 'derivados',
+    ayuda: 'Con ataque y defensa, las dos cifras se multiplican por s elevado a este número. Con 0, el tamaño no cuenta en una pelea.' },
+  { clave: 'reservaCriaTamano', grupo: 'cuerpo', nombre: 'Reserva de una cría de tamaño 1', defecto: 50, min: 0.001, max: 1e6, cambio: 'derivados',
+    ayuda: 'La madre paga además el coste fijo y el proporcional.' },
+  { clave: 'almacenTamano', grupo: 'cuerpo', nombre: 'Crías que caben en el almacén', defecto: 1.2, min: 1, max: 1e6, cambio: 'derivados',
+    ayuda: 'Capacidad = este número por lo que cuesta una cría. Con números grandes casi todos tienen la reserva llena y la energía deja de decidir quién cría. Con números cercanos a 1, los que gastan mucho por ciclo no llegan nunca a juntar lo de una cría: la capacidad se llena antes de pagar el gasto.' },
+  { clave: 'sigmaTamano', grupo: 'cuerpo', nombre: 'Mutación del tamaño (σ logarítmica)', defecto: 0.05, min: 0, max: 5, cambio: 'nada',
+    ayuda: 'El tamaño al nacer es el de la madre por e elevado a una normal de esta desviación. Lo mismo su testigo.' },
+  { clave: 'tamanoInicialMin', grupo: 'cuerpo', nombre: 'Tamaño inicial, mínimo', defecto: 0.5, min: 0.001, max: 1000, cambio: 'reiniciar' },
+  { clave: 'tamanoInicialMax', grupo: 'cuerpo', nombre: 'Tamaño inicial, máximo', defecto: 2, min: 0.001, max: 1000, cambio: 'reiniciar' },
 
   // --- Mortalidad
   { clave: 'mortalidad', grupo: 'mortalidad', nombre: 'Muerte al azar por vecino (μ)', defecto: 3.5e-6, min: 0, max: 0.1, cambio: 'mortalidad',
@@ -507,7 +529,7 @@ export function validar(entrada = {}) {
   for (const d of DEFINICIONES) {
     p[d.clave] = d.clave in entrada ? valorValido(d.clave, entrada[d.clave]) : d.defecto;
   }
-  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'velocidadAnimal', 'fuerza', 'tramo', 'giro',
+  for (const gen of ['velocidad', 'capacidad', 'umbral', 'reserva', 'fidelidad', 'distancia', 'tamano', 'velocidadAnimal', 'fuerza', 'tramo', 'giro',
     'capacidadAnimal', 'umbralAnimal', 'reservaAnimal', 'robo']) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
@@ -545,6 +567,12 @@ export function validar(entrada = {}) {
     const a = `${gen}InicialMin`;
     const b = `${gen}InicialMax`;
     if (p[a] > p[b]) [p[a], p[b]] = [p[b], p[a]];
+  }
+  // Tamaño (experimento 31): la capacidad, el umbral y la reserva salen de él; no pueden salir también del cromosoma.
+  if (p.tamano === 'si' && p.cadenaTrofica !== 'si' && p.rutas !== 'si') {
+    p.almacenCromosoma = 'no';
+    p.umbralCromosoma = 'no';
+    p.reservaCromosoma = 'no';
   }
   // Rutas metabólicas (experimento 17): el genoma cabe en 32 bits. Ceden los testigos.
   if (p.numeroRutas + p.rutasTestigo > 32) p.rutasTestigo = 32 - p.numeroRutas;
