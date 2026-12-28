@@ -19,37 +19,37 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
-- Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (ser raro protege).
+- Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2 y la mortalidad normal, los parásitos especializados se extinguen, y queda sin contestar si ser raro protege; hallazgos 24.1-24.6, sin revisar por Juan Luis).
 
-**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). De comercio, nada.
+**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando las crías nacen al lado y la sombra cae sobre parientes, aunque no está separado de dónde se compite por el sitio (hallazgo 27.2, sin revisar por Juan Luis). De comercio, nada.
 
-- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#competencia-por-la-luz) (las plantas que dejan luz a sus congéneres) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque; el dinero, las empresas y los seguros van más allá).
+- Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#-competencia-por-la-luz) (las plantas que dejan luz a sus congéneres; hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md)) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque; el dinero, las empresas y los seguros van más allá).
 
-**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar.
+**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar. El [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) reparte la luz por zonas: se acapara mucho más de lo que conviene a todos, y la carrera por ser el más alto se come el 99 % de lo que sobra (hallazgos 27.1-27.6, sin revisar por Juan Luis).
 
-- Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#competencia-por-la-luz) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
+- Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#-competencia-por-la-luz) (hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md); quedan sus continuaciones) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
 
-**4. Pluricelularidad.** Nada.
+**4. Pluricelularidad.** El [experimento 25](25-colonias/EXPERIMENTO.md) da el primer paso, vivir en colonia: si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero, y tanto más cuanto más defienden. Con que cada unido defienda el 10 % de las veces ya se cumple el criterio fijado, por poco (hallazgos 25.1-25.6, sin revisar por Juan Luis). No hay reparto del trabajo ni diferencias entre el borde y el interior.
 
-- Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
+- Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) (el primer paso, en el [25](25-colonias/EXPERIMENTO.md); quedan sus continuaciones) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas.
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas. El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md) la toca de paso: en un autómata sin azar, del caos salen solas naves de presas y depredadores en algunas reglas (hallazgos 20.3 y 20.5, sin revisar por Juan Luis).
 
-- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
+- Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
 **6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más.
 
-- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
+- Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#sucesión-ecológica-en-tierra-nueva) · [Carroñeros](#carroñeros) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
-**7. Reproducción sexual.** Nada: el motor no tiene sexos ni genes con alelos.
+**7. Reproducción sexual.** El [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md): con cromosomas que se mezclan, el gen del sexo desaparece si la pareja puede ser cualquier vecino, aunque sea gratis; si los dos tienen que querer, a los 4 años no se distingue del azar gratis o con un coste de 50, y se pierde con 200 (con 100, claro en el ambiente estable y justo en el límite en el que cambia). Mezclar sirve, pero tener pareja al azar estorba casi lo mismo: no se ha visto que el sexo acelere la adaptación, y en el ambiente estable y en el rápido baja los niveles (hallazgos 23.1-23.5, sin revisar por Juan Luis). Sigue sin haber dos sexos, elección de pareja ni alelos.
 
 - Ideas: [Reproducción sexual frente a asexual](#reproducción-sexual-frente-a-asexual) · [Atracción sexual](#atracción-sexual) · [Fusión de individuos](#fusión-de-individuos) · [Código genético multifunción](#-código-genético-multifunción) (recombinación y rechazo de pareja) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (la f, recombinar cromosomas).
 
-**8. Ritmo de la evolución.** El [experimento 19](19-longitud-del-cromosoma/EXPERIMENTO.md) deja que cambie la longitud del cromosoma: con un solo gen útil, se acorta más cuanto más cuesta la letra; con varios, se alarga aunque cueste. De la velocidad de la evolución, nada medido a propósito. Lo más cercano: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
+**8. Ritmo de la evolución.** El [experimento 19](19-longitud-del-cromosoma/EXPERIMENTO.md) deja que cambie la longitud del cromosoma: con un solo gen útil, se acorta más cuanto más cuesta la letra; con varios, se alarga aunque cueste. El [experimento 21](21-fosiles-de-transicion/EXPERIMENTO.md) hace aparecer un tóxico: si llega de golpe, la especie se hunde y cambia muy deprisa, pero eligiendo entre variantes que ya tenía; si sube poco a poco y no exige nada nuevo, cambia sin hundirse; si exige una capacidad nueva, se extinguen 2 de 24 mundos medianos y 15 de 24 pequeños. Las transiciones dejan pocos fósiles porque duran poco: las muertes al año son casi las mismas (hallazgos 21.1-21.5, sin revisar por Juan Luis). También se acercan: al subir la luz en el experimento 6, el reparto cambia a saltos y va por detrás de la luz (hallazgo 6.6); y los genes testigo, que separan la deriva de la selección. La frecuencia de las mutaciones es un parámetro, no un gen.
 
 - Ideas: [Mutabilidad que evoluciona: la explosión cámbrica](#mutabilidad-que-evoluciona-la-explosión-cámbrica) · [Escasez de fósiles de formas transicionales](#escasez-de-fósiles-de-formas-transicionales) · [¿Dónde se evoluciona más deprisa?](#dónde-se-evoluciona-más-deprisa) · [Herramientas de análisis](#herramientas-de-análisis) (el árbol genealógico automático).
 
-**9. Ciclo vital.** Nada: la muerte al azar no depende de la edad ni de los genes, y no hay fases.
+**9. Ciclo vital.** La muerte al azar no depende de la edad ni de los genes, y no hay fases. El [experimento 22](22-crias-baratas-o-caras/EXPERIMENTO.md) mide la reserva que se da a cada cría según la latitud; con noches normales no pasa el criterio fijado, y con noches cortas la causa no está clara (hallazgos 22.1-22.4, sin revisar por Juan Luis).
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
@@ -57,13 +57,13 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
-**11. Complejidad a partir de reglas simples.** Nada hecho a propósito. Lo más cercano es el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
+**11. Complejidad a partir de reglas simples.** El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md), un Juego de la Vida con depredadores, da caos en 11 de 12 reglas elegidas al azar, y naves de presas y depredadores que salgan solas se han visto en 2: la característica queda a medias (hallazgos 20.1-20.5, sin revisar por Juan Luis). También se acerca el [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md), que sale de la nota «Experimento sencillo»: tres cifras que suman 100 y una sola regla para comerse al vecino. Dio una «paz armada» (hallazgo 6.2), no una complejidad que crezca.
 
-- Ideas: [Variantes deterministas del Juego de la Vida](#variantes-deterministas-del-juego-de-la-vida) (autómatas sin azar con presa y depredador) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
+- Ideas: [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (hecho en el experimento 20; lo que queda está allí) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** Nada medido. En el [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) dos genes cercanos se pueden estorbar, y es donde se espera verlo.
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7). La [réplica de la «puerta trasera»](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) del artículo del 8, hecha: pasar por cazadora saca de un callejón en 10 de 25 mundos, sin que se haya demostrado que sea la salida habitual ni que haga falta (hallazgos 8.P1 a 8.P5, sin revisar por Juan Luis).
 
-- Ideas: [Callejones evolutivos sin salida](#callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
+- Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
 **Fuera de las numeradas.**
 
@@ -139,7 +139,7 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
 
-### Variantes deterministas del Juego de la Vida
+### ✅ Variantes deterministas del Juego de la Vida
 
 **Característica:** 11 y 5.
 
@@ -174,6 +174,14 @@ Notas de Claude:
   estado es comido por el siguiente, como en piedra, papel o tijera) y el de Greenberg-Hastings
   (reposo, excitado y refractario). Los dos dan ondas y espirales parecidas a las de presa y
   depredador.
+
+**Hecho en el [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md)** (2026-12-27, sin revisar por Juan Luis), con
+presa y depredador; los otros aspectos de los ecosistemas, no. Ideas que han salido de él, de Claude:
+
+- La misma regla con un poco de azar, para ver si la oscilación crece, como en los modelos en que la mantiene el azar.
+- Que la regla de cada organismo se herede y mute: qué reglas se quedan con el tablero.
+- Buscar qué pasa en los choques de naves: si alguna combinación deja una copia de más.
+- Una medida de estructura que sirva en un tablero lleno, donde no hay figuras sueltas.
 
 ### Parásitos con un hospedador modelo
 
@@ -215,13 +223,33 @@ Notas de Claude:
 - **Controles.** Parásitos con un umbral que deje infectar a todos (sin especialización) y el mismo
   mundo sin parásitos.
 
+**Hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md)** (sin revisar por Juan Luis). Con umbrales de hasta 0,2 y
+la mortalidad normal, los parásitos se extinguieron en las 36 semillas, así que no se ha podido contestar si ser raro protege ni si da
+biodiversidad. (Con 0,2 y la mortalidad partida por 4 siguen a los 30 años en 6 de 6, pero en muchas menos generaciones.) Mirado después, con umbrales
+estrechos hay más tipos de cromosoma los primeros años, y con 0,2 no. El robo sí se queda en un valor intermedio, y no sube con más mortalidad, aunque se había previsto que sí. Si se reparten en grupos, cada uno con su hospedador, no se ha analizado.
+
+Ideas de Claude que salen de ahí (2026-12-27):
+
+- **Umbrales estrechos (0,05 a 0,15), con el criterio puesto en los primeros años** y semillas nuevas: es la pista más clara de que estos parásitos diversifican.
+- **Barrer la mutación**, con corridas de 100 años. Con poca mutación, Xue y Goldenfeld (2017) predicen extinción; con mucha, convivencia.
+- **Que el umbral sea un gen del parásito.** ¿Se vuelven todos generalistas, como en Avida (Zaman y otros, 2014)?
+- **Que esconderse cueste.** Ahora se escapa cambiando letras que no sirven para nada. Se puede comparar solo las letras de los genes, o
+  encender varias capacidades útiles; con eso, además, podrían salir formas de vida distintas y no solo cromosomas distintos.
+- **Quitar los parásitos, o apagar la mutación, a mitad de la corrida**, para separar «producir» diversidad de «mantenerla».
+- **Empezar con hospedadores ya diversos**, para ver si se llega al mismo sitio desde los dos lados.
+- **Por qué el robo baja con el alcance del contagio, y con la mortalidad por encima de la normal.** Probar con el tablero medio vacío, o con menos infectados.
+- **Parásitos y sexo** (con el [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md)). Según Vostinar y otros (2021), en Avida los parásitos nunca han bastado para que gane el sexo.
+
 🔗 La nota de 2009 de
 [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies)
 tenía otra manera de especializarse: «llaves» del parásito que encajan en «puertas» del hospedador.
 El genoma modelo recuerda al «modelo ideal de belleza» de [Atracción sexual](#atracción-sexual): en
 los dos casos se compara a otro organismo con un modelo heredado, con una tolerancia.
 
-### Callejones evolutivos sin salida
+### 🔧 Callejones evolutivos sin salida
+
+Es el [experimento 18](18-callejones/EXPERIMENTO.md), hecho el 2026-12-26. Compara la regla de hoy con
+que las copias se sumen; copiar trozos y recombinar quedan para después.
 
 **Característica:** 12. La idea general está en
 [FILOSOFIA.md](../FILOSOFIA.md#12-callejones-evolutivos-sin-salida).
@@ -258,6 +286,15 @@ Notas de Claude, **en qué experimentos puede pasar:**
 3. Lo mismo con cada salida: solo cuenta la mejor copia (como hoy), las copias se suman, se copian
    trozos y hay recombinación. Las que de verdad sean salidas tienen que reducir las diferencias.
 
+**La puerta trasera, lo que sigue** *(ideas de Claude, del 2026-12-28, tras la [réplica](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md))*:
+
+- **¿Les costó algo a los linajes que cruzaron?** La réplica no lo sabe: midió a todos los que pierden la fotosíntesis, y casi todos los que cruzaron cazaban ya antes. Contar los vivos a los diez días separando a quienes ya comían lo que gastaban.
+- **Deshacer al nacer las mutaciones con las que se dejan menos vivos,** desde los mundos topados, como Covert y otros (2013). Ojo: las cazadoras crían más, pero mueren más; hay que mirar los vivos, no las crías. Si aun así se escapa por la caza, no hacía falta cruzar un valle.
+- **Varias copias de cada mundo entero, cambiando solo el azar** desde la bifurcación: da la probabilidad de escapar de cada mundo, y no solo cuántos escapan.
+- **¿Influye en el camino la distancia entre los dos genes?** En los 15 escapes de la réplica, a 2 letras se salió moviendo la defensa sin dejar de ser planta, y a 4 o más, moviendo la fotosíntesis y pasando por la caza. Como regla ya falla: en la 1038, y en la 1025 y la 1047 tapiadas, se
+  abrió a 4 o 5 letras sin dejar de ser planta, y un mundo del artículo salió por la caza a 2. Quedaría ver, con semillas nuevas y apuntándola al bifurcar en todos los mundos, si cambia la frecuencia de cada camino.
+- **Con las copias que se suman** (`copiasGen = suma`), el camino directo debería ser más fácil y la puerta trasera, menos necesaria.
+
 ### Variantes del cromosoma circular
 
 **Característica:** 1 y 12 (y, por partes, la 6, la 7 y la D de [FILOSOFIA.md](../FILOSOFIA.md)).
@@ -275,7 +312,7 @@ Notas de Claude:
 
 - **Equivalentes.** El código que lleva cada linaje sería una marca de su historia que no da
   ventaja ni desventaja: sirve para medir los
-  [callejones evolutivos](#callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
+  [callejones evolutivos](#-callejones-evolutivos-sin-salida). Ojo: con más códigos es más fácil que
   la fotosíntesis salga por azar, y hay que tenerlo en cuenta al comparar con lo ya hecho.
 - **Con características diferentes.** Para que convivan, cada una tiene que ser la mejor en algún
   sitio o en alguna época. Las plantas C4 rinden más con calor y mucha luz, y su fotosíntesis gasta
@@ -339,7 +376,10 @@ multifunción». Allí las letras del atacante se comparaban con un gen de defen
 con cualquier trozo de su genoma. Buscar una secuencia en el genoma de otro también le serviría a
 los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no matan.
 
-#### d) Que las copias de un gen se sumen
+#### 🔧 d) Que las copias de un gen se sumen
+
+Hecha: está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md). Con los genes a 10
+letras, salen del callejón los 10 linajes de 10; a 12 letras, a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
 
 > En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
 > sume (como pasa a veces en la vida real cuando se duplica un gen).
@@ -349,8 +389,9 @@ Notas de Claude:
 - **Abre la salida del callejón poco a poco.** En cuanto la segunda copia tiene el código (4 letras) ya
   suma 1 punto, y desde ahí cada letra acertada suma más. Con la regla de hoy, todo ese camino no da
   ninguna ventaja. Las 4 primeras letras siguen teniendo que salir por azar.
-- **No premia llenar el cromosoma de migajas.** Un gen entero da 14 puntos con 17 letras (0,82 por
-  letra); el código solo, 1 punto con 4 letras (0,25 por letra).
+- **Dos copias del mismo gen no pueden compartir letras.** Sin esa condición, repetir el código
+  seguido tendría trampa: 1024 cuatro veces (16 letras) sumaría 16,5, más que el gen entero (14 con
+  17 letras), porque cada copia aprovecharía las letras de las siguientes.
 - **Hace falta decidir un tope.** La fotosíntesis es la parte de la luz que se aprovecha y la
   reproducción es una probabilidad, así que no pueden pasar del 100 %: la suma se corta en 14. El
   ataque, la defensa y la movilidad sí podrían pasar. Entonces el sitio libre tendría siempre un
@@ -375,6 +416,8 @@ Notas de Claude:
 
 #### f) Reproducción sexual con recombinación
 
+*Hecha: [experimento 23](23-sexo-en-el-cromosoma/EXPERIMENTO.md), sin revisar por Juan Luis.*
+
 > Otra cosa que podemos añadir en el experimento 8 es la reproducción sexual con recombinación de los
 > cromosomas.
 
@@ -390,8 +433,22 @@ Notas de Claude:
   reglas (la A de [FILOSOFIA.md](../FILOSOFIA.md#a-la-aparición-de-las-especies)).
 - **Junto con los [parásitos](#parásitos-con-un-hospedador-modelo)** permitiría probar si el sexo
   compensa porque cambia los genomas más deprisa de lo que ellos se adaptan (característica 7).
-- **Es la que más trabajo pide:** el motor no tiene crías de dos progenitores. Por decidir: con quién
+- **Es la que más trabajo pedía** (ya está): el motor no tenía crías de dos progenitores. Por decidir: con quién
   se cruza cada uno, cuánto pone cada progenitor y si reproducirse con sexo o sin él es un gen.
+
+Ideas que salen del experimento 23 (Claude, sin revisar por Juan Luis):
+
+- **Que la pareja no sea cualquiera.** En el 23, la pareja se elige sin mirar cómo le va, y heredar de ella quita casi todo lo
+  que da mezclar (la pareja sale algo peor que quien cría, pero no se ha medido cuánto del freno viene de ahí). Probar que la pareja tenga que haber reunido también energía, o que se elija entre varias la que más tenga. Lleva
+  a la [atracción sexual](#atracción-sexual).
+- **¿Saca el sexo de los callejones?** Sin sexo, 3 semillas de 16 se quedaron con dos genes solapados y uno a medias; con sexo,
+  ninguna. Son pocas para saberlo: habría que partir de genes ya solapados, como en el experimento 18.
+- **Cambios de ambiente por zonas y a destiempo**, en vez de igual en todo el tablero: así habría en otra parte genes que
+  recuperar (Szöllősi y otros, 2006).
+- **Rechazar a la pareja muy distinta.** Dos poblaciones con los genes en otros sitios siguen intercambiando, a la mitad o menos: ¿se
+  selecciona no cruzarse con la otra, y se corta del todo? (Es la A de FILOSOFIA.)
+- **¿Se separan solas dos mitades de una misma población?** En el 23 se cruzan mal poblaciones que nacieron distintas. Falta
+  partir una en dos, esperar y ver si los genes acaban en otros sitios.
 
 **En qué orden** (propuesta de Claude): primero la d, que es un cambio pequeño y pone a prueba los
 callejones; después la e; luego la b, y la c, que es la b con una regla más. La f y los parásitos, al
@@ -712,15 +769,90 @@ El mecanismo, según la nota de 2011:
 con el caos en la química del mundo en vez de en el genoma. Pide las sustancias de
 [Sustancias, agua y relieve](#sustancias-agua-y-relieve), que el motor no tiene.
 
+**Sustancias que entran solas y sustancias que no** (Juan Luis, 2026-12-26). En el
+[experimento 32](32-nutrientes-y-toxicos/EXPERIMENTO.md) todas las sustancias del medio entran solas en
+el organismo. Más adelante, como opción, cada una tendría su manera de entrar:
+
+- unas entran de forma natural, y para bloquearlas hace falta un gen;
+- con otras pasa lo contrario: hace falta un gen para que entren.
+
+Sin programar. Es la «absorción» de la nota de 2011, con el punto de partida distinto en cada sustancia.
+
 #### Escasez de fósiles de formas transicionales
 
 **Característica:** 8.
 
-*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 41 Justificación de la escasez de fósiles de formas transicionales.txt` (2006).*
+*`Más cosas/ANTIGUO ECOSISTEMAS/ECOSISTEMAS 41 Justificación de la escasez de fósiles de formas transicionales.txt` (2006), ampliada por Juan Luis el 2026-12-26.*
 
-Una especie que evoluciona deprisa está mal adaptada, así que tendría poca población, poca
-extensión y poca duración. Las especies estables serían numerosas y longevas. Esto se podría
-comprobar en la simulación.
+**La nota de 2006.** Una forma transicional es un «individuo o población intermedia en la evolución
+desde una especie hasta otra muy diferente». Una especie que evoluciona deprisa está mal adaptada,
+así que tendría poca población, poca extensión y poca duración. Las especies estables serían
+numerosas y longevas, y en una población grande las diferencias genéticas «se diluyen en la gran
+masa».
+
+**La hipótesis, en 2026.** Cuando una nueva presión selectiva lleva a una especie hacia una forma
+sensiblemente diferente, esa misma presión puede reducir mucho su población. Eso tiene dos efectos:
+
+1. deja pocos fósiles;
+2. evoluciona más deprisa, porque los cambios genéticos adaptativos se trasladan rápidamente a toda
+   la población.
+
+**Cómo simularlo, según Juan Luis.** Primero hay que aprender a identificar qué especies han surgido
+por selección natural, que es controvertido, sobre todo en organismos asexuales. Después, cada
+individuo, al morir por cualquier causa, tiene cierta probabilidad de convertirse en fósil. Se
+registran todos los fósiles de una simulación y se comprueba si las formas transicionales son
+escasas.
+
+Notas de Claude:
+
+- **Los fósiles no piden cambiar el motor.** Ya avisa de cada muerte, sea cual sea la causa
+  (`mundo.alMorir`), con los datos del muerto todavía en su sitio. El sorteo del fósil lo haría la
+  herramienta con un azar propio, para que la simulación sea la misma con fósiles y sin ellos. Si se
+  cuentan todas las muertes por forma y por fecha, vale una sola simulación para cualquier
+  probabilidad de fosilizar.
+- **Cuidado con un círculo vicioso.** Si «especie» es un grupo numeroso separado de otros por huecos,
+  las formas transicionales son escasas por definición. Para evitarlo, la medida principal no usa
+  especies: se sigue la línea de antepasados de los que viven al final y se cuentan los **fósiles por
+  unidad de cambio genético** a lo largo de ese camino. La hipótesis dice que habrá muchos menos en
+  los tramos de cambio rápido.
+- **Separar las causas.** Los fósiles de un tramo son probabilidad × población × mortalidad ×
+  duración. Un cambio rápido ya deja pocos fósiles aunque la población no baje, así que hay que decir
+  qué parte de la escasez pone cada factor. Lo propio de esta hipótesis es que baje la población.
+- **El segundo efecto no es seguro.** En una población pequeña un cambio ventajoso tarda menos en
+  llegar a todos, pero también aparecen menos cambios ventajosos, porque nacen menos crías. Si lo que
+  falta son mutaciones, evoluciona más deprisa la grande. Se comprueba con la misma presión en
+  tableros de distinto tamaño.
+- **Qué especies han surgido por selección natural.** Propuesta, con tres condiciones que se fijan
+  antes de simular:
+  1. *Es otra forma:* sus capacidades se apartan de las de su antepasado más que un umbral, y dura.
+     Para agrupar sirve el método de «formas de vida» de la rama `experimento-8-biodiversidad`, que
+     no decide antes qué formas hay.
+  2. *No es deriva:* en ese linaje las capacidades útiles han cambiado más que la capacidad sin
+     efecto, que hace de testigo.
+  3. *Es adaptación:* puesta a competir con la forma antigua en el ambiente nuevo, gana. En la
+     naturaleza no se puede hacer esta prueba; aquí sí.
+- **De dónde sale la presión nueva.** El cromosoma del
+  [experimento 8](08-cromosoma-circular/EXPERIMENTO.md) da dos casos:
+  1. *Colonizar una zona con tóxico* (tercera parte, sin tocar el motor): unos pocos pioneros cambian
+     y la forma antigua sigue en su zona.
+  2. *Un tóxico que aparece en todo el tablero en un año dado:* es el caso de la hipótesis, con toda
+     la especie bajo presión. Pide una opción nueva, porque hoy los tóxicos están desde el principio
+     y por zonas.
+
+  De control, los mismos mundos sin tóxico.
+- **Segunda fase: el paleontólogo a ciegas.** Con solo los fósiles (fecha, lugar y forma), reconstruir
+  la historia y compararla con la genealogía verdadera, que aquí se conoce. Diría cuántas
+  transiciones reales parecerían saltos bruscos.
+
+🔗 El [experimento 9](../reparto-experimentos/disenos/09-ritmo.md), diseñado y sin ejecutar, pregunta
+ya si los linajes que cambian deprisa son pequeños y poco extendidos. No mide cuánto duran ni tiene
+fósiles, así que esta idea sería su continuación. La genealogía la guarda ya
+`herramientas/genealogia-cromosoma.mjs`, que toma muestras cada varios días: faltaría anotar en ella
+las muertes.
+
+🔗 Hecho en el [experimento 21](21-fosiles-de-transicion/EXPERIMENTO.md) (hallazgos 21.1-21.5, sin revisar por Juan Luis): la escasez viene de la poca duración, que es lo mismo que ir deprisa. Solo hay bastante menos población
+en los tramos rápidos si la presión llega de golpe (causa secundaria), y ni así mueren menos al año. Quedan por hacer: colonizar una zona con tóxico, la forma vieja compitiendo con la nueva, subidas intermedias y
+«el paleontólogo a ciegas» (dar unos pocos fósiles a un método que no sepa nada más y ver si ve un salto donde hubo un cambio gradual).
 
 #### ¿Dónde se evoluciona más deprisa?
 
@@ -933,6 +1065,19 @@ desarrolla:
   que quedan en sombra se reabsorben.
 - **Defensa química.** Colonias que expulsan las sustancias nocivas hacia el borde.
 
+**Primer paso, hecho en el [experimento 25](25-colonias/EXPERIMENTO.md)** (sin revisar por Juan Luis). Las hijas pueden nacer unidas a su madre, según un gen. Si los unidos se defienden unos a otros, el gen
+sube de 0 a 0,89 en las 12 semillas, y el 72 % de los organismos acaba en colonias de 5 o más. Cuanto menos defienden los unidos, menos sube: con el 10 % de las veces cumple el criterio fijado, por poco, y con el 3 %, no. Sin
+ataques tampoco evoluciona, como era de esperar, porque la ventaja solo existe si alguien ataca. La defensa está puesta en las reglas y es gratis.
+
+Ideas de Claude que salen de ahí (2026-12-28):
+
+- **Que se repartan el trabajo.** Que la defensa o la fotosíntesis de cada uno pueda depender, por un gen, de cuántos unidos tiene, y ver si el borde y el interior acaban distintos.
+- **Que defender cueste** energía o riesgo, y meter tramposos que no defienden. En Goldsby y otros (2014) suben al principio y acaban extinguidos. Ahora no puede haberlos, porque defender es gratis.
+- **Tener en cuenta los bordes del tablero cuando las crías nacen lejos.** Con las sueltas a 8 casillas o menos, el apego sube algo sin dar ventaja, y la causa principal son los bordes: +0,223 en 128 × 16, +0,111 en 64 × 32 y 0,000 en 32 × 64, con las mismas
+  casillas (6 semillas por forma). Falta saber cómo: si es porque se pierden los intentos de cría que caen fuera o porque los polos son un refugio.
+- **Afinar el umbral** entre el 3 % y el 10 %, con más semillas, otra mutación y un tablero mayor o con menos borde, donde el 10 % podría no llegar.
+- **Quitar los ataques cuando ya hay colonias.** En el alga de Herron y otros (2019), los grupos siguieron cuatro años sin depredador.
+
 #### Colonia de hormigas
 
 **Característica:** 4.
@@ -984,7 +1129,7 @@ más ricos.
 
 ### Medio físico
 
-#### Competencia por la luz
+#### ✅ Competencia por la luz
 
 **Característica:** 2 y 3.
 
@@ -1004,8 +1149,18 @@ La nota de 2013 añade:
 - hibernación en la época oscura;
 - plantas que crecen toda la vida hasta que mantenerse cuesta más de lo que da el sol.
 
-✅ Ecosystems2027 ya tiene la luz por estaciones y latitud. Faltan las nubes y el reparto de la
-luz de una zona entre varias plantas.
+✅ Ecosystems2027 ya tiene la luz por estaciones y latitud, y el reparto de la luz de una zona entre
+varias plantas, en el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) (hallazgos 27.1-27.6, sin
+revisar por Juan Luis). Faltan las nubes, la hibernación y las plantas que crecen.
+
+Ideas que han salido al hacerlo (Claude, 2026-12-28):
+
+- **Crecer:** que la altura se gane con la edad y cueste energía. Es la nota de 2013.
+- **Reconocer a los parientes:** capturar menos solo si el de detrás se parece a uno, en vez de siempre.
+- **La sombra que cae lejos:** que el exceso se reste de otra zona al azar. A uno mismo le daría igual y no caería
+  sobre su familia: separaría mejor el interés propio del parentesco.
+- **Suicidio evolutivo:** con la captura fija en 0,125, la carrera por la altura deja tres organismos o menos en 12 mundos
+  de 12. ¿Cuándo una carrera entre vecinos acaba con la población, y qué la salva?
 
 #### Barreras, zonas climáticas y reservas naturales
 

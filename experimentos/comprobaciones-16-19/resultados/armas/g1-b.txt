@@ -1,0 +1,129 @@
+# Experimento 16: especialistas y generalistas (armas y talones de Aquiles)
+# armas=3 exponenteArmas=1 exponenteFotosintesis=1 siembraArmas=uniforme testigosArmas=si
+# defensaDePago=no
+# ganancia=10 mantenimiento=1 frecuenciaAtaque=0.2 aprovechamientoPresa=0.5 sigmaCapacidades=2 sigmaVulnerabilidad=2 mortalidad=0.0000035
+# tablero 64x32, 100 ciclos por día, 356 días por año, modoLuz=uniforme, inclinacion=0
+# arranque: poblacionArranque=125 diasEstablesArranque=30
+# semillas 13,14,15,16,17,18, 40 años, muestra cada 10 días, medias sobre los últimos 10 años
+# cazador: W ≥ 50; planta: F > 50; armado: W ≥ 10 (no está en los criterios de la ficha)
+# especialista: alguna arma con ≥ 80 % del armamento; generalista: número efectivo de armas ≥ 2.4
+
+## Estado final
+semilla      arranque     repuestos     extinción             N
+     13        día 29           125            no          2009
+     14        día 29           125            no          2014
+     15        día 29           125            no          2016
+     16        día 29           125            no          2021
+     17        día 29           125            no          2013
+     18        día 31           130            no          2005
+
+## 1. ¿Viven de cazar?
+(presas/ingreso = parte del ingreso de energía que viene de las presas; comidos = muertes por depredación por organismo y año;
+ éxito = encuentros que acaban en presa)
+semilla         F media         W media         plantas       cazadores         armados  presas/ingreso         comidos           éxito
+     13            61.1            38.9          87.7 %          12.3 %          99.9 %            15 %             578          8.56 %
+     14            61.6            38.4          86.8 %          13.2 %          99.8 %          14.8 %             563          8.33 %
+     15            60.7            39.3          85.6 %          14.4 %          99.9 %          15.4 %             579          8.57 %
+     16            61.4            38.6          86.8 %          13.2 %          99.8 %          13.6 %             575          8.51 %
+     17            61.7            38.3          86.7 %          13.3 %          99.8 %          13.1 %             570          8.44 %
+     18            61.9            38.1            88 %            12 %          99.8 %          15.1 %             572          8.46 %
+  media     61.4 ± 0.19     38.6 ± 0.19   86.9 ± 0.34 %   13.1 ± 0.34 %   99.8 ± 0.02 %   14.5 ± 0.38 %       573 ± 2.4  8.48 ± 0.037 %
+
+Histograma de la fotosíntesis (parte de la población en cada tramo, media de las semillas):
+      F     0-10    10-20    20-30    30-40    40-50    50-60    60-70    70-80    80-90   90-100
+             0 %      0 %  0.054 %    1.5 %     12 %     32 %     35 %     17 %    3.1 %   0.17 %
+
+## 2. Especialistas y generalistas entre los cazadores (W ≥ 50)
+(entre paréntesis, lo mismo en el reparto testigo de esos cazadores; N.º ef. = número efectivo de armas, de 1 a 3)
+semilla            por muestra          especialistas            intermedios           generalistas                N.º ef.
+     13                    248         21.2 % (8.8 %)          59.9 % (63 %)        18.9 % (28.2 %)            1.95 (2.13)
+     14                    265        22.7 % (6.87 %)        60.5 % (58.5 %)        16.8 % (34.6 %)             1.91 (2.2)
+     15                    288        17.8 % (12.7 %)          63 % (58.3 %)        19.3 % (29.1 %)            1.98 (2.11)
+     16                    265        13.6 % (11.5 %)        65.3 % (65.6 %)        21.1 % (22.9 %)            2.03 (2.06)
+     17                    267        18.9 % (12.9 %)        61.7 % (59.7 %)        19.4 % (27.3 %)            1.97 (2.09)
+     18                    240        17.7 % (5.43 %)        63.2 % (57.9 %)        19.1 % (36.6 %)            1.97 (2.24)
+
+Histograma del número efectivo de armas de los cazadores (todas las semillas juntas):
+N.º ef.      1-1.25    1.25-1.5    1.5-1.75      1.75-2      2-2.25    2.25-2.5    2.5-2.75      2.75-3
+ verdad       5.7 %        13 %        15 %        18 %        20 %        14 %       8.8 %       5.5 %
+testigo       2.6 %       7.3 %        11 %        16 %        22 %        17 %        13 %        10 %
+
+Presas que se come cada clase de cazadores (parte de todas las presas comidas):
+semilla          especialistas            intermedios           generalistas    todos los cazadores
+     13                 2.04 %                    9 %                 4.01 %                 15.1 %
+     14                 2.32 %                 9.46 %                 3.86 %                 15.6 %
+     15                 1.92 %                 10.4 %                 4.67 %                   17 %
+     16                 1.45 %                 9.72 %                 4.69 %                 15.9 %
+     17                 1.97 %                 9.32 %                 4.51 %                 15.8 %
+     18                 1.68 %                 9.12 %                 3.99 %                 14.8 %
+
+## 2b. Especialistas y generalistas entre los armados (W ≥ 10) — medida añadida, no es la del criterio
+(entre paréntesis, lo mismo en el reparto testigo de esos armados; N.º ef. = número efectivo de armas, de 1 a 3)
+semilla            por muestra          especialistas            intermedios           generalistas                N.º ef.
+     13                   2000        20.6 % (10.8 %)        58.8 % (61.5 %)        20.6 % (27.7 %)            1.96 (2.11)
+     14                   2000        20.2 % (9.59 %)        58.8 % (56.8 %)        20.9 % (33.6 %)            1.97 (2.17)
+     15                   2000        19.4 % (11.5 %)        59.2 % (57.4 %)        21.3 % (31.1 %)            1.98 (2.13)
+     16                   2000        18.2 % (10.2 %)        59.8 % (63.3 %)          22 % (26.5 %)             1.99 (2.1)
+     17                   2000        18.8 % (11.1 %)        59.4 % (58.7 %)        21.8 % (30.2 %)            1.99 (2.13)
+     18                   2000        18.9 % (7.94 %)          59.4 % (58 %)          21.7 % (34 %)            1.99 (2.19)
+
+Histograma del número efectivo de armas de los armados (todas las semillas juntas):
+N.º ef.      1-1.25    1.25-1.5    1.5-1.75      1.75-2      2-2.25    2.25-2.5    2.5-2.75      2.75-3
+ verdad       6.3 %        13 %        15 %        17 %        19 %        13 %       9.6 %       6.9 %
+testigo       2.9 %       7.3 %        11 %        16 %        21 %        17 %        13 %        11 %
+
+Presas que se come cada clase de armados (parte de todas las presas comidas):
+semilla          especialistas            intermedios           generalistas      todos los armados
+     13                 13.7 %                 59.2 %                   27 %                  100 %
+     14                 13.6 %                 59.1 %                 27.3 %                 99.9 %
+     15                 13.1 %                   59 %                 27.9 %                  100 %
+     16                 12.1 %                 59.4 %                 28.5 %                 99.9 %
+     17                 12.9 %                 58.8 %                 28.3 %                 99.9 %
+     18                 12.7 %                 59.4 %                 27.9 %                 99.9 %
+
+## 3. Persecución entre armas y talones
+(cambios = veces que cambia de un año al siguiente, en los últimos 30 años, cuál es el arma más eficaz de media o el talón más extendido;
+ mosaico = parejas de vecinos con el mismo talón dominante: lo visto, lo que saldría con los mismos talones repartidos al azar
+ y lo mismo en el reparto testigo, que dice cuánto se parecen los vecinos solo por ser parientes)
+semilla             años     cambios arma    cambios talón    mosaico visto     mosaico azar  mosaico testigo  N.º ef. talones
+     13               30               17               24           85.8 %           33.3 %           81.3 %      1.59 (2.15)
+     14               30               20               20           85.7 %           33.4 %           79.3 %      1.61 (2.17)
+     15               30               23               18             86 %           33.6 %           82.4 %      1.57 (2.13)
+     16               30               21               22           86.9 %           33.4 %           79.7 %      1.53 (2.18)
+     17               30               19               23           86.1 %           33.4 %           83.7 %      1.54 (2.06)
+     18               30               19               20           85.4 %           33.4 %           78.3 %      1.57 (2.18)
+
+Eficacia media de cada arma y vulnerabilidad media a cada una (últimos años, por semilla):
+semilla        e1        e2        e3        v1        v2        v3
+     13     0.129      0.13      0.13      32.9      33.2      33.9
+     14     0.121     0.127     0.136      32.9        34      33.1
+     15     0.133     0.127     0.133      34.4      30.3      35.3
+     16     0.134     0.129     0.123      31.8        33      35.2
+     17     0.129     0.129     0.125        34      32.4      33.6
+     18     0.137     0.125     0.119      34.6      33.1      32.3
+
+## 4. Talón y arma propia
+(correlación entre la parte del armamento en cada arma y la vulnerabilidad a esa misma arma; negativa = nadie tiene el talón en su propia arma)
+semilla      cazadores        armados
+     13         -0.587         -0.478
+     14         -0.607         -0.486
+     15         -0.585         -0.478
+     16         -0.599         -0.466
+     17         -0.576         -0.458
+     18         -0.593         -0.471
+
+## 5. Niveles tróficos
+semilla   presas comidas   eran cazadores     eran armados
+     13         11591237           12.5 %           99.9 %
+     14         11304812           13.1 %           99.8 %
+     15         11608245           14.3 %           99.9 %
+     16         11527706           13.1 %           99.8 %
+     17         11430868           13.2 %           99.8 %
+     18         11471359           12.3 %           99.8 %
+
+## Criterios de la ficha
+- Hay quien vive de cazar (≥ 10 % del ingreso viene de las presas, en todas las semillas): SÍ (6 de 6)
+- Conviven especialistas y generalistas (cada grupo ≥ 10 % de los cazadores y por encima de su testigo, en 5 de 6): NO (0 de 6)
+- Hay persecución (el arma más eficaz cambia ≥ 2 veces en los últimos 30 años, en 5 de 6): SÍ (6 de 6)
+- Nadie tiene el talón en su propia arma (correlación negativa entre los cazadores, en todas): SÍ (6 de 6)
+- Niveles tróficos (≥ 5 % de las presas eran cazadores, en todas): SÍ (6 de 6)

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" role="img" aria-label="Tipos efectivos de cromosoma con los años, media de 12 semillas. Con umbral 0,2 hay más que con parásitos que infectan a cualquiera, pero no más que sin parásitos">
+<title>Tipos efectivos de cromosoma con los años, media de 12 semillas. Con umbral 0,2 hay más que con parásitos que infectan a cualquiera, pero no más que sin parásitos</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .media { stroke: #1f2328; stroke-width: 2; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .punto { fill-opacity: 0.75; }
+  .hueco { fill: none; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; } .media { stroke: #e6e3dc; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; } .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; }
+  }
+</style>
+<text x="4" y="14" text-anchor="start" class="suave">tipos efectivos de cromosoma</text><line class="eje" x1="40" x2="520" y1="284" y2="284"/><text x="33" y="288" text-anchor="end" class="suave">0</text><line class="rejilla" x1="40" x2="520" y1="233.2" y2="233.2"/><text x="33" y="237.2" text-anchor="end" class="suave">2</text><line class="rejilla" x1="40" x2="520" y1="182.4" y2="182.4"/><text x="33" y="186.4" text-anchor="end" class="suave">4</text><line class="rejilla" x1="40" x2="520" y1="131.6" y2="131.6"/><text x="33" y="135.6" text-anchor="end" class="suave">6</text><line class="rejilla" x1="40" x2="520" y1="80.8" y2="80.8"/><text x="33" y="84.8" text-anchor="end" class="suave">8</text><line class="rejilla" x1="40" x2="520" y1="30" y2="30"/><text x="33" y="34" text-anchor="end" class="suave">10</text><text x="40" y="301" text-anchor="middle" class="suave">5</text><text x="93.3" y="301" text-anchor="middle" class="suave">10</text><text x="200" y="301" text-anchor="middle" class="suave">20</text><text x="306.7" y="301" text-anchor="middle" class="suave">30</text><text x="413.3" y="301" text-anchor="middle" class="suave">40</text><text x="520" y="301" text-anchor="middle" class="suave">50</text><text x="280" y="322" text-anchor="middle" class="suave">año (los parásitos entran en el 5)</text><path class="linea g" d="M66.7,254.5L120,223.4L173.3,173.6L226.7,117.7L280,97.8L333.3,99.8L386.7,114.7L440,100.3L493.3,86.8"/><circle class="fg" cx="493.3" cy="86.8" r="4"/><text x="522" y="96.8" text-anchor="start">sin parásitos</text><path class="linea b" d="M66.7,257.8L120,258.3L173.3,242L226.7,188.5L280,168.5L333.3,166L386.7,161.5L440,168.7L493.3,167.1"/><circle class="fb" cx="493.3" cy="167.1" r="4"/><text x="522" y="171.1" text-anchor="start">infectan a cualquiera</text><path class="linea a" d="M66.7,257L120,231.4L173.3,172.1L226.7,171.7L280,185.2L333.3,137.1L386.7,90.7L440,88L493.3,73.2"/><circle class="fa" cx="493.3" cy="73.2" r="4"/><text x="522" y="69.2" text-anchor="start">umbral 0,2</text>
+</svg>

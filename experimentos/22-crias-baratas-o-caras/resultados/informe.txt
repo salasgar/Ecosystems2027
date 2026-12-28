@@ -1,0 +1,205 @@
+Experimento 22. Años medidos: los 30 últimos. Franjas de |latitud|, norte y sur juntos.
+base: semillas 1, 2, 3, 4, 5, 6 (120 años)
+sinest: semillas 1, 2, 3, 4, 5, 6 (120 años)
+diacorto: semillas 1, 2, 3, 4, 5, 6 (120 años)
+diacorto-sinest: semillas 1, 2, 3, 4, 5, 6 (120 años)
+
+== 1. Reserva al nacer y su testigo (mediana, en unidades; media de las semillas), equinoccio de otoño ==
+condición     franja      reserva  testigo   ocup.  semilla a semilla (reserva)
+base             0-22,5°       95,0     65,6   1,00  101 95 88 91 100 96
+base             22,5-45°      85,5     55,6   1,00  91 83 85 82 91 83
+base             45-67,5°      75,8     55,7   1,00  77 75 76 74 78 73
+base             67,5-90°      70,7     55,1   1,00  71 69 72 73 70 70
+sinest           0-22,5°       97,8     62,8   1,00  101 105 100 91 95 95
+sinest           22,5-45°      94,0     57,9   1,00  100 93 93 97 89 92
+sinest           45-67,5°      93,2     62,2   1,00  95 96 91 96 89 93
+sinest           67,5-90°      96,9     66,2   1,00  86 115 90 102 103 88
+diacorto         0-22,5°      127,4     60,5   1,00  97 140 131 133 129 141
+diacorto         22,5-45°      95,9     68,2   1,00  74 110 102 113 88 95
+diacorto         45-67,5°      56,6     75,1   1,00  50 60 53 68 55 55
+diacorto         67,5-90°      40,6     72,0   1,00  38 34 39 48 42 44
+diacorto-sinest  0-22,5°       39,2     76,9   1,00  60 36 36 46 33 32
+diacorto-sinest  22,5-45°      33,7     76,9   1,00  42 32 35 37 27 32
+diacorto-sinest  45-67,5°      33,1     78,7   1,00  39 28 40 30 28 36
+diacorto-sinest  67,5-90°      36,6     67,2   1,00  36 39 38 26 38 45
+
+Criterio 1: D = ln reserva (67,5-90°) − ln reserva (0-22,5°); Dt, lo mismo con el testigo. Decide D − Dt.
+base             D = -0,295 (-0,36 -0,32 -0,19 -0,23 -0,35 -0,32)   Dt = -0,174 (-0,54 -0,14 -0,03 0,09 -0,31 -0,11)
+                 D − Dt = -0,121 ± 0,070 (negativo en 5 de 6: 0,18 -0,18 -0,16 -0,32 -0,03 -0,21)
+sinest           D = -0,009 (-0,15 0,09 -0,11 0,11 0,08 -0,07)   Dt = 0,052 (-0,18 -0,03 0,30 0,00 0,29 -0,08)
+                 D − Dt = -0,061 ± 0,086 (negativo en 2 de 6: 0,02 0,12 -0,41 0,11 -0,21 0,00)
+diacorto         D = -1,145 (-0,93 -1,40 -1,22 -1,02 -1,13 -1,17)   Dt = 0,173 (0,44 -0,38 0,22 0,32 0,16 0,28)
+                 D − Dt = -1,318 ± 0,063 (negativo en 6 de 6: -1,37 -1,03 -1,43 -1,34 -1,29 -1,45)
+diacorto-sinest  D = -0,069 (-0,49 0,08 0,05 -0,56 0,15 0,35)   Dt = -0,135 (-0,28 -0,14 0,22 -0,09 -0,09 -0,43)
+                 D − Dt = 0,067 ± 0,179 (negativo en 3 de 6: -0,21 0,22 -0,16 -0,46 0,24 0,78)
+  base: D − Dt con el mismo signo en 5 de 6; |media| ≥ 0,10: sí; control sin estaciones < mitad: no → NO hay diferencia por latitud según el criterio
+  diacorto: D − Dt con el mismo signo en 6 de 6; |media| ≥ 0,10: sí; control sin estaciones < mitad: sí → HAY diferencia por latitud según el criterio
+
+Ln reserva − ln testigo en cada franja, equinoccio de otoño (negativo = reserva por debajo de su testigo)
+base             0-22,5°: 0,370 (neg. en 1 de 6)  22,5-45°: 0,431 (neg. en 2 de 6)  45-67,5°: 0,308 (neg. en 2 de 6)  67,5-90°: 0,250 (neg. en 2 de 6)
+sinest           0-22,5°: 0,443 (neg. en 0 de 6)  22,5-45°: 0,484 (neg. en 0 de 6)  45-67,5°: 0,405 (neg. en 0 de 6)  67,5-90°: 0,382 (neg. en 0 de 6)
+diacorto         0-22,5°: 0,745 (neg. en 0 de 6)  22,5-45°: 0,341 (neg. en 2 de 6)  45-67,5°: -0,282 (neg. en 4 de 6)  67,5-90°: -0,573 (neg. en 6 de 6)
+diacorto-sinest  0-22,5°: -0,673 (neg. en 6 de 6)  22,5-45°: -0,825 (neg. en 6 de 6)  45-67,5°: -0,866 (neg. en 6 de 6)  67,5-90°: -0,606 (neg. en 5 de 6)
+
+== 2. Vida y crías (nacidos en los años medidos, menos los cinco últimos), por franja de nacimiento ==
+
+base
+franja     reserva  crías/org.  llega a criar  hijos que crían | por quintil de reserva: reserva / crías / hijos que crían
+0-22,5°       96,0        1,00          0,492            0,493 | 49/0,98/0,461  72/1,02/0,510  94/1,02/0,510  124/1,01/0,507  198/0,98/0,479
+22,5-45°      82,0        1,25          0,429            0,531 | 43/1,19/0,322  63/1,31/0,525  80/1,31/0,569  103/1,25/0,602  166/1,17/0,636
+45-67,5°      78,4        0,93          0,367            0,325 | 45/0,93/0,218  61/0,98/0,297  76/0,95/0,321  95/0,93/0,356  148/0,88/0,432
+67,5-90°      68,3        0,90          0,337            0,311 | 38/0,89/0,252  54/0,91/0,292  67/0,91/0,311  85/0,89/0,334  129/0,88/0,366
+quintil (1 = reserva más baja) con más hijos que crían, semilla a semilla: 0-22,5°: 434242  22,5-45°: 555555  45-67,5°: 555555  67,5-90°: 555545
+  según la estación local de nacimiento (primavera, verano, otoño, invierno): reserva / hijos que crían
+  0-22,5°    96/0,491  96/0,496  96/0,501  96/0,486
+  22,5-45°   88/0,646  88/0,617  79/0,104  81/0,692
+  45-67,5°   84/0,744  78/0,096  74/0,000  90/1,087
+  67,5-90°   73/0,853  72/0,118  65/0,000  —
+
+sinest
+franja     reserva  crías/org.  llega a criar  hijos que crían | por quintil de reserva: reserva / crías / hijos que crían
+0-22,5°      100,9        1,00          0,491            0,491 | 49/0,99/0,468  73/1,01/0,507  97/1,01/0,499  134/1,00/0,495  223/0,99/0,487
+22,5-45°      97,8        1,00          0,491            0,491 | 49/0,98/0,461  72/1,02/0,515  94/1,02/0,509  126/1,00/0,497  215/0,97/0,472
+45-67,5°      96,0        1,00          0,491            0,489 | 47/0,97/0,457  69/1,02/0,507  92/1,02/0,507  126/1,01/0,497  214/0,98/0,478
+67,5-90°      98,8        1,00          0,490            0,489 | 48/0,98/0,456  71/1,01/0,502  96/1,02/0,508  132/1,00/0,496  219/0,99/0,483
+quintil (1 = reserva más baja) con más hijos que crían, semilla a semilla: 0-22,5°: 225224  22,5-45°: 232323  45-67,5°: 223422  67,5-90°: 323242
+  según la estación local de nacimiento (primavera, verano, otoño, invierno): reserva / hijos que crían
+  0-22,5°    101/0,484  101/0,493  101/0,494  101/0,494
+  22,5-45°   98/0,490  98/0,491  98/0,490  98/0,492
+  45-67,5°   96/0,491  96/0,482  96/0,497  96/0,486
+  67,5-90°   99/0,491  98/0,493  99/0,488  99/0,483
+
+diacorto
+franja     reserva  crías/org.  llega a criar  hijos que crían | por quintil de reserva: reserva / crías / hijos que crían
+0-22,5°      105,6        1,02          0,352            0,356 | 31/1,02/0,296  74/1,02/0,322  116/1,03/0,358  171/1,03/0,384  298/1,01/0,418
+22,5-45°      66,7        1,15          0,235            0,271 | 21/1,18/0,143  43/1,17/0,196  69/1,17/0,262  109/1,16/0,334  201/1,08/0,421
+45-67,5°      47,6        1,01          0,177            0,170 | 18/1,09/0,110  32/1,06/0,137  48/1,01/0,160  72/0,98/0,190  132/0,90/0,252
+67,5-90°      35,3        0,88          0,160            0,142 | 15/0,88/0,097  25/0,89/0,113  35/0,89/0,139  50/0,87/0,159  90/0,83/0,201
+quintil (1 = reserva más baja) con más hijos que crían, semilla a semilla: 0-22,5°: 555555  22,5-45°: 555555  45-67,5°: 555555  67,5-90°: 555555
+  según la estación local de nacimiento (primavera, verano, otoño, invierno): reserva / hijos que crían
+  0-22,5°    116/0,544  116/0,532  108/0,293  98/0,276
+  22,5-45°   94/0,592  91/0,450  62/0,047  65/0,318
+  45-67,5°   65/0,688  57/0,066  44/0,000  57/0,703
+  67,5-90°   43/0,793  42/0,069  34/0,000  32/2,073
+
+diacorto-sinest
+franja     reserva  crías/org.  llega a criar  hijos que crían | por quintil de reserva: reserva / crías / hijos que crían
+0-22,5°       35,5        1,00          0,235            0,235 | 11/0,98/0,215  22/0,99/0,206  37/1,01/0,229  58/1,00/0,262  117/1,00/0,261
+22,5-45°      31,6        1,00          0,229            0,229 | 10/0,99/0,227  19/1,02/0,206  31/1,00/0,221  51/1,00/0,240  106/0,99/0,254
+45-67,5°      29,7        1,00          0,214            0,214 | 10/1,00/0,194  19/1,02/0,185  29/1,00/0,207  45/1,01/0,238  90/0,98/0,244
+67,5-90°      31,3        1,00          0,210            0,210 | 10/1,01/0,187  20/0,99/0,183  31/1,03/0,189  49/0,98/0,222  99/1,00/0,270
+quintil (1 = reserva más baja) con más hijos que crían, semilla a semilla: 0-22,5°: 354154  22,5-45°: 515525  45-67,5°: 155523  67,5-90°: 155555
+  según la estación local de nacimiento (primavera, verano, otoño, invierno): reserva / hijos que crían
+  0-22,5°    36/0,237  35/0,235  35/0,232  35/0,235
+  22,5-45°   32/0,230  32/0,231  32/0,229  31/0,228
+  45-67,5°   30/0,216  30/0,211  30/0,213  30/0,214
+  67,5-90°   31/0,211  31/0,211  31/0,208  31/0,211
+
+== 3. ¿Una joroba o dos? Fracción de muestras con dos jorobas (todas las fechas) ==
+base             0-22,5°: 0,1 % (testigo 49,8 %, 1440 muestras)  22,5-45°: 0,7 % (testigo 57,7 %, 1440 muestras)  45-67,5°: 0,1 % (testigo 70,1 %, 788 muestras)  67,5-90°: 5,8 % (testigo 71,7 %, 720 muestras)
+sinest           0-22,5°: 2,0 % (testigo 71,9 %, 1440 muestras)  22,5-45°: 0,3 % (testigo 41,7 %, 1440 muestras)  45-67,5°: 1,5 % (testigo 65,0 %, 1440 muestras)  67,5-90°: 0,3 % (testigo 56,5 %, 1440 muestras)
+diacorto         0-22,5°: 16,7 % (testigo 66,3 %, 1440 muestras)  22,5-45°: 40,6 % (testigo 79,4 %, 1440 muestras)  45-67,5°: 54,6 % (testigo 84,1 %, 1161 muestras)  67,5-90°: 34,9 % (testigo 68,9 %, 720 muestras)
+diacorto-sinest  0-22,5°: 32,4 % (testigo 47,4 %, 1440 muestras)  22,5-45°: 40,1 % (testigo 63,1 %, 1440 muestras)  45-67,5°: 16,9 % (testigo 70,5 %, 1440 muestras)  67,5-90°: 38,5 % (testigo 73,1 %, 1440 muestras)
+
+== 4. Variedad por franja (media de las semillas) ==
+
+-- Equinoccio de otoño (todo lleno) --
+MEDIDA PRINCIPAL: desv. de ln de los testigos (reserva, capacidad, umbral)
+  base               1,113   1,077   1,054   0,931   ecuador/polo 1,21 (≥1,2 en 3 de 6)
+  sinest             1,206   1,181   1,198   1,106   ecuador/polo 1,09 (≥1,2 en 2 de 6)
+  diacorto           1,227   1,184   1,166   0,977   ecuador/polo 1,27 (≥1,2 en 4 de 6)
+  diacorto-sinest    1,109   1,145   1,179   1,172   ecuador/polo 0,95 (≥1,2 en 0 de 6)
+marcas distintas en 100, medio año después de repartirlas
+  base                92,7    91,5    57,7    18,8   ecuador/polo 5,01 (≥1,2 en 6 de 6)
+  sinest              92,5    92,4    92,6    92,6   ecuador/polo 1,00 (≥1,2 en 0 de 6)
+  diacorto            92,4    92,0    66,5    20,9   ecuador/polo 4,58 (≥1,2 en 6 de 6)
+  diacorto-sinest     91,3    91,5    91,7    91,6   ecuador/polo 1,00 (≥1,2 en 0 de 6)
+marcas distintas en 100, nueve años y medio después
+  base                49,9    32,6    17,2     8,4   ecuador/polo 5,97 (≥1,2 en 6 de 6)
+  sinest              49,7    49,3    49,7    46,4   ecuador/polo 1,07 (≥1,2 en 0 de 6)
+  diacorto            46,3    27,5    11,7     6,2   ecuador/polo 7,49 (≥1,2 en 6 de 6)
+  diacorto-sinest     49,4    48,9    48,8    45,8   ecuador/polo 1,08 (≥1,2 en 0 de 6)
+fundadores distintos en 100
+  base               12,31    8,75    6,48    5,07   ecuador/polo 2,45 (≥1,2 en 6 de 6)
+  sinest             15,31   14,80   13,27   10,50   ecuador/polo 1,47 (≥1,2 en 6 de 6)
+  diacorto           11,06    7,88    5,69    4,11   ecuador/polo 2,70 (≥1,2 en 6 de 6)
+  diacorto-sinest    16,06   16,07   14,60   11,31   ecuador/polo 1,43 (≥1,2 en 5 de 6)
+desv. de ln de la reserva
+  base               0,488   0,474   0,395   0,380   ecuador/polo 1,28 (≥1,2 en 6 de 6)
+  sinest             0,528   0,516   0,523   0,530   ecuador/polo 1,00 (≥1,2 en 0 de 6)
+  diacorto           0,792   0,733   0,667   0,526   ecuador/polo 1,52 (≥1,2 en 6 de 6)
+  diacorto-sinest    0,870   0,858   0,793   0,804   ecuador/polo 1,09 (≥1,2 en 1 de 6)
+desv. de ln de la capacidad
+  base               0,619   0,533   0,517   0,484   ecuador/polo 1,28 (≥1,2 en 4 de 6)
+  sinest             0,633   0,635   0,631   0,642   ecuador/polo 1,00 (≥1,2 en 1 de 6)
+  diacorto           0,665   0,531   0,546   0,479   ecuador/polo 1,39 (≥1,2 en 6 de 6)
+  diacorto-sinest    0,792   0,818   0,772   0,754   ecuador/polo 1,07 (≥1,2 en 1 de 6)
+desv. de ln del umbral
+  base               0,724   0,642   0,430   0,506   ecuador/polo 1,45 (≥1,2 en 6 de 6)
+  sinest             0,787   0,747   0,772   0,775   ecuador/polo 1,02 (≥1,2 en 0 de 6)
+  diacorto           0,872   0,794   0,586   0,472   ecuador/polo 1,88 (≥1,2 en 6 de 6)
+  diacorto-sinest    0,824   0,806   0,837   0,800   ecuador/polo 1,04 (≥1,2 en 1 de 6)
+desv. de la velocidad
+  base              0,0505  0,0336  0,0504  0,0697   ecuador/polo 0,72 (≥1,2 en 0 de 6)
+  sinest            0,0534  0,0549  0,0547  0,0551   ecuador/polo 0,97 (≥1,2 en 0 de 6)
+  diacorto          0,0450  0,0284  0,0442  0,0646   ecuador/polo 0,70 (≥1,2 en 0 de 6)
+  diacorto-sinest   0,0742  0,0757  0,0758  0,0726   ecuador/polo 1,03 (≥1,2 en 0 de 6)
+
+-- Solsticio de verano --
+MEDIDA PRINCIPAL: desv. de ln de los testigos (reserva, capacidad, umbral)
+  base               1,113   1,078   1,056   0,931   ecuador/polo 1,21 (≥1,2 en 3 de 6)
+  sinest             1,206   1,182   1,199   1,107   ecuador/polo 1,09 (≥1,2 en 2 de 6)
+  diacorto           1,228   1,184   1,165   0,971   ecuador/polo 1,28 (≥1,2 en 4 de 6)
+  diacorto-sinest    1,109   1,146   1,179   1,172   ecuador/polo 0,95 (≥1,2 en 0 de 6)
+marcas distintas en 100, medio año después de repartirlas
+  base                92,7    85,0    46,1    15,6   ecuador/polo 5,97 (≥1,2 en 6 de 6)
+  sinest              92,7    92,6    92,5    92,6   ecuador/polo 1,00 (≥1,2 en 0 de 6)
+  diacorto            91,3    79,3    42,6    14,3   ecuador/polo 6,51 (≥1,2 en 6 de 6)
+  diacorto-sinest     91,9    91,8    91,7    91,7   ecuador/polo 1,00 (≥1,2 en 0 de 6)
+marcas distintas en 100, nueve años y medio después
+  base                49,1    32,2    16,9     8,4   ecuador/polo 5,85 (≥1,2 en 6 de 6)
+  sinest              49,3    49,1    49,1    46,0   ecuador/polo 1,07 (≥1,2 en 0 de 6)
+  diacorto            45,8    26,9    11,5     6,0   ecuador/polo 7,89 (≥1,2 en 6 de 6)
+  diacorto-sinest     49,0    48,4    48,2    45,5   ecuador/polo 1,08 (≥1,2 en 0 de 6)
+fundadores distintos en 100
+  base               12,28    8,73    6,49    5,07   ecuador/polo 2,45 (≥1,2 en 6 de 6)
+  sinest             15,30   14,78   13,25   10,51   ecuador/polo 1,47 (≥1,2 en 6 de 6)
+  diacorto           11,02    7,83    5,67    4,11   ecuador/polo 2,69 (≥1,2 en 6 de 6)
+  diacorto-sinest    16,04   16,05   14,60   11,28   ecuador/polo 1,43 (≥1,2 en 5 de 6)
+desv. de ln de la reserva
+  base               0,486   0,472   0,394   0,376   ecuador/polo 1,29 (≥1,2 en 6 de 6)
+  sinest             0,529   0,517   0,523   0,530   ecuador/polo 1,00 (≥1,2 en 0 de 6)
+  diacorto           0,793   0,732   0,667   0,523   ecuador/polo 1,53 (≥1,2 en 6 de 6)
+  diacorto-sinest    0,870   0,858   0,794   0,806   ecuador/polo 1,09 (≥1,2 en 1 de 6)
+desv. de ln de la capacidad
+  base               0,618   0,531   0,516   0,484   ecuador/polo 1,28 (≥1,2 en 4 de 6)
+  sinest             0,633   0,634   0,629   0,642   ecuador/polo 0,99 (≥1,2 en 1 de 6)
+  diacorto           0,663   0,527   0,545   0,477   ecuador/polo 1,39 (≥1,2 en 6 de 6)
+  diacorto-sinest    0,793   0,818   0,770   0,754   ecuador/polo 1,07 (≥1,2 en 2 de 6)
+desv. de ln del umbral
+  base               0,724   0,641   0,429   0,503   ecuador/polo 1,46 (≥1,2 en 6 de 6)
+  sinest             0,786   0,746   0,773   0,776   ecuador/polo 1,01 (≥1,2 en 0 de 6)
+  diacorto           0,872   0,796   0,587   0,472   ecuador/polo 1,88 (≥1,2 en 6 de 6)
+  diacorto-sinest    0,824   0,806   0,838   0,803   ecuador/polo 1,04 (≥1,2 en 1 de 6)
+desv. de la velocidad
+  base              0,0502  0,0323  0,0501  0,0698   ecuador/polo 0,72 (≥1,2 en 0 de 6)
+  sinest            0,0534  0,0549  0,0547  0,0551   ecuador/polo 0,97 (≥1,2 en 0 de 6)
+  diacorto          0,0446  0,0271  0,0441  0,0650   ecuador/polo 0,69 (≥1,2 en 0 de 6)
+  diacorto-sinest   0,0743  0,0758  0,0759  0,0725   ecuador/polo 1,03 (≥1,2 en 0 de 6)
+
+== 5. Los otros genes (mediana: gen | testigo), equinoccio de otoño ==
+cap
+  base                   741|551       920|536       855|501       680|538
+  sinest                 662|514       662|507       656|461       667|345
+  diacorto              1330|606      1809|616      1605|588      1207|532
+  diacorto-sinest        510|463       495|394       478|482       485|468
+umbral
+  base                    96|150       206|158       191|161       121|163
+  sinest                  81|210        88|210        94|180        93|170
+  diacorto               100|203       161|189       135|187        94|177
+  diacorto-sinest         59|165        59|172        61|182        61|198
+vel
+  base               0,047|0,318   0,016|0,317   0,048|0,314   0,123|0,334
+  sinest             0,052|0,297   0,053|0,295   0,053|0,291   0,052|0,269
+  diacorto           0,030|0,347   0,011|0,353   0,034|0,356   0,099|0,339
+  diacorto-sinest    0,066|0,303   0,068|0,301   0,069|0,287   0,066|0,286
