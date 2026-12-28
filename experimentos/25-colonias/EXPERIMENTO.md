@@ -3,7 +3,12 @@
 **Característica:** 4, el camino hacia la pluricelularidad ([FILOSOFIA.md](../../FILOSOFIA.md#4-el-camino-hacia-la-pluricelularidad)).
 Toca de refilón la 2 (cooperación entre parientes).
 
-**Estado (2026-12-26):** motor, tests, herramientas y diseño hechos, y corregidos tras una revisión independiente. Falta la tanda.
+**Estado (2026-12-28):** tanda hecha (132 simulaciones) y analizada. **Resultados sin revisar por Juan Luis.**
+
+**En resumen.** Si los que están unidos se defienden unos a otros, quedarse pegado a la madre evoluciona: el apego sube de 0 a 0,89 en las 12 semillas. Sin esa defensa, o si nadie ataca, no.
+No hace falta una ventaja enorme: con que cada unido defienda el 10 % de las veces ya sube (6 semillas de 6); con el 3 %, no se distingue de un gen que no hace nada. La defensa está puesta en las reglas; lo que
+sale solo es que la unión se extienda y que la mayoría acabe viviendo en colonias. Las colonias casi acaban con los ataques. Una cosa salió al revés de lo previsto y no está
+explicada del todo: si las hijas sueltas nacen a 8 casillas o menos, el apego sube algo aunque unirse no dé nada. Puede ser un efecto de los bordes del tablero.
 
 Es solo el **primer paso**: vivir en colonia. Que los miembros de una colonia se repartan el trabajo queda fuera (ver «Lo que queda para después»).
 La idea viene de las notas de Juan Luis recogidas en [IDEAS.md](../IDEAS.md#superorganismos-y-pluricelulares).
@@ -211,6 +216,147 @@ defensa compartida está puesta en las reglas. Lo que se pone a prueba es si bas
   de lo que sería a la larga. De ahí la tercera condición del criterio 1, que no depende del testigo.
 - La ventaja del criterio 4 es la del que nace. La madre también gana una defensora, y eso no se mide aparte.
 
+## Resultados
+
+La tanda corrió entera el 2026-12-28: 132 simulaciones de 30 años en 105 minutos con 6 hilos. No se extinguió ninguna y las 132 valen. Este apartado aplica los criterios de arriba sin cambiarlos.
+La salida literal está en [resultados/informe.txt](resultados/informe.txt), y las cifras de cada semilla, en [semillas.csv](resultados/semillas.csv). Entre paréntesis, el
+intervalo del 95 %. Las medias son de los años 21 a 30.
+
+| Pregunta | Veredicto | Cifras | Semillas |
+|---|---|---|---|
+| 0. ¿Vale el testigo como vara de medir? | **Sí** | exceso del control neutro 0,006 (−0,009 a 0,021) | 12 |
+| 1. ¿Evoluciona el quedarse pegado? | **Sí** | apego 0,893 (0,891 a 0,896); exceso 0,515 (0,468 a 0,562); 0,590 más que en `lejos-ancla` (0,539 a 0,641) | 12 y 12 |
+| 1b. ¿Y con las crías siempre al lado? | **Sí** | apego 0,893 (0,890 a 0,895); exceso 0,483 (0,446 a 0,519); 0,479 más que en `cerca-ancla` (0,439 a 0,518) | 12 y 12 |
+| 2. ¿Hace falta quien ataque? | **Sí** | sin ataques, exceso −0,136 (−0,154 a −0,119) | 12 y 12 |
+| 2b. ¿Y con las crías siempre al lado? | **Sí** | sin ataques, exceso −0,043 (−0,064 a −0,022) | 6 y 12 |
+| 3. ¿Cuesta nacer unido, si no da defensa? | Radio 1: **no**. Radio 3: **sí**. Radio 8: **no; al revés** | excesos 0,004 (−0,015 a 0,023), −0,075 (−0,101 a −0,050) y 0,111 (0,088 a 0,135) | 12, 12 y 6 |
+| 4. ¿Le va mejor al que nace unido? | **Sí** con defensa. **No** sin ella ni sin ataques | descendientes de más a los 30 días: 0,626 (0,594 a 0,658) en `lejos-defensa`, 0,632 (0,607 a 0,657) en `cerca-defensa` | 12 |
+| 5. ¿Se llega a lo mismo desde los dos extremos? | **Sí** | apego 0,897 empezando en 1 y 0,893 empezando en 0; diferencia 0,004 (−0,0004 a 0,008) | 6 y 12 |
+| 6. ¿Hasta dónde aguanta? | **El umbral está entre q = 0,03 (no) y q = 0,1 (sí)** | abajo | 6 en cada q intermedia |
+
+### 1 y 2. Evoluciona, y hace falta quien ataque
+
+![El apego con los años](imagenes/apego.svg)
+
+El apego sube casi del todo en los cinco primeros años y se queda en 0,89. Un gen sin efecto que empieza en 0 tiende a 0,5 y no pasa de ahí: el testigo de `lejos-ancla` está en 0,503.
+Sin defensa, el apego se queda en 0,427; sin ataques, en 0,355.
+
+![Exceso de apego en los controles](imagenes/controles.svg)
+
+### 6. Hasta dónde aguanta
+
+![Exceso según cuántas veces defiende cada unido](imagenes/umbral.svg)
+
+| Cada unido defiende | Apego | Exceso | Más que sin defensa (`lejos-ancla`) | ¿Evoluciona? | Semillas |
+|---|---|---|---|---|---|
+| nunca | 0,427 (0,421 a 0,434) | −0,075 (−0,101 a −0,050) | — | — | 12 |
+| el 3 % de las veces | 0,525 (0,508 a 0,542) | 0,015 (−0,019 a 0,050) | 0,091 (0,052 a 0,129) | **No** | 6 |
+| el 10 % | 0,684 (0,677 a 0,691) | 0,172 (0,150 a 0,194) | 0,247 (0,217 a 0,278) | **Sí** | 6 |
+| el 30 % | 0,821 (0,818 a 0,824) | 0,317 (0,272 a 0,362) | 0,392 (0,345 a 0,440) | **Sí** | 6 |
+| siempre | 0,893 (0,891 a 0,896) | 0,515 (0,468 a 0,562) | 0,590 (0,539 a 0,641) | **Sí** | 12 |
+
+- Con el 10 % de las veces, tener un unido solo quita alrededor de un 9 % del riesgo de ser comido (cuenta hecha con la fórmula de arriba), y basta. El sí es claro frente a `lejos-ancla`, pero el exceso está cerca del
+  mínimo que se pedía (0,15).
+- **Que con el 3 % el criterio dé no, no significa que no haga nada:** el apego queda por encima del de `lejos-ancla`. Compensa el coste de nacer unido, y poco más.
+
+### 3. El coste
+
+- Con las hijas sueltas a 3 casillas o menos, el apego queda por debajo de su testigo en las 12 semillas de `lejos-ancla`. Es un coste pequeño.
+- **Con 8 casillas esperaba más coste, y salió lo contrario:** el apego sube a 0,602 (0,587 a 0,616) sin dar ninguna ventaja, en las 6 semillas. No llega al 0,15 que se pide para decir que evoluciona. Más abajo hay una
+  posible explicación, mirada después de ver los datos.
+
+### 4. Unidos y sueltos
+
+Nacidos el mismo día en el mismo mundo, de madres con el mismo apego (por décimas):
+
+| Serie | Viven a los 30 días: unidos y sueltos | Descendientes vivos a los 30 días: unidos y sueltos | Diferencia |
+|---|---|---|---|
+| `lejos-defensa` | 55 % y 7 % | 0,783 y 0,157 | 0,626 (0,594 a 0,658) |
+| `cerca-defensa` | 54 % y 8 % | 0,779 y 0,147 | 0,632 (0,607 a 0,657) |
+| `lejos-ancla` | menos del 0,1 % de unos y otros | 0,683 y 0,685 | −0,001 (−0,035 a 0,032) |
+| `lejos-sin-ataque` | menos del 0,1 % de unos y otros | 0,865 y 0,876 | −0,011 (−0,040 a 0,018) |
+| `cerca-neutro` | menos del 0,1 % de unos y otros | 0,673 y 0,673 | 0,000 (−0,014 a 0,014) |
+
+La medida no ve el coste de `lejos-ancla`, aunque el gen sí lo nota. Es demasiado pequeño para ella: el que calculé antes de la tanda era de un 1,5 % por generación.
+
+### Cómo son las colonias
+
+Sin criterio: son las medidas que la ficha pedía dar.
+
+| | `lejos-defensa` (12) | `lejos-def0.3` (6) | `lejos-def0.1` (6) | `lejos-ancla` (12) |
+|---|---|---|---|---|
+| Viven en colonias de 5 o más | 72 % | 22 % | 9 % | 3 % |
+| Tamaño de la colonia en la que vive un organismo cualquiera | 7,9 | 3,2 | 2,3 | 1,7 |
+| La mayor vista | 46 | 24 | 17 | 17 |
+| De las de 5 o más, siguen a los 90 días con algún miembro original | 70 % | menos del 0,1 % | ninguna | ninguna |
+| Comidos por organismo y año | 3,75 | 77 | 108 | 118 |
+
+**Las colonias casi acaban con los ataques**, y aun así el apego no baja: al que nace suelto se lo comen. Con el recambio baja también el número de generaciones: 168 en 25 años, frente a 3 030 en `lejos-ancla`.
+
+### 7. Exploratorio, sin veredicto
+
+Con defensa, el exceso sale parecido con diez veces menos ataques (0,542), con cuatro veces más (0,509), si los unidos pueden moverse (0,459) y si las sueltas nacen a 8 casillas o menos (0,515).
+Son 6 semillas en cada caso. Con más ataques las colonias son mayores (10,5 organismos en vez de 7,9), y con menos, menores (4,9).
+
+### Las predicciones
+
+- **Acertadas:** la 1 (0,893 en las dos familias); la 2 (−0,136 con radio 3; con radio 1, −0,043, pequeño pero por debajo de 0); la 5; la 7 (el umbral entre 0,03 y 0,1, el apego de 0,1 y 0,3 por debajo del de `lejos-defensa`, y los
+  ataques casi iguales con 0,1); y de la 6, los ataques, la parte que vive en colonias de 5 o más y el tamaño de las mayores.
+- **Fallada:** la 3 con radio 8, que salió al revés. Con radio 1 y 3 se cumplió.
+- **A medias:** la 4. Con defensa, 0,63 descendientes de más (predije unos 0,6). Sin defensa y con radio 3 no se ve que el unido deje menos.
+- **Sin comprobar:** que las colonias se partan cuando muere alguien del medio. No se midió.
+
+## Análisis posterior: pensado después de ver los datos
+
+**Nada de este apartado decide un criterio.** Sale de `herramientas/colonias-posterior.mjs` ([posterior.txt](resultados/posterior.txt)).
+
+**Semilla a semilla.** No hay medias que escondan dos comportamientos distintos: con defensa siempre, o con el 30 % de las veces, el exceso pasa de 0,15 en todas las semillas (12 de 12 en `lejos-defensa`, de 0,36 a 0,62). Con el 10 %
+de las veces es positivo en las 6 y pasa de 0,15 en 5. Con el 3 %, va de −0,03 a 0,06.
+
+**El tamaño de las colonias sube pronto y luego baja un poco.** En `lejos-defensa`, la colonia en la que vive un organismo cualquiera tiene 8,4 miembros en el segundo año y 7,9 en los diez últimos. En el mismo mundo, los años 2 y 3
+menos los diez últimos dan 0,47 (0,28 a 0,67; 12 semillas). Si los unidos defienden solo a veces (del 3 al 30 %), no se ve esa bajada.
+
+**¿Por qué sube el apego con radio 8 sin dar ventaja? Quizá por los bordes.** El tablero no tiene nada más allá de los polos. La casilla de una hija suelta se sortea en un cuadrado; si cae fuera, ese intento se pierde y
+la madre tiene que volver a probar. A una hija unida, que nace al lado, le pasa menos.
+
+| | Radio 1 | Radio 3 | Radio 8 |
+|---|---|---|---|
+| Sorteos de una hija suelta que caen fuera (de una unida, el 2,3 %) | 2,3 % | 5,5 % | 13,3 % |
+| Intentos dentro del tablero de una unida, por cada uno de una suelta | 1 | 1,03 | 1,13 |
+| Hijas nacidas unidas, entre las que tocarían por el apego de la madre (sin defensa) | 0,999 (0,996 a 1,001) | 1,023 (1,021 a 1,026) | 1,043 (1,037 a 1,050) |
+| Lo mismo, si solo contaran los bordes | 1 | 1,014 | 1,036 |
+
+- Con radio 8, los bordes explican la mayor parte del exceso de nacimientos unidos. Con radio 3, algo más de la mitad.
+- El último día, el exceso de apego es mayor cerca de los polos (filas 0 a 3) que en el centro (filas 8 a 15): 0,069 más en `r8-ancla` (0,038 a 0,101; 6 semillas) y 0,055 más en `lejos-ancla` (0,017 a 0,094; 12). Con radio 1 no
+  se ve diferencia. Pero en el centro de `r8-ancla` el apego también queda por encima del testigo (0,112; 0,039 a 0,185), donde ningún sorteo cae fuera. Puede ser que llegue de los polos, porque las hijas nacen lejos, o que haya otra causa.
+- **Es una hipótesis: no se ha puesto a prueba.** Se comprobaría con las mismas casillas en otra forma, sin cambiar nada más: con 16 filas la ventaja de la unida sería de 1,30, y con 64, de 1,06. Si son los bordes, el apego
+  tiene que subir más con 16 y menos con 64.
+- **Toca también a la pregunta 6.** En un tablero sin bordes, nacer unido costaría algo más, y el umbral podría estar algo más arriba. La comparación con `lejos-ancla` tiene los mismos bordes en las dos series, así que el sí de la 1 no depende de esto.
+
+## Hallazgos
+
+Sin revisar por Juan Luis. Todo vale para 64 × 32 casillas, 30 años y un solo tamaño de mutación del apego (0,05).
+
+- **25.1. Si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero:** el apego sube de 0 a 0,893 (0,891 a 0,896) en las 12 semillas, y se llega a lo mismo empezando en 1 (6 semillas). Sin esa defensa, y con las hijas sueltas a 3 casillas o menos, se queda
+  en 0,427 (12 semillas), por debajo de un gen que no hace nada (0,503). Si las hijas sueltas nacen siempre al lado, sale igual (0,893; 12 semillas).
+- **25.2. Basta una ventaja pequeña:** si cada unido defiende el 10 % de las veces, ya evoluciona; con el 3 %, no (6 semillas en cada caso). Ese 10 % quita alrededor de un 9 % del riesgo de ser comido.
+- **25.3. Hace falta quien ataque:** sin ataques, el apego queda por debajo de su testigo (−0,136 si las sueltas nacen a 3 casillas o menos, 12 semillas; −0,043 si nacen al lado, 6).
+- **25.4. Si los unidos se defienden y hay ataques, al que nace unido le va mucho mejor:** a los 30 días vive el 55 %, frente al 7 % de los que nacen sueltos, y deja 0,63 descendientes más (0,59 a 0,66; 12 semillas).
+- **25.5. Las colonias casi acaban con los ataques:** de 118 comidos por organismo y año a 3,75. El 72 % vive en colonias de 5 o más; la mayor vista tiene 46 (12 semillas).
+- **25.6. Nacer unido, sin defensa, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas).** Puede ser un
+  efecto de los bordes del tablero; no se ha comprobado.
+
+## Límites de los resultados
+
+- **La defensa compartida está puesta en las reglas, y defender es gratis.** No se ha visto aparecer la cooperación, sino extenderse la unión cuando unirse protege.
+- **Es vivir en colonia, no ser pluricelular.** No hay reparto del trabajo, ni diferencias entre el borde y el interior, ni colonias que se reproduzcan como tales.
+- **Un solo tablero, pequeño** (64 × 32), y con bordes que pueden pesar en el resultado cuando las hijas nacen lejos. No se ha repetido en uno mayor.
+- **Un solo tamaño de mutación** del apego (0,05). El umbral puede depender de él.
+- **Pocas semillas en el umbral:** 6 por cada q intermedia, y solo tres valores. Las respuestas salieron claras, pero el umbral queda en un intervalo ancho. Lo mismo `r8-ancla`.
+- **Una sola base:** el experimento 6 con combate al azar, donde a cada organismo se lo comen a los pocos días. Con menos ataques (`lejos-ataque-bajo`) sale lo mismo, pero con toda la defensa.
+- El testigo de `lejos-defensa` (0,379) no ha llegado a su 0,5, porque hay pocas generaciones. Por eso su exceso sale algo mayor de lo que sería a la larga; el apego, 0,893, no depende de eso.
+- Que estén unidos parientes no se ha medido: es así por construcción.
+
 ## Antecedentes
 
 Buscados el 2026-12-26. He leído las fichas y los resúmenes, no los artículos.
@@ -223,13 +369,35 @@ Buscados el 2026-12-26. He leído las fichas y los resúmenes, no los artículos
   ([doi](https://doi.org/10.1073/pnas.1115323109)). Levaduras seleccionadas por hundirse deprisa: en 60 pases, las diez poblaciones formaron grupos «copo de nieve», por divisiones sucesivas y no por
   juntarse células sueltas. **Predice** que la unión entre madre e hija basta para formar colonias si ser grande tiene premio, sea cual sea. Aquí el premio no crece con el tamaño de la colonia, solo con tener a alguien unido.
 
+Añadidos el 2026-12-28, con los resultados ya vistos. Los tres primeros los leyó otro agente (enteros, salvo algún apartado final), no yo.
+
+- **Herron y otros (2019)**, «De novo origins of multicellularity in response to predation», *Scientific Reports* 9, 2328 ([texto](https://europepmc.org/article/PMC/PMC6382799)). Un alga con un depredador unas 750 generaciones: aparecen formas pluricelulares en 2 de 5 poblaciones, y en
+  0 de 3 sin él. Coincide en que hace falta quien ataque. No coincide en lo que pesa el azar: aquí las semillas de una misma serie salen todas parecidas. Allí la capacidad de agruparse tenía que aparecer; aquí el gen ya está.
+- **Moreno y Ofria (2022)**, «Exploring evolved multicellular life histories in an open-ended digital evolution system», *Frontiers in Ecology and Evolution* 10, 750837 ([texto](https://www.frontiersin.org/articles/10.3389/fevo.2022.750837/pdf)). En su simulador, las células reparten más con sus parientes y crían menos dentro del grupo **también cuando
+  agruparse no da ninguna ventaja**. Aquí, sin defensa, el apego no sube con radio 1 ni 3; con radio 8 sube algo.
+- **Olson y otros (2015)**, «Exploring the evolution of a trade-off between vigilance and foraging in group-living organisms», *Royal Society Open Science* 2, 150135 ([doi](https://doi.org/10.1098/rsos.150135); leído en la prepublicación). La vigilancia compartida basta para agruparse si es gratis; con un coste pequeño, solo si son
+  parientes y crían una sola vez al final de la vida. Aquí son parientes, crían varias veces y también compensa.
+- El alga de Boraas y otros empezó con grumos grandes y acabó en colonias de ocho células (de segunda mano, por un resumen). Aquí el tamaño también baja después de subir, pero poco. Que las dos cifras se parezcan (ocho y 7,9) no quiere decir nada: aquel tamaño lo decide la boca del depredador.
+
 ## Cómo repetirlo
 
 ```
 node --test tests/uniones.test.js
-bash experimentos/25-colonias/lanza.sh 6     # entre 66 y 95 minutos con 6 hilos; deja los datos en /tmp/eco-cola/exp25-crudos
+bash experimentos/25-colonias/lanza.sh 6     # tardó 105 minutos con 6 hilos; deja los datos en /tmp/eco-cola/exp25-crudos
 node herramientas/colonias-analisis.mjs /tmp/eco-cola/exp25-crudos
 ```
+
+**Sin volver a simular**, desde las medidas guardadas en git (los 132 JSON de la tanda, sin lo que no usa ninguna cuenta):
+
+```
+mkdir -p /tmp/exp25-medidas && tar -xzf experimentos/25-colonias/resultados/medidas.tar.gz -C /tmp/exp25-medidas
+node herramientas/colonias-analisis.mjs /tmp/exp25-medidas experimentos/25-colonias/resultados     # informe.txt, semillas.csv y anios.csv
+node herramientas/colonias-posterior.mjs /tmp/exp25-medidas                                        # posterior.txt y tamanos.csv
+node herramientas/graficas-colonias.mjs                                                            # las gráficas, desde los CSV
+```
+
+Las medidas salen de los crudos con `herramientas/colonias-medidas.mjs`, y con ellas el informe sale idéntico al de la tanda. Los crudos enteros (`crudos.tar.gz`, junto a esta ficha) y los mundos finales (`.eco`, en `/tmp`) son
+temporales y no están en git. No hacen falta para rehacer ninguna cifra.
 
 Se puede cortar y volver a lanzar: no repite lo que ya está. Una semilla suelta:
 `node herramientas/colonias.mjs --parametros experimentos/25-colonias/parametros.json --serie prueba --semillas 1 --anios 10 --desde 5 --salida /tmp/prueba`.
@@ -246,6 +414,7 @@ Las tres primeras vienen del encargo de la sesión coordinadora de la jornada. T
 | Base: experimento 6 con combate al azar | Es la barata que mantiene los ataques | Segunda parte del 8 |
 | Cuenta la mejor defensa de los unidos, no la suma | Tiene tope y no añade parámetros | Suma con tope, o media |
 | Tres ventajas más débiles (`probDefensaUnida` 0,03, 0,1 y 0,3) | Las propuso el revisor y las pidió la coordinación; el cálculo y dos pilotos dicen que rodean el umbral | Otros valores |
+| Medidas de la tanda en git (3,7 MB) | Para rehacer cada cifra sin simular | Solo los CSV |
 | Decide la familia `lejos` (radio 3) | Con radio 1 estar unido es gratis | Decidir con radio 1 |
 | Decide el gen de la madre | El sorteo se hace antes de que nazca la hija, porque de él depende dónde nace | El de la hija |
 | Quien está unido no se mueve; sin ancla, quien se mueve se suelta | Lo más simple | Que la colonia se mueva entera |
@@ -253,6 +422,10 @@ Las tres primeras vienen del encargo de la sesión coordinadora de la jornada. T
 
 ## Lo que queda para después
 
+- **Si son los bordes:** `r8-ancla` con 128 × 16 y con 32 × 64 casillas, que son las mismas. Predicción: más apego con 16 filas que con 64.
+- **Repetir el sí y el umbral en un tablero mayor y con otra mutación**, con más semillas y valores entre el 3 % y el 10 %.
+- **Quitar los ataques al final**, para ver si las colonias se mantienen sin lo que las trajo (en el alga de Herron y otros se mantuvieron).
+- **Borde e interior:** si crían igual unos y otros. No se midió.
 - **Que se repartan el trabajo:** si el del borde y el del interior acaban con genes o conductas distintas. Con un gen de defensa que dependa de cuántos unidos se tienen podría verse.
 - **Que defender cueste:** que quien defiende pague energía o se arriesgue. Ahí sí podría haber quien se aprovechara.
 - **Reparto de energía** entre unidos, cuando esté hecho el experimento 14.

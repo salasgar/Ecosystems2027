@@ -272,6 +272,7 @@ const REGLAS_COLORES = {
   rutas: conRutas,
   numeroRutas: conRutas,
   parasitos: conParasitos,
+  colonia: conUniones,
   apego: conUniones,
   testigoApego: conUniones,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,

@@ -29,9 +29,9 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#competencia-por-la-luz) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
 
-**4. Pluricelularidad.** Nada.
+**4. Pluricelularidad.** El [experimento 25](25-colonias/EXPERIMENTO.md) da el primer paso, vivir en colonia: si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero, y basta con que cada unido defienda el 10 % de las veces (hallazgos 25.1-25.6, sin revisar por Juan Luis). No hay reparto del trabajo ni diferencias entre el borde y el interior.
 
-- Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
+- Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) (el primer paso, en el [25](25-colonias/EXPERIMENTO.md); quedan sus continuaciones) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
 **5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas. El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md) la toca de paso: en un autómata sin azar, del caos salen solas naves de presas y depredadores en algunas reglas (hallazgos 20.3 y 20.5, sin revisar por Juan Luis).
 
@@ -1064,6 +1064,19 @@ desarrolla:
 - **Corales.** Células iguales que se pasan energía y «hormonas» de sujeción al fondo. Las ramas
   que quedan en sombra se reabsorben.
 - **Defensa química.** Colonias que expulsan las sustancias nocivas hacia el borde.
+
+**Primer paso, hecho en el [experimento 25](25-colonias/EXPERIMENTO.md)** (sin revisar por Juan Luis). Las hijas pueden nacer unidas a su madre, según un gen. Si los unidos se defienden unos a otros, el gen
+sube de 0 a 0,89 en las 12 semillas, y el 72 % de los organismos acaba en colonias de 5 o más. Con que cada unido defienda el 10 % de las veces ya evoluciona; con el 3 %, no. Sin ataques, tampoco. La defensa
+está puesta en las reglas y es gratis.
+
+Ideas de Claude que salen de ahí (2026-12-28):
+
+- **Que se repartan el trabajo.** Que la defensa o la fotosíntesis de cada uno pueda depender, por un gen, de cuántos unidos tiene, y ver si el borde y el interior acaban distintos.
+- **Que defender cueste** energía o riesgo, y meter tramposos que no defienden. En Goldsby y otros (2014) suben al principio y acaban extinguidos. Ahora no puede haberlos, porque defender es gratis.
+- **Comprobar si los bordes del tablero ayudan a nacer unido.** Con las sueltas a 8 casillas o menos, el apego sube algo sin dar ventaja. Se repetiría con las mismas casillas en 128 × 16 y en 32 × 64: si son los bordes, sube más con 16
+  filas que con 64. Si se confirma, hay que tenerlo en cuenta en cualquier experimento en el que las crías nazcan lejos.
+- **Afinar el umbral** entre el 3 % y el 10 %, con más semillas, otra mutación y un tablero mayor.
+- **Quitar los ataques cuando ya hay colonias.** En el alga de Herron y otros (2019), los grupos siguieron cuatro años sin depredador.
 
 #### Colonia de hormigas
 

@@ -24,7 +24,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 |  | 24 | [Parásitos con un hospedador modelo](24-parasitos/EXPERIMENTO.md) (también de la 6 y de la D) | Si cada parásito solo infecta a los que se parecen a su modelo, ¿ser raro protege y da biodiversidad? | — |
 | **2. Cooperación y comercio** | | *ninguno propio; el 6 la toca con el gen de parentesco* | | |
 | **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
-| **4. Pluricelularidad** | | *ninguno todavía* | | |
+| **4. Pluricelularidad** | 25 | [Quedarse pegado a la madre](25-colonias/EXPERIMENTO.md) (toca de refilón la 2) | Si las hijas pueden nacer unidas a su madre y los unidos se defienden, ¿evoluciona el quedarse pegado? ¿Cómo de grande tiene que ser la ventaja? | — |
 | **5. Orden a partir del caos** | 8 | [Cromosoma circular](08-cromosoma-circular/EXPERIMENTO.md) | Si se siembran cromosomas al azar, ¿se enciende la vida sola? | sin etiqueta; está en `main` |
 | | 8, segunda parte (es de la característica 1, biodiversidad) | [Varias capacidades en el cromosoma](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) | Si las capacidades compiten por el sitio del cromosoma, ¿salen formas de vida distintas? | sin etiqueta; está en `main` |
 | | 8, tercera parte (es de la característica 1, biodiversidad) | [Tóxicos en medio tablero](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) | Si cada parte del tablero pide una capacidad distinta, ¿sale una forma de vida para cada sitio? | sin etiqueta; está en `main` |

@@ -8,6 +8,8 @@ import { intentarAtaque } from '../js/motor/capacidades.js';
 import { unir, soltar, vecinaDe, colonias, cuantosUnidos, defensaDeUnidos, fallosDeUniones } from '../js/motor/uniones.js';
 import { guardarSimulacion, cargarSimulacion } from '../js/motor/serializar.js';
 import { validar } from '../js/motor/parametros.js';
+import { campoDeUniones, CORTES_COLONIA, MODOS_UNIONES } from '../js/trabajador/uniones.js';
+import { detalleUniones, ESCALAS_UNIONES } from '../js/ui/uniones.js';
 
 const ficha = JSON.parse(readFileSync(new URL('../experimentos/25-colonias/parametros.json', import.meta.url), 'utf8')).parametros;
 const base = { ...ficha, columnas: 16, filas: 16, poblacionArranque: 40 };
@@ -293,4 +295,24 @@ test('uniones con parásitos y sexo (experimentos 23 y 24): nada se descuadra y 
   avanzar(otro, 3000);
   assert.deepEqual(Array.from(otro.azar), Array.from(m.azar));
   assert.equal(energiaTotal(otro), energiaTotal(m));
+});
+
+test('uniones: el mapa enseña el tamaño de la colonia y los genes, y no cambia el mundo', () => {
+  const m = crearMundo(quieto, 1);
+  colocar(m, 5, 5, genes(), 100);
+  assert.equal(campoDeUniones(m, 'colonia', new Float32Array(256))[5 * 16 + 5], 0); // suelto
+  VECINAS.forEach(([df, dc], k) => {
+    colocar(m, 5 + df, 5 + dc, genes({ apego: 0.25 }), 100);
+    unir(m, 5 * 16 + 5, k);
+    const c = campoDeUniones(m, 'colonia', new Float32Array(256))[5 * 16 + 5];
+    assert.equal(c, k + 2 < 5 ? 1 : 2); // de 2 a 4, o de 5 a 9
+  });
+  const apego = campoDeUniones(m, 'apego', new Float32Array(256));
+  assert.equal(apego[5 * 16 + 5], 0.5);
+  assert.equal(apego[4 * 16 + 4], 0.25);
+  assert.ok(Number.isNaN(apego[0]));
+  assert.equal(ESCALAS_UNIONES.colonia.categorias.length, CORTES_COLONIA.length);
+  assert.deepEqual(Object.keys(ESCALAS_UNIONES).sort(), [...MODOS_UNIONES].sort());
+  assert.match(detalleUniones(organismoEn(m, 5 * 16 + 5)), /unido a 8 · apego 0,5/);
+  assert.equal(detalleUniones({ vel: 1 }), '');
 });
