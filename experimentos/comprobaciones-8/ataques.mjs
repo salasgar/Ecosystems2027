@@ -6,7 +6,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { intervalo, diferencia, cociente, clopper, leer, medirMuertes, parteDelInforme, fracasa } from './medidas.mjs';
+import { intervalo, diferencia, cociente, clopper, leer, medirMuertes, leerInforme } from './medidas.mjs';
 
 const op = (n) => process.argv.indexOf(n);
 const R = op('--carpeta') > 0 ? pathToFileURL(process.argv[op('--carpeta') + 1]) : new URL('./resultados/ataques/', import.meta.url);
@@ -33,9 +33,7 @@ for (const l of LETRAS) for (const t of [1, 4]) {
     const base = new URL(`L${l}-t${t}-s${s}`, R).href;
     if (!existsSync(new URL(`${base}.txt`))) { faltan.push(`L${l}-t${t}-s${s}`); continue; }
     const m = medirMuertes(leer(new URL(`${base}.csv`)), DESDE, HASTA);
-    const informe = readFileSync(new URL(`${base}.txt`), 'utf8');
-    m.fracasa = fracasa(informe);
-    m.antigua = parteDelInforme(informe);   // media de los porcentajes de cada muestra, como lo publicado
+    Object.assign(m, leerInforme(readFileSync(new URL(`${base}.txt`), 'utf8')));   // fracasa, y antigua: la media de los porcentajes de cada muestra, como lo publicado
     sims.push(m);
     console.log(m.fracasa ? `${s} | ${m.maximo < ARRANCA ? 'arranque fallido' : 'EXTINGUIDA ya asentada'}: última muestra, año ${c(m.ultimo)}; llegó a ${m.maximo} organismos`
       : [s, `${c(100 * m.parte)} %`, `${c(100 * m.antigua)} %`, c(m.comidos), c(m.otras), `${c(100 * m.deLuz)} %`, `${c(100 * m.presas)} %`, c(m.organismos, 0)].join(' | '));

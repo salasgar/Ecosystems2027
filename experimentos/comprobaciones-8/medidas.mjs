@@ -183,3 +183,8 @@ export function parteDelInforme(informe) {
   if (!m) throw new Error('El informe no dice la parte de muertes por depredación');
   return Number(m[1]) / 100;
 }
+/** Lo que ataques.mjs lee del informe de una simulación: si fracasó y, solo si no, la medida antigua (de una extinguida puede no haberla). */
+export function leerInforme(informe) {
+  const f = fracasa(informe);
+  return { fracasa: f, antigua: f ? NaN : parteDelInforme(informe) };
+}

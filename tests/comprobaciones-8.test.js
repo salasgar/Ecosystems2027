@@ -1,7 +1,7 @@
 // Las cuentas de experimentos/comprobaciones-8, con datos inventados de respuesta conocida.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { intervalo, diferencia, clopper, t975, deTexto, medirSustancias, medirCapacidades, fracasa, paraMedias, fisher, medirMuertes, cociente, parteDelInforme } from '../experimentos/comprobaciones-8/medidas.mjs';
+import { intervalo, diferencia, clopper, t975, deTexto, medirSustancias, medirCapacidades, fracasa, paraMedias, fisher, medirMuertes, cociente, parteDelInforme, leerInforme } from '../experimentos/comprobaciones-8/medidas.mjs';
 
 const cerca = (a, b, e = 1e-3) => assert.ok(Math.abs(a - b) < e, `${a} no es ${b}`);
 
@@ -81,4 +81,12 @@ test('comprobaciones 8: las muertes por día salen de restar acumulados dentro d
   cerca(m.comidos, 6); cerca(m.otras, 3); cerca(m.parte, 2 / 3); cerca(m.deLuz, 0.9); assert.equal(m.ultimo, 100);
   cerca(parteDelInforme('x · muertes por depredación 30.9 ± 3.2 % · brotes 43.1'), 0.309); assert.throws(() => parteDelInforme('nada'));
   const c = cociente([2, 8], [1, 1, 4, 4]); cerca(c.m, 2); assert.ok(c.a < 2 && c.b > 2); cerca(c.a * c.b, 4);
+});
+
+test('comprobaciones 8: una simulación extinguida antes de la ventana no para el informe de los tipos de ataque', () => {
+  const inf = (extinguidas, parte) => `  acaban el arranque: 1 de 1 · se extinguen después: ${extinguidas}\n  plantas 1 · muertes por depredación ${parte} ± — % · brotes 0`;
+  const muerta = leerInforme(inf(1, '—'));
+  assert.equal(muerta.fracasa, true); assert.ok(Number.isNaN(muerta.antigua));
+  assert.equal(leerInforme(inf(0, '30.9')).fracasa, false); cerca(leerInforme(inf(0, '30.9')).antigua, 0.309);
+  assert.throws(() => leerInforme(inf(0, '—')));
 });
