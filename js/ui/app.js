@@ -124,6 +124,7 @@ trabajador.onmessage = ({ data }) => {
       mapa.configurar(data.columnas, data.filas);
       mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
       leyendaSustancias(enMundo);
+      actualizarNotaNoche();
       revisarColor();
       bufer = null;
       esperandoFotograma = false;
@@ -137,6 +138,7 @@ trabajador.onmessage = ({ data }) => {
       enMundo = data.parametros;
       vivido = conLoVivido(enMundo, vivido);
       enUso.anotar(enMundo);
+      actualizarNotaNoche();
       mostrarGraficas();
       actualizarPanel();
       mapaSucio = true;
@@ -292,6 +294,11 @@ function pintarMapa() {
   // Sin día ni noche: con luz uniforme no hay noche, y además puede quitarlo quien se marea con el paso de la franja.
   const semiancho = enMundo.modoLuz === 'uniforme' || $('c-sin-noche').checked ? f.semiancho.map(() => Infinity) : f.semiancho;
   mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
+}
+
+/** «Lo sombreado es de noche» solo se lee si en el mapa puede haber algo sombreado. */
+function actualizarNotaNoche() {
+  $('leyenda-noche').hidden = $('c-sin-noche').checked || enMundo?.modoLuz === 'uniforme';
 }
 
 /** Si el color elegido no enseña nada en el mundo que se acaba de crear, pone otro que sí. */
@@ -1173,7 +1180,7 @@ $('c-mapa-grande').addEventListener('change', () => {
 });
 $('c-sin-noche').addEventListener('change', () => {
   guardar('sinNoche', $('c-sin-noche').checked);
-  $('leyenda-noche').hidden = $('c-sin-noche').checked;
+  actualizarNotaNoche();
   pintarMapa();
 });
 $('s-periodo').addEventListener('change', dibujarPestana);
@@ -1286,7 +1293,7 @@ enviarParadas();
 $('c-mapa-grande').checked = leer('mapaGrande', false) === true;
 $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
 $('c-sin-noche').checked = leer('sinNoche', false) === true;
-$('leyenda-noche').hidden = $('c-sin-noche').checked;
+actualizarNotaNoche();
 for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
 // Si la dirección trae una configuración, manda sobre lo recordado (y crea el mundo al abrirla).
 if (leerEnlace(location.hash)) direccion.abrir();

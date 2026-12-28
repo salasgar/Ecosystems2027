@@ -60,6 +60,21 @@ function unPaso() {
   } else if (vistas.size < 200000) vistas.set(h, t.paso);
 }
 
+let aviso = '', relojAviso = 0; // mensaje pasajero, que manda sobre el del tablero
+
+function escribirEstado() {
+  const texto = aviso || repetido;
+  if ($('estado').textContent !== texto) $('estado').textContent = texto; // sin reescribirlo, se puede seleccionar en marcha
+}
+
+/** Enseña `texto` bajo el tablero durante unos segundos, aunque el autómata esté en marcha. */
+function avisar(texto, segundos) {
+  clearTimeout(relojAviso);
+  aviso = texto;
+  escribirEstado();
+  relojAviso = setTimeout(() => { aviso = ''; escribirEstado(); }, segundos * 1000);
+}
+
 function pintar() {
   const px = new Uint32Array(imagen.data.buffer);
   for (let i = 0; i < px.length; i++) px[i] = paleta[t.casillas[i]];
@@ -67,7 +82,7 @@ function pintar() {
   $('m-paso').textContent = t.paso.toLocaleString('es');
   $('m-presas').textContent = t.presas.toLocaleString('es');
   $('m-depredadores').textContent = t.depredadores.toLocaleString('es');
-  $('estado').textContent = repetido;
+  escribirEstado();
   pintarGrafica();
 }
 
@@ -202,7 +217,10 @@ $('b-reiniciar').addEventListener('click', () => reiniciar());
 $('b-vaciar').addEventListener('click', () => { poner(false); t.casillas.fill(VACIA); t.paso = 0; contar(t); retocado = true; empezarSerie(); pintar(); });
 $('b-enlace').addEventListener('click', async () => {
   const url = new URL(direccion(), location.href).href;
-  try { await navigator.clipboard.writeText(url); $('estado').textContent = retocado ? 'Enlace copiado: lleva la regla y la sopa de partida, no lo dibujado a mano.' : 'Enlace copiado.'; } catch { $('estado').textContent = url; }
+  try {
+    await navigator.clipboard.writeText(url);
+    avisar(retocado ? 'Enlace copiado: lleva la regla y la sopa de partida, no lo dibujado a mano.' : 'Enlace copiado.', 5);
+  } catch { avisar(url, 60); } // sin permiso para copiar: se deja a la vista para copiarlo a mano
 });
 
 // ---------------------------------------------------------------- dibujar

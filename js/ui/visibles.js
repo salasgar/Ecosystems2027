@@ -47,6 +47,11 @@ export const conAtaqueCromosoma = (p) => conCromosoma(p) && p.ataqueCromosoma ==
 export const conAtaque = (p) => conReparto(p) || conAtaqueCromosoma(p);
 export const conParentesco = (p) => conAtaque(p) && p.parentesco === 'si';
 export const conArranque = (p) => p.poblacionArranque > 0;
+/** Algo empieza o cambia en un año concreto, así que cuenta en qué día del año se empieza. */
+export const conFechas = (p) => p.aniosCambioLuz > 0
+  || (conCromosoma(p) && p.aniosAmbiente > 0)
+  || (conCromosoma(p) && p.toxicos > 0 && (p.inicioToxicos > 0 || p.aniosSubidaToxicos > 0))
+  || (conParasitos(p) && p.anioParasitos > 0);
 /** Se siembran organismos de los de siempre (con la cadena trófica, solo si hay población de arranque). */
 export const conSiembraNormal = (p) => !conCadena(p) || conArranque(p);
 export const testigosPagan = (p) => p.testigos === 'cinco' && p.costeTestigos === 'si';
@@ -212,6 +217,9 @@ const REGLAS = {
   aporteNutriente: conMedio,
   aporteToxico: conMedio,
   toxicidad: conMedio,
+
+  // Con luz uniforme no hay estaciones: el día en que se empieza solo cuenta si algo depende de la fecha.
+  diaInicial: (p) => p.modoLuz !== 'uniforme' || conFechas(p),
 
   // Población inicial. Las especies solo se distinguen en cómo se mueven.
   fraccionConRumbo: (p) => conSiembraNormal(p) && seMueven(p),

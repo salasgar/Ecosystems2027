@@ -471,7 +471,8 @@ node herramientas/analizar-variantes.mjs                        # variantes.txt,
 ```
 
 La cuenta de variantes se repite sin simular con `--crudos experimentos/23-sexo-en-el-cromosoma/resultados/variantes-datos.json.gz`. Los datos en bruto de la tanda principal quedan en
-`/tmp/eco-cola/`, que se borra al reiniciar; repetir la tanda da lo mismo, número a número. Se ha comprobado después de juntar `main`
+`/tmp/eco-cola/`, que se borra al reiniciar. Juan Luis tiene una copia fuera de git, en `~/eco-respaldo-experimento-23-2026-12-28/`: para rehacer las cuentas con ella,
+`analizar-sexo.mjs --crudos COPIA/exp23-crudos` y `cruces-laboratorio.mjs --estados COPIA/exp23-estados`. Repetir la tanda da lo mismo, número a número. Se ha comprobado después de juntar `main`
 con 12 configuraciones de la tanda (una semilla, 1 o 2 años): iguales campo a campo.
 
 ## Decisiones tomadas
