@@ -85,5 +85,5 @@ ${cuerpo}
   const { X, Y, c } = marco({ x: [0, 1, [0, 0.25, 0.5, 0.75, 1]], y: [0, 1.75, [0, 0.5, 1, 1.5]], rotuloX: 'parte de lo cogido que queda en el suelo al morir', rotuloY: 'suelo que piden por ciclo, al final' });
   const cuenta = Array.from({ length: 101 }, (_, k) => [k / 100, Math.min(1.65, k === 100 ? 1.65 : 0.1 / (1 - k / 100))]);
   const puntos = casos.map(([s, f]) => semillas.filter((r) => r.serie === s).map((r) => `<circle class="punto fb" cx="${r1(X(f))}" cy="${r1(Y(r.pedidoFinal))}" r="4"/>`).join('')).join('');
-  guardar('restos', 'Lo que piden al final según lo que dejan los muertos: de 0,11 si no dejan nada a 1,39 si dejan el 95 %, cerca de la cuenta hecha antes de simular', c + linea(cuenta.map(([x, y]) => [X(x), Y(y)]), 'g') + puntos + texto(X(0.86), Y(1.25), 'la cuenta hecha antes', 'end') + texto(X(0.48), Y(0.36), 'cada punto, un mundo', 'end'));
+  guardar('restos', 'Lo que piden al final según lo que dejan los muertos: de 0,11 si no dejan nada a 1,39 si dejan el 95 %, cerca de la cuenta hecha antes de la tanda', c + linea(cuenta.map(([x, y]) => [X(x), Y(y)]), 'g') + puntos + texto(X(0.86), Y(1.25), 'la cuenta hecha antes', 'end') + texto(X(0.48), Y(0.36), 'cada punto, un mundo', 'end'));
 }

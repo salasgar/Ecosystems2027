@@ -7,7 +7,7 @@
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { medir, media, razon, avance, primeraVez } from './sucesion-analisis.mjs';
+import { medir, media, razon, avance, primeraVez, veredictoOrden } from './sucesion-analisis.mjs';
 
 const num = (v, d = 2) => (Number.isFinite(v) ? v.toFixed(d).replace('.', ',') : '—');
 const conIC = (x, d = 2) => `${num(x.m, d)} [${num(x.lo, d)}; ${num(x.hi, d)}]`;
@@ -69,9 +69,6 @@ function informar(crudos, salida) {
   }
 
   const m = (s) => de(s).map((d) => medir(d));
-  // `lava` dura 80 000 ciclos y `base`, 150 000: el testigo de `base` tiene más tiempo para cambiar.
-  const corta = de('base').map((d) => medir({ ...d, muestras: d.muestras.slice(0, 81) }));
-  L.push('', `Con \`base\` cortada en el ciclo 80 000, que es lo que dura \`lava\`: relevo de lo pedido en ${cuantos(corta, (x) => x.relevo)} de ${corta.length} semillas; del testigo, en ${cuantos(corta, (x) => x.relevoTestigo)}.`);
   L.push('', '## 3. Lo que habrían medido B1 y B2', '', '| serie | parte de casillas con los que piden mucho, al final | retraso del relevo (miles de ciclos) | retraso, de la semilla más corta a la más larga |', '|---|---|---|---|');
   for (const s of ['base', 'lava', 'restos-0', 'suelo-hecho']) {
     const r = m(s).map((x) => x.retraso / 1000);
@@ -104,6 +101,29 @@ function informar(crudos, salida) {
 
   L.push('', '## 7. Tierra vieja borrada pronto', '', `Casillas de los que piden 1,1 en la tierra nueva al final, por semilla: ${de('borrada-pronto-1.1').sort((a, b) => a.semilla - b.semilla).map((d) => d.muestras.at(-1).franjas.slice(1).reduce((a, f) => a + f.clases[2], 0)).join(', ')}.`,
     `En \`tras-5000-1.1\`, en todo el tablero: ${de('tras-5000-1.1').sort((a, b) => a.semilla - b.semilla).map((d) => d.muestras.at(-1).franjas.reduce((a, f) => a + f.clases[2], 0)).join(', ')}.`);
+
+  // Pedidas por la revisión de las conclusiones (28-12-2026).
+  L.push('', '## 8. El relevo según lo que dure la simulación', '', '`lava` y `restos-0` duran 80 000 ciclos, y `base`, 150 000. Cada serie, cortada en ese ciclo: semillas (de 12) con relevo de lo pedido y del testigo, franjas (de 60) con relevo del testigo, y lo que diría el criterio A.', '',
+    '| serie | cortada en el ciclo | relevo de lo pedido | relevo del testigo | franjas con relevo del testigo | criterio A |', '|---|---|---|---|---|---|');
+  for (const [s, cortes] of [['base', [60, 80, 100, 110, 130, 150]], ['lava', [60, 80]], ['restos-0', [60, 80]]]) {
+    for (const c of cortes) {
+      const d = de(s).map((x) => ({ ...x, muestras: x.muestras.slice(0, c + 1) }));
+      const v = d.map((x) => medir(x));
+      L.push(`| ${s} | ${c * 1000} | ${cuantos(v, (x) => x.relevo)} | ${cuantos(v, (x) => x.relevoTestigo)} | ${cuantos(d.flatMap(relevosDelTestigo), (x) => x?.hay)} | ${veredictoOrden(v)} |`);
+    }
+  }
+
+  L.push('', '## 9. Los colonos que piden 1,1, donde los primeros llevan 5000 ciclos', '', 'Casillas de las que se miden; media de las 12 semillas.', '',
+    '| ciclos desde que llegan | 12 colonos: los que piden 1,1 | 12 colonos: los primeros | 1440 colonos: los que piden 1,1 | 1440 colonos: los primeros |', '|---|---|---|---|---|');
+  for (const k of [0, 1, 2, 3, 5, 10, 30]) {
+    const cuenta = (s, c) => num(promedio(de(s).map((d) => d.muestras[k].franjas.reduce((a, f) => a + f.clases[c], 0))), 1);
+    L.push(`| ${k * 1000} | ${cuenta('tras-5000-1.1', 2)} | ${cuenta('tras-5000-1.1', 0)} | ${cuenta('tras-5000-muchos-1.1', 2)} | ${cuenta('tras-5000-muchos-1.1', 0)} |`);
+  }
+
+  const llena = (d, k) => (100 * d.muestras[k].franjas.slice(1).reduce((a, f) => a + f.n, 0)) / d.casillas.slice(1).reduce((a, c) => a + c, 0);
+  const uno = de('base').find((d) => d.semilla === 1);
+  L.push('', '## 10. Cuánta roca está ocupada en `base` (%)', '', '| ciclo | semilla 1, la de la app | las 12 |', '|---|---|---|');
+  for (const k of [5, 10, 14, 15, 18, 20, 25]) L.push(`| ${k * 1000} | ${num(llena(uno, k), 0)} | ${conIC(media(de('base').map((d) => llena(d, k))), 0)} |`);
   writeFileSync(join(salida, 'posterior.md'), `${L.join('\n')}\n`);
 }
 

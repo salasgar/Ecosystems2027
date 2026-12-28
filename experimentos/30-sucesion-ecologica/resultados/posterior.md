@@ -46,8 +46,6 @@ La misma definición que en el criterio A (en 4 de 5 franjas). «A tiempo»: el 
 | mudos-0.7 | 1 de 12 | 0 | 19 de 60 | 8 | 33,2 [18,2; 48,2] |
 | mudos-1.1 | 0 de 12 | 0 | 15 de 60 | 13 | 35,7 [22,7; 48,6] |
 
-Con `base` cortada en el ciclo 80 000, que es lo que dura `lava`: relevo de lo pedido en 12 de 12 semillas; del testigo, en 3.
-
 ## 3. Lo que habrían medido B1 y B2
 
 | serie | parte de casillas con los que piden mucho, al final | retraso del relevo (miles de ciclos) | retraso, de la semilla más corta a la más larga |
@@ -129,3 +127,46 @@ Miles de ciclos hasta tener la mitad de la franja (media de las semillas que lle
 
 Casillas de los que piden 1,1 en la tierra nueva al final, por semilla: 0, 0, 0, 560, 0, 0, 0, 0, 0, 0, 0, 0.
 En `tras-5000-1.1`, en todo el tablero: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 731, 0.
+
+## 8. El relevo según lo que dure la simulación
+
+`lava` y `restos-0` duran 80 000 ciclos, y `base`, 150 000. Cada serie, cortada en ese ciclo: semillas (de 12) con relevo de lo pedido y del testigo, franjas (de 60) con relevo del testigo, y lo que diría el criterio A.
+
+| serie | cortada en el ciclo | relevo de lo pedido | relevo del testigo | franjas con relevo del testigo | criterio A |
+|---|---|---|---|---|---|
+| base | 60000 | 12 | 3 | 29 | SÍ |
+| base | 80000 | 12 | 3 | 33 | SÍ |
+| base | 100000 | 12 | 6 | 38 | no concluyente |
+| base | 110000 | 12 | 8 | 42 | no concluyente |
+| base | 130000 | 12 | 9 | 45 | no concluyente |
+| base | 150000 | 12 | 9 | 47 | no concluyente |
+| lava | 60000 | 12 | 0 | 13 | SÍ |
+| lava | 80000 | 12 | 1 | 17 | SÍ |
+| restos-0 | 60000 | 0 | 2 | 19 | NO |
+| restos-0 | 80000 | 0 | 3 | 24 | NO |
+
+## 9. Los colonos que piden 1,1, donde los primeros llevan 5000 ciclos
+
+Casillas de las que se miden; media de las 12 semillas.
+
+| ciclos desde que llegan | 12 colonos: los que piden 1,1 | 12 colonos: los primeros | 1440 colonos: los que piden 1,1 | 1440 colonos: los primeros |
+|---|---|---|---|---|
+| 0 | 12,0 | 2846,1 | 1440,0 | 1430,1 |
+| 1000 | 5,3 | 2850,0 | 1197,7 | 1656,1 |
+| 2000 | 1,6 | 2855,9 | 1062,0 | 1797,3 |
+| 3000 | 0,7 | 2857,3 | 966,8 | 1892,3 |
+| 5000 | 2,1 | 2854,9 | 920,7 | 1945,4 |
+| 10000 | 3,9 | 2853,3 | 1321,0 | 1549,3 |
+| 30000 | 60,9 | 2795,4 | 2817,9 | 57,1 |
+
+## 10. Cuánta roca está ocupada en `base` (%)
+
+| ciclo | semilla 1, la de la app | las 12 |
+|---|---|---|
+| 5000 | 20 | 18 [16; 19] |
+| 10000 | 46 | 43 [41; 45] |
+| 14000 | 66 | 64 [62; 66] |
+| 15000 | 71 | 69 [67; 71] |
+| 18000 | 86 | 85 [83; 87] |
+| 20000 | 97 | 95 [94; 97] |
+| 25000 | 100 | 100 [100; 100] |
