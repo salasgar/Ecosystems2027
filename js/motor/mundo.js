@@ -773,6 +773,7 @@ function sembrarCadena(mundo) {
       colocar(mundo, f, c, genes, genes.umbral);
     }
   }
+  if (p.densidadInicial > 0) abrirArranque(mundo, PLANTA);
   sembrarAnimales(mundo, HERBIVORO, p.densidadHerbivoros);
   sembrarAnimales(mundo, CARNIVORO, p.densidadCarnivoros);
   return mundo.N;
@@ -892,13 +893,13 @@ export function modalidadesAnimales(p) {
 
 /** Si algún nivel está todavía en su arranque. */
 export function enArranque(mundo) {
-  return mundo.t < mundo.finArranque[HERBIVORO] || mundo.t < mundo.finArranque[CARNIVORO];
+  return mundo.finArranque.some((fin) => mundo.t < fin);
 }
 
 /**
- * Reposición del arranque: cada especie de animal (nivel y modalidad) de un nivel
- * que siga en su arranque y tenga menos de `minimoArranque` individuos se repone
- * hasta ese mínimo, en casillas libres de la capa animal elegidas al azar. Los
+ * Reposición del arranque: cada especie (las plantas, y cada nivel y modalidad de
+ * animales) de un nivel que siga en su arranque y tenga menos de `minimoArranque`
+ * individuos se repone hasta ese mínimo, en casillas libres de su capa elegidas al azar. Los
  * repuestos llevan genes nuevos de los rangos iniciales, como los sembrados, y
  * su energía se apunta en `cont.introducido`. El motor la llama al empezar cada
  * día. Devuelve cuántos ha añadido.
@@ -911,15 +912,16 @@ export function reponer(mundo) {
   const censo = censoCadena(mundo);
   const modalidades = modalidadesAnimales(p);
   let total = 0;
-  for (const nivel of [HERBIVORO, CARNIVORO]) {
+  for (const nivel of [PLANTA, HERBIVORO, CARNIVORO]) {
     if (!(mundo.t < mundo.finArranque[nivel])) continue;
-    for (const especie of modalidades) {
+    const rejilla = rejillaDe(mundo, nivel);
+    for (const especie of nivel === PLANTA ? [ERRANTE] : modalidades) { // las plantas, todas en la especie 0
       let faltan = p.minimoArranque - censo[nivel][especie];
       // Casillas al azar hasta dar con libres; si la capa está casi llena, se desiste.
       for (let intentos = 0; faltan > 0 && intentos < 100 * p.minimoArranque; intentos++) {
         const k = Math.floor(uniforme(s) * casillas);
-        if (mundo.rejillaAnimal[k] !== -1) continue;
-        const genes = genesAnimal(mundo, nivel, especie);
+        if (rejilla[k] !== -1) continue;
+        const genes = nivel === PLANTA ? genesPlanta(mundo) : genesAnimal(mundo, nivel, especie);
         const i = colocar(mundo, Math.floor(k / mundo.n), k % mundo.n, genes, genes.umbral);
         mundo.cont.introducido += mundo.energia[i];
         mundo.cont.repuestos++;
