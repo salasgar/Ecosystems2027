@@ -3,17 +3,26 @@
 
 import { DEFINICIONES, definicion, porDefecto, validar, avisos, desconocidas } from '../motor/parametros.js';
 import { GENES, ESCALARES, INTERVALOS, LADO_2D } from '../motor/estadisticas.js';
+import { CIFRAS, medianaDeCifra } from '../motor/cifras.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
-import { construirFormulario, rellenarFormulario, marcarPendientes } from './controles.js';
+import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
+import { clavesVisibles, colorConSentido, conLoVivido, conLuzPorZonas, conParasitos, conUniones } from './visibles.js';
+import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
 import { dibujarMapaCalor } from './graficas/mapaCalor.js';
 import { activarLectura } from './graficas/ejes.js';
+import { COLORES_RGB, coloresEnMundo, ponerColor } from '../trabajador/capacidades.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
-import { detalleRutas } from './rutas.js';
+import { detalleRutas, esColorDeRutas, leyendaDeRutas } from './rutas.js';
+import { detalleParasitos } from './parasitos.js';
+import { detalleUniones, ESCALAS_UNIONES } from './uniones.js';
+import { detalleLuz, ESCALAS_LUZ } from './luz.js';
+import { detalleCuerpo, ESCALAS_CUERPO } from './cuerpo.js';
+import { conTamano } from '../motor/tamano.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -43,11 +52,14 @@ function guardar(clave, valor) {
 
 let parametros = validar(leer('parametros', porDefecto())); // lo que muestra el panel
 let enMundo = null;        // parámetros del mundo en marcha
+let vivido = null;         // los mismos, con la mayor mutación que ha tenido (ver conLoVivido)
 let enMarcha = false;
 let extinguida = false;
 let modoColor = leer('color', 'vel');
 if (modoColor === 'testigo') modoColor = 'testigoVel'; // el testigo de la velocidad se llamaba así
+let coloresRgb = leer('coloresRgb', COLORES_RGB); // qué capacidad se ha elegido para cada color del mapa RGB
 let pestana = 'poblacion';
+const enUso = new GraficasEnUso(); // qué gráficas y qué líneas enseñan algo en el mundo en marcha
 let ultimoFotograma = null;
 let bufer = null;          // búfer del mapa, que va y vuelve del Worker
 let esperandoFotograma = false;
@@ -88,8 +100,11 @@ trabajador.onmessage = ({ data }) => {
   switch (data.tipo) {
     case 'creado':
       enMundo = data.parametros;
+      vivido = conLoVivido(enMundo);
       semillaEnMundo = data.semilla;
       tocadoEnMarcha = false;
+      enUso.reiniciar(enMundo, data.cambios);
+      mostrarGraficas();
       if (data.restaurada) {
         parametros = validar(data.parametros);
         rellenarFormulario($('formulario'), parametros);
@@ -99,6 +114,7 @@ trabajador.onmessage = ({ data }) => {
       mapa.configurar(data.columnas, data.filas);
       mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
       leyendaSustancias(enMundo);
+      revisarColor();
       bufer = null;
       esperandoFotograma = false;
       actualizarEstado(data);
@@ -109,6 +125,9 @@ trabajador.onmessage = ({ data }) => {
       break;
     case 'parametros':
       enMundo = data.parametros;
+      vivido = conLoVivido(enMundo, vivido);
+      enUso.anotar(enMundo);
+      mostrarGraficas();
       actualizarPanel();
       mapaSucio = true;
       break;
@@ -118,6 +137,7 @@ trabajador.onmessage = ({ data }) => {
       ultimoFotograma = data;
       enMarcha = data.enMarcha;
       pintarMapa();
+      if (modoColor === 'rutas' && data.modo === 'rutas') leyendaDeRutas($('leyenda-categorias'), data.combinaciones);
       actualizarMarcador(data);
       break;
     case 'series':
@@ -264,16 +284,30 @@ function pintarMapa() {
   mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
 }
 
+/** Si el color elegido no enseña nada en el mundo que se acaba de crear, pone otro que sí. */
+function revisarColor() {
+  if (colorConSentido(modoColor, vivido)) return;
+  modoColor = ['vel', 'rutas'].find((modo) => colorConSentido(modo, vivido)) ?? 'llenado';
+  $('s-color').value = modoColor;
+  guardar('color', modoColor);
+  mapaSucio = true;
+}
+
 function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
-  if (leyendaRgb(escala, enMundo)) return;
-  const categorica = Boolean(escala.categorias);
+  if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
+  const categorica = Boolean(escala.categorias) || modoColor === 'rutas';
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
   if (categorica) {
     const caja = $('leyenda-categorias');
+    delete caja.dataset.rutas;
     caja.textContent = '';
+    if (modoColor === 'rutas') {
+      if (ultimoFotograma?.modo === 'rutas') leyendaDeRutas(caja, ultimoFotograma.combinaciones);
+      return;
+    }
     for (const { nombre, color } of escala.categorias) {
       const elemento = document.createElement('span');
       const muestra = document.createElement('i');
@@ -284,7 +318,7 @@ function actualizarLeyenda() {
     return;
   }
   $('leyenda-min').textContent = cifras(escala.min);
-  $('leyenda-max').textContent = cifras(escala.max);
+  $('leyenda-max').textContent = cifras(escala.max) + (modoColor === 'numeroRutas' ? ' o más' : '');
   mapa.dibujarLeyenda($('leyenda-barra'), escala);
 }
 
@@ -295,7 +329,7 @@ function fotogramas() {
   esperandoFotograma = true;
   mapaSucio = false;
   const transferir = bufer ? [bufer.buffer] : [];
-  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer }, transferir);
+  trabajador.postMessage({ tipo: 'fotograma', modo: modoColor, bufer, colores: coloresEnMundo(coloresRgb, enMundo) }, transferir);
   bufer = null;
 }
 
@@ -328,7 +362,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleCuerpo(datos)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -376,6 +410,55 @@ function remuestrear(valores, pasoOrigen, columnas, pasoDestino) {
   return salida;
 }
 
+/** Esconde las gráficas que no enseñan nada en el mundo en marcha, y las pestañas que se quedan sin ninguna. */
+function mostrarGraficas() {
+  for (const lienzo of document.querySelectorAll('canvas.grafica')) lienzo.hidden = !enUso.ve(lienzo.id);
+  // Las notas que explican unas gráficas concretas, solo con alguna de ellas.
+  for (const nota of document.querySelectorAll('[data-explica]')) {
+    nota.hidden = !nota.dataset.explica.split(' ').some((id) => enUso.ve(id));
+  }
+  for (const boton of $('pestanas').querySelectorAll('[data-pestana]')) {
+    boton.hidden = !document.querySelector(`[data-hoja="${boton.dataset.pestana}"] canvas.grafica:not([hidden])`);
+    if (boton.hidden && boton.dataset.pestana === pestana) elegirPestana('poblacion');
+  }
+}
+
+/** Dibuja una gráfica de líneas, si está a la vista, con las líneas que enseñan algo (`canal`: su nombre en ESCALARES). */
+function lineasDe(id, { series, ...resto }) {
+  if ($(id).hidden) return;
+  dibujarLineas($(id), { ...resto, series: series.filter((serie) => !serie.canal || enUso.ve(serie.canal)) });
+}
+
+/** Reparto de la población en cada capacidad (de 0 a 100) a lo largo del tiempo. */
+function dibujarRepartos(s, etiquetaX) {
+  const escala = s.escalaCifras;
+  const n = escala.intervalos;
+  for (const { clave, nombre } of CIFRAS) {
+    const lienzo = $(`g-gen-${clave}`);
+    const serie = s.repartos[clave];
+    if (lienzo.hidden || !serie) continue;
+    // Como en los genes: el valor mayor arriba, y los intervalos sin nadie, vacíos.
+    const datos = new Float32Array(serie.longitud * n);
+    const mediana = new Float32Array(serie.longitud);
+    for (let j = 0; j < serie.longitud; j++) {
+      for (let k = 0; k < n; k++) {
+        const v = serie.datos[j * n + k];
+        datos[j * n + (n - 1 - k)] = v > 0 ? v : NaN;
+      }
+      mediana[j] = medianaDeCifra(serie.datos, j * n, escala);
+    }
+    dibujarMapaCalor(lienzo, {
+      datos, columnas: serie.longitud, filas: n,
+      x0: s.diaPrimera / s.diasPorAnio,
+      x1: (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio,
+      y0: escala.min + n * escala.ancho, y1: escala.min,
+      etiquetaX, etiquetaY: 'De 0 a 100', etiquetaValor: 'Fracción de la población',
+      titulo: nombre, valorLog: true,
+      lineas: [{ nombre: 'Mediana', y: mediana, color: '#ff5a5f' }],
+    });
+  }
+}
+
 function dibujarPestana() {
   const s = ultimasSeries;
   if (!s) return;
@@ -385,29 +468,20 @@ function dibujarPestana() {
   const X = 'Año';
 
   if (pestana === 'poblacion' && esc) {
-    dibujarLineas($('g-poblacion'), {
+    lineasDe('g-poblacion', {
       x, series: [{ nombre: 'Organismos', y: e('poblacion') }],
       etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Población',
     });
-    dibujarLineas($('g-sucesos'), {
+    lineasDe('g-sucesos', {
       x,
       series: [
         { nombre: 'Nacimientos', y: e('nacimientos') },
         { nombre: 'Muertes por inanición', y: e('muertesInanicion') },
-        { nombre: 'Muertes al azar', y: e('muertesAzar') },
+        { nombre: 'Muertes al azar', y: e('muertesAzar'), canal: 'muertesAzar' },
+        { nombre: 'Muertes por depredación', y: e('muertesDepredacion'), canal: 'muertesDepredacion' },
       ],
       etiquetaX: X, etiquetaY: 'Por día', titulo: 'Nacimientos y muertes por día',
     });
-  }
-
-  if (pestana === 'genes') {
-    // Con un solo testigo, los de la capacidad, el umbral y la reserva no existen.
-    const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
-    for (const gen of GENES) {
-      $(`g-gen-${gen.clave}`).hidden = gen.distancia
-        ? !(enMundo && conDistanciaHeredable(enMundo))
-        : Boolean(gen.testigoDe) && gen.clave !== 'testigoVel' && !cinco;
-    }
   }
 
   if (pestana === 'genes' && esc && s.genes) {
@@ -434,6 +508,7 @@ function dibujarPestana() {
         lineas: [{ nombre: 'Mediana', y: remuestrear(e(`${gen.clave}Mediana`), esc.paso, serie.longitud, serie.paso), color: '#ff5a5f' }],
       });
     }
+    dibujarRepartos(s, X);
   }
 
   if (pestana === 'latitud' && s.latitud && s.reciente) {
@@ -445,7 +520,7 @@ function dibujarPestana() {
     const x1 = periodo === 'reciente' ? diaFinal / s.diasPorAnio : (s.diaPrimera + serie.longitud * serie.paso) / s.diasPorAnio;
     // Latitud subsolar: solo tiene sentido si cada columna resume pocos días.
     let lineas;
-    if (enMundo && serie.paso * 8 <= s.diasPorAnio) {
+    if (enMundo && enUso.ve('declinacion') && serie.paso * 8 <= s.diasPorAnio) {
       const y = new Float32Array(serie.longitud);
       for (let j = 0; j < serie.longitud; j++) {
         const anio = x0 + ((j + 0.5) * (x1 - x0)) / serie.longitud;
@@ -457,22 +532,29 @@ function dibujarPestana() {
       columnas: serie.longitud, filas: s.bandas, x0, x1, y0: 90, y1: -90,
       etiquetaX: X, etiquetaY: 'Latitud (°)', lineas,
     };
-    dibujarMapaCalor($('g-lat-densidad'), {
+    if (!$('g-lat-densidad').hidden) dibujarMapaCalor($('g-lat-densidad'), {
       ...comun, datos: grupo.densidad.datos, etiquetaValor: 'Casillas ocupadas',
       titulo: 'Ocupación por latitud', minValor: 0, maxValor: 1,
     });
-    dibujarMapaCalor($('g-lat-vel'), {
+    if (!$('g-lat-vel').hidden) dibujarMapaCalor($('g-lat-vel'), {
       ...comun, datos: grupo.vel.datos, etiquetaValor: 'Velocidad media',
       titulo: 'Velocidad media por latitud', paleta: 'secuencialCalida',
     });
-    dibujarMapaCalor($('g-lat-cap'), {
+    if (!$('g-lat-cap').hidden) dibujarMapaCalor($('g-lat-cap'), {
       ...comun, datos: grupo.cap.datos, etiquetaValor: 'Capacidad',
       titulo: 'Capacidad de almacenamiento por latitud (media geométrica)', paleta: 'secuencialFria', valorLog: true,
     });
+    for (const { clave, nombre } of CIFRAS) {
+      if ($(`g-lat-${clave}`).hidden || !grupo[clave]) continue;
+      dibujarMapaCalor($(`g-lat-${clave}`), {
+        ...comun, datos: grupo[clave].datos, etiquetaValor: 'Media (de 0 a 100)',
+        titulo: `${nombre} por latitud (media)`, minValor: 0,
+      });
+    }
   }
 
   if (pestana === 'migracion' && esc) {
-    dibujarLineas($('g-mig-latitud'), {
+    lineasDe('g-mig-latitud', {
       x,
       series: [
         { nombre: 'Latitud media de la población', y: e('latitudMedia') },
@@ -480,24 +562,24 @@ function dibujarPestana() {
       ],
       etiquetaX: X, etiquetaY: 'Latitud (°)', titulo: 'La población y el sol',
     });
-    dibujarLineas($('g-mig-linaje'), {
+    lineasDe('g-mig-linaje', {
       x,
       series: [
         { nombre: 'Desplazamiento total', y: e('desplTotal') },
-        { nombre: 'Debido a saltos', y: e('desplSaltos') },
+        { nombre: 'Debido a saltos', y: e('desplSaltos'), canal: 'desplSaltos' },
       ],
       etiquetaX: X, etiquetaY: 'Grados hacia el norte',
       titulo: 'Desplazamiento de los linajes desde el último solsticio',
     });
-    dibujarLineas($('g-mig-velocidad'), {
+    lineasDe('g-mig-velocidad', {
       x,
       series: [
         { nombre: 'Velocidad (media)', y: e('velMedia') },
-        { nombre: 'Su gen testigo (media)', y: e('testigoVelMedia'), discontinua: true },
+        { nombre: 'Su gen testigo (media)', y: e('testigoVelMedia'), discontinua: true, canal: 'testigoVelMedia' },
       ],
       etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad frente a su gen testigo',
     });
-    dibujarLineas($('g-mig-fracciones'), {
+    lineasDe('g-mig-fracciones', {
       x,
       series: [
         { nombre: 'Velocidad exactamente 0', y: e('inmoviles') },
@@ -512,19 +594,20 @@ function dibujarPestana() {
     dibujarApiladas($('g-energia'), {
       x,
       series: [
-        { nombre: 'Seguir vivo', y: e('gastoBase') },
-        { nombre: 'Mantener la capacidad', y: e('gastoCapacidad') },
-        ...(enMundo && enMundo.cromosoma === 'si' && enMundo.costeLetra > 0 ? [{ nombre: 'Letras del cromosoma', y: e('gastoCromosoma') }] : []),
-        { nombre: 'Moverse', y: e('movimiento') },
+        { nombre: nombreGastoBase(enMundo), y: e('gastoBase') },
+        { nombre: 'Mantener la capacidad', y: e('gastoCapacidad'), canal: 'gastoCapacidad' },
+        { nombre: 'Letras del cromosoma', y: e('gastoCromosoma'), canal: 'gastoCromosoma' },
+        { nombre: 'Daño del tóxico', y: e('gastoToxico'), canal: 'gastoToxico' },
+        { nombre: 'Moverse', y: e('movimiento'), canal: 'movimiento' },
         { nombre: 'Reproducirse', y: e('reproduccion') },
-        ...(enMundo && enMundo.testigos === 'cinco' ? [{ nombre: 'Genes testigo', y: e('gastoTestigos') }] : []),
-        { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria') },
+        { nombre: 'Genes testigo', y: e('gastoTestigos'), canal: 'gastoTestigos' },
+        { nombre: 'Reserva que no cupo en la cría', y: e('recorteCria'), canal: 'recorteCria' },
         { nombre: 'Luz que no cupo (reserva llena)', y: e('desperdicio') },
-      ],
+      ].filter((serie) => !serie.canal || enUso.ve(serie.canal)),
       etiquetaX: X, etiquetaY: 'Energía por organismo y ciclo',
       titulo: 'En qué se va la energía', normalizar: $('c-normalizar').checked,
     });
-    dibujarLineas($('g-llenado'), {
+    lineasDe('g-llenado', {
       x,
       series: [
         { nombre: 'Reserva media (energía / capacidad)', y: e('llenado') },
@@ -548,15 +631,15 @@ function dibujarPestana() {
     const marcasX = extinciones.map(({ especie, dia }) => ({
       x: (dia + 1) / s.diasPorAnio, color: colores[especie], nombre: `Extinción · ${nombres[especie] ?? especie}`,
     }));
-    dibujarLineas($('g-esp-poblacion'), {
+    lineasDe('g-esp-poblacion', {
       x, series: elegir(poblaciones), marcasX,
       etiquetaX: X, etiquetaY: 'Organismos', titulo: 'Organismos de cada especie',
     });
-    dibujarLineas($('g-esp-velocidad'), {
+    lineasDe('g-esp-velocidad', {
       x, series: elegir(velocidades),
       etiquetaX: X, etiquetaY: 'Casillas por ciclo', titulo: 'Velocidad media de cada especie',
     });
-    dibujarLineas($('g-esp-fidelidad'), {
+    lineasDe('g-esp-fidelidad', {
       x,
       series: presentes[2]
         ? [
@@ -570,7 +653,7 @@ function dibujarPestana() {
     });
   }
 
-  if (pestana === 'capacidades' && esc) dibujarCapacidades({ s, x, e, enMundo, X });
+  if (pestana === 'capacidades' && esc) dibujarCapacidades({ s, x, e, enMundo, X, lineasDe });
 
   if (pestana === 'estrategias' && s.hist2d) {
     const datos = Float32Array.from(s.hist2d, (v) => (v > 0 ? v : NaN));
@@ -599,14 +682,12 @@ setInterval(() => {
 // ---------------------------------------------------------------- Panel
 
 function actualizarPanel() {
-  // Los colores de los testigos que solo existen con uno por gen, solo entonces.
-  const cinco = Boolean(enMundo) && enMundo.testigos === 'cinco';
-  for (const op of $('s-color').querySelectorAll('[data-testigos="cinco"]')) op.hidden = !cinco;
-  const distancia = Boolean(enMundo) && conDistanciaHeredable(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-distancia="si"]')) op.hidden = !distancia;
-  for (const op of $('s-color').querySelectorAll('[data-toxicos="si"]')) op.hidden = !conToxicos(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-longitud="si"]')) op.hidden = !conLongitud(enMundo);
-  for (const op of $('s-color').querySelectorAll('[data-tipos-ataque="si"]')) op.hidden = !(tiposEnCromosoma(enMundo) > 1);
+  // Solo lo que hace algo con lo que hay puesto: los parámetros y los colores del mapa.
+  mostrarParametros($('formulario'), clavesVisibles(parametros, vivido));
+  for (const op of $('s-color').options) {
+    op.hidden = !colorConSentido(op.value, vivido ?? parametros);
+    op.disabled = op.hidden; // Safari no esconde las opciones: al menos, que no se puedan elegir
+  }
   const lista = $('avisos');
   const textos = avisos(parametros);
   if (avisoImportacion) textos.unshift(avisoImportacion);
@@ -707,11 +788,38 @@ async function cargarExperimento(carpeta) {
   try {
     experimento = await leerFicha(carpeta);
     // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
-    // longitud del cromosoma cambia, las letras.
-    const colorCapacidades = conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
+    // longitud del cromosoma cambia, las letras; con parásitos, quién los tiene; con uniones, las colonias.
+    const colorCapacidades = conUniones(experimento.parametros) ? 'colonia' : conParasitos(experimento.parametros) ? 'parasitos' : conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
     if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
       $('s-color').value = colorCapacidades;
       $('s-color').dispatchEvent(new Event('change'));
+    }
+    // Con rutas metabólicas los organismos solo se distinguen en qué rutas tienen: el mapa enseña
+    // eso de entrada, y su grupo de parámetros aparece desplegado.
+    if (experimento.parametros.rutas === 'si') {
+      if (!esColorDeRutas($('s-color').value)) {
+        $('s-color').value = 'rutas';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'rutas');
+    }
+    if (conParasitos(experimento.parametros)) abrirGrupo($('formulario'), 'parasitos');
+    if (conUniones(experimento.parametros)) abrirGrupo($('formulario'), 'uniones');
+    // Con la luz por zonas, lo que hay que ver de entrada es la altura.
+    if (conLuzPorZonas(experimento.parametros)) {
+      if (!Object.hasOwn(ESCALAS_LUZ, $('s-color').value)) {
+        $('s-color').value = 'altura';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'luz');
+    }
+    // Con el tamaño como gen, lo que hay que ver de entrada es el tamaño.
+    if (conTamano(experimento.parametros)) {
+      if (!Object.hasOwn(ESCALAS_CUERPO, $('s-color').value)) {
+        $('s-color').value = 'tamano';
+        $('s-color').dispatchEvent(new Event('change'));
+      }
+      abrirGrupo($('formulario'), 'cuerpo');
     }
     guardar('experimento', experimento);
     $('i-semilla').value = experimento.semilla;
@@ -729,6 +837,11 @@ async function cargarExperimento(carpeta) {
     const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
     if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
       || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
+      || (esColorDeRutas(modoColor) && experimento.parametros.rutas !== 'si')
+      || (modoColor === 'parasitos' && !conParasitos(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_UNIONES, modoColor) && !conUniones(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_LUZ, modoColor) && !conLuzPorZonas(experimento.parametros))
+      || (Object.hasOwn(ESCALAS_CUERPO, modoColor) && !conTamano(experimento.parametros))
       || (modoColor === 'letras' && !conLongitud(experimento.parametros))
       || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
       || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
@@ -903,6 +1016,14 @@ $('s-color').addEventListener('change', () => {
   mapaSucio = true;
   actualizarLeyenda();
 });
+$('leyenda-colores').addEventListener('change', (suceso) => {
+  const { canal } = suceso.target.dataset;
+  if (!canal) return;
+  coloresRgb = ponerColor(coloresEnMundo(coloresRgb, enMundo), canal, suceso.target.value);
+  guardar('coloresRgb', coloresRgb);
+  mapaSucio = true;
+  actualizarLeyenda();
+});
 $('b-reiniciar').addEventListener('click', crearMundo);
 $('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
 
@@ -944,18 +1065,21 @@ $('mapa').addEventListener('click', (suceso) => {
   trabajador.postMessage({ tipo: 'inspeccionar', celda: celdaElegida });
 });
 
-$('pestanas').addEventListener('click', (suceso) => {
-  const boton = suceso.target.closest('[data-pestana]');
-  if (!boton) return;
-  pestana = boton.dataset.pestana;
+function elegirPestana(nombre) {
+  pestana = nombre;
   for (const b of $('pestanas').querySelectorAll('[data-pestana]')) {
-    b.setAttribute('aria-selected', String(b === boton));
+    b.setAttribute('aria-selected', String(b.dataset.pestana === nombre));
   }
   for (const hoja of document.querySelectorAll('[data-hoja]')) {
     hoja.hidden = hoja.dataset.hoja !== pestana;
   }
   seriesSucias = true;
   pedirSeries();
+}
+
+$('pestanas').addEventListener('click', (suceso) => {
+  const boton = suceso.target.closest('[data-pestana]');
+  if (boton) elegirPestana(boton.dataset.pestana);
 });
 
 $('b-exportar-parametros').addEventListener('click', () => {
@@ -1016,6 +1140,7 @@ $('s-ritmo').value = leer('ritmo', '0');
 $('s-color').value = modoColor in ESCALAS ? modoColor : 'vel';
 modoColor = $('s-color').value;
 construirFormulario($('formulario'), parametros, alCambiarParametro);
+if (parametros.rutas === 'si') abrirGrupo($('formulario'), 'rutas');
 
 // La ficha recordada puede haber cambiado en el repositorio: se vuelve a leer.
 if (experimento && !(experimento.carpeta in NOMBRES_EXPERIMENTOS && experimento.parametros)) experimento = null;

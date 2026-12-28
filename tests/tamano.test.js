@@ -2,13 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { crearMundo, sembrar, colocar, cambiarParametros, energiaTotal } from '../js/motor/mundo.js';
+import { crearMundo, sembrar, colocar, cambiarParametros, campo, energiaTotal, organismoEn } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
-import { DEFINICIONES } from '../js/motor/parametros.js';
+import { DEFINICIONES, validar } from '../js/motor/parametros.js';
 import { estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
 import { costeDeCria } from '../js/motor/tamano.js';
 import { SERIES, BASE, tamanoInicial } from '../herramientas/tamano-series.mjs';
 import { cuenta, optimo } from '../herramientas/tamano-prediccion.mjs';
+import { detalleCuerpo, ESCALAS_CUERPO } from '../js/ui/cuerpo.js';
+import { clavesVisibles, colorConSentido } from '../js/ui/visibles.js';
 import { mundoMudo, verificarEstado, instantanea } from './ayudas.js';
 
 const ficha = JSON.parse(readFileSync(new URL('../experimentos/31-tamano-superficie-volumen/parametros.json', import.meta.url), 'utf8')).parametros;
@@ -131,4 +133,48 @@ test('tamaño: la cuenta da las raíces de lápiz y papel, y la ficha es la base
   const s = de('gasto-1.5');
   cerca(10 * s ** 3 + 90 * s, 40, 1e-4); // V·L·s³ + 3·M·Cf·s = 2·L·Cf
   assert.ok(Number.isNaN(de('todo-al-cubo')) && Number.isNaN(de('sin-coste-fijo')));
+});
+
+test('tamaño: con el cromosoma encendido, el almacén, el umbral y la reserva los fija el tamaño, y guardar y cargar continúa igual', () => {
+  const p = validar({ ...ficha, cromosoma: 'si', capacidades: 'absolutas', almacenCromosoma: 'si', umbralCromosoma: 'si', reservaCromosoma: 'si', columnas: 24, filas: 16 });
+  for (const clave of ['almacenCromosoma', 'umbralCromosoma', 'reservaCromosoma']) assert.equal(p[clave], 'no', clave);
+  const a = crearMundo(p, 9);
+  sembrar(a);
+  avanzar(a, 300);
+  assert.ok(a.N > 0);
+  for (let i = 0; i < a.N; i++) cerca(a.umbral[i], costeDeCria(a.p, a.tamano[i]));
+  const b = mundoDeEstado(estadoDeMundo(a));
+  avanzar(a, 300); avanzar(b, 300);
+  assert.deepEqual(instantanea(b), instantanea(a));
+  // Sin el gen de tamaño, las lecturas del cromosoma se quedan como estaban.
+  assert.equal(validar({ ...p, tamano: 'no', umbralCromosoma: 'si' }).umbralCromosoma, 'si');
+});
+
+test('tamaño: con un almacén de 1,2 crías, un cuerpo que gasta mucho por ciclo no llega nunca a criar (la pared de unico-b2.5)', () => {
+  // En unico-b2.5 la cría cuesta 30 y caben 36: tras pagar 0,5·s^2,5 quedan 30 o más solo hasta s = 12^(1/2,5) = 2,70.
+  const serie = SERIES.find((s) => s.nombre === 'unico-b2.5');
+  const crias = (tamano, almacenTamano) => {
+    const m = crearMundo({ ...ficha, ...serie.cambios, almacenTamano, sigmaTamano: 0, mortalidad: 0 }, 1);
+    colocar(m, 10, 10, { vel: 0, cap: 1e9, umbral: 0, reserva: 0, tamano }, 0);
+    avanzar(m, 600);
+    assert.ok(m.N > 0);
+    return m.cont.nacimientos;
+  };
+  assert.ok(crias(2.68, 1.2) > 0);
+  assert.equal(crias(2.72, 1.2), 0);
+  assert.ok(crias(2.72, 2) > 0);
+});
+
+test('tamaño: el mapa, la ficha del organismo y el panel lo enseñan solo si el gen está encendido', () => {
+  const m = crearMundo({ ...ficha, columnas: 16, filas: 8 }, 1);
+  colocar(m, 2, 3, { vel: 0, cap: 1, umbral: 0, reserva: 0, tamano: 1.5, testigoTamano: 0.5 }, 1);
+  assert.match(detalleCuerpo(organismoEn(m, 2 * 16 + 3)), /tamaño 1,5 \(testigo 0,5\)$/);
+  assert.equal(detalleCuerpo({ vel: 0 }), '');
+  assert.equal(campo(m, 'tamano', new Float64Array(128))[2 * 16 + 3], 1.5);
+  const sin = validar({ ...ficha, tamano: 'no' });
+  for (const modo of Object.keys(ESCALAS_CUERPO)) {
+    assert.equal(colorConSentido(modo, m.p), true);
+    assert.equal(colorConSentido(modo, sin), false);
+  }
+  assert.ok(clavesVisibles(m.p).has('expCaptacion') && !clavesVisibles(sin).has('expCaptacion') && clavesVisibles(sin).has('tamano'));
 });

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-label="Organismos que llevan la marca de la otra población, durante 8 años de contacto: algo más del 20 % con los genes en los mismos sitios, alrededor del 10 % con el cromosoma girado y del 3 % sin sexo">
+<title>Organismos que llevan la marca de la otra población, durante 8 años de contacto: algo más del 20 % con los genes en los mismos sitios, alrededor del 10 % con el cromosoma girado y del 3 % sin sexo</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .error { stroke-width: 1.5; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; }
+  }
+</style>
+<text x="4" y="16" text-anchor="start" class="suave">Organismos con la marca de la otra población (%)</text><line class="eje" x1="56" x2="550" y1="292" y2="292"/><text x="49" y="296" text-anchor="end" class="suave">0 %</text><line class="rejilla" x1="56" x2="550" y1="206" y2="206"/><text x="49" y="210" text-anchor="end" class="suave">10 %</text><line class="rejilla" x1="56" x2="550" y1="120" y2="120"/><text x="49" y="124" text-anchor="end" class="suave">20 %</text><line class="rejilla" x1="56" x2="550" y1="34" y2="34"/><text x="49" y="38" text-anchor="end" class="suave">30 %</text><text x="56" y="310" text-anchor="middle" class="suave">0</text><text x="179.5" y="310" text-anchor="middle" class="suave">2</text><text x="303" y="310" text-anchor="middle" class="suave">4</text><text x="426.5" y="310" text-anchor="middle" class="suave">6</text><text x="550" y="310" text-anchor="middle" class="suave">8</text><text x="303" y="332" text-anchor="middle" class="suave">Años desde que se tocan las dos poblaciones</text><path class="linea a" d="M56,292L117.8,164.3L179.5,120.1L241.3,102.3L303,81.4L364.8,80.5L426.5,79.7L488.3,87.5L550,105.2"/><path class="linea b" d="M56,281.7L117.8,226.2L179.5,208.8L241.3,194.3L303,199.9L364.8,181.7L426.5,194.7L488.3,204.5L550,202.4"/><path class="linea g" d="M56,281.7L117.8,279.1L179.5,278.4L241.3,274.9L303,269.8L364.8,270L426.5,275.3L488.3,271.9L550,269.7"/><circle class="fa" cx="560" cy="105.2" r="4"/><text x="568" y="109.2" text-anchor="start">mismos sitios</text><circle class="fb" cx="560" cy="202.4" r="4"/><text x="568" y="206.4" text-anchor="start">girado</text><circle class="fg" cx="560" cy="269.7" r="4"/><text x="568" y="273.7" text-anchor="start">girado, sin sexo</text>
+</svg>

@@ -1,0 +1,37 @@
+<!-- Descripción del experimento 25 (quedarse pegado a la madre), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/graficas-colonias.mjs -->
+<h3>25 · Quedarse pegado a la madre</h3>
+<p class="pregunta">Si una hija puede nacer unida a su madre y los que están unidos se defienden unos a otros, ¿acaban viviendo en colonias?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo es el de ataque, fotosíntesis y defensa</strong> (experimento 6), con el resultado de cada ataque decidido al azar.</li>
+    <li><strong>Cada organismo lleva un gen, el apego:</strong> la probabilidad de que cada hija suya nazca unida a él, en la casilla de al lado. Todos empiezan con 0. Una colonia es un grupo de organismos unidos.</li>
+    <li><strong>Para comerse a un organismo hay que ganarle a él y a todos los que están unidos a él.</strong> Esto lo hemos puesto nosotros en las reglas, y defender no cuesta nada. Con una ventaja así, era casi seguro que unirse se extendiera.</li>
+    <li><strong>El apego evoluciona:</strong> sube de 0 a 0,89 en los 12 mundos, y el 72 % de los organismos acaba en colonias de 5 o más. Si no se defienden, o si nadie ataca (y entonces defenderse no sirve de nada), no sube más que un gen que no hace nada (con las hijas sueltas a 3 casillas o menos; con 8, sube algo).</li>
+    <li><strong>Cuanto más defienden los unidos, más sube el apego, sin un salto.</strong> Con el 10 % de las veces ya se cumple el criterio que habíamos fijado, por poco; con el 3 %, no. En un tablero con menos borde, el 10 % podría no llegar.</li>
+    <li><strong>Es solo el primer paso.</strong> Viven en colonia, pero no se reparten el trabajo: no son organismos pluricelulares.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>El mapa enseña el tamaño de la colonia de cada organismo. Los grises están sueltos. Al empezar lo están todos; en uno o dos años casi todos viven en colonias. Las colonias no crecen sin fin: cuando muere uno, se parten por ahí. Al pulsar una casilla se ve cuántos unidos tiene ese organismo y cuál es su apego.</p>
+<p>Prueba a poner «Los unidos se defienden» en «no» y reinicia: quedan colonias pequeñas, que se deshacen enseguida. En «Color» están también el apego y su testigo, un gen que muta igual y no hace nada.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>De 6 a 12 mundos en cada caso, de 30 años.</p>
+<figure>
+  <img src="imagenes/apego.svg" alt="Apego con los años. Si los unidos se defienden, sube hasta 0,89 en los primeros años; si no, se queda en 0,43, por debajo de un gen que no hace nada" width="680">
+  <figcaption>Media de 12 mundos en cada línea. Un gen que no hace nada también sube desde 0, porque muta al azar, pero en promedio no pasa de la mitad.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/umbral.svg" alt="Cuánto sube el apego según cuántas veces defiende cada unido. Cuanto más defienden, más sube, sin un salto" width="680">
+  <figcaption>Cada punto es un mundo. Con el 3 % de las veces, el apego no se distingue de un gen que no hace nada, aunque queda por encima del de los mundos sin defensa.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/controles.svg" alt="Cuánto sube el apego en los controles. Sin defensa o sin ataques no sube, salvo un poco si las hijas sueltas nacen a ocho casillas o menos" width="680">
+  <figcaption>Si las hijas sueltas nacen a 8 casillas o menos, el apego sube algo aunque los unidos no se defiendan. No lo esperábamos. La causa principal son los bordes del tablero: con las mismas casillas y la mitad de borde, no se distingue de un gen que no hace nada (6 mundos en cada forma de tablero).</figcaption>
+</figure>
+<p>En los mundos con defensa, al que nace unido le va mucho mejor: a los 30 días vive el 55 %, frente al 7 % de los que nacen sueltos. Las muertes por ataque casi desaparecen: 118 comidos por organismo y año en los mundos sin defensa, y menos de 4 en los que la tienen. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el ataque y en parte porque los genes acaban siendo otros (menos ataque y más defensa que en los mundos sin ella).</p>
+<p>Resultados sin revisar por Juan Luis. La ficha tiene los criterios fijados antes de simular, todas las cifras y lo que no se puede decir. Todo vale para un tablero pequeño (64 × 32, salvo donde se dice otra forma) y un solo tamaño de mutación.</p>

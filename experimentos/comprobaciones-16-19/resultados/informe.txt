@@ -1,0 +1,80 @@
+## C1. Hallazgo 19.5: ¿es más corto el cromosoma con tóxicos? ¿Basta para acortarlo un gasto parecido al que no se puede resistir?
+base: 51,3 [46,6, 56,1] letras (12 de 12 semillas con vida) · ocupación 1,00 · nivel de fotosíntesis 10,5 · semillas 46,4 62,1 68,4 48,7 45,4 42,6 55,9 48,5 48,0 54,1 47,0 48,8
+toxicos: 48,0 [44,2, 51,9] letras (12 de 12 semillas con vida) · ocupación 0,76 · nivel de fotosíntesis 13,0 · semillas 53,0 48,8 37,1 53,2 45,6 47,3 43,3 44,4 40,3 54,4 52,5 56,2
+gasto: 49,5 [45,4, 53,6] letras (12 de 12 semillas con vida) · ocupación 1,00 · nivel de fotosíntesis 12,9 · semillas 44,6 53,7 42,0 40,3 46,9 46,1 52,9 43,4 52,9 61,3 55,4 54,3
+Base menos tóxicos: 3,3 [-2,5, 9,1]
+VEREDICTO C1: NO CONCLUYENTE.
+C1b: sin veredicto (falta la serie del gasto o el acortamiento no está confirmado).
+
+## C2. Artículo: ¿conviven las tres formas de vida en el mundo de las 03:32 con otras semillas? (tabla de código 0)
+mundo | encendido | N final | máximo de cazadores | tiempo que conviven, años 10-20 (3 % / 5 % / 10 %) | lo mismo con el umbral del ecuador | racha más larga con el 5 % | linaje duradero | dos montones en el corte: defensa / sin efecto | herencia de expuestas y protegidas | latitud media de cazadores, expuestas y protegidas (parte en las filas extremas)
+t0-s2 | sí | 50406 | 11 % | 20 % / 12 % / 1 % | 3 % / 0 % / 0 % | 0,3 años | sí | 10 % / 0 % | 0,88 y 0,37 | 47° (0,8 %), 40° (0,3 %), 35° (0,1 %)
+t0-s3 | sí | 55529 | 4 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,0 años | sí | 30 % / 0 % | 0,98 y 0,37 | 47° (0,6 %), 42° (0,4 %), 40° (0,3 %)
+t0-s4 | sí | 52190 | 11 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,4 años | no | 40 % / 0 % | — y — | 84° (7,7 %), 35° (0,0 %), 38° (0,0 %)
+t0-s5 | sí | 55817 | 9 % | 20 % / 3 % / 0 % | 0 % / 0 % / 0 % | 0,1 años | no | 0 % / 0 % | 0,77 y 0,47 | 81° (4,5 %), 61° (1,3 %), 38° (0,1 %)
+t0-s6 | sí | 55835 | 6 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,0 años | no | sin cazadores bastantes | — y — | 76° (5,3 %), 60° (1,5 %), 38° (0,2 %)
+t0-s7 | sí | 55107 | 9 % | 16 % / 7 % / 0 % | 7 % / 2 % / 0 % | 0,2 años | no | 13 % / 0 % | 0,43 y 0,33 | 59° (2,6 %), 41° (0,3 %), 37° (0,1 %)
+t0-s8 | sí | 50200 | 9 % | 18 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,1 años | no | 0 % / 0 % | — y — | 82° (4,5 %), 44° (0,0 %), 36° (0,0 %)
+t0-s9 | sí | 55369 | 36 % | 20 % / 4 % / 0 % | 7 % / 4 % / 0 % | 1,5 años | sí | 62 % / 0 % | 0,83 y 0,56 | 57° (1,4 %), 42° (0,4 %), 38° (0,2 %)
+t0-s10 | sí | 56245 | 6 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,1 años | no | 56 % / 0 % | 0,87 y 0,87 | 68° (1,5 %), 42° (0,4 %), 37° (0,1 %)
+t0-s11 | sí | 56078 | 13 % | 35 % / 24 % / 0 % | 0 % / 0 % / 0 % | 0,9 años | no | 46 % / 0 % | 0,55 y 0,43 | 73° (1,2 %), 44° (0,6 %), 35° (0,0 %)
+t0-s12 | sí | 54745 | 37 % | 37 % / 3 % / 0 % | 0 % / 0 % / 0 % | 1,2 años | sí | 32 % / 0 % | 0,71 y 0,54 | 59° (0,8 %), 49° (0,6 %), 36° (0,1 %)
+t0-s13 | sí | 51802 | 8 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,0 años | no | 0 % / 0 % | -0,00 y — | 51° (0,9 %), 41° (0,4 %), 40° (0,2 %)
+VEREDICTO C2 (corte principal, 5 %; umbral por fila): NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Con el corte del 10 %: NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Con el umbral del ecuador, como en el artículo: con el 5 %, NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %); con el 10 %, NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Medida de apoyo (racha seguida de 2 años o más con el 5 %, en cualquier momento): NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Mundos con algún linaje duradero de cazadores: PASA A VECES, y con 12 mundos no se puede decir si en más o en menos de la mitad: 4 de 12 (IC del 95 %: de 10 % a 65 %). Encendidos: 12 de 12.
+
+El mundo del artículo (semilla 1), con las dos clasificaciones; no cuenta para los veredictos:
+mundo | encendido | N final | máximo de cazadores | tiempo que conviven, años 10-20 (3 % / 5 % / 10 %) | lo mismo con el umbral del ecuador | racha más larga con el 5 % | linaje duradero | dos montones en el corte: defensa / sin efecto | herencia de expuestas y protegidas | latitud media de cazadores, expuestas y protegidas (parte en las filas extremas)
+t0-s1 | sí | 56075 | 36 % | 76 % / 47 % / 14 % | 82 % / 63 % / 15 % | 3,0 años | sí | 41 % / 0 % | 0,90 y 0,90 | 35° (0,1 %), 44° (0,6 %), 40° (0,0 %)
+
+## C2b. ¿Son «expuestas» y «protegidas» dos grupos, o dos lados de un corte?
+La defensa tiene dos montones, separados por el corte, más de la mitad del tiempo en 2 de 11 mundos con cazadores (IC del 95 %: de 2 % a 52 %).
+VEREDICTO C2b: NO CONCLUYENTE.
+En la frase de C2 NO se puede escribir «tres formas de vida», sino «cazadores y plantas a los dos lados de su ataque típico».
+
+## C3. El mismo mundo con las tablas de código 1, 2 y 10
+mundo | encendido | N final | máximo de cazadores | tiempo que conviven, años 10-20 (3 % / 5 % / 10 %) | lo mismo con el umbral del ecuador | racha más larga con el 5 % | linaje duradero | dos montones en el corte: defensa / sin efecto | herencia de expuestas y protegidas | latitud media de cazadores, expuestas y protegidas (parte en las filas extremas)
+t1-s2 | sí | 55564 | 6 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,1 años | no | 0 % / 0 % | 0,89 y 0,54 | 78° (14,7 %), 44° (1,1 %), 41° (0,3 %)
+t2-s2 | sí | 53470 | 8 % | 22 % / 4 % / 0 % | 0 % / 0 % / 0 % | 0,2 años | no | 16 % / 0 % | 0,38 y 0,38 | 79° (5,4 %), 40° (0,2 %), 39° (0,0 %)
+t10-s2 | sí | 54384 | 10 % | 8 % / 4 % / 1 % | 0 % / 0 % / 0 % | 0,4 años | no | 17 % / 0 % | 0,25 y 0,06 | 57° (3,9 %), 42° (0,4 %), 40° (0,3 %)
+t1-s3 | sí | 56215 | 7 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,1 años | no | sin cazadores bastantes | — y — | 81° (9,2 %), 44° (0,9 %), 40° (0,3 %)
+t2-s3 | sí | 55742 | 4 % | 2 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,0 años | no | 73 % / 0 % | — y — | 68° (1,3 %), 49° (0,4 %), 38° (0,3 %)
+t10-s3 | sí | 52981 | 19 % | 25 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,7 años | no | 14 % / 0 % | — y — | 85° (8,5 %), 41° (0,6 %), 38° (0,0 %)
+t1-s4 | sí | 53954 | 6 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,1 años | no | 12 % / 0 % | 0,91 y 0,60 | 78° (12,7 %), 41° (0,0 %), 39° (0,0 %)
+t2-s4 | sí | 53516 | 8 % | 13 % / 3 % / 0 % | 6 % / 2 % / 0 % | 0,2 años | sí | 26 % / 0 % | 0,98 y 0,76 | 57° (8,0 %), 43° (0,1 %), 39° (0,0 %)
+t10-s4 | sí | 53871 | 11 % | 0 % / 0 % / 0 % | 0 % / 0 % / 0 % | 0,2 años | no | 21 % / 0 % | 0,52 y 0,75 | 79° (13,4 %), 41° (0,1 %), 39° (0,0 %)
+t1-s5 | sí | 55325 | 10 % | 89 % / 51 % / 0 % | 66 % / 37 % / 0 % | 1,9 años | sí | 86 % / 0 % | 0,93 y 0,77 | 46° (0,9 %), 42° (0,4 %), 36° (0,0 %)
+t2-s5 | sí | 55380 | 10 % | 25 % / 0 % / 0 % | 3 % / 0 % / 0 % | 0,2 años | sí | 3 % / 0 % | 0,65 y 0,64 | 53° (1,0 %), 42° (0,4 %), 33° (0,0 %)
+t10-s5 | sí | 54341 | 21 % | 45 % / 16 % / 0 % | 0 % / 0 % / 0 % | 1,4 años | sí | 87 % / 0 % | 0,98 y 0,37 | 76° (2,2 %), 36° (0,4 %), 42° (0,0 %)
+VEREDICTO C3 (corte principal, 5 %; umbral por fila): ES POCO FRECUENTE, menos de la mitad de los mundos: 1 de 12 (IC del 95 %: de 0 % a 38 %).
+Con el corte del 10 %: NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Con el umbral del ecuador, como en el artículo: con el 5 %, NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %); con el 10 %, NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Medida de apoyo (racha seguida de 2 años o más con el 5 %, en cualquier momento): NO SE REPITE, y no pasa de algo más de uno de cada cuatro mundos: 0 de 12 (IC del 95 %: de 0 % a 26 %).
+Mundos con algún linaje duradero de cazadores: PASA A VECES, y con 12 mundos no se puede decir si en más o en menos de la mitad: 4 de 12 (IC del 95 %: de 10 % a 65 %). Encendidos: 12 de 12.
+Cumplen, por tabla: la 0, 0 de 12; la 1, 1 de 4; la 2, 0 de 4; la 10, 0 de 4. Prueba exacta de que las cuatro son iguales: p = 0,500.
+VEREDICTO C3b: NO CONCLUYENTE: no se ha visto que dependa de la tabla, pero solo se vería una diferencia grande.
+
+## C4. Hallazgo 19.1: ¿hay una longitud óptima? ¿Deja huella la de partida? (120 años)
+Desde 20: años 90-120, 59,7 [55,6, 63,8] letras (desviación entre semillas, 6,4; 12 semillas)
+Desde 40: años 90-120, 75,1 [67,8, 82,5] letras (desviación entre semillas, 11,6; 12 semillas)
+Desde 80: años 90-120, 86,4 [76,9, 96,0] letras (desviación entre semillas, 15,1; 12 semillas)
+40 menos 20: años 90-120, 15,4 [5,3, 25,6] (98,3 %) → distintas. Años 50-60, 14,9 [9,2, 20,6]. Cambio entre los años 50-60 y 110-120, -0,5 [-8,7, 7,8] → no se ve que se acerquen ni que se separen. Huella: deja huella.
+80 menos 40: años 90-120, 11,3 [-3,0, 25,6] (98,3 %) → no concluyente. Años 50-60, 25,4 [18,4, 32,5]. Cambio entre los años 50-60 y 110-120, -13,9 [-24,3, -3,4] → se acercan. Huella: no concluyente.
+80 menos 20: años 90-120, 26,7 [14,0, 39,5] (98,3 %) → distintas. Años 50-60, 40,3 [33,2, 47,5]. Cambio entre los años 50-60 y 110-120, -14,3 [-25,0, -3,7] → se acercan. Huella: deja huella.
+VEREDICTO C4 (óptimo): SE CONFIRMA que en 120 años no se llega a una longitud única.
+VEREDICTO C4 (huella): de 20 a 40, deja huella; de 40 a 80, no concluyente.
+
+## C5. Experimento 16: ¿hay persecución entre armas y talones? (3 armas, últimos 30 de 40 años)
+γ = 1, 12 semillas. Cambios del arma más eficaz: 20,0 [18,0, 22,0]; en los repartos testigo, 11,8 [9,4, 14,1]; sorteándola cada año, 19,3.
+Giro con retrasos de hasta 60 días (el que decide): 0,702 [0,686, 0,718]; en los testigos, -0,013 [-0,033, 0,007]; diferencia, 0,715 [0,689, 0,740].
+Giro con retrasos de hasta 120 días: 0,499 [0,487, 0,512]; en los testigos, -0,019 [-0,050, 0,012]; diferencia, 0,519 [0,486, 0,551].
+Giro con retrasos de hasta 360 días: 0,146 [0,139, 0,154]; en los testigos, -0,043 [-0,098, 0,012]; diferencia, 0,189 [0,134, 0,244].
+VEREDICTO C5 (γ = 1): SE CONFIRMA que hay persecución.
+γ = 1.5, 12 semillas. Cambios del arma más eficaz: 20,3 [18,6, 21,9]; en los repartos testigo, 9,8 [8,3, 11,4]; sorteándola cada año, 19,3.
+Giro con retrasos de hasta 60 días (el que decide): 0,686 [0,662, 0,710]; en los testigos, 0,000 [-0,015, 0,016]; diferencia, 0,686 [0,654, 0,718].
+Giro con retrasos de hasta 120 días: 0,641 [0,621, 0,662]; en los testigos, 0,003 [-0,023, 0,030]; diferencia, 0,638 [0,603, 0,673].
+Giro con retrasos de hasta 360 días: 0,163 [0,152, 0,174]; en los testigos, 0,015 [-0,037, 0,066]; diferencia, 0,149 [0,090, 0,207].
+VEREDICTO C5 (γ = 1.5): SE CONFIRMA que hay persecución.

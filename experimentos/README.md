@@ -10,8 +10,9 @@ Cada experimento tiene su carpeta, con todo lo necesario para repetirlo sin toca
 | `descripcion.html` | Lo que enseña la app debajo de las gráficas al cargar el experimento: un resumen del ecosistema y sus reglas, y después el detalle y lo que se ha encontrado. Fragmento de HTML con rutas relativas a la carpeta. |
 | `imagenes/` | Capturas del mapa, gráficas e infografías de la descripción. Salen de `herramientas/capturas.mjs` y `herramientas/graficas-descripciones.mjs`. |
 
-Un solo motor (`js/motor/`) ejecuta todos los experimentos: lo único que cambia de uno a otro
-son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
+Un solo motor (`js/motor/`) ejecuta todos los experimentos menos el 20: lo único que cambia de uno a otro
+son los parámetros. El 20 es un autómata propio, sin azar (`js/automatas/`), y en vez de `parametros.json`
+lleva `modelo-propio.json`. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFICACION.md).
 
 Los experimentos están clasificados por la característica de los ecosistemas que estudian, de las
 numeradas en [FILOSOFIA.md](../FILOSOFIA.md). El número de cada experimento es su identificador y no
@@ -20,22 +21,27 @@ cambia: es el de su carpeta, y va por orden de creación.
 | Característica | Nº | Experimento | Pregunta | Etiqueta de git |
 |---|---|---|---|---|
 | **1. Biodiversidad** | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
-| **2. Cooperación y comercio** | | *ninguno propio; el 6 la toca con el gen de parentesco* | | |
+|  | 24 | [Parásitos con un hospedador modelo](24-parasitos/EXPERIMENTO.md) (también de la 6 y de la D) | Si cada parásito solo infecta a los que se parecen a su modelo, ¿ser raro protege y da biodiversidad? | — |
+| **2. Cooperación y comercio** | | *ninguno propio; la tocan el 6, con el gen de parentesco, y el 27, que mira si se deja pasar luz a los parientes* | | |
 | **3. Medio físico** | 5 | Barreras geográficas (reservado: código hecho y experimento diseñado, sin ejecutar) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? | — |
-| **4. Pluricelularidad** | | *ninguno todavía* | | |
+|  | 27 | [Competencia por la luz](27-competencia-por-la-luz/EXPERIMENTO.md) (también de la 2) | Si la luz se reparte por zonas y por orden, ¿se acapara más de lo que conviene a todos? ¿Se deja pasar a los parientes? ¿Qué para la carrera por ser el más alto? | — |
+| **4. Pluricelularidad** | 25 | [Quedarse pegado a la madre](25-colonias/EXPERIMENTO.md) (toca de refilón la 2) | Si las hijas pueden nacer unidas a su madre y los unidos se defienden, ¿evoluciona el quedarse pegado? ¿Cómo de grande tiene que ser la ventaja? | — |
 | **5. Orden a partir del caos** | 8 | [Cromosoma circular](08-cromosoma-circular/EXPERIMENTO.md) | Si se siembran cromosomas al azar, ¿se enciende la vida sola? | sin etiqueta; está en `main` |
 | | 8, segunda parte (es de la característica 1, biodiversidad) | [Varias capacidades en el cromosoma](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) | Si las capacidades compiten por el sitio del cromosoma, ¿salen formas de vida distintas? | sin etiqueta; está en `main` |
 | | 8, tercera parte (es de la característica 1, biodiversidad) | [Tóxicos en medio tablero](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) | Si cada parte del tablero pide una capacidad distinta, ¿sale una forma de vida para cada sitio? | sin etiqueta; está en `main` |
 |  | 17 | [Rutas metabólicas al azar](17-rutas-metabolicas/EXPERIMENTO.md) | Con una química sorteada al azar, ¿se quedan los organismos con las rutas que los hacen viables? | — |
+|  | 32 | [Rutas metabólicas con nutrientes y tóxicos](32-nutrientes-y-toxicos/EXPERIMENTO.md) | Si el medio da sustancias distintas según el sitio, ¿aparece un metabolismo propio de cada zona? | — |
 | **6. Complejidad** | 4 | [Plantas, herbívoros y carnívoros](04-depredadores/EXPERIMENTO.md) | ¿Es más estable un ecosistema con carnívoros que sin ellos? | sin etiqueta; está en `main` |
-| **7. Reproducción sexual** | | *ninguno todavía* | | |
+| **7. Reproducción sexual** | 23 | [Sexo en el cromosoma](23-sexo-en-el-cromosoma/EXPERIMENTO.md) | Si una cría mezcla el cromosoma de dos organismos, ¿se queda el gen que lo hace? ¿Hasta qué coste, y en qué ambientes? | — |
 | **8. Ritmo de la evolución** | 19 | [La longitud del cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md) | Si se insertan y borran letras y cada una cuesta, ¿qué longitud es la óptima en cada ecosistema? | sin etiqueta; está en `main` |
-| **9. Ciclo vital** | | *ninguno todavía* | | |
+|  | 21 | [La escasez de fósiles de transición](21-fosiles-de-transicion/EXPERIMENTO.md) | Si una presión nueva obliga a cambiar a una especie, ¿la hunde tanto que la transición casi no deja fósiles? ¿Y cambia por eso más deprisa? | — |
+| **9. Ciclo vital** | 22 | [Crías baratas o caras según la latitud](22-crias-baratas-o-caras/EXPERIMENTO.md) | ¿Se dan crías más baratas donde la tierra se vacía y se repuebla cada año? | — |
 | **10. Dispersión y migración** | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 |  | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 |  | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
-| **11. Complejidad a partir de reglas simples** | | *ninguno todavía* | | |
-| **12. Callejones evolutivos sin salida** | | *ninguno todavía; el candidato es una variante del 8* | | |
+| **11. Complejidad a partir de reglas simples** | 20 | [El Juego de la Vida con depredadores](20-automatas-presa-depredador/EXPERIMENTO.md) (también de la 5; no usa el motor: se ve en [automatas.html](../automatas.html)) | Con cuatro reglas y sin azar, ¿salen solos el ciclo de presa y depredador, el caos y, del caos, estructuras? | — |
+| **12. Callejones evolutivos sin salida** | 18 | [Callejones en el cromosoma](18-callejones/EXPERIMENTO.md) | Si un gen se ha desarrollado pegado a otro, ¿se queda corto para siempre? ¿Le abre la salida que las copias se sumen? | sin etiqueta; está en `main` |
+|  | 8, réplica de una parte del artículo | [La puerta trasera](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) | ¿Se escapa de un callejón pasando por cazadora en mundos nuevos? ¿Es lo habitual? ¿Hace falta? | sin etiqueta; está en `main` |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas
 para experimentos futuros, recogidas de notas de 2003 a hoy, están en [IDEAS.md](IDEAS.md).
