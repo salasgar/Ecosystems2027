@@ -2,8 +2,10 @@
 
 **Característica:** 1, biodiversidad ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-25): motor montado y probado con tests; hecha la fase 0 (piloto).** Falta elegir la
-combinación de la fase 1 (ver «Resultados»). Todo lo que esta ficha dice que «pasará» es una
+**Estado (2026-12-25): motor montado y probado con tests; hecha la fase 0 (piloto).** Hecha también la fase 1:
+**la selección no favorece a la vez a especialistas y generalistas** en ninguna de las diez combinaciones. Corregido el
+28-12-2026 con una auditoría y con 12 semillas nuevas para 3 armas y `γ` = 1 y 1,5 (`experimentos/comprobaciones-16-19/RESULTADOS.md`,
+en `main`); cambios aprobados por Juan Luis. Todo lo que esta ficha dice que «pasará» es una
 predicción, escrita antes de simular. El mecanismo está en
 `js/motor/armas.js` y sus tests en `tests/armas.test.js` (43; los 39 primeros, escritos a partir de
 esta ficha y no del código); con `armas = 0` los experimentos
@@ -394,13 +396,64 @@ organismos de 2 048).
 Las ocho tardaron 14 minutos con 6 hilos: unos 10 s de hilo por año y semilla. A ese ritmo, la fase 1
 (2 400 años-semilla) son unos 70 minutos con 6 hilos; con 5 armas puede ser más.
 
-**Qué combinación pasa a la fase 1: pendiente de Juan Luis.** El criterio de la ficha es «la más cercana
+**Qué combinación pasa a la fase 1.** Juan Luis eligió el 2026-12-25 la propuesta de abajo. El criterio de la ficha es «la más cercana
 a la base que pase». Empatan dos, a un solo cambio de la base (luz 4 con `frecuenciaAtaque` 0,2, y luz 4
 con `aprovechamientoPresa` 1), y en ninguna hay cazadores entre los que medir la convivencia, que es la
 pregunta de la fase 1. Propuesta de Claude: **`ganancia=10 aprovechamientoPresa=0.5
 frecuenciaAtaque=0.2`**, la más cercana a la base que pasa y tiene cazadores (dos cambios; un 14 %, unos
 280 por muestra). La alternativa es quedarse en luz 4 y medir la convivencia entre los armados (`W ≥ 10`),
 que es cambiar el criterio.
+
+### Fase 1 (barrido), 2026-12-25 y 26
+
+`γ` × número de armas, con `ganancia=10 aprovechamientoPresa=0.5 frecuenciaAtaque=0.2`, semillas 1 a 6, 40
+años, motor del commit `0e4a79d`. Medias de los últimos 10 años y de las seis semillas. Las diez corridas
+terminaron sin fallos, en 2 h 32 min con 6 hilos. Informes, series y mapas en `resultados/barrido-*`.
+
+| Armas | `γ` | Ingreso de presas | ¿≥ 10 % en las seis? | Cazadores | Especialistas (testigo) | Intermedios | Generalistas (testigo) |
+|---|---|---|---|---|---|---|---|
+| 3 | 0,5 | 18,7 % | sí | 1,8 % | 6 % (11) | 60 % | **34 %** (31) |
+| 3 | 1 | 15,3 % | sí | 13 % | **18 %** (12) | 62 % | 20 % (31) |
+| 3 | 1,5 | 12,3 % | no (5) | 28 % | **31 %** (12) | 57 % | 12 % (30) |
+| 3 | 2 | 8,5 % | no (1) | 35 % | **42 %** (16) | 50 % | 8 % (22) |
+| 3 | 3 | 2,8 % | no (0) | 40 % | **56 %** (8) | 41 % | 3 % (30) |
+| 5 | 0,5 | 18,0 % | sí | 2,2 % | 0,4 % (1,1) | 84 % | **16 %** (13) |
+| 5 | 1 | 14,0 % | sí | 22 % | **0,8 %** (0,5) | 90 % | 9 % (14) |
+| 5 | 1,5 | 7,6 % | no (0) | 46 % | **2,4 %** (0,6) | 92 % | 6 % (13) |
+| 5 | 2 | 4,7 % | no (0) | 64 % | **4,3 %** (1,1) | 92 % | 3 % (11) |
+| 5 | 3 | 0,9 % | no (0) | 84 % | **11 %** (0,9) | 88 % | 0,7 % (6) |
+
+Los porcentajes de especialistas, intermedios y generalistas son entre los cazadores; en negrita, el grupo
+que supera a su testigo.
+
+**Según los criterios de la ficha:**
+
+- **Convivencia: no, en las diez (0 de 6 semillas en todas).** En ninguna superan los dos grupos a la vez
+  a su testigo. Con `γ = 0,5` solo lo superan los generalistas; de `γ = 1` en adelante, solo los especialistas
+  (con 5 armas y `γ` = 1 o 2, la diferencia con el testigo no se distingue de cero: +0,3 [−0,2, 0,8] y +3,2
+  [−0,3, 6,7] puntos). Con 3 armas y `γ` de 1 a 1,5 los dos están presentes (más del 10 % de los cazadores cada
+  uno en casi todas las semillas), pero hay menos generalistas de los que habría sin selección.
+- **Persecución: confirmada con 3 armas y `γ` de 1 y 1,5** (giro de 0,70 y 0,69; en los testigos, −0,01 y 0,00).
+  Los cambios anuales no la demuestran: son los de un sorteo. En las otras ocho no está comprobada. El
+  mosaico de talones supera de media al del testigo en las diez, por poco (de 0,6 a 6 puntos), y no en
+  todas las semillas.
+- **Nadie tiene el talón en su propia arma: sí, en las diez** (correlación de −0,36 a −0,69 entre los cazadores).
+- **No hay señal de niveles tróficos:** a los cazadores se los comen en proporción a los que hay, con razones de
+  0,81 a 1,16; en 12 semillas nuevas por `γ`, 1,00 [0,99, 1,01] con 1 y 0,94 [0,92, 0,95] con 1,5.
+- **La caza aporta más del 10 % de la energía en todas las semillas solo con `γ ≤ 1`;** con `γ = 0,5` la hacen
+  casi toda plantas armadas. Al subir `γ` las armas pierden eficacia y la caza da menos,
+  pero el número de cazadores sube (no se ha comprobado por qué).
+
+**Frente a las predicciones:** la 2 no se cumple. No sale «solo generalistas» con `γ ≤ 1` ni «solo
+especialistas» con `γ` grande: `γ` desplaza la población hacia un lado u otro, y los intermedios son el
+grupo mayor salvo con 3 armas y `γ = 3`. La 3 se ha comprobado solo en dos de las diez, y ahí se cumple; la 4 no: no hay señal de niveles tróficos. Con 5 armas
+casi no hay especialistas.
+
+**Lectura (de Claude, sin comprobar):** `γ` parece decidir solo hacia dónde empuja la selección, igual
+para todos; para que los dos extremos ganen a la vez haría falta algo que premie ser distinto del vecino o
+del conjunto, que este montaje no da con fuerza suficiente. El ancho del histograma no sirve de prueba.
+
+**Fases 2 a 4: sin correr.** La fase 1 no da convivencia y la ficha dice que entonces se anota y se replantean.
 
 ## Decisiones
 
@@ -416,11 +469,11 @@ que es cambiar el criterio.
 | Al escribir la herramienta: las medidas de los «armados» (`W ≥ 10`) y el mosaico del reparto testigo | Claude, 2026-12-25; **sin revisar por Juan Luis** |
 | La opción `siembraArmas = plantas`; los valores por defecto `costeDefensaMitad = 0,2` y `sigmaGastoDefensa = 0,02` (en la fase 3 se prueban además `k` = 0,05 y 1); hasta 8 armas | Claude, 2026-12-25; propuesta aceptada por Juan Luis ese día (16.1, 16.2 y 16.3 de `notas/decisiones-pendientes-2026-12-25.txt`) |
 | Gen de parentesco con su umbral, como opción apagada por defecto | Juan Luis, 2026-12-25 (16.4 del mismo archivo) |
+| La fase 1 se hace con `ganancia=10 aprovechamientoPresa=0.5 frecuenciaAtaque=0.2`, sin cambiar el criterio de convivencia | Propuesta de Claude, elegida por Juan Luis el 2026-12-25 |
 | Número 16 | Claude, 2026-12-25: del 9 al 15 están reservados para el reparto EXP y el 7 quedó sin dueño claro al pasar el cromosoma circular al 8 |
 
 ## Lo que falta
 
-1. **Elegir la combinación de la fase 1** (la decide Juan Luis, ver «Resultados») y correrla; según
-   salga, las demás.
+1. **Replantear**, con Juan Luis, a la vista de la fase 1: las fases 2 a 4 están sin correr.
 2. **Interfaz**: los parámetros ya salen en el panel de la app, pero falta pintar en el mapa las
    armas y los talones, la opción del selector «Experimento» y la `descripcion.html`.

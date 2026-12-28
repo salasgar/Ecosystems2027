@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027, experimento 16 (especialistas y generalistas)
 
-Actualizado: 2026-12-25 · Sesiones previas: 2
+Actualizado: 2026-12-29 · Sesiones previas: 3
 
 ## Objetivo
 
@@ -21,24 +21,21 @@ se ha fusionado en `main` ni se ha hecho push: el experimento no está terminado
 - **Fase 0 (piloto): hecha** el 2026-12-25 con el commit `a81c4ed`. Tabla y lectura en el apartado
   «Resultados» de la ficha; informes en `resultados/piloto-*.txt`. Cinco de las ocho combinaciones pasan
   el criterio «hay quien vive de cazar», pero solo las de luz 10 tienen cazadores (`W ≥ 50`).
-- **Fases 1 a 4 e interfaz: sin empezar.** No queda ninguna simulación del experimento 16 corriendo.
+- **Fase 1: hecha** el 2026-12-25 y 26. Resultado negativo: en ninguna de las diez combinaciones
+  favorece la selección a la vez a especialistas y generalistas. Tabla y lectura en «Resultados» de la ficha.
+- **Textos de la fase 1 corregidos** el 2026-12-28, con cambios aprobados por Juan Luis: persecución confirmada solo
+  con 3 armas y `γ` de 1 y 1,5, y sin señal de niveles tróficos. Los datos están en `main`, en
+  `experimentos/comprobaciones-16-19/RESULTADOS.md`.
+- **Fases 2 a 4 e interfaz: sin empezar.** No queda ninguna simulación del experimento 16 corriendo.
 
 ## Siguiente paso
 
-1. **Preguntar a Juan Luis con qué combinación se hace la fase 1.** El criterio de la ficha deja un empate
-   entre dos combinaciones de luz 4 en las que no hay cazadores, así que no sirven para medir la
-   convivencia. Propuesta ya escrita en la ficha: `ganancia=10 aprovechamientoPresa=0.5
-   frecuenciaAtaque=0.2`. Él no ha contestado todavía.
-2. **Lanzar la fase 1** cuando lo diga (no la ha autorizado aún), con las órdenes del apartado «Órdenes» de
-   la ficha y esa combinación en `$ELEGIDA`: 10 combinaciones, 6 semillas, 40 años; unos 70 minutos con 6
-   hilos, quizá más con 5 armas. En `zsh`, `$ELEGIDA` con varias opciones no se parte en palabras: lanzarlo
-   con `bash`. Con límite de tiempo (`perl -e 'alarm N; exec @ARGV' orden…`) y mirando cada cierto tiempo si
-   merece la pena seguir.
-3. Leer los informes con los criterios de la ficha y escribir el resultado en «Resultados».
+1. **Replantear con él** qué se hace tras el resultado negativo: cerrar el experimento así, correr la fase 2
+   o 3 de todos modos, o añadir una regla que premie ser distinto. Revisar antes si el criterio (los dos grupos
+   por encima de su testigo) podía cumplirse, sin cambiarlo por cuenta propia.
 
-Banda de modelo para retomar: MEDIO (Sonnet 5.5, esfuerzo Medio) — lanzar corridas ya escritas y leer
-informes con criterios ya fijados. Interpretar la fase 1 o replantear el criterio de convivencia es ALTO
-(Opus 5.5, esfuerzo Alto).
+Banda de modelo para retomar: ALTO (Opus 5.6, esfuerzo Alto) — interpretar un resultado negativo y
+replantear el diseño.
 
 ## Decisiones tomadas
 
@@ -58,6 +55,7 @@ informes con criterios ya fijados. Interpretar la fase 1 o replantear el criteri
 | Gen de parentesco como opción apagada por defecto; las corridas previstas van sin él. Lo primero lo decidió Juan Luis | Lo mismo, punto 16.4. Para no mezclar dos mecanismos |
 | Un experimento **terminado** se fusiona en `main` y se sube a GitHub sin preguntar, con los tests en verde y los anteriores iguales. Decidido por Juan Luis | Punto E.1 de ese archivo. Procedimiento en `/Users/salasgar/Documents/git/Ecosystems2027/reparto-experimentos/proyecto.md`, «Fusión en `main` y subida» |
 | En la herramienta, **sin revisar por Juan Luis**: medidas de los «armados» (`W ≥ 10`) y mosaico del reparto testigo | Casi nadie llega a `W ≥ 50`, y los vecinos se parecen también solo por ser parientes |
+| Fase 1 con `ganancia=10 aprovechamientoPresa=0.5 frecuenciaAtaque=0.2`. Decidido por Juan Luis el 2026-12-25 | La combinación más cercana a la base que pasa el criterio y tiene cazadores |
 
 ## Descartado — no volver a proponer
 
