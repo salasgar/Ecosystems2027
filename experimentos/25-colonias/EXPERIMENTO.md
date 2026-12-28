@@ -373,6 +373,9 @@ tablero) y le salió 0,249 con 16 filas y 0,000 con 64; la tanda, en esos años,
 - **b.** El de 32 × 64 es menor que el de 64 × 32, también con el intervalo entero por encima de 0, y su media es la mitad o menos.
 - **Los bordes son la causa principal** si se cumplen a y b. **Influyen**, sin que se vea que sean la principal, si solo se cumple a. **No son los bordes** si el intervalo de la diferencia de a cabe entre −0,05 y 0,05. Si queda entero
   por debajo de 0, es al revés de lo previsto. Con cualquier otro resultado, no concluyente.
+- **Si se cumplen dos a la vez, manda la primera de esta lista:** causa principal, influyen, no son los bordes, al revés. Así, una diferencia pequeña pero segura, por ejemplo de 0,01 a 0,04, se lee como «influyen»; con el signo contrario, como «no son los
+  bordes».
+- **Si falta alguna de las 6 semillas de un tablero, o se extingue, no hay respuesta:** sin datos bastantes.
 
 **Lo que no dirá:** si los bordes actúan por los intentos de cría que se pierden fuera o porque junto a los polos hay menos vecinos que ataquen. Tampoco dónde queda el umbral de la pregunta 6 en un tablero con menos borde.
 
