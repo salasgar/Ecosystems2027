@@ -233,6 +233,8 @@ ningún criterio ni se ha vuelto a simular nada. El informe malo se guarda en [r
 | B5 | no concluyente con los dos valores | SÍ con los dos |
 | C, ¿son mayoría los que piden mucho? | no en los seis valores | sí con f = 0,8, 0,9 y 0,95 |
 
+También cambió el juicio de la predicción 5 (solos, al menos el doble de despacio): de no concluyente con los cinco valores a sí con 1,1 y 1,3 y no con 0,5, 0,7 y 0,9.
+
 **Los veredictos:**
 
 | Criterio | Cifra | Veredicto |

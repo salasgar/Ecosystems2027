@@ -1,6 +1,6 @@
 # Traspaso: experimento 30 (sucesión ecológica en tierra nueva)
 
-**Estado (28-12-2026):** tanda hecha (36 series, 432 simulaciones, 12 semillas, sin cortes) y analizada, con `origin/main` (`3d7b8d5`) juntado en la rama `experimento-30`. Primera revisión de las conclusiones hecha (`notas/jornada-2026-12-26/revisiones/conclusiones-30.md`, en el árbol principal) y sus cambios, puestos. Pendiente de la segunda pasada y de fusionar en `main`. Sin revisar por Juan Luis.
+**Estado (28-12-2026):** tanda hecha (36 series, 432 simulaciones, 12 semillas, sin cortes) y analizada, con `origin/main` (`3d7b8d5`) juntado en la rama `experimento-30`. Conclusiones revisadas por otro agente en dos pasadas (`notas/jornada-2026-12-26/revisiones/conclusiones-30.md`, en el árbol principal); los cambios que pidió están hechos. **Fusionado en `main` y subido el 28-12-2026.** Sin revisar por Juan Luis.
 
 - Ficha, criterios, resultados y hallazgos: `experimentos/30-sucesion-ecologica/EXPERIMENTO.md`. Los criterios y las predicciones están en los commits hasta `8d75fe8`, anteriores a la tanda, y no se han tocado. Lo mirado después está aparte y marcado.
 - **Un fallo de programa corregido después de la tanda:** `sucesion-analisis.mjs` usaba el puesto de cada semilla como corte de «pedir mucho», así que ninguna se medía con el de 0,4. El informe se ha rehecho desde los mismos datos, y hay un test que lo vigila. Cambiaron A (de NO a no concluyente), D (de «no en este plazo» a SÍ), B4, B5 y las mayorías de C; el informe malo está en `resultados/informe-original-con-fallo.md`.
