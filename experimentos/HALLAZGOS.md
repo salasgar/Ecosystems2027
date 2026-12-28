@@ -535,7 +535,7 @@ letra, 64 × 32 casillas y 50 años como mucho.
 
 Ficha: [25-colonias/EXPERIMENTO.md](25-colonias/EXPERIMENTO.md). **Sin revisar por Juan Luis.**
 Primer paso de la característica 4: vivir en colonia, sin reparto del trabajo. La defensa compartida está puesta en las reglas, y defender no cuesta nada. Todo vale para 64 × 32
-casillas, 30 años y un solo tamaño de mutación del apego (0,05). El apego es la probabilidad de que cada hija nazca unida a su madre. Con una defensa tan grande y gratis, un sí en 25.1 era casi seguro; lo informativo es 25.2.
+casillas, salvo donde se dice otra forma, 30 años y un solo tamaño de mutación del apego (0,05). El apego es la probabilidad de que cada hija nazca unida a su madre. Con una defensa tan grande y gratis, un sí en 25.1 era casi seguro; lo informativo es 25.2.
 
 - **25.1. Si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero:** el apego sube de 0 a 0,893 (0,891 a 0,896) en las 12 semillas, y se llega a lo mismo empezando en 1 (6 semillas). Sin esa defensa, y con las hijas sueltas a 3 casillas o menos, se queda
   en 0,427 (12 semillas), por debajo de un gen que no hace nada (0,503). Si las hijas sueltas nacen siempre al lado, sale igual (0,893; 12 semillas).
@@ -547,5 +547,5 @@ casillas, 30 años y un solo tamaño de mutación del apego (0,05). El apego es 
 - **25.5. Con colonias, las muertes por ataque casi desaparecen:** de 118 comidos por organismo y año en los mundos sin esa defensa a 3,75 en los que la tienen. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el
   ataque y en parte porque los genes acaban siendo otros (el de ataque, 1,49 en vez de 4,45; el de defensa, 41 en vez de 33). El 72 % vive en colonias de 5 o más; la mayor de los diez últimos años tiene 46, y la mayor de los 30 años, 61 (12 semillas).
 - **25.6. Nacer unido, sin defensa pero con ataques, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas), y la causa principal son los bordes del tablero.**
-  Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo. Cómo ayudan los bordes es una
+  Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo, pero después de ver el 0,111 y una prueba corta con el mismo resultado. Cómo ayudan los bordes es una
   hipótesis: los intentos de poner una hija suelta más allá de un polo se pierden, y a las unidas les pasa menos. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.

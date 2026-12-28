@@ -8,7 +8,7 @@ Toca de refilón la 2 (cooperación entre parientes).
 **En resumen.** Si los que están unidos se defienden unos a otros, quedarse pegado a la madre evoluciona: el apego sube de 0 a 0,89 en las 12 semillas. Sin esa defensa, o si nadie ataca, no.
 Con una defensa tan grande y gratis, ese sí era casi seguro. Dice más lo que pasa al debilitarla: cuanto más defienden los unidos, más sube el apego, sin un salto. Con el 10 % de las veces ya se cumple el criterio fijado, por poco; con el 3 %, no.
 La defensa está puesta en las reglas; lo que sale solo es que la unión se extienda y que la mayoría acabe viviendo en colonias. Las muertes por ataque casi desaparecen, aunque se ataca igual. Una cosa salió al revés de lo previsto:
-si las hijas sueltas nacen a 8 casillas o menos, el apego sube algo aunque unirse no dé nada. La causa principal son los bordes del tablero: con las mismas casillas y la mitad de borde, no sube más que un gen que no hace nada.
+si las hijas sueltas nacen a 8 casillas o menos, el apego sube algo aunque unirse no dé nada. La causa principal son los bordes del tablero: con las mismas casillas y la mitad de borde, no se distingue de un gen que no hace nada.
 
 Es solo el **primer paso**: vivir en colonia. Que los miembros de una colonia se repartan el trabajo queda fuera (ver «Lo que queda para después»).
 La idea viene de las notas de Juan Luis recogidas en [IDEAS.md](../IDEAS.md#superorganismos-y-pluricelulares).
@@ -355,7 +355,7 @@ la madre tiene que volver a probar. A una hija unida, que nace al lado, le pasa 
 - **Hay otras dos explicaciones posibles.** Una, el hueco que deja el ataque (ver «3. El coste»). Otra, que los polos sean un refugio, con menos vecinos que ataquen, del que la hija suelta se aleja y la unida no. En contra de esta: en `r8-ancla`, la que ya
   ha nacido unida no deja más a los 30 días (−0,014; −0,055 a 0,026). La ventaja parece estar en nacer más veces.
 - **Es una hipótesis.** Se comprueba con las mismas casillas en otra forma, sin cambiar nada más: con 16 filas la ventaja de la unida sería de 1,30, y con 64, de 1,06. Si son los bordes, el apego tiene que subir más con 16 y menos con 64. Es lo que salió
-  en una prueba corta del revisor, de 2 semillas por tablero. La ampliación, con 6, lo confirma.
+  en una prueba corta del revisor, de 2 semillas por tablero. La ampliación, con 6, confirma que son los bordes, no cómo actúan.
 - **Toca también a la pregunta 6, y sobre todo al 10 %.** En `lejos-def0.1`, el último día, el exceso es de 0,199 junto a los polos (0,135 a 0,263) y de 0,120 en el centro (0,072 a 0,168): 0,079 de diferencia (0,020 a 0,138; 6 semillas). En un tablero con
   menos borde podría no llegar al 0,15. Una prueba corta del revisor (16 × 128, 3 semillas, años 4 a 8) dio 0,145, frente a 0,203 en la tanda en esos mismos años; con tan pocas semillas no es concluyente. La comparación con `lejos-ancla` tiene los mismos bordes en las dos series, así que el sí de la 1 no depende de esto.
 
@@ -397,11 +397,11 @@ tablero) y le salió 0,249 con 16 filas y 0,000 con 64; la tanda, en esos años,
 - **b.** 64 × 32 menos 32 × 64: 0,111 (0,064 a 0,158), y el exceso de 32 × 64 es menos de la mitad del de 64 × 32. **Sí.**
 - **Las semillas de 64 × 32 son otras,** las de la tanda. Estaba previsto: los tableros se comparan como muestras independientes, no por parejas. Pero ese 0,111 ya se conocía al fijar el criterio, así que b se apoya en un dato visto. En a, los dos tableros son nuevos.
 - **El veredicto de la pregunta 3 con radio 8 no cambia.** Tampoco se cumple con menos borde lo que yo esperaba, un coste algo mayor que con radio 3: con 32 × 64 el exceso no baja de 0 de forma clara. Ese tablero también tiene bordes; sin ninguno no se ha probado.
-- **Un aviso para el criterio principal:** con 16 filas, el exceso pasa de 0,15 sin que unirse dé ninguna ventaja. Solo con el testigo habría parecido un sí. Por eso hace falta comparar con el mismo tablero sin defensa, como se hizo con `lejos-ancla`.
+- **Un aviso para el criterio principal:** con 16 filas, el exceso pasa de 0,15 sin que los unidos se defiendan. Solo con el testigo habría parecido un sí. Por eso hace falta comparar con el mismo tablero sin defensa, como se hizo con `lejos-ancla`.
 
 **Hasta dónde llega.** Son las mismas 2 048 casillas en tres formas, con un solo radio (8), una sola condición (sin defensa y con ancla), 30 años y 6 semillas por forma. Con radio 3, que es el de las series que deciden, no se ha cambiado la forma del tablero.
 
-**Por qué ayudan los bordes: hipótesis.** Lo que sigue es posterior y no decide nada ([bordes-posterior.txt](resultados/bordes-posterior.txt)). La explicación de los intentos perdidos encaja en las tres formas: nacen más hijas unidas de las que tocarían por el apego de la madre, y tanto más cuanto más borde.
+**Por qué ayudan los bordes: hipótesis.** Lo que sigue es posterior y no decide nada ([bordes-posterior.txt](resultados/bordes-posterior.txt)). La explicación de los intentos perdidos da cuenta de la mayor parte en las tres formas: nacen más hijas unidas de las que tocarían por el apego de la madre, y tanto más cuanto más borde.
 
 | | 128 × 16 | 64 × 32 | 32 × 64 |
 |---|---|---|---|
@@ -413,7 +413,7 @@ Con 32 y 64 filas nacen algunas más de las que da esa cuenta, así que puede ha
 
 ## Hallazgos
 
-Sin revisar por Juan Luis. Todo vale para 64 × 32 casillas, 30 años y un solo tamaño de mutación del apego (0,05).
+Sin revisar por Juan Luis. Todo vale para 64 × 32 casillas, salvo donde se dice otra forma, 30 años y un solo tamaño de mutación del apego (0,05).
 
 - **25.1. Si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero:** el apego sube de 0 a 0,893 (0,891 a 0,896) en las 12 semillas, y se llega a lo mismo empezando en 1 (6 semillas). Sin esa defensa, y con las hijas sueltas a 3 casillas o menos, se queda
   en 0,427 (12 semillas), por debajo de un gen que no hace nada (0,503). Si las hijas sueltas nacen siempre al lado, sale igual (0,893; 12 semillas).
@@ -425,7 +425,7 @@ Sin revisar por Juan Luis. Todo vale para 64 × 32 casillas, 30 años y un solo 
 - **25.5. Con colonias, las muertes por ataque casi desaparecen:** de 118 comidos por organismo y año en los mundos sin esa defensa a 3,75 en los que la tienen. Se ataca igual, pero casi nunca sale bien: en parte porque los unidos paran el
   ataque y en parte porque los genes acaban siendo otros (el de ataque, 1,49 en vez de 4,45; el de defensa, 41 en vez de 33). El 72 % vive en colonias de 5 o más; la mayor de los diez últimos años tiene 46, y la mayor de los 30 años, 61 (12 semillas).
 - **25.6. Nacer unido, sin defensa pero con ataques, no cuesta nada si las sueltas nacen al lado y cuesta poco si nacen a 3 casillas o menos (−0,075; 12 semillas en cada caso). Si nacen a 8 o menos, al revés de lo previsto, el apego sube algo (+0,111; 6 semillas), y la causa principal son los bordes del tablero.**
-  Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo. Cómo ayudan los bordes es una
+  Con las mismas casillas y el doble de borde (128 × 16) sube +0,223; con la mitad (32 × 64) no se distingue de un gen que no hace nada (0,000; −0,045 a 0,045; 6 semillas en cada forma). El criterio se fijó antes de simularlo, pero después de ver el 0,111 y una prueba corta con el mismo resultado. Cómo ayudan los bordes es una
   hipótesis: los intentos de poner una hija suelta más allá de un polo se pierden, y a las unidas les pasa menos. Sin ataques, el apego queda algo más bajo que con ellos, también con las sueltas al lado (25.3), y no se sabe por qué.
 
 ## Límites de los resultados

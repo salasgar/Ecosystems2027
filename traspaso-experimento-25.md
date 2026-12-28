@@ -1,7 +1,7 @@
 # Traspaso: experimento 25 (quedarse pegado a la madre)
 
 **Estado (28-12-2026):** tanda hecha y analizada, con `origin/main` (`f022c98`) ya juntado en la rama `experimento-25`. Revisión independiente de
-las conclusiones, dos pasadas, aplicadas. **Fusionado en `main` y subido el 28-12-2026** (767 tests en verde). **La ampliación de los bordes ha corrido y está analizada en la rama; falta su revisión y volver a fusionar.** Sin revisar por Juan Luis.
+las conclusiones, dos pasadas, aplicadas. **Fusionado en `main` y subido el 28-12-2026** (767 tests en verde). La ampliación de los bordes, hecha después, también está revisada, fusionada y subida ese mismo día. Sin revisar por Juan Luis.
 
 - Ficha, criterios, resultados y hallazgos: `experimentos/25-colonias/EXPERIMENTO.md`. Los criterios se fijaron en `cc53348`, antes de la tanda, y no se han tocado.
 - Motor: `js/motor/uniones.js`, con enganches en `ciclo.js`, `capacidades.js`, `mundo.js` y `serializar.js`. Apagado por defecto y sin gastar azar. Apagado, los experimentos anteriores dan lo mismo que en `main` (el azar incluido).
