@@ -53,6 +53,33 @@ En el control, las estrategias en el tablero cambian un poco con el lado porque 
 | Regiones de 32, hueco 8 % | −0,14 | −0,14 | +0,15 | −0,013 | −0,11 | +0,2 | −0,0078 ± 0,16 | 2+ 4− | no |
 | Regiones de 32, hueco 16 % | −0,043 | −0,081 | +0,13 | +0,064 | +0,059 | +0,037 | +0,027 ± 0,08 | 4+ 2− | no |
 
+### Cuántas veces más estrategias hay en el tablero que en una región, últimos 10 años (exploratorio)
+
+| Disposición | s1 | s2 | s3 | s4 | s5 | s6 | Media ± IC 95 % | Signos | ¿Efecto? |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|
+| Regiones de 8, hueco 8 % | +0,24 | +0,24 | +0,31 | +0,22 | +0,25 | +0,23 | +0,25 ± 0,034 | 6+ 0− | **sí** |
+| Regiones de 8, hueco 16 % | +0,11 | +0,2 | +0,2 | +0,2 | +0,2 | +0,17 | +0,18 ± 0,038 | 6+ 0− | **sí** |
+| Regiones de 16, hueco 4 % | +0,028 | +0,08 | +0,044 | +0,046 | +0,039 | +0,025 | +0,044 ± 0,021 | 6+ 0− | **sí** |
+| Regiones de 16, hueco 8 % | +0,04 | +0,059 | +0,03 | +0,047 | +0,057 | +0,05 | +0,047 ± 0,011 | 6+ 0− | **sí** |
+| Regiones de 16, hueco 16 % | +0,022 | +0,039 | +0,032 | +0,018 | +0,011 | +0,036 | +0,026 ± 0,012 | 6+ 0− | **sí** |
+| Regiones de 32, hueco 4 % | +0,0063 | +0,012 | +0,023 | −0,0014 | −0,002 | +0,014 | +0,0086 ± 0,01 | 4+ 2− | no |
+| Regiones de 32, hueco 8 % | −0,0066 | +0,015 | +0,0033 | +0,008 | −0,0014 | +0,01 | +0,0048 ± 0,0084 | 4+ 2− | no |
+| Regiones de 32, hueco 16 % | −0,0051 | +0,017 | +0,011 | +0,005 | −0,0015 | +0,0024 | +0,0048 ± 0,0086 | 4+ 2− | no |
+
+### Estrategias en el tablero, por tramos de años (exploratorio; media de las seis semillas)
+
+| Tablero | 0-1 | 1-5 | 5-10 | 10-20 | 20-30 | 30-40 |
+|---|---:|---:|---:|---:|---:|---:|
+| Sin barreras | 5,22 | 4,69 | 4,58 | 4,65 | 4,72 | 4,73 |
+| Regiones de 8, hueco 8 % | 6,06 | 5,62 | 5,31 | 5,17 | 5,08 | 5,03 |
+| Regiones de 8, hueco 16 % | 5,96 | 5,33 | 5,07 | 4,94 | 4,87 | 4,85 |
+| Regiones de 16, hueco 4 % | 5,75 | 4,98 | 4,86 | 4,76 | 4,75 | 4,75 |
+| Regiones de 16, hueco 8 % | 5,73 | 4,90 | 4,75 | 4,73 | 4,74 | 4,71 |
+| Regiones de 16, hueco 16 % | 5,77 | 4,95 | 4,83 | 4,77 | 4,76 | 4,75 |
+| Regiones de 32, hueco 4 % | 5,32 | 4,72 | 4,59 | 4,65 | 4,76 | 4,74 |
+| Regiones de 32, hueco 8 % | 5,23 | 4,55 | 4,54 | 4,61 | 4,73 | 4,75 |
+| Regiones de 32, hueco 16 % | 5,24 | 4,73 | 4,69 | 4,73 | 4,79 | 4,78 |
+
 ### Año en que cada tipo baja del 0,1 % y no vuelve a superarlo
 
 Media de las seis semillas; «—» si no baja en ninguna. Entre paréntesis, en cuántas no baja. Diferencias: en cuántas semillas baja más tarde (+) o antes (−) que en el control; no bajar cuenta como más tarde que cualquier año.
@@ -252,6 +279,24 @@ Separación del gen menos la de su testigo, en el mismo tablero (media ± IC 95 
 | Sin barreras, regiones de 8 | −0,17 ± 0,082 (0+ 6−) | −0,19 ± 0,088 (0+ 6−) | −0,03 ± 0,084 (3+ 3−) | +0,0092 ± 0,12 (3+ 3−) |
 | Regiones de 8, hueco 8 % | −0,27 ± 0,035 (0+ 6−) | −0,081 ± 0,093 (1+ 5−) | −0,082 ± 0,046 (0+ 6−) | −0,043 ± 0,051 (1+ 5−) |
 | Regiones de 8, hueco 16 % | −0,23 ± 0,081 (0+ 6−) | −0,093 ± 0,051 (0+ 6−) | −0,069 ± 0,064 (1+ 5−) | −0,011 ± 0,056 (3+ 3−) |
+
+### Genes del reparto frente a la media de los testigos, año 40 (exploratorio)
+
+El ataque y la defensa no tienen testigo propio: se restan de la media de los cuatro que hay. Positivo: las regiones se diferencian más en ese gen que en los que no hacen nada (media ± IC 95 %, signos).
+
+| Tablero | ataque | defensa |
+|---|---:|---:|
+| Sin barreras, regiones de 32 | −0,15 ± 0,043 (0+ 6−) | −0,15 ± 0,038 (0+ 6−) |
+| Regiones de 32, hueco 4 % | −0,23 ± 0,069 (0+ 6−) | −0,23 ± 0,064 (0+ 6−) |
+| Regiones de 32, hueco 8 % | −0,28 ± 0,054 (0+ 6−) | −0,26 ± 0,058 (0+ 6−) |
+| Regiones de 32, hueco 16 % | −0,21 ± 0,04 (0+ 6−) | −0,21 ± 0,035 (0+ 6−) |
+| Sin barreras, regiones de 16 | −0,22 ± 0,045 (0+ 6−) | −0,2 ± 0,039 (0+ 6−) |
+| Regiones de 16, hueco 4 % | −0,43 ± 0,038 (0+ 6−) | −0,4 ± 0,05 (0+ 6−) |
+| Regiones de 16, hueco 8 % | −0,36 ± 0,05 (0+ 6−) | −0,32 ± 0,061 (0+ 6−) |
+| Regiones de 16, hueco 16 % | −0,34 ± 0,027 (0+ 6−) | −0,31 ± 0,026 (0+ 6−) |
+| Sin barreras, regiones de 8 | −0,26 ± 0,026 (0+ 6−) | −0,23 ± 0,03 (0+ 6−) |
+| Regiones de 8, hueco 8 % | −0,44 ± 0,024 (0+ 6−) | −0,33 ± 0,024 (0+ 6−) |
+| Regiones de 8, hueco 16 % | −0,4 ± 0,042 (0+ 6−) | −0,32 ± 0,053 (0+ 6−) |
 
 ### Separación de los genes de verdad en el año 40, menos el control (media ± IC 95 %, signos)
 

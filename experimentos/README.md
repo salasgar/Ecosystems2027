@@ -18,6 +18,7 @@ son los parámetros. El modelo está descrito en [ESPECIFICACION.md](../ESPECIFI
 | 1 | [El coste de moverse](01-coste-de-moverse/EXPERIMENTO.md) | ¿Compensa pagar por desplazarse? ¿Cuánto se mueven? | `experimento-1` |
 | 2 | [Dos especies](02-dos-especies/EXPERIMENTO.md) | Errantes contra organismos con rumbo: ¿se extingue una? | `experimento-2` |
 | 3 | [Herencia del rumbo](03-herencia-del-rumbo/EXPERIMENTO.md) | ¿Cuál de las tres especies gana y hacia dónde evoluciona la fidelidad? | `experimento-3` |
+| 5 | [Barreras geográficas](05-barreras-geograficas/EXPERIMENTO.md) | Si se divide el ecosistema en regiones semiaisladas, ¿se vuelve más estable o más inestable? ¿Favorecen las barreras la deriva genética? | rama `barreras` |
 | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | rama `experimento-6` |
 
 Los hallazgos de todos, juntos y numerados, están en [HALLAZGOS.md](HALLAZGOS.md). Las ideas

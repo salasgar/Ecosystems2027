@@ -101,7 +101,9 @@ const ladoDe = (d) => Number(d.slice(1, 3));
 const huecoDe = (d) => Number(d.slice(5, 7));
 const primeraFila = [...control.values()][0].values().next().value[0];
 const GENES = Object.keys(primeraFila).filter((k) => k.startsWith('sep_') && !k.startsWith('sep_test')).map((k) => k.slice(4));
+const GENES_REPARTO = GENES.filter((g) => /^(ataque|defensa)/.test(g));
 const ANIOS = Math.round(Math.max(...[...control.values()].flatMap((s) => [...s.values()].map((f) => f.at(-1).anio))));
+const TRAMOS_ESTR = [[0, 1], [1, 5], [5, 10], [10, 20], [20, 30], [30, ANIOS]];
 const ANIOS_DERIVA = [...[1, 10, 20, 30].filter((a) => a < ANIOS), ANIOS];
 
 // ---------------------------------------------------------------------------
@@ -152,6 +154,8 @@ function medidas(filas) {
     D: media(finales.map((f) => f.D)),
     paz: anioDePaz(filas),
   };
+  m.vecesTablero = m.estrTablero / m.estrRegion;
+  for (const [a, b] of TRAMOS_ESTR) m[`estr${a}a${b}`] = media(filas.filter((f) => f.anio > a + 1e-9 && f.anio <= b + 1e-9).map((f) => f.estrategiasTablero));
   for (const a of ANIOS_DERIVA) {
     const f = enAnio(a);
     m[`testigos${a}`] = f ? f.sep_testMedia : NaN;
@@ -160,6 +164,7 @@ function medidas(filas) {
   m.crecimiento = m[`testigos${ANIOS}`] - m.testigos1;
   for (const t of TIPOS) m[`baja_${t}`] = anioDeBaja(filas, t);
   for (const [g, t] of PAREJAS) m[`genMenosTestigo_${g}`] = m[`${g}${ANIOS}`] - m[`${t}${ANIOS}`];
+  for (const g of GENES_REPARTO) m[`repartoMenosTestigos_${g}`] = m[`${g}${ANIOS}`] - m[`testigos${ANIOS}`];
   return m;
 }
 
@@ -233,6 +238,16 @@ p('## Pregunta 1: estabilidad');
 p();
 tablaContraControl(`Estrategias en el tablero, media de los últimos ${ANIOS_FINALES} años (medida principal)`, 'estrTablero');
 tablaContraControl(`Estrategias por región, media de los últimos ${ANIOS_FINALES} años`, 'estrRegion');
+
+tablaContraControl(`Cuántas veces más estrategias hay en el tablero que en una región, últimos ${ANIOS_FINALES} años (exploratorio)`, 'vecesTablero');
+
+p('### Estrategias en el tablero, por tramos de años (exploratorio; media de las seis semillas)');
+p();
+p('| Tablero | ' + TRAMOS_ESTR.map(([a, b]) => `${a}-${b}`).join(' | ') + ' |');
+p('|---|' + TRAMOS_ESTR.map(() => '---:').join('|') + '|');
+p(`| Sin barreras | ${TRAMOS_ESTR.map(([a, b]) => cifra(media(valoresControl(LADOS[0], `estr${a}a${b}`)))).join(' | ')} |`);
+for (const d of DISPOSICIONES) p(`| ${nombreDisp(d)} | ${TRAMOS_ESTR.map(([a, b]) => cifra(media(valores(d, `estr${a}a${b}`)))).join(' | ')} |`);
+p();
 
 p('### Año en que cada tipo baja del 0,1 % y no vuelve a superarlo');
 p();
@@ -319,6 +334,17 @@ for (const lado of LADOS) {
   for (const d of DISPOSICIONES.filter((x) => ladoDe(x) === lado)) p(`| ${nombreDisp(d)} | ${PAREJAS.map(([g]) => celdaGT(valores(d, `genMenosTestigo_${g}`))).join(' | ')} |`);
 }
 p();
+p(`### Genes del reparto frente a la media de los testigos, año ${ANIOS} (exploratorio)`);
+p();
+p('El ataque y la defensa no tienen testigo propio: se restan de la media de los cuatro que hay. Positivo: las regiones se diferencian más en ese gen que en los que no hacen nada (media ± IC 95 %, signos).');
+p();
+p('| Tablero | ' + GENES_REPARTO.join(' | ') + ' |');
+p('|---|' + GENES_REPARTO.map(() => '---:').join('|') + '|');
+for (const lado of LADOS) {
+  p(`| Sin barreras, regiones de ${lado} | ${GENES_REPARTO.map((g) => celdaGT(valoresControl(lado, `repartoMenosTestigos_${g}`))).join(' | ')} |`);
+  for (const d of DISPOSICIONES.filter((x) => ladoDe(x) === lado)) p(`| ${nombreDisp(d)} | ${GENES_REPARTO.map((g) => celdaGT(valores(d, `repartoMenosTestigos_${g}`))).join(' | ')} |`);
+}
+p();
 p(`### Separación de los genes de verdad en el año ${ANIOS}, menos el control (media ± IC 95 %, signos)`);
 p();
 p('| Disposición | ' + GENES.join(' | ') + ' |');
@@ -342,6 +368,7 @@ const fila = (d1, d2) => {
     return `${conSigno(r.m, n)} ± ${cifra(r.semi, n)} (${r.mas}+ ${r.menos}−)`;
   }).join(' | ')} |`);
 };
+const antesDeComparar = salida.length;
 const huecos = [...new Set(DISPOSICIONES.map(huecoDe))].sort((a, b) => a - b);
 const id = (lado, h) => `r${String(lado).padStart(2, '0')}-h${String(h).padStart(2, '0')}`;
 for (const lado of LADOS) {
@@ -352,21 +379,24 @@ for (const h of huecos) {
   const ls = LADOS.filter((l) => datos.has(id(l, h)));
   for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) fila(id(ls[j], h), id(ls[i], h));
 }
+if (salida.length === antesDeComparar) p('Sin comparaciones: en esta tanda no hay dos disposiciones con el mismo tamaño de región ni con el mismo hueco.');
 p();
 
 // --- Regla de la segunda tanda
-p('## Regla de la segunda tanda');
-p();
-p('Fijada de antemano: la disposición que más se aleja del control en estrategias en el tablero, la que más se aleja en separación de los testigos y, si es la misma, la segunda en separación. «Se aleja» = valor absoluto de la diferencia media.');
-p();
-const orden = (clave) => DISPOSICIONES.map((d) => [d, resumenDiferencias(dif(d, clave)).m]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
-const porEstr = orden('estrTablero');
-const porSep = orden(`testigos${ANIOS}`);
-p(`- Estrategias en el tablero, de más a menos lejos: ${porEstr.map(([d, m]) => `${d} (${conSigno(m)})`).join(', ')}.`);
-p(`- Separación de los testigos, año ${ANIOS}: ${porSep.map(([d, m]) => `${d} (${conSigno(m)})`).join(', ')}.`);
-const primera = porEstr[0][0];
-const segunda = porSep[0][0] !== primera ? porSep[0][0] : porSep[1][0];
-p(`- **Salen: ${primera} y ${segunda}.**`);
-p();
+if (tanda === '1') {
+  p('## Regla de la segunda tanda');
+  p();
+  p('Fijada de antemano: la disposición que más se aleja del control en estrategias en el tablero, la que más se aleja en separación de los testigos y, si es la misma, la segunda en separación. «Se aleja» = valor absoluto de la diferencia media.');
+  p();
+  const orden = (clave) => DISPOSICIONES.map((d) => [d, resumenDiferencias(dif(d, clave)).m]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const porEstr = orden('estrTablero');
+  const porSep = orden(`testigos${ANIOS}`);
+  p(`- Estrategias en el tablero, de más a menos lejos: ${porEstr.map(([d, m]) => `${d} (${conSigno(m)})`).join(', ')}.`);
+  p(`- Separación de los testigos, año ${ANIOS}: ${porSep.map(([d, m]) => `${d} (${conSigno(m)})`).join(', ')}.`);
+  const primera = porEstr[0][0];
+  const segunda = porSep[0][0] !== primera ? porSep[0][0] : porSep[1][0];
+  p(`- **Salen: ${primera} y ${segunda}.**`);
+  p();
+}
 
 console.log(salida.join('\n'));
