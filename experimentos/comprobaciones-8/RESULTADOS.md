@@ -18,7 +18,7 @@ son 9 y 13,5 veces más corrientes. La 1 es la prueba limpia; la 2 cambia tambi�
 | 2C | 8.12: no se mantienen cazadores | **No concluyente:** se mantienen en 1 de 48 |
 | 2D | 8.13: hay más tipos con el cromosoma largo | **Se confirma** |
 
-La cuarta comprobación del plan (8.26, uno y cuatro tipos de ataque) se ha añadido después, y no está simulada: es la tanda `compC-3`. No cambia nada de lo de aquí.
+La cuarta comprobación del plan (8.26, uno y cuatro tipos de ataque) se añadió después: son otras 40 simulaciones (tanda `compC-3`), analizadas el 30-12-2026. Está [más abajo](#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826) y no cambia nada de lo de aquí.
 
 Entre corchetes, el intervalo del 95 % entre semillas. «Posterior» marca lo mirado después de ver los datos: ayuda a leerlos, pero no cambia ningún veredicto. La tabla 0 son las seis semillas ya publicadas.
 
@@ -132,6 +132,60 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 **Predicciones.** 2A (de 17 a 21): acertada con la tabla 1, corta con la 2. 2B (defensa perdida y reproducción conservada): acertada con la 1, no con la 2. 2C (ninguno): fallada por una. 2D: acertada.
 
+## Cuarta comprobación: la depredación con uno y con cuatro tipos de ataque (8.26)
+
+**Medido** (30-12-2026). 40 simulaciones con semillas nuevas, todas terminadas: un tipo, 201 a 208; cuatro, 201 a 212; con 150 y 300 letras, tabla de la nota, 100 años, medias de los años 50 a 100. Las muertes son los totales exactos entre la primera y la última muestra de la ventana. Sin revisar por Juan Luis. Criterios y predicciones, en [PLAN.md](PLAN.md), comiteados antes de simular; las cifras salen con `ataques.mjs` ([informe](resultados/ataques/informe.txt)).
+
+| | Pregunta | 150 letras | 300 letras |
+|---|---|---|---|
+| | Supervivientes, con 1 y con 4 tipos | 8 de 8 y 11 de 12 | 7 de 8 y 12 de 12 |
+| | Muertes por depredación, 1 tipo | 6,1 % [5,3 a 6,8] | 6,4 % [5,9 a 7,0] |
+| | Muertes por depredación, 4 tipos | 44,3 % [38,5 a 50,1] | 42,4 % [34,3 a 50,5] |
+| 4A | Puntos que añaden cuatro tipos sobre uno | 38,2 [32,4 a 44,1]: **se confirma** | 36,0 [27,9 a 44,1]: **se confirma** |
+| 4B | ¿Se queda corta la cifra publicada (31 % y 25 %)? | **Sí**; la de la auditoría (46 %) cabe | **Sí**; la de la auditoría (36 %) cabe |
+| 4C | Comidos al día, veces | 12,4 [9,6 a 16,1]; la auditoría decía 15: cabe | 10,6 [7,4 a 15,1]; la auditoría decía 7: **no cabe** |
+| 4D | Las demás muertes al día, veces | 1,00 [1,00 a 1,01]: **no cambian** | 1,00 [0,99 a 1,00]: **no cambian** |
+
+**De dónde sale la distancia con lo publicado** (sin veredicto, pedido por la revisión antes de simular). Con la medida antigua, estas simulaciones dan 30,2 % [25,8 a 34,6] y 29,9 % [24,4 a 35,5]: con 150 letras, casi el 31 % publicado; con 300, algo más que el 25 %, que cabe en el intervalo. Dividir totales añade 14,1 puntos [11,8 a 16,5] y 12,5 [9,4 a 15,6]. Con 150 letras, toda la distancia es la forma de medir; con 300, unas tres cuartas partes.
+
+**Sin criterio, para describir.** Con cuatro tipos viven de la luz el 98,9 % y las presas dan de media el 1,4 % de la energía. De las 24 simulaciones con cuatro tipos, ninguna fracasa al arrancar y **una se extingue ya asentada** (150 letras, semilla 208): el tablero está lleno en el año 62,9, quedan 272 organismos en el 64,6, casi todos cazadores (98,5 %), y después ninguno. Las medias son de las que sobreviven, y las que se extinguen pueden ser las de más depredación. *Posterior:* en la 208, la depredación es el 70 % de las muertes entre el año 50 y su última muestra, más que en cualquiera de las 11 que sobreviven con 150 letras (de 33 a 60 %); contándola, la media pasaría de 44,3 a 46,4 % [39,4 a 53,5]. El sesgo va a la baja y es pequeño. Con un tipo y 300 letras, la semilla 204 no llega a arrancar.
+
+**Posterior** (mirado después de ver los datos): en muestras sueltas de la ventana, los cazadores llegan con cuatro tipos al 35 % (150 letras) y al 21 % (300); se guarda una muestra de cada 10. Con semillas nuevas, 150 y 300 letras dan casi lo mismo (44 y 42 %), así que aquí no asoma que haya más depredación con menos sitio. La comparación no tenía criterio.
+
+**Predicciones.** 4A: acertada. 4B: acertado el veredicto; la cifra, con 150 sí (44 %, previsto de 40 a 50) y con 300 no (42 %, previsto de 32 a 40). 4C: con 150 sí (12,4, previsto de 11 a 18) y con 300 no (10,6, previsto de 6 a 9). 4D: acertada. Extinguidas ya asentadas: fallada (1, previstas de 2 a 5).
+
+**Comprobado aparte** (30-12-2026): las medias de la depredación, los comidos y las demás muertes se han rehecho desde los CSV con otro programa corto y coinciden. Con el motor de `main` en `c9b16b7`, los tramos iniciales de tres simulaciones de la tanda (semillas 201, 205 y 205; 8 o 10 años) y una entera (L150, cuatro tipos, semilla 208, hasta que se extingue) dan lo mismo muestra a muestra.
+
+**Límites.** Solo uno y cuatro tipos: las cifras de dos y tres siguen siendo la estimación de la auditoría, y la regla `mejor` no se ha repetido. Una sola tabla de código. Pasar de uno a cuatro tipos añade a la vez ataques posibles y defensas que mantener. 100 años son un plazo.
+
+### Propuesta de redacción (sin aplicar: lo decide Juan Luis)
+
+**8.26**, en lugar de la frase actual y de su aviso:
+
+> **Cada tipo de ataque añade depredación.** De uno a cuatro tipos, las muertes por depredación pasan del 6 % al 44 % [39 a 50] con 150 letras, y del 6 % al 42 % [34 a 51] con 300. Los comidos por día se multiplican por 12 [10 a 16] y por 11 [7 a 15], y las demás muertes no cambian. Casi todos, el 99 % de media, siguen viviendo de la luz, y las presas dan de media el 1,4 % de la energía. Son medias de las simulaciones que sobreviven (con un tipo, 8 de 8 y 7 de 8; con cuatro, 11 de 12 y 12 de 12), y las que se extinguen pueden ser las de más depredación. Una sola tabla de código, años 50 a 100. Los pasos de dos y tres tipos solo se han medido en las primeras series; con 300 letras, el de tres a cuatro no se distingue. (Las cifras publicadas al principio, 31 % y 25 %, promediaban porcentajes y se quedaban cortas.)
+
+La frase actual dice además que en muestras sueltas los cazadores llegan al 20 %, y al 27 % con tres tipos. Propongo quitarlo; si se quiere conservar, con las semillas nuevas es el 35 % y el 21 % con cuatro tipos (posterior) y con tres no se ha repetido.
+
+**8.30**, sustituir el final («Es un caso entre 22 […]. Un solo caso no da una frecuencia») por: «Van dos casos: uno entre 22 simulaciones y otro entre las 24 de una comprobación con semillas nuevas, los dos con 150 letras y la regla `azar`. Son pocos para dar una frecuencia».
+
+**Todos los sitios donde aparece** (rutas dentro de `experimentos/`):
+
+| Sitio | Qué dice | Propuesta |
+|---|---|---|
+| `08-cromosoma-circular/EXPERIMENTO.md`, hallazgo 8.26 | La frase y el aviso | La de arriba |
+| `HALLAZGOS.md`, 8.26 | Lo mismo | La de arriba; y quitar la excepción del 8.26 en la introducción |
+| `08-cromosoma-circular/capacidades/descripcion.html`, «En el grupo Cromosoma circular» (visible en la app) | «del 6 % a cerca del 46 %» y el aviso | «del 6 % a cerca del 44 %», sin aviso |
+| `EXPERIMENTO.md`, «Las cuatro preguntas», 2 | Unos 13 ± 1 puntos por tipo con 150 y 10 ± 1 con 300; comidos de 3,4 a 52 y de 4,4 a 33 | Conservar la frase antigua como estimación de cada paso, y añadir: «Con semillas nuevas y totales exactos, de uno a cuatro tipos son 38 y 36 puntos más, y los comidos pasan de 3,7 a 49 y de 4,0 a 47 al día; los pasos intermedios no se han repetido» |
+| `EXPERIMENTO.md`, tablas de resultados y «Aviso (26-12-2026)» | 30,9 % y 24,8 % (medida antigua) y estimación 45,8 % y 36,2 % | Dejarlas como historia; junto al aviso, las cifras de aquí |
+| `EXPERIMENTO.md`, hallazgo 8.30 y «Extinciones»; `HALLAZGOS.md`, 8.30 | Un caso entre 22 | Sustituir el final por la frase de arriba |
+| `EXPERIMENTO.md`, «Las predicciones» (tipos de ataque) | «Más con 150 letras que con 300: solo apunta a ello»; «una de cada cuatro muertes es por depredación» | «Con semillas nuevas no asoma»; «cerca de cuatro de cada diez» |
+| `HALLAZGOS.md`, cabecera de «Varios tipos de ataque» | «6 semillas», «las medias son de las 5 y 4 que no se extinguen» | Añadir: «el 8.26 usa las de una comprobación aparte: 8 semillas con un tipo y 12 con cuatro» |
+| `../traspaso-experimento-8.md`, «Comparación de 1, 2, 3 y 4 tipos» | «del 6-7 % a cerca del 36-46 % de las muertes, estimado; en revisión» | «del 6 % a cerca del 42-44 % de las muertes, con uno y cuatro tipos» |
+| `08-cromosoma-circular/EXPERIMENTO.md`, «Comprobado ya» (tras el «Aviso (26-12-2026)») | Que el cambio está propuesto, sin aplicar | Actualizarlo al aplicar la propuesta |
+| `EXPERIMENTO.md` y `HALLAZGOS.md`, 8.27 | «ninguna […] pasa del 32 %»; en la ficha, 23,6 % frente a 14,9 % de convivencia de armas | Ver «Un dato que toca al 8.27», abajo |
+
+**Un dato que toca al 8.27** (posterior). Con cuatro tipos, la convivencia de armas pasa del 32 % en una superviviente (300 letras, semilla 205: 36 %) y en la que se extingue (150 letras, semilla 208: 42,6 %). El «no» del 8.27 se mantiene: ninguna llega a la mitad. La ventaja de 150 sobre 300 letras (24 frente a 15 %) no se repite: 18,7 y 18,5 % de media entre las que sobreviven. Propuesta, si se aplica: añadir al 8.27 «en una comprobación con semillas nuevas, una superviviente llega al 36 %, y 150 y 300 letras dan lo mismo».
+
 ## Cambios que propongo en los hallazgos 8.10 a 8.24
 
 **Aprobados por Juan Luis el 28-12-2026 y aplicados**, junto con las correcciones de `correcciones-auditoria` (lo que esa rama decía de más se ha conservado). Las «frases actuales» son las de `main` antes de aplicarlos.
@@ -187,6 +241,7 @@ En `HALLAZGOS.md`, «Preguntas abiertas», la de por qué los cromosomas cortos 
     node experimentos/comprobaciones-8/analiza.mjs      # los veredictos: resultados/informe.txt
     node experimentos/comprobaciones-8/posterior.mjs    # lo marcado «posterior»: resultados/posterior.txt
     python3 experimentos/comprobaciones-8/verifica.py   # la segunda cuenta de las medidas de cada simulación
+    node experimentos/comprobaciones-8/ataques.mjs      # la cuarta comprobación (8.26): resultados/ataques/informe.txt
     node experimentos/comprobaciones-8/analiza.mjs --referencia   # las mismas medidas en las series publicadas (tabla 0)
 
-Las simulaciones se repiten con `lanza.sh`, que se salta lo hecho. En `resultados/` están las 112 series y sus informes, y `por-simulacion.csv`, con una fila por simulación.
+Las simulaciones se repiten con `lanza.sh` y `lanza-ataques.sh`, que se saltan lo hecho. En `resultados/` están las 112 series y sus informes, y `por-simulacion.csv`, con una fila por simulación.

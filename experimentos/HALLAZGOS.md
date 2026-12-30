@@ -10,7 +10,8 @@ auditoría de los datos; la mayoría de las cifras que se han vuelto a calcular 
 demás, de los guiones de los auditores: los intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y
 los ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el 19. Las tandas `comprobaciones-…`
 son las simulaciones que tienen que resolver los avisos: las de los experimentos 8 (menos el 8.26) y
-19 ya lo han hecho, y sus hallazgos no llevan aviso; la de los experimentos 1 a 6 está hecha y sus avisos esperan a que se apruebe la redacción. De la
+19 ya lo han hecho, y sus hallazgos no llevan aviso (la del 8.26 y la de los experimentos 1 a 6 también están
+hechas, pero sus cambios están solo propuestos y conservan el aviso). De la
 característica 12 (callejones evolutivos) están los hallazgos 18.1 a 18.7 y 8.P1 a 8.P5, y el artículo
 [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html).
 
@@ -361,9 +362,9 @@ son lecturas hechas después de ver los datos.
   las muertes que son por depredación pasa del 6-7 % a cerca del 46 % y del 36 % (todo ello,
   estimado con una muestra de cada 20). Casi todos, el 99 %, siguen viviendo de la luz. *En
   revisión: esos porcentajes son una estimación. Los publicados al principio, del 5-6 % al
-  31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de cada muestra y estaban rebajados. Falta
-  la cifra con todas las muestras: repetir las series de 1 y 4 tipos con `--cadaCsv 1`, hecho el
-  28-12-2026 (tanda `comprobaciones-8`) y sin analizar todavía.*
+  31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de cada muestra y estaban rebajados. La comprobación con semillas nuevas
+  y los totales exactos ya está hecha, y [propone otra redacción](comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826),
+  sin aplicar.*
 - **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con
   armas distintas en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio
   pedía más de la mitad, y ninguna simulación pasa del 32 %. Con 300 letras, además, no se ven más
@@ -565,6 +566,7 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
 - **El cuarto con los dos tóxicos no necesita 300 letras (8.23).** Con estas tablas se puebla en 8 de 16 simulaciones con 150 letras (25-75 %) y en 1 de 16 con 75 (0-30 %).
 - **Qué se pierde con poco sitio depende de la tabla (8.11).** Con la 1, más de la mitad de la defensa, y las 8 poblaciones conservan la reproducción; con la 2, menos de la mitad de la defensa, y sobre la reproducción no se puede decidir. Lo de la defensa con la tabla 2 sale de 7 simulaciones y depende de excluir, como mandaba el plan, otra que se extinguió: con ella no se puede decidir. Además, esa tabla cambia también lo fácil que es subir de nivel.
 - **Los cazadores no se mantienen (8.12), salvo en 1 de 48 simulaciones** (0-11 %): no concluyente. **Hay más tipos con el cromosoma largo (8.13): confirmado,** aunque la medida cuenta códigos.
+- **Cada tipo de ataque añade depredación (8.26), más de lo que se publicó al principio** (30-12-2026, sin revisar por Juan Luis; 40 simulaciones aparte, con semillas nuevas y la tabla de la nota). De uno a cuatro tipos, las muertes por depredación pasan del 6,1 al 44,3 % [38,5 a 50,1] con 150 letras y del 6,4 al 42,4 % [34,3 a 50,5] con 300, y las demás muertes no cambian. Son medias de las simulaciones que sobreviven (con cuatro tipos, 11 de 12 y 12 de 12), y las que se extinguen pueden ser las de más depredación. Las cifras de 31 % y 25 % se quedaban cortas. Una simulación de 24 con cuatro tipos se extinguió ya asentada (8.30). El cambio de redacción está [propuesto](comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826), sin aplicar.
 
 ## Sobre el propio simulador
 
