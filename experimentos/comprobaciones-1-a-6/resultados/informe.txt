@@ -1,0 +1,71 @@
+# Comprobaciones de los hallazgos 1 a 6 (criterios de PLAN.md)
+Entre corchetes, el intervalo al 95 % entre semillas.
+
+## Hallazgo 12: ¿ganan los que tienen rumbo sin una franja entera que se vacíe?
+  2-con-estaciones: 12 de 12 semillas
+  2-sin-estaciones: 12 de 12 semillas
+  2-sin-estaciones-recambio: 12 de 12 semillas
+  2-con-estaciones: errantes en el año 60, 12,1 [3,61, 20,5] (n = 12) %; cambio del logaritmo de la razón errantes/con rumbo, años 5 a 60: -2,97 [-4,29, -1,64] (n = 12); bajan en 12 de 12; ocupación de la franja más vacía: de 0 a 0,234 %
+  2-sin-estaciones: errantes en el año 60, 19,2 [13,6, 24,9] (n = 12) %; cambio del logaritmo de la razón errantes/con rumbo, años 5 a 60: -1,4 [-1,64, -1,15] (n = 12); bajan en 12 de 12; ocupación de la franja más vacía: de 99,8 a 100 %
+  2-sin-estaciones-recambio: errantes en el año 60, 0 [0, 0] (n = 12) %; cambio del logaritmo de la razón errantes/con rumbo, años 5 a 60: -7,72 [-7,99, -7,44] (n = 12); bajan en 12 de 12; ocupación de la franja más vacía: de 99,8 a 99,9 %
+  diferencia con − sin estaciones: -1,57 [-2,9, -0,235] (n = 12); con − sin, a igual recambio: 4,75 [3,41, 6,09] (n = 12); la mitad de la pérdida con estaciones: -1,48
+  premisa (con estaciones pierden y los polos se vacían; sin ellas no se vacía nada): sí; pérdida sin estaciones: alguna, sin saber si más o menos de la mitad; a igual recambio: mucha
+  VEREDICTO: HAY QUE CAMBIAR LA FRASE: ganan también llenando huecos sueltos; no hace falta que se vacíe una franja entera
+
+## Hallazgo 14: ¿viven menos los que tienen rumbo también cuando están solos?
+  2-vida-juntos: 12 de 12 semillas
+  2-vida-solo-errantes: 12 de 12 semillas
+  2-vida-solo-con-rumbo: 12 de 12 semillas
+  vida media (días), con rumbo − errantes: juntos -0,825 [-6,44, 4,79] (n = 12) (84,9 y 85,8); cada una sola 9,75 [6,02, 13,5] (n = 12) (85,5 y 75,8); juntos sin estaciones (no decide) -8,33 [-13,4, -3,31] (n = 12) (354 y 362)
+  mueren de hambre (%), con rumbo − errantes: juntos -0,217 [-1,63, 1,19] (n = 12) (77 y 77,3); cada una sola -2,59 [-3,6, -1,59] (n = 12) (77 y 79,6); juntos sin estaciones (no decide) -0,345 [-0,824, 0,134] (n = 12) (2,71 y 3,06)
+  vida, solas − la mitad de juntas: 10,2 [5,67, 14,7] (n = 12)
+  premisa (juntos, los de rumbo viven menos): NO
+  VEREDICTO: no concluyente: en este tablero no se reproduce la diferencia de partida
+
+## Hallazgo 4.2 (a): el hundimiento con día y noche y luz 3,6, en 256 × 128 (arranque en proporción)
+  4-dia-noche-256x128: 12 de 12 semillas
+  4-dia-noche-256x128: se quedan sin herbívoros con carnívoros 0 de 12 [0 %, 26,5 %], sin ellos 0 de 12 [0 %, 26,5 %]; solo con, 0; solo sin, 0; McNemar p = 1; día con carnívoros: —
+    sin las parejas con extinciones el primer año: con 0 de 12 [0 %, 26,5 %], sin 0 de 12 [0 %, 26,5 %]
+  VEREDICTO: HAY QUE CAMBIAR LA FRASE: en el tablero grande no se hunden (en 10 años)
+
+## Hallazgo 4.2 (b): con luz uniforme de 2,4, en 64 × 32 (arranque en proporción)
+  4-uniforme-64x32: 24 de 24 semillas
+  4-uniforme-64x32: se quedan sin herbívoros con carnívoros 14 de 24 [36,6 %, 77,9 %], sin ellos 3 de 24 [2,66 %, 32,4 %]; solo con, 12; solo sin, 1; McNemar p = 0,0034; día con carnívoros: mediana 90, de 40 a 5690
+    sin las parejas con extinciones el primer año: con 4 de 14 [8,39 %, 58,1 %], sin 3 de 14 [4,66 %, 50,8 %]
+  VEREDICTO: no concluyente: en 64 × 32 se hunden unas veces sí y otras no (dar la proporción)
+
+## Hallazgo 6.11: ¿está seleccionado el umbral de parentesco?
+  semillas del análisis: 11 a 28 (con la ampliación completa)
+  6-con-ataque-g10: 18 de 18 semillas
+  6-sin-ataque-g10: 18 de 18 semillas
+  6-con-ataque-g4: 18 de 18 semillas
+  6-sin-ataque-g4: 18 de 18 semillas
+  luz 10: umbral medio con ataque 11 [8,77, 13,2] (n = 18), sin ataque 16,3 [14,7, 18] (n = 18); diferencia -5,36 [-8,05, -2,66] (n = 18)
+    no atacan a nadie (umbral de 20 o más): 13,7 [5,63, 21,8] (n = 18) % y 36,1 [27, 45,3] (n = 18) %
+    parejas comestibles con ataque: mediana 0,368 %, de 0,0258 a 4,75 %; por encima del 0,009 % (el máximo sin el gen, del experimento original) en 18 de 18
+  luz 4: umbral medio con ataque 10,8 [9,33, 12,3] (n = 18), sin ataque 17,9 [15,6, 20,2] (n = 18); diferencia -7,09 [-9,75, -4,43] (n = 18)
+    no atacan a nadie (umbral de 20 o más): 10,7 [5,74, 15,7] (n = 18) % y 42,9 [30,6, 55,1] (n = 18) %
+    parejas comestibles con ataque: mediana 1,07 %, de 0,124 a 4,48 %; por encima del 0,009 % (el máximo sin el gen, del experimento original) en 18 de 18
+  las dos luces juntas, con − sin ataque: -6,22 [-8,08, -4,37] (n = 18)
+  VEREDICTO: umbral: SE CONFIRMA que los ataques lo bajan
+  VEREDICTO: paz por no querer: con luz 4, SE CONFIRMA; con luz 10, SE CONFIRMA
+
+## Hallazgo 19: dónde se detiene la fidelidad, desde arriba (64 × 32)
+  3-fidelidad-desde-arriba: 12 de 12 semillas
+  años 131-150: 0,749 [0,721, 0,777] (n = 12); cambio por siglo desde los años 81-100: -0,0438 [-0,118, 0,0307] (n = 12)
+  reparto por décimas, de menor a mayor (%): 0,456 · 0,964 · 1,55 · 2,97 · 5,77 · 9,11 · 12,6 · 18,4 · 23 · 25,2; en la más alta, 25,2 [20,2, 30,2] (n = 12)
+  VEREDICTO: nivel: baja hasta un valor intermedio
+  VEREDICTO: ¿se detiene?: no concluyente; no decir «se detiene»
+  VEREDICTO: frente a la mutación sola: queda por encima: la selección la sostiene; la décima más alta tiene más del 16 %: lo favorecido sigue siendo heredar casi siempre
+
+## Hallazgo 19: y desde abajo (64 × 32)
+  3-fidelidad-desde-arriba: 12 de 12 semillas
+  3-fidelidad-desde-abajo: 12 de 12 semillas
+  años 131-150, desde abajo: 0,339 [0,281, 0,397] (n = 12); desde arriba − desde abajo: 0,41 [0,348, 0,472] (n = 12)
+  VEREDICTO: ¿se juntan?: a los 150 años no se han juntado
+  VEREDICTO: ¿sube por selección?: no concluyente
+
+## Hallazgo 20: ¿baja la fidelidad los primeros 10 años? (128 × 64)
+  3-bajada-inicial: 12 de 12 semillas
+  cambio de la fidelidad media entre los años 0 y 10: -0,0233 [-0,0551, 0,0085] (n = 12); baja en 9 de 12
+  VEREDICTO: no concluyente
