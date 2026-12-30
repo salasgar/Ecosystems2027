@@ -506,18 +506,20 @@ los 24, así que los 40 años de la tanda principal se quedaban cortos para verl
   llega a 11,1 en 40 años y a 11,8 en 100.
 - **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de linaje:** 0 salidas de 20, menos
   de un 0,21 % por año.
-- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años y el hueco baja de 3,56 a 0,42. A 12
-  letras va más despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con las tablas 1, 2 y 5, a 10 letras, salen 12 de 12.
+- **18.3. Que las copias se sumen abre la salida, a 10 y a 12 letras.** A 10 salen los 10 linajes en menos de siete años y el hueco baja de 3,56 a 0,42.
+  A 12 va mucho más despacio: a los 40 años no había salido ninguno de 6, y en 100 años salen 12 de 12, entre los años 13 y 74 (contando solo la mejor
+  copia, 0 de 12). Con las tablas 1, 2 y 5, a 10 letras, salen 12 de 12. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14 la prueba no
   informa, porque el libre no llega al techo.
-- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la reproducción (visto después
-  de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y 40 años no se puede decir que la tasa de
-  salida sea distinta.
+- **18.5. Con la tabla de código 2 el callejón sí se abre, aunque solo cuente la mejor copia:** salen 21 de 24 linajes en 100 años (1,9 % por año; intervalo del
+  95 %, de 1,2 a 2,8), frente a 0 salidas en 1 400 años de linaje con la tabla de la nota. A 10 letras. Así que lo cerrado que está un callejón depende de la
+  tabla de código; no se sabe por qué. Con las tablas 1 y 5 no salió ninguno de 4 en cada una, en 40 años: el estorbo se ve, pero son pocos para hablar de su
+  tasa. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la reproducción, que es el que
   va delante.
 - **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
-  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
-  vale para otras tablas; en todo caso, solo está medido con la de la nota.
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. El 18.2 no vale para la tabla 2 (18.5); que sea por
+  esto es una hipótesis que la ampliación no decide.
 
 ## Notas y límites
 
