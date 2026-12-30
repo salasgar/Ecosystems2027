@@ -68,6 +68,34 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
     año 199). Sin estaciones (inclinación 0) baja a 0,40 en todas. La hace subir el ciclo de
     vaciarse y repoblarse, no la latitud.
 
+## Experimento 5: barreras geográficas
+
+Ficha: [05-barreras-geograficas/EXPERIMENTO.md](05-barreras-geograficas/EXPERIMENTO.md).
+El tablero se divide en una cuadrícula de regiones unidas solo por unos pocos huecos. 6 semillas y
+40 años en dos mundos: uno sin estaciones (128 × 64) y otro con estaciones (228 × 164), en el que
+también cambian el parentesco y los tipos de ataque, así que no se sabe cuál de esas diferencias
+pesa más. Conclusiones redactadas por Claude y dadas por buenas el 30-12-2026 por encargo de Juan
+Luis.
+
+- **5.1. Las barreras separan las regiones, sobre todo por los fundadores.** En los genes que no
+  hacen nada, las regiones acaban más distintas con barreras en las 60 parejas de simulaciones. La
+  mayor parte de la diferencia está ya en el año 1.
+- **5.2. Con estaciones, además conservan esa separación.** Sin barreras baja a 0,37-0,47; con
+  ellas se queda en 0,91-0,95, en las seis semillas.
+- **5.3. Que haya más o menos variedad depende del mundo.** Sin estaciones, un 6 % más de
+  estrategias en el tablero, y solo con regiones de 8 y hueco del 8 %. Con estaciones, menos: 5,0
+  en vez de 8,2 con regiones de 16 (seis de seis semillas) y 5,2 con regiones de 8 (cinco de seis).
+- **5.4. Cuanto más aíslan, más separan.** Con regiones más pequeñas o menos huecos hay más
+  separación en casi todas las comparaciones de la primera tanda. El tamaño pesa más que el hueco.
+- **5.5. Las barreras suavizan la guerra.** Con regiones de 8 hay 0,23 muertes por depredación por
+  organismo y año en vez de 0,92 sin estaciones, y 11 en vez de 43 con ellas, en las seis semillas
+  de los dos mundos.
+- **5.6. Las regiones acaban con estrategias distintas, pero no hay señal clara de que sea por
+  adaptarse a su clima.** El ataque y la defensa se separan casi lo mismo que los genes que no
+  hacen nada (exploratorio).
+- **5.7. No se ha podido medir si con barreras se tarda más en extinguirse:** en 40 años no se
+  extingue nada en ningún tablero.
+
 ## Experimento 6: ataque, fotosíntesis y defensa
 
 Ficha: [06-ataque-fotosintesis-defensa/EXPERIMENTO.md](06-ataque-fotosintesis-defensa/EXPERIMENTO.md).

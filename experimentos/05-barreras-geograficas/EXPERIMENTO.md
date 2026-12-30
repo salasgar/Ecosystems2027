@@ -1,7 +1,7 @@
 # Experimento 5: barreras geográficas
 
-**Estado (2026-12-29): las dos tandas, corridas y analizadas; las conclusiones, propuestas por Claude y pendientes de
-revisar con Juan Luis (ver «Respuesta corta»).** Las cifras de «Piloto» son de una sola semilla y dos años: sirven para elegir tamaños y
+**Estado (2026-12-30): terminado. Las dos tandas, corridas y analizadas; las conclusiones las redactó Claude y se dieron por
+buenas el 2026-12-30 (Juan Luis dejó la decisión en sus manos).** Las cifras de «Piloto» son de una sola semilla y dos años: sirven para elegir tamaños y
 duraciones, no como resultado.
 
 La pregunta es de Juan Luis (nota del 2026-12-09, `notas/Barreras geográficas/`):
@@ -9,7 +9,7 @@ La pregunta es de Juan Luis (nota del 2026-12-09, `notas/Barreras geográficas/`
 > Si divido el ecosistema en regiones semiaisladas, ¿se vuelve el ecosistema más estable o más inestable? ¿Favorecen las
 > barreras geográficas la deriva genética?
 
-## Respuesta corta (propuesta, sin revisar por Juan Luis)
+## Respuesta corta
 
 - **¿Más estable o más inestable?** Depende del mundo, y en general **no más estable**. En 40 años no se extingue nada, con
   barreras ni sin ellas, así que «tardar más en extinguirse» no se ha podido medir. En cuanto a convivir muchas estrategias:
@@ -413,7 +413,7 @@ Separación del ataque y de la defensa en el año 40, menos la del control:
 
 ## Hallazgos
 
-Los 1 a 5 son de la primera tanda; los 6 a 9, de la segunda. **Sin revisar por Juan Luis.**
+Los 1 a 5 son de la primera tanda; los 6 a 9, de la segunda. En `HALLAZGOS.md` están resumidos como 5.1 a 5.7.
 
 1. **Las barreras separan las regiones, pero por los fundadores, no por deriva.** En el año 40 la separación de los testigos
    es mayor que sin barreras en las 8 disposiciones y en las seis semillas (de +0,06 a +0,30); casi toda esa diferencia ya
@@ -472,6 +472,8 @@ Los 1 a 5 son de la primera tanda; los 6 a 9, de la segunda. **Sin revisar por J
 | Segunda tanda: `r08-h08` y `r16-h04` | La regla fijada de antemano, aplicada por Claude el 2026-12-26; revisable | `r16-h04` y `r08-h16` quedan casi empatadas en separación (0,2326 y 0,2318); la regla da la primera |
 | «Paz armada»: desde el año en que todos los años tienen menos de 0,1 muertes por depredación por organismo | Claude, 2026-12-26; exploratorio | No estaba en «Qué se mide»; el umbral queda entre la depredación de fondo (0,02-0,04) y los brotes |
 | Medidas añadidas al analizar la segunda tanda: estrategias por tramos de años, veces que el tablero tiene más estrategias que una región, y ataque y defensa frente a la media de los testigos | Claude, 2026-12-29; exploratorio | No estaban en «Qué se mide»; la última, porque el ataque y la defensa no tienen testigo |
+| Dar por buenas las conclusiones y pasarlas a `HALLAZGOS.md` | Claude, 2026-12-30, por encargo de Juan Luis | Él pidió a la sesión que contestara ella misma a las preguntas de cierre |
+| No seguir con más corridas de barreras; lo siguiente es el experimento 15 (quitar las barreras y ver quién invade), en el mundo con estaciones | Claude, 2026-12-30, por encargo de Juan Luis | En ese mundo es donde las regiones acaban con estrategias claramente distintas |
 
 ## Límites
 
