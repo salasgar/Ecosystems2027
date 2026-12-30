@@ -1662,7 +1662,9 @@ experimentos anteriores, iguales a los de `main`.
 
 ### Los cromosomas cortos: qué les falta para poblar las zonas con tóxico
 
-**Estado (2026-12-26): diseño, criterios y predicciones escritos antes de la tanda; sin resultados.** Encargo de la sesión
+**Estado (2026-12-30): tanda hecha (48 de 48 simulaciones) y leída; resultados y hallazgos 8.38 a 8.41 al final del
+apartado, sin revisar por Juan Luis.** El diseño, los criterios y las predicciones se escribieron el 2026-12-26, antes de la
+tanda, y no se han cambiado. Encargo de la sesión
 que coordina la jornada del 26 de diciembre, para cerrar la primera de las notas de arriba. No cambia ninguna regla.
 
 **Pregunta.** Con 34 letras no se puebla ninguna zona con tóxico en 100 años (0 de 6 semillas) y con 51, en 2 de 6. Para vivir con
@@ -1793,6 +1795,132 @@ acaben guardan su estado y la misma orden las sigue; van de más a menos necesar
 | Aliviar quitando tres capacidades a la vez | Claude, ídem | Una a una: más limpio y el triple de caro |
 | Ocho semillas | Claude, ídem | Doce solo en las dos primeras series, si el veredicto 2 queda en el aire |
 | No probar a poner el código a mano en poblaciones ya evolucionadas | Claude, por la decisión de Juan Luis del 2026-12-26 sobre el arranque | Sería la prueba más directa de c y de e |
+
+#### Resultados
+
+La tanda corrió el 30-12-2026 de 04:13 a 05:42 (hora peninsular), por la cola común, con el commit `8ea3b8e`; las 48 simulaciones acabaron. El
+informe entero es `cortos/resultados/informe.txt`, y los veredictos son los de `cortos/analiza.mjs`, sin tocar. Los años
+cuentan desde el principio de la simulación (el arranque dura de 0,7 a 1,5 años con 34 letras; en la zona exigente, hasta 4,4).
+
+| Serie | Cruzan | Año del cruce | Cruces por siglo | Por millón de nacimientos | Crías capaces nacidas | Fotosíntesis de las madres (13 o más) |
+|---|---|---|---|---|---|---|
+| `base-L34` | 6 de 8 | 9,8 · 25 · 36 · 45 · 54 · 127; dos pasan de 300 | 0,68 | 0,48 | 36 | 10,4 (2 %) |
+| `alivio-L34` | 8 de 8 | de 29 a 199 | 1 | 0,81 | 100 | 11,2 (26 %) |
+| `exigente-L34` | 6 de 8 | de 7,0 a 295; dos pasan de 300 | 0,48 | 0,7 | 86 | 12,5 (61 %) |
+| `base-L51` | 7 de 8 | de 23 a 165; la otra se extingue en el año 23 | 1,2 | 0,99 | 115 | 10,3 (6 %) |
+| `base-L150` | 8 de 8 | de 12 a 66 | 3,1 | 2,5 | 59 | 10,0 (5 %) |
+| `alivio-L150` | 8 de 8 | de 1,6 a 35 | 6,2 | 4,6 | 95 | 11,0 (13 %) |
+
+Las dos últimas columnas son de los años que van del fin del arranque al 100 o al cruce; la fotosíntesis, media de todas las
+madres medidas. Nacen al año casi los mismos con 34 letras que con 150 (12 200 y 12 800).
+
+**Cómo cruzan.** Los que pueblan la zona llevan la fotosíntesis casi entera (de 12,8 a 14,0) y poco más que el código de la
+resistencia (de 1,1 a 3,7 con 34 letras; de 1,3 a 3,7 con 51), lo que pide la cuenta `2 · f + r > 28,14`.
+
+**El control de la cuenta.** Las crías capaces que nacen de verdad, contadas una a una, se parecen a las que da la cuenta de
+primer orden: 32 frente a 33 (`base-L34`), 40 y 51, 52 y 52, 95 y 71, 59 y 63, 95 y 79.
+
+**Los veredictos.**
+
+| Nº | Veredicto | Con qué |
+|---|---|---|
+| 1, 34 letras | No concluyente | Cruzan 6 de 8 en 300 años ([35 a 97] %) |
+| 1, 51 letras | **Basta con esperar 300 años** | Cruzan 7 de 8 ([47 a 100] %) |
+| 2 (sitio) | No concluyente | 8 cruces con el alivio frente a 6; p = 0,35; por año, × 1,6 [0,47 a 5,4]; por nacimiento, × 1,7 [0,62 a 4,9] |
+| 2, control | No se ve que el alivio acelere donde sobra sitio, pero el intervalo no descarta que lo doble | 8 frente a 8; p = 0,072; por año, × 2 [0,65 a 6,1] |
+| 3 (qué falta) | No concluyente: no está claro que con 150 letras salgan más del doble de crías capaces | × 11 [1,9 a 230]; de la diferencia, sitio 0,5 [0,31 a 1,8], fotosíntesis 0,48 [−0,85 a 0,69], ritmo 0,018 [−0,062 a 0,17] |
+| 3 bis | **La fotosíntesis sube cuando no compite** con otras capacidades | Madres con 13 o más: 23 % con el alivio y 5 % sin él, por simulación; p = 0,0014 |
+| 4 (fotosíntesis) | No concluyente; la prueba vale (la fotosíntesis de las madres sube 2,1) | 6 frente a 6 cruces; p = 0,73; por nacimiento, × 1,5 [0,48 a 4,5] |
+| 5 (nacen y no prosperan) | No concluyente | 36 crías capaces con 34 letras y 59 con 150; cruces por cada una, × 1,2 [0,35 a 4] |
+
+El 3 sería «no concluyente» también por la otra regla: con 34 letras, el 76 % de las crías capaces que se esperan vienen de
+mejorar un código que la madre ya tenía, no de ganarlo (con 150, el 25 %). Está casi todo en dos semillas (302 y 306, con el 1 % y
+el 0 % de ganar); en las otras seis, del 58 al 100 % viene de ganarlo.
+
+**La pregunta, hipótesis por hipótesis.**
+
+| | Hipótesis | Qué ha salido |
+|---|---|---|
+| b | Solo falta tiempo | Con 51 letras, sí (7 de 8). Con 34, casi: 6 de 8, y 5 de ellas antes del año 55 |
+| a | Falta sitio | El alivio no acelera de forma que se vea con 8 semillas (2). Pero el sitio sí le quita fotosíntesis (3 bis) |
+| c | Falta fotosíntesis | Con 2,1 niveles más de fotosíntesis no se cruza antes (4, no concluyente). Cuando falta, es por el sitio (3 bis) |
+| d | Nacen menos | No: nacen al año casi los mismos, y el ritmo explica como mucho el 17 % de la diferencia (3) |
+| e | Nacen y no prosperan | No se sabe (5). Las cruces por cada cría capaz se parecen con 34 y con 150 letras |
+
+O sea: **los cromosomas cortos sí pueblan las zonas con tóxico, más despacio.** Con 150 letras se cruza unas cinco veces más por
+nacimiento que con 34. De esa diferencia, sitio y fotosíntesis ponen cada uno más o menos la mitad, sin que se pueda separar con
+8 semillas, y la fotosíntesis que falta con 34 letras es en parte la que le quitan las otras capacidades. La pregunta salía
+de que en la tercera parte no cruzara ninguna de 6 en 100 años, y eso no se ha repetido (abajo, «Fuera de criterio»).
+
+#### Resultados frente a las predicciones
+
+1. «Con 34 letras cruzan de 0 a 3 de 8 en 300 años; que cruzaran 7 me sorprendería mucho»: **falló**, cruzan 6. «Con 51, de 4 a
+   7»: acertó, 7.
+2. «El alivio acelera el cruce con 34 letras (la mitad de las veces); si no, no concluyente. Con 150 no se nota»: no concluyente,
+   dentro de lo previsto. Con 150 no se ve, pero el intervalo no lo descarta.
+3. «Sobre todo la fotosíntesis»: **falló**; no concluyente, con el sitio y la fotosíntesis a medias. 3 bis, «la fotosíntesis
+   sube con el alivio»: acertó.
+4. «La zona exigente sube la fotosíntesis más de 1 nivel, pero no da un sí»: acertó (+2,1, no concluyente).
+5. «No se podrá decir: con 34 letras nacerán menos de 20 crías capaces»: **falló**, nacieron 36, y se ha podido aplicar el
+   criterio (no concluyente).
+
+#### Hallazgos de los cromosomas cortos (sin revisar por Juan Luis)
+
+- **8.38. Con 34 letras también se pueblan las zonas con tóxico: es cuestión de tiempo.** En 300 años cruzan 6 de 8
+  simulaciones, 5 de ellas antes del año 55; con 51 letras, 7 de 8 (criterio 1: «basta con esperar»). Lo hacen con la
+  fotosíntesis casi entera y poco más que el código de la resistencia.
+- **8.39. El «nadie sale» del 8.21 no se repite con otras semillas.** En las mismas condiciones que la serie 15 (tabla de la
+  nota, 64 × 32, luz 4) y con las semillas 301 a 308, cruzan 5 de 8 antes del año 100, frente a 0 de 6 con las semillas 1 a
+  6. Si las dos muestras salieran de lo mismo, una diferencia así se daría el 3 % de las veces (Fisher, una cola). No es el
+  código ni la herramienta: comprobado (abajo).
+- **8.40. Cuanto más corto, más lento, y no porque nazcan menos.** Por millón de nacimientos se cruza 0,48 veces con 34
+  letras, 0,99 con 51 y 2,5 con 150. Nacen al año casi los mismos; el ritmo de nacimientos pone como mucho el 17 % de la
+  diferencia entre 34 y 150 letras.
+- **8.41. Con poco sitio, la fotosíntesis alta compite con las otras capacidades.** Con 34 letras, quitar del cromosoma el
+  ataque, la defensa, la movilidad y la reproducción lleva a las madres con fotosíntesis de 13 o más del 5 al 23 %
+  (p = 0,001). Con 150 letras el mismo cambio no la sube de forma clara (11 frente a 9 %, p = 0,45; mirado después). Aun así,
+  dejar ese sitio libre no hace cruzar antes de una forma que se vea con 8 semillas (8 frente a 6 cruces, p = 0,35).
+
+#### Fuera de criterio
+
+- **La serie publicada con 34 letras no se repite (8.39).** Antes de escribirlo se comprobó: (1) el código de esta rama repite
+  byte a byte los 6 primeros años de la semilla 1 publicada (`sustancias-L34.csv`, con `cromosoma-capacidades.mjs`), así que
+  el motor no ha cambiado para esta configuración; (2) la semilla 301 da exactamente el mismo mundo a los 1 200 días con el
+  rastro de linaje que lleva `cromosoma-cruce.mjs` y sin él, así que medir no cambia la simulación; (3) en los CSV publicados
+  ninguna de las 6 semillas pasa del 7 % de ocupación en las zonas con un tóxico en 100 años. Cruzar es lo mismo en las dos
+  herramientas (pasar del 50 %, mirado cada 20 días).
+- **Toca también a `comprobaciones-8` (1A).** Allí se atribuyó a la tabla de código que con las tablas 1 y 2 cruzaran 6 y 5 de
+  8 frente a 0 de 6 con la de la nota (p = 0,01 y 0,03). Con la tabla de la nota y semillas nuevas cruzan 5 de 8 en 100 años,
+  así que esa diferencia puede ser de las semillas y no de la tabla.
+- **Con el alivio se ganan muchos menos códigos** (140 por millón de nacimientos, frente a 720 sin él) aunque quedan más
+  letras libres (19 frente a 9). Ya se vio en el piloto. Sin explicar.
+- **Con 34 letras, la mayoría de las crías capaces vienen de mejorar un código que ya había**, pero solo en dos semillas (arriba,
+  junto a los veredictos).
+
+#### Notas y límites
+
+- **Ocho semillas dan poca fuerza** (ver «Fuerza de la prueba 2»). Los «no concluyente» del 2 y del 4 no son un «no».
+- **Cada simulación para al cruzar.** No dice si la población de la zona se mantiene; en la tercera parte, con ataque, se
+  vaciaron 13 de 47 zonas pobladas.
+- El control del 3 bis con 150 letras se miró después de ver los resultados, y le falta una simulación: la semilla 305 de
+  `alivio-L150` cruzó en el año 1,6, antes de tener años medidos.
+- Lo de la tanda `compC` (`comprobaciones-8`, otras tablas de código) se ha leído junto con esta: con códigos más corrientes,
+  34 letras también cruzan (6 y 5 de 8). Lo que ninguna de las dos separa es cuánto pesa el sitio y cuánto encontrar el código.
+
+#### Para el cierre con Juan Luis (propuesta)
+
+No se ha tocado nada fuera de este apartado: lo publicado lo cambia el cierre.
+
+- **8.21**, en `HALLAZGOS.md` y en la tercera parte de esta ficha: la frase «Con 34 nadie sale de la zona sin tóxicos; con
+  51, en 2 semillas de 6» vale para las semillas 1 a 6 en 100 años. Propuesta: añadir «Con otras 8 semillas, 34 letras
+  cruzan en 5 antes del año 100 y en 6 en 300 (8.38 y 8.39)».
+- **Notas y límites de la tercera parte**, primera nota («No está separado por qué fallan los cromosomas cortos»): remitir a
+  este apartado.
+- **`sustancias/descripcion.html`**, línea 41 («Con 34 letras nadie sale del cuarto sin tóxicos»), 67 («con 34 deja a todos
+  en el cuarto sin tóxicos») y el apartado «Lo que no se sabe todavía» (por qué los cromosomas cortos no salen de la zona sin
+  tóxicos): lo mismo, en la app.
+- **`comprobaciones-8`, 1A**: matizar que la diferencia con la tabla de la nota puede ser de las semillas.
+- **`HALLAZGOS.md`**: los cuatro hallazgos nuevos, 8.38 a 8.41.
 
 ## Lo que queda para después
 
