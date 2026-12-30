@@ -1351,8 +1351,9 @@ denominador, la energía que entra, casi no cambia, porque el tablero sigue llen
 y 150 letras da 1,45 % pesada y 1,45 % sin pesar, en las mismas muestras. Las demás medidas de las
 tablas no dependen de esto: son partes de las muestras o de la población.
 
-La cifra buena saldrá de repetir las series de 1 y 4 tipos con `--cadaCsv 1`, que guarda todas las
-muestras; la tanda se hizo el 28-12-2026 (`comprobaciones-8`) y falta analizarla.
+**Comprobado ya** (tanda del 28-12-2026, analizada el 30): uno y cuatro tipos con semillas nuevas y los
+totales exactos. Las cifras y el cambio de redacción que se propone, sin aplicar, están en
+[las comprobaciones](../comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826).
 
 **Extinciones.** Tres de las 60 simulaciones con ataques, todas con 4 tipos y la regla `azar`; con
 `mejor` no se extingue ninguna de las 12. Solo una es de la depredación: con 150 letras, semilla
@@ -1408,8 +1409,9 @@ el aviso de arriba.)
   las presas dan como mucho el 1,4 % de la energía; en muestras sueltas los cazadores llegan al
   20 %, y al 27 % con tres tipos. *En revisión: esos porcentajes son una estimación. Los
   publicados al principio, del 5-6 % al 31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de
-  cada muestra y estaban rebajados. Falta la cifra con todas las muestras: repetir las series de 1
-  y 4 tipos con `--cadaCsv 1`, hecho el 28-12-2026 (`comprobaciones-8`) y sin analizar todavía.*
+  cada muestra y estaban rebajados. La comprobación con semillas nuevas y los totales exactos ya
+  está hecha, y [propone otra redacción](../comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826),
+  sin aplicar.*
 - **8.27. No dan una biodiversidad de armas que dure.** Dos armamentos distintos conviven en el
   24 ± 3 % de las muestras con cuatro tipos y 150 letras, y en el 15 ± 2 % con 300; el criterio
   pedía más de la mitad, y ninguna de las 21 simulaciones con cuatro tipos que sobreviven pasa del

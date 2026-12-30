@@ -10,7 +10,8 @@ auditoría de los datos; la mayoría de las cifras que se han vuelto a calcular 
 demás, de los guiones de los auditores: los intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y
 los ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el 19. Las tandas `comprobaciones-…`
 son las simulaciones que tienen que resolver los avisos: las de los experimentos 8 (menos el 8.26) y
-19 ya lo han hecho, y sus hallazgos no llevan aviso. De la
+19 ya lo han hecho, y sus hallazgos no llevan aviso (la del 8.26 y la de los experimentos 1 a 6 también están
+hechas, pero sus cambios están solo propuestos y conservan el aviso). De la
 característica 12 (callejones evolutivos) están los hallazgos 18.1 a 18.7 y 8.P1 a 8.P5, y el artículo
 [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html).
 
@@ -49,16 +50,16 @@ Ficha: [02-dos-especies/EXPERIMENTO.md](02-dos-especies/EXPERIMENTO.md)
 11. **Medio tablero se vacía y se repuebla cada año.** Por encima de 45° de latitud, la
     ocupación pasa de menos del 3 % en invierno al 100 % en verano.
 12. **Los que tienen rumbo ganan colonizando esa tierra.** Son el 99,5 % y el 98,3 % de los
-    casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador. *En revisión:
-    se apoya en el reparto por latitud; falta el control, la misma competencia sin estaciones.*
+    casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador. *En revisión: ya comprobado (30-12-2026): los errantes pierden también sin estaciones; con
+    huecos sueltos desaparecen. La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 13. **Lo que distingue a los que tienen rumbo son unos pocos que llegan lejos, no el organismo
     típico.** La mediana del desplazamiento no llega a una casilla en ninguna especie, pero se
     aleja más de 10 casillas el 3,0 % de los que tienen rumbo y el 0,09 % de los errantes.
 14. **Colonizar tiene un precio.** Los que tienen rumbo viven menos (88 días frente a 115) y
-    mueren más de inanición (76 % frente a 69 %). *En revisión: los errantes solos del experimento
-    1 dan casi lo mismo (92 días y 75 %), así que puede deberse al sitio en que vive cada uno y no
-    a colonizar. Falta medir a cada especie sola en el mismo tablero (tanda
-    `comprobaciones-1-a-6`).*
+    mueren más de inanición (76 % frente a 69 %). *En revisión: ya comprobado (30-12-2026): en 64 × 32, con 12 semillas, la diferencia no aparece
+    (no concluyente). La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 15. **Ninguna especie evoluciona hacia moverse más.** Las dos acaban con velocidad media de
     0,05 y un 20 % de inmóviles, como en el experimento 1.
 
@@ -77,16 +78,13 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
     años, subiendo en las seis semillas; en el tablero pequeño acaba entre 0,64 y 0,81. Se compara
     con 0,5, que es lo que daría la teoría sin selección: este experimento no lleva un gen testigo
     de la fidelidad.
-19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo. *En
-    revisión: en el tablero de 64 × 32 los datos guardados parecen pararse en torno a 0,70 desde
-    el año 100, aunque no descartan que siga subiendo despacio. Falta ver si allí baja cuando
-    empieza cerca de 1 (tanda `comprobaciones-1-a-6`) y alargar la simulación del tablero por
-    defecto, que no está previsto.*
+19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo. *En revisión: ya comprobado (30-12-2026): en 64 × 32, empezando arriba baja a 0,75 y empezando
+    abajo va por 0,34 a los 150 años; no se sabe dónde se detiene. La redacción nueva está propuesta
+    y sin aprobar en [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 20. **Al principio baja.** En los primeros 10 años la fidelidad cae a 0,44 en las seis semillas, y
-    luego se recupera. *En revisión: solo se ha visto en este montaje, con solo herederos en el
-    tablero por defecto; en los otros tres no se puede decir, porque sus intervalos incluyen tanto
-    el cero como una bajada parecida. Falta repetirlo con 12 semillas nuevas (tanda
-    `comprobaciones-1-a-6`).*
+    luego se recupera. *En revisión: ya comprobado (30-12-2026): con 12 semillas nuevas, no concluyente (−0,023
+    [−0,055, 0,009]). La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 21. **En 60 años, con las tres especies, el efecto no se ve.** La fidelidad no se distingue de la
     de un gen sin efecto (media 0,49; intervalo del 95 %, de 0,40 a 0,58; reparto plano). Hacen
     falta siglos.
@@ -113,9 +111,9 @@ cada uno. Van numerados aparte (4.1, 4.2…). Las cifras son medianas de las par
 - **4.2. Con día y noche y luz 3,6, los carnívoros acaban con los herbívoros.** Se extinguen en
   las 40 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos (p ≈ 7 · 10⁻¹²). Después
   mueren los carnívoros. Es un punto elegido sabiendo por la calibración que ahí se hundían: no
-  dice lo frecuente que es. *En revisión: en la calibración, en un tablero de 64 × 32, también se
-  hunden con luz uniforme (en 5 o 6 de 6 parejas con carnívoros y en 0 o 1 sin ellos); falta
-  separar el efecto del día y la noche del del tamaño del tablero.*
+  dice lo frecuente que es. *En revisión: ya comprobado (30-12-2026): en 256 × 128 no se hunden en 10 años; en 64 × 32 con luz
+  uniforme, unas veces sí y otras no. La redacción nueva está propuesta y sin aprobar en
+  [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 - **4.3. Con carnívoros, los herbívoros oscilan más.** Pasa en 39 de las 40 parejas del punto base
   y en las 65 que se pueden medir con luz 4,8, con carnívoros que aprovechan toda la presa y con
   día y noche. En el punto base el efecto es pequeño (de 1,45 a 1,91, donde 1 es el azar de contar
@@ -219,11 +217,10 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
 - **6.11. El umbral de parentesco no llega a un grado concreto, y parte de la paz es porque no se
   quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4, frente
   a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por parentesco. El
-  umbral medio no es robusto: con día y noche salía al revés según la luz. *En revisión: con luz 4
-  el umbral medio (15,2; intervalo de 10,2 a 20,2) no se distingue del que daría el azar (16,5), y
-  falta el control sin ataques. Y el 30-75 % de encuentros no mide la paz, porque el parentesco se
-  mira antes que las cifras; la mide mejor que con el gen haya entre un 0,4 % y un 3,3 % de
-  parejas comestibles con luz 4, frente a menos del 0,01 % sin él.*
+  umbral medio no es robusto: con día y noche salía al revés según la luz. *En revisión: ya comprobado (30-12-2026): los ataques bajan el umbral (6,2 puntos) respecto al
+  control con el gen y sin ataques.
+  El 30-75 % de encuentros no mide la paz, porque el parentesco se mira antes que las cifras. La redacción nueva está propuesta y sin aprobar en
+  [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 
 ## Experimento 8: cromosoma circular
 
@@ -393,9 +390,9 @@ son lecturas hechas después de ver los datos.
   las muertes que son por depredación pasa del 6-7 % a cerca del 46 % y del 36 % (todo ello,
   estimado con una muestra de cada 20). Casi todos, el 99 %, siguen viviendo de la luz. *En
   revisión: esos porcentajes son una estimación. Los publicados al principio, del 5-6 % al
-  31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de cada muestra y estaban rebajados. Falta
-  la cifra con todas las muestras: repetir las series de 1 y 4 tipos con `--cadaCsv 1`, hecho el
-  28-12-2026 (tanda `comprobaciones-8`) y sin analizar todavía.*
+  31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de cada muestra y estaban rebajados. La comprobación con semillas nuevas
+  y los totales exactos ya está hecha, y [propone otra redacción](comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826),
+  sin aplicar.*
 - **8.27. No dan una biodiversidad de armas que dure.** Con cuatro tipos conviven organismos con
   armas distintas en el 24 ± 3 % (150 letras) y el 15 ± 2 % (300) de las muestras; el criterio
   pedía más de la mitad, y ninguna simulación pasa del 32 %. Con 300 letras, además, no se ven más
@@ -489,24 +486,26 @@ tres formas de vida, ni los linajes duraderos de cazadores, ni los parámetros d
 
 ## Experimento 18: callejones evolutivos en el cromosoma
 
-Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
+Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 24 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
 
 - **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
   7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
 - **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
   linaje:** 0 salidas de 20, menos de un 0,21 % por año.
-- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años. A 12 letras va más
-  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con otras tres tablas, a 10 letras, salen 12 de 12.
+- **18.3. Que las copias se sumen abre la salida, a 10 y a 12 letras.** A 10 salen los 10 linajes en menos de siete años. A 12 va mucho
+  más despacio: de 12 linajes, 3 habían salido a los 40 años y los 12 a los 100, entre los años 13 y 74 (contando solo la mejor
+  copia, 0 de 12; a 12 letras solo se ha probado la tabla de la nota). Con otras tres tablas, a 10 letras, salen 12 de 12. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
   la prueba no informa, porque el libre no llega al techo.
-- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la
-  reproducción (visto después de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y
-  40 años no se puede decir que la tasa de salida sea distinta.
+- **18.5. Con la tabla de código 2 el callejón sí se abre, aunque solo cuente la mejor copia:** salen 21 de 24 linajes en 100 años (1,9 %
+  por año; intervalo del 95 %, de 1,2 a 2,8), frente a 0 salidas en 1 400 años de linaje con la tabla de la nota. A 10 letras. Así que lo
+  cerrado que está un callejón depende de la tabla de código; no se sabe por qué. Con las tablas 1 y 5 no salió ninguno de 4 en cada una,
+  en 40 años: el estorbo se ve, pero son pocos para hablar de su tasa. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
   reproducción, que es el que va delante.
 - **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
-  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
-  vale para otras tablas; en todo caso, solo está medido con la de la nota.
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. El 18.2 no vale para la tabla 2 (18.5); que sea por
+  esto es una hipótesis que la ampliación no decide.
 
 ## Experimento 19: la longitud del cromosoma
 
@@ -550,6 +549,20 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
   frente a 100, y con menos letras útiles y menos organismos. Con luz 6 también queda más corto (46). Por qué, no está
   comprobado.
 
+## Comprobaciones de los hallazgos 4.2, 6.11, 12, 14, 19 y 20
+
+Informe: [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md). Simuladas el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular, y redactadas el 30-12-2026. Sin revisar por Juan Luis: las frases de arriba
+**no se han cambiado**, y el informe propone cómo cambiarlas. Entre corchetes, intervalos del 95 %.
+
+- **12. No hace falta que se vacíe una franja entera.** En 64 × 32 y 60 años, los errantes pierden también sin estaciones, aunque menos (−1,40 frente a −2,97; no se sabe si más o menos de la mitad); con la muerte al azar subida para igualar las muertes por organismo desaparecen en las 12 semillas (entre
+  el año 17 y el 57: el mundo se queda con una sola especie, y el cambio deja de poder medirse como velocidad). Hay que cambiar la frase.
+- **14. No concluyente.** En 64 × 32, con 12 semillas, los de rumbo no viven menos que los errantes cuando compiten (84,9 frente a 85,8 días).
+- **4.2. En 256 × 128 no se hunden en 10 años** (0 de 12 parejas; hay que cambiar la frase). En 64 × 32 con luz uniforme, no concluyente: 14 de 24 con carnívoros y 3 de 24 sin ellos; quitando las parejas con extinciones el primer año, 4 y 3 de 14 (al comprobar las simulaciones se vio parte de este
+  resultado antes de leer el informe, con los criterios ya fijados).
+- **6.11. Los ataques bajan el umbral de parentesco: confirmado,** 6,2 puntos [4,4 a 8,1] menos que con el gen y sin ataques (18 semillas por serie). Que parte de la paz sea porque no se quiere, confirmado con luz 4 y 10.
+- **19. En 64 × 32, empezando arriba la fidelidad baja a 0,75** [0,72 a 0,78] en 150 años y, según una cuenta aproximada de la mutación sola, sin simular, la selección la sostiene; empezando abajo va por 0,34. No se han juntado, y no se sabe dónde se detiene.
+- **20. Que la fidelidad baje al principio no está confirmado:** −0,023 [−0,055, 0,009] con 12 semillas nuevas.
+
 ## Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo de los callejones
 
 Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. Juan Luis aprobó el 28-12-2026 los cambios
@@ -581,6 +594,7 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
 - **El cuarto con los dos tóxicos no necesita 300 letras (8.23).** Con estas tablas se puebla en 8 de 16 simulaciones con 150 letras (25-75 %) y en 1 de 16 con 75 (0-30 %).
 - **Qué se pierde con poco sitio depende de la tabla (8.11).** Con la 1, más de la mitad de la defensa, y las 8 poblaciones conservan la reproducción; con la 2, menos de la mitad de la defensa, y sobre la reproducción no se puede decidir. Lo de la defensa con la tabla 2 sale de 7 simulaciones y depende de excluir, como mandaba el plan, otra que se extinguió: con ella no se puede decidir. Además, esa tabla cambia también lo fácil que es subir de nivel.
 - **Los cazadores no se mantienen (8.12), salvo en 1 de 48 simulaciones** (0-11 %): no concluyente. **Hay más tipos con el cromosoma largo (8.13): confirmado,** aunque la medida cuenta códigos.
+- **Cada tipo de ataque añade depredación (8.26), más de lo que se publicó al principio** (30-12-2026, sin revisar por Juan Luis; 40 simulaciones aparte, con semillas nuevas y la tabla de la nota). De uno a cuatro tipos, las muertes por depredación pasan del 6,1 al 44,3 % [38,5 a 50,1] con 150 letras y del 6,4 al 42,4 % [34,3 a 50,5] con 300, y las demás muertes no cambian. Son medias de las simulaciones que sobreviven (con cuatro tipos, 11 de 12 y 12 de 12), y las que se extinguen pueden ser las de más depredación. Las cifras de 31 % y 25 % se quedaban cortas. Una simulación de 24 con cuatro tipos se extinguió ya asentada (8.30). El cambio de redacción está [propuesto](comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826), sin aplicar.
 
 ## Sobre el propio simulador
 
@@ -602,7 +616,8 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
   cercano, por hemisferio y por estación.
 - **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? En el tablero de 64 ×
   32 parece pararse en torno a 0,70 desde el año 100; en el tablero por defecto hacen falta más de
-  200 años de simulación (en revisión).
+  200 años de simulación (en revisión: ya comprobado, redacción propuesta en
+  [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md)).
 - **¿Por qué baja la fidelidad al principio?**
 - **¿Por qué perjudica el salto a ciegas aunque sea gratis?** Lo más probable es que aleje a
   las crías del sitio donde su progenitor ha demostrado que se puede vivir; no está medido.
@@ -639,10 +654,10 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
   encontrarlo, sitio o las dos cosas.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
-- **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
-  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar, a lo difícil
-  que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
-- **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
+- **En el experimento 18, ¿por qué con la tabla 2 se sale del callejón y con la de la nota no?** Salen 21 linajes de 24 frente a 0 de 20
+  (hallazgo 18.5). Puede deberse a lo a menudo que aparece el código por azar, a lo difícil que es que la copia nueva pase del techo, o a
+  las dos cosas. Esas dos las separaría comparar las tablas 1 y 5 con muchos linajes. Con la tabla 2, además, cae pronto la
+  reproducción, cosa que no pasa con las otras tres; si eso influye, comparar la 1 y la 5 no lo diría.
 - **En la réplica de la puerta trasera (8.P1 a 8.P5), ¿qué decide si un mundo escapa por la caza, sin dejar de ser planta, o no escapa?** Los 5 que escaparon directamente tenían los dos
   genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9. Es una pista floja: no la cumplen un mundo del artículo
   ni varios casos de estos mismos datos (1038; 1025 y 1047 tapiadas; aperturas de la 1003 y la 1068). Harían falta semillas nuevas y apuntar la disposición de todos.

@@ -703,11 +703,10 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
     (29,6 % y 21,6 % frente a 39,4 %). Entre el 30 % y el 75 % de los encuentros acaban sin ataque
     por parentesco, y hay hasta un 3,3 % de parejas comestibles. Con el gen hay más defensa (D
     35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10; `parentesco-g*.txt`). Lo del
-    umbral no es robusto: con día y noche salía al revés (11,5 con luz 4 y 15,1 con luz 10). *En
-    revisión (auditoría del 26-12-2026): el intervalo del umbral medio con luz 4 es de 10,2 a
-    20,2, que incluye el 16,5 del azar, y falta el control con el gen y sin ataques. El 30-75 % de
-    encuentros no mide la paz, porque el parentesco se mira antes que las cifras: cuenta también
-    encuentros que habrían acabado sin presa.*
+    umbral no es robusto: con día y noche salía al revés (11,5 con luz 4 y 15,1 con luz 10). *En revisión: ya comprobado (30-12-2026): los ataques bajan el umbral (6,2 puntos) respecto al
+    control con el gen y sin ataques.
+    El 30-75 % de encuentros no mide la paz, porque el parentesco se mira antes que las cifras. La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
 
 ## Notas y límites
 

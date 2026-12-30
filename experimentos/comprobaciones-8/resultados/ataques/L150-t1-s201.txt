@@ -1,0 +1,58 @@
+Cromosoma circular con varias capacidades (experimento 8, segunda parte)
+Tablero 64 × 32 · cromosoma de 150 letras (caben 8.82 capacidades enteras) · luz 4 · mortalidad 0.000035 · mutación 0.005 por letra · combate determinista · arranque 125
+Capacidades: fotosíntesis, sin efecto, ataque, defensa, movilidad, reproducción · velocidad con nivel 14: 0.5 · probabilidad de criar sin el código: 0.002
+Semillas 201 · 100 años · una muestra cada 20 días · resumen: de los años 50 a 100
+
+Tabla del código (semillaCodigo = 0):
+  fotosíntesis  1024 1023100201103   código en el 3.5 % de los cromosomas al azar
+  sin efecto    4012 0130211002031   código en el 3.5 % de los cromosomas al azar
+  ataque        0214 0020011131230   código en el 3.5 % de los cromosomas al azar
+  defensa       4210 1100103200123   código en el 3.5 % de los cromosomas al azar
+  movilidad     1204 1303220100011   código en el 3.5 % de los cromosomas al azar
+  reproducción  1240 3101001213020   código en el 3.5 % de los cromosomas al azar
+Nivel de fotosíntesis que hace falta para cubrir gastos: más de 7.07 de 14. Distancia genética entre dos cromosomas al azar: 70.2 %.
+
+Tipo: qué capacidades tiene un organismo (nivel mayor que 0), sin contar la que no hace nada. Letras: F fotosíntesis, A ataque, D defensa, M movilidad, R reproducción.
+«tipos»: los que son al menos el 5 % de la población. «n.º ef.»: 1 / Σ fracción². «conviven»: parte de las muestras con dos tipos o más de al menos el 10 % cada uno.
+«cazadores»: organismos con ataque a los que la luz no les cubre gastos. «mixtos»: con ataque y con luz bastante. «plantas»: con luz bastante y sin ataque.
+«muertes dep.»: parte de las muertes que son por depredación. «brotes»: parte de las muestras en que pasan del 25 %. «energía presas»: parte de la energía ingresada que viene de comerse a otro.
+
+Por semilla (medias de los años 50 a 100):
+semilla | fin del arranque (día) | extinción (día) | organismos | tipos | n.º ef. | conviven | plantas | mixtos | cazadores | muertes dep. | brotes | energía presas | nivel fotosíntesis | nivel sin efecto | nivel ataque | nivel defensa | nivel movilidad | nivel reproducción | suma de niveles | distancia genética | fundadores
+201 | 191 | — | 2047 | 2.79 | 2.21 | 100 % | 69.2 % | 30.4 % | 0.152 % | 5.44 % | 1.24 % | 0.102 % | 10.7 | 0.166 | 1.91 | 9.99 | 0.124 | 12.9 | 35.6 | 43.1 % | 1
+
+Media de las semillas ± error típico (las mismas columnas):
+  acaban el arranque: 1 de 1 · se extinguen después: 0
+  organismos 2050 ± — · tipos 2.79 ± — · n.º efectivo de tipos 2.21 ± — · conviven 100 ± — %
+  plantas 69.2 ± — % · mixtos 30.4 ± — % · cazadores 0.152 ± — % · muertes por depredación 5.44 ± — % · brotes 1.24 ± — % · energía de presas 0.102 ± — %
+  nivel medio: fotosíntesis 10.7 ± — · sin efecto 0.166 ± — · ataque 1.91 ± — · defensa 9.99 ± — · movilidad 0.124 ± — · reproducción 12.9 ± —
+  tienen el código: fotosíntesis 100 ± — % · sin efecto 8.1 ± — % · ataque 30.5 ± — % · defensa 98.1 ± — % · movilidad 10.1 ± — % · reproducción 98.5 ± — %
+  suma de niveles (sin la que no hace nada) 35.6 ± — de 70 · distancia genética 43.1 ± — % · fundadores 1 ± —
+
+Armas: un ataque es un arma si supera la defensa de su tipo de al menos el 10 % de la población. Armamento: qué armas lleva un organismo (o ninguna).
+«armamentos»: número efectivo, 1 / Σ fracción². «conviven armas»: parte de las muestras con dos armamentos distintos, los dos con algún arma, de al menos el 10 % cada uno.
+«parejas comibles»: parte de las parejas al azar en que el primero podría comerse al segundo. «relevos»: veces que cambia el tipo de ataque que más mata, entre los años con al menos el 10 % de muertes por depredación.
+semilla | armamentos | conviven armas | con algún arma | parejas comibles | años de caza | relevos
+201 | 1.17 | 0 % | 7.72 % | 2.23 % | 3 | 0
+  media: armamentos 1.17 ± — · conviven armas 0 ± — % · con algún arma 7.72 ± — % · parejas comibles 2.23 ± — % · años de caza 3 ± — · relevos 0 ± —
+
+Nivel de cada capacidad menos el de la que no hace nada (media de las semillas ± error típico):
+  fotosíntesis 10.5 ± — · ataque 1.75 ± — · defensa 9.83 ± — · movilidad -0.0419 ± — · reproducción 12.7 ± —
+
+Evolución (media de las semillas en cada tramo de años):
+años | semillas con vida | organismos | tipos | n.º ef. | conviven | cazadores | muertes dep. | brotes | energía presas | nivel fotosíntesis | nivel sin efecto | nivel ataque | nivel defensa | nivel movilidad | nivel reproducción | distancia genética
+0-8.33 | 1 | 1730 | 1.72 | 1.48 | 48.6 % | 0.636 % | 8.19 % | 10.1 % | 0.438 % | 8.89 | 0.0321 | 0.269 | 1.27 | 0.0149 | 1.52 | 20.1 %
+8.33-16.7 | 1 | 2050 | 2.82 | 1.54 | 75 % | 0.0439 % | 2.8 % | 0 % | 0.0631 % | 10.2 | 0.0342 | 0.0959 | 2.54 | 0.00599 | 7.65 | 29.3 %
+16.7-25 | 1 | 2040 | 2.35 | 1.58 | 83.2 % | 0.242 % | 7.63 % | 8.72 % | 0.191 % | 11.2 | 0.0476 | 2.4 | 6.2 | 0.0501 | 9.47 | 26.9 %
+25-33.3 | 1 | 2050 | 2.72 | 2.33 | 100 % | 0.348 % | 8.78 % | 11.5 % | 0.259 % | 11.4 | 0.212 | 1.72 | 8.41 | 0.138 | 10.9 | 33.1 %
+33.3-41.7 | 1 | 2050 | 2 | 2.02 | 100 % | 0.597 % | 7.59 % | 5.41 % | 0.169 % | 10.7 | 0.11 | 3.98 | 10.4 | 0.0286 | 12.9 | 27.9 %
+41.7-50 | 1 | 2050 | 2.12 | 2.21 | 100 % | 0.205 % | 5.34 % | 0 % | 0.0902 % | 11 | 0.287 | 2.8 | 10.5 | 0.0697 | 12.9 | 37 %
+50-58.3 | 1 | 2050 | 2.53 | 2.27 | 100 % | 0.158 % | 4.8 % | 0 % | 0.0811 % | 10.9 | 0.31 | 2.16 | 10.5 | 0.109 | 13 | 40.5 %
+58.3-66.7 | 1 | 2050 | 3.28 | 2.35 | 100 % | 0.176 % | 4.2 % | 0.676 % | 0.0707 % | 11 | 0.233 | 1.76 | 10.3 | 0.208 | 12.9 | 42.3 %
+66.7-75 | 1 | 2050 | 3.11 | 2.06 | 100 % | 0.0977 % | 4.82 % | 0 % | 0.0932 % | 10.7 | 0.176 | 1.01 | 8.99 | 0.14 | 12.9 | 45.7 %
+75-83.3 | 1 | 2050 | 2.93 | 2.08 | 100 % | 0.166 % | 6.76 % | 2.7 % | 0.145 % | 10.5 | 0.0825 | 1.32 | 9.43 | 0.122 | 12.9 | 46.9 %
+83.3-91.7 | 1 | 2050 | 2.86 | 2.36 | 100 % | 0.172 % | 6.83 % | 4.05 % | 0.137 % | 10.6 | 0.0615 | 2.6 | 10.2 | 0.119 | 12.8 | 43 %
+91.7-100 | 1 | 2050 | 2.04 | 2.13 | 100 % | 0.143 % | 5.24 % | 0 % | 0.0825 % | 10.4 | 0.13 | 2.64 | 10.6 | 0.0446 | 12.9 | 40.4 %
+
+Al final, por semilla: organismos, tipos más frecuentes y mayor nivel de cada capacidad
+  semilla 201: 2048 organismos · F-D-R 59.1 %, FAD-R 31.9 %, F-DMR 5.76 %, F---R 1.86 % · mayor nivel: fotosíntesis 13, sin efecto 3.13, ataque 10.8, defensa 14, movilidad 2.13, reproducción 14

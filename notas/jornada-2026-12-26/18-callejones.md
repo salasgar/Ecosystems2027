@@ -2,8 +2,13 @@
 
 ## Estado
 
-**Fusionado en `main` y subido** el 27 de diciembre (`5ea96f7`), con los ocho bloques corridos, analizados y revisados por otro agente. 633 tests en verde. En la cola queda una
-**ampliación a 100 años**, `exp18-ampliacion` (unos 115 minutos), que se añadirá después como un commit más.
+**30 de diciembre:** la ampliación a 100 años está analizada y escrita en la rama `experimento-18` (worktree `.claude/worktrees/experimento-18`), con `origin/main`
+juntado y 1122 tests en verde. **Sin subir:** falta la revisión de otro agente y la fusión en `main`. La tanda principal se fusionó el 27 (`5ea96f7`).
+
+- Con la tabla de código 2 salen 21 de 24 linajes en 100 años (1,9 % por año), frente a 0 en 1 400 años de linaje con la de la nota: **el callejón depende de la
+  tabla**. No se sabe por qué. La predicción era de 10 a 18 salidas: se quedó corta.
+- Con 12 letras y las copias sumándose salen 12 de 12 en 100 años (entre los años 13 y 74); contando solo la mejor, 0 de 12.
+- Cambiados, sin revisar por Juan Luis: hallazgos 18.3 y 18.5, y la última frase del 18.7.
 
 ## Qué se ha hecho
 
@@ -146,9 +151,4 @@ corre porque el diseño la pide, no por lo visto.
 
 ## Pendiente
 
-Cuando acabe `exp18-ampliacion`: leer `resultados/ampliacion.txt`, escribir los resultados en la ficha y ajustar los hallazgos 18.3 y 18.5.
-
-Hasta que empiece, no tocar `js/` en el worktree: copia el código al empezar. `largo-suma` no hace falta: con `suma` el hueco ya no cambiaba al acabar.
-
-Una nota de funcionamiento: a las 10:46 lancé una vez, por descuido, la herramienta de análisis sin pasar por `cola.sh` (falló
-en menos de un segundo). Había otra simulación en marcha, así que no debería haber retrasado a los lotes que esperaban.
+Revisión y fusión de la ampliación. Para otro día: comparar las tablas 1 y 5 con muchos linajes (separaría las dos explicaciones de por qué se sale).
