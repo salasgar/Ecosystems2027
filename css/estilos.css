@@ -256,7 +256,7 @@ body {
   border-radius: 2px;
 }
 
-.titulo a { color: var(--acento); }
+.titulo a, .panel-parametros .nota a { color: var(--acento); }
 .titulo .estado-experimento { color: var(--aviso); }
 
 .mandos label,
@@ -518,6 +518,8 @@ summary:focus-visible {
 }
 
 .botones-archivo button { font-size: 0.8rem; padding: 5px 6px; }
+.botones-archivo .todo-el-ancho { grid-column: 1 / -1; }
+#t-enlace { width: 100%; box-sizing: border-box; padding: 4px 6px; font-size: 0.8rem; }
 
 .pie {
   padding: 0 20px 20px;

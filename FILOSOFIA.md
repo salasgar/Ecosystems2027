@@ -35,6 +35,9 @@ que son una propuesta y Juan Luis puede cambiar.
 - **Cada medida lleva su control.** Para saber si algo se selecciona, se compara con una cifra
   igual de cara que no sirve para nada: los genes testigo, o la característica sin efecto del
   experimento 6. Para saber si una regla es la causa, se repite sin ella con las mismas semillas.
+  Las mismas semillas hacen que se pueda repetir, pero no emparejan las dos simulaciones: en
+  cuanto la regla cambia algo, el azar va por otro lado. Se comparan como muestras independientes,
+  no semilla a semilla.
 - **Varias semillas y más de un valor de los parámetros.** Lo que sale en una sola semilla, o solo
   con unos parámetros muy concretos, es una anécdota. Hasta dónde aguanta el resultado al mover
   los parámetros es parte del resultado. En un modelo determinista no hay semillas: lo que se
@@ -344,6 +347,9 @@ aceptada de la ventaja del sexo (es la idea de los caracoles de «Reproducción 
 asexual»); y con la 8. Dos ideas de Juan Luis van en esta dirección:
 [los parásitos con un hospedador modelo](experimentos/IDEAS.md#parásitos-con-un-hospedador-modelo) y
 [los atacantes con la secuencia de su víctima](experimentos/IDEAS.md#b-atacantes-con-la-secuencia-de-su-víctima).
+La primera se ha probado en el [experimento 24](experimentos/24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2, la
+mortalidad normal y la mutación probada, los parásitos especializados se extinguieron, y no se ha podido contestar si hay carrera sin
+fin (sin revisar por Juan Luis).
 
 ### E. Muchas crías baratas o pocas crías caras
 
@@ -358,10 +364,11 @@ tienen pocas y les dan mucho. Las dos maneras conviven en la naturaleza.
 **Qué se mediría:** el reparto del gen de la reserva que se da a cada cría, frente a un gen
 testigo, y por latitud.
 
-**Relación con las numeradas:** cabe dentro de la 9, y si conviven las dos estrategias, también sirve a
-la 1. Es la más barata de probar: el motor ya tiene ese gen (la reserva al nacer), y en el
-experimento 4 las plantas acaban dando menos reserva a la semilla cuando hay herbívoros. Se ha probado, con la
-latitud, en el [experimento 22](experimentos/22-crias-baratas-o-caras/EXPERIMENTO.md) (sin revisar por Juan Luis).
+**Relación con las numeradas:** cabe dentro de la 9, y si conviven las dos estrategias, también
+sirve a la 1. Es la más barata de probar: el motor ya tiene ese gen (la reserva al nacer), y en un
+piloto del experimento 4, con una sola semilla, las plantas acabaron dando menos reserva a la
+semilla cuando había herbívoros. Se ha probado, con la latitud, en el
+[experimento 22](experimentos/22-crias-baratas-o-caras/EXPERIMENTO.md) (sin revisar por Juan Luis).
 
 ## Dónde está cada una
 

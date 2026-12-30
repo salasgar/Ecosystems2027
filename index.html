@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ecosystems 2027</title>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -80,6 +82,25 @@
               <option value="rutas">Combinación de rutas</option>
               <option value="numeroRutas">Número de rutas</option>
               <option value="letras">Letras del cromosoma</option>
+              <option value="parasitos">Parásitos</option>
+              <option value="colonia">Tamaño de la colonia</option>
+              <option value="apego">Apego a la madre</option>
+              <option value="testigoApego">Testigo del apego</option>
+              <option value="disposicion">Disposición al trueque</option>
+              <option value="testigoDisposicion">Testigo de la disposición</option>
+              <option value="captura">Captura de luz</option>
+              <option value="testigoCaptura">Testigo de la captura</option>
+              <option value="altura">Altura</option>
+              <option value="testigoAltura">Testigo de la altura</option>
+              <option value="pide">Suelo que pide</option>
+              <option value="testigoPide">Testigo de lo que pide</option>
+              <option value="sueloCasilla">Suelo de la casilla</option>
+              <option value="carronero">Cifra carroñera</option>
+              <option value="carronaCasilla">Carroña de la casilla</option>
+              <option value="tamano">Tamaño del cuerpo</option>
+              <option value="testigoTamano">Testigo del tamaño</option>
+              <option value="aptitudes">Aptitudes para cada recurso</option>
+              <option value="testigoAptitudes">Testigo de las aptitudes</option>
               <option value="tipoAtaque">Ataque de más nivel (tipo)</option>
               <option value="tipoDefensa">Defensa de más nivel (tipo)</option>
               <option value="ataque">Ataque</option>
@@ -223,7 +244,7 @@
         </div>
       </div>
 
-      <section class="panel panel-descripcion" id="descripcion" aria-labelledby="descripcion-titulo" hidden>
+      <section class="panel panel-descripcion" id="descripcion" tabindex="-1" aria-labelledby="descripcion-titulo" hidden>
         <h2 id="descripcion-titulo">Sobre este experimento</h2>
         <div class="descripcion" id="descripcion-contenido"></div>
       </section>
@@ -249,9 +270,15 @@
           </optgroup>
           <optgroup label="Complejidad">
             <option value="04-depredadores">4 · Plantas, herbívoros y carnívoros</option>
+            <option value="28-carrona">28 · Carroña: ¿un oficio nuevo?</option>
+            <option value="30-sucesion-ecologica">30 · Sucesión ecológica en tierra nueva</option>
           </optgroup>
           <optgroup label="Ritmo de la evolución">
             <option value="19-longitud-del-cromosoma">19 · La longitud del cromosoma</option>
+            <option value="21-fosiles-de-transicion">21 · La escasez de fósiles de transición</option>
+          </optgroup>
+          <optgroup label="Reproducción sexual">
+            <option value="23-sexo-en-el-cromosoma">23 · Sexo en el cromosoma</option>
           </optgroup>
           <optgroup label="Ciclo vital">
             <option value="22-crias-baratas-o-caras">22 · Crías baratas o caras según la latitud</option>
@@ -261,12 +288,28 @@
             <!-- Una parte de un experimento con entrada propia: su subcarpeta, con sus parámetros y su descripción. -->
             <option value="08-cromosoma-circular/capacidades" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma">8 · Segunda parte: capacidades que compiten por el cromosoma</option>
             <option value="08-cromosoma-circular/sustancias" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes">8 · Tercera parte: tóxicos en medio tablero</option>
+            <option value="16-especialistas-y-generalistas">16 · Especialistas y generalistas</option>
+            <option value="24-parasitos">24 · Parásitos con un hospedador modelo</option>
+            <option value="29-recursos-que-se-agotan">29 · Recursos que se agotan</option>
+          </optgroup>
+          <optgroup label="Cooperación y comercio">
+            <option value="26-trueque">26 · ¿Evoluciona el trueque?</option>
+          </optgroup>
+          <optgroup label="El medio físico">
+            <option value="27-competencia-por-la-luz">27 · Competencia por la luz</option>
+          </optgroup>
+          <optgroup label="Tamaño y forma del cuerpo">
+            <option value="31-tamano-superficie-volumen">31 · Tamaño, superficie y volumen</option>
+          </optgroup>
+          <optgroup label="El camino hacia la pluricelularidad">
+            <option value="25-colonias">25 · Quedarse pegado a la madre</option>
           </optgroup>
           <optgroup label="Callejones evolutivos sin salida">
             <option value="18-callejones">18 · Callejones en el cromosoma</option>
           </optgroup>
         </select>
       </label>
+      <p class="nota">Aparte, sin este motor: <a href="automatas.html">20 · El Juego de la Vida con depredadores</a>.</p>
       <button id="b-restaurar" type="button" class="restaurar" hidden title="Vuelve a poner los parámetros y la semilla de la ficha, y reinicia.">Restaurar el experimento</button>
       <div class="fila-semilla">
         <label>Semilla <input type="number" id="i-semilla" value="1" min="0" step="1"></label>
@@ -281,6 +324,12 @@
         <button id="b-exportar-csv" type="button">Exportar series (CSV)</button>
         <button id="b-guardar" type="button">Guardar simulación</button>
         <button id="b-cargar" type="button">Cargar simulación</button>
+        <button id="b-copiar-enlace" class="todo-el-ancho" type="button" title="Copia una dirección que abre la app con el experimento, los parámetros y la semilla que hay ahora en el panel.">Copiar enlace a esta configuración</button>
+        <button id="b-copiar-enlace-completo" class="todo-el-ancho" type="button" title="Como el anterior, pero con todos los parámetros: abre siempre lo mismo, aunque se cambie la ficha del experimento. Es mucho más largo.">Copiar enlace completo, para publicar</button>
+        <div id="enlace-copiado" class="todo-el-ancho" hidden>
+          <input type="text" id="t-enlace" readonly aria-label="Enlace a esta configuración">
+          <p class="nota" id="mensaje-enlace" role="status"></p>
+        </div>
         <input type="file" id="f-parametros" accept="application/json,.json" hidden>
         <input type="file" id="f-simulacion" accept=".eco" hidden>
       </div>

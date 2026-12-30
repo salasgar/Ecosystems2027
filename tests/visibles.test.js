@@ -18,7 +18,7 @@ const ficha = (carpeta) => validar(JSON.parse(readFileSync(new URL(`../experimen
 // ataca a nadie. Estos no se pueden comparar número a número.
 const SOLO_GASTAN_AZAR = new Set(['parentesco', 'fraccionConRumbo', 'fraccionHerederos', 'sigmaFidelidad', 'fidelidadInicialMin', 'fidelidadInicialMax']);
 // Interruptores que se esconden porque su mecanismo no se combina con el que está encendido.
-const INCOMPATIBLES = new Set(['cromosoma', 'cadenaTrofica', 'capacidades', 'poblacionArranque']);
+const INCOMPATIBLES = new Set(['cromosoma', 'cadenaTrofica', 'capacidades', 'poblacionArranque', 'armas']);
 
 /** Un valor distinto del que tiene, lejos de él. */
 function otroValor(d, valor) {
@@ -74,6 +74,8 @@ const COMBINACIONES = {
   'rutas sin herencia': { rutas: 'si', herenciaRutas: 'no', poblacionArranque: 80 },
   'rutas con cromosoma': { rutas: 'si', cromosoma: 'si', poblacionArranque: 80 },
   'distancia heredable': { distanciaHeredable: 'si' },
+  'armas con parentesco y defensa de pago': { armas: 3, parentesco: 'si', defensaDePago: 'si', testigosArmas: 'si', frecuenciaAtaque: 0.2, poblacionArranque: 80 },
+  'armas sin defensa de pago': { armas: 2, frecuenciaAtaque: 0.2, poblacionArranque: 80 },
   'luz que cambia': { aniosCambioLuz: 1, gananciaFinal: 6 },
 };
 for (const [nombre, cambios] of Object.entries(COMBINACIONES)) {
@@ -97,11 +99,34 @@ test('visibles: en la segunda parte del 8 queda del grupo solo lo que decide los
     ['frecuenciaAtaque', 'aprovechamientoPresa', 'parentesco', 'combate']);
 });
 
+test('visibles: con armas se ven los parámetros de cazar que usan, y no los mecanismos que apagan', () => {
+  const p = ficha('16-especialistas-y-generalistas');
+  assert.deepEqual(delGrupo(p, 'capacidades'), ['frecuenciaAtaque', 'aprovechamientoPresa', 'sigmaCapacidades', 'parentesco']);
+  assert.ok(delGrupo(p, 'armas').includes('exponenteArmas') && !delGrupo(p, 'armas').includes('costeDefensaMitad'));
+  assert.ok(delGrupo({ ...p, defensaDePago: 'si' }, 'armas').includes('costeDefensaMitad'));
+  for (const clave of ['cromosoma', 'cadenaTrofica', 'rutas', 'uniones']) assert.ok(!interviene(clave, p), clave);
+  assert.deepEqual(delGrupo(ficha('01-coste-de-moverse'), 'armas'), ['armas']);
+  for (const carpeta of ['06-ataque-fotosintesis-defensa', '08-cromosoma-circular', '17-rutas-metabolicas', '04-depredadores']) {
+    assert.deepEqual(delGrupo(ficha(carpeta), 'armas'), [], carpeta);
+  }
+});
+
 test('visibles: de los mecanismos apagados solo se ve el interruptor', () => {
   const p = ficha('01-coste-de-moverse');
   for (const [grupo, interruptor] of [['capacidades', 'capacidades'], ['cromosoma', 'cromosoma'], ['rutas', 'rutas'], ['cadena', 'cadenaTrofica']]) {
     assert.deepEqual(delGrupo(p, grupo), [interruptor]);
   }
+  // Los que solo se ofrecen con el cromosoma (los demás mecanismos no los admiten).
+  assert.deepEqual(delGrupo(p, 'parasitos'), []);
+  assert.deepEqual(delGrupo(ficha('08-cromosoma-circular'), 'parasitos'), ['parasitos']);
+  assert.ok(delGrupo(ficha('24-parasitos'), 'parasitos').includes('umbralInfeccion'));
+  assert.deepEqual(delGrupo(p, 'uniones'), ['uniones']);
+  assert.deepEqual(delGrupo(ficha('04-depredadores'), 'uniones'), []); // tampoco las uniones con la cadena trófica
+  assert.ok(delGrupo(ficha('25-colonias'), 'uniones').includes('probDefensaUnida'));
+  assert.deepEqual(delGrupo(p, 'luz'), ['zonasLuz']);
+  assert.deepEqual(delGrupo(ficha('17-rutas-metabolicas'), 'luz'), []);
+  assert.ok(delGrupo(ficha('27-competencia-por-la-luz'), 'luz').includes('suerteAltura'));
+  assert.ok(!delGrupo({ ...ficha('27-competencia-por-la-luz'), ordenLuz: 'sorteo' }, 'luz').includes('suerteAltura'));
 });
 
 test('visibles: un mecanismo encendido se puede apagar siempre', () => {
@@ -155,4 +180,39 @@ test('visibles: poner una mutación a 0 en marcha no esconde lo que ya ha cambia
   const otraVezA0 = conLoVivido(quietos, mutando);
   assert.ok(colorConSentido('cap', otraVezA0) && colorConSentido('vel', otraVezA0));
   assert.ok(clavesVisibles(quietos, otraVezA0).has('costeMovimiento'));
+});
+
+test('visibles: con luz uniforme, el día en que se empieza solo se ve si algo depende de la fecha', () => {
+  const uniforme = { ...PEQUENO, modoLuz: 'uniforme', diasPorAnio: 20, poblacionArranque: 80 };
+  const cromosoma = { ...uniforme, cromosoma: 'si' };
+  const ve = (cambios) => interviene('diaInicial', validar(cambios));
+  assert.ok(ve({ ...uniforme, modoLuz: 'binaria' }));
+  assert.ok(ve({ ...uniforme, modoLuz: 'elevacion' }));
+  assert.ok(!ve(uniforme));
+  assert.ok(!ve(cromosoma));
+  assert.ok(!ve({ ...cromosoma, toxicos: 1 })); // están desde el principio
+  // Medio año de diferencia, y se corre más de un año: escondido no cambia nada; a la vista, sí.
+  const correr = (cambios, diaInicial) => huella(validar({ ...cambios, diaInicial }), 30 * PEQUENO.ciclosPorDia);
+  for (const cambios of [uniforme, cromosoma, { ...cromosoma, toxicos: 1 }]) assert.deepEqual(correr(cambios, 10), correr(cambios, 0));
+  for (const cambios of [
+    { ...uniforme, aniosCambioLuz: 1, gananciaFinal: 6 },
+    { ...cromosoma, toxicos: 1, inicioToxicos: 1 },
+    { ...cromosoma, toxicos: 1, aniosSubidaToxicos: 1 },
+  ]) {
+    assert.ok(ve(cambios), JSON.stringify(cambios));
+    assert.notDeepEqual(correr(cambios, 10), correr(cambios, 0), JSON.stringify(cambios));
+  }
+  // En un mundo tan pequeño puede que nadie lo note: se mira si ha pasado ya, a los 2 días.
+  const trasDosDias = (cambios, diaInicial) => {
+    const mundo = crearMundo(validar({ ...cambios, diaInicial }), 7);
+    sembrar(mundo);
+    avanzar(mundo, 2 * PEQUENO.ciclosPorDia);
+    return mundo;
+  };
+  const ambiente = { ...cromosoma, aniosAmbiente: 1 };
+  assert.ok(ve(ambiente));
+  assert.deepEqual([0, 19].map((dia) => trasDosDias(ambiente, dia).cambiosAmbiente), [0, 1]);
+  const parasitos = { ...cromosoma, poblacionArranque: 0, parasitos: 'si', anioParasitos: 1 };
+  assert.ok(ve(parasitos));
+  assert.deepEqual([0, 19].map((dia) => Boolean(trasDosDias(parasitos, dia).parasitos.sembrados)), [false, true]);
 });

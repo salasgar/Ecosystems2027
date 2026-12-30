@@ -14,6 +14,7 @@
 
 import { DEFINICIONES } from '../motor/parametros.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
+import { conTamano } from '../motor/tamano.js';
 
 // --- Qué hay encendido. `p` son unos parámetros ya validados. Se exportan para que las
 // gráficas y las pestañas puedan decidir con las mismas reglas.
@@ -23,6 +24,21 @@ export const conCromosoma = (p) => p.cromosoma === 'si';
 export const conRutas = (p) => p.rutas === 'si';
 /** Con rutas metabólicas, hay sustancias en el medio además de luz (experimento 32). */
 export const conMedio = (p) => conRutas(p) && p.medio !== 'no';
+/** Hay reproducción sexual (experimento 23). */
+export const conSexo = (p) => conCromosoma(p) && p.sexo !== 'no';
+/** Hay parásitos dentro de los organismos (experimento 24). */
+export const conParasitos = (p) => conCromosoma(p) && p.parasitos === 'si';
+/** Las hijas pueden nacer unidas a su madre (experimento 25). */
+export const conUniones = (p) => p.uniones === 'si';
+/** La luz se reparte por zonas (experimento 27). */
+export const conLuzPorZonas = (p) => p.zonasLuz === 'si';
+/** Hay dos minerales y trueque entre vecinos (experimento 26). */
+export const conTrueque = (p) => p.trueque === 'si';
+/** Los muertos hacen suelo, y aprovechar la luz depende de él (experimento 30). */
+export const conSuelo = (p) => p.suelo === 'si';
+/** De los muertos queda carroña, y comerla es una cifra más del reparto (experimento 28). */
+export const conCarrona = (p) => p.carrona === 'si';
+export const conRecursos = (p) => p.recursos > 0;
 /** Las 100 unidades se reparten y mutan (experimento 6); con cromosoma, las cifras salen de él. */
 export const conReparto = (p) => p.capacidades !== 'no' && !conCromosoma(p);
 export const conDosTipos = (p) => conReparto(p) && p.tiposAtaque === 'dos';
@@ -30,7 +46,17 @@ export const conAtaqueCromosoma = (p) => conCromosoma(p) && p.ataqueCromosoma ==
 /** Unos organismos pueden comerse a otros por su ataque y su defensa. */
 export const conAtaque = (p) => conReparto(p) || conAtaqueCromosoma(p);
 export const conParentesco = (p) => conAtaque(p) && p.parentesco === 'si';
+/** Varias armas y talones de Aquiles (experimento 16): otra manera de que unos se coman a otros. */
+export const conArmas = (p) => p.armas > 0;
+/** Unos organismos se comen a sus vecinos, sea con el ataque y la defensa o con las armas. */
+export const conCaza = (p) => conAtaque(p) || conArmas(p);
+const conParentescoAlCazar = (p) => conCaza(p) && p.parentesco === 'si';
 export const conArranque = (p) => p.poblacionArranque > 0;
+/** Algo empieza o cambia en un año concreto, así que cuenta en qué día del año se empieza. */
+export const conFechas = (p) => p.aniosCambioLuz > 0
+  || (conCromosoma(p) && p.aniosAmbiente > 0)
+  || (conCromosoma(p) && p.toxicos > 0 && (p.inicioToxicos > 0 || p.aniosSubidaToxicos > 0))
+  || (conParasitos(p) && p.anioParasitos > 0);
 /** Se siembran organismos de los de siempre (con la cadena trófica, solo si hay población de arranque). */
 export const conSiembraNormal = (p) => !conCadena(p) || conArranque(p);
 export const testigosPagan = (p) => p.testigos === 'cinco' && p.costeTestigos === 'si';
@@ -100,14 +126,14 @@ const REGLAS = {
 
   // Ataque, fotosíntesis y defensa. El reparto y la cadena trófica son dos maneras
   // distintas de decidir quién se come a quién: con una encendida, la otra no se ofrece.
-  capacidades: (p) => conReparto(p) || (!conCromosoma(p) && !conCadena(p)),
-  frecuenciaAtaque: conAtaque,
-  aprovechamientoPresa: conAtaque,
+  capacidades: (p) => conReparto(p) || (!conCromosoma(p) && !conCadena(p) && !conArmas(p)),
+  frecuenciaAtaque: conCaza,
+  aprovechamientoPresa: conCaza,
   reservaReferencia: (p) => p.capacidades === 'proporcionales',
   costeReserva: (p) => p.capacidades === 'proporcionales',
-  sigmaCapacidades: conReparto,
-  parentesco: conAtaque,
-  sigmaUmbralParentesco: conParentesco,
+  sigmaCapacidades: (p) => conReparto(p) || conArmas(p),
+  parentesco: conCaza,
+  sigmaUmbralParentesco: conParentescoAlCazar,
   combate: conAtaque,
   tiposAtaque: conReparto,
   eleccionAtaque: conDosTipos,
@@ -119,11 +145,11 @@ const REGLAS = {
   ataqueInicialMax: (p) => conReparto(p) && conSiembraNormal(p),
   defensaInicialMin: (p) => conReparto(p) && conSiembraNormal(p),
   defensaInicialMax: (p) => conReparto(p) && conSiembraNormal(p),
-  umbralParentescoInicialMin: (p) => conParentesco(p) && conSiembraNormal(p),
-  umbralParentescoInicialMax: (p) => conParentesco(p) && conSiembraNormal(p),
+  umbralParentescoInicialMin: (p) => conParentescoAlCazar(p) && conSiembraNormal(p),
+  umbralParentescoInicialMax: (p) => conParentescoAlCazar(p) && conSiembraNormal(p),
 
   // Cromosoma circular. Encenderlo apaga la cadena trófica: con ella puesta no se ofrece.
-  cromosoma: (p) => !conCadena(p),
+  cromosoma: (p) => !conCadena(p) && !conArmas(p),
   longitudCromosoma: conCromosoma,
   mutacionLetra: (p) => conCromosoma(p) && p.herenciaCromosoma === 'si',
   mutacionLongitud: (p) => conCromosoma(p) && p.herenciaCromosoma === 'si',
@@ -154,12 +180,42 @@ const REGLAS = {
   probCriaSinCodigo: (p) => conCromosoma(p) && p.reproduccionCromosoma === 'si',
   toxicos: conCromosoma,
   costeToxico: (p) => conCromosoma(p) && p.toxicos > 0,
+  inicioToxicos: (p) => conCromosoma(p) && p.toxicos > 0,
+  aniosSubidaToxicos: (p) => conCromosoma(p) && p.toxicos > 0,
   nutrientes: conCromosoma,
   gananciaNutriente: (p) => conCromosoma(p) && p.nutrientes > 0,
   repartoSustancias: (p) => conCromosoma(p) && p.toxicos + p.nutrientes > 0,
   copiasGen: conCromosoma,
+  sexo: conCromosoma, // experimento 23
+  parejaSexo: (p) => conCromosoma(p) && p.sexo === 'gen',
+  radioPareja: conSexo,
+  costeSexo: conSexo,
+  mezclaSexo: conSexo,
+  aniosAmbiente: conCromosoma,
+  letrasAmbiente: (p) => conCromosoma(p) && p.aniosAmbiente > 0,
+  parasitos: conCromosoma, // experimento 24
+  // Experimento 25. No conviven con la cadena trófica ni con la distancia de nacimiento heredable.
+  uniones: (p) => !conCadena(p) && !conDistanciaHeredable(p) && !conArmas(p),
+  defensaUnida: (p) => conUniones(p) && conAtaque(p),
+  probDefensaUnida: (p) => conUniones(p) && conAtaque(p) && p.defensaUnida === 'si',
+  anclaUnida: (p) => conUniones(p) && seMueven(p),
+  // Experimento 27. Con rutas metabólicas, la luz la reparte el metabolismo.
+  zonasLuz: (p) => !conRutas(p),
+  suerteAltura: (p) => conLuzPorZonas(p) && p.ordenLuz === 'altura',
+  // Experimento 28. Comer carroña es una cifra del reparto, y solo hay una capa de organismos.
+  carrona: (p) => conReparto(p) && !conCadena(p),
+  // Suelo (experimento 30): lo de la tierra nueva, si la hay.
+  restosTierraNueva: (p) => conSuelo(p) && p.tierraNueva > 0,
+  sueloTierraNueva: (p) => conSuelo(p) && p.tierraNueva > 0,
+
+  // Armas y talones de Aquiles (experimento 16). Encenderlas apaga el reparto, el cromosoma, las rutas,
+  // las uniones y la cadena trófica: con alguno de ellos puesto no se ofrecen.
+  armas: (p) => conArmas(p) || !(p.capacidades !== 'no' || conCromosoma(p) || conRutas(p) || conUniones(p) || conCadena(p)),
+  costeDefensaMitad: (p) => conArmas(p) && p.defensaDePago === 'si',
+  sigmaGastoDefensa: (p) => conArmas(p) && p.defensaDePago === 'si',
 
   // Rutas metabólicas
+  rutas: (p) => !conArmas(p),
   semillaRutas: conRutas,
   sustancias: conRutas,
   numeroRutas: conRutas,
@@ -173,6 +229,9 @@ const REGLAS = {
   aporteNutriente: conMedio,
   aporteToxico: conMedio,
   toxicidad: conMedio,
+
+  // Con luz uniforme no hay estaciones: el día en que se empieza solo cuenta si algo depende de la fecha.
+  diaInicial: (p) => p.modoLuz !== 'uniforme' || conFechas(p),
 
   // Población inicial. Las especies solo se distinguen en cómo se mueven.
   fraccionConRumbo: (p) => conSiembraNormal(p) && seMueven(p),
@@ -192,8 +251,12 @@ const REGLAS = {
   diasEstablesArranque: conArranque,
   clonesArranque: (p) => conArranque(p) && (conCromosoma(p) || conRutas(p)),
 
+  // Recursos que se agotan: lo que solo cuenta con algunas opciones del grupo
+  reposicionRecurso: (p) => conRecursos(p) && p.agotamientoRecursos !== 'no',
+  exponenteRecursos: (p) => conRecursos(p) && p.efectoRecursos === 'si',
+
   // Cadena trófica
-  cadenaTrofica: (p) => conCadena(p) || p.capacidades === 'no',
+  cadenaTrofica: (p) => conCadena(p) || (p.capacidades === 'no' && !conArmas(p)),
   tramoInicialMin: (p) => conCadena(p) && p.fraccionTramosAnimales > 0,
   tramoInicialMax: (p) => conCadena(p) && p.fraccionTramosAnimales > 0,
   giroInicialMin: (p) => conCadena(p) && p.fraccionGiroAnimales > 0,
@@ -203,6 +266,22 @@ const REGLAS = {
 };
 // Lo demás de la cadena trófica, solo con ella.
 for (const d of DEFINICIONES) if (d.grupo === 'cadena') REGLAS[d.clave] ??= conCadena;
+// Por grupo, su interruptor y cuándo está encendido: los demás parámetros del grupo solo se ven con él.
+const MECANISMOS = {
+  parasitos: ['parasitos', conParasitos], // experimento 24
+  uniones: ['uniones', conUniones],       // experimento 25
+  trueque: ['trueque', conTrueque],       // experimento 26
+  luz: ['zonasLuz', conLuzPorZonas],      // experimento 27
+  carrona: ['carrona', conCarrona],       // experimento 28
+  recursos: ['recursos', conRecursos],    // experimento 29
+  suelo: ['suelo', conSuelo],             // experimento 30
+  cuerpo: ['tamano', conTamano],          // experimento 31
+  armas: ['armas', conArmas],             // experimento 16
+};
+for (const d of DEFINICIONES) {
+  const [interruptor, encendido] = MECANISMOS[d.grupo] ?? [];
+  if (encendido && d.clave !== interruptor) REGLAS[d.clave] ??= encendido;
+}
 
 /** Si el parámetro `clave` hace algo con los parámetros `p` (ya validados). */
 export function interviene(clave, p) {
@@ -241,6 +320,25 @@ const REGLAS_COLORES = {
   resistencias: (p) => conCromosoma(p) && p.toxicos > 0,
   rutas: conRutas,
   numeroRutas: conRutas,
+  parasitos: conParasitos,
+  colonia: conUniones,
+  apego: conUniones,
+  testigoApego: conUniones,
+  disposicion: conTrueque,
+  testigoDisposicion: conTrueque,
+  captura: conLuzPorZonas,
+  testigoCaptura: conLuzPorZonas,
+  altura: conLuzPorZonas,
+  testigoAltura: conLuzPorZonas,
+  pide: conSuelo,
+  testigoPide: conSuelo,
+  sueloCasilla: conSuelo,
+  carronero: conCarrona,
+  carronaCasilla: conCarrona,
+  tamano: conTamano,
+  testigoTamano: conTamano,
+  aptitudes: conRecursos,
+  testigoAptitudes: conRecursos,
   letras: (p) => conCromosoma(p) && p.mutacionLongitud > 0,
   tipoAtaque: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,
   tipoDefensa: (p) => conAtaqueCromosoma(p) && p.tiposAtaqueCromosoma > 1,

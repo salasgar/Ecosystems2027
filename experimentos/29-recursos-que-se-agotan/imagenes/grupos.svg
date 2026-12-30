@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Cuántos grupos hay con el tiempo. Si cada recurso se agota por su lado, tres desde el primer año hasta el 24; si se descuentan los tres por igual, salen casi tres y van quedando menos">
+<title>Cuántos grupos hay con el tiempo. Si cada recurso se agota por su lado, tres desde el primer año hasta el 24; si se descuentan los tres por igual, salen casi tres y van quedando menos</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .punto { fill-opacity: 0.75; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; } .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; }
+  }
+</style>
+<text x="4" y="14" text-anchor="start" class="suave">grupos del 10 % de la población o más, media de 8 mundos</text><line class="eje" x1="48" x2="650" y1="274" y2="274"/><text x="41" y="278" text-anchor="end" class="suave">0</text><line class="rejilla" x1="48" x2="650" y1="205.4" y2="205.4"/><text x="41" y="209.4" text-anchor="end" class="suave">1</text><line class="rejilla" x1="48" x2="650" y1="136.9" y2="136.9"/><text x="41" y="140.9" text-anchor="end" class="suave">2</text><line class="rejilla" x1="48" x2="650" y1="68.3" y2="68.3"/><text x="41" y="72.3" text-anchor="end" class="suave">3</text><text x="48" y="291" text-anchor="middle" class="suave">0</text><text x="148.3" y="291" text-anchor="middle" class="suave">4</text><text x="248.7" y="291" text-anchor="middle" class="suave">8</text><text x="349" y="291" text-anchor="middle" class="suave">12</text><text x="449.3" y="291" text-anchor="middle" class="suave">16</text><text x="549.7" y="291" text-anchor="middle" class="suave">20</text><text x="650" y="291" text-anchor="middle" class="suave">24</text><text x="349" y="312" text-anchor="middle" class="suave">años (unas 53 generaciones cada uno)</text><path class="linea a" d="M60.5,205.4L73.1,68.3L85.6,68.3L98.2,68.3L110.7,68.3L123.3,68.3L135.8,68.3L148.3,68.3L160.9,68.3L173.4,68.3L186,68.3L198.5,68.3L211,68.3L223.6,68.3L236.1,68.3L248.7,68.3L261.2,68.3L273.8,68.3L286.3,68.3L298.8,68.3L311.4,68.3L323.9,68.3L336.5,68.3L349,68.3L361.5,68.3L374.1,68.3L386.6,68.3L399.2,68.3L411.7,68.3L424.3,68.3L436.8,68.3L449.3,68.3L461.9,68.3L474.4,68.3L487,68.3L499.5,68.3L512,68.3L524.6,68.3L537.1,68.3L549.7,68.3L562.2,68.3L574.8,68.3L587.3,68.3L599.8,68.3L612.4,68.3L624.9,68.3L637.5,68.3L650,68.3"/><path class="linea b" d="M60.5,85.4L73.1,94L85.6,76.9L98.2,76.9L110.7,76.9L123.3,85.4L135.8,102.6L148.3,94L160.9,102.6L173.4,119.7L186,136.9L198.5,119.7L211,128.3L223.6,111.1L236.1,119.7L248.7,128.3L261.2,128.3L273.8,128.3L286.3,136.9L298.8,128.3L311.4,136.9L323.9,128.3L336.5,119.7L349,119.7L361.5,128.3L374.1,119.7L386.6,119.7L399.2,119.7L411.7,119.7L424.3,119.7L436.8,119.7L449.3,119.7L461.9,128.3L474.4,128.3L487,128.3L499.5,128.3L512,128.3L524.6,128.3L537.1,128.3L549.7,128.3L562.2,145.4L574.8,136.9L587.3,136.9L599.8,136.9L612.4,136.9L624.9,136.9L637.5,145.4L650,154"/><text x="645" y="60.1" text-anchor="end">cada recurso se agota por su lado</text><text x="645" y="181.4" text-anchor="end">los tres se gastan por igual</text>
+</svg>

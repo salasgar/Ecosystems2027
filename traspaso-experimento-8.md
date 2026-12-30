@@ -18,15 +18,18 @@ capacidades que compiten. Tercera: tóxicos (y nutrientes) repartidos de forma d
 - **Primera, segunda y tercera parte (tóxicos), terminadas:** motor, tests, corridas, gráficas, hallazgos
   8.1 a 8.25 y entradas en el selector de la app.
 - **Resultado de la tercera parte:** un tablero desigual da especialistas de cada zona que conviven, pero
-  la falta de sitio no lo favorece: hay más nichos cuanto más largo es el cromosoma.
+  no hace falta que falte sitio: hay más nichos cuanto más largo es el cromosoma, y no se sabe si es por el sitio.
+- **Comprobado con otras dos tablas de código el 28-12-2026** (8.10 a 8.13 y 8.19 a 8.23): Juan Luis aprobó
+  los cambios y están en los hallazgos ([informe](experimentos/comprobaciones-8/RESULTADOS.md)).
 - Los hallazgos 8.19 a 8.25 están **sin revisar por Juan Luis**.
 - **Nutrientes:** reglas y tests hechos; solo pilotos de 20 años.
 - El umbral de parentesco con cromosoma lo lleva otra sesión (apartado propio en la ficha).
 - **Varios tipos de ataque, cada uno con su defensa** (`tiposAtaqueCromosoma`, `usoAtaques`): opción
   terminada, en `main` y en la web, apagada por defecto.
-- **Comparación de 1, 2, 3 y 4 tipos: hecha y analizada (2026-12-26).** 12 series de 100 años con 6 semillas.
-  Más tipos dan más depredación (del 5 % al 25-31 % de las muertes), pero no una biodiversidad de armas que
-  dure. Hallazgos 8.26 a 8.30, **sin revisar por Juan Luis**; en la ficha, «Resultados de los tipos de ataque».
+- **Comparación de 1, 2, 3 y 4 tipos: hecha y analizada (2026-12-26).** 12 series de 100 años con
+  6 semillas. Más tipos dan más depredación (del 6-7 % a cerca del 36-46 % de las muertes,
+  estimado; en revisión), pero no una biodiversidad de armas que dure. Hallazgos 8.26 a 8.30,
+  **sin revisar por Juan Luis**; en la ficha, «Resultados de los tipos de ataque».
 
 ## Siguiente paso
 

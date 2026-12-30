@@ -7,7 +7,7 @@ import { CIFRAS, medianaDeCifra } from '../motor/cifras.js';
 import { Mapa, ESCALAS, COLORES_ESPECIES } from './mapa.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { construirFormulario, rellenarFormulario, marcarPendientes, mostrarParametros, abrirGrupo } from './controles.js';
-import { clavesVisibles, colorConSentido, conLoVivido } from './visibles.js';
+import { clavesVisibles, colorConSentido, conLoVivido, conCarrona, conLuzPorZonas, conParasitos, conRecursos, conSuelo, conTrueque, conUniones } from './visibles.js';
 import { GraficasEnUso, nombreGastoBase } from './visibles-graficas.js';
 import { dibujarLineas } from './graficas/lineas.js';
 import { dibujarApiladas } from './graficas/apiladas.js';
@@ -16,8 +16,19 @@ import { activarLectura } from './graficas/ejes.js';
 import { COLORES_RGB, coloresEnMundo, ponerColor } from '../trabajador/capacidades.js';
 import { leyendaRgb, dibujarCapacidades, detalleCapacidades, pintarArranque, fondoSustancias, leyendaSustancias, tiposEnCromosoma } from './capacidades.js';
 import { exportacion, avisoDeCambios } from './exportacion.js';
+import { codificarEnlace, leerEnlace } from './enlaces.js';
+import { crearDireccion } from './direccion.js';
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import { detalleRutas, esColorDeRutas, leyendaDeRutas } from './rutas.js';
+import { detalleParasitos } from './parasitos.js';
+import { detalleUniones, ESCALAS_UNIONES } from './uniones.js';
+import { detalleLuz, ESCALAS_LUZ } from './luz.js';
+import { detalleSuelo, ESCALAS_SUELO } from './suelo.js';
+import { detalleTrueque, ESCALAS_TRUEQUE } from './trueque.js';
+import { detalleCarrona, ESCALAS_CARRONA } from './carrona.js';
+import { detalleCuerpo, ESCALAS_CUERPO } from './cuerpo.js';
+import { detalleRecursos, ESCALAS_RECURSOS } from './recursos.js';
+import { conTamano } from '../motor/tamano.js';
 
 const CLAVE = 'ecosystems2027.';
 const $ = (id) => document.getElementById(id);
@@ -68,8 +79,10 @@ let csvPendiente = false;
 // { carpeta, semilla, parametros }, o null si los parámetros son libres.
 let experimento = leer('experimento', null);
 let tocadoEnMarcha = false; // el mundo en marcha ha recibido cambios desde que se creó
-let avisoImportacion = '';  // el último archivo importado traía parámetros que esta versión no conoce
+let avisoImportacion = '';  // el último archivo importado, o el enlace abierto, traía cosas que esta versión no conoce
 let avisoExportacion = '';  // lo último exportado no coincide con el panel, o se cambió sobre la marcha
+let fragmentoCopiado = null; // lo que había en el panel al copiar el enlace que está a la vista
+let mundoPedido = false;    // ya se le ha pedido al Worker algún mundo
 let semillaEnMundo = null;
 let extinciones = [];       // extinciones de especie que anota el registro: { especie, dia }
 let firmaExtinciones = '[]';
@@ -84,6 +97,8 @@ function crearMundo() {
   guardar('semilla', semilla);
   ultimasSeries = null;
   avisoExportacion = '';
+  $('enlace-copiado').hidden = true;
+  mundoPedido = true;
   celdaElegida = null;
   $('ficha').textContent = 'Pulsa en una casilla para ver el organismo que la ocupa.';
   trabajador.postMessage({ tipo: 'crear', parametros, semilla });
@@ -109,6 +124,7 @@ trabajador.onmessage = ({ data }) => {
       mapa.configurar(data.columnas, data.filas);
       mapa.fondo = fondoSustancias(enMundo, data.columnas, data.filas);
       leyendaSustancias(enMundo);
+      actualizarNotaNoche();
       revisarColor();
       bufer = null;
       esperandoFotograma = false;
@@ -122,6 +138,7 @@ trabajador.onmessage = ({ data }) => {
       enMundo = data.parametros;
       vivido = conLoVivido(enMundo, vivido);
       enUso.anotar(enMundo);
+      actualizarNotaNoche();
       mostrarGraficas();
       actualizarPanel();
       mapaSucio = true;
@@ -279,6 +296,11 @@ function pintarMapa() {
   mapa.dibujar(f.bufer, semiancho, colMediodia, escalaActual());
 }
 
+/** «Lo sombreado es de noche» solo se lee si en el mapa puede haber algo sombreado. */
+function actualizarNotaNoche() {
+  $('leyenda-noche').hidden = $('c-sin-noche').checked || enMundo?.modoLuz === 'uniforme';
+}
+
 /** Si el color elegido no enseña nada en el mundo que se acaba de crear, pone otro que sí. */
 function revisarColor() {
   if (colorConSentido(modoColor, vivido)) return;
@@ -292,7 +314,8 @@ function actualizarLeyenda() {
   const escala = escalaActual();
   $('leyenda-nombre').textContent = escala.nombre;
   if (leyendaRgb(escala, enMundo, coloresEnMundo(coloresRgb, enMundo))) return;
-  const categorica = Boolean(escala.categorias) || modoColor === 'rutas';
+  const categorias = escala.categorias ?? escala.muestras; // `muestras`: colores mezclados, con unos cuantos de ejemplo
+  const categorica = Boolean(categorias) || modoColor === 'rutas';
   for (const id of ['leyenda-min', 'leyenda-barra', 'leyenda-max']) $(id).hidden = categorica;
   $('leyenda-categorias').hidden = !categorica;
   if (categorica) {
@@ -303,7 +326,7 @@ function actualizarLeyenda() {
       if (ultimoFotograma?.modo === 'rutas') leyendaDeRutas(caja, ultimoFotograma.combinaciones);
       return;
     }
-    for (const { nombre, color } of escala.categorias) {
+    for (const { nombre, color } of categorias) {
       const elemento = document.createElement('span');
       const muestra = document.createElement('i');
       muestra.style.background = color;
@@ -357,7 +380,7 @@ function mostrarFicha({ celda, datos }) {
       + (datos.especie === 2 ? `, fidelidad ${cifras(datos.testigoFidelidad, 3)}` : '');
   }
   $('ficha').textContent = datos
-    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}`
+    ? `${lugar}: ${especie ? `${especie} · ` : ''}velocidad ${cifras(datos.vel)}${conDistanciaHeredable(enMundo) ? ` · distancia de nacimiento ${cifras(datos.distCria)} (testigo ${cifras(datos.testigoDistCria)})` : ''} · capacidad ${cifras(datos.cap)} · umbral ${cifras(datos.umbral)} · reserva al nacer ${cifras(datos.reserva)}${testigos} · energía ${cifras(datos.energia)} · edad ${cifras(datos.edadDias)} días${detalleCapacidades(datos, enMundo)}${detalleRutas(datos, enMundo)}${detalleParasitos(datos, enMundo)}${detalleUniones(datos)}${detalleLuz(datos)}${detalleTrueque(datos)}${detalleSuelo(datos)}${detalleCarrona(datos)}${detalleCuerpo(datos)}${detalleRecursos(datos)}`
     : `${lugar}: casilla vacía.`;
 }
 
@@ -780,55 +803,118 @@ const conLongitud = (p) => Boolean(p) && p.cromosoma === 'si' && p.mutacionLongi
 
 /** Pone los parámetros y la semilla de una ficha y reinicia. */
 async function cargarExperimento(carpeta) {
-  try {
-    experimento = await leerFicha(carpeta);
-    // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
-    // longitud del cromosoma cambia, las letras.
-    const colorCapacidades = conLongitud(experimento.parametros) ? 'letras' : conToxicos(experimento.parametros) ? 'resistencias' : 'rgb';
-    if (experimento.parametros.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
-      $('s-color').value = colorCapacidades;
-      $('s-color').dispatchEvent(new Event('change'));
-    }
-    // Con rutas metabólicas los organismos solo se distinguen en qué rutas tienen: el mapa enseña
-    // eso de entrada, y su grupo de parámetros aparece desplegado.
-    if (experimento.parametros.rutas === 'si') {
-      if (!esColorDeRutas($('s-color').value)) {
-        $('s-color').value = 'rutas';
-        $('s-color').dispatchEvent(new Event('change'));
-      }
-      abrirGrupo($('formulario'), 'rutas');
-    }
-    guardar('experimento', experimento);
-    $('i-semilla').value = experimento.semilla;
-    ponerParametros(experimento.parametros);
-    // Con la cadena trófica, el mapa enseña de entrada los niveles y las modalidades.
-    if (experimento.parametros.cadenaTrofica === 'si') {
-      modoColor = 'cadena';
-      $('s-color').value = modoColor;
-      guardar('color', modoColor);
-      actualizarLeyenda();
-    }
-    // Si el mapa se había quedado en un color de un mecanismo que este experimento
-    // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
-    const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
-    const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
-    if ((modoColor === 'cadena' && experimento.parametros.cadenaTrofica !== 'si')
-      || (deCapacidades.includes(modoColor) && experimento.parametros.capacidades === 'no')
-      || (esColorDeRutas(modoColor) && experimento.parametros.rutas !== 'si')
-      || (modoColor === 'letras' && !conLongitud(experimento.parametros))
-      || (modoColor === 'resistencias' && !conToxicos(experimento.parametros))
-      || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(experimento.parametros) > 1))
-      || (deCincoTestigos.includes(modoColor) && experimento.parametros.testigos !== 'cinco')
-      || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(experimento.parametros))) {
-      $('s-color').value = 'vel';
-      $('s-color').dispatchEvent(new Event('change'));
-    }
-    crearMundo();
-    mostrarError('');
-  } catch {
-    actualizarExperimento(); // el selector vuelve a lo que había
-    mostrarError('No se ha podido cargar ese experimento.');
+  if (await direccion.cargar(carpeta)) return;
+  actualizarExperimento(); // el selector vuelve a lo que había
+  mostrarError('No se ha podido cargar ese experimento.');
+}
+
+/**
+ * Pone unos parámetros y una semilla, elige un color del mapa que les vaya y reinicia.
+ * `ficha` es la del experimento con el que se comparan, o null si son libres.
+ */
+function ponerConfiguracion(ficha, { parametros: nuevos, semilla, aviso = '' }) {
+  experimento = ficha;
+  // El mapa en color RGB es lo que enseña el experimento 6; con tóxicos, las resistencias; si la
+  // longitud del cromosoma cambia, las letras; con parásitos, quién los tiene; con uniones, las colonias.
+  const colorCapacidades = conUniones(nuevos) ? 'colonia' : conParasitos(nuevos) ? 'parasitos' : conLongitud(nuevos) ? 'letras' : conToxicos(nuevos) ? 'resistencias' : 'rgb';
+  if (nuevos.capacidades !== 'no' && $('s-color').value !== colorCapacidades) {
+    $('s-color').value = colorCapacidades;
+    $('s-color').dispatchEvent(new Event('change'));
   }
+  // Con rutas metabólicas los organismos solo se distinguen en qué rutas tienen: el mapa enseña
+  // eso de entrada, y su grupo de parámetros aparece desplegado.
+  if (nuevos.rutas === 'si') {
+    if (!esColorDeRutas($('s-color').value)) {
+      $('s-color').value = 'rutas';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'rutas');
+  }
+  if (conParasitos(nuevos)) abrirGrupo($('formulario'), 'parasitos');
+  if (conUniones(nuevos)) abrirGrupo($('formulario'), 'uniones');
+  // Con la luz por zonas, lo que hay que ver de entrada es la altura.
+  if (conLuzPorZonas(nuevos)) {
+    if (!Object.hasOwn(ESCALAS_LUZ, $('s-color').value)) {
+      $('s-color').value = 'altura';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'luz');
+  }
+  // Con trueque, la disposición a cambiar.
+  if (conTrueque(nuevos)) {
+    if (!Object.hasOwn(ESCALAS_TRUEQUE, $('s-color').value)) {
+      $('s-color').value = 'disposicion';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'trueque');
+  }
+  // Con suelo, lo que pide cada uno.
+  if (conSuelo(nuevos)) {
+    if (!Object.hasOwn(ESCALAS_SUELO, $('s-color').value)) {
+      $('s-color').value = 'pide';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'suelo');
+  }
+  // Con carroña, quién la come.
+  if (conCarrona(nuevos)) {
+    if (!Object.hasOwn(ESCALAS_CARRONA, $('s-color').value)) {
+      $('s-color').value = 'carronero';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'carrona');
+  }
+  // Con el tamaño como gen, lo que hay que ver de entrada es el tamaño.
+  if (conTamano(nuevos)) {
+    if (!Object.hasOwn(ESCALAS_CUERPO, $('s-color').value)) {
+      $('s-color').value = 'tamano';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'cuerpo');
+  }
+  // Con recursos que se agotan, a cuál se dedica cada uno.
+  if (conRecursos(nuevos)) {
+    if (!Object.hasOwn(ESCALAS_RECURSOS, $('s-color').value)) {
+      $('s-color').value = 'aptitudes';
+      $('s-color').dispatchEvent(new Event('change'));
+    }
+    abrirGrupo($('formulario'), 'recursos');
+  }
+  guardar('experimento', experimento);
+  $('i-semilla').value = semilla;
+  ponerParametros(nuevos, aviso);
+  // Con la cadena trófica, el mapa enseña de entrada los niveles y las modalidades.
+  if (nuevos.cadenaTrofica === 'si') {
+    modoColor = 'cadena';
+    $('s-color').value = modoColor;
+    guardar('color', modoColor);
+    actualizarLeyenda();
+  }
+  // Si el mapa se había quedado en un color de un mecanismo que este experimento
+  // no usa (la cadena trófica o el reparto en capacidades), vuelve a la velocidad.
+  const deCapacidades = ['rgb', 'ataque', 'fotosintesis', 'defensa', 'ataque2', 'defensa2', 'neutra', 'preferenciaAtaque1', 'umbralParentesco'];
+  const deCincoTestigos = ['testigoCap', 'testigoUmbral', 'testigoReserva', 'testigoFidelidad'];
+  if ((modoColor === 'cadena' && nuevos.cadenaTrofica !== 'si')
+    || (deCapacidades.includes(modoColor) && nuevos.capacidades === 'no')
+    || (esColorDeRutas(modoColor) && nuevos.rutas !== 'si')
+    || (modoColor === 'parasitos' && !conParasitos(nuevos))
+    || (Object.hasOwn(ESCALAS_UNIONES, modoColor) && !conUniones(nuevos))
+    || (Object.hasOwn(ESCALAS_LUZ, modoColor) && !conLuzPorZonas(nuevos))
+    || (Object.hasOwn(ESCALAS_TRUEQUE, modoColor) && !conTrueque(nuevos))
+    || (Object.hasOwn(ESCALAS_SUELO, modoColor) && !conSuelo(nuevos))
+    || (Object.hasOwn(ESCALAS_CARRONA, modoColor) && !conCarrona(nuevos))
+    || (Object.hasOwn(ESCALAS_CUERPO, modoColor) && !conTamano(nuevos))
+    || (Object.hasOwn(ESCALAS_RECURSOS, modoColor) && !conRecursos(nuevos))
+    || (modoColor === 'letras' && !conLongitud(nuevos))
+    || (modoColor === 'resistencias' && !conToxicos(nuevos))
+    || (['tipoAtaque', 'tipoDefensa'].includes(modoColor) && !(tiposEnCromosoma(nuevos) > 1))
+    || (deCincoTestigos.includes(modoColor) && nuevos.testigos !== 'cinco')
+    || (['distCria', 'testigoDistCria'].includes(modoColor) && !conDistanciaHeredable(nuevos))) {
+    $('s-color').value = 'vel';
+    $('s-color').dispatchEvent(new Event('change'));
+  }
+  crearMundo();
+  mostrarError('');
 }
 
 /**
@@ -839,6 +925,8 @@ function actualizarExperimento() {
   const sub = $('subtitulo');
   sub.textContent = '';
   $('s-experimento').value = experimento ? experimento.carpeta : '';
+  direccion.revisar();
+  if (fragmentoCopiado !== enlaceDelPanel()) $('enlace-copiado').hidden = true;
   if (!experimento) {
     sub.textContent = 'Parámetros libres';
     document.title = 'Ecosystems 2027';
@@ -879,6 +967,12 @@ function actualizarExperimento() {
     const aDescripcion = document.createElement('a');
     aDescripcion.href = '#descripcion';
     aDescripcion.textContent = 'descripción';
+    // Sin tocar la dirección: puede llevar el enlace a esta configuración.
+    aDescripcion.addEventListener('click', (suceso) => {
+      suceso.preventDefault();
+      $('descripcion').scrollIntoView();
+      $('descripcion').focus({ preventScroll: true }); // para seguir desde ahí con el teclado
+    });
     sub.append(' · ', aDescripcion);
   }
   const enlace = document.createElement('a');
@@ -892,6 +986,63 @@ function actualizarExperimento() {
   $('b-restaurar').hidden = !estado;
 }
 
+// ---------------------------------------------------------------- Enlaces a una configuración
+
+const APP_PUBLICADA = 'https://salasgar.github.io/Ecosystems2027/';
+
+/** Fragmento que abre lo que hay ahora en el panel. */
+const enlaceDelPanel = (completo = false) => codificarEnlace({
+  carpeta: experimento?.carpeta, base: experimento?.parametros, parametros, semilla: semillaDelPanel(), completo,
+});
+
+const direccion = crearDireccion({
+  ventana: window,
+  carpetas: Object.keys(NOMBRES_EXPERIMENTOS),
+  leerFicha,
+  fragmentoDelPanel: enlaceDelPanel,
+  poner(ficha, configuracion) {
+    if (configuracion.ritmo) $('s-ritmo').value = configuracion.ritmo; // no se recuerda: es del enlace
+    ponerConfiguracion(ficha, configuracion);
+    if (configuracion.auto) trabajador.postMessage({ tipo: 'reproducir' });
+  },
+  avisar(texto) {
+    avisoImportacion = texto;
+    actualizarPanel();
+  },
+  // Al arrancar con un enlace no se crea ningún mundo hasta saber cuál.
+  alAcabar() {
+    if (!mundoPedido) crearMundo();
+  },
+});
+
+/** Copia el enlace a lo que hay en el panel, y lo deja a la vista por si no se puede copiar. */
+async function copiarEnlace(completo) {
+  const url = `${location.origin}${location.pathname}#${enlaceDelPanel(completo)}`;
+  const casilla = $('t-enlace');
+  casilla.value = url;
+  fragmentoCopiado = enlaceDelPanel();
+  $('enlace-copiado').hidden = false;
+  let texto;
+  try {
+    await navigator.clipboard.writeText(url);
+    texto = completo ? 'Enlace completo copiado.' : 'Enlace copiado.';
+  } catch {
+    casilla.select();
+    texto = 'El navegador no ha dejado copiarlo: cópialo de aquí.';
+  }
+  if (!enMundo || DEFINICIONES.some((d) => enMundo[d.clave] !== parametros[d.clave]) || semillaEnMundo !== semillaDelPanel()) {
+    texto += ' Lleva lo que dice el panel, que no es lo que está en marcha: reinicia para verlo.';
+  } else if (tocadoEnMarcha) {
+    texto += ' Ha habido cambios con la simulación en marcha: el enlace pone los valores de ahora desde el principio, así que puede no salir igual.';
+  }
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    texto += ` Es de esta copia local: para publicarlo, cambia el principio por ${APP_PUBLICADA}`;
+  }
+  $('mensaje-enlace').textContent = texto;
+}
+
+// ---------------------------------------------------------------- Cambios en el panel
+
 function alCambiarParametro(clave, valor) {
   avisoExportacion = '';
   parametros = validar({ ...parametros, [clave]: valor });
@@ -904,7 +1055,7 @@ function alCambiarParametro(clave, valor) {
   actualizarPanel();
 }
 
-/** Cambia de golpe todos los parámetros del panel. El aviso solo lo trae la importación. */
+/** Cambia de golpe todos los parámetros del panel. El aviso solo lo traen la importación y los enlaces. */
 function ponerParametros(nuevos, aviso = '') {
   avisoImportacion = aviso;
   avisoExportacion = '';
@@ -998,7 +1149,10 @@ $('leyenda-colores').addEventListener('change', (suceso) => {
   actualizarLeyenda();
 });
 $('b-reiniciar').addEventListener('click', crearMundo);
-$('b-defecto').addEventListener('click', () => ponerParametros(porDefecto()));
+$('b-defecto').addEventListener('click', () => {
+  ponerParametros(porDefecto());
+  direccion.cancelar();
+});
 
 // Cargar un experimento: pone los parámetros y la semilla de su ficha
 // (experimentos/<carpeta>/parametros.json) y reinicia. Con «Ninguno» se deja de
@@ -1012,6 +1166,7 @@ $('s-experimento').addEventListener('change', () => {
   experimento = null;
   guardar('experimento', null);
   actualizarExperimento();
+  direccion.cancelar();
 });
 $('b-restaurar').addEventListener('click', () => {
   if (experimento) cargarExperimento(experimento.carpeta);
@@ -1025,7 +1180,7 @@ $('c-mapa-grande').addEventListener('change', () => {
 });
 $('c-sin-noche').addEventListener('change', () => {
   guardar('sinNoche', $('c-sin-noche').checked);
-  $('leyenda-noche').hidden = $('c-sin-noche').checked;
+  actualizarNotaNoche();
   pintarMapa();
 });
 $('s-periodo').addEventListener('change', dibujarPestana);
@@ -1060,6 +1215,9 @@ $('b-exportar-parametros').addEventListener('click', () => {
   else exportarParametros(null);
 });
 $('b-importar-parametros').addEventListener('click', () => $('f-parametros').click());
+$('b-copiar-enlace').addEventListener('click', () => copiarEnlace(false));
+$('b-copiar-enlace-completo').addEventListener('click', () => copiarEnlace(true));
+$('t-enlace').addEventListener('focus', () => $('t-enlace').select());
 
 /** Aviso para un archivo con parámetros que esta versión no conoce (validar los descarta). */
 function avisoDeDesconocidos(claves) {
@@ -1081,6 +1239,7 @@ $('f-parametros').addEventListener('change', async () => {
     if (datos.semilla !== undefined) $('i-semilla').value = datos.semilla;
     const nuevos = datos.parametros ?? datos;
     ponerParametros(nuevos, [avisoDeDesconocidos(desconocidas(nuevos)), avisoDeCambios(datos)].filter(Boolean).join(' '));
+    direccion.cancelar();
     mostrarError('');
   } catch {
     mostrarError('Ese archivo no contiene parámetros válidos.');
@@ -1134,7 +1293,9 @@ enviarParadas();
 $('c-mapa-grande').checked = leer('mapaGrande', false) === true;
 $('mapa').closest('.panel-mapa').classList.toggle('grande', $('c-mapa-grande').checked);
 $('c-sin-noche').checked = leer('sinNoche', false) === true;
-$('leyenda-noche').hidden = $('c-sin-noche').checked;
+actualizarNotaNoche();
 for (const lienzo of document.querySelectorAll('canvas.grafica')) activarLectura(lienzo);
-crearMundo();
+// Si la dirección trae una configuración, manda sobre lo recordado (y crea el mundo al abrirla).
+if (leerEnlace(location.hash)) direccion.abrir();
+else crearMundo();
 requestAnimationFrame(fotogramas);
