@@ -13,7 +13,7 @@ defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en
 
 **La [tercera parte](#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes)** (tóxicos en unas
 zonas del tablero y no en otras) está hecha y en `main` desde el 2026-12-26, también con entrada propia.
-Faltan las corridas largas con nutrientes.
+Los nutrientes repartidos de forma desigual, con su tanda leída el 2026-12-30 (hallazgos 8.42 a 8.45, sin revisar por Juan Luis).
 
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
@@ -1314,7 +1314,7 @@ Que `mejor` dé más depredación: con 300 sí, con 150 no.
 
 **Características:** 1, biodiversidad, y 3, el medio físico ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-26): hechos los tóxicos; los nutrientes, solo en pilotos.** Con las sustancias
+**Estado (2026-12-30): hechos los tóxicos (2026-12-26) y los nutrientes (2026-12-30).** Con las sustancias
 apagadas, que es como están por defecto, la primera y la segunda parte dan lo mismo número a número.
 Los hallazgos (8.19 a 8.25) están sin revisar por Juan Luis.
 
@@ -1662,8 +1662,9 @@ experimentos anteriores, iguales a los de `main`.
 
 ### Los nutrientes repartidos de forma desigual
 
-**Estado (2026-12-26): diseño, criterios y predicciones escritos antes de la tanda. Sin simular todavía,** salvo cinco
-pilotos de menos de 8 años. Diseño de Claude (Opus 5.6), sin revisar por Juan Luis. No hay reglas nuevas ni se toca el motor.
+**Estado (2026-12-30): tanda hecha (48 de 48 simulaciones) y leída; resultados y hallazgos 8.42 a 8.45 al final del
+apartado, sin revisar por Juan Luis.** El diseño, los criterios y las predicciones se escribieron el 2026-12-26, antes de la
+tanda y vistos cinco pilotos de menos de 8 años, y no se han cambiado. Diseño de Claude (Opus 5.6), sin revisar por Juan Luis. No hay reglas nuevas ni se toca el motor.
 
 **Pregunta.** ¿Dan formas de vida distintas los nutrientes repartidos de forma desigual por el tablero, como las dieron los
 tóxicos? Y dos más: ¿hace falta que la luz sea escasa?, ¿lo favorece que falte sitio en el cromosoma (la hipótesis de Juan Luis)?
@@ -1802,6 +1803,121 @@ Guarda las muestras (`.csv`), el nivel de cada capacidad de cada organismo al fi
 | 300 letras como caso largo | Claude, 2026-12-26 | 150, donde encontrar un código es menos distinto que con 75 |
 | Aprovechar = 0,1 por ciclo; separación mínima, 0,25 | Claude, 2026-12-26 | Son cortes elegidos a ojo; el censo permite mirar otros, y se diría que es posterior |
 | Sin control uniforme para luz 4 ni para 300 letras | Claude, por presupuesto | Dos series más |
+
+#### Resultados
+
+Dos vueltas por la cola común, con el código de `4aa115dc` (la segunda, sobre `9fb8d9ad`, que solo añade resultados): el 30-12-2026
+de 01:16 a 03:56 (hora peninsular), 25 de las 32 que deciden, y de 05:59 a 06:21, las 7 que faltaban de `zonas-l4-L75` y las 16 de
+apoyo. Las 48 acabaron. Ninguna se extinguió ni se quedó sin encender. El informe entero es `nutrientes/resultados/informe.txt`, y
+los veredictos son los de `nutrientes/analiza.mjs`, sin tocar.
+
+| Serie | Conviven los dos | Separación | Formas efectivas | No aprovechan ninguno | Energía de los nutrientes | Absorción sobre la sin efecto (1 · 2) |
+|---|---|---|---|---|---|---|
+| `zonas-l2.4-L75` | 2 de 8 | 0,17 [−0,01 a 0,35] | 1,62 | 51 % | 22 % | 3,59 [−1,30 a 8,48] · 0,81 [−0,02 a 1,63] |
+| `uniforme-l2.4-L75` (control) | 1 de 8 | −0,01 [−0,10 a 0,08] | 1,59 | 63 % | 8 % | 1,87 [−1,63 a 5,37] · 0,71 [−0,55 a 1,97] |
+| `zonas-l2.4-L300` | 1 de 8 | **0,31 [0,17 a 0,45]** | 2,26 | 57 % | 6 % | **1,40 [0,59 a 2,20] · 1,00 [0,28 a 1,72]** |
+| `zonas-l4-L75` | 0 de 8 | 0,02 [−0,02 a 0,06] | 1,22 | 90 % | 1 % | 0,09 [−0,04 a 0,22] · 0,18 [−0,19 a 0,56] |
+| `zonas-l2.4-L51` (apoyo) | 1 de 8 | 0,18 [−0,01 a 0,37] | 1,61 | 72 % | 7 % | 1,48 [−0,85 a 3,82] · 0,83 [0,04 a 1,63] |
+| `toxicos-l4-L75` (apoyo) | 3 de 8 | 0,44 [0,28 a 0,60] | 2,21 | 52 % | 7 % | 3,18 [1,40 a 4,96] · 1,25 [−0,01 a 2,51] |
+
+En la ventana (de los 25 a los 50 años después del arranque). «No aprovechan ninguno» y «energía de los nutrientes», medias de las 8
+simulaciones; lo demás, como en el informe. «Dependen de su nutriente» sale 0 de 8 en todas las series menos la de los tóxicos (5 de 8).
+
+**Los veredictos.**
+
+| Nº | Veredicto | Con qué |
+|---|---|---|
+| N1 (formas distintas) | No concluyente | Conviven en 2 de 8 por zonas y en 1 de 8 por igual (p = 1); separación 0,17 [−0,01 a 0,35]. Los dos códigos se encontraron en las 8 |
+| N2 (escasez) | No concluyente | En ninguna de las dos series la separación queda entera por encima de 0, así que no hay nada que comparar |
+| N3 (sitio) | No concluyente | 75 menos 300 letras: −0,14 [−0,35 a 0,07] |
+
+**Lo que se ve debajo de los veredictos.**
+
+- **Con luz 4 los nutrientes no se seleccionan.** La absorción no queda por encima de la capacidad sin efecto, de los nutrientes viene
+  el 1 % de la energía y el 90 % no aprovecha ninguno. Es lo que decía la cuenta de arriba (con luz 4 la absorción ahorra el 2 % de la
+  vida antes de criar). Por eso la separación es 0 y el N2 no puede salir: con luz 2,4 tampoco queda entera por encima de 0.
+- **Con luz 2,4 y 75 letras salen tres cosas distintas según la semilla.** En 3 (301, 303, 307) casi nadie usa los nutrientes
+  (85-98 % «ninguno»); en otras 3 (302, 305, 308) hay especialistas, algo ordenados por zonas (separación de 0,21 a 0,53); y en 2 (304 y
+  306) la vida sale del nutriente 1, sin apenas fotosíntesis, y se queda en su mitad del tablero (abajo).
+- **Con 300 letras los especialistas están más ordenados por zonas que con 75**, y en las 8 simulaciones (separación de 0,09 a 0,63),
+  y las dos absorciones quedan por encima de la capacidad sin efecto. Pero conviven, con el criterio de N1, solo en 1 de 8: en las demás
+  uno de los dos especialistas no llega al 10 % más de la mitad del tiempo.
+- **La mitad del tablero vacía (mirado después de ver los datos).** En `zonas-l2.4-L75`, semillas 304 y 306, el linaje que sale del arranque vive del
+  nutriente 1 (absorción de nivel 14 y 12) con fotosíntesis 2 y 5, que con luz 2,4 no basta para vivir sin nutriente. De los
+  nutrientes le viene el 85 % y el 67 % de la energía. Ocupa el oeste, donde está el nutriente 1 (unos 1 030 organismos, la mitad que
+  en las demás), y **el este se queda vacío los 50 años**: 7 y 18 organismos de media en sus 1 024 casillas. En la ventana, el 98 y el 99 %
+  solo podría vivir en el oeste; en 36 de las otras 38 simulaciones sin tóxicos, del 79 al 100 % podría vivir en las cuatro zonas (las otras
+  dos son la de 51 letras y la 305 del control, de las que se habla a continuación).
+  Pasa desde el arranque: a los 3 años ya están así. En la de apoyo con 51 letras le pasa a una (304) hasta el año 37 más o menos, y
+  hacia el 40 se puebla el este con fotosíntesis de 10 a 13. Con 300 letras y con luz 4, en ninguna de 8. En el control uniforme, la 305 tiene
+  algo parecido sin mitad vacía: generalistas con fotosíntesis 7 que sacan de los nutrientes la mitad de la energía, en todo el tablero.
+- **Con tóxicos (apoyo)** sí hay especialistas de nutriente en su zona y que dependen de ella (separación 0,44; dependen en 5 de 8). No se puede
+  atribuir a los nutrientes: el nutriente 1 está en el suroeste con el tóxico 2, y el 2 en el noreste con el tóxico 1, así que quien
+  resiste el tóxico de una zona vive donde está uno de los nutrientes (8.20).
+
+#### Resultados frente a las predicciones
+
+1. **N1**: «sí, 60 %; no concluyente, 25 %»: **falló**, no concluyente. «Con zonas, separación de 0,4 a 0,7»: **falló**, 0,17. «En el
+   control, generalistas o un solo especialista en todo el tablero»: a medias; en 6 de 8 casi nadie usa los nutrientes, en una hay
+   generalistas (305) y en una conviven los dos especialistas (307).
+2. **Dependen de su nutriente**, «2 o 3 de 8»: **falló**, 0 de 8. Nadie perdió la fotosíntesis en una población con los dos
+   especialistas (en las dos con zonas en que conviven, el 1 % solo podría vivir en el oeste); cuando se perdió (304 y 306), fue
+   en toda la población.
+3. **N2**: «sí, 65 %»: no concluyente. «Con luz 4, separación por debajo de 0,3»: acertó (0,02), pero con luz 2,4 tampoco salió
+   separación clara.
+4. **N3**: «no concluyente, 50 %; al revés, 30 %»: no concluyente, con la diferencia del lado de «al revés» (más orden con 300 letras).
+
+#### Hallazgos de los nutrientes (sin revisar por Juan Luis)
+
+- **8.42. Los nutrientes repartidos por zonas no dan, en 50 años, más formas de vida que repartidos por igual.** Los dos
+  especialistas conviven en 2 simulaciones de 8 con zonas y en 1 de 8 con los nutrientes por igual, y el número efectivo de formas es el
+  mismo (1,62 y 1,59). Con luz 2,4 y 75 letras, la separación por zonas es 0,17 [−0,01 a 0,35] y nadie pasa a depender de su
+  nutriente (0 de 8). Con los tóxicos, en el mismo tablero y con luz 4, sí salían (8.19 y 8.20). Criterio N1, no concluyente.
+- **8.43. Con luz bastante, los nutrientes no se seleccionan.** Con luz 4 la absorción no queda por encima de la capacidad sin efecto
+  (0,09 [−0,04 a 0,22] y 0,18 [−0,19 a 0,56] niveles), de los nutrientes viene el 1 % de la energía y el 90 % no aprovecha ninguno. Lo
+  predecía la cuenta del diseño: con luz 4 un nutriente ahorra el 2 % de la vida antes de criar; con luz 2,4, el 23 %.
+- **8.44. Con más sitio en el cromosoma, más orden por zonas, no menos.** Con 300 letras la separación es 0,31 [0,17 a 0,45],
+  positiva en las 8 simulaciones, y las dos absorciones quedan por encima de la capacidad sin efecto; con 75, 0,17 [−0,01 a 0,35]. La
+  diferencia, −0,14 [−0,35 a 0,07], no llega a ser clara (criterio N3, no concluyente), pero va en contra de que la falta de sitio
+  favorezca la diversidad, como con los tóxicos (8.21 y 8.22). Con 300 letras también es más fácil encontrar un código.
+- **8.45. Con poca luz y poco sitio, a veces la vida sale del nutriente y deja la mitad del tablero vacía.** Con luz 2,4 y 75 letras,
+  en 2 simulaciones de 8 el linaje que sale del arranque vive del nutriente 1, con fotosíntesis 2 y 5, ocupa solo su mitad del tablero
+  y la otra mitad se queda vacía los 50 años (7 y 18 organismos en 1 024 casillas). En otra, con 51 letras, pasa lo mismo hasta el año 37 y
+  después se puebla la otra mitad. Con 300 letras y con luz 4, en ninguna de 8. Mirado después de ver los datos: la separación no
+  lo ve, porque la mitad vacía no tiene especialistas.
+
+#### Fuera de criterio
+
+- **8.45 entero.** Ninguna medida lo buscaba. Es una forma de vida distinta, la que más de todo el apartado, pero no convive con
+  otra: ocupa una mitad y la otra queda vacía. Para poblar el este haría falta subir la fotosíntesis de 2 a unos 13 niveles, y los
+  pasos intermedios no viven allí; lo más probable es que sea eso, y no está medido. Que con 51 letras se saliera hacia el año 40 recuerda a
+  los callejones con puerta trasera del artículo; no se ha comprobado que sea lo mismo.
+- **La separación no ve una población de un solo especialista confinada en su zona** (fuera de su zona no hay casi nadie, y los
+  pocos que hay son de la misma forma), y «dependen de su nutriente» solo se cuenta cuando conviven los dos. Las dos son como se
+  fijaron; no se han cambiado.
+- **Las de apoyo con tóxicos** dan la separación más alta de todas (0,44), pero los nutrientes y los tóxicos comparten zonas (arriba).
+
+#### Notas y límites
+
+- **Ocho semillas y dos vueltas por la cola.** Las simulaciones no se reanudan: en la primera vuelta una de luz 4 tardó 94 minutos y
+  el corte por tiempo dejó 7 para la segunda, donde tardaron 8. Ninguna se repitió ni se descartó.
+- **El redondeo de `nivelesDe`** (los niveles de absorción, a enteros) apenas toca a estas medidas: cambia de forma el 1,3 % de los niveles
+  posibles con letras al azar. Mirado sin simular el 2026-12-26; no se ha corregido.
+- **Cincuenta años.** La simulación con 51 letras que salió de la mitad vacía lo hizo hacia el año 40: con más años, las dos de 75
+  podrían hacer lo mismo.
+- Sin control uniforme para luz 4 ni para 300 letras (decidido por presupuesto). Para 8.44, eso quiere decir que con 300 letras no se
+  sabe si los especialistas conviven más que con los nutrientes por igual.
+
+#### Para el cierre con Juan Luis (propuesta)
+
+No se ha tocado nada fuera de este apartado, salvo las dos líneas de estado (al principio de la ficha y de la tercera parte).
+
+- **`experimentos/HALLAZGOS.md`**: los cuatro hallazgos nuevos, 8.42 a 8.45.
+- **Notas y límites de la tercera parte**, última nota («Los nutrientes solo se han visto en pilotos de 20 años»): remitir a este apartado.
+- **`sustancias/descripcion.html`**, línea 75 («Si pasa lo mismo con nutrientes […] solo se han hecho pruebas de 20 años»): decir
+  lo que ha salido (8.42 a 8.45), en la app.
+- **8.45, para decidir**: si merece una tanda propia (más años, más semillas, mirar cuándo y cómo se sale de la mitad vacía) y si
+  entra en el artículo de los callejones. No se ha lanzado nada.
 
 ## Lo que queda para después
 
