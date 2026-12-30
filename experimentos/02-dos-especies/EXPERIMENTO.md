@@ -132,31 +132,37 @@ Muertes de los años 21 a 30, tres semillas: 121 361 errantes y 609 491 con rumb
 
 ## Hallazgos
 
-1. **Sí: se extinguen los errantes.** En el tablero por defecto pasan del 50 % al 10 % en 60
-   años, bajando en las seis semillas; en el tablero pequeño, donde da tiempo a verlo,
-   desaparecen en las seis, entre el año 67 y el 149.
-2. **Es un relevo lento y constante, no un golpe inicial.** Los errantes pierden terreno a un
-   ritmo parecido década tras década. Extrapolando ese ritmo en el tablero por defecto, el
-   último desaparecería entre el año 190 y el 390 según la semilla (esto es una proyección:
-   no se ha simulado tanto tiempo en ese tablero).
+1. **Sí: los errantes pierden terreno, y en el tablero pequeño se extinguen.** En el tablero por
+   defecto pasan del 50 % al 10 % en 60 años, bajando en las seis semillas; en el tablero pequeño,
+   donde da tiempo a verlo, desaparecen en las seis, entre el año 67 y el 149.
+2. **Es un relevo lento: más rápido en la primera década y despacio después.** Los errantes
+   pierden 16,4 puntos en la primera década y 4,1, 7,1, 3,2, 5,7 y 3,5 en las siguientes. (En
+   escala logarítmica, la primera no se distingue de las demás: diferencia −0,40, intervalo del 95
+   % de −0,94 a 0,13.) Extrapolando ese ritmo en el tablero por defecto, el último desaparecería
+   entre el año 190 y el 390 según la semilla (esto es una proyección: no se ha simulado tanto
+   tiempo en ese tablero).
 3. **La ventaja viene de moverse, no de un fallo del modelo.** En el control en que nadie se
    mueve no gana ninguna de las dos: unas semillas acaban con más errantes y otras con menos.
-4. **Los que tienen rumbo ganan colonizando la tierra que se vacía cada invierno.** Por
-   encima de 45° de latitud no queda casi nadie en invierno y está todo lleno en verano:
-   medio tablero se repuebla cada año. Los casquetes polares, que es adonde hay que llegar
-   desde más lejos, son casi solo de los que tienen rumbo (99,5 % en el norte y 98,3 % en el
-   sur); los errantes resisten mejor cuanto más cerca del ecuador, donde nada se vacía.
-5. **La ventaja no está en el organismo típico, sino en unos pocos que llegan lejos.** La
-   mediana del desplazamiento no llega a una casilla en ninguna de las dos especies. Pero uno
-   de cada 33 con rumbo se aleja más de 10 casillas; entre los errantes, uno de cada mil. En
-   terreno vacío, con la velocidad típica de 0,05, uno con rumbo avanza 5 casillas al día y
-   un errante se aleja menos de una.
+4. **Los que tienen rumbo ganan colonizando la tierra que se vacía cada invierno.** Por encima de
+   45° de latitud no queda casi nadie en invierno y está todo lleno en verano: medio tablero se
+   repuebla cada año. Los casquetes polares, que es adonde hay que llegar desde más lejos, son
+   casi solo de los que tienen rumbo (99,5 % en el norte y 98,3 % en el sur); los errantes
+   resisten mejor cuanto más cerca del ecuador, donde nada se vacía. *En revisión (auditoría del
+   26-12-2026): falta el control, la misma competencia sin estaciones.*
+5. **Lo que distingue a los que tienen rumbo no es el organismo típico, sino unos pocos que llegan
+   lejos.** La mediana del desplazamiento no llega a una casilla en ninguna de las dos especies.
+   Pero uno de cada 33 con rumbo se aleja más de 10 casillas; entre los errantes, uno de cada mil.
+   En terreno vacío, con la velocidad típica de 0,05, uno con rumbo avanza 5 casillas al día y un
+   errante se aleja menos de una.
 6. **Los que tienen rumbo no desperdician camino.** Pagan lo mismo por ciclo que un errante
    de su velocidad, pero cada paso que consiguen dar suma distancia: recorren 1,61 casillas
    para alejarse 1,61. El errante suma 559 casillas de vaivén para alejarse 0,67.
-7. **Colonizar tiene un precio: nacen y mueren mucho más.** Los que tienen rumbo viven menos
-   (88 días de media frente a 115) y mueren más de inanición (76 % frente a 69 %). Crían
-   mucho en terreno que no aguanta el invierno.
+7. **Colonizar tiene un precio: nacen y mueren mucho más.** Los que tienen rumbo viven menos (88
+   días de media frente a 115) y mueren más de inanición (76 % frente a 69 %). Crían mucho en
+   terreno que no aguanta el invierno. *En revisión (auditoría del 26-12-2026): los errantes solos
+   del experimento 1 dan casi lo mismo (92 días y 75 %), así que la diferencia puede venir del
+   sitio en que vive cada especie. Falta medir a cada una sola en el mismo tablero (tanda
+   `comprobaciones-1-a-6`).*
 8. **Ninguna de las dos especies evoluciona hacia moverse más.** Las dos acaban con la misma
    velocidad, baja, y la misma proporción de inmóviles que en el experimento 1.
 9. **No hay rumbos mejores que otros entre los supervivientes.** Apuntan por igual en todas
@@ -165,6 +171,9 @@ Muertes de los años 21 a 30, tres semillas: 121 361 errantes y 609 491 con rumb
 
 ## Notas y límites
 
+- **Con la misma `v`, el errante da pasos algo más largos por el mismo precio:** su salto es una
+  normal de desviación `v` en cada eje, que mide de media 1,25 · `v`; el que tiene rumbo avanza
+  `v` exactas. La diferencia favorece al errante, así que no explica que pierda.
 - El hallazgo 4 se apoya en el reparto por latitud, que es lo que predecía la explicación
   antes de medirlo. No se ha seguido a los colonizadores uno a uno (cuántas crías deja el que
   llega primero), que sería la prueba directa.

@@ -1,0 +1,53 @@
+# Experimento 23: variantes buenas a la vez (medida añadida después de la tanda principal)
+# Mundos repetidos de la tanda: 16032 muestras comparadas, 0 campos distintos
+# Una media por semilla; después, media de las semillas ± error típico. Sin las muestras del arranque ni las del primer año, salvo las letras que se imponen y las parejas, que cuentan toda la simulación.
+
+serie | semillas | letras buenas en juego (las tiene del 5 al 95 %) | parejas de letras buenas que compiten | muestras con alguna pareja que compite | variantes mejores que la media | letras que se imponen por año | días que tardan (mediana)
+origen-entero | 16 | 7,86 ± 0,694 | 5,18 ± 0,845 | 0,777 ± 0,0438 | 4,82 ± 0,448 | 0,706 ± 0,0793 | 840 (113)
+origen-no | 16 | 7,27 ± 0,473 | 5,36 ± 0,735 | 0,762 ± 0,0577 | 4,61 ± 0,316 | 0,775 ± 0,0552 | 670 (124)
+origen-siempre | 16 | 10,4 ± 0,719 | 3,27 ± 0,676 | 0,659 ± 0,0673 | 6,27 ± 0,672 | 0,775 ± 0,0859 | 980 (124)
+sigue-cambia-entero | 16 | 9,95 ± 0,407 | 3,58 ± 0,509 | 0,794 ± 0,0414 | 6,49 ± 0,324 | 0,391 ± 0,0509 | 720 (50)
+sigue-cambia-no | 16 | 8,59 ± 0,401 | 2,8 ± 0,365 | 0,757 ± 0,0488 | 5,87 ± 0,274 | 0,539 ± 0,0452 | 600 (69)
+sigue-cambia-siempre | 16 | 10,8 ± 0,347 | 1,43 ± 0,27 | 0,53 ± 0,0604 | 7,72 ± 0,268 | 0,406 ± 0,063 | 890 (52)
+
+Criterios (ficha, «Cuántas variantes buenas compiten a la vez»):
+1. sigue-cambia-no: alguna pareja compite en el 75,7 % de las muestras; una o más de media en 15 de 16 semillas · DICE ALGO
+1. origen-no: alguna pareja compite en el 76,2 % de las muestras; una o más de media en 16 de 16 semillas · DICE ALGO (apoyo)
+2. CRITERIO sigue-cambia, letras que se imponen por año, siempre menos entero: +0,0156 ± 0,034 (7 positivas y 5 negativas de 16)
+   sigue-cambia, parejas que compiten, siempre menos entero: -2,16 ± 0,404 (0 positivas y 16 negativas de 16) · más de 2 errores típicos, menos
+   sigue-cambia, variantes mejores que la media, siempre menos entero: +1,23 ± 0,366 (12 positivas y 4 negativas de 16) · más de 2 errores típicos, más
+   sigue-cambia, letras que se imponen por año, siempre menos no: -0,133 ± 0,0369 (2 positivas y 12 negativas de 16) · más de 2 errores típicos, menos
+   sigue-cambia, parejas que compiten, siempre menos no: -1,38 ± 0,385 (2 positivas y 14 negativas de 16) · más de 2 errores típicos, menos
+   sigue-cambia, variantes mejores que la media, siempre menos no: +1,86 ± 0,364 (15 positivas y 1 negativas de 16) · más de 2 errores típicos, más
+   sigue-cambia, letras que se imponen por año, entero menos no: -0,148 ± 0,0399 (1 positivas y 12 negativas de 16) · más de 2 errores típicos, menos
+   sigue-cambia, parejas que compiten, entero menos no: +0,779 ± 0,554 (9 positivas y 7 negativas de 16)
+   sigue-cambia, variantes mejores que la media, entero menos no: +0,628 ± 0,162 (14 positivas y 2 negativas de 16) · más de 2 errores típicos, más
+   origen, letras que se imponen por año, siempre menos entero: +0,0688 ± 0,117 (independientes)
+   origen, parejas que compiten, siempre menos entero: -1,91 ± 1,08 (independientes)
+   origen, variantes mejores que la media, siempre menos entero: +1,45 ± 0,808 (independientes)
+   origen, letras que se imponen por año, siempre menos no: 0 ± 0,102 (independientes)
+   origen, parejas que compiten, siempre menos no: -2,08 ± 0,999 (independientes) · más de 2 errores típicos, menos
+   origen, variantes mejores que la media, siempre menos no: +1,66 ± 0,743 (independientes) · más de 2 errores típicos, más
+   origen, letras que se imponen por año, entero menos no: -0,0687 ± 0,0966 (independientes)
+   origen, parejas que compiten, entero menos no: -0,176 ± 1,12 (independientes)
+   origen, variantes mejores que la media, entero menos no: +0,207 ± 0,549 (independientes)
+
+Letras que se imponen por año en sigue-cambia, según el corte (posterior): corte | siempre menos entero | siempre menos no | entero menos no
+95 % | +0,0156 ± 0,034 (7 positivas y 5 negativas de 16) | -0,133 ± 0,0369 (2 positivas y 12 negativas de 16) | -0,148 ± 0,0399 (1 positivas y 12 negativas de 16)
+90 % | +0,0547 ± 0,0456 (9 positivas y 5 negativas de 16) | -0,0625 ± 0,0361 (3 positivas y 7 negativas de 16) | -0,117 ± 0,0503 (2 positivas y 11 negativas de 16)
+80 % | +0,0625 ± 0,0497 (9 positivas y 4 negativas de 16) | -0,0469 ± 0,0409 (5 positivas y 6 negativas de 16) | -0,109 ± 0,044 (2 positivas y 11 negativas de 16)
+70 % | +0,109 ± 0,0482 (11 positivas y 3 negativas de 16) | -0,0234 ± 0,0365 (4 positivas y 5 negativas de 16) | -0,133 ± 0,0419 (2 positivas y 11 negativas de 16)
+50 % | +0,141 ± 0,044 (11 positivas y 2 negativas de 16) | -0,00781 ± 0,0312 (6 positivas y 6 negativas de 16) | -0,148 ± 0,0474 (1 positivas y 10 negativas de 16)
+95 %, sin el primer año | +0,0179 ± 0,0389 (7 positivas y 5 negativas de 16) | -0,152 ± 0,0422 (2 positivas y 12 negativas de 16) | -0,17 ± 0,0456 (1 positivas y 12 negativas de 16)
+
+3. sigue-cambia-siempre: nivel de la pareja menos el de quien cría: -0,299 ± 0,0146 (0 positivas y 16 negativas de 16) · LA PAREJA ES PEOR
+3. sigue-cambia-entero: nivel de la pareja menos el de quien cría: -0,261 ± 0,0146 (0 positivas y 16 negativas de 16) · LA PAREJA ES PEOR
+3. origen-siempre: nivel de la pareja menos el de quien cría: -0,207 ± 0,0266 (1 positivas y 15 negativas de 16) · LA PAREJA ES PEOR
+
+Parejas, respecto a quien cría: serie | cruces | la pareja es mejor | es peor | diferencia media de nivel (fotosíntesis + reproducción) | la pareja tiene el gen del sexo | la cría se queda sin él
+comp-estable-cualquiera-0 | 51899 | 0,297 ± 0,00362 | 0,315 ± 0,00572 | -0,15 ± 0,0234 | 0,406 ± 0,00783 | 0,32 ± 0,00423
+comp-estable-dispuesta-0 | 220002 | 0,231 ± 0,00452 | 0,262 ± 0,0045 | -0,212 ± 0,0131 | 1 ± 0 | 0,000214 ± 0,000115
+origen-entero | 6829688 | 0,216 ± 0,0121 | 0,276 ± 0,0153 | -0,15 ± 0,0175 | — | —
+origen-siempre | 6581077 | 0,299 ± 0,0149 | 0,366 ± 0,0184 | -0,207 ± 0,0266 | — | —
+sigue-cambia-entero | 7275065 | 0,267 ± 0,00437 | 0,33 ± 0,00512 | -0,261 ± 0,0146 | — | —
+sigue-cambia-siempre | 7304318 | 0,34 ± 0,00484 | 0,411 ± 0,00596 | -0,299 ± 0,0146 | — | —

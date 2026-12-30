@@ -1,0 +1,315 @@
+1. EL MAPA DE LA FAMILIA: 11340 reglas con depredadores y 420 sin ellos, 4 sopas cada una
+clase                     con depredadores      sin depredadores
+nadie                     835 (7,4 %)           22 (5,2 %)
+presas, quieto            563 (5,0 %)           36 (8,6 %)
+presas, ciclo corto       444 (3,9 %)           119 (28,3 %)
+presas, ciclo largo       0 (0,0 %)             20 (4,8 %)
+presas, sin repetirse     1195 (10,5 %)         185 (44,0 %)
+ambos, quieto             313 (2,8 %)           0 (0,0 %)
+ambos, ciclo corto        1138 (10,0 %)         0 (0,0 %)
+ambos, ciclo largo        1250 (11,0 %)         0 (0,0 %)
+ambos, sin repetirse      4175 (36,8 %)         0 (0,0 %)
+depende de la sopa        1427 (12,6 %)         38 (9,0 %)
+Conviven (las dos especies en las cuatro sopas, se repita el tablero o no): 7288 (64,3 %)
+Ricas (conviven, sin repetirse y con el 1 % o más de las casillas distintas de 840 pasos antes): 3919 (34,6 %); por estar casi quietas se quedan fuera 61
+  según primer número de B: 1: 67,1 % · 2: 39,8 % · 3: 7,9 % · 4: 0,0 % · 5: 0,0 %
+  según a: 1: 21,3 % · 2: 47,1 % · 3: 35,2 %
+  según b: 1: 39,7 % · 2: 35,3 % · 3: 28,7 %
+  según h: 0: 28,4 % · 1: 37,1 % · 2: 38,3 %
+En las sopas de las reglas ricas (tablero de 128): el depredador va detrás (desfase entre 0 y 0,5 y coherencia ≥ 0,5) en 90,8 %; amplitud relativa de la oscilación de la presa, mediana 0,0197 (con la deriva, 0,0324); ≥ 5 % en 4,9 %
+  reglas ricas que cumplen todo el criterio de oscilación en las cuatro sopas: 45
+
+2. B3/S23 CON DEPREDADORES (10 sopas de 128 y 10 de 256, hasta 10 000 pasos)
+regla               lado  sopas con depredadores al final  de ellas sin repetirse  último paso con depredadores (mediana, máximo)  presas al final
+B3/S23/a0/b1/h0     128   0                                0                       0, 0                                            0,0287
+B3/S23/a0/b1/h0     256   0                                0                       0, 0                                            0,0287
+B3/S23/a1/b1/h0     128   0                                0                       13, 24                                          0,00773
+B3/S23/a1/b1/h0     256   0                                0                       17, 26                                          0,00472
+B3/S23/a1/b1/h1     128   0                                0                       12, 17                                          0,0064
+B3/S23/a1/b1/h1     256   0                                0                       17, 27                                          0,00312
+B3/S23/a1/b1/h2     128   0                                0                       13, 17                                          0,00128
+B3/S23/a1/b1/h2     256   0                                0                       17, 28                                          0,000964
+B3/S23/a1/b2/h0     128   0                                0                       14, 24                                          0,00652
+B3/S23/a1/b2/h0     256   0                                0                       17, 21                                          0,00559
+B3/S23/a1/b2/h1     128   0                                0                       13, 20                                          0,00638
+B3/S23/a1/b2/h1     256   0                                0                       18, 28                                          0,00216
+B3/S23/a1/b2/h2     128   0                                0                       13, 17                                          0,00125
+B3/S23/a1/b2/h2     256   0                                0                       17, 28                                          0,00109
+B3/S23/a1/b3/h0     128   0                                0                       14, 25                                          0,00385
+B3/S23/a1/b3/h0     256   0                                0                       16, 21                                          0,0081
+B3/S23/a1/b3/h1     128   0                                0                       13, 20                                          0,00643
+B3/S23/a1/b3/h1     256   0                                0                       18, 28                                          0,00224
+B3/S23/a1/b3/h2     128   0                                0                       13, 17                                          0,00138
+B3/S23/a1/b3/h2     256   0                                0                       17, 28                                          0,00109
+B3/S23/a2/b1/h0     128   2                                0                       430, 1509                                       0,0298
+B3/S23/a2/b1/h0     256   6                                0                       555, 3991                                       0,0287
+B3/S23/a2/b1/h1     128   3                                0                       1373, 1878                                      0,0291
+B3/S23/a2/b1/h1     256   5                                0                       1171, 7340                                      0,029
+B3/S23/a2/b1/h2     128   6                                0                       1472, 1896                                      0,0272
+B3/S23/a2/b1/h2     256   10                               0                       —, —                                            0,029
+B3/S23/a2/b2/h0     128   1                                0                       75, 524                                         0,0288
+B3/S23/a2/b2/h0     256   0                                0                       141, 3215                                       0,0286
+B3/S23/a2/b2/h1     128   0                                0                       159, 641                                        0,0285
+B3/S23/a2/b2/h1     256   6                                0                       380, 473                                        0,0292
+B3/S23/a2/b2/h2     128   1                                0                       305, 1125                                       0,0264
+B3/S23/a2/b2/h2     256   5                                0                       691, 964                                        0,0286
+B3/S23/a2/b3/h0     128   0                                0                       17, 22                                          0,0296
+B3/S23/a2/b3/h0     256   0                                0                       32, 125                                         0,029
+B3/S23/a2/b3/h1     128   0                                0                       26, 91                                          0,0276
+B3/S23/a2/b3/h1     256   0                                0                       71, 623                                         0,0293
+B3/S23/a2/b3/h2     128   0                                0                       33, 38                                          0,0269
+B3/S23/a2/b3/h2     256   0                                0                       71, 155                                         0,0286
+B3/S23/a3/b1/h0     128   0                                0                       181, 277                                        0,0282
+B3/S23/a3/b1/h0     256   5                                0                       458, 1862                                       0,029
+B3/S23/a3/b1/h1     128   2                                0                       330, 3645                                       0,0288
+B3/S23/a3/b1/h1     256   5                                0                       919, 3805                                       0,0286
+B3/S23/a3/b1/h2     128   2                                0                       525, 1973                                       0,0276
+B3/S23/a3/b1/h2     256   2                                0                       1459, 3778                                      0,0286
+B3/S23/a3/b2/h0     128   0                                0                       59, 131                                         0,0284
+B3/S23/a3/b2/h0     256   0                                0                       95, 294                                         0,0294
+B3/S23/a3/b2/h1     128   0                                0                       52, 101                                         0,0276
+B3/S23/a3/b2/h1     256   0                                0                       157, 1277                                       0,0287
+B3/S23/a3/b2/h2     128   0                                0                       264, 911                                        0,0273
+B3/S23/a3/b2/h2     256   1                                0                       423, 1335                                       0,0292
+B3/S23/a3/b3/h0     128   0                                0                       18, 268                                         0,0286
+B3/S23/a3/b3/h0     256   0                                0                       19, 23                                          0,029
+B3/S23/a3/b3/h1     128   0                                0                       25, 42                                          0,0299
+B3/S23/a3/b3/h1     256   0                                0                       43, 60                                          0,0294
+B3/S23/a3/b3/h2     128   0                                0                       35, 79                                          0,0281
+B3/S23/a3/b3/h2     256   0                                0                       54, 140                                         0,0286
+
+3. CONVIVENCIA a los 100 000 pasos: sopas en que quedan las dos especies / en que además no se repite y sigue activo
+regla                       grupo    lado 64    lado 128   lado 256   CONVIVEN   ACTIVAS    
+B3/S0123456/a3/b1/h0        piloto   4/4 0/4    4/4 3/4    2/2 2/2    sí         no         
+B2/S5/a1/b3/h1              piloto   4/4 0/4    4/4 1/4    2/2 1/2    sí         no         
+B234/S456/a2/b2/h0          azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B12345/S45/a2/b1/h1         azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B1/S56/a2/b3/h2             azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B123/S456/a3/b3/h1          azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B123/S2345/a1/b2/h0         azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B1234/S12345/a3/b1/h2       azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B2/S456/a1/b2/h0            azar     4/4 0/4    4/4 3/4    2/2 2/2    sí         no         
+B1/S12345/a1/b3/h2          azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B1234/S23/a3/b3/h1          azar     3/4 3/4    4/4 4/4    2/2 2/2    sí         sí         
+B1/S456/a1/b2/h2            azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B12345/S123456/a3/b2/h1     azar     4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B1234/S01234/a2/b3/h0       azar     0/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B3/S234/a2/b2/h2            oscila   2/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B345/S012/a2/b1/h2          oscila   0/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B3/S1234/a2/b2/h1           oscila   4/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B3/S012345/a2/b3/h1         oscila   3/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B2/S6/a1/b1/h0              oscila   4/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B3/S1234/a2/b3/h2           oscila   3/4 2/4    4/4 4/4    2/2 2/2    sí         sí         
+B3/S234/a2/b1/h0            oscila   4/4 2/4    4/4 4/4    2/2 2/2    sí         sí         
+B34/S1234/a2/b1/h1          oscila   4/4 3/4    4/4 4/4    2/2 2/2    sí         sí         
+B2/S45/a1/b1/h0             figuras  4/4 0/4    4/4 1/4    2/2 2/2    sí         no         
+B2/S0/a1/b1/h0              figuras  4/4 1/4    4/4 4/4    2/2 2/2    sí         sí         
+B2/S0/a1/b2/h1              figuras  4/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B2/S0/a1/b3/h2              figuras  4/4 0/4    4/4 3/4    2/2 2/2    sí         no         
+B2/S0123/a1/b3/h0           figuras  4/4 0/4    4/4 4/4    2/2 2/2    sí         sí         
+B2/S12/a1/b3/h1             figuras  4/4 4/4    4/4 4/4    2/2 2/2    sí         sí         
+B3/S23/a0/b1/h0             control  0/4 0/4    0/4 0/4    0/2 0/2    no         no         
+B12345678/S012345678/a0/b1/h0control  0/4 0/4    0/4 0/4    0/2 0/2    no         no         
+
+4. OSCILACIONES en el tablero de 128 (amplitud de la oscilación / media; «total» incluye la deriva) y en ventanas de 16 × 16
+regla                       grupo    ampl.pres  ampl.dep   total pres periodo    nitidez    desfase    coher.     OSCILA  1/4  ampl.vent  per.vent   desf.vent  alfa       alfa total 
+B3/S0123456/a3/b1/h0        piloto   0,0661     0,0643     0,107      410        0,335      0,241      0,67       sí      sí   —          410        0,261      1,09       1,06       
+B2/S5/a1/b3/h1              piloto   0,111      0,082      0,217      186        0,223      0,144      0,78       no      no   0,578      137        0,136      1,11       1,04       
+B234/S456/a2/b2/h0          azar     0,0314     0,0255     0,0556     29,7       0,317      0,193      0,937      no      no   0,207      25,6       0,198      0,979      0,991      
+B12345/S45/a2/b1/h1         azar     0,0287     0,0173     0,0362     8,61       0,635      0,303      0,983      no      no   0,207      8,53       0,309      1          1          
+B1/S56/a2/b3/h2             azar     0,0176     0,00489    0,0258     2,39       0,463      0,347      0,706      no      no   0,139      2,41       0,326      0,988      1          
+B123/S456/a3/b3/h1          azar     0,00723    0,00918    0,0197     19,9       0,135      0,432      0,963      no      no   0,0498     19,9       0,435      1,04       1          
+B123/S2345/a1/b2/h0         azar     0,0239     0,0219     0,0273     3,44       0,767      0,3        0,99       no      no   0,175      3,47       0,302      1          1          
+B1234/S12345/a3/b1/h2       azar     0,0406     0,0241     0,0603     19,1       0,455      0,346      0,96       no      no   0,244      19,1       0,355      1,01       1          
+B2/S456/a1/b2/h0            azar     0,107      0,0768     0,227      228        0,186      0,101      0,784      no      no   0,549      128        0,123      0,978      1,01       
+B1/S12345/a1/b3/h2          azar     0,0188     0,00536    0,0275     2,5        0,466      0,312      0,795      no      no   0,137      2,46       0,321      0,957      1          
+B1234/S23/a3/b3/h1          azar     0,0134     0,00249    0,0228     2,05       0,345      -0,118     0,442      no      no   0,102      2,03       -0,128     0,993      1          
+B1/S456/a1/b2/h2            azar     0,018      0,00804    0,0326     7,59       0,316      0,323      0,865      no      no   0,129      7,42       0,327      0,877      1          
+B12345/S123456/a3/b2/h1     azar     0,0268     0,0203     0,0379     12,6       0,498      0,371      0,969      no      no   0,18       12,1       0,376      1,02       1          
+B1234/S01234/a2/b3/h0       azar     0,00821    0,0995     0,0236     2050       0,136      -0,498     0,999      no      no   0,0331     2050       -0,499     0,943      0,983      
+B3/S234/a2/b2/h2            oscila   0,122      0,114      0,197      120        0,393      0,201      0,947      sí      sí   0,475      114        0,198      0,96       0,972      
+B345/S012/a2/b1/h2          oscila   0,123      0,115      0,191      158        0,424      0,215      0,957      sí      sí   0,425      146        0,211      1,13       1,06       
+B3/S1234/a2/b2/h1           oscila   0,109      0,0983     0,178      108        0,381      0,182      0,936      sí      sí   0,468      102        0,181      1,08       1,03       
+B3/S012345/a2/b3/h1         oscila   0,0775     0,0709     0,138      205        0,267      0,196      0,75       no      no   —          171        0,182      1          0,994      
+B2/S6/a1/b1/h0              oscila   0,0896     0,0744     0,159      120        0,263      0,181      0,788      no      no   0,496      128        0,188      0,982      0,99       
+B3/S1234/a2/b3/h2           oscila   0,0921     0,0816     0,159      108        0,346      0,188      0,934      sí      sí   0,417      93,1       0,189      1,03       1,01       
+B3/S234/a2/b1/h0            oscila   0,0887     0,0944     0,131      108        0,451      0,234      0,963      sí      sí   0,383      102        0,231      1,01       1,01       
+B34/S1234/a2/b1/h1          oscila   0,0843     0,068      0,153      108        0,306      0,15       0,935      no      no   0,408      81,9       0,169      0,993      0,988      
+B2/S45/a1/b1/h0             figuras  0,0998     0,0691     0,226      410        0,259      0,0544     0,92       no      no   0,598      120        0,112      0,874      0,956      
+B2/S0/a1/b1/h0              figuras  0,0713     0,0595     0,134      102        0,286      0,232      0,896      no      no   0,27       108        0,252      1,02       1          
+B2/S0/a1/b2/h1              figuras  0,0865     0,0672     0,168      114        0,269      0,189      0,915      no      no   0,341      102        0,196      0,972      1          
+B2/S0/a1/b3/h2              figuras  0,0603     0,0423     0,109      2050       0,149      0,145      0,463      no      no   0,746      128        0,172      1,04       0,975      
+B2/S0123/a1/b3/h0           figuras  0,0872     0,0694     0,165      85,3       0,294      0,132      0,955      sí      no   0,381      73,1       0,14       1,09       1,03       
+B2/S12/a1/b3/h1             figuras  0,0568     0,0483     0,104      52,5       0,302      0,215      0,922      no      no   0,292      48,8       0,222      0,96       0,989      
+B3/S23/a0/b1/h0             control  —          —          —          —          —          —          —          no      no   —          —          —          —          —          
+B12345678/S012345678/a0/b1/h0control  —          —          —          —          —          —          —          no      no   —          —          —          —          —          
+
+5. CAMBIAR UNA CASILLA
+regla                       grupo    cambios    llegan lejos  se borran  CAOS   casillas/paso
+B3/S0123456/a3/b1/h0        piloto   32         21            11         sí     0,238      
+B2/S5/a1/b3/h1              piloto   32         12            19         no     0,833      
+B234/S456/a2/b2/h0          azar     32         24            8          sí     0,714      
+B12345/S45/a2/b1/h1         azar     32         20            12         sí     0,476      
+B1/S56/a2/b3/h2             azar     32         26            6          sí     0,769      
+B123/S456/a3/b3/h1          azar     32         29            3          sí     0,667      
+B123/S2345/a1/b2/h0         azar     32         24            8          sí     0,526      
+B1234/S12345/a3/b1/h2       azar     32         19            13         sí     0,588      
+B2/S456/a1/b2/h0            azar     32         12            20         no     0,833      
+B1/S12345/a1/b3/h2          azar     32         25            7          sí     0,714      
+B1234/S23/a3/b3/h1          azar     32         26            6          sí     0,625      
+B1/S456/a1/b2/h2            azar     32         23            9          sí     0,714      
+B12345/S123456/a3/b2/h1     azar     32         25            7          sí     0,556      
+B1234/S01234/a2/b3/h0       azar     32         24            8          sí     0,769      
+B3/S234/a2/b2/h2            oscila   32         18            14         sí     0,667      
+B345/S012/a2/b1/h2          oscila   32         23            9          sí     0,5        
+B3/S1234/a2/b2/h1           oscila   32         12            20         no     0,588      
+B3/S012345/a2/b3/h1         oscila   32         24            8          sí     0,4        
+B2/S6/a1/b1/h0              oscila   32         19            13         sí     0,769      
+B3/S1234/a2/b3/h2           oscila   32         17            15         sí     0,526      
+B3/S234/a2/b1/h0            oscila   32         18            14         sí     0,667      
+B34/S1234/a2/b1/h1          oscila   32         15            17         no     0,667      
+B2/S45/a1/b1/h0             figuras  32         13            19         no     0,714      
+B2/S0/a1/b1/h0              figuras  32         23            9          sí     0,833      
+B2/S0/a1/b2/h1              figuras  32         19            13         sí     0,769      
+B2/S0/a1/b3/h2              figuras  32         20            12         sí     0,667      
+B2/S0123/a1/b3/h0           figuras  32         27            5          sí     0,769      
+B2/S12/a1/b3/h1             figuras  32         16            16         sí     0,769      
+B3/S23/a0/b1/h0             control  32         0             19         no     0,222      
+B12345678/S012345678/a0/b1/h0control  32         0             32         no     —          
+
+6. FIGURAS que aparecen solas (en 2 sopas o más de 12 y el triple que barajando), puras / mixtas; a la derecha, lo que se puede construir en 4 × 3
+regla                       grupo    fijas      oscil.     naves      4x3 naves mixtas  4x3 oscil. mixtos se copian  (mixtas)   trozos/sopa  sin mirar  
+B3/S0123456/a3/b1/h0        piloto   0/0        0/0        0/2        8                 0                 0          0          11,4         0,0 %      
+B2/S5/a1/b3/h1              piloto   0/0        2/0        3/74       256               0                 0          0          780          0,0 %      
+B234/S456/a2/b2/h0          azar     0/0        0/0        0/19       57                2                 0          0          251          0,0 %      
+B12345/S45/a2/b1/h1         azar     0/0        0/0        0/0        0                 0                 0          0          2,33         0,0 %      
+B1/S56/a2/b3/h2             azar     0/0        0/0        0/0        0                 0                 3          0          3,5          0,0 %      
+B123/S456/a3/b3/h1          azar     0/0        0/0        0/0        0                 0                 0          0          0,0833       0,0 %      
+B123/S2345/a1/b2/h0         azar     0/0        0/0        0/0        0                 0                 0          0          7,42         0,0 %      
+B1234/S12345/a3/b1/h2       azar     0/0        0/0        0/0        0                 0                 0          0          4,33         0,0 %      
+B2/S456/a1/b2/h0            azar     0/0        0/0        3/77       323               0                 0          0          876          0,0 %      
+B1/S12345/a1/b3/h2          azar     0/0        0/0        0/0        0                 0                 0          0          0,25         0,0 %      
+B1234/S23/a3/b3/h1          azar     0/0        0/0        0/0        0                 0                 0          0          2,58         0,0 %      
+B1/S456/a1/b2/h2            azar     0/0        0/0        0/0        0                 0                 1          0          2,42         0,0 %      
+B12345/S123456/a3/b2/h1     azar     0/0        0/0        0/0        0                 0                 0          0          5,25         0,0 %      
+B1234/S01234/a2/b3/h0       azar     0/0        0/0        0/0        0                 0                 0          0          24,8         0,0 %      
+B3/S234/a2/b2/h2            oscila   3/3        0/0        1/0        0                 1                 0          0          124          0,0 %      
+B345/S012/a2/b1/h2          oscila   6/51       0/1        0/0        0                 40                0          0          552          0,0 %      
+B3/S1234/a2/b2/h1           oscila   3/3        0/0        0/0        0                 1                 0          0          107          0,0 %      
+B3/S012345/a2/b3/h1         oscila   3/1        0/0        0/0        0                 0                 0          0          134          0,0 %      
+B2/S6/a1/b1/h0              oscila   0/0        1/0        3/60       221               0                 0          0          846          0,0 %      
+B3/S1234/a2/b3/h2           oscila   6/1        0/0        0/0        0                 1                 0          0          140          0,0 %      
+B3/S234/a2/b1/h0            oscila   2/7        0/0        0/0        0                 1                 0          0          99,8         0,0 %      
+B34/S1234/a2/b1/h1          oscila   0/11       0/0        0/14       20                1                 0          0          155          0,0 %      
+B2/S45/a1/b1/h0             figuras  0/0        0/0        3/75       236               0                 0          0          711          0,0 %      
+B2/S0/a1/b1/h0              figuras  0/0        0/0        1/41       178               0                 0          0          909          0,0 %      
+B2/S0/a1/b2/h1              figuras  0/0        0/0        1/47       179               0                 0          0          916          0,0 %      
+B2/S0/a1/b3/h2              figuras  0/0        0/0        2/51       181               0                 0          0          752          0,0 %      
+B2/S0123/a1/b3/h0           figuras  0/0        0/1        0/61       429               1                 0          0          831          0,0 %      
+B2/S12/a1/b3/h1             figuras  0/0        0/0        0/31       137               0                 0          0          654          0,0 %      
+B3/S23/a0/b1/h0             control  33/0       22/0       1/0        0                 27                0          0          1470         0,0 %      
+B12345678/S012345678/a0/b1/h0control  0/0        0/0        0/0        0                 0                 0          0          0            —          
+
+7. ONDAS: longitud de correlación, y parte del tiempo de núcleo que está en núcleos que duran 100 pasos o que giran 2 vueltas
+regla                       grupo    renovación longitud   núcleo p95 duran 100  giran 2    giro máx.  ESPIRALES  
+B3/S0123456/a3/b1/h0        piloto   0,51       10,7       161        0,534      0,0186     3,27       no se sabe 
+B2/S5/a1/b3/h1              piloto   0,119      8          126        0,313      0,0599     3,63       no         
+B234/S456/a2/b2/h0          azar     0,534      6,33       12         0          0,0026     3,43       no         
+B12345/S45/a2/b1/h1         azar     0,717      5          11         0          0,0879     8,36       no         
+B1/S56/a2/b3/h2             azar     0,705      5          4          0          0          1,35       no         
+B123/S456/a3/b3/h1          azar     0,722      5          4          0          0          1,49       no         
+B123/S2345/a1/b2/h0         azar     0,653      5          10         0          0,219      11,8       no         
+B1234/S12345/a3/b1/h2       azar     0,748      6          7          0          0,000108   2,47       no         
+B2/S456/a1/b2/h0            azar     0,17       10         16,3       0,00145    0          1,55       no         
+B1/S12345/a1/b3/h2          azar     0,746      5          4          0          0          1,95       no         
+B1234/S23/a3/b3/h1          azar     0,71       5          4          0          0          1,16       no         
+B1/S456/a1/b2/h2            azar     0,747      5          4          0          0,00000692 2,02       no         
+B12345/S123456/a3/b2/h1     azar     0,725      5,67       6          0          0,000114   2,15       no         
+B1234/S01234/a2/b3/h0       azar     0,567      5          3          0          0          0,971      no se sabe 
+B3/S234/a2/b2/h2            oscila   0,341      11         44         0,0515     0,0121     2,95       no         
+B345/S012/a2/b1/h2          oscila   0,351      10,7       29,3       0,0151     0,00227    3,3        no         
+B3/S1234/a2/b2/h1           oscila   0,333      10         41,3       0,0683     0,0221     3,24       no         
+B3/S012345/a2/b3/h1         oscila   0,37       10         42         0,0341     0,00418    3,22       no         
+B2/S6/a1/b1/h0              oscila   0,22       8,67       17,7       0,000137   0          1,92       no         
+B3/S1234/a2/b3/h2           oscila   0,349      9          45         0,0668     0,0278     5,22       no         
+B3/S234/a2/b1/h0            oscila   0,394      9          34,3       0,0229     0,00508    2,53       no         
+B34/S1234/a2/b1/h1          oscila   0,372      8,67       36         0,0391     0,015      3,36       no         
+B2/S45/a1/b1/h0             figuras  0,187      9,67       24,3       0,0048     0,0000936  2,15       no         
+B2/S0/a1/b1/h0              figuras  0,257      8          14,7       0          0          1,93       no         
+B2/S0/a1/b2/h1              figuras  0,236      7,67       16,3       0          0          1,94       no         
+B2/S0/a1/b3/h2              figuras  0,215      8          26         0,00288    0,00149    3,15       no         
+B2/S0123/a1/b3/h0           figuras  0,294      9          10         0          0          1,63       no         
+B2/S12/a1/b3/h1             figuras  0,349      7          11         0          0,000101   2,32       no         
+B3/S23/a0/b1/h0             control  —          —          —          —          —          —          —          
+B12345678/S012345678/a0/b1/h0control  —          —          —          —          —          —          —          
+
+RESUMEN por grupos
+azar     conviven: 12 de 12 · siguen activas: 11 de 12 · oscilan: 0 de 12 · α (mediana): 0,993 · caos: 11 de 12 · con naves mixtas: 2 de 12 · espirales: 0 de 12
+oscila   conviven: 8 de 8 · siguen activas: 8 de 8 · oscilan: 5 de 8 · α (mediana): 1,01 · caos: 6 de 8 · con naves mixtas: 2 de 8 · espirales: 0 de 8
+figuras  conviven: 6 de 6 · siguen activas: 4 de 6 · oscilan: 1 de 6 · α (mediana): 1,02 · caos: 5 de 6 · con naves mixtas: 6 de 6 · espirales: 0 de 6
+piloto   conviven: 2 de 2 · siguen activas: 0 de 2 · oscilan: 1 de 2 · α (mediana): 1,11 · caos: 1 de 2 · con naves mixtas: 2 de 2 · espirales: 0 de 2
+
+CRITERIO DE LA CARACTERÍSTICA 11
+(1) caos en la mitad o más de las 12 al azar: 11 de 12 -> sí
+(2) en 3 o más de las 12 al azar aparecen solas naves u osciladores mixtos que duran más que sus organismos: 2 -> no
+(3) alguna regla da más naves y osciladores distintos que Conway medido igual: B2/S456/a1/b2/h0, 80; Conway, 23 -> sí
+
+8. LAS FIGURAS MIXTAS QUE SE MUEVEN O LATEN, más frecuentes en el censo (en 2 sopas o más)
+B2/S45/a1/b1/h0           nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 1965   barajadas 0    sopas 12  DDP/DDP
+B2/S456/a1/b2/h0          nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 1838   barajadas 0    sopas 12  DDP/DDP
+B2/S6/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 1550   barajadas 0    sopas 12  DDP/DDP
+B2/S0123/a1/b3/h0         nave       periodo 1    se mueve 1,0  organismo más viejo 1        veces 1441   barajadas 0    sopas 12  DD/PP
+B2/S5/a1/b3/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 1353   barajadas 0    sopas 12  EDP/EDP
+B2/S0/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 1241   barajadas 0    sopas 12  DDP/DDP
+B2/S0/a1/b2/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 1169   barajadas 0    sopas 12  EDDP/EDDP
+B2/S0/a1/b3/h2            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 1025   barajadas 0    sopas 12  FEDP/FEDP
+B2/S12/a1/b3/h1           nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 968    barajadas 0    sopas 12  EDP/EDP
+B234/S456/a2/b2/h0        nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 696    barajadas 0    sopas 12  DDP/DDP
+B2/S45/a1/b1/h0           nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 684    barajadas 0    sopas 12  .DDP/DDDP/DDP.
+B2/S456/a1/b2/h0          nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 659    barajadas 0    sopas 12  .PD/PDD/PDD
+B2/S0123/a1/b3/h0         nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 607    barajadas 0    sopas 12  .DD/DDP/PP.
+B2/S456/a1/b2/h0          nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 590    barajadas 0    sopas 12  ..PD/PDD./PDD.
+B2/S0123/a1/b3/h0         nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 575    barajadas 0    sopas 12  ..DP/.DDP/DP..
+B2/S5/a1/b3/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 554    barajadas 0    sopas 12  .EDP/EDDP/EDP.
+B2/S5/a1/b3/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 508    barajadas 0    sopas 12  ..EDP/.EDDP/EDP..
+B2/S45/a1/b1/h0           nave       periodo 1    se mueve 1,0  organismo más viejo 4        veces 503    barajadas 0    sopas 12  ..DDP/DDDDP/DDP..
+B2/S6/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 485    barajadas 0    sopas 12  .DDP/DDDP/DDP.
+B2/S0/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 467    barajadas 0    sopas 12  .DDP/DDDP/DDP.
+B2/S0/a1/b2/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 460    barajadas 0    sopas 12  ..PDE/PDDE./PDDE.
+B2/S0/a1/b3/h2            nave       periodo 1    se mueve 1,0  organismo más viejo 4        veces 457    barajadas 0    sopas 12  ..FEDP/.FEDDP/FEDP..
+B2/S6/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 4        veces 439    barajadas 0    sopas 12  ..DDP/DDDDP/DDP..
+B2/S0/a1/b2/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 423    barajadas 0    sopas 12  .PDE/PDDE/PDDE
+B2/S0/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 4        veces 421    barajadas 0    sopas 12  ..DDP/DDDDP/DDP..
+B2/S12/a1/b3/h1           nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 391    barajadas 0    sopas 12  .EDP/EDDP/EDP.
+B2/S0/a1/b3/h2            nave       periodo 1    se mueve 1,0  organismo más viejo 4        veces 348    barajadas 0    sopas 12  .FEDP/FEDDP/FEDP.
+B2/S12/a1/b3/h1           nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 259    barajadas 0    sopas 12  ..EDP/.EDDP/EDP..
+B2/S45/a1/b1/h0           nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 237    barajadas 0    sopas 12  ..DDP/.DDDP/DDDP./DDP..
+B2/S456/a1/b2/h0          nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 219    barajadas 0    sopas 12  ..DD/DDDP/DDP./PP..
+B234/S456/a2/b2/h0        nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 205    barajadas 0    sopas 12  DDD/DDD/PPP
+B2/S6/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 145    barajadas 0    sopas 12  ..DDP/.DDDP/DDDP./DDP..
+B2/S5/a1/b3/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 140    barajadas 0    sopas 12  ..EDP/.EDDP/.EDP./EDP..
+B2/S0123/a1/b3/h0         nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 138    barajadas 0    sopas 12  ...D/.DDP/DDP./PP..
+B2/S0/a1/b2/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 118    barajadas 0    sopas 12  ..PDE/PDDE./PDDE./.PDE.
+B2/S0/a1/b3/h2            nave       periodo 1    se mueve 1,0  organismo más viejo 4        veces 111    barajadas 0    sopas 11  ..PDEF/PDDEF./PDDEF./.PDEF.
+B2/S0123/a1/b3/h0         nave       periodo 1    se mueve 1,0  organismo más viejo 2        veces 110    barajadas 0    sopas 12  ...DP/..DDP/..DP./DP...
+B2/S12/a1/b3/h1           nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 108    barajadas 0    sopas 12  ..EDP/.EDDP/.EDP./EDP..
+B2/S0/a1/b2/h1            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 105    barajadas 0    sopas 12  ..PDE/.PDDE/PDDE./PDDE.
+B2/S0/a1/b1/h0            nave       periodo 1    se mueve 1,0  organismo más viejo 3        veces 96     barajadas 0    sopas 12  ..DDP/.DDDP/DDDP./DDP..
+Naves mixtas distintas: 552; en 552 todos sus organismos mueren y se renuevan. Organismo que más dura, mediana: 3 pasos.
+
+9. TODA LA FAMILIA
+Trozos sueltos de las reglas ricas que no se han llegado a clasificar en el barrido: 0,0 %. Sopas sin ningún trozo suelto: 64,1 %
+Formas distintas de nave mixta: 2387. Las que salen en más reglas:
+  352    reglas  periodo 1, se mueve 1,0  DDP/DDP
+  347    reglas  periodo 1, se mueve 1,0  EDDP/EDDP
+  326    reglas  periodo 1, se mueve 1,0  FEDDP/FEDDP
+  270    reglas  periodo 1, se mueve 1,0  DDD/DDD/PPP
+  264    reglas  periodo 1, se mueve 1,0  EDDP/EDDP/EDDP
+  216    reglas  periodo 1, se mueve 1,0  FEDDP/FEDDP/FEDDP
+  206    reglas  periodo 1, se mueve 1,0  DDDD/DDDD/PPPP
+  172    reglas  periodo 1, se mueve 1,0  EDDP/EDDP/EDDP/EDDP
+  166    reglas  periodo 1, se mueve 1,0  EDP/EDP
+  159    reglas  periodo 1, se mueve 1,0  FEDP/FEDP
+  153    reglas  periodo 1, se mueve 1,0  FEDDP/FEDDP/FEDDP/FEDDP
+  138    reglas  periodo 1, se mueve 1,0  DD/PP
+Figuras de 3 × 2: con nave mixta, 2016 reglas (17,8 %); con alguna que se copia, 675 con depredadores y 25 sin ellos; con alguna MIXTA que se copia, 0

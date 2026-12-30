@@ -1,0 +1,380 @@
+# Experimento 27: competencia por la luz. ¿Acaparar o dejar pasar?
+# Medias de la ventana final de cada semilla; entre corchetes, intervalo del 95 % entre semillas.
+# «gasto en altura»: parte de lo que le sobra a quien aprovecha todo lo que se puede que se va en mantener la altura.
+# Población, energía y luz cuentan 0 desde que un mundo se extingue; los genes, solo en los que llegan vivos y con 50 generaciones.
+
+## Series
+### altura: 12 semillas de 12, 12 valen para los genes
+captura 0.602 [0.584; 0.62] (testigo 0.499 [0.427; 0.571]; una ventana antes 0.601 [0.584; 0.618]) · desviación en la población 0.158 [0.152; 0.164]
+altura 5.94 [5.93; 5.94] (testigo 0.948 [0.749; 1.15]) · gasto en altura 0.991 [0.99; 0.991] (una ventana antes 0.991 [0.99; 0.992])
+población 109 [101; 118] · energía 6120 [5650; 6590] · luz aprovechada 0.106 [0.0981; 0.115] · capturada de más 0.297 [0.279; 0.315] (de lo capturado, 0.737 [0.727; 0.746])
+nacimientos por organismo y año 12.4 [11.8; 13.1] · muertes al azar 2.98 [2.8; 3.15] · organismos por zona ocupada 1.59 [1.55; 1.63] · parentesco en la zona 0.754 [0.706; 0.803] · en los polos, veces lo que les toca 0.854 [0.783; 0.925]
+selección por año, dentro de la zona / entre zonas: captura 0.166 [0.139; 0.193] / -0.161 [-0.19; -0.131] (testigo -0.00701 [-0.0232; 0.00918] / 0.0129 [-0.0123; 0.0382]) · altura 0.328 [0.304; 0.352] / -0.321 [-0.348; -0.294] (testigo 0.0000926 [-0.0405; 0.0407] / -0.0105 [-0.0571; 0.0362])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 9.57 [8.65; 10.5] · 18.7 [17.6; 19.8] · 25.8 [24.4; 27.2]; muertes 7.72 [7.36; 8.08] · 6.48 [6.07; 6.9] · 120 [108; 133]; luz 4 [4; 4] · 4 [4; 4] · 3.83 [3.82; 3.85]
+### sorteo: 12 semillas de 12, 12 valen para los genes
+captura 0.689 [0.676; 0.701] (testigo 0.511 [0.473; 0.549]; una ventana antes 0.693 [0.682; 0.703]) · desviación en la población 0.178 [0.173; 0.184]
+altura 0.36 [0.342; 0.377] (testigo 1.06 [0.954; 1.17]) · gasto en altura 0.06 [0.057; 0.063] (una ventana antes 0.0612 [0.0584; 0.0641])
+población 800 [779; 822] · energía 33400 [32400; 34400] · luz aprovechada 0.32 [0.312; 0.328] · capturada de más 0.679 [0.671; 0.686] (de lo capturado, 0.68 [0.672; 0.687])
+nacimientos por organismo y año 462 [460; 464] · muertes al azar 13.7 [13.5; 14] · organismos por zona ocupada 6.26 [6.09; 6.42] · parentesco en la zona 0.701 [0.676; 0.726] · en los polos, veces lo que les toca 0.978 [0.95; 1.01]
+selección por año, dentro de la zona / entre zonas: captura 6.64 [6.35; 6.93] / -5.83 [-6.13; -5.52] (testigo 0.248 [-0.14; 0.636] / -0.151 [-0.613; 0.311]) · altura -1.74 [-2.26; -1.22] / -2.62 [-3.11; -2.14] (testigo -0.462 [-1.54; 0.622] / -0.855 [-1.98; 0.275])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1320 [1310; 1320] · 1080 [1060; 1100] · 0.863 [0.782; 0.944]; muertes 14.5 [14.2; 14.8] · 47.9 [45.1; 50.8] · 931 [925; 936]; luz 4 [4; 4] · 3.44 [3.4; 3.48] · 0.072 [0.0688; 0.0752]
+### sorteo-vuelve: 12 semillas de 12, 12 valen para los genes
+captura 0.792 [0.787; 0.798] (testigo 0.487 [0.457; 0.517]; una ventana antes 0.787 [0.781; 0.793]) · desviación en la población 0.156 [0.153; 0.158]
+altura 0.366 [0.358; 0.374] (testigo 1.28 [1.15; 1.42]) · gasto en altura 0.061 [0.0597; 0.0623] (una ventana antes 0.0609 [0.0596; 0.0622])
+población 1960 [1960; 1960] · energía 169000 [168000; 169000] · luz aprovechada 1 [1; 1] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 450 [449; 452] · muertes al azar 26.4 [26.3; 26.4] · organismos por zona ocupada 15.3 [15.3; 15.3] · parentesco en la zona 0.462 [0.446; 0.479] · en los polos, veces lo que les toca 0.995 [0.994; 0.996]
+selección por año, dentro de la zona / entre zonas: captura 2.06 [1.99; 2.14] / -0.262 [-0.307; -0.216] (testigo -0.0998 [-0.309; 0.109] / 0.0298 [-0.0456; 0.105]) · altura -1.93 [-2.14; -1.72] / -1.97 [-2.06; -1.88] (testigo -1.27 [-1.59; -0.955] / 0.27 [0.013; 0.528])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 888 [886; 891] · 889 [886; 891] · 0 [0; 0]; muertes 26.8 [26.7; 26.9] · 26.6 [26.5; 26.7] · 1050 [1040; 1050]; luz 4 [4; 4] · 4 [4; 4] · 0.000415 [0.000355; 0.000476]
+### sorteo-r16: 12 semillas de 12, 12 valen para los genes
+captura 0.875 [0.869; 0.881] (testigo 0.516 [0.398; 0.635]; una ventana antes 0.876 [0.87; 0.883]) · desviación en la población 0.0971 [0.0933; 0.101]
+altura 0.258 [0.24; 0.275] (testigo 0.744 [0.542; 0.946]) · gasto en altura 0.043 [0.0401; 0.046] (una ventana antes 0.0432 [0.0407; 0.0458])
+población 564 [552; 577] · energía 22600 [22200; 23100] · luz aprovechada 0.22 [0.216; 0.224] · capturada de más 0.779 [0.775; 0.783] (de lo capturado, 0.78 [0.776; 0.784])
+nacimientos por organismo y año 485 [484; 487] · muertes al azar 7.19 [7.01; 7.37] · organismos por zona ocupada 4.41 [4.32; 4.51] · parentesco en la zona 0.0122 [0.00964; 0.0148] · en los polos, veces lo que les toca 0.898 [0.892; 0.903]
+selección por año, dentro de la zona / entre zonas: captura 5.48 [5.26; 5.7] / -2.18 [-2.33; -2.02] (testigo 0.0788 [-0.786; 0.944] / -0.00553 [-0.583; 0.572]) · altura -3.6 [-4.49; -2.72] / -2.73 [-3.23; -2.23] (testigo -1.59 [-2.68; -0.506] / -0.569 [-1.39; 0.253])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1370 [1360; 1370] · 765 [733; 796] · 2.75 [2.33; 3.16]; muertes 6.78 [6.61; 6.94] · 89.9 [84; 95.8] · 942 [936; 947]; luz 4 [4; 4] · 2.65 [2.58; 2.72] · 0.08 [0.0773; 0.0827]
+### sorteo-vuelve-r16: 12 semillas de 12, 12 valen para los genes
+captura 0.81 [0.805; 0.814] (testigo 0.519 [0.48; 0.559]; una ventana antes 0.813 [0.808; 0.817]) · desviación en la población 0.142 [0.14; 0.144]
+altura 0.329 [0.318; 0.34] (testigo 1.16 [0.92; 1.4]) · gasto en altura 0.0549 [0.0531; 0.0568] (una ventana antes 0.0565 [0.0552; 0.0578])
+población 1960 [1960; 1960] · energía 173000 [172000; 173000] · luz aprovechada 1 [1; 1] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 447 [445; 449] · muertes al azar 26.4 [26.3; 26.4] · organismos por zona ocupada 15.3 [15.3; 15.3] · parentesco en la zona 0.0038 [0.00314; 0.00446] · en los polos, veces lo que les toca 0.99 [0.989; 0.991]
+selección por año, dentro de la zona / entre zonas: captura 2 [1.94; 2.06] / -0.126 [-0.14; -0.112] (testigo 0.112 [-0.109; 0.333] / -0.00129 [-0.0423; 0.0397]) · altura -3.41 [-3.62; -3.19] / -0.958 [-1.02; -0.898] (testigo -1.24 [-1.56; -0.916] / 0.0203 [-0.0821; 0.123])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 876 [872; 880] · 876 [872; 880] · 0.000444 [-0.000215; 0.0011]; muertes 26.5 [26.3; 26.7] · 26.5 [26.3; 26.6] · 1030 [1030; 1040]; luz 4 [4; 4] · 4 [4; 4] · 0.0000567 [0.0000501; 0.0000634]
+### fija0.05: 6 semillas de 6, 6 valen para los genes
+captura 0.49 [0.422; 0.558] (testigo 0.488 [0.443; 0.533]; una ventana antes 0.499 [0.439; 0.559]) · desviación en la población 0.285 [0.274; 0.297]
+altura 0.139 [0.136; 0.142] (testigo 0.517 [0.495; 0.538]) · gasto en altura 0.0232 [0.0227; 0.0237] (una ventana antes 0.0228 [0.0224; 0.0232])
+población 1760 [1750; 1770] · energía 93300 [92400; 94200] · luz aprovechada 0.504 [0.503; 0.505] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 66.2 [65.9; 66.4] · muertes al azar 24.1 [24; 24.2] · organismos por zona ocupada 13.7 [13.7; 13.8] · parentesco en la zona 0.439 [0.419; 0.459] · en los polos, veces lo que les toca 0.996 [0.988; 1]
+selección por año, dentro de la zona / entre zonas: captura -0.0372 [-0.13; 0.0552] / 0.00804 [-0.0341; 0.0502] (testigo -0.0803 [-0.143; -0.0175] / 0.0419 [0.0096; 0.0742]) · altura -1.29 [-1.35; -1.22] / -0.249 [-0.262; -0.236] (testigo -0.241 [-0.342; -0.14] / -0.0384 [-0.0667; -0.0101])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 223 [222; 225] · 190 [189; 191] · 0.00143 [-0.00225; 0.00511]; muertes 25.1 [24.7; 25.5] · 24.9 [24.4; 25.4] · 228 [226; 229]; luz 1.6 [1.6; 1.6] · 1.52 [1.52; 1.52] · 0.835 [0.833; 0.837]
+### fija0.1: 6 semillas de 6, 6 valen para los genes
+captura 0.508 [0.473; 0.543] (testigo 0.526 [0.487; 0.565]; una ventana antes 0.49 [0.464; 0.516]) · desviación en la población 0.289 [0.276; 0.301]
+altura 0.229 [0.223; 0.234] (testigo 0.631 [0.577; 0.686]) · gasto en altura 0.0381 [0.0373; 0.039] (una ventana antes 0.0377 [0.0368; 0.0386])
+población 2030 [2030; 2030] · energía 213000 [212000; 214000] · luz aprovechada 0.812 [0.812; 0.812] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 96.8 [96.4; 97.3] · muertes al azar 27.5 [27.4; 27.6] · organismos por zona ocupada 15.9 [15.9; 15.9] · parentesco en la zona 0.382 [0.353; 0.411] · en los polos, veces lo que les toca 0.999 [0.998; 1]
+selección por año, dentro de la zona / entre zonas: captura 0.0127 [-0.0848; 0.11] / -0.00197 [-0.0503; 0.0464] (testigo 0.0124 [-0.0905; 0.115] / -0.0011 [-0.0722; 0.07]) · altura -0.87 [-0.901; -0.838] / -0.4 [-0.438; -0.363] (testigo -0.333 [-0.428; -0.239] / 0.0272 [-0.0644; 0.119])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 201 [199; 203] · 200 [198; 202] · 0.0157 [-0.00352; 0.035]; muertes 27.3 [26.9; 27.8] · 27.3 [27; 27.7] · 426 [425; 428]; luz 3.2 [3.2; 3.2] · 2.88 [2.88; 2.88] · 0.667 [0.667; 0.668]
+### fija0.15: 6 semillas de 6, 6 valen para los genes
+captura 0.505 [0.482; 0.527] (testigo 0.499 [0.435; 0.563]; una ventana antes 0.485 [0.454; 0.516]) · desviación en la población 0.285 [0.281; 0.29]
+altura 0.27 [0.261; 0.28] (testigo 0.619 [0.566; 0.673]) · gasto en altura 0.0451 [0.0435; 0.0467] (una ventana antes 0.044 [0.0421; 0.0459])
+población 2020 [2010; 2020] · energía 188000 [187000; 189000] · luz aprovechada 0.895 [0.895; 0.895] · capturada de más 0.0275 [0.0275; 0.0275] (de lo capturado, 0.0298 [0.0298; 0.0298])
+nacimientos por organismo y año 169 [168; 170] · muertes al azar 27.2 [27; 27.4] · organismos por zona ocupada 15.7 [15.7; 15.7] · parentesco en la zona 0.394 [0.374; 0.415] · en los polos, veces lo que les toca 0.998 [0.996; 1]
+selección por año, dentro de la zona / entre zonas: captura 0.0545 [-0.0762; 0.185] / -0.00261 [-0.114; 0.109] (testigo -0.0119 [-0.219; 0.195] / 0.0157 [-0.115; 0.146]) · altura -1.08 [-1.24; -0.926] / -0.821 [-0.936; -0.705] (testigo -0.686 [-0.84; -0.533] / -0.0295 [-0.153; 0.0936])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 401 [395; 406] · 401 [396; 406] · 0 [0; 0]; muertes 27.2 [26.7; 27.8] · 27.3 [26.7; 28] · 650 [647; 652]; luz 4 [4; 4] · 4 [4; 4] · 0.439 [0.438; 0.44]
+### fija0.2: 6 semillas de 6, 6 valen para los genes
+captura 0.533 [0.487; 0.579] (testigo 0.518 [0.452; 0.584]; una ventana antes 0.525 [0.48; 0.57]) · desviación en la población 0.288 [0.282; 0.294]
+altura 0.298 [0.29; 0.307] (testigo 0.636 [0.593; 0.679]) · gasto en altura 0.0498 [0.0483; 0.0512] (una ventana antes 0.0482 [0.0469; 0.0494])
+población 1970 [1970; 1980] · energía 155000 [154000; 155000] · luz aprovechada 0.854 [0.854; 0.854] · capturada de más 0.113 [0.113; 0.113] (de lo capturado, 0.117 [0.117; 0.117])
+nacimientos por organismo y año 253 [252; 255] · muertes al azar 26.7 [26.6; 26.8] · organismos por zona ocupada 15.4 [15.4; 15.4] · parentesco en la zona 0.438 [0.411; 0.464] · en los polos, veces lo que les toca 0.994 [0.989; 0.999]
+selección por año, dentro de la zona / entre zonas: captura 0.153 [-0.0662; 0.371] / -0.0305 [-0.191; 0.13] (testigo 0.0772 [-0.226; 0.38] / -0.0202 [-0.21; 0.17]) · altura -1.31 [-1.53; -1.09] / -1.31 [-1.42; -1.19] (testigo -1.1 [-1.66; -0.552] / -0.0194 [-0.455; 0.417])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 696 [692; 699] · 697 [690; 703] · 0 [0; 0]; muertes 27.3 [26.9; 27.6] · 27.1 [26.8; 27.4] · 814 [810; 817]; luz 4 [4; 4] · 4 [4; 4] · 0.262 [0.261; 0.263]
+### fija0.3: 6 semillas de 6, 6 valen para los genes
+captura 0.504 [0.459; 0.548] (testigo 0.516 [0.481; 0.551]; una ventana antes 0.487 [0.447; 0.527]) · desviación en la población 0.287 [0.275; 0.299]
+altura 0.291 [0.279; 0.304] (testigo 0.607 [0.511; 0.703]) · gasto en altura 0.0486 [0.0465; 0.0508] (una ventana antes 0.0463 [0.0436; 0.0489])
+población 1780 [1780; 1790] · energía 102000 [101000; 102000] · luz aprovechada 0.71 [0.71; 0.71] · capturada de más 0.282 [0.282; 0.282] (de lo capturado, 0.284 [0.284; 0.284])
+nacimientos por organismo y año 365 [364; 367] · muertes al azar 24.4 [24.2; 24.6] · organismos por zona ocupada 13.9 [13.9; 14] · parentesco en la zona 0.463 [0.424; 0.502] · en los polos, veces lo que les toca 0.986 [0.98; 0.992]
+selección por año, dentro de la zona / entre zonas: captura 0.103 [-0.0878; 0.294] / -0.0476 [-0.255; 0.159] (testigo -0.0876 [-0.466; 0.291] / 0.193 [0.0224; 0.364]) · altura -2.34 [-2.72; -1.96] / -1.73 [-1.86; -1.6] (testigo -1.7 [-2.27; -1.13] / -0.15 [-0.518; 0.217])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1150 [1150; 1160] · 1150 [1150; 1160] · 0 [0; 0]; muertes 25.5 [24.8; 26.2] · 25.9 [25.2; 26.7] · 927 [921; 932]; luz 4 [4; 4] · 4 [4; 4] · 0.107 [0.105; 0.109]
+### fija0.5: 6 semillas de 6, 6 valen para los genes
+captura 0.481 [0.419; 0.544] (testigo 0.54 [0.48; 0.599]; una ventana antes 0.474 [0.436; 0.512]) · desviación en la población 0.276 [0.259; 0.292]
+altura 0.299 [0.275; 0.323] (testigo 0.588 [0.512; 0.665]) · gasto en altura 0.0499 [0.046; 0.0539] (una ventana antes 0.047 [0.0442; 0.0497])
+población 1280 [1270; 1290] · energía 55100 [54700; 55600] · luz aprovechada 0.498 [0.498; 0.498] · capturada de más 0.5 [0.5; 0.5] (de lo capturado, 0.501 [0.501; 0.501])
+nacimientos por organismo y año 439 [438; 441] · muertes al azar 18.4 [18.2; 18.6] · organismos por zona ocupada 9.97 [9.88; 10] · parentesco en la zona 0.577 [0.553; 0.6] · en los polos, veces lo que les toca 0.99 [0.978; 1]
+selección por año, dentro de la zona / entre zonas: captura -0.206 [-0.834; 0.423] / 0.0685 [-0.491; 0.628] (testigo 0.209 [-0.241; 0.66] / -0.0516 [-0.333; 0.23]) · altura -3.08 [-3.9; -2.26] / -1.76 [-2.28; -1.23] (testigo -2.35 [-3.59; -1.1] / 0.0598 [-1.04; 1.16])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1340 [1330; 1350] · 1340 [1330; 1340] · 0.00572 [-0.00163; 0.0131]; muertes 19.7 [19.3; 20.2] · 20.1 [19.9; 20.4] · 947 [940; 953]; luz 4 [4; 4] · 4 [4; 4] · 0.0559 [0.0528; 0.0589]
+### fija0.7: 6 semillas de 6, 6 valen para los genes
+captura 0.495 [0.429; 0.561] (testigo 0.472 [0.418; 0.526]; una ventana antes 0.503 [0.444; 0.561]) · desviación en la población 0.262 [0.247; 0.278]
+altura 0.374 [0.328; 0.42] (testigo 0.576 [0.5; 0.652]) · gasto en altura 0.0624 [0.0548; 0.07] (una ventana antes 0.056 [0.0498; 0.0622])
+población 847 [835; 859] · energía 35300 [34900; 35800] · luz aprovechada 0.339 [0.339; 0.339] · capturada de más 0.66 [0.66; 0.66] (de lo capturado, 0.661 [0.661; 0.661])
+nacimientos por organismo y año 458 [456; 459] · muertes al azar 13.6 [13.3; 13.8] · organismos por zona ocupada 6.62 [6.52; 6.72] · parentesco en la zona 0.645 [0.626; 0.664] · en los polos, veces lo que les toca 1 [0.981; 1.02]
+selección por año, dentro de la zona / entre zonas: captura -0.438 [-1.12; 0.245] / 0.376 [-0.118; 0.87] (testigo -0.341 [-0.847; 0.165] / 0.082 [-0.483; 0.647]) · altura -2.23 [-3.37; -1.09] / -1.79 [-2.55; -1.03] (testigo -1.67 [-2.68; -0.65] / -0.58 [-1.22; 0.0621])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1340 [1330; 1350] · 1340 [1320; 1350] · 1.5 [1.18; 1.82]; muertes 14.9 [14.3; 15.6] · 15.3 [14.8; 15.8] · 929 [918; 940]; luz 4 [4; 4] · 4 [4; 4] · 0.0844 [0.0754; 0.0933]
+### fija0.9: 6 semillas de 6, 6 valen para los genes
+captura 0.508 [0.459; 0.557] (testigo 0.532 [0.481; 0.582]; una ventana antes 0.523 [0.471; 0.575]) · desviación en la población 0.285 [0.27; 0.3]
+altura 0.414 [0.388; 0.439] (testigo 0.541 [0.471; 0.611]) · gasto en altura 0.069 [0.0648; 0.0732] (una ventana antes 0.0551 [0.052; 0.0582])
+población 545 [542; 549] · energía 22600 [22500; 22600] · luz aprovechada 0.224 [0.224; 0.224] · capturada de más 0.775 [0.775; 0.775] (de lo capturado, 0.776 [0.775; 0.776])
+nacimientos por organismo y año 495 [492; 497] · muertes al azar 9.85 [9.58; 10.1] · organismos por zona ocupada 4.26 [4.23; 4.29] · parentesco en la zona 0.705 [0.677; 0.732] · en los polos, veces lo que les toca 0.997 [0.983; 1.01]
+selección por año, dentro de la zona / entre zonas: captura 0.231 [-0.242; 0.705] / -0.161 [-0.517; 0.194] (testigo 0.109 [-0.702; 0.92] / 0.185 [-0.689; 1.06]) · altura -0.754 [-1.76; 0.249] / -2.64 [-3.25; -2.02] (testigo -2.13 [-3.02; -1.25] / -0.834 [-1.67; 0.00643])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1300 [1300; 1310] · 749 [742; 757] · 0.0238 [0.00966; 0.0379]; muertes 11.3 [10.8; 11.9] · 9.98 [9.57; 10.4] · 926 [920; 931]; luz 4 [4; 4] · 2.88 [2.88; 2.88] · 0.0758 [0.0735; 0.0781]
+### altura-gratis: 12 semillas de 12, 12 valen para los genes
+captura 0.54 [0.533; 0.547] (testigo 0.506 [0.484; 0.527]; una ventana antes 0.536 [0.526; 0.545]) · desviación en la población 0.204 [0.201; 0.206]
+altura 415 [414; 416] (testigo 4.22 [2.92; 5.51]) · gasto en altura 0 [0; 0] (una ventana antes 0 [0; 0])
+población 1260 [1250; 1280] · energía 67500 [65900; 69100] · luz aprovechada 0.429 [0.424; 0.433] · capturada de más 0.57 [0.566; 0.574] (de lo capturado, 0.571 [0.567; 0.575])
+nacimientos por organismo y año 340 [337; 343] · muertes al azar 20 [19.9; 20.2] · organismos por zona ocupada 9.89 [9.8; 9.98] · parentesco en la zona 0.704 [0.694; 0.713] · en los polos, veces lo que les toca 1 [0.991; 1.02]
+selección por año, dentro de la zona / entre zonas: captura 8.35 [8.19; 8.51] / -8.11 [-8.27; -7.95] (testigo 0.076 [-0.112; 0.264] / -0.0416 [-0.145; 0.0619]) · altura 116 [115; 117] / -13.3 [-14; -12.6] (testigo 0.496 [-1.28; 2.27] / 0.296 [-0.3; 0.892])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1110 [1110; 1120] · 931 [928; 934] · 2.49 [2.37; 2.61]; muertes 19.3 [19.1; 19.5] · 23.7 [23.5; 23.9] · 1220 [1220; 1230]; luz 3.99 [3.98; 3.99] · 3.68 [3.67; 3.69] · 0.041 [0.0399; 0.0422]
+### neutro: 18 semillas de 18, 18 valen para los genes
+captura 0.497 [0.474; 0.52] (testigo 0.505 [0.481; 0.53]; una ventana antes 0.496 [0.482; 0.51]) · desviación en la población 0.284 [0.279; 0.289]
+altura 0.76 [0.729; 0.792] (testigo 0.729 [0.705; 0.753]) · gasto en altura 0 [0; 0] (una ventana antes 0 [0; 0])
+población 2040 [2040; 2040] · energía 232000 [232000; 233000] · luz aprovechada 0.88 [0.88; 0.88] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 96.2 [96.1; 96.2] · muertes al azar 27.6 [27.6; 27.7] · organismos por zona ocupada 15.9 [15.9; 15.9] · parentesco en la zona 0.376 [0.366; 0.387] · en los polos, veces lo que les toca 0.999 [0.999; 1]
+selección por año, dentro de la zona / entre zonas: captura -0.00472 [-0.037; 0.0276] / -0.00294 [-0.0185; 0.0126] (testigo 0.024 [-0.0132; 0.0612] / -0.0129 [-0.0265; 0.000651]) · altura -0.273 [-0.315; -0.231] / 0.00871 [-0.0146; 0.032] (testigo -0.337 [-0.39; -0.283] / 0.0277 [-0.00461; 0.0601])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 180 [180; 181] · 179 [178; 179] · 0.0206 [0.0154; 0.0257]; muertes 27.7 [27.5; 27.8] · 27.7 [27.6; 27.9] · 438 [438; 439]; luz 4 [4; 4] · 3.5 [3.5; 3.5] · 0.547 [0.547; 0.547]
+### lado1: 12 semillas de 12, 12 valen para los genes
+captura 0.874 [0.873; 0.876] (testigo 0.505 [0.481; 0.529]; una ventana antes 0.869 [0.868; 0.871]) · desviación en la población 0.0912 [0.0905; 0.092]
+altura 0.356 [0.351; 0.362] (testigo 0.699 [0.658; 0.74]) · gasto en altura 0.179 [0.176; 0.182] (una ventana antes 0.151 [0.148; 0.153])
+población 2050 [2050; 2050] · energía 354000 [353000; 354000] · luz aprovechada 0.874 [0.872; 0.875] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 27.8 [27.8; 27.9] · muertes al azar 27.8 [27.7; 27.9] · organismos por zona ocupada 1 [1; 1] · parentesco en la zona — [—; —] · en los polos, veces lo que les toca 1 [1; 1]
+selección por año, dentro de la zona / entre zonas: captura 0 [0; 0] / 0.178 [0.175; 0.181] (testigo 0 [0; 0] / -0.00227 [-0.0193; 0.0148]) · altura 0 [0; 0] / -0.253 [-0.264; -0.242] (testigo 0 [0; 0] / -0.0144 [-0.0489; 0.0202])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: — [—; —] · — [—; —] · — [—; —]; muertes — [—; —] · — [—; —] · — [—; —]; luz — [—; —] · — [—; —] · — [—; —]
+### suerte64: 12 semillas de 12, 12 valen para los genes
+captura 0.771 [0.762; 0.781] (testigo 0.484 [0.453; 0.514]; una ventana antes 0.76 [0.752; 0.769]) · desviación en la población 0.155 [0.152; 0.159]
+altura 4.37 [4.29; 4.45] (testigo 1.11 [1.01; 1.2]) · gasto en altura 0.729 [0.715; 0.742] (una ventana antes 0.692 [0.679; 0.704])
+población 275 [268; 283] · energía 15000 [14600; 15400] · luz aprovechada 0.232 [0.226; 0.238] · capturada de más 0.725 [0.719; 0.732] (de lo capturado, 0.758 [0.752; 0.764])
+nacimientos por organismo y año 278 [268; 287] · muertes al azar 5.03 [4.85; 5.2] · organismos por zona ocupada 2.17 [2.11; 2.22] · parentesco en la zona 0.773 [0.753; 0.794] · en los polos, veces lo que les toca 0.979 [0.949; 1.01]
+selección por año, dentro de la zona / entre zonas: captura 2.64 [2.47; 2.82] / -1.68 [-1.81; -1.55] (testigo -0.166 [-0.566; 0.233] / 0.155 [-0.242; 0.552]) · altura 5.86 [4.52; 7.21] / -6.02 [-7.36; -4.67] (testigo -0.988 [-1.85; -0.125] / 0.189 [-0.739; 1.12])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 330 [311; 349] · 319 [300; 338] · 45.8 [41.7; 50]; muertes 6.45 [6.25; 6.66] · 32.5 [29.7; 35.3] · 1260 [1220; 1300]; luz 4 [4; 4] · 3.9 [3.88; 3.91] · 1.73 [1.65; 1.82]
+### suerte256: 12 semillas de 12, 12 valen para los genes
+captura 0.703 [0.688; 0.718] (testigo 0.504 [0.477; 0.532]; una ventana antes 0.71 [0.698; 0.723]) · desviación en la población 0.174 [0.169; 0.178]
+altura 0.737 [0.654; 0.82] (testigo 1.84 [1.5; 2.19]) · gasto en altura 0.123 [0.109; 0.137] (una ventana antes 0.123 [0.115; 0.132])
+población 694 [663; 724] · energía 29600 [28300; 30900] · luz aprovechada 0.309 [0.299; 0.319] · capturada de más 0.688 [0.679; 0.697] (de lo capturado, 0.69 [0.68; 0.7])
+nacimientos por organismo y año 471 [468; 474] · muertes al azar 12.3 [11.9; 12.6] · organismos por zona ocupada 5.41 [5.18; 5.65] · parentesco en la zona 0.714 [0.692; 0.736] · en los polos, veces lo que les toca 0.958 [0.927; 0.988]
+selección por año, dentro de la zona / entre zonas: captura 6.58 [6.16; 7.01] / -5.61 [-6.05; -5.17] (testigo -0.337 [-0.791; 0.116] / 0.377 [-0.166; 0.92]) · altura 7.25 [5.6; 8.9] / -9.41 [-11; -7.76] (testigo -1.66 [-4.83; 1.5] / 0.93 [-2.25; 4.11])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1180 [1160; 1210] · 988 [959; 1020] · 3.07 [2.27; 3.88]; muertes 12.8 [12.5; 13.2] · 55.9 [51.4; 60.3] · 1040 [1020; 1060]; luz 4 [4; 4] · 3.45 [3.41; 3.5] · 0.152 [0.131; 0.173]
+### suerte128: 12 semillas de 12, 12 valen para los genes
+captura 0.733 [0.721; 0.745] (testigo 0.54 [0.511; 0.569]; una ventana antes 0.739 [0.73; 0.748]) · desviación en la población 0.167 [0.163; 0.171]
+altura 2.25 [2.06; 2.44] (testigo 1.2 [1.08; 1.32]) · gasto en altura 0.376 [0.344; 0.407] (una ventana antes 0.379 [0.343; 0.415])
+población 451 [426; 475] · energía 21400 [20400; 22300] · luz aprovechada 0.279 [0.271; 0.287] · capturada de más 0.706 [0.699; 0.713] (de lo capturado, 0.717 [0.709; 0.724])
+nacimientos por organismo y año 437 [430; 445] · muertes al azar 8.74 [8.29; 9.19] · organismos por zona ocupada 3.53 [3.34; 3.73] · parentesco en la zona 0.731 [0.7; 0.762] · en los polos, veces lo que les toca 0.994 [0.963; 1.03]
+selección por año, dentro de la zona / entre zonas: captura 4.94 [4.59; 5.29] / -3.85 [-4.27; -3.42] (testigo 0.0526 [-0.548; 0.653] / 0.191 [-0.38; 0.763]) · altura 21.3 [18.3; 24.3] / -21.8 [-25; -18.6] (testigo -2.1 [-5.78; 1.57] / 0.945 [-2.85; 4.74])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 755 [713; 798] · 701 [667; 736] · 23.3 [19.9; 26.6]; muertes 9.19 [8.88; 9.51] · 50.9 [48.2; 53.6] · 1270 [1240; 1300]; luz 4 [4; 4] · 3.67 [3.64; 3.71] · 0.65 [0.58; 0.72]
+### suerte16: 12 semillas de 12, 12 valen para los genes
+captura 0.786 [0.775; 0.798] (testigo 0.496 [0.46; 0.531]; una ventana antes 0.765 [0.753; 0.778]) · desviación en la población 0.16 [0.154; 0.166]
+altura 5.34 [5.32; 5.37] (testigo 0.911 [0.835; 0.987]) · gasto en altura 0.892 [0.887; 0.896] (una ventana antes 0.874 [0.87; 0.879])
+población 215 [208; 221] · energía 12600 [12300; 13000] · luz aprovechada 0.2 [0.194; 0.205] · capturada de más 0.727 [0.722; 0.732] (de lo capturado, 0.785 [0.779; 0.791])
+nacimientos por organismo y año 130 [126; 135] · muertes al azar 3.48 [3.33; 3.64] · organismos por zona ocupada 1.71 [1.67; 1.76] · parentesco en la zona 0.785 [0.747; 0.823] · en los polos, veces lo que les toca 0.987 [0.94; 1.03]
+selección por año, dentro de la zona / entre zonas: captura 1.47 [1.35; 1.6] / -0.954 [-1.1; -0.806] (testigo 0.0677 [-0.124; 0.259] / -0.112 [-0.295; 0.0712]) · altura 2 [1.51; 2.49] / -2.08 [-2.59; -1.58] (testigo -0.493 [-0.874; -0.112] / 0.0844 [-0.274; 0.443])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 141 [133; 148] · 144 [138; 151] · 52.3 [47.3; 57.3]; muertes 5.72 [5.47; 5.97] · 16.7 [15.2; 18.1] · 944 [890; 998]; luz 4 [4; 4] · 3.97 [3.96; 3.97] · 2.59 [2.51; 2.67]
+### suerte1024: 12 semillas de 12, 12 valen para los genes
+captura 0.69 [0.675; 0.704] (testigo 0.509 [0.483; 0.536]; una ventana antes 0.693 [0.685; 0.701]) · desviación en la población 0.178 [0.173; 0.182]
+altura 0.412 [0.387; 0.437] (testigo 1.27 [1.11; 1.43]) · gasto en altura 0.0688 [0.0646; 0.0729] (una ventana antes 0.0677 [0.0646; 0.0708])
+población 787 [762; 812] · energía 33000 [31800; 34100] · luz aprovechada 0.319 [0.31; 0.328] · capturada de más 0.679 [0.67; 0.688] (de lo capturado, 0.68 [0.671; 0.689])
+nacimientos por organismo y año 463 [460; 465] · muertes al azar 13.5 [13.2; 13.8] · organismos por zona ocupada 6.14 [5.94; 6.33] · parentesco en la zona 0.719 [0.701; 0.738] · en los polos, veces lo que les toca 1 [0.981; 1.03]
+selección por año, dentro de la zona / entre zonas: captura 6.61 [6.29; 6.92] / -5.78 [-6.13; -5.43] (testigo 0.091 [-0.415; 0.597] / -0.0229 [-0.494; 0.448]) · altura -0.317 [-0.859; 0.224] / -3.42 [-3.83; -3.01] (testigo -0.926 [-2.31; 0.455] / -0.214 [-1.69; 1.27])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1300 [1290; 1310] · 1070 [1050; 1090] · 1.08 [0.967; 1.2]; muertes 14.3 [14; 14.6] · 50 [46.1; 53.9] · 947 [940; 954]; luz 4 [4; 4] · 3.44 [3.4; 3.49] · 0.0801 [0.0757; 0.0845]
+### edad: 12 semillas de 12, 12 valen para los genes
+captura 0.907 [0.904; 0.909] (testigo 0.507 [0.478; 0.536]; una ventana antes 0.908 [0.905; 0.911]) · desviación en la población 0.0754 [0.073; 0.0778]
+altura 0.174 [0.17; 0.179] (testigo 0.621 [0.563; 0.678]) · gasto en altura 0.0291 [0.0284; 0.0299] (una ventana antes 0.0304 [0.0293; 0.0314])
+población 514 [509; 519] · energía 19700 [19500; 19900] · luz aprovechada 0.195 [0.193; 0.197] · capturada de más 0.8 [0.798; 0.803] (de lo capturado, 0.804 [0.802; 0.806])
+nacimientos por organismo y año 478 [476; 480] · muertes al azar 9.26 [9.17; 9.35] · organismos por zona ocupada 4.04 [4; 4.08] · parentesco en la zona 0.722 [0.712; 0.732] · en los polos, veces lo que les toca 0.995 [0.986; 1]
+selección por año, dentro de la zona / entre zonas: captura 5.65 [5.54; 5.77] / -1.1 [-1.27; -0.941] (testigo -0.0854 [-0.544; 0.374] / 0.202 [-0.271; 0.675]) · altura -8.74 [-9.07; -8.41] / -0.967 [-1.14; -0.794] (testigo -2.19 [-2.58; -1.8] / -0.206 [-0.673; 0.262])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1280 [1280; 1290] · 573 [554; 592] · 0.1 [0.0699; 0.131]; muertes 10.4 [10.3; 10.5] · 358 [341; 374] · 124 [122; 126]; luz 4 [4; 4] · 2.17 [2.12; 2.21] · 0.0384 [0.0375; 0.0392]
+### altura-r16: 12 semillas de 12, 12 valen para los genes
+captura 0.904 [0.898; 0.91] (testigo 0.42 [0.342; 0.498]; una ventana antes 0.902 [0.897; 0.907]) · desviación en la población 0.0769 [0.0725; 0.0812]
+altura 5.91 [5.9; 5.91] (testigo 0.797 [0.625; 0.969]) · gasto en altura 0.986 [0.985; 0.986] (una ventana antes 0.985 [0.984; 0.986])
+población 147 [145; 150] · energía 8280 [8110; 8450] · luz aprovechada 0.143 [0.141; 0.146] · capturada de más 0.734 [0.732; 0.736] (de lo capturado, 0.837 [0.834; 0.84])
+nacimientos por organismo y año 18.7 [17.9; 19.4] · muertes al azar 0.773 [0.731; 0.815] · organismos por zona ocupada 1.24 [1.22; 1.26] · parentesco en la zona 0.0234 [0.0076; 0.0392] · en los polos, veces lo que les toca 0.993 [0.983; 1]
+selección por año, dentro de la zona / entre zonas: captura 0.427 [0.367; 0.488] / -0.274 [-0.338; -0.211] (testigo -0.0431 [-0.218; 0.131] / 0.0249 [-0.164; 0.214]) · altura 1.69 [1.33; 2.05] / -1.7 [-2.06; -1.35] (testigo 0.0976 [-0.204; 0.399] / -0.181 [-0.526; 0.164])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 12.5 [7.97; 17.1] · 20.8 [14.5; 27.1] · 8.84 [2.9; 14.8]; muertes 4.59 [2.92; 6.25] · 93.7 [83.1; 104] · 1860 [1700; 2030]; luz 4 [4; 4] · 3.68 [3.65; 3.72] · 1.26 [1.02; 1.51]
+### altura-fija: 12 semillas de 12, 6 valen para los genes · 6 EXTINGUIDAS
+captura 0.552 [0.291; 0.814] (testigo 0.535 [0.291; 0.778]; una ventana antes 0.544 [0.33; 0.759]) · desviación en la población 0.122 [-0.0752; 0.319]
+altura 5.99 [5.99; 5.99] (testigo 0.482 [0.0846; 0.879]) · gasto en altura 1 [1; 1] (una ventana antes 1 [0.999; 1])
+población 0.934 [0.249; 1.62] · energía 36.8 [5.71; 68] · luz aprovechada 0.000914 [0.000247; 0.00158] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 0.184 [0.000115; 0.369] · muertes al azar 0.0217 [-0.0341; 0.0774] · organismos por zona ocupada 1 [1; 1] · parentesco en la zona — [—; —] · en los polos, veces lo que les toca 0.221 [-0.347; 0.788]
+selección por año, dentro de la zona / entre zonas: captura -0.00161 [-0.00512; 0.0019] / -0.00236 [-0.00749; 0.00277] (testigo 0.000414 [-0.00145; 0.00228] / -0.00523 [-0.0163; 0.00586]) · altura 0.00463 [-0.000713; 0.00998] / -0.00401 [-0.0107; 0.0027] (testigo 0.000635 [-0.00052; 0.00179] / 0.00264 [-0.0467; 0.052])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: — [—; —] · — [—; —] · — [—; —]; muertes — [—; —] · — [—; —] · — [—; —]; luz — [—; —] · — [—; —] · — [—; —]
+### altura-vuelve: 12 semillas de 12, 12 valen para los genes
+captura 0.859 [0.854; 0.864] (testigo 0.509 [0.473; 0.544]; una ventana antes 0.857 [0.851; 0.862]) · desviación en la población 0.12 [0.116; 0.124]
+altura 5.87 [5.87; 5.87] (testigo 1.09 [0.975; 1.2]) · gasto en altura 0.98 [0.98; 0.98] (una ventana antes 0.98 [0.98; 0.98])
+población 851 [849; 853] · energía 49200 [49100; 49300] · luz aprovechada 0.826 [0.825; 0.828] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 21.9 [21.8; 22] · muertes al azar 11.6 [11.5; 11.6] · organismos por zona ocupada 6.64 [6.63; 6.66] · parentesco en la zona 0.529 [0.511; 0.547] · en los polos, veces lo que les toca 0.995 [0.992; 0.998]
+selección por año, dentro de la zona / entre zonas: captura 0.111 [0.106; 0.115] / 0.0383 [0.0339; 0.0427] (testigo 0.00428 [-0.00547; 0.014] / 0.000822 [-0.00725; 0.00889]) · altura 0.247 [0.24; 0.253] / -0.245 [-0.252; -0.239] (testigo -0.0309 [-0.0608; -0.000965] / 0.0209 [-0.00114; 0.0429])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 4.02 [3.93; 4.11] · 11 [10.9; 11.1] · 34 [33.7; 34.3]; muertes 15.7 [15.6; 15.9] · 11 [10.9; 11.1] · 73.9 [73.2; 74.5]; luz 4 [4; 4] · 4 [4; 4] · 3.87 [3.87; 3.88]
+### sorteo-r2: 6 semillas de 6, 6 valen para los genes
+captura 0.768 [0.732; 0.804] (testigo 0.55 [0.515; 0.585]; una ventana antes 0.766 [0.752; 0.78]) · desviación en la población 0.154 [0.137; 0.171]
+altura 0.317 [0.294; 0.339] (testigo 0.885 [0.736; 1.03]) · gasto en altura 0.0528 [0.0491; 0.0566] (una ventana antes 0.0524 [0.0494; 0.0554])
+población 693 [639; 747] · energía 27800 [25600; 30000] · luz aprovechada 0.274 [0.253; 0.294] · capturada de más 0.725 [0.705; 0.746] (de lo capturado, 0.726 [0.706; 0.746])
+nacimientos por organismo y año 472 [468; 477] · muertes al azar 9.81 [8.89; 10.7] · organismos por zona ocupada 5.42 [4.99; 5.85] · parentesco en la zona 0.599 [0.562; 0.637] · en los polos, veces lo que les toca 0.994 [0.952; 1.04]
+selección por año, dentro de la zona / entre zonas: captura 7.12 [6.23; 8] / -5.55 [-6.74; -4.37] (testigo -0.233 [-0.942; 0.475] / 0.622 [0.0773; 1.17]) · altura -1.97 [-3.07; -0.866] / -2.85 [-3.52; -2.18] (testigo -1.29 [-3.83; 1.25] / -0.225 [-2.46; 2.01])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1330 [1320; 1350] · 972 [909; 1030] · 1.63 [1.49; 1.76]; muertes 9.24 [8.41; 10.1] · 63.8 [51.5; 76.2] · 933 [927; 939]; luz 4 [4; 4] · 3.15 [3.01; 3.29] · 0.0721 [0.0691; 0.0751]
+### sorteo-r4: 6 semillas de 6, 6 valen para los genes
+captura 0.842 [0.826; 0.858] (testigo 0.507 [0.401; 0.613]; una ventana antes 0.845 [0.826; 0.865]) · desviación en la población 0.125 [0.111; 0.139]
+altura 0.283 [0.255; 0.312] (testigo 0.711 [0.505; 0.917]) · gasto en altura 0.0473 [0.0425; 0.052] (una ventana antes 0.0459 [0.0428; 0.049])
+población 597 [574; 620] · energía 23700 [22800; 24700] · luz aprovechada 0.234 [0.226; 0.242] · capturada de más 0.765 [0.757; 0.773] (de lo capturado, 0.766 [0.757; 0.774])
+nacimientos por organismo y año 482 [480; 484] · muertes al azar 7.81 [7.43; 8.19] · organismos por zona ocupada 4.66 [4.48; 4.85] · parentesco en la zona 0.372 [0.329; 0.415] · en los polos, veces lo que les toca 0.969 [0.95; 0.987]
+selección por año, dentro de la zona / entre zonas: captura 6.31 [5.58; 7.04] / -3.56 [-4.33; -2.8] (testigo 0.21 [-0.962; 1.38] / -0.166 [-0.932; 0.6]) · altura -2.76 [-3.82; -1.7] / -2.77 [-3.44; -2.1] (testigo -2.07 [-4.23; 0.096] / 0.226 [-1.86; 2.31])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1350 [1340; 1360] · 821 [773; 870] · 2.4 [2.01; 2.8]; muertes 7.22 [6.94; 7.5] · 83.4 [75.8; 90.9] · 943 [934; 952]; luz 4 [4; 4] · 2.79 [2.69; 2.9] · 0.074 [0.0705; 0.0775]
+### sorteo-desde0: 6 semillas de 6, 6 valen para los genes
+captura 0.699 [0.667; 0.731] (testigo 0.398 [0.366; 0.43]; una ventana antes 0.687 [0.67; 0.704]) · desviación en la población 0.17 [0.161; 0.178]
+altura 0.369 [0.331; 0.407] (testigo 1.04 [0.935; 1.14]) · gasto en altura 0.0616 [0.0552; 0.068] (una ventana antes 0.0589 [0.0572; 0.0607])
+población 786 [728; 844] · energía 32800 [30100; 35400] · luz aprovechada 0.315 [0.295; 0.334] · capturada de más 0.684 [0.664; 0.703] (de lo capturado, 0.685 [0.665; 0.704])
+nacimientos por organismo y año 463 [458; 468] · muertes al azar 13.4 [12.7; 14.2] · organismos por zona ocupada 6.14 [5.69; 6.59] · parentesco en la zona 0.681 [0.636; 0.726] · en los polos, veces lo que les toca 0.983 [0.948; 1.02]
+selección por año, dentro de la zona / entre zonas: captura 6.03 [5.69; 6.37] / -5.19 [-5.61; -4.76] (testigo -0.355 [-1.16; 0.45] / -0.194 [-0.979; 0.59]) · altura -1.65 [-2.49; -0.807] / -2.55 [-3.02; -2.07] (testigo -1.81 [-5.46; 1.84] / 0.473 [-3.16; 4.11])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1310 [1300; 1330] · 1070 [1020; 1130] · 0.918 [0.748; 1.09]; muertes 14.5 [13.9; 15] · 49.9 [42.7; 57.2] · 933 [926; 940]; luz 4 [4; 4] · 3.43 [3.33; 3.54] · 0.0733 [0.0664; 0.0803]
+### sorteo-desde1: 6 semillas de 6, 6 valen para los genes
+captura 0.706 [0.697; 0.716] (testigo 0.537 [0.472; 0.602]; una ventana antes 0.711 [0.695; 0.726]) · desviación en la población 0.174 [0.171; 0.177]
+altura 0.37 [0.339; 0.402] (testigo 0.996 [0.877; 1.12]) · gasto en altura 0.0618 [0.0566; 0.067] (una ventana antes 0.0618 [0.059; 0.0646])
+población 770 [751; 789] · energía 32000 [31200; 32800] · luz aprovechada 0.309 [0.303; 0.315] · capturada de más 0.69 [0.684; 0.696] (de lo capturado, 0.691 [0.685; 0.697])
+nacimientos por organismo y año 464 [461; 467] · muertes al azar 13.3 [13.1; 13.5] · organismos por zona ocupada 6.01 [5.88; 6.15] · parentesco en la zona 0.692 [0.675; 0.709] · en los polos, veces lo que les toca 0.991 [0.954; 1.03]
+selección por año, dentro de la zona / entre zonas: captura 6.55 [6.26; 6.84] / -5.63 [-5.88; -5.37] (testigo 0.265 [-0.154; 0.684] / -0.0269 [-0.784; 0.73]) · altura -1.45 [-2.04; -0.853] / -2.71 [-3.34; -2.08] (testigo -1.5 [-3.09; 0.0884] / 0.165 [-1.53; 1.86])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1310 [1300; 1320] · 1060 [1040; 1080] · 0.975 [0.87; 1.08]; muertes 14.1 [13.8; 14.3] · 52.4 [48.3; 56.5] · 933 [925; 940]; luz 4 [4; 4] · 3.4 [3.35; 3.46] · 0.0738 [0.0695; 0.0782]
+### lado2: 6 semillas de 6, 6 valen para los genes
+captura 0.799 [0.782; 0.816] (testigo 0.531 [0.439; 0.624]; una ventana antes 0.795 [0.781; 0.809]) · desviación en la población 0.129 [0.121; 0.138]
+altura 5.92 [5.92; 5.93] (testigo 0.982 [0.707; 1.26]) · gasto en altura 0.989 [0.987; 0.99] (una ventana antes 0.989 [0.988; 0.989])
+población 171 [140; 203] · energía 9710 [7870; 11500] · luz aprovechada 0.167 [0.137; 0.197] · capturada de más 0.101 [0.078; 0.123] (de lo capturado, 0.373 [0.359; 0.387])
+nacimientos por organismo y año 16.4 [14.7; 18.1] · muertes al azar 2.61 [2.43; 2.79] · organismos por zona ocupada 1.01 [1.01; 1.01] · parentesco en la zona 0.778 [0.585; 0.972] · en los polos, veces lo que les toca 0.667 [0.599; 0.736]
+selección por año, dentro de la zona / entre zonas: captura 0.0157 [0.0092; 0.0223] / 0.038 [0.0164; 0.0597] (testigo -0.00793 [-0.0307; 0.0149] / 0.0102 [-0.043; 0.0633]) · altura 0.698 [0.603; 0.793] / -0.7 [-0.787; -0.614] (testigo -0.00504 [-0.0444; 0.0343] / -0.0215 [-0.122; 0.0786])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 0 [0; 0] · 0 [0; 0] · 0 [0; 0]; muertes 0 [0; 0] · 1370 [1020; 1720] · 3640 [3360; 3920]; luz 3.99 [3.97; 4.01] · 1.42 [1.19; 1.66] · 0.402 [0.35; 0.454]
+### lado8: 6 semillas de 6, 6 valen para los genes
+captura 0.587 [0.552; 0.622] (testigo 0.528 [0.434; 0.622]; una ventana antes 0.585 [0.509; 0.661]) · desviación en la población 0.162 [0.143; 0.181]
+altura 5.95 [5.94; 5.96] (testigo 0.855 [0.496; 1.21]) · gasto en altura 0.993 [0.992; 0.995] (una ventana antes 0.993 [0.991; 0.994])
+población 42.9 [23.6; 62.1] · energía 2410 [1330; 3490] · luz aprovechada 0.0419 [0.023; 0.0608] · capturada de más 0.417 [0.249; 0.585] (de lo capturado, 0.911 [0.897; 0.925])
+nacimientos por organismo y año 9.1 [7.04; 11.2] · muertes al azar 2.82 [2.15; 3.5] · organismos por zona ocupada 2.43 [2; 2.85] · parentesco en la zona 0.575 [0.382; 0.769] · en los polos, veces lo que les toca 0.833 [0.618; 1.05]
+selección por año, dentro de la zona / entre zonas: captura 0.122 [0.0677; 0.176] / -0.106 [-0.154; -0.0582] (testigo -0.019 [-0.0541; 0.0161] / 0.0277 [-0.0387; 0.0941]) · altura 0.13 [0.103; 0.157] / -0.138 [-0.161; -0.114] (testigo 0.0392 [-0.0691; 0.147] / 0.0116 [-0.206; 0.23])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 2.74 [2.37; 3.11] · 8.1 [7.26; 8.93] · 22.3 [19.9; 24.7]; muertes 8.42 [7.52; 9.32] · 3.91 [3.35; 4.47] · 35.8 [31.4; 40.2]; luz 4 [4; 4] · 4 [4; 4] · 3.95 [3.94; 3.96]
+### sorteo-lado2: 6 semillas de 6, 6 valen para los genes
+captura 0.661 [0.658; 0.663] (testigo 0.452 [0.403; 0.502]; una ventana antes 0.661 [0.659; 0.664]) · desviación en la población 0.15 [0.148; 0.152]
+altura 0.247 [0.243; 0.251] (testigo 1.35 [1.08; 1.61]) · gasto en altura 0.0412 [0.0405; 0.0419] (una ventana antes 0.0419 [0.0409; 0.0428])
+población 1960 [1960; 1970] · energía 144000 [142000; 145000] · luz aprovechada 0.816 [0.814; 0.819] · capturada de más 0.162 [0.159; 0.165] (de lo capturado, 0.166 [0.163; 0.168])
+nacimientos por organismo y año 302 [299; 304] · muertes al azar 26.5 [26.4; 26.6] · organismos por zona ocupada 3.84 [3.83; 3.84] · parentesco en la zona 0.637 [0.618; 0.655] · en los polos, veces lo que les toca 0.993 [0.986; 0.999]
+selección por año, dentro de la zona / entre zonas: captura 7.42 [7.19; 7.65] / -7.13 [-7.35; -6.92] (testigo 0.0657 [-0.447; 0.578] / -0.242 [-0.62; 0.135]) · altura -0.643 [-0.821; -0.465] / -3.23 [-3.37; -3.08] (testigo -1.32 [-3.78; 1.13] / 0.698 [-1.95; 3.35])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 844 [834; 854] · 250 [248; 251] · 9.92 [9.62; 10.2]; muertes 26.6 [26.5; 26.8] · 73.8 [71.3; 76.2] · 743 [739; 747]; luz 3.9 [3.89; 3.9] · 1.75 [1.74; 1.76] · 0.298 [0.294; 0.303]
+### sorteo-lado8: 6 semillas de 6, 6 valen para los genes
+captura 0.745 [0.729; 0.76] (testigo 0.424 [0.351; 0.498]; una ventana antes 0.705 [0.669; 0.74]) · desviación en la población 0.169 [0.155; 0.183]
+altura 0.551 [0.504; 0.598] (testigo 0.864 [0.796; 0.933]) · gasto en altura 0.0919 [0.084; 0.0997] (una ventana antes 0.0782 [0.0696; 0.0868])
+población 225 [219; 232] · energía 9320 [9020; 9620] · luz aprovechada 0.0973 [0.0948; 0.0998] · capturada de más 0.902 [0.9; 0.905] (de lo capturado, 0.903 [0.9; 0.905])
+nacimientos por organismo y año 508 [505; 510] · muertes al azar 9.88 [9.65; 10.1] · organismos por zona ocupada 7.06 [6.84; 7.27] · parentesco en la zona 0.749 [0.7; 0.799] · en los polos, veces lo que les toca 1.03 [0.969; 1.09]
+selección por año, dentro de la zona / entre zonas: captura 3.6 [3.14; 4.05] / -2.11 [-2.71; -1.52] (testigo 0.205 [-1.06; 1.47] / -0.683 [-1.88; 0.516]) · altura -1.73 [-2.74; -0.71] / -1.3 [-1.99; -0.613] (testigo -1.71 [-4.42; 1] / -0.259 [-3; 2.48])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1270 [1250; 1290] · 1190 [1170; 1210] · 1.54 [0.909; 2.17]; muertes 10.9 [10.8; 11.1] · 29.8 [24.1; 35.5] · 1010 [996; 1030]; luz 4 [4; 4] · 3.78 [3.76; 3.8] · 0.0482 [0.0399; 0.0565]
+### coste-captura: 6 semillas de 6, 6 valen para los genes
+captura 0.642 [0.62; 0.663] (testigo 0.495 [0.45; 0.541]; una ventana antes 0.656 [0.644; 0.667]) · desviación en la población 0.184 [0.178; 0.19]
+altura 0.351 [0.327; 0.376] (testigo 0.932 [0.845; 1.02]) · gasto en altura 0.0586 [0.0545; 0.0627] (una ventana antes 0.0599 [0.0561; 0.0637])
+población 714 [679; 748] · energía 31200 [29500; 32900] · luz aprovechada 0.342 [0.327; 0.357] · capturada de más 0.654 [0.639; 0.669] (de lo capturado, 0.657 [0.642; 0.671])
+nacimientos por organismo y año 477 [475; 479] · muertes al azar 12.5 [12; 13] · organismos por zona ocupada 5.58 [5.3; 5.86] · parentesco en la zona 0.696 [0.662; 0.73] · en los polos, veces lo que les toca 1.01 [0.97; 1.04]
+selección por año, dentro de la zona / entre zonas: captura 7.46 [6.62; 8.3] / -6.86 [-7.7; -6.02] (testigo 0.343 [-0.785; 1.47] / -0.246 [-1.16; 0.666]) · altura -1.72 [-2.36; -1.08] / -2.88 [-3.31; -2.44] (testigo -0.927 [-2.17; 0.312] / -0.369 [-1.43; 0.694])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1130 [1120; 1150] · 1000 [979; 1030] · 2.98 [2.74; 3.22]; muertes 12.7 [12.4; 13.1] · 47.1 [41.8; 52.4] · 1120 [1110; 1130]; luz 4 [4; 4] · 3.62 [3.57; 3.66] · 0.195 [0.184; 0.206]
+### coste-captura-vuelve: 6 semillas de 6, 6 valen para los genes
+captura 0.722 [0.707; 0.738] (testigo 0.467 [0.432; 0.503]; una ventana antes 0.723 [0.716; 0.73]) · desviación en la población 0.185 [0.18; 0.189]
+altura 0.314 [0.306; 0.323] (testigo 1.1 [0.888; 1.32]) · gasto en altura 0.0525 [0.0511; 0.0539] (una ventana antes 0.0522 [0.0513; 0.0532])
+población 1860 [1860; 1870] · energía 128000 [127000; 129000] · luz aprovechada 1 [1; 1] · capturada de más 0 [0; 0] (de lo capturado, 0 [0; 0])
+nacimientos por organismo y año 531 [527; 536] · muertes al azar 25 [25; 25.1] · organismos por zona ocupada 14.5 [14.5; 14.6] · parentesco en la zona 0.473 [0.451; 0.495] · en los polos, veces lo que les toca 0.991 [0.987; 0.995]
+selección por año, dentro de la zona / entre zonas: captura 2.86 [2.7; 3.03] / -1.43 [-1.55; -1.3] (testigo -0.396 [-0.798; 0.00585] / 0.151 [-0.179; 0.48]) · altura -3.68 [-3.9; -3.45] / -1.85 [-1.98; -1.71] (testigo -1.49 [-2.26; -0.729] / 0.0394 [-0.683; 0.762])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 1030 [1030; 1040] · 1030 [1030; 1030] · 0.00488 [0.00213; 0.00763]; muertes 25.4 [25.1; 25.7] · 25.4 [25.1; 25.7] · 1330 [1320; 1330]; luz 4 [4; 4] · 4 [4; 4] · 0.00385 [0.00307; 0.00463]
+### altura-libres: 6 semillas de 6, 6 valen para los genes
+captura 0.631 [0.604; 0.657] (testigo 0.499 [0.433; 0.564]; una ventana antes 0.615 [0.593; 0.638]) · desviación en la población 0.145 [0.139; 0.15]
+altura 5.94 [5.93; 5.95] (testigo 0.927 [0.804; 1.05]) · gasto en altura 0.991 [0.99; 0.993] (una ventana antes 0.991 [0.99; 0.992])
+población 121 [107; 135] · energía 3600 [2720; 4480] · luz aprovechada 0.117 [0.104; 0.131] · capturada de más 0.353 [0.328; 0.378] (de lo capturado, 0.751 [0.736; 0.766])
+nacimientos por organismo y año 16.2 [14.4; 17.9] · muertes al azar 2.59 [2.37; 2.8] · organismos por zona ocupada 1.51 [1.45; 1.58] · parentesco en la zona 0.793 [0.71; 0.877] · en los polos, veces lo que les toca 0.861 [0.738; 0.985]
+selección por año, dentro de la zona / entre zonas: captura 0.187 [0.162; 0.212] / -0.181 [-0.202; -0.159] (testigo -0.00373 [-0.0511; 0.0436] / 0.00478 [-0.045; 0.0546]) · altura 0.344 [0.315; 0.373] / -0.345 [-0.376; -0.314] (testigo -0.0297 [-0.113; 0.0539] / -0.0168 [-0.122; 0.0887])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 10.6 [8.83; 12.3] · 24.2 [21.6; 26.8] · 37.6 [33.6; 41.6]; muertes 13.4 [11; 15.8] · 6.77 [5.95; 7.59] · 221 [177; 265]; luz 4 [4; 4] · 4 [4; 4] · 3.89 [3.87; 3.91]
+### sorteo-libres: 6 semillas de 6, 6 valen para los genes
+captura 0.715 [0.7; 0.729] (testigo 0.489 [0.436; 0.542]; una ventana antes 0.698 [0.676; 0.72]) · desviación en la población 0.17 [0.163; 0.178]
+altura 0.38 [0.356; 0.405] (testigo 1.04 [0.877; 1.19]) · gasto en altura 0.0635 [0.0593; 0.0676] (una ventana antes 0.0617 [0.0596; 0.0638])
+población 478 [462; 494] · energía 22400 [15200; 29500] · luz aprovechada 0.296 [0.288; 0.304] · capturada de más 0.695 [0.687; 0.704] (de lo capturado, 0.701 [0.693; 0.71])
+nacimientos por organismo y año 1560 [1500; 1610] · muertes al azar 8.23 [7.92; 8.55] · organismos por zona ocupada 3.74 [3.61; 3.87] · parentesco en la zona 0.705 [0.655; 0.754] · en los polos, veces lo que les toca 0.999 [0.946; 1.05]
+selección por año, dentro de la zona / entre zonas: captura 17.2 [14.8; 19.6] / -13.6 [-15.8; -11.3] (testigo -0.722 [-4.7; 3.25] / 0.459 [-3.58; 4.5]) · altura -3.54 [-7.11; 0.0384] / -9.96 [-13; -6.87] (testigo -7.42 [-14.3; -0.492] / 3.37 [-3.27; 10])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 2600 [2550; 2660] · 2390 [2320; 2450] · 128 [111; 145]; muertes 8.63 [8.29; 8.97] · 76.3 [67.6; 85] · 5360 [5070; 5650]; luz 4 [4; 4] · 3.67 [3.64; 3.7] · 0.618 [0.571; 0.665]
+### coste5: 12 semillas de 12, 12 valen para los genes
+captura 0.627 [0.621; 0.632] (testigo 0.498 [0.445; 0.551]; una ventana antes 0.628 [0.622; 0.634]) · desviación en la población 0.143 [0.14; 0.146]
+altura 0.552 [0.55; 0.553] (testigo 1.69 [1.19; 2.18]) · gasto en altura 0.92 [0.918; 0.923] (una ventana antes 0.921 [0.918; 0.923])
+población 175 [170; 181] · energía 9400 [9120; 9670] · luz aprovechada 0.164 [0.159; 0.169] · capturada de más 0.429 [0.42; 0.437] (de lo capturado, 0.724 [0.721; 0.728])
+nacimientos por organismo y año 65.9 [65; 66.9] · muertes al azar 4.5 [4.39; 4.61] · organismos por zona ocupada 1.88 [1.86; 1.9] · parentesco en la zona 0.767 [0.735; 0.798] · en los polos, veces lo que les toca 0.874 [0.829; 0.92]
+selección por año, dentro de la zona / entre zonas: captura 0.973 [0.929; 1.02] / -0.956 [-0.999; -0.914] (testigo 0.00962 [-0.0433; 0.0626] / -0.0111 [-0.0873; 0.0652]) · altura 1.89 [1.85; 1.94] / -1.95 [-1.99; -1.91] (testigo 0.00404 [-0.0827; 0.0908] / 0.0434 [-0.141; 0.228])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 40.4 [39.3; 41.5] · 120 [118; 122] · 78.2 [76.6; 79.8]; muertes 36.6 [36; 37.1] · 11.4 [11.1; 11.6] · 372 [362; 382]; luz 4 [4; 4] · 3.98 [3.98; 3.98] · 2.89 [2.87; 2.91]
+### coste0.1: 12 semillas de 12, 12 valen para los genes
+captura 0.614 [0.589; 0.638] (testigo 0.439 [0.385; 0.493]; una ventana antes 0.637 [0.618; 0.657]) · desviación en la población 0.185 [0.173; 0.197]
+altura 29.8 [29.8; 29.8] (testigo 1.42 [1.12; 1.72]) · gasto en altura 0.996 [0.996; 0.996] (una ventana antes 0.996 [0.996; 0.997])
+población 79.7 [68.1; 91.4] · energía 4660 [3960; 5360] · luz aprovechada 0.0779 [0.0664; 0.0894] · capturada de más 0.239 [0.213; 0.266] (de lo capturado, 0.756 [0.745; 0.768])
+nacimientos por organismo y año 5.19 [4.71; 5.66] · muertes al azar 2.3 [2.11; 2.5] · organismos por zona ocupada 1.44 [1.39; 1.48] · parentesco en la zona 0.711 [0.651; 0.771] · en los polos, veces lo que les toca 0.904 [0.793; 1.01]
+selección por año, dentro de la zona / entre zonas: captura 0.0642 [0.0502; 0.0782] / -0.074 [-0.0883; -0.0596] (testigo -0.00385 [-0.0123; 0.00459] / -0.0125 [-0.0287; 0.0037]) · altura 0.148 [0.131; 0.165] / -0.16 [-0.177; -0.142] (testigo -0.0209 [-0.0549; 0.0131] / 0.0171 [-0.0587; 0.0928])
+en zonas de 3 o más, crías por organismo y año del primero, el segundo y el último: 5.97 [5.26; 6.69] · 7.84 [7.13; 8.55] · 10.7 [9.73; 11.6]; muertes 4.84 [4.47; 5.21] · 5.95 [5.29; 6.62] · 55.9 [49.4; 62.3]; luz 4 [4; 4] · 4 [4; 4] · 3.93 [3.92; 3.94]
+
+## Criterios (fijados antes de la tanda)
+0. ¿Se quedan quietos los genes que no hacen nada?
+- en neutro, captura media a menos de 0.1 de 0,5: SÍ · -0.00268 [-0.0257; 0.0203]
+- y la altura a menos de 0,5 de su testigo: SÍ · 0.0318 [-0.00689; 0.0704]
+  => SÍ
+1. ¿Se acaba capturando más de lo que conviene a todos? (sorteo, frente a la mejor captura fija)
+  captura fija 0,05: luz aprovechada 0.504 [0.503; 0.505] · población 1760 [1750; 1770] · energía 93300 [92400; 94200]
+  captura fija 0,1: luz aprovechada 0.812 [0.812; 0.812] · población 2030 [2030; 2030] · energía 213000 [212000; 214000]
+  captura fija 0,15: luz aprovechada 0.895 [0.895; 0.895] · población 2020 [2010; 2020] · energía 188000 [187000; 189000]
+  captura fija 0,2: luz aprovechada 0.854 [0.854; 0.854] · población 1970 [1970; 1980] · energía 155000 [154000; 155000]
+  captura fija 0,3: luz aprovechada 0.71 [0.71; 0.71] · población 1780 [1780; 1790] · energía 102000 [101000; 102000]
+  captura fija 0,5: luz aprovechada 0.498 [0.498; 0.498] · población 1280 [1270; 1290] · energía 55100 [54700; 55600]
+  captura fija 0,7: luz aprovechada 0.339 [0.339; 0.339] · población 847 [835; 859] · energía 35300 [34900; 35800]
+  captura fija 0,9: luz aprovechada 0.224 [0.224; 0.224] · población 545 [542; 549] · energía 22600 [22500; 22600]
+- la captura evolucionada pasa de la mejor fija (0,15): SÍ · 0.539 [0.526; 0.551]
+- y se pierde más de un 10 % de la luz que se podría aprovechar: SÍ · 0.575 [0.567; 0.583]
+- y la captura pasa de la de su testigo, en el mismo mundo: SÍ · 0.178 [0.138; 0.218]
+  => SÍ
+- luz aprovechada con todos en 0,5, donde la dejaría el azar, menos la de sorteo (informativo):  · 0.178 [0.17; 0.186]
+2. ¿Se captura más o menos cuando el exceso se pierde que cuando vuelve a la zona? (sola no dice por qué)
+- crías al lado (radio 1): CAPTURAN MENOS · -0.104 [-0.117; -0.0905]
+- crías lejos (radio 16): CAPTURAN MÁS · 0.0655 [0.0582; 0.0729]
+3. ¿Depende de que los vecinos sean parientes? Solo esta permite hablar de acaparar o de dejar pasar
+- premisa: el parentesco en la zona es 0.2 mayor con las crías al lado: SÍ · 0.689 [0.663; 0.714]
+- el efecto de que el exceso se pierda es 0.05 mayor con las crías lejos que al lado: SÍ · 0.169 [0.155; 0.184]
+- captura con crías lejos menos captura con crías al lado (informativo):  · 0.187 [0.173; 0.2]
+  => SÍ
+  => ¿acaparan o dejan pasar?: DEJAN PASAR LUZ A LOS PARIENTES
+4. ¿Hay carrera por ser el primero aunque cueste? (altura frente a sorteo: mismo coste, y en sorteo la altura no sirve)
+- la altura se lleva más de la mitad de lo que le sobra al primero: HAY CARRERA · 0.991 [0.99; 0.991]
+- y más que en sorteo: SÍ · 0.931 [0.927; 0.934]
+  => SÍ
+  (informativo) mundos de altura extinguidos, que no entran en el gasto: 0 de 12
+- altura menos la de su testigo, en el mismo mundo (informativo):  · 4.99 [4.79; 5.19]
+4b. ¿Depende del tamaño de las mutaciones? Gasto en altura con coste 0,1 y 5 (equivalen a coste 0,5 con mutaciones 5 veces menores y 10 veces mayores), menos el de 0,5
+- coste0.1: EL GASTO NO DEPENDE · 0.0054 [0.00473; 0.00607]
+  una ventana antes: 0.996 [0.996; 0.997]
+- coste5: EL GASTO NO DEPENDE · -0.0701 [-0.0729; -0.0673]
+  una ventana antes: 0.921 [0.918; 0.923]
+4c. ¿Cuánta suerte hace falta para pararla?
+- suerte 16 (una ventana antes, 0.874 [0.87; 0.879]): HAY CARRERA · 0.892 [0.887; 0.896]
+-   suerte efectiva, en unidades de altura (informativo):  · 0.197 [0.186; 0.208]
+-   gasto menos el de sorteo (informativo):  · 0.832 [0.826; 0.837]
+- suerte 64 (una ventana antes, 0.692 [0.679; 0.704]): HAY CARRERA · 0.729 [0.715; 0.742]
+-   suerte efectiva, en unidades de altura (informativo):  · 0.378 [0.363; 0.392]
+-   gasto menos el de sorteo (informativo):  · 0.669 [0.655; 0.682]
+- suerte 128 (una ventana antes, 0.379 [0.343; 0.415]): SE QUEDA A MEDIAS · 0.376 [0.344; 0.407]
+-   suerte efectiva, en unidades de altura (informativo):  · 0.555 [0.537; 0.573]
+-   gasto menos el de sorteo (informativo):  · 0.316 [0.284; 0.348]
+- suerte 256 (una ventana antes, 0.123 [0.115; 0.132]): NO LA HAY · 0.123 [0.109; 0.137]
+-   suerte efectiva, en unidades de altura (informativo):  · 0.935 [0.918; 0.953]
+-   gasto menos el de sorteo (informativo):  · 0.063 [0.049; 0.077]
+- suerte 1024 (una ventana antes, 0.0677 [0.0646; 0.0708]): NO LA HAY · 0.0688 [0.0646; 0.0729]
+-   suerte efectiva, en unidades de altura (informativo):  · 3.63 [3.57; 3.68]
+-   gasto menos el de sorteo (informativo):  · 0.00875 [0.00387; 0.0136]
+  => mayor suerte con carrera: 64 (efectiva, 0.378); menor suerte en la que no llega a la mitad: 128 (efectiva, 0.555)
+5. ¿Sale cara a todos la carrera? (luz aprovechada con altura gratis menos con altura que cuesta; el orden es el mismo)
+- se deja de aprovechar más de un 10 % de la luz que llega: SÍ · 0.322 [0.313; 0.331]
+- población (informativo):  · 1150 [1140; 1170]
+  => SÍ
+6. Sin nadie con quien competir en la zona (una casilla por zona): altura menos la de su testigo, en el mismo mundo
+- ¿pasa de 0.2?: NO HAY CARRERA · -0.343 [-0.383; -0.303]
+- gasto en altura (informativo; aquí llega menos luz y no se puede comparar con las demás):  · 0.179 [0.176; 0.182]
+7. ¿Cría más el primero que el último, a igual número de vecinos, en el mismo mundo, zona y momento?
+- altura: NO · -16.2 [-17.5; -15]
+  (informativo) crías menos muertes, el primero menos el último: 96.4 [82.9; 110]
+  (informativo) en zonas de 2, crías por año del primero 7.04 [6.58; 7.51] y del segundo 20.6 [19.8; 21.4]
+- sorteo: SÍ · 1320 [1310; 1320]
+  (informativo) crías menos muertes, el primero menos el último: 2230 [2230; 2240]
+  (informativo) en zonas de 2, crías por año del primero 1930 [1880; 1970] y del segundo 237 [225; 250]
+- edad: SÍ · 1280 [1280; 1290]
+  (informativo) crías menos muertes, el primero menos el último: 1400 [1390; 1400]
+  (informativo) en zonas de 2, crías por año del primero 2240 [2210; 2270] y del segundo 172 [165; 180]
+8. ¿Acaparar gana dentro de la zona y pierde entre zonas? (selección de la captura, menos la de su testigo)
+- sorteo, dentro de la zona es positiva: SÍ · 6.39 [5.8; 6.98]
+- sorteo, entre zonas es negativa: SÍ · -5.68 [-6.33; -5.03]
+  => sorteo: SÍ
+- sorteo-r16, dentro de la zona es positiva: SÍ · 5.4 [4.45; 6.36]
+- sorteo-r16, entre zonas es negativa: SÍ · -2.17 [-2.79; -1.55]
+  => sorteo-r16: SÍ
+- altura, dentro de la zona es positiva: SÍ · 0.173 [0.134; 0.212]
+- altura, entre zonas es negativa: SÍ · -0.174 [-0.221; -0.126]
+  => altura: SÍ
+9. Exploratorio, sin veredicto
+- edad: captura 0.907 [0.904; 0.909] · gasto en altura 0.0291 [0.0284; 0.0299] · aprovechada 0.195 [0.193; 0.197] · extinguidas 0 de 12
+- altura-r16: captura 0.904 [0.898; 0.91] · gasto en altura 0.986 [0.985; 0.986] · aprovechada 0.143 [0.141; 0.146] · extinguidas 0 de 12
+- altura-vuelve: captura 0.859 [0.854; 0.864] · gasto en altura 0.98 [0.98; 0.98] · aprovechada 0.826 [0.825; 0.828] · extinguidas 0 de 12
+- altura-fija: captura 0.552 [0.291; 0.814] · gasto en altura 1 [1; 1] · aprovechada 0.000914 [0.000247; 0.00158] · extinguidas 6 de 12
+- sorteo-r2: captura 0.768 [0.732; 0.804] · gasto en altura 0.0528 [0.0491; 0.0566] · aprovechada 0.274 [0.253; 0.294] · extinguidas 0 de 6
+- sorteo-r4: captura 0.842 [0.826; 0.858] · gasto en altura 0.0473 [0.0425; 0.052] · aprovechada 0.234 [0.226; 0.242] · extinguidas 0 de 6
+- sorteo-desde0: captura 0.699 [0.667; 0.731] · gasto en altura 0.0616 [0.0552; 0.068] · aprovechada 0.315 [0.295; 0.334] · extinguidas 0 de 6
+- sorteo-desde1: captura 0.706 [0.697; 0.716] · gasto en altura 0.0618 [0.0566; 0.067] · aprovechada 0.309 [0.303; 0.315] · extinguidas 0 de 6
+- lado2: captura 0.799 [0.782; 0.816] · gasto en altura 0.989 [0.987; 0.99] · aprovechada 0.167 [0.137; 0.197] · extinguidas 0 de 6
+- lado8: captura 0.587 [0.552; 0.622] · gasto en altura 0.993 [0.992; 0.995] · aprovechada 0.0419 [0.023; 0.0608] · extinguidas 0 de 6
+- sorteo-lado2: captura 0.661 [0.658; 0.663] · gasto en altura 0.0412 [0.0405; 0.0419] · aprovechada 0.816 [0.814; 0.819] · extinguidas 0 de 6
+- sorteo-lado8: captura 0.745 [0.729; 0.76] · gasto en altura 0.0919 [0.084; 0.0997] · aprovechada 0.0973 [0.0948; 0.0998] · extinguidas 0 de 6
+- coste-captura: captura 0.642 [0.62; 0.663] · gasto en altura 0.0586 [0.0545; 0.0627] · aprovechada 0.342 [0.327; 0.357] · extinguidas 0 de 6
+- coste-captura-vuelve: captura 0.722 [0.707; 0.738] · gasto en altura 0.0525 [0.0511; 0.0539] · aprovechada 1 [1; 1] · extinguidas 0 de 6
+- altura-libres: captura 0.631 [0.604; 0.657] · gasto en altura 0.991 [0.99; 0.993] · aprovechada 0.117 [0.104; 0.131] · extinguidas 0 de 6
+- sorteo-libres: captura 0.715 [0.7; 0.729] · gasto en altura 0.0635 [0.0593; 0.0676] · aprovechada 0.296 [0.288; 0.304] · extinguidas 0 de 6

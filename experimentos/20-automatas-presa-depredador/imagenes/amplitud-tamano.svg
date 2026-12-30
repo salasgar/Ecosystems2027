@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380">
+<style>
+  text { font: 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1f2328; }
+  .suave { fill: #5d646d; } .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; } .fondo { fill: #fbfaf7; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; } .gris { stroke: #b9b7ae; stroke-width: 1.5; }
+  .presa { stroke: #257de0; } .depredador { stroke: #f47230; } .destaca { stroke: #1f2328; } .ref { fill: none; stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .p0 { fill: #ebe8e0; } .p1 { fill: #cde2fb; } .p2 { fill: #86b6ef; } .p3 { fill: #3987e5; } .p4 { fill: #1c5cab; } .p5 { fill: #0d366b; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .fondo { fill: #1d2126; } .gris { stroke: #59606a; }
+    .presa { stroke: #338ced; } .depredador { stroke: #e76624; } .destaca { stroke: #e6e3dc; } .ref { stroke: #a0a6ae; }
+    .p0 { fill: #2a2f36; } .p1 { fill: #104281; } .p2 { fill: #1c5cab; } .p3 { fill: #3987e5; } .p4 { fill: #86b6ef; } .p5 { fill: #cde2fb; }
+  }
+</style>
+<rect class="fondo" width="640" height="380"/>
+<text x="12.0" y="22.0" class="titulo" text-anchor="start">Cuanto mayor es el tablero, menos oscila la población entera</text>
+<text x="12.0" y="40.0" class="suave" text-anchor="start">Amplitud relativa de la oscilación de las presas (desviación / media). Una línea por regla; escalas logarítmicas</text>
+<line class="rejilla" x1="62" x2="470" y1="330" y2="330"/>
+<text x="56.0" y="334.0" class="suave" text-anchor="end">0,1 %</text>
+<line class="rejilla" x1="62" x2="470" y1="239.33333333333331" y2="239.33333333333331"/>
+<text x="56.0" y="243.3" class="suave" text-anchor="end">1 %</text>
+<line class="rejilla" x1="62" x2="470" y1="148.66666666666666" y2="148.66666666666666"/>
+<text x="56.0" y="152.7" class="suave" text-anchor="end">10 %</text>
+<line class="rejilla" x1="62" x2="470" y1="58" y2="58"/>
+<text x="56.0" y="62.0" class="suave" text-anchor="end">100 %</text>
+<text x="62.0" y="348.0" class="suave" text-anchor="middle">32</text>
+<text x="164.0" y="348.0" class="suave" text-anchor="middle">64</text>
+<text x="266.0" y="348.0" class="suave" text-anchor="middle">128</text>
+<text x="368.0" y="348.0" class="suave" text-anchor="middle">256</text>
+<text x="470.0" y="348.0" class="suave" text-anchor="middle">512</text>
+<text x="266.0" y="368.0" class="suave" text-anchor="middle">lado del tablero</text>
+<path class="linea gris" d="M266.0,157.8L368.0,181.0L470.0,219.0"><title>B3/S0123456/a3/b1/h0</title></path>
+<path class="linea gris" d="M266.0,137.2L368.0,168.5L470.0,196.7"><title>B2/S5/a1/b3/h1</title></path>
+<path class="linea gris" d="M62.0,138.0L164.0,166.7L266.0,194.3L368.0,221.9L470.0,245.8"><title>B234/S456/a2/b2/h0</title></path>
+<path class="linea gris" d="M62.0,142.7L164.0,169.7L266.0,197.8L368.0,223.6L470.0,252.5"><title>B12345/S45/a2/b1/h1</title></path>
+<path class="linea gris" d="M62.0,161.6L164.0,189.5L266.0,217.2L368.0,243.4L470.0,270.7"><title>B1/S56/a2/b3/h2</title></path>
+<path class="linea gris" d="M62.0,198.1L164.0,225.3L266.0,252.1L368.0,282.5L470.0,309.8"><title>B123/S456/a3/b3/h1</title></path>
+<path class="linea gris" d="M62.0,151.1L164.0,178.1L266.0,205.0L368.0,232.2L470.0,260.3"><title>B123/S2345/a1/b2/h0</title></path>
+<path class="linea gris" d="M62.0,128.8L164.0,157.7L266.0,184.2L368.0,210.9L470.0,241.8"><title>B1234/S12345/a3/b1/h2</title></path>
+<path class="linea gris" d="M266.0,138.9L368.0,168.1L470.0,191.7"><title>B2/S456/a1/b2/h0</title></path>
+<path class="linea gris" d="M62.0,162.0L164.0,191.3L266.0,214.6L368.0,243.8L470.0,269.0"><title>B1/S12345/a1/b3/h2</title></path>
+<path class="linea gris" d="M62.0,173.9L164.0,201.1L266.0,227.8L368.0,255.4L470.0,282.3"><title>B1234/S23/a3/b3/h1</title></path>
+<path class="linea gris" d="M62.0,147.1L164.0,172.8L266.0,200.5L368.0,228.2L470.0,255.9"><title>B12345/S123456/a3/b2/h1</title></path>
+<path class="linea gris" d="M164.0,216.9L266.0,247.1L368.0,271.8L470.0,295.9"><title>B1234/S01234/a2/b3/h0</title></path>
+<path class="linea gris" d="M164.0,111.0L266.0,141.0L368.0,167.5L470.0,191.1"><title>B3/S234/a2/b2/h2</title></path>
+<path class="linea gris" d="M164.0,109.1L266.0,140.4L368.0,172.6L470.0,201.4"><title>B345/S012/a2/b1/h2</title></path>
+<path class="linea gris" d="M164.0,117.0L266.0,145.3L368.0,172.3L470.0,205.8"><title>B3/S1234/a2/b2/h1</title></path>
+<path class="linea gris" d="M164.0,129.9L266.0,151.5L368.0,177.1L470.0,209.7"><title>B3/S012345/a2/b3/h1</title></path>
+<path class="linea gris" d="M164.0,122.1L266.0,145.8L368.0,177.5L470.0,198.8"><title>B2/S6/a1/b1/h0</title></path>
+<path class="linea gris" d="M164.0,123.7L266.0,151.9L368.0,182.9L470.0,206.1"><title>B3/S1234/a2/b3/h2</title></path>
+<path class="linea gris" d="M164.0,133.0L266.0,155.4L368.0,183.3L470.0,217.1"><title>B34/S1234/a2/b1/h1</title></path>
+<path class="linea gris" d="M266.0,143.0L368.0,165.9L470.0,190.6"><title>B2/S45/a1/b1/h0</title></path>
+<path class="linea gris" d="M164.0,137.2L266.0,162.0L368.0,191.6L470.0,219.4"><title>B2/S0/a1/b1/h0</title></path>
+<path class="linea gris" d="M164.0,129.7L266.0,154.4L368.0,183.4L470.0,206.8"><title>B2/S0/a1/b2/h1</title></path>
+<path class="linea gris" d="M266.0,141.3L368.0,173.1L470.0,197.6"><title>B2/S0/a1/b3/h2</title></path>
+<path class="linea gris" d="M266.0,154.1L368.0,182.6L470.0,213.6"><title>B2/S0123/a1/b3/h0</title></path>
+<path class="linea gris" d="M164.0,143.7L266.0,170.9L368.0,195.0L470.0,224.0"><title>B2/S12/a1/b3/h1</title></path>
+<path class="linea destaca" d="M62.0,169.1L164.0,192.5L266.0,216.3L368.0,240.8L470.0,264.3"><title>B1/S456/a1/b2/h2</title></path>
+<text x="478.0" y="268.3" class="" text-anchor="start">B1/S456/a1/b2/h2</text>
+<path class="linea destaca" d="M164.0,124.5L266.0,153.4L368.0,182.3L470.0,205.2"><title>B3/S234/a2/b1/h0</title></path>
+<text x="478.0" y="209.2" class="" text-anchor="start">B3/S234/a2/b1/h0</text>
+<path class="ref" d="M164,109.12558060933438L470,191.00573942993728"/>
+<text x="478.0" y="185.0" class="suave" text-anchor="start">proporcional a 1/lado</text>
+</svg>

@@ -1,0 +1,43 @@
+# Pilotos de mortalidad en el mundo del experimento 17 (tabla 88, semilla 101), 2026-12-26
+
+## node herramientas/rutas.mjs --parametros experimentos/17-rutas-metabolicas/parametros.json --tablas 88 --semillas 101 --despues 3 --hilos 1 
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+101;0;24;3285;1705;60;1917;1792;1128;fin;2048;M1;100 %;M1;100 %;96,1 %;7,62;1,29;1;159
+Al final llevan de media 7,62 rutas de la tabla (su manera pide 3) y 1,29 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 4,39 %, t1 9,18 %, t2 93,5 %, t3 22 %.
+
+## node herramientas/rutas.mjs --parametros experimentos/17-rutas-metabolicas/parametros.json --tablas 88 --semillas 101 --despues 3 --hilos 1 mortalidad=1e-4
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+101;0;45;3107;1616;82;1682;1557;1150;fin;2047;M1;99,8 %;M1;99,7 %;95,1 %;6,04;1,66;1;334
+Al final llevan de media 6,04 rutas de la tabla (su manera pide 3) y 1,66 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 38,3 %, t1 45,3 %, t2 31,4 %, t3 51,1 %.
+
+## node herramientas/rutas.mjs --parametros experimentos/17-rutas-metabolicas/parametros.json --tablas 88 --semillas 101 --despues 3 --hilos 1 mortalidad=4e-4
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+101;0;23;3115;1620;63;1778;1653;1131;fin;2029;M1;99,4 %;M1;99,6 %;93,6 %;5,66;1,41;1;329
+Al final llevan de media 5,66 rutas de la tabla (su manera pide 3) y 1,41 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 29 %, t1 36,3 %, t2 36,7 %, t3 39,1 %.
+
+## node herramientas/rutas.mjs --parametros experimentos/17-rutas-metabolicas/parametros.json --tablas 88 --semillas 101 --despues 1 --hilos 1 mortalidad=0.002
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+101;0;10;1493;809;64;1249;1124;420;fin;1160;M1;99,4 %;M1;99,4 %;92,2 %;4,33;0,782;1;196
+Al final llevan de media 4,33 rutas de la tabla (su manera pide 3) y 0,782 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 24,2 %, t1 19,2 %, t2 16,3 %, t3 18,4 %.
+
+## node herramientas/rutas.mjs --parametros experimentos/17-rutas-metabolicas/parametros.json --tablas 88 --semillas 101 --despues 1 --hilos 1 mortalidad=0.004
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+101;0;36;4381;2253;147;3060;2935;503;fin;557;M1;98,7 %;M1;98,7 %;88,9 %;4,91;1,07;1;145
+Al final llevan de media 4,91 rutas de la tabla (su manera pide 3) y 1,07 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 23,5 %, t1 24,1 %, t2 33,9 %, t3 25,7 %.
+
+## node herramientas/rutas.mjs --parametros experimentos/17-rutas-metabolicas/parametros.json --tablas 88 --semillas 101 --despues 1 --hilos 1 mortalidad=0.002 costeRuta=0.2
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+101;0;44;4566;3158;158;3757;2007;514;fin;987;M1;99,3 %;M1;99,3 %;90,1 %;3,77;0,246;1;101
+Al final llevan de media 3,77 rutas de la tabla (su manera pide 3) y 0,246 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 3,14 %, t1 4,46 %, t2 6,69 %, t3 10,3 %.

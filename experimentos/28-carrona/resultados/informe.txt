@@ -1,0 +1,344 @@
+# Experimento 28: carroña
+# Medias de los 5 últimos años de cada semilla; entre corchetes, intervalo del 95 % entre semillas.
+# exceso = cifra carroñera media − cifra sin efecto media, en el mismo mundo.
+
+## Series
+### minima: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 3.66 [3.63; 3.7] · sin efecto 2.38 [2.37; 2.39] · exceso 1.28 [1.25; 1.32] (en los años anteriores 1.37 [1.34; 1.41]) · A 3.66 [3.62; 3.69] · F 58.2 [58.1; 58.3] · D 32.1 [32; 32.2]
+población 2040 [2040; 2040] · comidos por organismo y año 101 [99.9; 103] · nacimientos 103 [101; 104]
+energía por organismo y ciclo: luz 1.14 [1.14; 1.14] · caza 0.0687 [0.0672; 0.0703] · carroña 0.073 [0.0722; 0.0738] (0.057 [0.0565; 0.0575] de lo que entra) · carroña que queda 0.0978 [0.0969; 0.0988], y se come la parte 0.746 [0.744; 0.748]
+organismos de un día o más que han vivido sobre todo de la luz 0.997 [0.997; 0.997] · de la caza 0.000748 [0.000644; 0.000851] · de la carroña 0.0000785 [0.0000586; 0.0000985] (de carroña que seguro que no era de presas suyas, 0.0000764 [0.0000562; 0.0000965]) · de ninguna de las tres 0.00217 [0.002; 0.00235]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.565 [0.562; 0.569]; del 5 al 50 %, 0.435 [0.431; 0.438]; del 50 al 90 %, 0.0000785 [0.0000586; 0.0000985]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 0.735 [0.728; 0.741]; con 50, 0.679 [0.672; 0.685] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### nada: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 2.23 [2.22; 2.25] · sin efecto 2.24 [2.23; 2.26] · exceso -0.00673 [-0.0271; 0.0136] (en los años anteriores -0.00927 [-0.02; 0.00145]) · A 3.37 [3.35; 3.4] · F 60.7 [60.6; 60.8] · D 31.4 [31.3; 31.5]
+población 2040 [2040; 2040] · comidos por organismo y año 95.5 [94.4; 96.7] · nacimientos 96.7 [95.5; 97.8]
+energía por organismo y ciclo: luz 1.19 [1.19; 1.19] · caza 0.0616 [0.0603; 0.0628] · carroña 0 [0; 0] (0 [0; 0] de lo que entra) · carroña que queda 0 [0; 0], y se come la parte — [—; —]
+organismos de un día o más que han vivido sobre todo de la luz 0.999 [0.999; 0.999] · de la caza 0.000658 [0.000572; 0.000744] · de la carroña 0 [0; 0] (de carroña que seguro que no era de presas suyas, 0 [0; 0]) · de ninguna de las tres 0 [0; 0]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 1 [1; 1]; del 5 al 50 %, 0 [0; 0]; del 50 al 90 %, 0 [0; 0]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 0 [0; 0]; con 50, 0 [0; 0] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### nada-estaciones: 6 semillas de 6, 6 valen (las demás se extinguieron o no acabaron)
+carroñera 2.39 [2.36; 2.41] · sin efecto 2.38 [2.35; 2.42] · exceso 0.000409 [-0.0228; 0.0236] (en los años anteriores -0.0031 [-0.0365; 0.0303]) · A 4.16 [4.08; 4.23] · F 65.2 [65; 65.4] · D 25.9 [25.6; 26.1]
+población 1300 [1280; 1330] · comidos por organismo y año 124 [121; 127] · nacimientos 166 [161; 172]
+energía por organismo y ciclo: luz 1.48 [1.47; 1.48] · caza 0.192 [0.188; 0.196] · carroña 0 [0; 0] (0 [0; 0] de lo que entra) · carroña que queda 0 [0; 0], y se come la parte — [—; —]
+organismos de un día o más que han vivido sobre todo de la luz 0.99 [0.989; 0.991] · de la caza 0.0101 [0.00916; 0.011] · de la carroña 0 [0; 0] (de carroña que seguro que no era de presas suyas, 0 [0; 0]) · de ninguna de las tres 0 [0; 0]
+dos grupos en la cifra carroñera: en 0 de 6 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 1 [1; 1]; del 5 al 50 %, 0 [0; 0]; del 50 al 90 %, 0 [0; 0]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 6 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 0 [0; 0]; con 50, 0 [0; 0] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### s1: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 7.4 [7.28; 7.52] · sin efecto 2.59 [2.57; 2.61] · exceso 4.81 [4.7; 4.92] (en los años anteriores 5.39 [5.29; 5.5]) · A 4.27 [4.23; 4.32] · F 53 [52.9; 53] · D 32.8 [32.7; 32.9]
+población 2040 [2040; 2040] · comidos por organismo y año 116 [115; 118] · nacimientos 122 [120; 123]
+energía por organismo y ciclo: luz 1.04 [1.03; 1.04] · caza 0.093 [0.0899; 0.0961] · carroña 0.236 [0.232; 0.241] (0.173 [0.171; 0.175] de lo que entra) · carroña que queda 0.24 [0.236; 0.245], y se come la parte 0.983 [0.982; 0.983]
+organismos de un día o más que han vivido sobre todo de la luz 0.97 [0.968; 0.972] · de la caza 0.00158 [0.00143; 0.00173] · de la carroña 0.00467 [0.00425; 0.0051] (de carroña que seguro que no era de presas suyas, 0.00419 [0.0038; 0.00457]) · de ninguna de las tres 0.024 [0.0223; 0.0256]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.104 [0.101; 0.107]; del 5 al 50 %, 0.891 [0.888; 0.894]; del 50 al 90 %, 0.00467 [0.00425; 0.0051]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.92 [1.89; 1.95]; con 50, 1.9 [1.87; 1.93] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### s2: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 11.3 [11.1; 11.5] · sin efecto 2.45 [2.43; 2.46] · exceso 8.84 [8.66; 9.02] (en los años anteriores 9.21 [8.85; 9.57]) · A 3.99 [3.96; 4.01] · F 53.5 [53.5; 53.6] · D 28.7 [28.6; 28.8]
+población 2030 [2030; 2030] · comidos por organismo y año 125 [124; 126] · nacimientos 130 [129; 131]
+energía por organismo y ciclo: luz 1.05 [1.04; 1.05] · caza 0.0866 [0.0851; 0.0882] · carroña 0.211 [0.209; 0.213] (0.157 [0.156; 0.158] de lo que entra) · carroña que queda 0.229 [0.228; 0.231], y se come la parte 0.92 [0.918; 0.922]
+organismos de un día o más que han vivido sobre todo de la luz 0.961 [0.959; 0.963] · de la caza 0.00128 [0.00111; 0.00145] · de la carroña 0.0137 [0.0125; 0.0148] (de carroña que seguro que no era de presas suyas, 0.0111 [0.0102; 0.0119]) · de ninguna de las tres 0.0241 [0.0234; 0.0248]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0.0034 [-0.00408; 0.0109]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.315 [0.302; 0.327]; del 5 al 50 %, 0.672 [0.658; 0.685]; del 50 al 90 %, 0.0136 [0.0125; 0.0148]; el 90 % o más, 0.00000931 [0.00000358; 0.000015] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.82 [1.8; 1.83]; con 50, 1.77 [1.76; 1.78] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 3
+### s2-tarde: 6 semillas de 6, 6 valen (las demás se extinguieron o no acabaron)
+carroñera 11.2 [10.9; 11.6] · sin efecto 2.44 [2.4; 2.47] · exceso 8.8 [8.42; 9.17] (en los años anteriores 6.07 [5.92; 6.23]) · A 4 [3.96; 4.03] · F 53.5 [53.4; 53.7] · D 28.8 [28.6; 29]
+población 2030 [2030; 2030] · comidos por organismo y año 125 [123; 126] · nacimientos 130 [129; 132]
+energía por organismo y ciclo: luz 1.05 [1.04; 1.05] · caza 0.0867 [0.0845; 0.0889] · carroña 0.211 [0.209; 0.214] (0.157 [0.156; 0.159] de lo que entra) · carroña que queda 0.23 [0.227; 0.233], y se come la parte 0.92 [0.916; 0.924]
+organismos de un día o más que han vivido sobre todo de la luz 0.958 [0.954; 0.962] · de la caza 0.00125 [0.001; 0.00149] · de la carroña 0.0155 [0.013; 0.0181] (de carroña que seguro que no era de presas suyas, 0.0124 [0.0104; 0.0144]) · de ninguna de las tres 0.0252 [0.0236; 0.0269]
+dos grupos en la cifra carroñera: en 0 de 6 semillas (parte de las muestras con hueco 0.0068 [-0.00426; 0.0179]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.331 [0.309; 0.354]; del 5 al 50 %, 0.653 [0.628; 0.678]; del 50 al 90 %, 0.0155 [0.013; 0.0181]; el 90 % o más, 0.00000232 [-0.00000364; 0.00000827] · con dos picos en la dieta, 0 de 6 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.82 [1.8; 1.84]; con 50, 1.77 [1.75; 1.79] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### s2.5: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 7.24 [7.06; 7.42] · sin efecto 2.35 [2.34; 2.36] · exceso 4.89 [4.72; 5.06] (en los años anteriores 5.23 [5.1; 5.37]) · A 4.18 [4.11; 4.25] · F 55.9 [55.7; 56] · D 30.4 [30.3; 30.5]
+población 2020 [2020; 2020] · comidos por organismo y año 123 [121; 125] · nacimientos 134 [131; 137]
+energía por organismo y ciclo: luz 1.09 [1.09; 1.09] · caza 0.0819 [0.0788; 0.085] · carroña 0.175 [0.171; 0.179] (0.131 [0.128; 0.133] de lo que entra) · carroña que queda 0.232 [0.228; 0.237], y se come la parte 0.755 [0.749; 0.761]
+organismos de un día o más que han vivido sobre todo de la luz 0.931 [0.928; 0.934] · de la caza 0.0014 [0.00113; 0.00167] · de la carroña 0.0572 [0.0546; 0.0597] (de carroña que seguro que no era de presas suyas, 0.0454 [0.0434; 0.0473]) · de ninguna de las tres 0.0101 [0.00727; 0.013]
+dos grupos en la cifra carroñera: en 7 de 12 semillas (parte de las muestras con hueco 0.804 [0.696; 0.913]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.803 [0.782; 0.823]; del 5 al 50 %, 0.14 [0.118; 0.162]; del 50 al 90 %, 0.0506 [0.0483; 0.0528]; el 90 % o más, 0.00662 [0.00567; 0.00756] · con dos picos en la dieta, 6 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.82 [1.79; 1.85]; con 50, 1.75 [1.72; 1.78] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 3; hueco 0,7, 11; un 1 % a cada lado, 7; un 5 %, 6. Los tuvieron algún año antes y no al final: 5
+  en esas semillas, el hueco está en 4.14 [3.79; 4.49] (tramos de 5 unidades, desde 0)
+  grupo bajo: parte de la población 0.888 [0.881; 0.895] · de su energía, carroña 0.0208 [0.0177; 0.0239] y caza 0.038 [0.036; 0.04] · A 2.85 [2.79; 2.91] · F 61 [60.7; 61.2] · D 30.9 [30.7; 31] · descienden de su mismo grupo un año antes 0.995 [0.991; 0.999]
+  grupo alto: parte de la población 0.102 [0.0961; 0.107] · de su energía, carroña 0.716 [0.699; 0.733] y caza 0.137 [0.124; 0.15] · A 16.3 [15.2; 17.3] · F 13 [11; 15.1] · D 26.7 [26.1; 27.3] · descienden de su mismo grupo un año antes 0.914 [0.83; 0.998]
+  de la energía del grupo alto: carroña de presas suyas 0.103 [0.0958; 0.11], dudosa 0.000762 [0.00067; 0.000855], ajena seguro 0.612 [0.601; 0.622]; de comidos por cualquiera 0.675 [0.659; 0.691]; de muertos que no mató nadie de cifra ≥ 25 0.388 [0.38; 0.396]
+  parte de todas las capturas que hacen los de cifra carroñera ≥ 25: 0.397 [0.379; 0.416]
+  de los de cifra carroñera ≥ 25, en las franjas de los polos (un cuarto del tablero) está la parte 0.172 [0.166; 0.178]; de todos, 0.251 [0.25; 0.251]
+  vecinos (con un día o más) de los que viven de la carroña que también viven de ella: 0.174 [0.168; 0.179]
+### s3: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 6.02 [5.86; 6.19] · sin efecto 2.29 [2.28; 2.31] · exceso 3.73 [3.57; 3.89] (en los años anteriores 4.32 [4.14; 4.5]) · A 4.08 [4.02; 4.13] · F 56.9 [56.8; 57] · D 30.7 [30.5; 30.9]
+población 2020 [2020; 2020] · comidos por organismo y año 119 [117; 122] · nacimientos 129 [127; 132]
+energía por organismo y ciclo: luz 1.11 [1.11; 1.11] · caza 0.0775 [0.075; 0.0801] · carroña 0.144 [0.138; 0.149] (0.108 [0.104; 0.112] de lo que entra) · carroña que queda 0.223 [0.219; 0.227], y se come la parte 0.643 [0.629; 0.657]
+organismos de un día o más que han vivido sobre todo de la luz 0.948 [0.945; 0.951] · de la caza 0.00123 [0.00106; 0.0014] · de la carroña 0.0491 [0.0463; 0.0519] (de carroña que seguro que no era de presas suyas, 0.0412 [0.039; 0.0434]) · de ninguna de las tres 0.00153 [0.0011; 0.00196]
+dos grupos en la cifra carroñera: en 12 de 12 semillas (parte de las muestras con hueco 0.997 [0.992; 1]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.934 [0.932; 0.937]; del 5 al 50 %, 0.0166 [0.0147; 0.0186]; del 50 al 90 %, 0.0386 [0.036; 0.0412]; el 90 % o más, 0.0105 [0.00978; 0.0113] · con dos picos en la dieta, 12 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.74 [1.71; 1.77]; con 50, 1.64 [1.61; 1.66] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 12; hueco 0,7, 12; un 1 % a cada lado, 12; un 5 %, 12. Los tuvieron algún año antes y no al final: 0
+  en esas semillas, el hueco está en 3 [3; 3] (tramos de 5 unidades, desde 0)
+  grupo bajo: parte de la población 0.91 [0.907; 0.914] · de su energía, carroña 0.00342 [0.00329; 0.00355] y caza 0.0363 [0.0352; 0.0375] · A 2.8 [2.78; 2.83] · F 61.6 [61.4; 61.8] · D 31.1 [31; 31.3] · descienden de su mismo grupo un año antes 1 [1; 1]
+  grupo alto: parte de la población 0.0883 [0.0845; 0.0921] · de su energía, carroña 0.769 [0.757; 0.781] y caza 0.143 [0.137; 0.148] · A 17.2 [16.7; 17.7] · F 8.48 [7.48; 9.47] · D 26.3 [25.8; 26.7] · descienden de su mismo grupo un año antes 0.982 [0.958; 1.01]
+  de la energía del grupo alto: carroña de presas suyas 0.105 [0.101; 0.109], dudosa 0.00243 [0.00229; 0.00258], ajena seguro 0.662 [0.653; 0.671]; de comidos por cualquiera 0.73 [0.719; 0.742]; de muertos que no mató nadie de cifra ≥ 25 0.421 [0.416; 0.426]
+  parte de todas las capturas que hacen los de cifra carroñera ≥ 25: 0.384 [0.372; 0.397]
+  de los de cifra carroñera ≥ 25, en las franjas de los polos (un cuarto del tablero) está la parte 0.169 [0.165; 0.174]; de todos, 0.25 [0.25; 0.25]
+  vecinos (con un día o más) de los que viven de la carroña que también viven de ella: 0.179 [0.176; 0.183]
+### s3-cuerpo0: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 2.46 [2.44; 2.48] · sin efecto 2.25 [2.24; 2.27] · exceso 0.204 [0.183; 0.226] (en los años anteriores 0.266 [0.244; 0.289]) · A 3.37 [3.33; 3.4] · F 60.5 [60.4; 60.6] · D 31.4 [31.3; 31.5]
+población 2040 [2040; 2040] · comidos por organismo y año 95.5 [94.3; 96.6] · nacimientos 96.6 [95.4; 97.7]
+energía por organismo y ciclo: luz 1.19 [1.18; 1.19] · caza 0.0604 [0.0589; 0.0618] · carroña 0.00499 [0.00482; 0.00515] (0.00399 [0.00386; 0.00411] de lo que entra) · carroña que queda 0.0843 [0.0831; 0.0856], y se come la parte 0.0591 [0.0574; 0.0608]
+organismos de un día o más que han vivido sobre todo de la luz 0.999 [0.999; 0.999] · de la caza 0.000557 [0.00048; 0.000633] · de la carroña 0.0000118 [-0.00000411; 0.0000277] (de carroña que seguro que no era de presas suyas, 0.00000961 [-0.00000655; 0.0000258]) · de ninguna de las tres 0.0000539 [0.0000297; 0.0000782]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.987 [0.987; 0.988]; del 5 al 50 %, 0.0125 [0.0118; 0.0133]; del 50 al 90 %, 0.0000118 [-0.00000411; 0.0000277]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 0.688 [0.678; 0.697]; con 50, 0.647 [0.638; 0.656] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### s3-d0.002: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 2.67 [2.56; 2.77] · sin efecto 2.25 [2.24; 2.27] · exceso 0.415 [0.312; 0.517] (en los años anteriores 1.66 [1.37; 1.95]) · A 3.4 [3.37; 3.43] · F 60.3 [60.2; 60.5] · D 31.4 [31.3; 31.4]
+población 2040 [2040; 2040] · comidos por organismo y año 96.5 [95.5; 97.5] · nacimientos 97.9 [96.8; 99.1]
+energía por organismo y ciclo: luz 1.18 [1.18; 1.19] · caza 0.0622 [0.0608; 0.0636] · carroña 0.0111 [0.00735; 0.0149] (0.00886 [0.00586; 0.0119] de lo que entra) · carroña que queda 0.168 [0.167; 0.17], y se come la parte 0.0657 [0.0441; 0.0872]
+organismos de un día o más que han vivido sobre todo de la luz 0.997 [0.996; 0.999] · de la caza 0.000593 [0.000508; 0.000677] · de la carroña 0.0018 [0.000356; 0.00325] (de carroña que seguro que no era de presas suyas, 0.00145 [0.000273; 0.00262]) · de ninguna de las tres 0.00042 [0.000191; 0.000648]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0.0374 [0.00525; 0.0696]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.98 [0.977; 0.982]; del 5 al 50 %, 0.0183 [0.0163; 0.0203]; del 50 al 90 %, 0.00162 [0.000357; 0.00288]; el 90 % o más, 0.000185 [-0.0000149; 0.000386] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.36 [1.35; 1.37]; con 50, 1.21 [1.2; 1.22] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 12
+### s3-d0.003: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 2.39 [2.36; 2.41] · sin efecto 2.22 [2.21; 2.24] · exceso 0.164 [0.145; 0.183] (en los años anteriores 0.345 [0.227; 0.463]) · A 3.36 [3.33; 3.4] · F 60.5 [60.5; 60.6] · D 31.5 [31.4; 31.6]
+población 2040 [2040; 2040] · comidos por organismo y año 95.1 [93.9; 96.2] · nacimientos 96.2 [95.1; 97.4]
+energía por organismo y ciclo: luz 1.19 [1.18; 1.19] · caza 0.0602 [0.0587; 0.0616] · carroña 0.00316 [0.00307; 0.00326] (0.00253 [0.00246; 0.0026] de lo que entra) · carroña que queda 0.165 [0.163; 0.166], y se come la parte 0.0192 [0.0187; 0.0197]
+organismos de un día o más que han vivido sobre todo de la luz 0.999 [0.999; 1] · de la caza 0.00054 [0.000412; 0.000668] · de la carroña 0 [0; 0] (de carroña que seguro que no era de presas suyas, 0 [0; 0]) · de ninguna de las tres 0.0000303 [0.0000118; 0.0000489]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.995 [0.994; 0.995]; del 5 al 50 %, 0.00524 [0.00484; 0.00563]; del 50 al 90 %, 0 [0; 0]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.32 [1.31; 1.33]; con 50, 1.12 [1.11; 1.13] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 5
+### s3-d0.01: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 2.27 [2.25; 2.28] · sin efecto 2.23 [2.22; 2.24] · exceso 0.0393 [0.022; 0.0566] (en los años anteriores 0.0365 [0.0209; 0.0521]) · A 3.37 [3.35; 3.39] · F 60.7 [60.7; 60.8] · D 31.4 [31.3; 31.4]
+población 2040 [2040; 2040] · comidos por organismo y año 95.6 [94.8; 96.3] · nacimientos 96.7 [96; 97.4]
+energía por organismo y ciclo: luz 1.19 [1.19; 1.19] · caza 0.062 [0.0604; 0.0635] · carroña 0.000766 [0.000751; 0.000781] (0.000611 [0.000599; 0.000622] de lo que entra) · carroña que queda 0.166 [0.165; 0.168], y se come la parte 0.0046 [0.00453; 0.00468]
+organismos de un día o más que han vivido sobre todo de la luz 0.999 [0.999; 0.999] · de la caza 0.000591 [0.000513; 0.000669] · de la carroña 0 [0; 0] (de carroña que seguro que no era de presas suyas, 0 [0; 0]) · de ninguna de las tres 0.00000431 [2.65e-7; 0.00000835]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 1 [1; 1]; del 5 al 50 %, 0.0000789 [0.0000595; 0.0000983]; del 50 al 90 %, 0 [0; 0]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.26 [1.25; 1.26]; con 50, 0.796 [0.79; 0.801] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### s3-estaciones: 6 semillas de 6, 6 valen (las demás se extinguieron o no acabaron)
+carroñera 16.7 [16.1; 17.3] · sin efecto 2.63 [2.55; 2.71] · exceso 14.1 [13.4; 14.7] (en los años anteriores 14.2 [13.7; 14.6]) · A 5.09 [4.93; 5.25] · F 51.1 [50.8; 51.4] · D 24.4 [24; 24.9]
+población 1120 [1100; 1140] · comidos por organismo y año 158 [156; 161] · nacimientos 239 [236; 243]
+energía por organismo y ciclo: luz 1.16 [1.15; 1.17] · caza 0.172 [0.168; 0.177] · carroña 0.427 [0.421; 0.434] (0.243 [0.24; 0.246] de lo que entra) · carroña que queda 0.492 [0.486; 0.498], y se come la parte 0.869 [0.86; 0.878]
+organismos de un día o más que han vivido sobre todo de la luz 0.84 [0.825; 0.854] · de la caza 0.00703 [0.00604; 0.00801] · de la carroña 0.141 [0.131; 0.151] (de carroña que seguro que no era de presas suyas, 0.124 [0.115; 0.132]) · de ninguna de las tres 0.0124 [0.00778; 0.017]
+dos grupos en la cifra carroñera: en 6 de 6 semillas (parte de las muestras con hueco 1 [1; 1]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.824 [0.803; 0.846]; del 5 al 50 %, 0.0345 [0.0217; 0.0472]; del 50 al 90 %, 0.11 [0.0982; 0.121]; el 90 % o más, 0.0315 [0.0269; 0.036] · con dos picos en la dieta, 6 de 6 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.6 [1.56; 1.63]; con 50, 1.5 [1.47; 1.53] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 6; hueco 0,7, 6; un 1 % a cada lado, 6; un 5 %, 6. Los tuvieron algún año antes y no al final: 0
+  en esas semillas, el hueco está en 3 [3; 3] (tramos de 5 unidades, desde 0)
+  grupo bajo: parte de la población 0.718 [0.702; 0.735] · de su energía, carroña 0.00295 [0.00243; 0.00347] y caza 0.0613 [0.0573; 0.0653] · A 2.93 [2.82; 3.03] · F 66.9 [66.3; 67.5] · D 25.5 [24.9; 26.2] · descienden de su mismo grupo un año antes 1 [1; 1]
+  grupo alto: parte de la población 0.28 [0.264; 0.297] · de su energía, carroña 0.73 [0.694; 0.766] y caza 0.124 [0.115; 0.132] · A 10.5 [9.52; 11.5] · F 11.2 [9.01; 13.3] · D 21.5 [20.9; 22] · descienden de su mismo grupo un año antes 0.998 [0.994; 1]
+  de la energía del grupo alto: carroña de presas suyas 0.0625 [0.0579; 0.0671], dudosa 0.00115 [0.000829; 0.00146], ajena seguro 0.666 [0.634; 0.699]; de comidos por cualquiera 0.647 [0.616; 0.677]; de muertos que no mató nadie de cifra ≥ 25 0.363 [0.339; 0.388]
+  parte de todas las capturas que hacen los de cifra carroñera ≥ 25: 0.592 [0.575; 0.609]
+  de los de cifra carroñera ≥ 25, en las franjas de los polos (un cuarto del tablero) está la parte 0.257 [0.242; 0.271]; de todos, 0.226 [0.223; 0.228]
+  vecinos (con un día o más) de los que viven de la carroña que también viven de ella: 0.312 [0.3; 0.323]
+### s3-mitad: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 2.48 [2.46; 2.5] · sin efecto 2.25 [2.24; 2.26] · exceso 0.234 [0.21; 0.257] (en los años anteriores 0.282 [0.246; 0.317]) · A 3.39 [3.37; 3.42] · F 60.6 [60.5; 60.6] · D 31.3 [31.2; 31.4]
+población 2040 [2040; 2040] · comidos por organismo y año 96.4 [95.5; 97.3] · nacimientos 97.5 [96.6; 98.4]
+energía por organismo y ciclo: luz 1.19 [1.18; 1.19] · caza 0.0614 [0.0599; 0.063] · carroña 0.00522 [0.00508; 0.00536] (0.00416 [0.00405; 0.00427] de lo que entra) · carroña que queda 0.0836 [0.0827; 0.0846], y se come la parte 0.0624 [0.0607; 0.0641]
+organismos de un día o más que han vivido sobre todo de la luz 0.999 [0.999; 0.999] · de la caza 0.000606 [0.000529; 0.000682] · de la carroña 0.00000325 [-0.0000039; 0.0000104] (de carroña que seguro que no era de presas suyas, 0.00000106 [-0.00000127; 0.0000034]) · de ninguna de las tres 0.0000293 [0.0000161; 0.0000426]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0 [0; 0]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.987 [0.986; 0.987]; del 5 al 50 %, 0.0133 [0.0126; 0.014]; del 50 al 90 %, 0.00000325 [-0.0000039; 0.0000104]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 0.681 [0.674; 0.688]; con 50, 0.641 [0.634; 0.648] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 0
+### s3-sin-ataque: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 36.3 [36.1; 36.6] · sin efecto 2.9 [2.86; 2.93] · exceso 33.4 [33.1; 33.8] (en los años anteriores 33.8 [33.3; 34.4]) · A 2.89 [2.86; 2.93] · F 55 [54.8; 55.2] · D 2.89 [2.85; 2.94]
+población 2040 [2040; 2040] · comidos por organismo y año 0 [0; 0] · nacimientos 127 [127; 127]
+energía por organismo y ciclo: luz 1.06 [1.06; 1.06] · caza 0 [0; 0] · carroña 0.38 [0.375; 0.385] (0.263 [0.261; 0.266] de lo que entra) · carroña que queda 0.389 [0.384; 0.395], y se come la parte 0.976 [0.975; 0.976]
+organismos de un día o más que han vivido sobre todo de la luz 0.969 [0.968; 0.971] · de la caza 0 [0; 0] · de la carroña 0.0308 [0.0293; 0.0323] (de carroña que seguro que no era de presas suyas, 0.0308 [0.0293; 0.0323]) · de ninguna de las tres 0 [0; 0]
+dos grupos en la cifra carroñera: en 0 de 12 semillas (parte de las muestras con hueco 0.0085 [-0.0102; 0.0272]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.0165 [0.0135; 0.0196]; del 5 al 50 %, 0.953 [0.949; 0.956]; del 50 al 90 %, 0.0308 [0.0293; 0.0323]; el 90 % o más, 0 [0; 0] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 3.09 [3.05; 3.14]; con 50, 2.91 [2.87; 2.95] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 0; un 1 % a cada lado, 0; un 5 %, 0. Los tuvieron algún año antes y no al final: 4
+### s3-sin-ataque-igual: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 14.8 [14.3; 15.3] · sin efecto 3.74 [3.7; 3.78] · exceso 11.1 [10.6; 11.6] (en los años anteriores 13 [11.9; 14.1]) · A 3.73 [3.68; 3.78] · F 74 [73.5; 74.5] · D 3.73 [3.68; 3.78]
+población 2040 [2040; 2040] · comidos por organismo y año 0 [0; 0] · nacimientos 125 [125; 125]
+energía por organismo y ciclo: luz 1.36 [1.36; 1.37] · caza 0 [0; 0] · carroña 0.186 [0.181; 0.19] (0.12 [0.117; 0.122] de lo que entra) · carroña que queda 0.231 [0.228; 0.235], y se come la parte 0.802 [0.791; 0.812]
+organismos de un día o más que han vivido sobre todo de la luz 0.961 [0.957; 0.965] · de la caza 0 [0; 0] · de la carroña 0.0388 [0.035; 0.0426] (de carroña que seguro que no era de presas suyas, 0.0388 [0.035; 0.0426]) · de ninguna de las tres 0 [0; 0]
+dos grupos en la cifra carroñera: en 7 de 12 semillas (parte de las muestras con hueco 0.803 [0.734; 0.872]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.575 [0.553; 0.598]; del 5 al 50 %, 0.386 [0.36; 0.411]; del 50 al 90 %, 0.0386 [0.0348; 0.0423]; el 90 % o más, 0.000225 [0.000158; 0.000293] · con dos picos en la dieta, 0 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.84 [1.81; 1.87]; con 50, 1.73 [1.71; 1.76] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 0; hueco 0,7, 12; un 1 % a cada lado, 7; un 5 %, 7. Los tuvieron algún año antes y no al final: 5
+  en esas semillas, el hueco está en 3 [3; 3] (tramos de 5 unidades, desde 0)
+  grupo bajo: parte de la población 0.593 [0.549; 0.637] · de su energía, carroña 0.00986 [0.00907; 0.0106] y caza 0 [0; 0] · A 3.88 [3.76; 4] · F 84 [83.6; 84.4] · D 3.85 [3.7; 4.01] · descienden de su mismo grupo un año antes 0.931 [0.902; 0.961]
+  grupo alto: parte de la población 0.366 [0.331; 0.4] · de su energía, carroña 0.303 [0.282; 0.325] y caza 0 [0; 0] · A 3.49 [3.37; 3.61] · F 57.2 [56.1; 58.4] · D 3.43 [3.36; 3.51] · descienden de su mismo grupo un año antes 0.948 [0.907; 0.989]
+  de la energía del grupo alto: carroña de presas suyas 0 [0; 0], dudosa 0 [0; 0], ajena seguro 0.303 [0.282; 0.325]; de comidos por cualquiera 0 [0; 0]; de muertos que no mató nadie de cifra ≥ 25 0.303 [0.282; 0.325]
+  parte de todas las capturas que hacen los de cifra carroñera ≥ 25: — [—; —]
+  de los de cifra carroñera ≥ 25, en las franjas de los polos (un cuarto del tablero) está la parte 0.23 [0.22; 0.239]; de todos, 0.25 [0.25; 0.25]
+  vecinos (con un día o más) de los que viven de la carroña que también viven de ella: 0.119 [0.111; 0.128]
+### s3-tarde: 12 semillas de 12, 12 valen (las demás se extinguieron o no acabaron)
+carroñera 6.05 [5.92; 6.19] · sin efecto 2.29 [2.27; 2.32] · exceso 3.76 [3.62; 3.9] (en los años anteriores 2.73 [2.57; 2.89]) · A 4.07 [4.01; 4.13] · F 56.9 [56.8; 57] · D 30.7 [30.5; 30.8]
+población 2020 [2020; 2030] · comidos por organismo y año 119 [117; 121] · nacimientos 129 [127; 132]
+energía por organismo y ciclo: luz 1.11 [1.11; 1.11] · caza 0.0777 [0.0753; 0.08] · carroña 0.143 [0.138; 0.148] (0.107 [0.104; 0.111] de lo que entra) · carroña que queda 0.224 [0.22; 0.228], y se come la parte 0.638 [0.626; 0.65]
+organismos de un día o más que han vivido sobre todo de la luz 0.948 [0.947; 0.949] · de la caza 0.00126 [0.00108; 0.00144] · de la carroña 0.0494 [0.0481; 0.0507] (de carroña que seguro que no era de presas suyas, 0.042 [0.0407; 0.0432]) · de ninguna de las tres 0.00127 [0.0011; 0.00144]
+dos grupos en la cifra carroñera: en 12 de 12 semillas (parte de las muestras con hueco 0.995 [0.987; 1]); en la cifra sin efecto, en 0 (0 [0; 0])
+  parte de carroña en la dieta de cada uno: menos del 5 %, 0.935 [0.933; 0.936]; del 5 al 50 %, 0.0161 [0.0146; 0.0176]; del 50 al 90 %, 0.0378 [0.0368; 0.0387]; el 90 % o más, 0.0116 [0.0109; 0.0124] · con dos picos en la dieta, 12 de 12 semillas
+  lo que ingresaría quien solo comiera carroña, entre lo que gasta: con cifra 100, 1.76 [1.73; 1.79]; con 50, 1.66 [1.63; 1.69] (1 o más: podría vivir)
+  con otros umbrales: hueco 0,3, 12; hueco 0,7, 12; un 1 % a cada lado, 12; un 5 %, 12. Los tuvieron algún año antes y no al final: 0
+  en esas semillas, el hueco está en 3.08 [2.9; 3.27] (tramos de 5 unidades, desde 0)
+  grupo bajo: parte de la población 0.911 [0.908; 0.914] · de su energía, carroña 0.00351 [0.00331; 0.00372] y caza 0.0372 [0.0361; 0.0384] · A 2.82 [2.78; 2.85] · F 61.7 [61.5; 61.8] · D 31.1 [31; 31.2] · descienden de su mismo grupo un año antes 1 [1; 1]
+  grupo alto: parte de la población 0.0882 [0.0853; 0.091] · de su energía, carroña 0.78 [0.773; 0.786] y caza 0.138 [0.133; 0.142] · A 17 [16.5; 17.5] · F 8.17 [7.57; 8.78] · D 26.4 [26; 26.8] · descienden de su mismo grupo un año antes 0.997 [0.994; 1]
+  de la energía del grupo alto: carroña de presas suyas 0.105 [0.102; 0.108], dudosa 0.00257 [0.00236; 0.00279], ajena seguro 0.672 [0.668; 0.677]; de comidos por cualquiera 0.741 [0.734; 0.747]; de muertos que no mató nadie de cifra ≥ 25 0.429 [0.42; 0.438]
+  parte de todas las capturas que hacen los de cifra carroñera ≥ 25: 0.38 [0.362; 0.397]
+  de los de cifra carroñera ≥ 25, en las franjas de los polos (un cuarto del tablero) está la parte 0.163 [0.155; 0.171]; de todos, 0.25 [0.25; 0.251]
+  vecinos (con un día o más) de los que viven de la carroña que también viven de ella: 0.183 [0.18; 0.186]
+
+## Criterios (fijados antes de la tanda)
+0. ¿Valen las varas de medir?
+- sin carroña, la cifra carroñera queda como la que no hace nada (diferencia dentro de ±1): SÍ · -0.00673 [-0.0271; 0.0136]
+- sin carroña no salen dos grupos (0 de 12 semillas; se admite 1): SÍ
+  => SÍ
+1. ¿Se aprovecha la carroña? La cifra de comerla supera a la que no hace nada en 1 o más, y más que en «nada»
+2. ¿Conviven dos grupos? Hueco en el reparto de la cifra carroñera en el 80 % de las muestras; SÍ si pasa en más de la mitad de los mundos (intervalo exacto del 95 %)
+3. ¿Es un oficio? El grupo alto saca más de la mitad de su energía de carroña que no es de presas suyas (SÍ, contando solo la que seguro que no; NO, si no llega ni contando la dudosa)
+3c. ¿Especialistas aparte o todos comen un poco? Especialistas: dos picos en la parte de carroña de la dieta de cada uno, en más de la mitad de los mundos. Un poco: más de la mitad de los organismos saca de ella del 5 al 50 %
+3b. ¿Se sostiene sin lo que mata su propio grupo? Más de la mitad de su energía, de muertos que no mató nadie de cifra ≥ 25
+- minima (la regla mínima: solo la reserva, s = 1, 1 % por ciclo)
+    1: SÍ · exceso 1.28 [1.25; 1.32]; más que en «nada», 1.29 [1.25; 1.33]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.0000785 [0.0000586; 0.0000985] de los organismos de un día o más
+    3c: NO CONCLUYENTE · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.435 [0.431; 0.438] de los organismos
+- s1 (s = 1)
+    1: SÍ · exceso 4.81 [4.7; 4.92]; más que en «nada», 4.82 [4.71; 4.93]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.00467 [0.00425; 0.0051] de los organismos de un día o más
+    3c: TODOS COMEN UN POCO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.891 [0.888; 0.894] de los organismos
+- s2 (s = 2)
+    1: SÍ · exceso 8.84 [8.66; 9.02]; más que en «nada», 8.85 [8.67; 9.03]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.0137 [0.0125; 0.0148] de los organismos de un día o más
+    3c: TODOS COMEN UN POCO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.672 [0.658; 0.685] de los organismos
+- s2.5 (s = 2,5)
+    1: SÍ · exceso 4.89 [4.72; 5.06]; más que en «nada», 4.9 [4.72; 5.07]
+    2: NO CONCLUYENTE · 7 de 12 semillas [0.277; 0.848]
+    3: NO PROCEDE: la 2 da NO CONCLUYENTE · viven sobre todo de la carroña 0.0572 [0.0546; 0.0597] de los organismos de un día o más
+    3c: NO CONCLUYENTE · dos picos en 6 de 12 semillas; del 5 al 50 %, 0.14 [0.118; 0.162] de los organismos
+- s3 (s = 3)
+    1: SÍ · exceso 3.73 [3.57; 3.89]; más que en «nada», 3.74 [3.58; 3.89]
+    2: SÍ · 12 de 12 semillas [0.735; 1]
+    3: SÍ · ajena segura 0.662 [0.653; 0.671]; con la dudosa 0.664 [0.656; 0.673] · viven sobre todo de la carroña 0.0491 [0.0463; 0.0519] de los organismos de un día o más
+    3c: ESPECIALISTAS APARTE · dos picos en 12 de 12 semillas; del 5 al 50 %, 0.0166 [0.0147; 0.0186] de los organismos
+    3b: NO · 0.421 [0.416; 0.426]
+- s3-d0.002 (s = 3, 0,2 % por ciclo)
+    1: NO · exceso 0.415 [0.312; 0.517]; más que en «nada», 0.421 [0.317; 0.525]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.0018 [0.000356; 0.00325] de los organismos de un día o más
+    3c: NO PROCEDE: la 1 da NO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.0183 [0.0163; 0.0203] de los organismos
+- s3-d0.003 (s = 3, 0,3 % por ciclo)
+    1: NO · exceso 0.164 [0.145; 0.183]; más que en «nada», 0.171 [0.145; 0.197]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0 [0; 0] de los organismos de un día o más
+    3c: NO PROCEDE: la 1 da NO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.00524 [0.00484; 0.00563] de los organismos
+- s3-d0.01 (s = 3, 1 % por ciclo)
+    1: NO · exceso 0.0393 [0.022; 0.0566]; más que en «nada», 0.046 [0.0208; 0.0713]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0 [0; 0] de los organismos de un día o más
+    3c: NO PROCEDE: la 1 da NO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.0000789 [0.0000595; 0.0000983] de los organismos
+- s3-cuerpo0 (s = 3, sin cuerpo)
+    1: NO · exceso 0.204 [0.183; 0.226]; más que en «nada», 0.211 [0.183; 0.239]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.0000118 [-0.00000411; 0.0000277] de los organismos de un día o más
+    3c: NO PROCEDE: la 1 da NO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.0125 [0.0118; 0.0133] de los organismos
+- s3-mitad (s = 3, queda la mitad)
+    1: NO · exceso 0.234 [0.21; 0.257]; más que en «nada», 0.24 [0.211; 0.27]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.00000325 [-0.0000039; 0.0000104] de los organismos de un día o más
+    3c: NO PROCEDE: la 1 da NO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.0133 [0.0126; 0.014] de los organismos
+- s3-sin-ataque (s = 3, nadie ataca)
+    1: SÍ · exceso 33.4 [33.1; 33.8]; más que en «nada», 33.4 [33.1; 33.8]
+    2: NO · 0 de 12 semillas [0; 0.265]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.0308 [0.0293; 0.0323] de los organismos de un día o más
+    3c: TODOS COMEN UN POCO · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.953 [0.949; 0.956] de los organismos
+- s3-sin-ataque-igual (s = 3, nadie ataca y queda la misma carroña)
+    1: SÍ · exceso 11.1 [10.6; 11.6]; más que en «nada», 11.1 [10.6; 11.6]
+    2: NO CONCLUYENTE · 7 de 12 semillas [0.277; 0.848]
+    3: NO PROCEDE: la 2 da NO CONCLUYENTE · viven sobre todo de la carroña 0.0388 [0.035; 0.0426] de los organismos de un día o más
+    3c: NO CONCLUYENTE · dos picos en 0 de 12 semillas; del 5 al 50 %, 0.386 [0.36; 0.411] de los organismos
+- s3-tarde (s = 3, la carroña llega al año 2)
+    1: SÍ · exceso 3.76 [3.62; 3.9]; más que en «nada», 3.77 [3.63; 3.91]
+    2: SÍ · 12 de 12 semillas [0.735; 1]
+    3: SÍ · ajena segura 0.672 [0.668; 0.677]; con la dudosa 0.675 [0.67; 0.679] · viven sobre todo de la carroña 0.0494 [0.0481; 0.0507] de los organismos de un día o más
+    3c: ESPECIALISTAS APARTE · dos picos en 12 de 12 semillas; del 5 al 50 %, 0.0161 [0.0146; 0.0176] de los organismos
+    3b: NO · 0.429 [0.42; 0.438]
+- s2-tarde (s = 2, la carroña llega al año 2)
+    1: SÍ · exceso 8.8 [8.42; 9.17]; más que en «nada», 8.8 [8.43; 9.18]
+    2: NO · 0 de 6 semillas [0; 0.459]
+    3: NO PROCEDE: la 2 da NO · viven sobre todo de la carroña 0.0155 [0.013; 0.0181] de los organismos de un día o más
+    3c: TODOS COMEN UN POCO · dos picos en 0 de 6 semillas; del 5 al 50 %, 0.653 [0.628; 0.678] de los organismos
+- s3-estaciones (s = 3, con noche y estaciones)
+    1: SÍ · exceso 14.1 [13.4; 14.7]; más que en «nada», 14.1 [13.5; 14.7]
+    2: SÍ · 6 de 6 semillas [0.541; 1]
+    3: SÍ · ajena segura 0.666 [0.634; 0.699]; con la dudosa 0.667 [0.635; 0.7] · viven sobre todo de la carroña 0.141 [0.131; 0.151] de los organismos de un día o más
+    3c: ESPECIALISTAS APARTE · dos picos en 6 de 6 semillas; del 5 al 50 %, 0.0345 [0.0217; 0.0472] de los organismos
+    3b: NO · 0.363 [0.339; 0.388]
+4a. ¿Cuánto tiene que compensar especializarse? (pregunta 2 según s, con 0,1 % por ciclo)
+- s = 1: NO
+- s = 2: NO
+- s = 2,5: NO CONCLUYENTE
+- s = 3: SÍ
+  => hay dos grupos con s = 3, y no con s = 1 y s = 2
+4b. ¿Cuánto tiene que durar la carroña? (pregunta 2 según la descomposición, con s = 3)
+- 0,1 % por ciclo: SÍ
+- 0,2 %: NO
+- 0,3 %: NO
+- 1 %: NO
+  => hay dos grupos con 0,1 % por ciclo, y no con 0,2 % y 0,3 % y 1 %
+5. ¿Hace falta que haya quien ataque para que convivan dos grupos? (s3 frente a s3-sin-ataque-igual, en la que queda la misma carroña)
+- carroña que queda por organismo y ciclo, sin ataques entre con ataques: 1.04 (vale entre 0.8 y 1.2)
+  => NO CONCLUYENTE
+5b. ¿Y para que uno de ellos viva sobre todo de la carroña? (la 3)
+  => NO PROCEDE: la 2 da NO CONCLUYENTE
+  sin igualar la carroña (s3-sin-ataque), la 2 da NO
+6. ¿Cambia la vida de los demás (cifra carroñera < 25) si a mitad de simulación deja de haber carroña? Rama sin − rama con, desde el mismo estado; intervalos del 97,5 %, porque son dos medidas
+- su defensa cambia 1 unidad o más: NO · 0.282 [0.0163; 0.548]
+- se los comen un 10 % más o menos que antes: NO CONCLUYENTE · -0.087 [-0.114; -0.0604]
+  => NO CONCLUYENTE
+  sin veredicto: comidos por organismo, contando a todos, en tanto por uno, -0.202 [-0.222; -0.183]
+  sin veredicto: los que se comen entre sí los demás, en tanto por uno, 0.265 [0.232; 0.299] (si solo faltan las capturas de los de G alta, esto no cambia)
+  sin veredicto: su ataque 0.514 [0.449; 0.579] · su fotosíntesis -0.76 [-0.921; -0.599] · cuántos son (en tanto por uno) 0.102 [0.0964; 0.108] · población total 0.00673 [0.00595; 0.00751] · en la rama sin carroña, parte con cifra ≥ 25 0 [0; 0]
+7. ¿Aparece el grupo si no estaba al llegar la carroña? Es la 2 en s3-tarde y s2-tarde
+- s3-tarde: SÍ
+- s2-tarde: NO
+8. ¿Es la carroña lo que mantiene al grupo? En la rama sin ella, los de cifra ≥ 25 bajan del 3 %
+  => SÍ · sin carroña 0 [0; 0]; con ella 0.0868 [0.0822; 0.0913]
+9. Exploratorio, sin veredicto: con noche y estaciones, por franja de latitud (de norte a sur) y cuarto del año (el primero empieza en el equinoccio de marzo)
+- nada-estaciones (6 semillas): organismos por casilla / parte con cifra ≥ 25 / parte de lo ingresado que es carroña
+  cuarto 1: 0.93/0/0  0.96/0/0  0.94/0/0  0.89/0/0  0.74/0/0  0.45/0/0  0.17/0/0  0.062/0/0
+  cuarto 2: 0.97/0/0  0.94/0/0  0.92/0/0  0.87/0/0  0.72/0/0  0.43/0/0  0.16/0/0  0.038/0/0
+  cuarto 3: 0.056/0/0  0.16/0/0  0.44/0/0  0.74/0/0  0.89/0/0  0.94/0/0  0.96/0/0  0.94/0/0
+  cuarto 4: 0.027/0/0  0.15/0/0  0.43/0/0  0.72/0/0  0.88/0/0  0.94/0/0  0.95/0/0  0.98/0/0
+- s3-estaciones (6 semillas): organismos por casilla / parte con cifra ≥ 25 / parte de lo ingresado que es carroña
+  cuarto 1: 0.92/0.32/0.14  0.88/0.37/0.16  0.78/0.31/0.11  0.7/0.25/0.074  0.57/0.2/0.045  0.37/0.16/0.027  0.16/0.18/0.024  0.068/0.28/0.081
+  cuarto 2: 0.96/0.34/0.18  0.88/0.36/0.19  0.8/0.29/0.12  0.69/0.25/0.078  0.55/0.19/0.042  0.34/0.14/0.022  0.14/0.13/0.016  0.03/0.13/0.027
+  cuarto 3: 0.053/0.31/0.085  0.14/0.16/0.019  0.35/0.16/0.025  0.54/0.22/0.05  0.68/0.26/0.076  0.79/0.31/0.1  0.88/0.38/0.17  0.93/0.32/0.15
+  cuarto 4: 0.023/0.18/0.02  0.12/0.14/0.017  0.34/0.15/0.021  0.54/0.2/0.044  0.69/0.24/0.079  0.78/0.29/0.12  0.88/0.33/0.17  0.97/0.31/0.16
+  exceso de la cifra carroñera, con carroña menos sin ella: 14.1 [13.4; 14.7]
+10. Posterior a los datos: carroña por casilla, la que hay y la que habría si nadie la comiera; y mundos con dos grupos
+- s1: hay 4.14 [4.05; 4.22], habría 239 [235; 243] · 0 de 12
+- s2: hay 18.3 [17.8; 18.7], habría 228 [226; 229] · 0 de 12
+- s2.5: hay 56 [54.7; 57.4], habría 230 [226; 234] · 7 de 12
+- s3: hay 78.6 [76.4; 80.7], habría 218 [214; 222] · 12 de 12
+- s3-d0.002: hay 78.2 [76.9; 79.5], habría 83.7 [82.8; 84.6] · 0 de 12
+- s3-mitad: hay 78 [77.1; 78.9], habría 83.2 [82.2; 84.1] · 0 de 12
+- s3-cuerpo0: hay 78.9 [77.7; 80.1], habría 83.9 [82.6; 85.1] · 0 de 12
+- s3-d0.003: hay 53.6 [53.1; 54.1], habría 54.6 [54.1; 55.2] · 0 de 12
+- s3-d0.01: hay 16.5 [16.3; 16.6], habría 16.5 [16.4; 16.7] · 0 de 12
+- minima: hay 2.47 [2.44; 2.5], habría 9.73 [9.63; 9.82] · 0 de 12
+- s3-tarde: hay 80.2 [78.5; 81.9], habría 221 [217; 225] · 12 de 12
+- s3-estaciones: hay 35.7 [32.9; 38.6], habría 269 [265; 273] · 6 de 6
+- s3-sin-ataque: hay 9.4 [9.06; 9.74], habría 387 [382; 393] · 0 de 12
+- s3-sin-ataque-igual: hay 45.8 [43.2; 48.4], habría 230 [227; 234] · 7 de 12
+- s2-tarde: hay 18.2 [17.2; 19.3], habría 228 [225; 231] · 0 de 6
+- en la rama sin carroña de s3, los de cifra ≥ 25 ya son menos del 0,1 % a los 20 días como mucho (la primera muestra es a los 20)
+- s3: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía 0.958 [0.945; 0.971], y el 90 % o más, 0.208 [0.19; 0.225] · organismos del grupo alto 179 [171; 186]
+- s3-tarde: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía 0.966 [0.961; 0.97], y el 90 % o más, 0.228 [0.216; 0.241] · organismos del grupo alto 178 [173; 184]
+- s3-estaciones: de los de cifra ≥ 25 con un día o más, sacan de la carroña más de la mitad de su energía 0.865 [0.81; 0.919], y el 90 % o más, 0.196 [0.154; 0.238] · organismos del grupo alto 315 [292; 338]
