@@ -1,0 +1,83 @@
+Réplica de la «puerta trasera»: informe de los 25 mundos nuevos, copiado sin retocar debajo de esta cabecera.
+Origen: experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados/informe.txt (commit 1833a6a, en main). Criterios fijados antes de simular, en REPLICA.md.
+Quién es planta se decide con el umbral de luz de la fila de cada organismo (no con el del ecuador): estas cifras solo existen así.
+
+Semillas simuladas: 79 (1001 a 1079). Llegan a tener la mitad de la población topada: 26. Descartadas por tener ya abiertas al bifurcar: 1 (1023). Con los brazos «caza» y «tapiada» acabados: 25; de ellos, con el brazo sin ataque, 8.
+
+VEREDICTO: SE CONFIRMA: con la puerta abierta se escapa más en 10 años; no se ha demostrado que sea el camino habitual
+Con la puerta tapiada escapan 7 de 25 (28 %; IC 95 %: 14 % a 48 %); con ella abierta, 15 de 25 (60 %; IC 95 %: 41 % a 77 %). Diferencia: 32 % (IC 95 %: 11 % a 48 %).
+
+C1. Mundos en que las escapadas por la caza llegan al 5 %: 10 de 25 (40 %; IC 95 %: 23 % a 59 %) → cumplido
+C2. De los mundos que escapan, por la caza: 10 de 15 (67 %; IC 95 %: 42 % a 85 %); p = 0,151 → no cumplido
+C3. En 25 mundos, escapan con caza y no con puerta tapiada: 8; al revés: 0; p = 0,004 → cumplido
+C4. En 8 mundos, escapan con caza y no con sin ataque: 6; al revés: 0; p = 0,016 → cumplido
+
+Brazo      | escapan | por caza / débil / sin defensa / directo / latitud / mixto | años hasta el escape, mediana | abiertas (5 % o más) | defensa media al final | comidos, parte de las muertes | muertos por tapiar, mediana
+caza       | 15 de 25 | 10 / 0 / 0 / 5 / 0 / 0 | 5,0 | 17 | 3,6 | 33,4 % | 0
+tapiada    | 7 de 25 | 0 / 0 / 1 / 6 / 0 / 0 | 2,6 | 7 | 3,1 | 35,1 % | 9
+sinataque  | 0 de 8 | 0 / 0 / 0 / 0 / 0 / 0 | — | 0 | 0,1 | 0,0 % | 0
+
+Solo mundos con menos del 10 % de plantas sin tope al bifurcar (17): por la caza, 7 de 17 (41 %; IC 95 %: 22 % a 64 %); escapan con caza y no tapiada 5, al revés 0, p = 0,031.
+Solo escapadas que partían de un techo de 5 o menos, mundos en que llegan al 5 %: con caza, por la caza 5 y directo 5; tapiada, directo 7.
+Muertos por tapiar, en total: 158245; de ellos, del camino débil: 24.
+
+Ataque y dieta (parte de su gasto que cubrió el linaje con presas en los últimos cien días) de las aperturas que llegaron al 0,5 % de la población, brazo «caza», ponderado por lo que llegó a ser cada una:
+caza       | 68 aperturas · ataque 4,13 de topada, 3,28 al abrir · dieta 2,83 de topada, 2,83 al abrir · abren sin comer (dieta menor del 5 %): 0 %
+debil      | 3 aperturas · ataque 5,00 de topada, 5,00 al abrir · dieta 3,68 de topada, 3,42 al abrir · abren sin comer (dieta menor del 5 %): 0 %
+sinDefensa | 2 aperturas · ataque 2,32 de topada, 1,27 al abrir · dieta 2,74 de topada, 3,18 al abrir · abren sin comer (dieta menor del 5 %): 0 %
+directo    | 21 aperturas · ataque 1,40 de topada, 1,01 al abrir · dieta 1,67 de topada, 1,59 al abrir · abren sin comer (dieta menor del 5 %): 6 %
+
+Descendientes vivos a los diez días, por cada uno que dejan las plantas topadas del mismo mundo en los mismos días (brazo «caza»; mediana de los mundos y extremos):
+sin el gen de la fotosíntesis, menos de 3 muestras | 0,23 (0,01 a 0,81); contando solo los nacidos, 0,29 | dejan menos en 25 mundos (p = 0,000) y más en 0 (p = 1,000)
+sin él, 3 muestras o más (cazadoras) | 0,99 (0,86 a 1,02); contando solo los nacidos, 1,35 | dejan menos en 17 mundos (p = 0,017) y más en 6 (p = 0,995)
+toda la etapa sin él | 0,91 (0,01 a 1,00); contando solo los nacidos, 1,22 | dejan menos en 24 mundos (p = 0,000) y más en 1 (p = 1,000)
+con un gen que no da para vivir | 0,73 (0,39 a 1,01); contando solo los nacidos, 0,63 | dejan menos en 13 mundos (p = 0,011) y más en 3 (p = 0,998)
+plantas que nunca estuvieron topadas | 1,00 (0,88 a 1,12); contando solo los nacidos, 0,98 | dejan menos en 10 mundos (p = 0,407) y más en 8 (p = 0,760)
+escapadas | 1,04 (1,00 a 1,13); contando solo los nacidos, 0,90 | dejan menos en 1 mundos (p = 1,000) y más en 16 (p = 0,000)
+
+Latitud, brazo «caza», sumando mundos y muestras: parte de cada grupo en cada franja de 15°, del ecuador a los polos, y en las dos filas del borde:
+todos      | 19 % · 20 % · 19 % · 19 % · 16 % · 6 % | borde 0,23 %
+topadas    | 20 % · 21 % · 20 % · 19 % · 16 % · 5 % | borde 0,12 %
+cazadoras  | 15 % · 19 % · 19 % · 16 % · 14 % · 17 % | borde 0,75 %
+caza       | 33 % · 28 % · 20 % · 14 % · 4 % · 0 % | borde 0,00 %
+debil      | 78 % · 22 % · 0 % · 0 % · 0 % · 0 % | borde 0,00 %
+sinDefensa | 50 % · 32 % · 17 % · 1 % · 0 % · 0 % | borde 0,00 %
+directo    | 24 % · 26 % · 20 % · 17 % · 11 % · 1 % | borde 0,00 %
+latitud    | 19 % · 75 % · 0 % · 0 % · 5 % · 0 % | borde 0,00 %
+No cubren gastos en su fila, aunque sí en la de más luz (con un umbral único contarían como plantas): 2,6 % de la población; las que atacan son el 37 % de las cazadoras.
+
+Aperturas independientes por camino, sumando mundos: nacen / llegan al 0,1 % / 1 % / 5 % de la población (escapadas)
+caza       | caza 2530/161/32/13 · debil 31/3/3/0 · sinDefensa 67/2/2/0 · directo 1683/13/12/8 · latitud 10/1/0/0 | por millón de años de planta topada, 295,7 sin perder un nivel que da para vivir en la fila con más luz; por millón de años de cazadora de linaje topado, 7805,9 por la caza
+tapiada    | caza 71868/0/0/0 · debil 15/0/0/0 · sinDefensa 94/3/3/1 · directo 1147/16/14/10 · latitud 7/0/0/0 | por millón de años de planta topada, 199,4 sin perder un nivel que da para vivir en la fila con más luz; por millón de años de cazadora de linaje topado, 104898,1 por la caza
+sinataque  | caza 0/0/0/0 · debil 0/0/0/0 · sinDefensa 87/0/0/0 · directo 86/0/0/0 · latitud 1/0/0/0 | por millón de años de planta topada, 231,0 sin perder un nivel que da para vivir en la fila con más luz; por millón de años de cazadora de linaje topado, 0,0 por la caza
+
+Cambios de sitio de los genes (raíces de todas las semillas y brazo «caza»): nacen / 0,1 % / 1 % / 5 %
+desde un linaje topado    | caza 3077/262/59/21 · debil 34/4/4/0 · sinDefensa 515/33/18/12 · directo 6362/71/33/22 · latitud 299/21/3/0
+desde un linaje sin tope  | caza 1125/36/11/5 · debil 77/3/1/1 · sinDefensa 524/14/7/5 · directo 21968/132/26/5 · latitud 118/3/3/1
+
+Mundo a mundo. Año de la bifurcación | por brazo: máximo de escapadas (camino; años hasta el 5 %) y, si no escapa, qué hay al final
+s1001 | 7,2 | caza: 42 % (directo; 1,5) | tapiada: 42 % (directo; 1,5) | sinataque: no (0,0 %) topadas 29 %, libres 0 %, sin defensa 71 %, abiertas antes de bifurcar 0 %
+s1003 | 3,5 | caza: 9 % (directo; 1,9) | tapiada: 21 % (directo; 2,6) | sinataque: no (0,0 %) topadas 33 %, libres 0 %, sin defensa 65 %, abiertas antes de bifurcar 0 %
+s1006 | 4,2 | caza: 62 % (caza; 3,1) | tapiada: no (0,0 %) topadas 13 %, libres 0 %, sin defensa 42 %, abiertas antes de bifurcar 0 % | sinataque: no (0,0 %) topadas 0 %, libres 0 %, sin defensa 100 %, abiertas antes de bifurcar 0 %
+s1009 | 9,5 | caza: 9 % (caza; 8,5) | tapiada: no (2,5 %) topadas 29 %, libres 0 %, sin defensa 40 %, abiertas antes de bifurcar 0 % | sinataque: no (0,0 %) topadas 1 %, libres 2 %, sin defensa 97 %, abiertas antes de bifurcar 0 %
+s1010 | 5,3 | caza: no (0,0 %) topadas 68 %, libres 9 %, sin defensa 21 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 72 %, libres 7 %, sin defensa 18 %, abiertas antes de bifurcar 0 % | sinataque: no (0,0 %) topadas 3 %, libres 0 %, sin defensa 91 %, abiertas antes de bifurcar 0 %
+s1016 | 5,4 | caza: 27 % (directo; 2,6) | tapiada: 27 % (directo; 2,6) | sinataque: no (0,0 %) topadas 0 %, libres 0 %, sin defensa 100 %, abiertas antes de bifurcar 0 %
+s1021 | 9,9 | caza: no (0,0 %) topadas 56 %, libres 23 %, sin defensa 18 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 37 %, libres 47 %, sin defensa 11 %, abiertas antes de bifurcar 0 % | sinataque: no (0,0 %) topadas 3 %, libres 0 %, sin defensa 93 %, abiertas antes de bifurcar 0 %
+s1022 | 3,7 | caza: 67 % (caza; 5,0) | tapiada: no (1,1 %) topadas 13 %, libres 0 %, sin defensa 17 %, abiertas antes de bifurcar 0 % | sinataque: no (0,0 %) topadas 0 %, libres 0 %, sin defensa 100 %, abiertas antes de bifurcar 0 %
+s1025 | 5,6 | caza: 75 % (caza; 7,5) | tapiada: 44 % (directo; 9,3)
+s1029 | 4,8 | caza: no (0,0 %) topadas 80 %, libres 0 %, sin defensa 4 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 80 %, libres 0 %, sin defensa 6 %, abiertas antes de bifurcar 0 %
+s1030 | 4,9 | caza: 45 % (directo; 2,2) | tapiada: 40 % (sinDefensa; 2,4)
+s1035 | 5,8 | caza: 76 % (caza; 4,8) | tapiada: no (1,0 %) topadas 40 %, libres 0 %, sin defensa 6 %, abiertas antes de bifurcar 0 %
+s1038 | 5,7 | caza: no (1,0 %) topadas 56 %, libres 0 %, sin defensa 7 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 90 %, libres 0 %, sin defensa 9 %, abiertas antes de bifurcar 0 %
+s1039 | 7,2 | caza: 6 % (caza; 7,3) | tapiada: no (0,1 %) topadas 1 %, libres 0 %, sin defensa 38 %, abiertas antes de bifurcar 0 %
+s1042 | 10,5 | caza: no (0,0 %) topadas 93 %, libres 1 %, sin defensa 5 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 93 %, libres 1 %, sin defensa 5 %, abiertas antes de bifurcar 0 %
+s1046 | 4,5 | caza: 7 % (caza; 9,9) | tapiada: no (0,1 %) topadas 1 %, libres 0 %, sin defensa 55 %, abiertas antes de bifurcar 0 %
+s1047 | 6,7 | caza: 97 % (caza; 8,4) | tapiada: 9 % (directo; 9,9)
+s1049 | 5,1 | caza: no (0,0 %) topadas 83 %, libres 0 %, sin defensa 17 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 83 %, libres 0 %, sin defensa 17 %, abiertas antes de bifurcar 0 %
+s1054 | 9,2 | caza: no (0,0 %) topadas 32 %, libres 24 %, sin defensa 39 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 32 %, libres 24 %, sin defensa 39 %, abiertas antes de bifurcar 0 %
+s1056 | 4,5 | caza: 12 % (directo; 2,6) | tapiada: 12 % (directo; 2,6)
+s1058 | 4,9 | caza: no (0,0 %) topadas 0 %, libres 85 %, sin defensa 11 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 0 %, libres 87 %, sin defensa 9 %, abiertas antes de bifurcar 0 %
+s1067 | 4,1 | caza: no (0,0 %) topadas 12 %, libres 71 %, sin defensa 16 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 12 %, libres 71 %, sin defensa 16 %, abiertas antes de bifurcar 0 %
+s1068 | 9,8 | caza: no (0,1 %) topadas 73 %, libres 0 %, sin defensa 10 %, abiertas antes de bifurcar 0 % | tapiada: no (0,0 %) topadas 90 %, libres 0 %, sin defensa 7 %, abiertas antes de bifurcar 0 %
+s1074 | 4,4 | caza: 11 % (caza; 8,3) | tapiada: no (0,4 %) topadas 52 %, libres 6 %, sin defensa 13 %, abiertas antes de bifurcar 0 %
+s1079 | 7,1 | caza: 13 % (caza; 6,7) | tapiada: no (0,5 %) topadas 51 %, libres 0 %, sin defensa 16 %, abiertas antes de bifurcar 0 %

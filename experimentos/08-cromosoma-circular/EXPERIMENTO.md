@@ -15,6 +15,9 @@ defensa, movilidad y reproducción leídos del mismo cromosoma) está hecha y en
 zonas del tablero y no en otras) está hecha y en `main` desde el 2026-12-26, también con entrada propia.
 Faltan las corridas largas con nutrientes.
 
+**La [réplica de la «puerta trasera»](replica-puerta-trasera/REPLICA.md)** (característica 12) comprueba, con criterios escritos antes de simular y 25 mundos nuevos, la
+salida del tope que contó el artículo [«Callejones con puerta trasera»](../../articulos/callejones-evolutivos/index.html). No comprueba lo demás que cuenta: la convivencia de tres formas de vida y los linajes duraderos de cazadores. Hecha el 2026-12-28 (hallazgos 8.P1 a 8.P5).
+
 La idea es de la nota «Código genético multifunción»
 (`DESCRIPCION DE EXPERIMENTOS/Código genético multifunción.txt`, resumida en
 [IDEAS.md](../IDEAS.md)):
@@ -294,9 +297,11 @@ La referencia sorteada de la cabecera de los informes coincide donde hay casos b
 
 «Organismos creados» cuenta los sorteados y los clones, más o menos mitad y mitad. Con luz 20 y 10
 alguno de los 125 primeros ya cubre gastos y no hay nada que explicar. Desde luz 4 hacia abajo, la
-vida se enciende con muchos menos organismos de los que harían falta sorteando: 15 veces menos con
-luz 4, 110 con luz 3, 760 con luz 2,4 y, en las tres semillas que se encienden con luz 2,1, unas
-10 000 veces menos.
+vida se enciende con muchos menos organismos de los que harían falta sorteando: dividiendo la
+columna de «al azar» (que es una media) entre la mediana, 15 veces menos con luz 4, 110 con luz 3
+y 760 con luz 2,4. Comparando media con media son 13, 88 y 690; y mediana con mediana, 10,5 con
+luz 4. Con luz 2,1 hay que contar también las tres semillas que no se encienden: sale un encendido
+por cada 330 000 organismos creados, unas 3 100 veces menos que sorteando.
 
 Cómo ocurre, con luz 4 o menos:
 
@@ -306,10 +311,10 @@ Cómo ocurre, con luz 4 o menos:
   2,4, 567; con 2,1, 604.
 - **El primero que cría tiene el nivel justo.** Con luz 4, entre 7,25 y 8,88 (hace falta más de
   7,07); con luz 3, entre 9,5 y 13; con 2,4, entre 12 y 13; con 2,1, 14.
-- **Toda la población desciende de un solo organismo al azar.** Un año después queda un único
-  fundador con descendientes en todas las semillas con luz 4, 3, 2,4 y 2,1. Con luz 20 quedan de 2
-  a 6 y con luz 10 y 6, de 1 a 3. La distancia genética media es del 1 % al 5 % donde hay un solo
-  fundador (entre dos cromosomas al azar, 70 %).
+- **Toda la población desciende de un solo organismo al azar**, con clones y con esta secuencia.
+  Un año después queda un único fundador con descendientes en todas las semillas con luz 4, 3, 2,4
+  y 2,1. Con luz 20 quedan de 2 a 6 y con luz 10 y 6, de 1 a 3. La distancia genética media es del
+  1 % al 5 % donde hay un solo fundador (entre dos cromosomas al azar, 70 %).
 - **Las tres semillas que no se encienden con luz 2,1** acaban con unos 130 organismos de nivel
   13: tienen 16 de las 17 letras y les falta la última, un 3, que sale el 9 % de las veces. No ha
   nacido ninguno. Ver «la trampa de los casi viables» en «Notas y límites».
@@ -325,7 +330,9 @@ Cómo ocurre, con luz 4 o menos:
 
 Sin clones también se enciende, pero con luz 4 es esperar a que salga el cromosoma bueno: la
 mediana de 65 590 es la que corresponde a sortear con 1 acierto de cada 99 600 (mediana esperada,
-69 000). Los clones lo dejan en la décima parte. Con luz 6 o más no se nota diferencia.
+69 000). Los clones lo dejan en la décima parte (intervalo del 95 % del cociente, de 3,5 a 29).
+Con luz 6 o más no se nota diferencia. Sin clones quedan dos fundadores o más en 2 de las 6
+semillas con luz 4.
 
 ### Sin herencia (`sin-herencia-gG.txt`)
 
@@ -340,9 +347,10 @@ La cría y el clon reciben un cromosoma al azar en vez del de su progenitor.
 
 Con mucha luz hay población aunque no haya herencia: salen tantos cromosomas válidos por azar que
 los pocos que cubren gastos crían lo bastante para reponerse. Pero no mejora: el nivel medio se
-queda en el de un cromosoma válido al azar (1,9 con luz 20 y 3,0 con luz 10, frente a 3,3 y 4,1
-con herencia), y los organismos son tan distintos entre sí como dos cromosomas al azar. Con luz 6
-o menos no se enciende nunca.
+queda en 1,9 con luz 20 y 3,0 con luz 10, frente a 3,3 y 4,1 con herencia. Es incluso menos que el
+de un cromosoma válido al azar (2,3 y 3,5 de media), porque muchos recién nacidos no son viables;
+y los organismos son tan distintos entre sí como dos cromosomas al azar. Con luz 6 o menos no se
+enciende nunca.
 
 ### La capacidad sin efecto
 
@@ -370,8 +378,11 @@ cuyo código lleva un 4 (la letra del 1 %).
 | 5 | `3202 0000101202000` | 19 % | 6 de 6 | 26 (5 a 1 116) | 1 242 |
 | 6 | `2322 0431111230110` | 10 % | 6 de 6 | 1 009 (267 a 3 416) | 19 384 |
 
-Se enciende con todas. La de la nota no es de las fáciles: solo la 6, que también lleva un 4,
-tarda más.
+Se enciende con todas, pero el esfuerzo cambia mucho, de 125 a 19 384 organismos. La de la nota no
+es de las fáciles: solo la 6, que también lleva un 4, tarda más. Con las tablas 2 a 5 el ahorro
+frente al azar no se distingue de 1: ahí no se ve que la selección ayude a encender. Con ellas
+quedan a veces dos fundadores o más (en las 6 semillas con la 3, en 2 con la 5 y en 1 con la 2 y
+con la 4).
 
 ### La tasa de mutación (`mutacion-M-g4.txt`, luz 4)
 
@@ -402,13 +413,14 @@ Luz 4, tablero de 64 × 32, semillas 1 a 4, sin parar al acabar el arranque.
 | Nivel medio el año 4 | 9,1 | 8,2 |
 | Nivel medio el año 20 | 9,1 | 11,0 |
 | Nivel medio el año 40 | 9,1 (7,5 a 10,6) | 11,5 (10,6 a 12,1) |
-| Mayor nivel el año 40 | 10,5 a 14 | 13 a 14; la secuencia entera en 3 de 4 |
+| Mayor nivel el año 40 | 10,5 a 14 | 13 a 14; la secuencia entera en 3 de 4 (en la base, en algún momento, en 2 de 4) |
 | Distancia genética el año 40 | 10 % a 13 % | 42 % a 47 % |
 | Capacidad sin efecto | menos del 2 % la tiene | menos del 4 % |
 
 La población dura los 40 años sin siembra en las ocho ejecuciones. Con la mortalidad de la base,
 el nivel medio no se mueve desde que el tablero se llena. Con diez veces más, sigue subiendo
-durante los 40 años, cada vez más despacio.
+durante los 40 años, cada vez más despacio. Más mortalidad es también más nacimientos: de 657 000
+a 797 000 en 40 años, frente a unos 80 000 en la base.
 
 Con más mortalidad, las primeras letras del gen quedan fijadas (las cinco primeras de las 13 de
 nivel, en el 99 % o más de los organismos en las cuatro semillas) y las últimas no (la última,
@@ -419,33 +431,39 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
 ## Hallazgos
 
 - **8.1. La vida se enciende sola.** Con la base (luz 4), en las 6 semillas del tablero pequeño y
-  en las 4 del grande: aparece una población que cría y se mantiene sin reponer, y dura al menos
-  40 años. Un cromosoma al azar cubre gastos 1 vez de cada 99 600; hicieron falta 6 551 organismos
-  (mediana), 15 veces menos.
-- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta 110 veces menos
-  organismos que sorteando; con luz 2,4, 760 veces menos. Con luz 2,1, que exige las 17 letras
+  en las 4 del grande: aparece una población que cría y se mantiene sin reponer. Las cuatro que se
+  siguieron 40 años, en el tablero pequeño, duraron todo ese tiempo. Un cromosoma al azar cubre
+  gastos 1 vez de cada 99 600; hicieron falta 6 551 organismos (mediana), entre 10 y 13 veces
+  menos que sorteando.
+- **8.2. Cuanto más improbable, más se nota la selección.** Con luz 3 hacen falta unas 90 veces
+  menos organismos que sorteando; con luz 2,4, unas 700. Con luz 2,1, que exige las 17 letras
   exactas (1 cromosoma de cada 1 030 millones), se enciende en 3 de 6 semillas en 20 años, tras
-  crear unos 100 000 organismos.
+  crear unos 100 000 organismos; contando las que no, un encendido por cada 330 000.
 - **8.3. Hace falta herencia.** Sin ella, con luz 6 o menos no se enciende en ninguna semilla en
   20 años. Con luz 20 y 10 sí queda una población, porque salen muchos cromosomas válidos por
-  azar, pero no mejora: su nivel medio es el de un cromosoma válido al azar.
-- **8.4. La clonación de la nota no es imprescindible, pero ahorra diez veces.** Sin clones
-  también se enciende con luz 4, con 65 590 organismos en vez de 6 551: los que corresponden a
-  esperar el cromosoma bueno. Con clones, el linaje que acaba criando pasa antes una mediana de 275
-  días sin criar, mejorando por mutación mientras la clonación lo mantiene.
-- **8.5. Toda la población desciende de un solo organismo al azar** cuando la luz es poca (4 o
-  menos): un único fundador en todas las semillas.
+  azar, pero no mejora: su nivel medio queda por debajo del de un cromosoma válido al azar.
+- **8.4. La clonación de la nota no es imprescindible, y ahorra unas diez veces cuando el
+  cromosoma bueno es raro (luz 4).** Sin clones también se enciende con luz 4, con 65 590
+  organismos en vez de 6 551: los que corresponden a esperar el cromosoma bueno. Con clones, el
+  linaje que acaba criando pasa antes una mediana de 275 días sin criar, mejorando por mutación
+  mientras la clonación lo mantiene.
+- **8.5. Toda la población desciende de un solo organismo al azar** cuando el cromosoma viable es
+  muy raro: un único fundador en todas las semillas con luz 4 o menos, con clones y la secuencia
+  de la nota.
 - **8.6. Lo que no sirve no se selecciona.** La capacidad sin efecto, igual de probable que la
-  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39), y su
-  nivel no sube.
+  fotosíntesis, solo está en la población cuando la traía el fundador (1 semilla de 39). Con otras
+  tablas la lleva más del 80 % de la población en 23 de 36 semillas, y su nivel se queda entre 1 y
+  4,4 (un año después de encenderse).
 - **8.7. Con el tablero lleno la mejora se para, salvo que haya recambio.** Con la mortalidad de
-  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más mortalidad sube de
-  8,2 (año 4) a 11,5 (año 40) y aparece la secuencia entera en 3 de 4 semillas.
+  la base el nivel medio se queda en 9,1 del año 2 al 40. Con diez veces más mortalidad, y unas
+  nueve veces más nacimientos, sube de 8,2 (año 4) a 11,5 (año 40). La secuencia entera aparece en
+  los dos casos.
 - **8.8. El gen se conserva y el resto del cromosoma deriva.** A los 40 años con más mortalidad,
   dos organismos difieren en el 44 % de sus letras, y las cinco primeras letras de nivel del gen
   las tiene el 99 % o más.
-- **8.9. No depende de la secuencia ni de la tasa de mutación.** Se enciende con las seis tablas
-  sorteadas y con mutaciones de 0,0005 a 0,03 por letra; con más mutación, antes.
+- **8.9. Se enciende con todas las secuencias y mutaciones probadas, pero el esfuerzo cambia
+  mucho:** de 125 a 19 384 organismos creados según la secuencia, y de 17 202 a 3 193 al subir la
+  mutación de 0,0005 a 0,03 por letra.
 
 ## Notas y límites
 
@@ -461,7 +479,7 @@ anterior. Mientras, el resto del cromosoma se va diferenciando: dos organismos d
   energía.
 - **«Organismos creados» compara cosas algo distintas.** Los clones no son sorteos nuevos, y el
   cálculo de «al azar haría falta» es la media de sorteos necesarios, no la mediana (la mediana es
-  0,69 veces la media). Las diferencias que se comentan son de 15 veces en adelante.
+  0,69 veces la media). Por eso en los hallazgos se compara media con media.
 - **Seis semillas por caso** (cuatro en el tablero grande y en las de 40 años). Las medianas de
   días tienen mucho margen: con luz 4 van de 101 a 1 803.
 - **Los 20 años son un límite de la ejecución**, no del modelo: las tres semillas de luz 2,1 que no
@@ -481,7 +499,8 @@ entrada propia en el selector de la app, con su descripción, y resultados. Con 
 apagadas, que es como están por defecto, la primera parte da lo mismo número a número.
 
 **En una frase:** las capacidades compiten por el sitio, pero esa competencia no da formas de vida
-distintas: con poco sitio todos renuncian a lo mismo (ver «Hallazgos de la segunda parte»).
+distintas que duren: con poco sitio todos conservan la fotosíntesis, y qué más se pierde depende de
+la tabla de código (ver «Hallazgos de la segunda parte»).
 
 Encargo de Juan Luis del 2026-12-25:
 
@@ -553,6 +572,14 @@ primera parte, número a número.
 | `velocidadCromosoma` | 0,5 | velocidad con el nivel 14 de movilidad |
 | `reproduccionCromosoma` | `no` | `si`: la probabilidad de intentar criar se lee del cromosoma |
 | `probCriaSinCodigo` | 0,002 | probabilidad por ciclo de intentar criar sin el código de la reproducción |
+
+Desde el 2026-12-26 se pueden leer también del cromosoma, cada una con su opción, el almacenamiento
+(`almacenCromosoma`), el umbral de reproducción (`umbralCromosoma`), la energía que se da a la cría
+(`reservaCromosoma`), la distancia de nacimiento (`distanciaCromosoma`) y la longevidad
+(`longevidadCromosoma`). Las pidió Juan Luis («que más capacidades dependan del cromosoma»); la lista
+concreta y los valores por defecto son de Claude, **sin revisar por Juan Luis**. En las corridas de
+esta ficha están apagadas y no hay nada medido con ellas. Las reglas, en
+[ESPECIFICACION.md](../../ESPECIFICACION.md).
 
 **Decisiones**
 
@@ -651,7 +678,8 @@ la diversidad en este modelo.
 
 Tablero de 64 × 32, 6 semillas, 40 años. Las cifras son de los años 20 a 40: media de las
 semillas ± error típico. En las 36 simulaciones el arranque acaba (entre el día 88 y el 1 721) y
-toda la población desciende de un solo organismo al azar.
+toda la población desciende de un solo organismo al azar. **Con 102 letras, las medias de todas
+las tablas son de 5 semillas:** la 2 se extingue el día 1 126.
 
 #### Los tipos (`capacidades-LN.txt`)
 
@@ -669,7 +697,8 @@ toda la población desciende de un solo organismo al azar.
 Juntando las semillas, el número efectivo de tipos es 1,57 ± 0,07 con los cromosomas cortos (34,
 51 y 68 letras; 18 simulaciones) y 2,14 ± 0,19 con los largos (150 y 300; 12 simulaciones).
 Conviven dos tipos o más en el 65 ± 6 % de las muestras con los cortos y en el 90 ± 4 % con los
-largos. **Sale al revés de lo que pedía la hipótesis: hay más tipos cuanto más sitio hay.**
+largos. **Sale al revés de lo que pedía la hipótesis: hay más tipos cuanto más largo es el
+cromosoma.** No se sabe si es por el sitio: la medida cuenta códigos, y en uno largo aparecen más.
 
 El criterio de biodiversidad, tal como se fijó, se cumple con todas las longitudes menos con 34.
 Pero hay que mirar qué tipos son los que conviven:
@@ -695,8 +724,12 @@ Con cualquier longitud, los tipos que conviven son la misma planta con el códig
 | 150 | 48 ± 9 % | 52 ± 9 % | 0,17 ± 0,07 % | 0,21 ± 0,11 % |
 | 300 | 53 ± 6 % | 47 ± 6 % | 0,15 ± 0,06 % | 0,14 ± 0,07 % |
 
-Los cazadores (con ataque y sin luz bastante) no pasan del 0,6 % con ninguna longitud. El 99,9 %
-o más de los organismos tiene el código de la fotosíntesis: **todos viven de la luz.**
+Los cazadores (con ataque y sin luz bastante) no pasan del 0,6 % de media con ninguna longitud. El
+99,9 % de los organismos tiene el código de la fotosíntesis, y entre el 99,3 % (68 letras) y el
+99,8 % cubre sus gastos con la luz (plantas más mixtos): **casi todos viven de la luz.** Hay, eso
+sí, oleadas de cazadores: en 10 de 40 simulaciones (las 36 y las 4 del tablero grande) pasan del
+20 % en alguna muestra con el tablero poblado, y en una (68 letras, semilla 2) llegan al 83 % de
+517 organismos. Casi todas duran menos de un año (mirado después de ver los datos).
 
 #### Los niveles: la competencia por el sitio sí existe
 
@@ -715,33 +748,42 @@ o más de los organismos tiene el código de la fotosíntesis: **todos viven de 
   llegar a las 102 letras en las que ya caben todas las capacidades: que quepan no quiere decir
   que sea igual de fácil encontrarlas. Lo más probable (no está medido) es que en un cromosoma
   largo haya más sitios donde puede aparecer el código de una capacidad sin estropear otra.
-- **Con poco sitio se renuncia siempre a lo mismo y en el mismo orden.** La fotosíntesis no baja
-  (entre 10,2 y 11,4 con todas las longitudes). Lo primero que se pierde es la defensa (de 12,0 a
-  1,1), después la reproducción (de 10,0 a 3,5). Con 34 letras, dos semillas de seis acaban sin el
-  código de la reproducción y una, sin ninguna capacidad más que la fotosíntesis (`F----`, el 100 %
-  de la población).
-- **Reproducción:** seleccionada con todas las longitudes (entre 3,5 y 10 puntos por encima de la
-  capacidad sin efecto).
+- **Con poco sitio se conserva la fotosíntesis y casi se pierde la defensa** (con esta tabla de
+  código; con otras, lo que se pierde cambia: ver 8.11). La fotosíntesis no
+  baja (entre 10,2 y 11,4 con todas las longitudes). La defensa baja en todas las semillas (de
+  12,0 a 1,1 de media). La reproducción baja de media de 10,0 a 3,5, pero depende de la semilla:
+  con 34 letras, 9,9, 4,3, 0, 5,7, 0,9 y 0 (semillas 1 a 6). Dos semillas de seis acaban sin su
+  código y una, sin ninguna capacidad más que la fotosíntesis (`F----`, el 100 % de la población).
+- **Reproducción:** seleccionada con 51 letras o más (entre 5,2 y 10 puntos por encima de la
+  capacidad sin efecto). Con 34 no está claro: 3,5 ± 1,6, y solo en 4 de 6 semillas.
 - **Defensa:** seleccionada con todas las longitudes. Con 150 y 300 letras la tiene el 98 % o más.
 - **Ataque:** por encima de la capacidad sin efecto con todas las longitudes (de 0,23 ± 0,08 con 34
   letras a 3,8 ± 0,7 con 300), pero casi siempre por debajo de la defensa. Lo tiene entre el 20 %
   y el 52 % de la población.
 - **Movilidad:** no se distingue de la capacidad sin efecto (la diferencia va de 0,00 ± 0,01 a
-  0,08 ± 0,19), salvo quizá con 300 letras (0,39 ± 0,26, y la tiene el 25 ± 13 % de la población,
-  con niveles de 1 a 3: velocidades de 0,04 a 0,1, que casi no cuestan).
+  0,08 ± 0,19), salvo quizá con 300 letras, donde no se puede decidir (0,39 ± 0,26, y la tiene el
+  25 ± 13 % de la población, con niveles de 1 a 3: velocidades de 0,04 a 0,1, que casi no
+  cuestan).
 
 #### La depredación
 
 | Letras | Muertes por depredación | Brotes | Semillas con más de 10 años seguidos de depredación |
 |---|---|---|---|
-| 34 | 3,0 ± 0,9 % | 2,6 ± 1,4 % | 1 (la 4, del año 7 al 18) |
-| 51 | 20 ± 14 % | 22 ± 15 % | 1 (la 1, del año 13 al 38) |
-| 68 | 25 ± 14 % | 30 ± 16 % | 1 (la 2, del año 9 al 40, el final) |
-| 102 | 1,5 ± 0,3 % | 0,2 ± 0,1 % | 0 |
-| 150 | 4,8 ± 1,7 % | 4,8 ± 2,3 % | 0 |
-| 300 | 4,2 ± 1,3 % | 3,4 ± 2,1 % | 0 |
+| 34 | 5,4 ± 2,4 % | 2,6 ± 1,4 % | 1 (la 4, del año 7 al 18) |
+| 51 | 27 ± 14 % | 22 ± 15 % | 1 (la 1, del año 13 al 38) |
+| 68 | 35 ± 14 % | 30 ± 16 % | 1 (la 2, del año 9 al 40, el final) |
+| 102 | 1,6 ± 0,3 % | 0,2 ± 0,1 % | 0 |
+| 150 | 10 ± 5 % | 4,8 ± 2,3 % | 0 |
+| 300 | 7,6 ± 3,3 % | 3,4 ± 2,1 % | 0 |
 
 ![Parte de las muertes que son por depredación según la longitud del cromosoma](imagenes/capacidades-depredacion.svg)
+
+**Cifras corregidas el 26-12-2026.** «Muertes por depredación» es ahora el total de comidos entre
+el total de muertes de los años 20 a 40 de cada semilla (`herramientas/recalcula-auditoria.mjs`).
+Antes, y así siguen el informe `.txt` y la gráfica, era la media de los cocientes de cada muestra,
+que da el mismo peso a una época con pocas muertes que a otra con muchas y las rebajaba: 3,0, 20,
+25, 1,5, 4,8 y 4,2 %. La energía que viene de presas tiene el mismo defecto y no se puede rehacer
+con lo guardado.
 
 «Años seguidos de depredación» es la racha más larga de muestras en que la depredación es al
 menos la mitad de las muertes (medida añadida después de ver los resultados, contando los 40
@@ -751,7 +793,7 @@ Hay dos estados, y la misma simulación puede pasar de uno a otro:
 
 - **Paz.** El tablero está lleno (unos 2 000 organismos en 2 048 casillas) y casi nadie muere
   comido.
-- **Todos contra todos.** Del 87 % al 97 % de las muertes son por depredación y el tablero se
+- **Todos contra todos.** Del 93 % al 98 % de las muertes son por depredación y el tablero se
   queda, de media, entre un tercio y la mitad (de 620 a 970 organismos en las tres rachas largas).
   No hay cazadores y presas: del 80 % al 93 % de los organismos son del mismo papel, el mixto, que
   hace la fotosíntesis y se come a sus vecinos, que son sus parientes. Los cazadores sin luz
@@ -760,9 +802,9 @@ Hay dos estados, y la misma simulación puede pasar de uno a otro:
 
 | Racha larga | Organismos | Muertes por depredación | Energía de presas | Ataque | Defensa | Fotosíntesis | Tipo más frecuente |
 |---|---|---|---|---|---|---|---|
-| 34 letras, semilla 4 | 619 | 96 % | 20 % | 1,9 | 0,1 | 12,7 | `FA--R` |
-| 51 letras, semilla 1 | 698 | 97 % | 21 % | 4,1 | 3,5 | 13,3 | `FAD-R` |
-| 68 letras, semilla 2 | 974 | 87 % | 12 % | 6,4 | 6,5 | 10,3 | `FAD-R`, y desde el año 24 `FADMR` |
+| 34 letras, semilla 4 | 619 | 97 % | 20 % | 1,9 | 0,1 | 12,7 | `FA--R` |
+| 51 letras, semilla 1 | 698 | 98 % | 21 % | 4,1 | 3,5 | 13,3 | `FAD-R` |
+| 68 letras, semilla 2 | 974 | 93 % | 12 % | 6,4 | 6,5 | 10,3 | `FAD-R`, y desde el año 24 `FADMR` |
 
 ![Una simulación con el cromosoma de 51 letras](imagenes/capacidades-historia-51.svg)
 
@@ -778,12 +820,13 @@ Con 300 letras (semilla 2) hay un brote al principio (el 93 % de las muertes ent
 4), la defensa llega a 13 antes del año 8 y desde entonces la depredación se queda entre el 2 % y
 el 4 % de las muertes: la «paz armada» del experimento 6.
 
-**Una extinción.** Con 102 letras, la semilla 2 se queda sin organismos el día 1 126, ya pasado
-el arranque (que acabó el día 282 y no vuelve a activarse). Venía de un «todos contra todos» con
-unos 620 organismos, casi todos sin defensa. Un linaje con ataque 1,2, defensa 2,6 y fotosíntesis
-de nivel 7,0, justo por debajo de lo que hace falta para cubrir gastos (7,07), se los come a todos
-en 100 días; cuando ya no queda a quién comerse, muere de hambre en otros 100. Es 1 de 36; en el
-experimento 6 no hubo ninguna en 130 ejecuciones.
+**Una extinción.** Con 102 letras, la semilla 2 se queda sin organismos el día 1 126, ya pasado el
+arranque (que acabó el día 282 y no vuelve a activarse). Venía de un «todos contra todos» con unos
+620 organismos, casi todos sin defensa. Un linaje con ataque 1,2, defensa 2,6 y fotosíntesis de
+nivel 7,0, justo por debajo de lo que hace falta para cubrir gastos (7,07), se los come a todos en
+100 días; cuando ya no queda a quién comerse, muere de hambre en otros 100. Es 1 de 36. (En el
+experimento 6 no hubo ninguna en 130 ejecuciones, pero con un solo caso la diferencia no dice
+nada: p = 0,29.)
 
 #### Los controles: combate al azar y sin ataque (`capacidades-azar-LN.txt`, `capacidades-sin-ataque-LN.txt`)
 
@@ -793,29 +836,35 @@ no`) solo quedan la fotosíntesis, la movilidad y la reproducción.
 
 | Caso | Organismos | N.º efectivo de tipos | Conviven | Muertes por depredación | Fotosíntesis | Reproducción | Defensa | Ataque | Movilidad menos sin efecto |
 |---|---|---|---|---|---|---|---|---|---|
-| 51 letras | 1 770 ± 200 | 1,60 ± 0,06 | 72 ± 6 % | 20 ± 14 % | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 | 0,00 ± 0,01 |
-| 51, combate al azar | 1 320 ± 250 | 1,17 ± 0,06 | 20 ± 11 % | 87 ± 11 % | 13,2 ± 0,4 | 6,7 ± 1,0 | 5,9 ± 1,0 | 4,2 ± 1,1 | 0,45 ± 0,51 |
+| 51 letras | 1 770 ± 200 | 1,60 ± 0,06 | 72 ± 6 % | 27 ± 14 % | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 | 0,00 ± 0,01 |
+| 51, combate al azar | 1 320 ± 250 | 1,17 ± 0,06 | 20 ± 11 % | 95 ± 3 % | 13,2 ± 0,4 | 6,7 ± 1,0 | 5,9 ± 1,0 | 4,2 ± 1,1 | 0,45 ± 0,51 |
 | 51, sin ataque | 2 050 ± 0 | 1,01 ± 0,00 | 0 % | — | 9,7 ± 0,3 | 10,9 ± 0,5 | — | — | 0,00 ± 0,00 |
-| 150 letras | 2 040 ± 6 | 1,89 ± 0,10 | 92 ± 3 % | 4,8 ± 1,7 % | 10,6 ± 0,4 | 8,1 ± 0,7 | 10,0 ± 1,2 | 3,4 ± 0,9 | 0,05 ± 0,03 |
+| 150 letras | 2 040 ± 6 | 1,89 ± 0,10 | 92 ± 3 % | 10 ± 5 % | 10,6 ± 0,4 | 8,1 ± 0,7 | 10,0 ± 1,2 | 3,4 ± 0,9 | 0,05 ± 0,03 |
 | 150, combate al azar | 1 080 ± 200 | 1,40 ± 0,10 | 52 ± 14 % | 98 ± 0 % | 13,0 ± 0,6 | 5,9 ± 1,4 | 12,4 ± 1,4 | 8,9 ± 1,3 | 1,59 ± 0,41 |
 | 150, sin ataque | 2 050 ± 0 | 1,02 ± 0,00 | 0 % | — | 10,1 ± 0,3 | 10,1 ± 0,7 | — | — | −0,02 ± 0,01 |
 
-- **Sin ataque ni defensa hay un solo tipo.** Con las dos longitudes, el 98 % o más de los
-  organismos es `F-R` (fotosíntesis y reproducción, sin movilidad) en las 12 simulaciones, y en
-  ninguna muestra conviven dos tipos. Todos los tipos de la serie principal salen de tener o no
-  los códigos del ataque y de la defensa.
+- **Sin ataque ni defensa hay un solo tipo.** Con las dos longitudes probadas, el 98 % o más de
+  los organismos es `F-R` (fotosíntesis y reproducción, sin movilidad) en las 12 simulaciones, y
+  en ninguna muestra conviven dos tipos. Con 51 y 150 letras, los tipos de la serie principal
+  salen de tener o no los códigos del ataque y de la defensa. Con otras hay más diferencias: la
+  movilidad con 68 y 300 letras, y la reproducción con 34.
 - **El ataque y la defensa le quitan sitio a la reproducción.** En el cromosoma de 51 letras, la
-  reproducción llega a 10,9 ± 0,5 sin ellos y se queda en 5,4 ± 1,1 con ellos. En el de 150, 10,1
-  ± 0,7 frente a 8,1 ± 0,7.
-- **Con el combate al azar, «todos contra todos» es lo normal:** el 87 % de las muertes con 51
-  letras (5 semillas de 6) y el 98 % con 150 (las 6), con el tablero a la mitad o a dos tercios.
-  El 86 % y el 98 % de los organismos son mixtos; los cazadores sin luz bastante, el 0,6 % y el
-  0,7 %. De la energía que ingresa, el 19 % y el 21 % viene de comerse a otro.
-- **Cuando se comen entre sí hay menos tipos, no más:** 1,17 frente a 1,60 con 51 letras y 1,40
+  reproducción llega a 10,9 ± 0,5 sin ellos y se queda en 5,4 ± 1,1 con ellos. En el de 150,
+  10,1 ± 0,7 frente a 8,1 ± 0,7. Quitar el ataque y la defensa quita también la depredación, así
+  que lo que se puede achacar al sitio es la diferencia entre las dos subidas, 5,6 ± 1,2 con 51
+  letras menos 2,0 ± 1,0 con 150: 3,6 ± 1,5 puntos (cuatro grupos de semillas independientes;
+  `herramientas/recalcula-auditoria.mjs`).
+- **Con el combate al azar, «todos contra todos» es lo normal:** el 95 % de las muertes con 51
+  letras (en la semilla 6, el 80 %, porque no empieza hasta el año 33) y el 98 % con 150, con el
+  tablero a la mitad o a dos tercios de media (del 19 % al 92 % según la semilla). El 86 % y el
+  98 % de los organismos son mixtos; los cazadores sin luz bastante, el 0,6 % y el 0,7 %. De la
+  energía que ingresa, el 19 % y el 21 % viene de comerse a otro.
+- **Con el combate al azar hay menos tipos, no más:** 1,17 frente a 1,60 con 51 letras y 1,40
   frente a 1,89 con 150. Casi todos llevan los códigos del ataque (87 % y 99 %) y de la defensa.
-- **La movilidad solo se selecciona así.** Con el combate al azar y 150 letras queda 1,59 ± 0,41
-  por encima de la capacidad sin efecto, y la tiene el 65 ± 15 % de la población (con niveles de
-  hasta 5: velocidad 0,18). Sin ataque, nada: −0,02 ± 0,01.
+- **La movilidad solo se ve seleccionada así.** Con el combate al azar y 150 letras queda
+  1,59 ± 0,41 por encima de la capacidad sin efecto, y la tiene el 65 ± 15 % de la población (con
+  niveles de hasta 5: velocidad 0,18). Con 51 letras no se puede decidir (0,45 ± 0,51). Sin
+  ataque, nada: −0,02 ± 0,01.
 
 #### El tablero grande (`capacidades-grande-L51.txt`)
 
@@ -823,8 +872,8 @@ Tablero de 128 × 64 (8 192 casillas), 51 letras, 4 semillas, 20 años; cifras d
 
 | Tablero | N.º efectivo de tipos | Conviven | Cazadores | Muertes por depredación | Fotosíntesis | Reproducción | Defensa | Ataque |
 |---|---|---|---|---|---|---|---|---|
-| 64 × 32 (años 20 a 40) | 1,60 ± 0,06 | 72 ± 6 % | 0,23 ± 0,15 % | 20 ± 14 % | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 |
-| 128 × 64 (años 10 a 20) | 1,71 ± 0,07 | 86 ± 5 % | 0,46 ± 0,40 % | 27 ± 24 % | 11,1 ± 0,8 | 4,1 ± 1,0 | 4,5 ± 0,8 | 1,9 ± 1,6 |
+| 64 × 32 (años 20 a 40) | 1,60 ± 0,06 | 72 ± 6 % | 0,23 ± 0,15 % | 27 ± 14 % | 11,1 ± 0,6 | 5,4 ± 1,1 | 4,5 ± 1,4 | 1,9 ± 0,8 |
+| 128 × 64 (años 10 a 20) | 1,71 ± 0,07 | 86 ± 5 % | 0,46 ± 0,40 % | 28 ± 24 % | 11,1 ± 0,8 | 4,1 ± 1,0 | 4,5 ± 0,8 | 1,9 ± 1,6 |
 
 Sale lo mismo con cuatro veces más casillas. Tres semillas acaban en paz con el tablero lleno
 (unos 8 180 organismos) y una, la 1, en «todos contra todos»: 1 815 organismos de media, el 98,6 %
@@ -834,48 +883,67 @@ Tampoco aquí aparecen cazadores y presas como dos formas de vida.
 ### Hallazgos de la segunda parte
 
 - **8.10. Las capacidades compiten por el sitio del cromosoma.** La suma de los niveles de las
-  cinco capacidades útiles va de 15 con 34 letras a 37 con 300. Y al quitar el ataque y la defensa
-  de un cromosoma de 51 letras, la reproducción sube de 5,4 a 10,9.
-- **8.11. Con poco sitio, todos renuncian a lo mismo.** La fotosíntesis se queda entre 10 y 11
-  con todas las longitudes; la defensa baja de 12,0 (300 letras) a 1,1 (34), y la reproducción, de
-  10,0 a 3,5.
-- **8.12. Esa competencia no da formas de vida distintas.** Con todas las longitudes, el 99,9 % de
-  los organismos vive de la luz. Los cazadores (con ataque y sin luz bastante) no pasan del 0,7 %
-  en ningún caso, tampoco con el combate al azar. Los tipos que conviven son la misma planta con
-  el código del ataque o sin él.
-- **8.13. Hay más tipos con el cromosoma largo que con el corto,** al revés de lo que pedía la
-  hipótesis: número efectivo de tipos 1,57 ± 0,07 con 34, 51 y 68 letras y 2,14 ± 0,19 con 150 y
-  300. Con sitio de sobra se acumulan códigos que apenas hacen nada.
-- **8.14. Todos los tipos salen del ataque y la defensa.** Sin ellos hay un solo tipo (`F-R`,
-  número efectivo 1,01) con 51 y con 150 letras.
-- **8.15. Se seleccionan la reproducción y la defensa; el ataque, a medias; la movilidad, solo si
-  hay depredación continua.** El ataque queda por encima de la capacidad sin efecto con todas las
-  longitudes, pero lo lleva solo entre el 20 % y el 52 % de la población, casi siempre con menos
-  nivel que la defensa de los demás. La movilidad no se distingue de la capacidad sin efecto salvo
-  con el combate al azar y 150 letras (1,59 ± 0,41 por encima).
+  cinco va de 15 con 34 letras a 37 con 300. Al quitar el ataque y la defensa de un cromosoma de
+  51 letras, la reproducción sube de 5,4 a 10,9; en uno de 150, de 8,1 a 10,1. Con otras dos
+  tablas, de códigos más corrientes, también crece: 15,7 [12,4 a 19,1] y 10,9 [8,6 a 13,2] puntos
+  de 34 a 150 letras. Pero con 34 solo caben dos genes enteros, así que tenía que crecer. Alargar
+  el cromosoma da más sitio y también más posiciones donde puede aparecer un código, y no está
+  separado.
+- **8.11. Con poco sitio se conserva la fotosíntesis, y lo demás que se pierde depende de la tabla
+  de código.** Con la de la nota, la fotosíntesis se queda entre 10,2 y 11,4 con todas las
+  longitudes; la defensa baja de 12,0 (300 letras) a 1,1 (34), y la reproducción, de 10,0 a 3,5.
+  Con 34 letras queda, de la defensa que hay con 150, el 11 % con la tabla de la nota, el 29 % con
+  la 1 y el 74 % con la 2. La reproducción la conservan las 8 poblaciones con la tabla 1; con las
+  otras varía mucho de unas a otras (con la de la nota, 9,9, 4,3, 0, 5,7, 0,9 y 0 según la
+  semilla). El 74 % sale de 7 simulaciones, sin una que se extinguió; con ella no se puede
+  decidir. La tabla 2 cambia también lo fácil que es subir de nivel. Los porcentajes se han
+  calculado después de ver los datos.
+- **8.12. Esa competencia no da formas de vida distintas que duren, salvo excepción.** El 99,9 %
+  de los organismos tiene el código de la fotosíntesis con todas las longitudes, y el 99 % o más
+  cubre sus gastos con la luz. El criterio de biodiversidad fijado (dos tipos con el 10 % o más)
+  se cumple con cinco de las seis longitudes, pero esos tipos son la misma planta con el código
+  del ataque o sin él. Los cazadores (con ataque y sin luz bastante) son de media el 0,7 % o
+  menos; hay oleadas cortas en que pasan del 20 %, en 10 de 40 simulaciones, y no se mantienen.
+  Con otras dos tablas se mantienen en 1 de 48 simulaciones (de 0 a 11 %): fueron la cuarta parte
+  de la población durante 24 años y desaparecieron.
+- **8.13. Hay más tipos con el cromosoma largo que con el corto,** al revés de lo esperado: número
+  efectivo de tipos 1,57 ± 0,07 con 34, 51 y 68 letras y 2,14 ± 0,19 con 150 y 300. La diferencia
+  la sostienen los extremos, 34 y 300 letras. Se repite con otras dos tablas: de 34 a 150 letras,
+  0,78 [0,27 a 1,30] y 0,99 [0,57 a 1,41] tipos más. La medida cuenta códigos, y en un cromosoma
+  largo aparecen más aunque no sirvan.
+- **8.14. Con 51 y 150 letras, todos los tipos salen del ataque y la defensa.** Sin ellos hay un
+  solo tipo (`F-R`, número efectivo 1,01 y 1,02).
+- **8.15. Se seleccionan la reproducción y la defensa; el ataque, a medias; la movilidad, solo en
+  un caso.** El ataque queda por encima de la capacidad sin efecto con todas las longitudes, pero
+  lo lleva solo entre el 20 % y el 52 % de la población, casi siempre con menos nivel que la
+  defensa de los demás. La movilidad solo se ve seleccionada con el combate al azar y 150 letras
+  (1,59 ± 0,41 por encima); con 300 letras, y con 51 y combate al azar, los datos no permiten
+  decidir, como tampoco la reproducción con 34.
 - **8.16. Hay dos estados: paz y todos contra todos.** En paz el tablero está lleno. En el otro,
   un solo tipo que hace la fotosíntesis se come a sus vecinos, el tablero se queda entre un tercio
-  y dos tercios y casi todas las muertes (del 87 % al 98 %) son por depredación. Con el combate determinista
-  dura más de diez años seguidos en 3 simulaciones de 36, todas con 34 a 68 letras; con el
-  combate al azar es lo normal (11 de 12). En el tablero grande pasa igual (1 semilla de 4).
-- **8.17. Cuando se comen entre sí hay menos tipos y mejor fotosíntesis.** Con el combate al azar,
-  el número efectivo de tipos baja de 1,60 a 1,17 (51 letras) y de 1,89 a 1,40 (150), y la
-  fotosíntesis sube de 11 a 13.
+  y dos tercios y casi todas las muertes (más del 90 %) son por depredación. Con el combate
+  determinista dura más de diez años seguidos en 3 simulaciones de 36 (umbral elegido después de
+  ver los datos). Las tres tienen entre 34 y 68 letras, pero son pocas para decir que dependa de
+  la longitud (3 de 18 frente a 0 de 18, p = 0,23). Con el combate al azar es lo normal (11 de
+  12). En el tablero grande pasa igual (1 semilla de 4).
+- **8.17. Con el combate al azar hay menos tipos y mejor fotosíntesis.** Comparado con el
+  determinista, el número efectivo de tipos baja de 1,60 a 1,17 (51 letras) y de 1,89 a 1,40
+  (150), y la fotosíntesis sube de 11 a 13.
 - **8.18. Puede extinguirse.** En 1 de las 52 simulaciones con ataque (102 letras, semilla 2), un
-  linaje con ataque y fotosíntesis justo por debajo de lo que hace falta para vivir se come a
-  toda la población y muere de hambre el día 1 126. En el experimento 6 no hubo ninguna extinción
-  en 130 ejecuciones.
+  linaje con ataque y fotosíntesis justo por debajo de lo que hace falta para vivir se come a toda
+  la población y muere de hambre el día 1 126.
 
 **Las predicciones.** La paz armada con el cromosoma largo: sí (defensa 12 con 300 letras), aunque
 el ataque no queda «sin seleccionar» del todo. Brotes repetidos con el cromosoma corto: a medias;
-hay más depredación con 51 y 68 letras, pero por dos semillas con rachas de décadas, y con 34 casi
-no hay. La movilidad no se selecciona: sí. La reproducción sí: sí.
+hay más depredación con 51 y 68 letras, pero por dos semillas con rachas de décadas, y con 34 hay
+poca. La movilidad no se selecciona: sí. La reproducción sí: sí.
 
 **La respuesta a la pregunta del encargo.** Las capacidades compiten por el sitio (8.10), pero en
 este mundo esa competencia no da biodiversidad (8.12, 8.13): todas las casillas son iguales, así
-que hay una sola manera buena de repartir el cromosoma y todos acaban en ella. Lo que el encargo
-deja para más adelante (sustancias tóxicas y nutrientes repartidos de forma desigual) es lo que
-haría que cada sitio premiara un reparto distinto. Es el siguiente paso natural.
+que lo más probable es que haya pocas maneras buenas de repartir el cromosoma y que las ventajas
+sean las mismas en todas partes. Lo que el encargo deja para más adelante (sustancias tóxicas y
+nutrientes repartidos de forma desigual) es lo que haría que cada sitio premiara un reparto
+distinto. Es el siguiente paso natural.
 
 ### Notas y límites de la segunda parte
 
@@ -886,14 +954,20 @@ haría que cada sitio premiara un reparto distinto. Es el siguiente paso natural
 - **No se sabe qué mantiene juntos a los que llevan el ataque y a los que no.** No es solo deriva:
   el código del ataque lo lleva del 20 % al 52 % de la población, y el de la capacidad sin efecto,
   del 1 % al 12 %. Lo más probable es que quien ataca viva en parte de los que pierden la defensa
-  por mutación (del 1,5 % al 5 % de las muertes en paz son por depredación). No está medido.
-- **La depredación tiene mucha varianza.** Las medias de 51 y 68 letras (20 % y 25 % de las
-  muertes) salen de una semilla cada una con décadas de «todos contra todos»; en las otras cinco
-  va del 1 % al 31 %. Con seis semillas no se puede decir con qué frecuencia pasa.
-- **Las rachas de depredación** se midieron después de ver los resultados. Lo demás estaba fijado.
+  por mutación (en paz hay pocas muertes por depredación, pero no cero). No está medido.
+- **La depredación tiene mucha varianza.** Las medias de 51 y 68 letras (27 % y 35 % de las
+  muertes) dependen mucho de una semilla cada una con décadas de «todos contra todos» (97 % y
+  96 %); en las otras cinco va del 1 % al 57 %. Con seis semillas no se puede decir con qué
+  frecuencia pasa.
+- **Las rachas de depredación** se midieron después de ver los resultados. También las oleadas de
+  cazadores. De lo demás, la ficha decía que estaba fijado, pero criterios y resultados entraron
+  en git a la vez (`c6e706a`), así que no se puede comprobar.
+- **La capacidad sin efecto no es una vara exacta:** diferencias con ella de menos de 0,1 puntos
+  no dicen nada.
 - **Un solo valor de casi todo:** mortalidad de 3,5 · 10⁻⁵, intentos de ataque 0,05 por ciclo,
   aprovechamiento de la presa 0,5, velocidad máxima 0,5, probabilidad de criar sin el código 0,002,
-  luz 4 y una sola tabla del código.
+  luz 4 y una sola tabla del código. Los hallazgos 8.10 a 8.13 se han repetido con otras dos
+  ([comprobaciones del 8](../comprobaciones-8/RESULTADOS.md)).
 - **No se ha medido cuánto se solapan las capacidades** (letras que sirven a dos a la vez) en los
   cromosomas cortos.
 - **Las capacidades no cuestan energía.** Con un coste por tenerlas, además del sitio, la
@@ -958,32 +1032,35 @@ típico; entre una y dos veces, que apunta a ello; por debajo, que no se ve dife
 comparaciones: alguna puede pasar del doble por azar, así que cuenta más lo que salga igual en las dos
 configuraciones o en los dos tipos de umbral.
 
-**Resultado (sin revisar por Juan Luis).** El umbral no aumenta de forma general ni la depredación ni
-la biodiversidad. Medias de las seis semillas ± error típico, y entre corchetes la diferencia con «sin»
+**Resultado (sin revisar por Juan Luis).** No se ha visto que el umbral aumente de forma general
+ni la depredación ni la biodiversidad. Con luz 4 el margen es enorme: con el umbral fijo, la
+diferencia de muertes por depredación es de 5 ± 20 puntos, así que no se descarta ni un aumento ni
+una bajada grandes. Las muertes por depredación están recalculadas el 26-12-2026 con los totales,
+como arriba. Medias de las seis semillas ± error típico, y entre corchetes la diferencia con «sin»
 dividida por su error típico:
 
 | | sin | fijo (5) | heredable |
 |---|---|---|---|
-| **Luz 8** · muertes por depredación | 4,2 ± 0,3 % | 5,5 ± 0,4 % [+2,8] | 10,1 ± 5,5 % [+1,1] |
+| **Luz 8** · muertes por depredación | 4,2 ± 0,3 % | 5,0 ± 0,2 % [+2,6] | 10,0 ± 5,4 % [+1,1] |
 | energía de presas | 1,08 ± 0,07 % | 1,40 ± 0,06 % [+3,5] | 2,8 ± 1,6 % [+1,1] |
 | cazadores | 0,56 ± 0,02 % | 0,55 ± 0,05 % [−0,1] | 0,65 ± 0,09 % [+1,0] |
 | n.º efectivo de tipos | 2,33 ± 0,05 | 2,46 ± 0,07 [+1,6] | 2,26 ± 0,04 [−1,0] |
 | distancia genética | 25,9 ± 1,7 % | 25,4 ± 1,4 % [−0,2] | 24,6 ± 1,7 % [−0,6] |
-| **Luz 4** · muertes por depredación | 12,3 ± 8,3 % | 21 ± 15 % [+0,5] | 7,3 ± 1,7 % [−0,6] |
+| **Luz 4** · muertes por depredación | 17 ± 12 % | 22 ± 15 % [+0,2] | 12,9 ± 4,2 % [−0,3] |
 | energía de presas | 0,8 ± 0,7 % | 2,8 ± 2,7 % [+0,7] | 0,3 ± 0,1 % [−0,7] |
 | cazadores | 0,50 ± 0,28 % | 0,47 ± 0,31 % [−0,1] | 0,37 ± 0,12 % [−0,4] |
 | n.º efectivo de tipos | 2,04 ± 0,04 | 1,77 ± 0,09 [−2,7] | 1,86 ± 0,08 [−2,0] |
 | distancia genética | 26,5 ± 1,7 % | 24,0 ± 0,9 % [−1,4] | 25,3 ± 1,4 % [−0,6] |
 
-- **Depredación:** solo aumenta, según el criterio, con luz 8 y umbral fijo, y poco: del 4,2 % al 5,5 %
-  de las muertes. No se repite con luz 4. Lo que apunta el heredable con luz 8 se debe a una sola
-  semilla (la 5, con el 38 %); las otras cinco están entre el 3 y el 5,5 %, como sin umbral.
+- **Depredación:** solo aumenta, según el criterio, con luz 8 y umbral fijo, y poco: del 4,2 % al
+  5,0 % de las muertes. No se repite con luz 4. Lo que apunta el heredable con luz 8 se debe a una
+  sola semilla (la 5, con el 37 %); las otras cinco están entre el 3 y el 6 %, como sin umbral.
 - **Biodiversidad:** no aumenta en ningún caso. Con luz 4 hay menos tipos efectivos: baja con el umbral
   fijo y apunta a bajar con el heredable (1,99 veces). Con luz 8 y umbral fijo apunta a subir.
-- **Las etapas de mucha depredación dependen de la semilla.** Con más del 35 % de las muertes hay una
-  semilla de seis en tres casos: luz 4 sin umbral (la 2, 54 %), luz 4 con umbral fijo (la 6, 96 %) y luz 8
-  heredable (la 5, 38 %). Aparecen con umbral y sin él; seis semillas no bastan para saber si el umbral
-  cambia su frecuencia.
+- **Las etapas de mucha depredación dependen de la semilla.** Con más del 35 % de las muertes hay
+  una semilla de seis en tres casos: luz 4 sin umbral (la 2, 80 %), luz 4 con umbral fijo (la 6,
+  96 %) y luz 8 heredable (la 5, 37 %). Aparecen con umbral y sin él; seis semillas no bastan para
+  saber si el umbral cambia su frecuencia.
 - **El umbral sí actúa:** descarta por parentesco entre el 27 y el 36 % de los encuentros
   de un organismo con ataque con un vecino (muchos de los demás tampoco acaban en caza, por la defensa). El heredable, que empieza
   entre 2 y 8, queda de media en 6,2 ± 0,3 con luz 8 y en 4,9 ± 0,5 con luz 4.
@@ -1132,8 +1209,8 @@ tipo**, y entonces todo da lo mismo que antes, número a número.
   «Capacidades» dibuja la media de cada tipo, y al pulsar en un organismo salen todos sus niveles.
 - **Para medir:** `herramientas/cromosoma-capacidades.mjs` añade cuántos ataques y cuántas defensas
   lleva cada organismo, y qué parte de las peleas y de los comidos es de cada tipo.
-- **Sin resultados todavía.** La comparación de 1, 2, 3 y 4 tipos está preparada (ver
-  [«Corridas de los tipos de ataque»](#corridas-de-los-tipos-de-ataque)).
+- **Resultados:** la comparación de 1, 2, 3 y 4 tipos está hecha (ver [«Resultados de los tipos de
+  ataque»](#resultados-de-los-tipos-de-ataque)).
 - Tests: `tests/cromosoma-tipos-ataque.test.js` (18).
 
 | Decisión | Quién | Por qué |
@@ -1225,8 +1302,12 @@ funcionan.
 
 #### Resultados de los tipos de ataque
 
-Medias de los años 50 a 100 ± error típico, 6 semillas. La tabla entera, con las 16 medidas y los
-veredictos, en `resultados/tipos/comparacion.txt`; cada serie, en `resultados/tipos/`.
+Medias de los años 50 a 100 ± error típico, 6 semillas; con cuatro tipos y la regla `azar`, 5 (150
+letras) y 4 (300), porque las demás se extinguen. Cada serie está en `resultados/tipos/`. La tabla
+entera, con las 16 medidas y los veredictos, sale con el comparador (la orden está arriba):
+`resultados/tipos/comparacion.txt` está vacío y se rehará cuando estén los totales de la
+depredación (ver el aviso). Los valores p de este apartado son de pruebas exactas de permutaciones
+entre semillas, no previstas en el diseño y sin corregir por hacer muchas.
 
 | Con 150 letras | 1 tipo | 2 tipos | 3 tipos | 4 tipos | Sin ataques (4 códigos) |
 |---|---|---|---|---|---|
@@ -1251,64 +1332,151 @@ veredictos, en `resultados/tipos/comparacion.txt`; cada serie, en `resultados/ti
 La columna «sin ataques» cuenta los cuatro tipos. El comparador, para el criterio, la recalcula con los
 mismos tipos que cada serie.
 
-**Extinciones.** Tres de las 60 simulaciones con ataques, todas con 4 tipos y la regla `azar`. Solo una es de la
-depredación: con 150 letras, semilla 6, un linaje armado se come a una población ya asentada (del 78 % al 95 % de las
-muertes) y desaparece el año 23. Las otras dos, con 300 letras, son arranques fallidos: la semilla 5
-muere antes del primer año, y la 3 vive cinco años con un solo linaje cuya fotosíntesis, 7,06, no llega a
-los 7,07 que hacen falta. Las medias de 4 tipos son, por eso, de 5 y de 4 semillas.
+**Aviso (26-12-2026): las muertes por depredación de estas tablas están rebajadas.** Son la media
+de los cocientes de cada muestra, no el cociente de los totales (ver «Cifras corregidas» en la
+segunda parte), y los CSV solo guardan una muestra de cada 20, así que no se pueden rehacer.
+Pesando cada muestra guardada por sus nacimientos sale esta estimación
+(`herramientas/recalcula-auditoria.mjs`):
+
+| Muertes por depredación, estimación | 1 tipo | 2 tipos | 3 tipos | 4 tipos | 4 tipos, `mejor` |
+|---|---|---|---|---|---|
+| 150 letras | 5,6 ± 0,3 % | 17,2 ± 1,5 % | 27,2 ± 3,8 % | 45,8 ± 4,7 % | 42,6 ± 5,5 % |
+| 300 letras | 7,1 ± 0,6 % | 17,2 ± 2,4 % | 30,4 ± 2,5 % | 36,2 ± 1,8 % | 40,3 ± 2,7 % |
+
+La conclusión se refuerza: cada tipo añade unos 13 ± 1 puntos con 150 letras y 10 ± 1 con 300.
+Solo el paso de 3 a 4 tipos con 300 letras deja de distinguirse (6 puntos más, intervalo del 95 %
+de −1 a 13). Tampoco se ve ya lo que se dice de la regla `mejor` con 300 letras (4 puntos más, de
+−3 a 11). La energía de presas es también una media de cocientes, pero no está rebajada: su
+denominador, la energía que entra, casi no cambia, porque el tablero sigue lleno. Con cuatro tipos
+y 150 letras da 1,45 % pesada y 1,45 % sin pesar, en las mismas muestras. Las demás medidas de las
+tablas no dependen de esto: son partes de las muestras o de la población.
+
+La cifra buena saldrá de repetir las series de 1 y 4 tipos con `--cadaCsv 1`, que guarda todas las
+muestras; la tanda se hizo el 28-12-2026 (`comprobaciones-8`) y falta analizarla.
+
+**Extinciones.** Tres de las 60 simulaciones con ataques, todas con 4 tipos y la regla `azar`; con
+`mejor` no se extingue ninguna de las 12. Solo una es de la depredación: con 150 letras, semilla
+6, un linaje armado se come a una población ya asentada (del 78 % al 95 % de las muertes) y
+desaparece el año 23. Las otras dos, con 300 letras, son arranques fallidos: la semilla 5 muere
+antes del primer año, y la 3 vive cinco años con un solo linaje cuya fotosíntesis, 7,06, no llega
+a los 7,07 que hacen falta. Que esas dos son arranques fallidos se decidió después de ver los
+datos: para la herramienta, las 12 de `azar` acaban el arranque. Las medias de 4 tipos son, por
+eso, de 5 y de 4 semillas. Un caso entre 22 es compatible con una frecuencia de entre el 0,1 % y
+el 23 %, y no permite decir que con más tipos haya más extinciones (0 de 36 con uno a tres tipos,
+p = 0,38).
 
 **Las cuatro preguntas**
 
-1. **¿Más biodiversidad?** Con el criterio fijado, no: en ninguna semilla conviven dos armamentos en más de
-   la mitad de las muestras (la que más, un 32 %). Sí conviven más a menudo cuantos más tipos hay. La otra
-   parte del criterio, la distancia genética, baja en vez de subir, pero no vale como prueba de menos
-   diversidad (ver los límites).
-2. **¿Más depredación?** Sí, y mucho: cada tipo añade 8,2 ± 0,8 puntos a las muertes por depredación con 150
-   letras y 6,5 ± 0,3 con 300.
-3. **¿Depende del sitio?** La respuesta a la primera pregunta es la misma con 150 y con 300. Lo único que
-   cambia es que, con 4 tipos, las armas conviven más con 150 letras (23,6 % frente a 14,9 %, 2,3 veces el
-   error); con 2 y con 3 no se ve diferencia.
+1. **¿Más biodiversidad?** Con el criterio fijado, no: en ninguna semilla conviven dos armamentos
+   en más de la mitad de las muestras (la que más, un 32 %). Sí conviven más a menudo cuantos más
+   tipos hay. El criterio pedía además más armamentos que en el control con los mismos tipos: con
+   150 letras los hay (1,34 frente a 1,09 con dos tipos, 1,53 frente a 1,16 con tres y 1,78 frente
+   a 1,20 con cuatro; p = 0,002 en los tres casos) y con 300 no se ve diferencia (1,33 frente a
+   1,28, 1,55 frente a 1,47 y 1,63 frente a 1,61; p = 0,53, 0,33 y 0,89). La distancia genética,
+   que tenía que subir para decir que más tipos dan más biodiversidad, baja, pero no vale como
+   prueba de menos diversidad (ver los límites). Los **códigos** sí conviven: con cuatro tipos hay
+   8,8 ± 0,4 y 9,9 ± 0,4 tipos efectivos de organismo (150 y 300 letras), frente a 1,6 ± 0,1 y
+   2,8 ± 0,3 en el control. Es el número que se había prometido dar sin que decidiera; casi todos
+   son la misma planta con distintos ataques y defensas, como en 8.12.
+2. **¿Más depredación?** Sí, y mucho: cada tipo añade unos 13 ± 1 puntos a las muertes por
+   depredación con 150 letras y 10 ± 1 con 300, según la estimación del aviso (8,2 ± 0,8 y
+   6,5 ± 0,3 con las cifras de las tablas). De uno a cuatro tipos, los comidos por día pasan de
+   3,4 a 52 con 150 letras y de 4,4 a 33 con 300 (también estimado), y las demás muertes se quedan
+   en 57 o 58: la depredación se suma a las otras, no las sustituye. Ataca más gente (del 32 % de
+   la población al 81-84 %) y cada atacante puede con más presas (del 7 % de las parejas al 12 %
+   con 150 letras y al 9,5 % con 300).
+3. **¿Depende del sitio?** La respuesta a la primera pregunta es «no» con 150 y con 300, pero con
+   150 se cumple la mitad del criterio (más armamentos que en el control) y con 300, ninguna. Con
+   4 tipos, además, las armas conviven más con 150 letras (23,6 % frente a 14,9 %, 2,3 veces el
+   error), aunque es una diferencia floja: p = 0,08, y con la regla `mejor` desaparece (17 % y
+   15,5 %). Con 2 y con 3 no se ve.
 4. **¿Cambia el ataque que más mata?** Sí, de 6 a 12 veces en cien años con dos tipos o más. No basta para
    decir que la población se defiende del que manda: con dos tipos, si cada año mandara uno al azar, saldrían
    unos 10 cambios, y salen 9,7 ± 1,8 y 6,2 ± 0,9.
 
-**La otra regla (`mejor`).** Atacar siempre con el ataque más ventajoso da más muertes por depredación con
-300 letras (29,8 ± 1,5 % frente a 24,8 ± 1,0 %) y no se ve diferencia con 150. No hace que convivan más armas.
+**La otra regla (`mejor`).** Atacar siempre con el ataque más ventajoso da más muertes por
+depredación con 300 letras (29,8 ± 1,5 % frente a 24,8 ± 1,0 %) y no se ve diferencia con 150. No
+hace que convivan más armas. (Con la estimación por totales, tampoco se ve diferencia con 300: ver
+el aviso de arriba.)
 
 #### Hallazgos de los tipos de ataque
 
-- **8.26. Cada tipo de ataque añade depredación.** Las muertes por depredación pasan del 5-6 % con un tipo
-  al 31 ± 3 % con cuatro y 150 letras, y al 25 ± 1 % con 300. Aun así todos siguen viviendo de la luz: las
-  presas dan como mucho el 1,4 % de la energía.
-- **8.27. No dan una biodiversidad de armas que dure.** Dos armamentos distintos conviven en el 24 ± 3 % de las
-  muestras con cuatro tipos y 150 letras, y en el 15 ± 2 % con 300; el criterio pedía más de la mitad. Con más
-  tipos conviven más a menudo, pero a ratos.
-- **8.28. Se llevan todas las defensas, pero flojas.** Con cuatro tipos, el 71 ± 4 % (150 letras) y el
-  84 ± 1 % (300) tienen el código de las cuatro, pero su nivel medio baja de 11 a 5 y 6 sobre 14.
-- **8.29. No es solo por falta de sitio.** Con 300 letras caben todas las capacidades enteras y las defensas
-  también se aflojan (de 10,5 a 6,1) y la reproducción baja (de 12,8 a 10,1). Con 150 se aflojan algo más.
-- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18. Pasa en 1 de las 10
-  simulaciones con cuatro tipos y la regla `azar` que superan el arranque. Un solo caso no da una frecuencia.
+- **8.26. Cada tipo de ataque añade depredación.** Con cuatro tipos, los comidos por día se
+  multiplican por 15 con 150 letras y por 7 con 300, y las demás muertes no cambian. La parte de
+  las muertes que son por depredación pasa del 6-7 % a cerca del 46 % y del 36 % (todo ello,
+  estimado con una muestra de cada 20). Casi todos, el 99 % de media, siguen viviendo de la luz, y
+  las presas dan como mucho el 1,4 % de la energía; en muestras sueltas los cazadores llegan al
+  20 %, y al 27 % con tres tipos. *En revisión: esos porcentajes son una estimación. Los
+  publicados al principio, del 5-6 % al 31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de
+  cada muestra y estaban rebajados. Falta la cifra con todas las muestras: repetir las series de 1
+  y 4 tipos con `--cadaCsv 1`, hecho el 28-12-2026 (`comprobaciones-8`) y sin analizar todavía.*
+- **8.27. No dan una biodiversidad de armas que dure.** Dos armamentos distintos conviven en el
+  24 ± 3 % de las muestras con cuatro tipos y 150 letras, y en el 15 ± 2 % con 300; el criterio
+  pedía más de la mitad, y ninguna de las 21 simulaciones con cuatro tipos que sobreviven pasa del
+  32 %. Con más tipos conviven más a menudo, pero a ratos: la racha más larga dura unos ocho años.
+  Con 300 letras, además, no se ven más armamentos que en el control sin ataques (que no es una
+  referencia limpia; ver los límites). Lo que sí conviven son los códigos: de 9 a 10 tipos
+  efectivos, frente a 2 o 3 en el control, casi todos la misma planta con distintos ataques y
+  defensas.
+- **8.28. Se reparten la defensa.** Con cuatro tipos, el 71 ± 4 % (150 letras) y el 84 ± 1 % (300)
+  tienen el código de las cuatro. En total llevan el doble de defensa que con un tipo, pero cada
+  una se queda en la mitad: de 11 a 5 y a 6 sobre 14. La suma de las defensas, con 1, 2, 3 y 4
+  tipos, es 11,2, 16,5, 19,3 y 20,7 con 150 letras, y 10,5, 17,3, 21,7 y 24,3 con 300. Contando
+  solo a quien lleva cada defensa, baja lo mismo (de 11,4 a 5,7 y de 10,8 a 6,4). Los ataques
+  también se aflojan (de 6,2 a 3,5 y de 6,0 a 3,4 en quien los lleva), y aun así las defensas
+  protegen menos: las parejas comibles pasan del 2 % al 8-10 %. *Lectura posterior: la medida
+  estaba prevista, pero sin criterio.*
+- **8.29. La falta de sitio no lo explica todo.** Con 300 letras caben enteras todas las
+  capacidades, y aun así cada defensa baja de 10,5 a 6,1 (4,5 ± 0,8, p = 0,010) y la reproducción
+  de 12,8 a 10,1 (p = 0,005). No se sabe por qué (ver los límites). Con 150 letras la bajada solo
+  apunta a ser mayor (1,5 ± 1,1 más); con cuatro tipos sí queda más baja cada defensa (5,2 frente
+  a 6,1, p = 0,008). *Análisis hecho después de ver los datos: la pregunta 3 era sobre la
+  biodiversidad de armas.*
+- **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18. Con
+  cuatro tipos, 150 letras y la regla `azar`, un tablero que llevaba diez años lleno se vacía en
+  cuatro. Es un caso entre 22 simulaciones con cuatro tipos (10 con `azar` y 12 con `mejor`), sin
+  contar los dos arranques fallidos. Un solo caso no da una frecuencia.
 
-**Las predicciones.** Más depredación con más tipos: sí. Más con 150 letras que con 300: solo apunta a ello, y
-solo con cuatro tipos. La paz armada con 300 letras: no; casi todos llevan todas las defensas, pero una de
-cada cuatro muertes es por depredación. Que con 300 no convivan armas: sí, según el criterio. Defensas más
-flojas y menos reproducción con 150: sí en las defensas con cuatro tipos; en la reproducción, apunta a ello.
-Que `mejor` dé más depredación: con 300 sí, con 150 no.
+**Las predicciones.** Más depredación con más tipos: sí. Más con 150 letras que con 300: solo
+apunta a ello, y solo con cuatro tipos. La paz armada con 300 letras: no; casi todos llevan todas
+las defensas, pero una de cada cuatro muertes es por depredación (más, según la estimación por
+totales). Que con 300 no convivan armas: sí, según el criterio. Defensas más flojas y menos
+reproducción con 150: sí en las defensas con cuatro tipos; en la reproducción, apunta a ello. Que
+`mejor` dé más depredación: con 300 sí, con 150 no (con la estimación por totales, en ninguna).
 
 **Notas y límites**
 
+- **Qué estaba fijado de antemano.** El plan, las medidas y las predicciones entraron en git
+  (`96fab89`) nueve horas antes que los resultados (`8be8874`). Cubren 8.26 y 8.27; 8.28, 8.29 y
+  8.30 son lecturas posteriores.
+- **Entre 1 y 4 tipos cambia un solo parámetro, pero trae dos cosas a la vez:** más ataques
+  posibles y más defensas que mantener. Y pasar de 150 a 300 letras cambia el sitio y también lo
+  fácil que es encontrar un código.
+- **El control sin ataques no es una referencia limpia para las armas.** Allí las defensas
+  desaparecen y cualquier código de ataque, aunque sea de nivel 1, cuenta como arma: con 300
+  letras va armado el 21 % de la población, casi como con cuatro tipos (22 %), y en una semilla
+  conviven armas en el 27 % de las muestras. No distinguirse de él no demuestra que no haya
+  efecto.
+- **La convivencia de armas depende del corte del 10 %.** Para que convivan dos armamentos tiene
+  que ir armado al menos el 20 % de la población, y eso solo pasa en el 48 % (150 letras) y el
+  44 % (300) de las muestras con cuatro tipos: con ese corte era casi imposible llegar a la mitad.
+  Con lo guardado no se puede saber qué saldría con otro.
 - **La distancia genética no era una buena medida para esto.** El criterio la daba por independiente del
   número de códigos, y no lo es: con más defensas hay más letras que la selección conserva iguales en todos,
   y eso baja la distancia aunque haya la misma diversidad. Con un tipo se conservan tres capacidades (51
   letras) y con cuatro, seis (102): si las demás letras variaran igual, la distancia bajaría del 42 % al
   20 % con 150 letras y del 50 % al 40 % con 300. Baja al 31 % y al 34 %. Haría falta medirla solo en las
   letras que no codifican nada. Se deja el criterio como estaba: el resultado es «no» sin contar con ella.
-- **Por qué se aflojan las defensas con sitio de sobra no está medido.** Una posibilidad es que, con una
-  mutación de 0,005 por letra, cueste más mantener seis capacidades a la vez que tres.
+- **Por qué se aflojan las defensas con sitio de sobra no está medido.** Una posibilidad es que,
+  con una mutación de 0,005 por letra, cueste más mantener seis capacidades a la vez que tres.
+  Otra, que con los ataques repartidos entre cuatro tipos cada defensa pare solo una parte y se
+  seleccione menos; esa no necesita ni falta de sitio ni mucha mutación. Se vería repitiendo 1 y 4
+  tipos con la mitad de mutación y con 600 letras; no está encolado.
 - El comparador contaba las simulaciones extinguidas en «años de caza» y «relevos». Se corrigió después de ver
   los resultados; no toca ninguna medida de las que deciden.
-- Una sola tabla del código, una mutación y una mortalidad.
+- Una sola tabla del código, una mutación y una mortalidad. Aquí no se arregla repitiendo con otra
+  tabla: con `semillaCodigo` distinto de 0, los tipos 2 a 4 dejan de ser igual de fáciles de
+  encontrar que el 1.
 
 ## Tercera parte: un biotopo que no es igual en todas partes
 
@@ -1324,8 +1492,8 @@ Encargo de Juan Luis del 2026-12-25, en el mismo mensaje que la segunda parte:
 > distribuidas no uniformemente por el biotopo, capacidad de absorber cada nutriente del medio, etc.
 
 La segunda parte acabó en que la competencia por el sitio del cromosoma existe, pero no da formas
-de vida distintas, porque todas las casillas son iguales y hay una sola manera buena de repartir
-el cromosoma (hallazgos 8.12 y 8.13). Aquí cada parte del tablero premia un reparto distinto.
+de vida distintas que duren; lo más probable es que sea porque todas las casillas son iguales y las
+ventajas son las mismas en todas partes (hallazgos 8.12 y 8.13). Aquí cada parte del tablero premia un reparto distinto.
 
 ### Preguntas
 
@@ -1455,7 +1623,10 @@ Lo que dicen:
 - **Lo que frena es encontrar el código nuevo, no el sitio.** Los códigos de las capacidades
   nuevas llevan la letra 4, que sale el 1 % de las veces. Es lo que ya pasaba con la defensa y la
   reproducción en la segunda parte, pero aquí hay más códigos que encontrar. Y encontrarlos es
-  más fácil con el cromosoma largo, lo que se mezcla con lo que se quiere medir.
+  más fácil con el cromosoma largo, lo que se mezcla con lo que se quiere medir. *(Después de las
+  [comprobaciones](../comprobaciones-8/RESULTADOS.md): es una hipótesis. Con códigos más corrientes,
+  34 letras sí pueblan zonas con tóxico, pero el efecto de la longitud no baja; el sitio puede
+  contar también.)*
 
 ### Lo que se decidió tras los pilotos
 
@@ -1561,10 +1732,22 @@ en las que, además, dos de esos nichos no son uno parte del otro en más de la 
 | 102 | 2,23 ± 0,34 | 5 de 6 | 3 | 1,50 ± 0,12 | 8,6 ± 3,5 % | 100 % / 43 % / 77 % / 1,7 % |
 | 150 | 2,68 ± 0,22 | 5 de 6 | 4 | 1,66 ± 0,09 | 3,4 ± 1,2 % | 96 % / 76 % / 89 % / 2,8 % |
 | 300 | 3,42 ± 0,28 | 6 de 6 | 5 | 2,06 ± 0,15 | 23 ± 8 % | 100 % / 100 % / 97 % / 33 % |
-| 75, tóxicos por igual | 1,04 ± 0,00 | 0 de 6 | 0 | 3,56 ± 0,36 | 21 ± 9 % | 90 % en las cuatro |
-| 150, tóxicos por igual | 1,03 ± 0,00 | 0 de 6 | 0 | 3,94 ± 0,00 | 29 ± 9 % | 100 % en las cuatro |
+| 75, tóxicos por igual (*) | 1,04 ± 0,00 | 0 de 6 | 0 | 3,56 ± 0,36 | 21 ± 9 % | 90 % en las cuatro |
+| 150, tóxicos por igual (*) | 1,03 ± 0,00 | 0 de 6 | 0 | 3,94 ± 0,00 | 29 ± 9 % | 100 % en las cuatro |
 | 75, sin ataque | 2,34 ± 0,34 | 5 de 6 | 3 | 1,57 ± 0,13 | 1,3 ± 0,7 % | 100 % / 59 % / 80 % / 2,3 % |
 | 150, sin ataque | 2,84 ± 0,15 | 6 de 6 | 5 | 1,72 ± 0,05 | 2,6 ± 1,1 % | 100 % / 95 % / 92 % / 3,5 % |
+
+(*) Con los tóxicos por igual las cuatro zonas son idénticas, así que un nicho solo puede ser «las
+cuatro» o «ninguna»: estas dos filas salen casi 1 por definición (auditoría del 26-12-2026). Lo
+que sí compara los dos tableros, mirado después de ver los datos
+(`herramientas/recalcula-auditoria.mjs` y los informes):
+
+| Años 50 a 100 | Por zonas, 75 | Por igual, 75 | Por zonas, 150 | Por igual, 150 |
+|---|---|---|---|---|
+| Resistencia 1, noreste menos suroeste | 2,3 ± 0,9 | 0,00 ± 0,04 | 3,3 ± 0,9 | −0,03 ± 0,09 |
+| Resistencia 2, suroeste menos noreste | 2,5 ± 0,7 | −0,05 ± 0,13 | 4,9 ± 0,6 | −0,21 ± 0,18 |
+| N.º efectivo de clases | 2,30 ± 0,20 | 1,36 ± 0,11 | 2,62 ± 0,12 | 1,58 ± 0,13 |
+| Distancia genética entre zonas / dentro | 1,37 ± 0,09 | 1,12 ± 0,01 | 1,34 ± 0,04 | 1,14 ± 0,01 |
 
 **Quién vive en cada zona.** Donde una zona con un tóxico está poblada, sus habitantes llevan de
 media un nivel de 2 a 6 en la resistencia de su zona y casi nada en la otra (de 0,0 a 0,2 en la
@@ -1587,16 +1770,21 @@ fotosíntesis casi entera y poco más que el código.
 | 150, sin ataque | 12 | 15, 33, 33, 34, 38, 67 | 0 |
 
 **El código aparece en todos los casos, pero con el cromosoma corto no prospera.** Con 34 letras,
-las seis semillas llegan a tener alguna de las dos resistencias en el 5 % de la población
-(por primera vez entre los años 1 y 51) y ninguna puebla una zona con tóxico. En el noroeste, donde aparece, la
-resistencia no sirve de nada; para cruzar hace falta a la vez una fotosíntesis alta, que allí
-tampoco es necesaria.
+las seis semillas llegan a tener alguna de las dos resistencias en el 5 % de la población (por
+primera vez entre los años 1 y 51, según los informes; con los CSV, que guardan una muestra de
+cada 20, no se puede comprobar: ahí la semilla 3 no llega nunca) y ninguna puebla una zona con
+tóxico. En el noroeste, donde aparece, la resistencia no sirve de nada; para cruzar hace falta a
+la vez una fotosíntesis alta, que allí tampoco es necesaria.
 
-**Las zonas se vacían cuando vuelve la depredación.** En la semilla 3 con 75 letras, los especialistas de las dos
-zonas conviven desde el año 27 hasta que, pasado el 75, la depredación sube del 2 % de las muertes a más del
-50 %; el ataque y la defensa suben y las dos zonas bajan del 10 % hacia el año 90 (la del tóxico 1 se
-repuebla después a medias). En las 12
-simulaciones sin ataque no se vacía ninguna de las 22 zonas pobladas.
+**Las zonas se vacían cuando vuelve la depredación.** En la semilla 3 con 75 letras, los
+especialistas de las dos zonas conviven desde el año 27 hasta que, pasado el 75, la depredación
+sube del 2 % de las muertes a más del 50 %; el ataque y la defensa suben y las dos zonas bajan del
+10 % hacia el año 90 (la del tóxico 1 se repuebla después a medias). En las 12 simulaciones sin
+ataque no se vacía ninguna de las 22 zonas pobladas. Como las dos zonas de una simulación no son
+independientes, lo que hay que comparar son simulaciones: 8 de 24 con ataque y 0 de 12 sin él
+(p = 0,03); con las mismas longitudes, 75 y 150, 3 de 11 y 0 de 12 (p = 0,09). Estas cuentas salen
+de la tabla de arriba, hecha con todas las muestras; los CSV guardan una de cada 20 y con ellos
+`herramientas/recalcula-auditoria.mjs` solo ve 7 de 24 (p = 0,07).
 
 ![Número efectivo de nichos según la longitud](imagenes/sustancias-nichos.svg)
 
@@ -1606,37 +1794,61 @@ simulaciones sin ataque no se vacía ninguna de las 22 zonas pobladas.
 
 ### Hallazgos de la tercera parte
 
-- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas y
-  75 letras o más, en 5 o 6 semillas de 6 conviven dos nichos o más: especialistas del tóxico 1 y
-  especialistas del tóxico 2, cada uno en su zona, con la resistencia de esa zona y casi sin la otra. Se
-  cumple el criterio de biodiversidad fijado de antemano. Es la primera vez en el experimento 8.
-- **8.20. Lo que la da es que el tablero sea desigual, no que haya más capacidades.** Con los mismos
-  tóxicos repartidos por igual hay un solo nicho (número efectivo 1,03 y 1,04) en las 12
-  simulaciones: con la fotosíntesis en 14 y un poco de cualquiera de las dos resistencias se vive en
-  todas partes, y ahí acaban todos.
-- **8.21. La falta de sitio no la favorece: es al revés.** El número efectivo de nichos sube de 1,02
-  con 34 letras a 3,42 con 300. Con 34 nadie sale de la zona sin tóxicos; con 51, en 2 semillas de 6.
-- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras caben 17 capacidades enteras y solo
-  hay 7 útiles, y aun así los que resisten a los dos tóxicos son el 23 ± 8 %. La especialización no
-  sale de que el sitio obligue a elegir, sino de que en cada zona solo se selecciona lo que allí
-  sirve y lo demás se pierde por mutación.
-- **8.23. El cuarto con los dos tóxicos solo se puebla con el cromosoma más largo.** Con 300 letras,
-  en 2 semillas de 6 (89 % y 96 % de ocupación), y allí conviven generalistas con especialistas de las
-  otras zonas. Con 150 o menos no pasa del 4 %.
-- **8.24. La depredación puede deshacer la diversidad.** De las 47 zonas con un tóxico que se pueblan
-  con ataque, 13 se vacían después; de las 22 sin ataque, ninguna. Sin ataque salen los mismos
-  nichos (2,34 frente a 2,29 con 75 letras; 2,84 frente a 2,68 con 150).
-- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99; en los
-  pilotos de 20 años apenas se veía. Con cromosomas cortos la serie sigue cambiando a los 100 años.
+- **8.19. Un tablero desigual da formas de vida distintas.** Con dos tóxicos por mitades cruzadas
+  y 75 letras o más, en 5 o 6 semillas de 6 conviven organismos que pueden vivir en zonas
+  distintas (dos nichos o más). Los especialistas de los dos tóxicos están a la vez, cada uno en
+  su zona, más de la mitad del tiempo en 3 de 6 simulaciones con 75 y 102 letras, en 4 con 150 y
+  en 5 con 300 (en 1 con 51). Con otras dos tablas, de códigos más corrientes, es lo normal: 14 de
+  16 con 75 letras (62-98 %) y 15 de 16 con 150 (70-100 %). Leído de forma estricta, el criterio
+  fijado de antemano se cumple con 150 y 300 letras, y no con 75 ni 102.
+- **8.20. El tablero desigual da especialistas de cada zona.** Con 150 letras y otras dos tablas,
+  cada resistencia es de media 4,45 [3,91 a 5,00] y 3,87 [3,19 a 4,54] niveles más alta donde
+  sirve que donde sirve la otra. Con los tóxicos por igual, −0,07 [−0,27 a 0,13] y −0,35 [−0,95 a
+  0,25]: ahí las zonas son idénticas, no puede haber especialistas de zona y solo se ve el ruido.
+  Por eso el «un solo nicho» de ese control tenía que salir. Tampoco entonces son todos iguales:
+  conviven varias clases. Con la tabla de la nota y 75 letras pasa lo mismo: 2,3 ± 0,9 y 2,5 ± 0,7
+  puntos de diferencia entre zonas con el tablero desigual, y 0,00 ± 0,04 y −0,05 ± 0,13 con el
+  igual (mirado después de ver los datos).
+- **8.21. Con más letras hay más nichos, pero no se sabe si es por el sitio.** Con la tabla de la
+  nota, el número efectivo de nichos sube de 1,02 ± 0,01 con 34 letras a 3,42 ± 0,28 con 300;
+  entre 75, 102 y 150 letras no se distingue. De 34 a 150 letras hay 1,67, 1,60 y 1,95 nichos más
+  con las tablas 0 (la de la nota), 1 y 2, sin contar a quienes no vivirían en ninguna zona.
+  Alargar da más sitio y también más ocasiones de encontrar un código. Con la tabla de la nota,
+  con 34 letras nadie sale de la zona sin tóxicos en 100 años (0 de 6); con códigos más corrientes
+  salen en 6 de 8 (35-97 %) y 5 de 8 (24-91 %), con la fotosíntesis casi entera y poco más que el
+  código de la resistencia (esto último, visto después). Cien años pueden ser pocos.
+- **8.22. Hay especialistas aunque quepa todo.** Con 300 letras caben 17 capacidades enteras y
+  solo hay 7 útiles, y aun así los que llevan las dos resistencias son, entre los años 50 y 100,
+  el 23 ± 8 % (43, 51, 15, 3, 9 y 15 % según la semilla), y esa parte va creciendo: 3, 9, 20 y
+  25 % en los cuatro cuartos de siglo. La especialización no sale de que el sitio obligue a
+  elegir. Lo más probable es que en cada zona solo se seleccione lo que allí sirve y lo demás se
+  pierda por mutación; no está medido. Con otras dos tablas y 150 letras lleva los dos códigos, aunque sea con
+  poco nivel, el 29 % y el 53 % de la población, frente al 3 % con la de la nota (visto después).
+- **8.23. El cuarto con los dos tóxicos es el que más cuesta poblar.** Con la tabla de la nota
+  solo pasa con 300 letras, en 2 de 6 (del 4 % al 78 %, son pocas); con 150 o menos no pasa del 5
+  % de media. Con otras dos, de códigos más corrientes, se puebla en 8 de 16 con 150 letras (25-75
+  %) y en 1 de 16 con 75 (0-30 %). Con estas tablas y 150 letras, cada zona con un solo tóxico se
+  puebla en las 16. Todo en 100 años. Que sea el que más cuesta se ha mirado después de ver los
+  datos.
+- **8.24. La depredación puede deshacer la diversidad.** En 8 de las 24 simulaciones con ataque en
+  que se puebla alguna zona con un tóxico, se vacía después al menos una; sin ataque, en ninguna
+  de 12. Con las mismas longitudes (75 y 150 letras) son 3 de 11 y 0 de 12: hacen falta más
+  semillas. A veces se repuebla. Análisis pensado después de ver los datos. Sin ataque salen los
+  mismos nichos (2,34 frente a 2,29 con 75 letras; 2,84 frente a 2,68 con 150).
+- **8.25. Hace falta tiempo.** Las zonas con tóxico empiezan a poblarse entre los años 6 y 99
+  (mirado después de ver los datos); en los pilotos de 20 años apenas se veía. Con cromosomas
+  cortos la serie sigue cambiando a los 100 años.
 
-**Las predicciones.** Con 34 letras solo se puebla el noroeste: sí, en las seis. Con 51 y 75 se puebla
-al menos una zona con tóxico en la mayoría: con 75 sí, con 51 no. El cuarto con los dos tóxicos,
-vacío: sí. Con 150 y 300 las zonas se pueblan antes: sí. Con 150 y 300 ganan los generalistas y hay
-menos nichos que con 75: **no**, hay más. En el control uniforme, un solo nicho: sí.
+**Las predicciones.** Con 34 letras solo se puebla el noroeste: sí, en las seis. Con 51 y 75 se
+puebla al menos una zona con tóxico en la mayoría: con 75 sí, con 51 no. El cuarto con los dos
+tóxicos, vacío: sí. Con 150 y 300 las zonas se pueblan antes: sí. Con 150 y 300 ganan los
+generalistas y hay menos nichos que con 75: **no**, hay más. En el control uniforme, un solo
+nicho: sí, pero no podía ser de otra manera.
 
-**La respuesta a las preguntas.** 1: sí, salen formas de vida distintas, cada una en su sitio. 2: no
-dependen de que falte sitio; con poco sitio no llegan a salir. 3: todo lo que sale se debe a que el
-tablero es desigual.
+**La respuesta a las preguntas.** 1: sí, salen formas de vida distintas, cada una en su sitio. 2:
+no hace falta que falte sitio: con más letras hay más, y no se sabe si es por el sitio. Con 34
+letras y la tabla de la nota no llegan a salir; con otras dos, a veces sí. 3: la especialización por
+zonas sale con el tablero desigual; con el tablero igual no puede salir.
 
 ### Notas y límites de la tercera parte
 
@@ -1644,7 +1856,9 @@ tablero es desigual.
   letras (la fotosíntesis entera y poco más que el código de la resistencia), así que en 34 cabe un especialista. Lo más probable es
   que falten letras libres donde pueda aparecer el código nuevo: con 34, dos capacidades
   enteras (la fotosíntesis y la reproducción, por ejemplo) ya no dejan ninguna. Sería otra manera de que el sitio cuente, en contra de la diversidad
-  y no a favor. No está medido.
+  y no a favor. No está medido. Con otras dos tablas, de códigos más corrientes, los de 34 letras sí
+  pueblan alguna zona con tóxico en 11 de 16 simulaciones: les faltaban, al menos en parte, ocasiones de
+  encontrar el código.
 - **Los años importan.** Parte de la diferencia entre longitudes puede ser retraso: con más de 100
   años, los cromosomas de 51 letras quizá poblaran más zonas.
 - **«No anidados» no estaba definido con esa precisión** antes de mirar: el criterio decía que los
@@ -1654,7 +1868,8 @@ tablero es desigual.
 - **La tabla de zonas que se vacían** y la de los años en que se pueblan se pensaron después de ver los
   resultados.
 - **Un solo valor de casi todo:** coste del tóxico 1, luz 4, mutación 0,005, tablero de 64 × 32, una
-  sola tabla del código y zonas fijas. Tablero grande, sin probar.
+  sola tabla del código y zonas fijas. Tablero grande, sin probar. Los hallazgos 8.19 a 8.23 se han
+  repetido con otras dos tablas ([comprobaciones del 8](../comprobaciones-8/RESULTADOS.md)).
 - **Los nutrientes** solo se han visto en pilotos de 20 años.
 
 **Tests:** `tests/cromosoma-sustancias.test.js`. Comprobado el 2026-12-26: `npm test` en verde, y los

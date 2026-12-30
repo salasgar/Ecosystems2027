@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Un grupo dejado en la cuarta parte vuelve a su tercio en un cuarto de año si cada recurso se agota por su lado; si los tres se gastan por igual, no vuelve">
+<title>Un grupo dejado en la cuarta parte vuelve a su tercio en un cuarto de año si cada recurso se agota por su lado; si los tres se gastan por igual, no vuelve</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .punto { fill-opacity: 0.75; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; } .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; }
+  }
+</style>
+<text x="4" y="14" text-anchor="start" class="suave">parte de la población que es de ese grupo</text><line class="eje" x1="48" x2="650" y1="274" y2="274"/><text x="41" y="278" text-anchor="end" class="suave">0</text><line class="rejilla" x1="48" x2="650" y1="214" y2="214"/><text x="41" y="218" text-anchor="end" class="suave">0,1</text><line class="rejilla" x1="48" x2="650" y1="154" y2="154"/><text x="41" y="158" text-anchor="end" class="suave">0,2</text><line class="rejilla" x1="48" x2="650" y1="94" y2="94"/><text x="41" y="98" text-anchor="end" class="suave">0,3</text><line class="rejilla" x1="48" x2="650" y1="34" y2="34"/><text x="41" y="38" text-anchor="end" class="suave">0,4</text><text x="48" y="291" text-anchor="middle" class="suave">0</text><text x="198.5" y="291" text-anchor="middle" class="suave">0,5</text><text x="349" y="291" text-anchor="middle" class="suave">1</text><text x="499.5" y="291" text-anchor="middle" class="suave">1,5</text><text x="650" y="291" text-anchor="middle" class="suave">2</text><text x="349" y="312" text-anchor="middle" class="suave">años desde que se deja el grupo en la cuarta parte</text><path class="fb" fill-opacity="0.18" d="M48,166.1L123.3,167.5L198.5,174L273.8,161.6L349,150.4L424.3,136.7L499.5,102.2L574.8,128.6L650,122.2L650,274L574.8,274L499.5,274L424.3,274L349,274L273.8,274L198.5,273.4L123.3,270.4L48,264.3Z"/><path class="linea b" d="M48,221.9L123.3,230.2L198.5,229L273.8,229L349,230.3L424.3,231.4L499.5,232.4L574.8,234.8L650,236.3"/><path class="fa" fill-opacity="0.18" d="M48,221.6L123.3,64L198.5,64L273.8,64.4L349,65.1L424.3,60.9L499.5,63.3L574.8,68.9L650,64.5L650,83L574.8,80.1L499.5,83.1L424.3,82.9L349,80.6L273.8,80.5L198.5,79.7L123.3,83.5L48,225.9Z"/><path class="linea a" d="M48,224.1L123.3,74.4L198.5,73.6L273.8,73.1L349,74.2L424.3,74.3L499.5,74.1L574.8,74.1L650,74.2"/><text x="641" y="55" text-anchor="end">cada recurso se agota por su lado</text><text x="641" y="206.8" text-anchor="end">los tres se gastan por igual</text>
+</svg>

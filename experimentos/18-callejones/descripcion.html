@@ -1,0 +1,35 @@
+<!-- Descripción del experimento 18 (callejones evolutivos), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. Gráficas: node herramientas/callejones-analisis.mjs -->
+<h3>18 · Callejones en el cromosoma</h3>
+<p class="pregunta">Si el gen de la fotosíntesis se ha desarrollado pegado a otro gen importante, ¿se queda corto para siempre? ¿Le abre la salida que las copias de un gen se sumen?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mundo es el del experimento 8,</strong> con dos capacidades que sirven, fotosíntesis y reproducción, y una que no hace nada. Nadie ataca a nadie.</li>
+    <li><strong>Dos genes pegados se estorban.</strong> Cada gen ocupa 17 letras. Si el segundo empieza antes de que acabe el primero, comparten letras, y las que le convienen a uno estropean el otro.</li>
+    <li><strong>La regla que se prueba:</strong> si un gen está repetido, o cuenta solo la mejor copia, o se suman todas.</li>
+    <li><strong>Lo que sale: con este código y en 100 años, es un callejón.</strong> Con los genes a 10 letras y contando solo la mejor copia, no salió ninguno de 20 linajes.</li>
+    <li><strong>La suma abre la salida:</strong> salieron los 10 linajes de 10, en menos de siete años.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>Aquí se siembran cromosomas al azar, de 150 letras. Cambia «Copias repetidas de un gen», en el grupo «Cromosoma circular», y compara el nivel de fotosíntesis. Con «Letras del cromosoma» en 68, los genes caen pegados más a menudo. La comparación de abajo, que parte de cromosomas construidos a propósito, no se puede hacer desde la app.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>Tablero de 64 × 32. Los dos linajes empiezan con los mismos niveles; solo cambia que uno tiene sitio para crecer.</p>
+<figure>
+  <img src="imagenes/partidas.svg" alt="Los dos cromosomas de partida: en el pegado, la reproducción ocupa el sitio de las siete letras que le faltan a la fotosíntesis; en el libre está lejos" width="720">
+  <figcaption>Los dos cromosomas de partida.</figcaption>
+</figure>
+<figure>
+  <img src="imagenes/historia.svg" alt="Nivel de fotosíntesis en 40 años: contando la mejor copia, el pegado se queda en 7,5 y el libre llega a 11; si las copias se suman, el pegado llega casi a lo mismo que el libre" width="720">
+  <figcaption>Diez semillas por línea. A la izquierda, el pegado no se mueve. A la derecha, una segunda copia del gen en otro sitio lo saca.</figcaption>
+</figure>
+<ol>
+  <li><strong>El solape pone un techo.</strong> A 10 letras de un gen a otro, la fotosíntesis pegada se queda en 7,5 de 14; a 12, en 9,2. A 14 letras la prueba no informa: el techo es más alto que lo que alcanza un linaje libre.</li>
+  <li><strong>A 12 letras la suma tarda más.</strong> A los 40 años no había salido ninguno de 6 linajes, pero 5 estaban subiendo.</li>
+  <li><strong>Con otros tres códigos también se estorban.</strong> En 40 años salió 1 linaje de 12: antes perdió la mitad de la reproducción y después la recuperó. Son pocos linajes para saber si con otro código se sale más a menudo. Si las copias se suman, salieron los 12.</li>
+  <li><strong>Los callejones salen solos.</strong> Sembrando al azar con 68 letras, en 5 de 16 mundos los genes quedaron muy pegados y así siguieron. En 4 de los 5 perdió la reproducción, que era el gen que iba delante.</li>
+</ol>

@@ -1,0 +1,21 @@
+Convivencia de las tres formas (al menos el 5 % cada una) entre los años 10 y 20, según el umbral de luz con que se decide quién vive de ella.
+«Ecuador»: el del artículo. «Latitud»: el de la fila de cada organismo; las plantas con algo de ataque que no cubren gastos donde están
+pasan a contar como cazadoras. Con herramientas/analizar-genealogia.mjs --umbral-luz fila (rama tests-herramientas, commit 8b1a7ef),
+sobre las mismas genealogías. Faltan 00:45, 01:02 y 01:24, que no llegan al año 10.
+
+mundo         ecuador    latitud   máximo de cazadores (latitud)
+0223-s1        13,5 %       18 %   41,2 %
+0223-s2           0 %        0 %   8,29 %
+0223-s3           0 %        0 %   7,2 %
+0223-s4           0 %        0 %   8,09 %
+0223-s5           0 %        0 %   7,59 %
+0223-s6           0 %        0 %   4,14 %
+0257-s1        14,6 %     46,1 %   32,8 %
+0257-s2           0 %     1,12 %   7,89 %
+0257-s3           0 %        0 %   8,43 %
+0257-s4        6,74 %     10,1 %   24,6 %
+0257-s5           0 %     12,4 %   9,84 %
+0257-s6        5,62 %     8,99 %   9,8 %
+0257-s7           0 %     2,25 %   7,1 %
+0257-s8           0 %        0 %   9,63 %
+0332-s1        63,2 %     47,4 %   36 %

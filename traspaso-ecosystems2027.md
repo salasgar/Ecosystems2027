@@ -121,9 +121,9 @@ Lo demás del 2026-12-24:
        conflictos con `main`, `origin/main` (`a24e4b2`), `experimento-16`, `experimento-17`,
        `experimento-6`, `especies` y `descripciones`.
      - Resultado: las capacidades compiten por el sitio (la suma de niveles va de 15 con 34 letras
-       a 37 con 300), pero no sale biodiversidad: con poco sitio todos renuncian a lo mismo
-       (defensa y reproducción) y todos viven de la luz. Hay más tipos con el cromosoma largo, al
-       revés de la hipótesis. Detalle en «Segunda parte» de la ficha.
+       a 37 con 300), pero no sale biodiversidad: con poco sitio todos
+       conservan la fotosíntesis y casi pierden la defensa, y casi todos viven de la luz. Hay más
+       tipos con el cromosoma largo, al revés de la hipótesis. Detalle en «Segunda parte» de la ficha.
      - Siguiente, aprobado por Juan Luis el 2026-12-25: un biotopo que no sea igual en todas
        partes (sustancias tóxicas y nutrientes repartidos de forma desigual), para ver si así la
        competencia por el sitio da formas de vida distintas. **A medias** (motor, tests y pilotos

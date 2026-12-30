@@ -1,0 +1,260 @@
+
+=== ataque · control · 64 × 32 · viven 6 de 6
+Población: antes 2021 ± 24 · mínimo después, 86 ± 5.5 %
+Fotosíntesis media: año 0 10.5 ± 0.37 · +5 10.4 ± 0.28 · +10 10.6 ± 0.19 · +20 10.1 ± 0.21. Resistencia: 0.0529 ± 0.022 · 0.0391 ± 0.022 · 0.0625 ± 0.021 · 0.111 ± 0.064
+1. Población, 90 días: factor de la población ×1.03 · mortalidad ×0.654 · duración ×4.76 · escasez ×3.21 · logaritmo de la población 0.0295 ± 0.018
+   Población, un año: factor de la población ×1.03 · mortalidad ×0.626 · duración ×3.16 · escasez ×2.04 · logaritmo de la población 0.0321 ± 0.023
+   Línea: factor de la población ×1.02 · mortalidad ×0.681 · duración ×50.2 · escasez ×35 · logaritmo de la población 0.0241 ± 0.016
+   Línea, letras de genes: factor de la población ×1.06 · mortalidad ×0.546 · duración ×13.1 · escasez ×7.61 · logaritmo de la población 0.0601 ± 0.039
+   Línea, misma etapa: factor de la población ×1.06 · mortalidad ×0.707 · duración ×50.2 · escasez ×37.5 · logaritmo de la población 0.0541 ± 0.047
+2. Crisis acabadas: 2; sin acabar (excluidas): 0; en semillas extinguidas: 0
+   semilla 1: año 30.98, 30 días, mínimo 73 % · cambio 0.587 niveles, ×21.2 el resto de la rama y ×19.1 el control (por generación, ×6.06 y ×5.51) · muertes ×2.7 las de antes
+   semilla 6: año 34.27, 50 días, mínimo 71.3 % · cambio 0.655 niveles, ×8.08 el resto de la rama y ×7.65 el control (por generación, ×2.34 y ×2.27) · muertes ×3.17 las de antes
+   Doble o más por generación que el resto: 2 de 2; que el control: 2 de 2. Medias geométricas: ×3.77 y ×3.54 · muertes ×2.92
+3. Forma nueva y que dura: con coste 1,5, 0 de 6; con coste 2,4, 0 de 6. Cambio de fotosíntesis -0.167 ± 0.79, de resistencia 0 ± 0, del testigo 0 ± 0 · formas: 9/0→12/0, 13/0→10/0, 11/0→11/0, 10/0→10/0, 10/0→10/0, 10/0→9/0
+   Muertos a medio camino: 22.2 ± 12 %
+4. La mitad llega a tener resistencia en 1 de 6, en el año 33.01 ± 0 · se salvan 6 de 6
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.294 ± 0.11 niveles · testigo 0.00679 ± 0.0033 · letras 2.23 ± 0.38, de genes 1.26 ± 0.32
+5. El día del tóxico, el antepasado tenía 0.489 ± 0.29 niveles de fotosíntesis más que la media y resistencia 0 ± 0
+
+=== ataque · golpe · 64 × 32 · viven 6 de 6
+Población: antes 2021 ± 24 · mínimo después, 32.7 ± 14 %
+Fotosíntesis media: año 0 10.5 ± 0.37 · +5 13.6 ± 0.13 · +10 13.7 ± 0.12 · +20 13.9 ± 0.015. Resistencia: 0.0529 ± 0.022 · 0.235 ± 0.081 · 0.42 ± 0.21 · 0.298 ± 0.082
+1. Población, 90 días: factor de la población ×1.28 · mortalidad ×0.536 · duración ×20.9 · escasez ×14.3 · logaritmo de la población 0.244 ± 0.095 · población frente a su control: mayor en 5 de 6, diferencia 0.215 ± 0.1
+   Población, un año: factor de la población ×1.11 · mortalidad ×0.565 · duración ×10.4 · escasez ×6.53 · logaritmo de la población 0.108 ± 0.027 · población frente a su control: mayor en 5 de 6, diferencia 0.0755 ± 0.032
+   Línea: factor de la población ×1.01 · mortalidad ×1.15 · duración ×110 · escasez ×128 · logaritmo de la población 0.00888 ± 0.025 · población frente a su control: mayor en 1 de 6, diferencia -0.0152 ± 0.032
+   Línea, letras de genes: factor de la población ×1.1 · mortalidad ×0.514 · duración ×15.7 · escasez ×8.89 · logaritmo de la población 0.0975 ± 0.045 · población frente a su control: mayor en 4 de 6, diferencia 0.0374 ± 0.028
+   Línea, misma etapa: factor de la población ×1.43 · mortalidad ×1.13 · duración ×110 · escasez ×179 · logaritmo de la población 0.36 ± 0.15 · población frente a su control: mayor en 5 de 6, diferencia 0.306 ± 0.14
+2. Crisis acabadas: 5; sin acabar (excluidas): 0; en semillas extinguidas: 0
+   semilla 1: año 15.03, 290 días, mínimo 0.586 % · cambio 4.65 niveles, ×54.8 el resto de la rama y ×36.5 el control (por generación, ×34.1 y ×21.8) · muertes ×0.477 las de antes
+   semilla 2: año 15.06, 680 días, mínimo 74.1 % · cambio 0.542 niveles, ×1.65 el resto de la rama y ×3.14 el control (por generación, ×1.42 y ×2.81) · muertes ×0.264 las de antes
+   semilla 3: año 15.06, 110 días, mínimo 35.5 % · cambio 2.24 niveles, ×74.8 el resto de la rama y ×51.8 el control (por generación, ×63 y ×41.3) · muertes ×0.777 las de antes
+   semilla 4: año 15.03, 220 días, mínimo 6.74 % · cambio 3.35 niveles, ×66.5 el resto de la rama y ×44.1 el control (por generación, ×45.2 y ×29.2) · muertes ×0.666 las de antes
+   semilla 5: año 15.03, 380 días, mínimo 4.31 % · cambio 3.17 niveles, ×21.1 el resto de la rama y ×29.3 el control (por generación, ×17.9 y ×22.3) · muertes ×0.455 las de antes
+   Doble o más por generación que el resto: 4 de 5; que el control: 5 de 5. Medias geométricas: ×19 y ×17.5 · muertes ×0.495
+3. Forma nueva y que dura: con coste 1,5, 5 de 6; con coste 2,4, 0 de 6. Cambio de fotosíntesis 3.5 ± 0.56, de resistencia 0.167 ± 0.17, del testigo 0 ± 0 · formas: 9/0→14/0, 13/0→14/0, 11/0→14/0, 10/0→14/0, 10/0→14/1, 10/0→14/0
+   Muertos a medio camino: 8.14 ± 3.9 %
+4. La mitad llega a tener resistencia en 4 de 6, en el año 26 ± 4.3 · se salvan 6 de 6
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.0678 ± 0.016 niveles · testigo 0.0238 ± 0.013 · letras 2.22 ± 0.22, de genes 1.17 ± 0.098
+5. El día del tóxico, el antepasado tenía 2.7 ± 0.37 niveles de fotosíntesis más que la media (2.21 ± 0.58 más que en su control) y resistencia 0.079 ± 0.079
+
+=== ataque · lenta · 64 × 32 · viven 6 de 6
+Población: antes 2021 ± 24 · mínimo después, 90.3 ± 3.8 %
+Fotosíntesis media: año 0 10.5 ± 0.37 · +5 11 ± 0.26 · +10 11.8 ± 0.18 · +20 13.2 ± 0.12. Resistencia: 0.0529 ± 0.022 · 0.037 ± 0.024 · 0.0298 ± 0.015 · 0.121 ± 0.053
+1. Población, 90 días: factor de la población ×1.02 · mortalidad ×0.756 · duración ×3.82 · escasez ×2.95 · logaritmo de la población 0.0227 ± 0.016 · población frente a su control: mayor en 1 de 6, diferencia -0.00677 ± 0.0039
+   Población, un año: factor de la población ×1.02 · mortalidad ×0.718 · duración ×2.6 · escasez ×1.91 · logaritmo de la población 0.0234 ± 0.017 · población frente a su control: mayor en 1 de 6, diferencia -0.00872 ± 0.0061
+   Línea: factor de la población ×1 · mortalidad ×0.934 · duración ×66.3 · escasez ×62 · logaritmo de la población 0.0026 ± 0.0032 · población frente a su control: mayor en 3 de 6, diferencia -0.0215 ± 0.018
+   Línea, letras de genes: factor de la población ×1.04 · mortalidad ×0.608 · duración ×11.5 · escasez ×7.28 · logaritmo de la población 0.0428 ± 0.035 · población frente a su control: mayor en 2 de 6, diferencia -0.0173 ± 0.01
+   Línea, misma etapa: factor de la población ×1.56 · mortalidad ×0.918 · duración ×66.3 · escasez ×95 · logaritmo de la población 0.445 ± 0.12 · población frente a su control: mayor en 6 de 6, diferencia 0.391 ± 0.16
+2. Crisis acabadas: 0; sin acabar (excluidas): 0; en semillas extinguidas: 0
+3. Forma nueva y que dura: con coste 1,5, 5 de 6; con coste 2,4, 0 de 6. Cambio de fotosíntesis 3.33 ± 0.56, de resistencia 0.167 ± 0.17, del testigo 0 ± 0 · formas: 9/0→14/0, 13/0→14/0, 11/0→14/0, 10/0→13/1, 10/0→14/0, 10/0→14/0
+   Muertos a medio camino: 27.2 ± 6.9 %
+4. La mitad llega a tener resistencia en 3 de 6, en el año 36.06 ± 1.1 · se salvan 6 de 6
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.238 ± 0.064 niveles · testigo 0.0575 ± 0.056 · letras 2.36 ± 0.37, de genes 1.37 ± 0.26
+5. El día del tóxico, el antepasado tenía 0.0962 ± 1.1 niveles de fotosíntesis más que la media (-0.393 ± 1.1 más que en su control) y resistencia 0 ± 0
+
+=== ataque · limite · 64 × 32 · viven 5 de 6 (se extinguen en los años 31.9)
+Población: antes 2045 ± 1.3 · mínimo después, 62.4 ± 13 %
+Fotosíntesis media: año 0 10.2 ± 0.35 · +5 11.1 ± 0.18 · +10 12.6 ± 0.17 · +20 13.6 ± 0.19. Resistencia: 0.0579 ± 0.026 · 0.236 ± 0.16 · 0.215 ± 0.14 · 4.8 ± 0.64
+1. Población, 90 días: factor de la población ×1.16 · mortalidad ×0.754 · duración ×5.52 · escasez ×4.82 · logaritmo de la población 0.145 ± 0.096 · población frente a su control: mayor en 4 de 5, diferencia 0.131 ± 0.097
+   Población, un año: factor de la población ×1.16 · mortalidad ×0.818 · duración ×4.15 · escasez ×3.94 · logaritmo de la población 0.147 ± 0.12 · población frente a su control: mayor en 5 de 5, diferencia 0.137 ± 0.12
+   Línea: factor de la población ×1.11 · mortalidad ×0.656 · duración ×34.7 · escasez ×25.2 · logaritmo de la población 0.0999 ± 0.077 · población frente a su control: mayor en 2 de 5, diferencia 0.0708 ± 0.06
+   Línea, letras de genes: factor de la población ×1.12 · mortalidad ×0.676 · duración ×13.7 · escasez ×10.4 · logaritmo de la población 0.109 ± 0.063 · población frente a su control: mayor en 4 de 5, diferencia 0.0864 ± 0.057
+   Línea, misma etapa: factor de la población ×1.52 · mortalidad ×0.769 · duración ×34.7 · escasez ×40.5 · logaritmo de la población 0.417 ± 0.18 · población frente a su control: mayor en 4 de 5, diferencia 0.338 ± 0.21
+2. Crisis acabadas: 3; sin acabar (excluidas): 0; en semillas extinguidas: 1
+   semilla 3: año 31.1, 1630 días, mínimo 17.4 % · cambio 4.47 niveles, ×4.3 el resto de la rama y ×25.8 el control (por generación, ×3.86 y ×25.2) · muertes ×0.531 las de antes
+   semilla 5: año 31.18, 430 días, mínimo 61.4 % · cambio 1.35 niveles, ×3.07 el resto de la rama y ×11.9 el control (por generación, ×3.29 y ×12.7) · muertes ×0.564 las de antes
+   semilla 6: año 16.91, 220 días, mínimo 58 % · cambio 2.18 niveles, ×7.04 el resto de la rama y ×9.04 el control (por generación, ×0.986 y ×1.39) · muertes ×5.71 las de antes
+   Doble o más por generación que el resto: 2 de 3; que el control: 2 de 3. Medias geométricas: ×2.32 y ×7.62 · muertes ×1.2
+3. Forma nueva y que dura: con coste 1,5, 5 de 5; con coste 2,4, 5 de 5. Cambio de fotosíntesis 3.4 ± 0.24, de resistencia 6 ± 0.89, del testigo 0 ± 0 · formas: 9/0→12/9, 11/0→14/5, 10/0→14/4, 10/0→14/5, 10/0→13/7
+   Muertos a medio camino: 26.5 ± 3.4 %
+4. La mitad llega a tener resistencia en 5 de 6, en el año 27.47 ± 2.6 · se salvan 5 de 6
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.508 ± 0.15 niveles · testigo 0.00023 ± 0.00014 · letras 2.65 ± 0.45, de genes 1.79 ± 0.37
+5. El día del tóxico, el antepasado tenía 1.77 ± 0.79 niveles de fotosíntesis más que la media (1.26 ± 1.1 más que en su control) y resistencia 0 ± 0
+
+=== chico · control · 32 × 16 · viven 24 de 24
+Población: antes 508.8 ± 2.9 · mínimo después, 99.4 ± 0.12 %
+Fotosíntesis media: año 0 9.84 ± 0.17 · +5 10.1 ± 0.17 · +10 10.2 ± 0.14 · +20 10.4 ± 0.14. Resistencia: 0.00586 ± 0.0028 · 0.0133 ± 0.0053 · 0.0144 ± 0.0081 · 0.0347 ± 0.019
+1. Población, 90 días: factor de la población ×0.999 · mortalidad ×0.998 · duración ×3.26 · escasez ×3.25 · logaritmo de la población -0.000586 ± 0.00061
+   Población, un año: factor de la población ×1 · mortalidad ×1 · duración ×1.94 · escasez ×1.94 · logaritmo de la población -0.000498 ± 0.00051
+   Línea: factor de la población ×1 · mortalidad ×0.999 · duración ×66.4 · escasez ×66.5 · logaritmo de la población 0.00288 ± 0.0029
+   Línea, letras de genes: factor de la población ×1 · mortalidad ×1 · duración ×21.3 · escasez ×21.3 · logaritmo de la población 0.00179 ± 0.0015
+   Línea, misma etapa: factor de la población ×1.15 · mortalidad ×1 · duración ×66.4 · escasez ×76.7 · logaritmo de la población 0.141 ± 0.079
+2. Crisis acabadas: 0; sin acabar (excluidas): 0; en semillas extinguidas: 0
+3. Forma nueva y que dura: con coste 1,5, 2 de 24; con coste 2,4, 0 de 24. Cambio de fotosíntesis 1.17 ± 0.36, de resistencia 0 ± 0, del testigo 0 ± 0 · formas: 10/0→12/0, 13/0→11/0, 10/0→10/0, 10/0→11/0, 9/0→13/0, 9/0→13/0, 8/0→10/0, 9/0→10/0, 12/0→10/0, 10/0→10/0, 8/0→10/0, 9/0→10/0, 9/0→11/0, 9/0→12/0, 9/0→10/0, 10/0→10/0, 9/0→10/0, 10/0→11/0, 11/0→9/0, 10/0→14/0, 9/0→10/0, 9/0→12/0, 12/0→11/0, 9/0→11/0
+   Muertos a medio camino: 14.1 ± 3.2 %
+4. La mitad llega a tener resistencia en 1 de 24, en el año 39.8 ± 0 · se salvan 24 de 24
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.145 ± 0.015 niveles · testigo 0.0041 ± 0.0024 · letras 1.66 ± 0.047, de genes 0.329 ± 0.032
+5. El día del tóxico, el antepasado tenía 0.571 ± 0.27 niveles de fotosíntesis más que la media y resistencia 0 ± 0
+
+=== chico · golpe · 32 × 16 · viven 9 de 12 (se extinguen en los años 15.1, 15.1, 15)
+Población: antes 511.7 ± 0.044 · mínimo después, 32.2 ± 10 %
+Fotosíntesis media: año 0 10.1 ± 0.31 · +5 13.3 ± 0.11 · +10 13.7 ± 0.11 · +20 13.8 ± 0.11. Resistencia: 0.00608 ± 0.0037 · 0.144 ± 0.12 · 0.235 ± 0.23 · 0.363 ± 0.32
+1. Población, 90 días: factor de la población ×1.68 · mortalidad ×0.631 · duración ×27.5 · escasez ×29.2 · logaritmo de la población 0.521 ± 0.3 · población frente a su control: mayor en 9 de 9, diferencia 0.521 ± 0.3
+   Población, un año: factor de la población ×1.09 · mortalidad ×0.938 · duración ×13.7 · escasez ×14 · logaritmo de la población 0.0858 ± 0.031 · población frente a su control: mayor en 9 de 9, diferencia 0.0858 ± 0.031
+   Línea: factor de la población ×1.22 · mortalidad ×0.898 · duración ×380 · escasez ×422 · logaritmo de la población 0.202 ± 0.21 · población frente a su control: mayor en 1 de 9, diferencia 0.202 ± 0.21
+   Línea, letras de genes: factor de la población ×1.15 · mortalidad ×0.938 · duración ×30.2 · escasez ×32.7 · logaritmo de la población 0.142 ± 0.092 · población frente a su control: mayor en 4 de 9, diferencia 0.142 ± 0.092
+   Línea, misma etapa: factor de la población ×1.83 · mortalidad ×1.05 · duración ×380 · escasez ×808 · logaritmo de la población 0.607 ± 0.36 · población frente a su control: mayor en 4 de 9, diferencia 0.488 ± 0.36
+2. Crisis acabadas: 9; sin acabar (excluidas): 0; en semillas extinguidas: 3
+   semilla 1: año 15.03, 260 días, mínimo 0.195 % · cambio 3.4 niveles, ×21.9 el resto de la rama y ×38.1 el control (por generación, ×14 y ×23.8) · muertes ×0.546 las de antes
+   semilla 2: año 15.08, 50 días, mínimo 73.3 % · cambio 0.367 niveles, ×14.9 el resto de la rama y ×6.44 el control (por generación, ×12.6 y ×5.35) · muertes ×0.944 las de antes
+   semilla 3: año 15.03, 230 días, mínimo 2.54 % · cambio 3.3 niveles, ×82.9 el resto de la rama y ×35.5 el control (por generación, ×53 y ×22.2) · muertes ×0.582 las de antes
+   semilla 5: año 15.03, 240 días, mínimo 4.5 % · cambio 3.38 niveles, ×90.2 el resto de la rama y ×24.3 el control (por generación, ×61.6 y ×16.2) · muertes ×0.606 las de antes
+   semilla 6: año 15.06, 50 días, mínimo 63.5 % · cambio 0.916 niveles, ×49.4 el resto de la rama y ×12.9 el control (por generación, ×37.8 y ×9.56) · muertes ×0.986 las de antes
+   semilla 7: año 15.03, 80 días, mínimo 32.1 % · cambio 4.36 niveles, ×209 el resto de la rama y ×43.5 el control (por generación, ×120 y ×24.5) · muertes ×1.17 las de antes
+   semilla 9: año 15.08, 50 días, mínimo 72.7 % · cambio 0.65 niveles, ×33.4 el resto de la rama y ×11.5 el control (por generación, ×25.7 y ×8.65) · muertes ×1.03 las de antes
+   semilla 10: año 15.03, 90 días, mínimo 36.9 % · cambio 2.79 niveles, ×121 el resto de la rama y ×41.3 el control (por generación, ×72.9 y ×24.2) · muertes ×1.2 las de antes
+   semilla 12: año 15.03, 240 días, mínimo 3.91 % · cambio 3.56 niveles, ×53.7 el resto de la rama y ×35.4 el control (por generación, ×35.9 y ×23.3) · muertes ×0.584 las de antes
+   Doble o más por generación que el resto: 9 de 9; que el control: 9 de 9. Medias geométricas: ×38.2 y ×15.5 · muertes ×0.81
+3. Forma nueva y que dura: con coste 1,5, 8 de 9; con coste 2,4, 0 de 9. Cambio de fotosíntesis 3.89 ± 0.54, de resistencia 0.333 ± 0.33, del testigo 0 ± 0 · formas: 10/0→13/3, 13/0→14/0, 10/0→14/0, 9/0→14/0, 9/0→14/0, 8/0→14/0, 12/0→14/0, 10/0→14/0, 9/0→14/0
+   Muertos a medio camino: 8.01 ± 3.6 %
+4. La mitad llega a tener resistencia en 1 de 12, en el año 19.63 ± 0 · se salvan 9 de 12
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.0821 ± 0.032 niveles · testigo 0 ± 0 · letras 1.39 ± 0.091, de genes 0.255 ± 0.035
+5. El día del tóxico, el antepasado tenía 2.56 ± 0.4 niveles de fotosíntesis más que la media (1.45 ± 0.51 más que en su control) y resistencia 0 ± 0
+
+=== chico · lenta · 32 × 16 · viven 12 de 12
+Población: antes 511.7 ± 0.044 · mínimo después, 99.5 ± 0.039 %
+Fotosíntesis media: año 0 9.82 ± 0.29 · +5 11 ± 0.29 · +10 12 ± 0.18 · +20 13.3 ± 0.083. Resistencia: 0.00456 ± 0.0029 · 0.0013 ± 0.00084 · 0.000326 ± 0.00033 · 0.0503 ± 0.043
+1. Población, 90 días: factor de la población ×1 · mortalidad ×1 · duración ×4.04 · escasez ×4.06 · logaritmo de la población 0.000133 ± 0.000048 · población frente a su control: mayor en 8 de 12, diferencia 0.000104 ± 0.000057
+   Población, un año: factor de la población ×1 · mortalidad ×1.01 · duración ×2.87 · escasez ×2.89 · logaritmo de la población 0.000142 ± 0.000053 · población frente a su control: mayor en 10 de 12, diferencia 0.000132 ± 0.000052
+   Línea: factor de la población ×1 · mortalidad ×1 · duración ×102 · escasez ×102 · logaritmo de la población 0.000355 ± 0.00023 · población frente a su control: mayor en 7 de 12, diferencia 0.000341 ± 0.00025
+   Línea, letras de genes: factor de la población ×1 · mortalidad ×1.01 · duración ×27.4 · escasez ×27.6 · logaritmo de la población 0.000285 ± 0.00014 · población frente a su control: mayor en 5 de 12, diferencia 0.0000023 ± 0.000088
+   Línea, misma etapa: factor de la población ×1.25 · mortalidad ×0.992 · duración ×102 · escasez ×127 · logaritmo de la población 0.223 ± 0.083 · población frente a su control: mayor en 7 de 12, diferencia 0.148 ± 0.11
+2. Crisis acabadas: 0; sin acabar (excluidas): 0; en semillas extinguidas: 0
+3. Forma nueva y que dura: con coste 1,5, 11 de 12; con coste 2,4, 0 de 12. Cambio de fotosíntesis 4.08 ± 0.47, de resistencia 0.25 ± 0.25, del testigo 0 ± 0 · formas: 10/0→14/0, 13/0→14/0, 10/0→14/0, 10/0→14/0, 9/0→14/0, 9/0→14/0, 8/0→14/0, 9/0→14/0, 12/0→13/3, 10/0→14/0, 8/0→14/0, 9/0→13/0
+   Muertos a medio camino: 19.2 ± 3.7 %
+4. La mitad llega a tener resistencia en 1 de 12, en el año 36.52 ± 0 · se salvan 12 de 12
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.144 ± 0.018 niveles · testigo 0.00434 ± 0.003 · letras 1.59 ± 0.096, de genes 0.275 ± 0.031
+5. El día del tóxico, el antepasado tenía 0.94 ± 0.39 niveles de fotosíntesis más que la media (0.264 ± 0.2 más que en su control) y resistencia 0 ± 0
+
+=== chico · limite · 32 × 16 · viven 9 de 24 (se extinguen en los años 31.9, 31.9, 31.9, 31.9, 31.9, 31.9, 31.9, 32.9, 31.9, 31.9, 31.9, 31.9, 31.9, 31.9, 31.9)
+Población: antes 511.7 ± 0.044 · mínimo después, 67.8 ± 11 %
+Fotosíntesis media: año 0 10.4 ± 0.22 · +5 11.3 ± 0.22 · +10 12.8 ± 0.075 · +20 13.7 ± 0.16. Resistencia: 0.00631 ± 0.0063 · 0.0345 ± 0.022 · 0.0176 ± 0.015 · 4.26 ± 0.37
+1. Población, 90 días: factor de la población ×1.07 · mortalidad ×1.03 · duración ×4.77 · escasez ×5.25 · logaritmo de la población 0.0701 ± 0.036 · población frente a su control: mayor en 9 de 9, diferencia 0.0701 ± 0.036
+   Población, un año: factor de la población ×1.09 · mortalidad ×1.04 · duración ×3.43 · escasez ×3.87 · logaritmo de la población 0.0854 ± 0.049 · población frente a su control: mayor en 9 de 9, diferencia 0.0853 ± 0.049
+   Línea: factor de la población ×1.08 · mortalidad ×1.03 · duración ×49.4 · escasez ×55.5 · logaritmo de la población 0.0809 ± 0.057 · población frente a su control: mayor en 5 de 9, diferencia 0.0809 ± 0.057
+   Línea, letras de genes: factor de la población ×0.99 · mortalidad ×1.01 · duración ×13.3 · escasez ×13.2 · logaritmo de la población -0.0102 ± 0.0052 · población frente a su control: mayor en 0 de 9, diferencia -0.0104 ± 0.0052
+   Línea, misma etapa: factor de la población ×1.25 · mortalidad ×1.03 · duración ×49.4 · escasez ×63.4 · logaritmo de la población 0.222 ± 0.041 · población frente a su control: mayor en 7 de 9, diferencia 0.146 ± 0.054
+2. Crisis acabadas: 4; sin acabar (excluidas): 0; en semillas extinguidas: 15
+   semilla 10: año 28.65, 2520 días, mínimo 9.19 % · cambio 5.73 niveles, ×2.89 el resto de la rama y ×16.6 el control (por generación, ×3.71 y ×21) · muertes ×0.489 las de antes
+   semilla 13: año 31.12, 1540 días, mínimo 20.3 % · cambio 3.75 niveles, ×3.38 el resto de la rama y ×8.93 el control (por generación, ×4.52 y ×11.7) · muertes ×0.4 las de antes
+   semilla 16: año 31.15, 250 días, mínimo 61 % · cambio 1.04 niveles, ×3.94 el resto de la rama y ×12.4 el control (por generación, ×4.63 y ×14.3) · muertes ×0.594 las de antes
+   semilla 19: año 31.15, 190 días, mínimo 61.9 % · cambio 0.904 niveles, ×5.13 el resto de la rama y ×9.35 el control (por generación, ×5.89 y ×10.6) · muertes ×0.616 las de antes
+   Doble o más por generación que el resto: 4 de 4; que el control: 4 de 4. Medias geométricas: ×4.62 y ×13.9 · muertes ×0.517
+3. Forma nueva y que dura: con coste 1,5, 8 de 9; con coste 2,4, 9 de 9. Cambio de fotosíntesis 3.33 ± 0.44, de resistencia 4.89 ± 0.39, del testigo 0 ± 0 · formas: 13/0→14/5, 10/0→13/7, 12/0→14/4, 10/0→13/6, 9/0→13/6, 9/0→14/4, 10/0→14/4, 11/0→14/4, 9/0→14/4
+   Muertos a medio camino: 23.4 ± 5.2 %
+4. La mitad llega a tener resistencia en 10 de 24, en el año 30.39 ± 0.41 · se salvan 9 de 24
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.346 ± 0.024 niveles · testigo 0 ± 0 · letras 1.8 ± 0.12, de genes 0.618 ± 0.052
+5. El día del tóxico, el antepasado tenía 0.979 ± 0.35 niveles de fotosíntesis más que la media (1.09 ± 0.37 más que en su control) y resistencia 0 ± 0
+
+=== grande · control · 128 × 64 · viven 6 de 6
+Población: antes 8188 ± 0.13 · mínimo después, 99.9 ± 0.0021 %
+Fotosíntesis media: año 0 10.4 ± 0.17 · +5 10.4 ± 0.16 · +10 10.5 ± 0.12 · +20 10.6 ± 0.069. Resistencia: 0.0101 ± 0.0025 · 0.0135 ± 0.0099 · 0.0215 ± 0.012 · 0.0191 ± 0.0071
+1. Población, 90 días: factor de la población ×1 · mortalidad ×1 · duración ×3.05 · escasez ×3.05 · logaritmo de la población 0.00000273 ± 0.0000056
+   Población, un año: factor de la población ×1 · mortalidad ×1 · duración ×1.79 · escasez ×1.79 · logaritmo de la población -0.0000226 ± 0.00001
+   Línea: factor de la población ×1 · mortalidad ×1 · duración ×6.92 · escasez ×6.93 · logaritmo de la población 0.00000299 ± 0.000016
+   Línea, letras de genes: factor de la población ×1 · mortalidad ×1 · duración ×4.72 · escasez ×4.72 · logaritmo de la población 0.0000774 ± 0.000019
+   Línea, misma etapa: factor de la población ×1.01 · mortalidad ×1 · duración ×6.92 · escasez ×7.02 · logaritmo de la población 0.013 ± 0.012
+2. Crisis acabadas: 0; sin acabar (excluidas): 0; en semillas extinguidas: 0
+3. Forma nueva y que dura: con coste 1,5, 0 de 6; con coste 2,4, 0 de 6. Cambio de fotosíntesis -0.167 ± 0.31, de resistencia 0 ± 0, del testigo 0 ± 0 · formas: 10/0→10/0, 12/0→11/0, 11/0→10/0, 10/0→11/0, 10/0→10/0, 10/0→10/0
+   Muertos a medio camino: 0 ± 0 %
+4. La mitad llega a tener resistencia en 0 de 6, en el año — · se salvan 6 de 6
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.141 ± 0.013 niveles · testigo 0.00171 ± 0.00067 · letras 1.59 ± 0.018, de genes 0.236 ± 0.013
+5. El día del tóxico, el antepasado tenía 0.689 ± 0.1 niveles de fotosíntesis más que la media y resistencia 0.0612 ± 0.061
+
+=== grande · limite · 128 × 64 · viven 6 de 6
+Población: antes 8188 ± 0.13 · mínimo después, 77.1 ± 2.2 %
+Fotosíntesis media: año 0 10.4 ± 0.17 · +5 11.4 ± 0.19 · +10 12.7 ± 0.12 · +20 13.4 ± 0.15. Resistencia: 0.0101 ± 0.0025 · 0.0101 ± 0.0025 · 0.0187 ± 0.0046 · 5.18 ± 0.29
+1. Población, 90 días: factor de la población ×1.04 · mortalidad ×1 · duración ×6.3 · escasez ×6.58 · logaritmo de la población 0.0392 ± 0.0071 · población frente a su control: mayor en 6 de 6, diferencia 0.0392 ± 0.0071
+   Población, un año: factor de la población ×1.03 · mortalidad ×0.999 · duración ×5.54 · escasez ×5.71 · logaritmo de la población 0.0319 ± 0.0045 · población frente a su control: mayor en 6 de 6, diferencia 0.0319 ± 0.0046
+   Línea: factor de la población ×1.02 · mortalidad ×1.02 · duración ×25.2 · escasez ×26 · logaritmo de la población 0.018 ± 0.012 · población frente a su control: mayor en 3 de 6, diferencia 0.018 ± 0.012
+   Línea, letras de genes: factor de la población ×1.01 · mortalidad ×1.02 · duración ×9.98 · escasez ×10.3 · logaritmo de la población 0.0143 ± 0.0056 · población frente a su control: mayor en 5 de 6, diferencia 0.0142 ± 0.0056
+   Línea, misma etapa: factor de la población ×1.12 · mortalidad ×1 · duración ×25.2 · escasez ×28.3 · logaritmo de la población 0.113 ± 0.091 · población frente a su control: mayor en 5 de 6, diferencia 0.1 ± 0.086
+2. Crisis acabadas: 2; sin acabar (excluidas): 0; en semillas extinguidas: 0
+   semilla 1: año 31.18, 210 días, mínimo 70.8 % · cambio 2.64 niveles, ×11.8 el resto de la rama y ×84.9 el control (por generación, ×13 y ×91.4) · muertes ×0.694 las de antes
+   semilla 5: año 31.15, 160 días, mínimo 70.3 % · cambio 2.15 niveles, ×13.7 el resto de la rama y ×69.6 el control (por generación, ×15.5 y ×76.9) · muertes ×0.653 las de antes
+   Doble o más por generación que el resto: 2 de 2; que el control: 2 de 2. Medias geométricas: ×14.2 y ×83.9 · muertes ×0.673
+3. Forma nueva y que dura: con coste 1,5, 6 de 6; con coste 2,4, 6 de 6. Cambio de fotosíntesis 2.83 ± 0.4, de resistencia 6.33 ± 0.42, del testigo 0 ± 0 · formas: 10/0→13/7, 12/0→13/7, 11/0→14/5, 10/0→14/5, 10/0→13/7, 10/0→13/7
+   Muertos a medio camino: 17.3 ± 2.8 %
+4. La mitad llega a tener resistencia en 6 de 6, en el año 31.23 ± 0.025 · se salvan 6 de 6
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.399 ± 0.018 niveles · testigo 0.00121 ± 0.00061 · letras 1.77 ± 0.09, de genes 0.579 ± 0.041
+5. El día del tóxico, el antepasado tenía 1 ± 0.34 niveles de fotosíntesis más que la media (0.315 ± 0.32 más que en su control) y resistencia 0 ± 0
+
+=== mediano · control · 64 × 32 · viven 24 de 24
+Población: antes 2047 ± 0.099 · mínimo después, 99.8 ± 0.0086 %
+Fotosíntesis media: año 0 10.3 ± 0.12 · +5 10.4 ± 0.11 · +10 10.4 ± 0.091 · +20 10.6 ± 0.077. Resistencia: 0.0712 ± 0.055 · 0.052 ± 0.041 · 0.0269 ± 0.012 · 0.0186 ± 0.0058
+1. Población, 90 días: factor de la población ×1 · mortalidad ×0.999 · duración ×2.98 · escasez ×2.98 · logaritmo de la población 0.0000217 ± 0.0000087
+   Población, un año: factor de la población ×1 · mortalidad ×1 · duración ×1.82 · escasez ×1.82 · logaritmo de la población 0.00000648 ± 0.0000084
+   Línea: factor de la población ×1 · mortalidad ×1 · duración ×26.2 · escasez ×26.2 · logaritmo de la población 0.0000395 ± 0.000026
+   Línea, letras de genes: factor de la población ×1 · mortalidad ×1 · duración ×12.3 · escasez ×12.3 · logaritmo de la población 0.000101 ± 0.000018
+   Línea, misma etapa: factor de la población ×1.02 · mortalidad ×1 · duración ×26.2 · escasez ×26.8 · logaritmo de la población 0.0202 ± 0.022
+2. Crisis acabadas: 0; sin acabar (excluidas): 0; en semillas extinguidas: 0
+3. Forma nueva y que dura: con coste 1,5, 0 de 24; con coste 2,4, 0 de 24. Cambio de fotosíntesis 0.5 ± 0.27, de resistencia -0.0833 ± 0.083, del testigo 0 ± 0 · formas: 9/0→10/0, 11/0→10/0, 9/0→11/0, 10/0→11/0, 9/0→10/0, 9/2→12/0, 10/0→10/0, 12/0→12/0, 11/0→12/0, 10/0→11/0, 11/0→12/0, 12/0→11/0, 11/0→13/0, 11/0→11/0, 9/0→11/0, 12/0→11/0, 9/0→10/0, 10/0→10/0, 9/0→11/0, 9/0→10/0, 12/0→10/0, 10/0→11/0, 13/0→11/0, 11/0→10/0
+   Muertos a medio camino: 7.34 ± 2.5 %
+4. La mitad llega a tener resistencia en 1 de 24, en el año 15 ± 0 · se salvan 24 de 24
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.135 ± 0.011 niveles · testigo 0.0119 ± 0.0083 · letras 1.68 ± 0.033, de genes 0.258 ± 0.015
+5. El día del tóxico, el antepasado tenía 0.63 ± 0.17 niveles de fotosíntesis más que la media y resistencia 0.053 ± 0.049
+
+=== mediano · golpe · 64 × 32 · viven 10 de 12 (se extinguen en los años 15.2, 15.1)
+Población: antes 2047 ± 0.099 · mínimo después, 29.3 ± 8 %
+Fotosíntesis media: año 0 10.3 ± 0.23 · +5 13.6 ± 0.12 · +10 13.8 ± 0.11 · +20 13.9 ± 0.075. Resistencia: 0.139 ± 0.13 · 0.304 ± 0.2 · 0.465 ± 0.27 · 0.45 ± 0.26
+1. Población, 90 días: factor de la población ×1.77 · mortalidad ×0.576 · duración ×64.1 · escasez ×65.4 · logaritmo de la población 0.572 ± 0.19 · población frente a su control: mayor en 10 de 10, diferencia 0.572 ± 0.19
+   Población, un año: factor de la población ×1.12 · mortalidad ×0.908 · duración ×23.4 · escasez ×23.9 · logaritmo de la población 0.115 ± 0.027 · población frente a su control: mayor en 10 de 10, diferencia 0.115 ± 0.027
+   Línea: factor de la población ×1.28 · mortalidad ×0.818 · duración ×176 · escasez ×186 · logaritmo de la población 0.25 ± 0.21 · población frente a su control: mayor en 3 de 10, diferencia 0.25 ± 0.21
+   Línea, letras de genes: factor de la población ×1.07 · mortalidad ×0.957 · duración ×18 · escasez ×18.4 · logaritmo de la población 0.0636 ± 0.027 · población frente a su control: mayor en 5 de 10, diferencia 0.0636 ± 0.027
+   Línea, misma etapa: factor de la población ×3.68 · mortalidad ×0.902 · duración ×176 · escasez ×586 · logaritmo de la población 1.3 ± 0.53 · población frente a su control: mayor en 8 de 10, diferencia 1.26 ± 0.54
+2. Crisis acabadas: 10; sin acabar (excluidas): 0; en semillas extinguidas: 2
+   semilla 1: año 15.03, 120 días, mínimo 13.9 % · cambio 3.59 niveles, ×154 el resto de la rama y ×99.8 el control (por generación, ×85.5 y ×54.5) · muertes ×0.874 las de antes
+   semilla 2: año 15.08, 60 días, mínimo 72.4 % · cambio 0.642 niveles, ×37.1 el resto de la rama y ×18.5 el control (por generación, ×29.9 y ×14.6) · muertes ×0.942 las de antes
+   semilla 4: año 15.03, 70 días, mínimo 47.8 % · cambio 2.93 niveles, ×155 el resto de la rama y ×80.3 el control (por generación, ×85.3 y ×43) · muertes ×1.36 las de antes
+   semilla 5: año 15.03, 70 días, mínimo 44.7 % · cambio 3.38 niveles, ×181 el resto de la rama y ×72.7 el control (por generación, ×97.8 y ×38.3) · muertes ×1.35 las de antes
+   semilla 6: año 15.03, 250 días, mínimo 11.7 % · cambio 4.86 niveles, ×107 el resto de la rama y ×38.4 el control (por generación, ×77.5 y ×27.3) · muertes ×0.677 las de antes
+   semilla 7: año 15.03, 200 días, mínimo 6.79 % · cambio 3.5 niveles, ×43.9 el resto de la rama y ×90.3 el control (por generación, ×28.3 y ×57.3) · muertes ×0.703 las de antes
+   semilla 8: año 15.06, 50 días, mínimo 60.5 % · cambio 1.78 niveles, ×135 el resto de la rama y ×48.3 el control (por generación, ×77.7 y ×27.1) · muertes ×1.39 las de antes
+   semilla 9: año 15.06, 320 días, mínimo 0.342 % · cambio 2.25 niveles, ×47.3 el resto de la rama y ×32.7 el control (por generación, ×36.6 y ×24.7) · muertes ×0.377 las de antes
+   semilla 11: año 15.03, 160 días, mínimo 9.14 % · cambio 4.31 niveles, ×420 el resto de la rama y ×76.4 el control (por generación, ×244 y ×43.4) · muertes ×0.752 las de antes
+   semilla 12: año 15.06, 240 días, mínimo 25.2 % · cambio 1.69 niveles, ×12.8 el resto de la rama y ×26.2 el control (por generación, ×11 y ×22) · muertes ×0.649 las de antes
+   Doble o más por generación que el resto: 10 de 10; que el control: 10 de 10. Medias geométricas: ×56.9 y ×32.5 · muertes ×0.844
+3. Forma nueva y que dura: con coste 1,5, 10 de 10; con coste 2,4, 0 de 10. Cambio de fotosíntesis 3.6 ± 0.37, de resistencia -0.2 ± 0.2, del testigo 0 ± 0 · formas: 9/0→14/0, 11/0→14/0, 10/0→14/0, 9/0→14/0, 9/2→14/0, 10/0→14/0, 12/0→14/0, 11/0→14/0, 11/0→14/0, 12/0→14/0
+   Muertos a medio camino: 11.7 ± 5.8 %
+4. La mitad llega a tener resistencia en 3 de 12, en el año 16.59 ± 0.83 · se salvan 10 de 12
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.0755 ± 0.03 niveles · testigo 0.00229 ± 0.0016 · letras 1.56 ± 0.056, de genes 0.312 ± 0.046
+5. El día del tóxico, el antepasado tenía 3.08 ± 0.25 niveles de fotosíntesis más que la media (2.42 ± 0.46 más que en su control) y resistencia 0 ± 0
+
+=== mediano · lenta · 64 × 32 · viven 12 de 12
+Población: antes 2047 ± 0.086 · mínimo después, 99.7 ± 0.12 %
+Fotosíntesis media: año 0 10.2 ± 0.2 · +5 11 ± 0.16 · +10 11.8 ± 0.14 · +20 13.2 ± 0.15. Resistencia: 0.123 ± 0.11 · 0.0403 ± 0.021 · 0.049 ± 0.033 · 0.442 ± 0.32
+1. Población, 90 días: factor de la población ×1 · mortalidad ×1 · duración ×3.06 · escasez ×3.07 · logaritmo de la población 0.0000912 ± 0.000085 · población frente a su control: mayor en 3 de 12, diferencia 0.0000671 ± 0.000085
+   Población, un año: factor de la población ×1 · mortalidad ×1 · duración ×2.33 · escasez ×2.34 · logaritmo de la población 0.000105 ± 0.000093 · población frente a su control: mayor en 6 de 12, diferencia 0.0000947 ± 0.000099
+   Línea: factor de la población ×1 · mortalidad ×1.01 · duración ×49.7 · escasez ×50.1 · logaritmo de la población -0.00000764 ± 0.000046 · población frente a su control: mayor en 4 de 12, diferencia -0.0000403 ± 0.000048
+   Línea, letras de genes: factor de la población ×1 · mortalidad ×1.01 · duración ×16.3 · escasez ×16.5 · logaritmo de la población -0.0000158 ± 0.000035 · población frente a su control: mayor en 4 de 12, diferencia -0.000101 ± 0.000038
+   Línea, misma etapa: factor de la población ×1.42 · mortalidad ×0.999 · duración ×49.7 · escasez ×70.4 · logaritmo de la población 0.35 ± 0.12 · población frente a su control: mayor en 10 de 12, diferencia 0.322 ± 0.13
+2. Crisis acabadas: 0; sin acabar (excluidas): 0; en semillas extinguidas: 0
+3. Forma nueva y que dura: con coste 1,5, 12 de 12; con coste 2,4, 0 de 12. Cambio de fotosíntesis 3.42 ± 0.31, de resistencia 0.333 ± 0.41, del testigo 0 ± 0 · formas: 9/0→13/0, 11/0→14/0, 9/0→12/4, 10/0→14/0, 9/0→14/0, 9/2→14/0, 10/0→14/0, 12/0→14/0, 11/0→13/2, 10/0→14/0, 11/0→14/0, 12/0→14/0
+   Muertos a medio camino: 28.8 ± 2.8 %
+4. La mitad llega a tener resistencia en 3 de 12, en el año 29.04 ± 7.3 · se salvan 12 de 12
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.166 ± 0.02 niveles · testigo 0.0168 ± 0.0092 · letras 1.61 ± 0.032, de genes 0.262 ± 0.032
+5. El día del tóxico, el antepasado tenía 0.946 ± 0.31 niveles de fotosíntesis más que la media (0.26 ± 0.18 más que en su control) y resistencia 0.00871 ± 0.0087
+
+=== mediano · limite · 64 × 32 · viven 22 de 24 (se extinguen en los años 31.9, 31.9)
+Población: antes 2047 ± 0.11 · mínimo después, 77 ± 3.3 %
+Fotosíntesis media: año 0 10.3 ± 0.14 · +5 11.3 ± 0.12 · +10 12.7 ± 0.089 · +20 13.7 ± 0.16. Resistencia: 0.0749 ± 0.06 · 0.0187 ± 0.006 · 0.0559 ± 0.035 · 4.44 ± 0.32
+1. Población, 90 días: factor de la población ×1.04 · mortalidad ×1.01 · duración ×5.24 · escasez ×5.53 · logaritmo de la población 0.0399 ± 0.01 · población frente a su control: mayor en 22 de 22, diferencia 0.0399 ± 0.01
+   Población, un año: factor de la población ×1.03 · mortalidad ×1.01 · duración ×4.15 · escasez ×4.31 · logaritmo de la población 0.0323 ± 0.012 · población frente a su control: mayor en 21 de 22, diferencia 0.0322 ± 0.012
+   Línea: factor de la población ×1.01 · mortalidad ×1.01 · duración ×47.7 · escasez ×48.7 · logaritmo de la población 0.0114 ± 0.0078 · población frente a su control: mayor en 6 de 22, diferencia 0.0114 ± 0.0078
+   Línea, letras de genes: factor de la población ×1.01 · mortalidad ×1.01 · duración ×15.3 · escasez ×15.6 · logaritmo de la población 0.00552 ± 0.0056 · población frente a su control: mayor en 8 de 22, diferencia 0.00542 ± 0.0056
+   Línea, misma etapa: factor de la población ×1.35 · mortalidad ×1.01 · duración ×47.7 · escasez ×65 · logaritmo de la población 0.303 ± 0.082 · población frente a su control: mayor en 17 de 22, diferencia 0.278 ± 0.08
+2. Crisis acabadas: 7; sin acabar (excluidas): 0; en semillas extinguidas: 2
+   semilla 1: año 31.07, 330 días, mínimo 40.5 % · cambio 2.9 niveles, ×10.2 el resto de la rama y ×47.1 el control (por generación, ×13.1 y ×59.6) · muertes ×0.451 las de antes
+   semilla 5: año 32.64, 2310 días, mínimo 34.1 % · cambio 3.75 niveles, ×2.54 el resto de la rama y ×25.1 el control (por generación, ×3.14 y ×30.6) · muertes ×0.587 las de antes
+   semilla 14: año 23.96, 200 días, mínimo 67.5 % · cambio 1.36 niveles, ×3.66 el resto de la rama y ×33.6 el control (por generación, ×4.33 y ×38.7) · muertes ×0.622 las de antes
+   semilla 16: año 31.15, 130 días, mínimo 72.1 % · cambio 1.87 niveles, ×18.9 el resto de la rama y ×38.4 el control (por generación, ×21.3 y ×42.3) · muertes ×0.662 las de antes
+   semilla 17: año 31.1, 180 días, mínimo 72 % · cambio 1.61 niveles, ×9.52 el resto de la rama y ×26.1 el control (por generación, ×11.2 y ×30) · muertes ×0.637 las de antes
+   semilla 23: año 31.1, 130 días, mínimo 71.3 % · cambio 2.73 niveles, ×38.1 el resto de la rama y ×51 el control (por generación, ×43.4 y ×56.6) · muertes ×0.656 las de antes
+   semilla 24: año 31.18, 490 días, mínimo 60.5 % · cambio 1.71 niveles, ×4.12 el resto de la rama y ×23.1 el control (por generación, ×4.46 y ×24.6) · muertes ×0.653 las de antes
+   Doble o más por generación que el resto: 7 de 7; que el control: 7 de 7. Medias geométricas: ×9.72 y ×38.5 · muertes ×0.605
+3. Forma nueva y que dura: con coste 1,5, 21 de 22; con coste 2,4, 22 de 22. Cambio de fotosíntesis 3.23 ± 0.31, de resistencia 5.32 ± 0.41, del testigo 0 ± 0 · formas: 9/0→14/6, 11/0→13/7, 9/0→12/8, 10/0→14/5, 9/0→14/5, 9/2→14/4, 10/0→13/6, 12/0→14/4, 10/0→13/6, 11/0→14/5, 12/0→14/5, 11/0→14/5, 11/0→11/12, 9/0→14/5, 12/0→14/4, 9/0→14/6, 10/0→14/4, 9/0→14/4, 12/0→14/4, 10/0→14/4, 13/0→14/5, 11/0→14/5
+   Muertos a medio camino: 23.8 ± 3.1 %
+4. La mitad llega a tener resistencia en 22 de 24, en el año 30.08 ± 0.76 · se salvan 22 de 24
+   Línea desde el tóxico, por año: fotosíntesis y resistencia 0.355 ± 0.015 niveles · testigo 0.013 ± 0.0083 · letras 1.71 ± 0.044, de genes 0.477 ± 0.03
+5. El día del tóxico, el antepasado tenía 1.16 ± 0.22 niveles de fotosíntesis más que la media (0.605 ± 0.26 más que en su control) y resistencia 0.0909 ± 0.091

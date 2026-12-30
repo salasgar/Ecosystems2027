@@ -1,0 +1,82 @@
+Cromosoma circular con varias capacidades y sustancias repartidas por el tablero (experimento 8, tercera parte)
+Tablero 64 × 32 · cromosoma de 150 letras (caben 8.82 capacidades enteras) · luz 4 · mortalidad 0.000035 · mutación 0.005 por letra · combate determinista · arranque 125
+Capacidades: fotosíntesis, sin efecto, ataque, defensa, movilidad, reproducción, resistencia 1, resistencia 2 · velocidad con nivel 14: 0.5 · probabilidad de criar sin el código: 0.002
+Reparto de las sustancias: por igual en todas las casillas, a la mitad (control)
+Sustancias: 2 tóxicos (coste por ciclo sin resistencia: 1) y 0 nutrientes (energía por ciclo con el nivel 14: 1) · zonas: noroeste 0.5·T1+0.5·T2, noreste 0.5·T1+0.5·T2, suroeste 0.5·T1+0.5·T2, sureste 0.5·T1+0.5·T2
+Semillas 204 · 60 años · una muestra cada 20 días · resumen: de los años 30 a 60
+
+Tabla del código (semillaCodigo = 2):
+  fotosíntesis  3101 0020110202011   código en el 39 % de los cromosomas al azar
+  sin efecto    3110 0010102101022   código en el 39 % de los cromosomas al azar
+  ataque        1103 0100210120210   código en el 39 % de los cromosomas al azar
+  defensa       1130 0021200012011   código en el 39 % de los cromosomas al azar
+  movilidad     0131 0200012201110   código en el 39 % de los cromosomas al azar
+  reproducción  1301 0011020021201   código en el 39 % de los cromosomas al azar
+  resistencia 1 1031 2112002100100   código en el 39 % de los cromosomas al azar
+  resistencia 2 0311 1202210011000   código en el 39 % de los cromosomas al azar
+Nivel de fotosíntesis que hace falta para cubrir gastos: más de 7.07 de 14. Distancia genética entre dos cromosomas al azar: 70.2 %.
+
+Tipo: qué capacidades tiene un organismo (nivel mayor que 0), sin contar la que no hace nada. Letras: F fotosíntesis, A ataque, D defensa, M movilidad, R reproducción, 1 resistencia 1, 2 resistencia 2.
+«tipos»: los que son al menos el 5 % de la población. «n.º ef.»: 1 / Σ fracción². «conviven»: parte de las muestras con dos tipos o más de al menos el 10 % cada uno.
+«cazadores»: organismos con ataque a los que la luz no les cubre gastos. «mixtos»: con ataque y con luz bastante. «plantas»: con luz bastante y sin ataque.
+«muertes dep.»: parte de las muertes que son por depredación. «brotes»: parte de las muestras en que pasan del 25 %. «energía presas»: parte de la energía ingresada que viene de comerse a otro.
+
+Por semilla (medias de los años 30 a 60):
+semilla | fin del arranque (día) | extinción (día) | organismos | tipos | n.º ef. | conviven | plantas | mixtos | cazadores | muertes dep. | brotes | energía presas | nivel fotosíntesis | nivel sin efecto | nivel ataque | nivel defensa | nivel movilidad | nivel reproducción | nivel resistencia 1 | nivel resistencia 2 | suma de niveles | distancia genética | fundadores
+204 | 539 | — | 2047 | 3.59 | 3.14 | 100 % | 29.4 % | 70.6 % | 0.0199 % | 4.5 % | 0 % | 0.0431 % | 13.9 | 0.754 | 3 | 9.5 | 0.499 | 13 | 2.1 | 4.83 | 46.8 | 38 % | 1
+
+Media de las semillas ± error típico (las mismas columnas):
+  acaban el arranque: 1 de 1 · se extinguen después: 0
+  organismos 2050 ± — · tipos 3.59 ± — · n.º efectivo de tipos 3.14 ± — · conviven 100 ± — %
+  plantas 29.4 ± — % · mixtos 70.6 ± — % · cazadores 0.0199 ± — % · muertes por depredación 4.5 ± — % · brotes 0 ± — % · energía de presas 0.0431 ± — %
+  nivel medio: fotosíntesis 13.9 ± — · sin efecto 0.754 ± — · ataque 3 ± — · defensa 9.5 ± — · movilidad 0.499 ± — · reproducción 13 ± — · resistencia 1 2.1 ± — · resistencia 2 4.83 ± —
+  tienen el código: fotosíntesis 100 ± — % · sin efecto 32.7 ± — % · ataque 70.6 ± — % · defensa 100 ± — % · movilidad 25.2 ± — % · reproducción 99.2 ± — % · resistencia 1 96.5 ± — % · resistencia 2 97.2 ± — %
+  suma de niveles (sin la que no hace nada) 46.8 ± — de 98 · distancia genética 38 ± — % · fundadores 1 ± —
+
+Nivel de cada capacidad menos el de la que no hace nada (media de las semillas ± error típico):
+  fotosíntesis 13.2 ± — · ataque 2.25 ± — · defensa 8.74 ± — · movilidad -0.255 ± — · reproducción 12.2 ± — · resistencia 1 1.35 ± — · resistencia 2 4.08 ± —
+
+Sustancias y zonas
+Clase: qué capacidades de sustancias tiene un organismo (nivel mayor que 0). Letras: 1 resistencia 1, 2 resistencia 2.
+«n.º ef. clases»: 1 / Σ fracción². «clases conviven»: parte de las muestras con dos clases o más de al menos el 10 % cada una.
+«ajustados»: su clase es justo la de las sustancias de su casilla. «les falta»: no tienen alguna de las de su casilla. «les sobra»: tienen las de su casilla y alguna más. «generalistas»: tienen todas.
+Nicho: las zonas en las que un organismo ganaría energía sin cazar (luz + nutrientes − gasto de seguir vivo − tóxicos). Siglas: NO noroeste, NE noreste, SO suroeste, SE sureste.
+«n.º ef. nichos» y «nichos conviven»: lo mismo que con las clases, contando nichos. «en su nicho»: organismos cuya zona es una de las de su nicho. «zonas por nicho»: en cuántas zonas, de media, podría vivir un organismo.
+«entre / dentro»: distancia genética media entre dos organismos de zonas distintas, dividida por la de dos de la misma zona.
+
+Por semilla (medias de los años 30 a 60):
+semilla | n.º ef. nichos | nichos conviven | en su nicho | zonas por nicho | n.º ef. clases | clases conviven | ajustados | les falta | les sobra | generalistas | distancia dentro | distancia entre | entre / dentro | energía de nutrientes | tóxico por ciclo | ocupación noroeste (0.5·T1+0.5·T2) | ocupación noreste (0.5·T1+0.5·T2) | ocupación suroeste (0.5·T1+0.5·T2) | ocupación sureste (0.5·T1+0.5·T2)
+204 | 1.02 | 0 % | 99.1 % | 3.97 | 1.13 | 0.749 % | 94.2 % | 5.84 % | 0 % | 94.2 % | 35.1 % | 38.9 % | 1.11 | 0 % | 0.758 | 100 % | 100 % | 100 % | 100 %
+
+Media de las semillas ± error típico:
+  n.º efectivo de nichos 1.02 ± — · nichos conviven 0 ± — % · en su nicho 99.1 ± — % · zonas por nicho 3.97 ± —
+  n.º efectivo de clases 1.13 ± — · clases conviven 0.749 ± — % · ajustados 94.2 ± — % · les falta 5.84 ± — % · les sobra 0 ± — % · generalistas 94.2 ± — %
+  distancia dentro 35.1 ± — % · distancia entre 38.9 ± — % · entre / dentro 1.11 ± — · energía de nutrientes 0 ± — % · tóxico por ciclo 0.758 ± —
+
+Por zona (media de las semillas ± error típico): ocupación y nivel medio de cada capacidad
+zona | sustancias | ocupación | fotosíntesis | sin efecto | ataque | defensa | movilidad | reproducción | resistencia 1 | resistencia 2
+noroeste | 0.5·T1+0.5·T2 | 100 ± — % | 13.9 ± — | 0.393 ± — | 3 ± — | 9.63 ± — | 0.357 ± — | 12.9 ± — | 2.04 ± — | 5.47 ± —
+noreste | 0.5·T1+0.5·T2 | 100 ± — % | 14 ± — | 0.576 ± — | 2.86 ± — | 9.39 ± — | 0.535 ± — | 13 ± — | 2.15 ± — | 4.24 ± —
+suroeste | 0.5·T1+0.5·T2 | 100 ± — % | 13.9 ± — | 0.822 ± — | 3.02 ± — | 9.54 ± — | 0.598 ± — | 13 ± — | 2.04 ± — | 4.89 ± —
+sureste | 0.5·T1+0.5·T2 | 100 ± — % | 14 ± — | 1.22 ± — | 3.13 ± — | 9.43 ± — | 0.505 ± — | 13 ± — | 2.17 ± — | 4.74 ± —
+
+Al final, por semilla: nichos y clases más frecuentes
+  semilla 204: nichos NO+NE+SO+SE 99.3 %, ninguna 0.733 % · clases 12 97.2 %, 1- 1.32 %, -2 1.27 %, -- 0.195 %
+
+Evolución (media de las semillas en cada tramo de años):
+años | semillas con vida | organismos | tipos | n.º ef. | conviven | cazadores | muertes dep. | brotes | energía presas | nivel fotosíntesis | nivel sin efecto | nivel ataque | nivel defensa | nivel movilidad | nivel reproducción | nivel resistencia 1 | nivel resistencia 2 | distancia genética
+0-5 | 1 | 831 | 3.51 | 3.04 | 73.9 % | 1.86 % | 42.7 % | 68.2 % | 1.64 % | 13.3 | 0.835 | 6.07 | 7.38 | 1.31 | 1.41 | 1.13 | 1.36 | 12.6 %
+5-10 | 1 | 2040 | 3.76 | 3.08 | 98.9 % | 0.0126 % | 5.11 % | 1.12 % | 0.0468 % | 14 | 1.52 | 3.59 | 13 | 1.93 | 5.48 | 1.66 | 3.15 | 24.9 %
+10-15 | 1 | 2050 | 4 | 4.17 | 100 % | 0.0121 % | 3.46 % | 1.12 % | 0.0366 % | 14 | 0.901 | 1.49 | 11.9 | 1.24 | 8.6 | 2.25 | 3.5 | 28.8 %
+15-20 | 1 | 2050 | 4.16 | 4.75 | 100 % | 0.0104 % | 2.45 % | 0 % | 0.0216 % | 14 | 0.733 | 1.61 | 9.58 | 0.736 | 9.63 | 2.19 | 3.99 | 34.5 %
+20-25 | 1 | 2040 | 4.09 | 3.89 | 100 % | 0.021 % | 7 % | 6.74 % | 0.0871 % | 14 | 0.716 | 2.43 | 9.07 | 0.618 | 11 | 1.94 | 4.57 | 38.3 %
+25-30 | 1 | 2050 | 3.83 | 3.1 | 100 % | 0.0253 % | 5.77 % | 1.12 % | 0.0657 % | 14 | 0.634 | 2.79 | 9.33 | 0.467 | 12.4 | 2.05 | 4.35 | 37.7 %
+30-35 | 1 | 2050 | 3.44 | 2.52 | 100 % | 0.0274 % | 4.71 % | 0 % | 0.047 % | 14 | 0.595 | 2.99 | 9.36 | 0.257 | 13 | 2.28 | 4.17 | 35.2 %
+35-40 | 1 | 2050 | 3.19 | 2.24 | 100 % | 0.0258 % | 4.81 % | 0 % | 0.0448 % | 14 | 0.68 | 3.57 | 9.61 | 0.257 | 13 | 2.19 | 4.59 | 35.5 %
+40-45 | 1 | 2050 | 3.27 | 2.8 | 100 % | 0.017 % | 4.86 % | 0 % | 0.0458 % | 13.9 | 0.904 | 3.25 | 9.61 | 0.452 | 13 | 1.96 | 4.89 | 36.6 %
+45-50 | 1 | 2050 | 3.63 | 3.17 | 100 % | 0.017 % | 4.47 % | 0 % | 0.0446 % | 13.9 | 0.686 | 2.83 | 9.46 | 0.51 | 13 | 2 | 5.17 | 38.9 %
+50-55 | 1 | 2050 | 4 | 3.88 | 100 % | 0.0143 % | 4.15 % | 0 % | 0.0386 % | 13.9 | 0.685 | 2.83 | 9.59 | 0.685 | 12.9 | 2.06 | 5.05 | 40.4 %
+55-60 | 1 | 2050 | 4 | 4.22 | 100 % | 0.0176 % | 3.97 % | 0 % | 0.038 % | 13.9 | 0.972 | 2.54 | 9.36 | 0.832 | 12.9 | 2.1 | 5.14 | 41.2 %
+
+Al final, por semilla: organismos, tipos más frecuentes y mayor nivel de cada capacidad
+  semilla 204: 2047 organismos · FAD-R12 35.1 %, F-D-R12 25.1 %, FADMR12 19.5 %, F-DMR12 16.7 % · mayor nivel: fotosíntesis 14, sin efecto 6.14, ataque 9.06, defensa 14, movilidad 3.58, reproducción 14, resistencia 1 5, resistencia 2 12

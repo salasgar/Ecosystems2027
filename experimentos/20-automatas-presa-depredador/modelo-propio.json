@@ -1,0 +1,12 @@
+{
+  "motivo": "No usa el motor de Ecosystems2027 (que lleva azar), sino un autómata determinista. Por eso no hay parametros.json.",
+  "modulo": "js/automatas/regla.js",
+  "pagina": "automatas.html",
+  "ejemplos": [
+    { "regla": "B345/S012/a2/b1/h2", "semilla": 1 },
+    { "regla": "B3/S234/a2/b1/h0", "semilla": 1 },
+    { "regla": "B2/S0/a1/b1/h0", "semilla": 1 },
+    { "regla": "B34/S1234/a2/b1/h1", "semilla": 1 },
+    { "regla": "B1/S456/a1/b2/h2", "semilla": 1 }
+  ]
+}

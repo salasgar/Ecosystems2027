@@ -2,11 +2,13 @@
 // leyenda en triángulo, pestaña «Capacidades», inspector y aviso del arranque.
 
 import { color } from './paletas.js';
-import { dibujarLineas } from './graficas/lineas.js';
 import { gananciaEnDia } from '../motor/mundo.js';
 import { sustanciasEn, tiposDeAtaque } from '../motor/cromosoma.js';
+import { medioEn } from '../motor/rutas.js';
+import { conMedio } from './visibles.js';
 import { CANALES_RGB, COLORES_RGB, SIN_CAPACIDAD, capacidadesRgb } from '../trabajador/capacidades.js';
 import { prepararCanvas, leerTema, dibujarVacio, FUENTE } from './graficas/ejes.js';
+import { dibujarApiladas } from './graficas/apiladas.js';
 
 const $ = (id) => document.getElementById(id);
 const decimal = (v, d = 1) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
@@ -178,8 +180,6 @@ export function leyendaRgb(escala, enMundo, colores) {
 
 // ---------------------------------------------------------------- Pestaña «Capacidades»
 
-const IDS = ['g-cap-medias', 'g-cap-muertes', 'g-cap-triangulo', 'g-cap-parentesco', 'g-cap-perdonados'];
-
 function dibujarTriangulo(canvas, tri) {
   const { ctx, w, h } = prepararCanvas(canvas);
   const tema = leerTema(canvas);
@@ -287,72 +287,76 @@ function dibujarTriangulo(canvas, tri) {
 
 /**
  * Dibuja la pestaña. `ctx`: { s (series recibidas), x (tiempos), e (canal de los
- * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X) }.
+ * escalares por nombre), enMundo (parámetros del mundo en marcha), X (etiqueta del eje X),
+ * lineasDe (dibuja una gráfica de líneas si está a la vista, con las que enseñan algo) }.
+ * Qué se ve y qué no lo deciden las reglas de visibles-graficas.js.
  */
-export function dibujarCapacidades({ s, x, e, enMundo, X }) {
-  const apagado = !enMundo || enMundo.capacidades === 'no';
-  $('cap-apagado').hidden = !apagado;
-  const conParentesco = !apagado && enMundo.parentesco === 'si';
-  const visibles = apagado ? [] : conParentesco ? IDS : IDS.slice(0, 3);
-  for (const id of IDS) $(id).hidden = !visibles.includes(id);
-  if (apagado) { $('g-cap-letras').hidden = true; return; }
-
+export function dibujarCapacidades({ s, x, e, enMundo, X, lineasDe }) {
   const medias = [
-    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE },
+    { nombre: 'Ataque', y: e('ataqueMedia'), color: COLOR_ATAQUE, canal: 'ataqueMedia' },
     { nombre: 'Fotosíntesis', y: e('fotosintesisMedia'), color: COLOR_FOTOSINTESIS },
-    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA },
+    { nombre: 'Defensa', y: e('defensaMedia'), color: COLOR_DEFENSA, canal: 'defensaMedia' },
   ];
-  if (enMundo.tiposAtaque === 'dos') {
-    medias.push({ nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a' }, { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8' });
-    if (enMundo.eleccionAtaque === 'hereditaria') medias.push({ nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0' });
+  if (tiposEnCromosoma(enMundo) === 0) {
+    medias.push(
+      { nombre: 'Ataque 2', y: e('ataque2Media'), color: '#e8913a', canal: 'ataque2Media' },
+      { nombre: 'Defensa 2', y: e('defensa2Media'), color: '#27a4b8', canal: 'defensa2Media' },
+      { nombre: 'Preferencia por el ataque 1 (×100)', y: e('preferenciaAtaque1Media').map((v) => v * 100), color: '#8e5bd0', canal: 'preferenciaAtaque1Media' },
+    );
   }
   const COLORES_MAS_TIPOS = [['#e8913a', '#27a4b8'], ['#b0487e', '#6f86c9'], ['#8c5a2b', '#5a4fb0']];
   for (let k = 2; k <= tiposEnCromosoma(enMundo); k++) {
     const [deAtaque, deDefensa] = COLORES_MAS_TIPOS[k - 2];
     medias.push({ nombre: `Ataque ${k}`, y: e(`ataque${k}Media`), color: deAtaque }, { nombre: `Defensa ${k}`, y: e(`defensa${k}Media`), color: deDefensa });
   }
-  if (enMundo.caracteristicaNeutra === 'si') medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98' });
-  dibujarLineas($('g-cap-medias'), {
+  medias.push({ nombre: 'Característica sin efecto', y: e('neutraMedia'), color: '#8a8f98', canal: 'neutraMedia' });
+  lineasDe('g-cap-medias', {
     x,
     series: medias,
     etiquetaX: X, etiquetaY: 'Unidades (de 100)', minY: 0, maxY: 100, titulo: 'Capacidades medias de la población',
   });
   // Longitud del cromosoma, si puede cambiar (experimento 19).
-  const conLongitud = enMundo.cromosoma === 'si' && enMundo.mutacionLongitud > 0;
-  $('g-cap-letras').hidden = !conLongitud;
-  if (conLongitud) {
-    dibujarLineas($('g-cap-letras'), {
+  lineasDe('g-cap-letras', {
+    x,
+    series: [
+      { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
+      { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
+      { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
+    ],
+    etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
+  });
+  if (!$('g-cap-genoma').hidden) {
+    dibujarApiladas($('g-cap-genoma'), {
       x,
       series: [
-        { nombre: 'La más larga', y: e('letrasMaxima'), color: '#d28e05' },
-        { nombre: 'Media', y: e('letrasMedia'), color: '#257de0' },
-        { nombre: 'La más corta', y: e('letrasMinima'), color: '#8a8f98' },
+        { nombre: 'ADN basura', y: e('genomaBasura'), color: '#8a8f98' },
+        { nombre: 'Una capacidad', y: e('genomaUna'), color: '#257de0' },
+        { nombre: 'Dos a la vez', y: e('genomaDos'), color: '#d28e05' },
+        { nombre: 'Tres o más', y: e('genomaTres'), color: '#b0487e' },
       ],
-      etiquetaX: X, etiquetaY: 'Letras', minY: 0, titulo: 'Longitud del cromosoma',
+      etiquetaX: X, etiquetaY: 'Porcentaje del genoma', titulo: 'Cuántas capacidades codifica cada parte del genoma', normalizar: true,
     });
   }
-  dibujarLineas($('g-cap-muertes'), {
+  lineasDe('g-cap-muertes', {
     x,
     series: [
       { nombre: 'Inanición', y: e('muertesInanicion'), color: '#d28e05' },
-      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98' },
+      { nombre: 'Azar', y: e('muertesAzar'), color: '#8a8f98', canal: 'muertesAzar' },
       { nombre: 'Depredación', y: e('muertesDepredacion'), color: COLOR_ATAQUE },
     ],
     etiquetaX: X, etiquetaY: 'Por día', titulo: 'Muertes por día según la causa',
   });
-  dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
-  if (conParentesco) {
-    dibujarLineas($('g-cap-parentesco'), {
-      x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
-      etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
-      titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
-    });
-    dibujarLineas($('g-cap-perdonados'), {
-      x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
-      etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
-      titulo: 'Encuentros en que no se ataca por parentesco',
-    });
-  }
+  if (!$('g-cap-triangulo').hidden) dibujarTriangulo($('g-cap-triangulo'), s.triangulo);
+  lineasDe('g-cap-parentesco', {
+    x, series: [{ nombre: 'Umbral medio', y: e('umbralParentescoMedia') }],
+    etiquetaX: X, etiquetaY: 'Grado de parentesco (bits)', minY: 0, maxY: 33,
+    titulo: 'Umbral de parentesco medio (por debajo de él no se ataca)',
+  });
+  lineasDe('g-cap-perdonados', {
+    x, series: [{ nombre: 'Encuentros perdonados', y: e('perdonados') }],
+    etiquetaX: X, etiquetaY: 'Fracción', minY: 0, maxY: 1,
+    titulo: 'Encuentros en que no se ataca por parentesco',
+  });
 }
 
 // ---------------------------------------------------------------- Sustancias en el mapa
@@ -367,16 +371,25 @@ const TINTE = {
   nutriente2: [-30, -22, 12],
 };
 
+/** Las sustancias de una casilla, con los nombres de TINTE: las del experimento 8 o las del medio de las rutas (32). */
+function hayEnCasilla(p, f, c, n, m) {
+  if (!conMedio(p)) return sustanciasEn(p, f, c, n, m);
+  const hay = medioEn(p, f, c, n, m);
+  const da = p.aporteNutriente > 0 ? 1 : 0;
+  return { toxico1: 0, toxico2: p.aporteToxico > 0 ? hay.C : 0, nutriente1: da * hay.A, nutriente2: da * hay.B };
+}
+
 /**
  * Color de las casillas vacías de un tablero con tóxicos o nutrientes (experimento 8, tercera
- * parte): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
+ * parte, y experimento 32): tres números por casilla, para `mapa.fondo`. Sin sustancias, null.
  */
 export function fondoSustancias(enMundo, n, m) {
-  if (!enMundo || enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0)) return null;
+  if (!enMundo) return null;
+  if (!conMedio(enMundo) && (enMundo.cromosoma !== 'si' || !(enMundo.toxicos > 0 || enMundo.nutrientes > 0))) return null;
   const fondo = new Uint8ClampedArray(n * m * 3);
   for (let f = 0; f < m; f++) {
     for (let c = 0; c < n; c++) {
-      const hay = sustanciasEn(enMundo, f, c, n, m);
+      const hay = hayEnCasilla(enMundo, f, c, n, m);
       for (let k = 0; k < 3; k++) {
         let v = VACIO[k];
         for (const s in TINTE) v += hay[s] * TINTE[s][k];
@@ -388,6 +401,7 @@ export function fondoSustancias(enMundo, n, m) {
 }
 
 const NOMBRE_SUSTANCIA = { toxico1: 'tóxico 1', toxico2: 'tóxico 2', nutriente1: 'nutriente 1', nutriente2: 'nutriente 2' };
+const NOMBRE_EN_MEDIO = { toxico2: 'C (tóxico)', nutriente1: 'A', nutriente2: 'B' };
 
 /** Leyenda de esos colores: una entrada por cada mezcla de sustancias que hay en el tablero. */
 export function leyendaSustancias(enMundo) {
@@ -397,11 +411,12 @@ export function leyendaSustancias(enMundo) {
   caja.hidden = fondo === null;
   caja.replaceChildren();
   if (fondo === null) return;
+  const nombres = conMedio(enMundo) ? NOMBRE_EN_MEDIO : NOMBRE_SUSTANCIA;
   const vistas = new Set();
   for (let k = 0; k < 4; k++) {
-    const hay = sustanciasEn(enMundo, k >> 1, k & 1, 2, 2);
+    const hay = hayEnCasilla(enMundo, k >> 1, k & 1, 2, 2);
     const presentes = Object.keys(TINTE).filter((s) => hay[s] > 0);
-    const texto = presentes.length > 0 ? presentes.map((s) => NOMBRE_SUSTANCIA[s]).join(' y ') : 'sin sustancias';
+    const texto = presentes.length > 0 ? presentes.map((s) => nombres[s]).sort().join(' y ') : 'sin sustancias';
     if (vistas.has(texto)) continue;
     vistas.add(texto);
     const entrada = document.createElement('span');
@@ -413,6 +428,12 @@ export function leyendaSustancias(enMundo) {
 }
 
 // ---------------------------------------------------------------- Inspector y arranque
+
+// Las capacidades que dan valor a un gen (cromosoma.js, GENES_LEIDOS); la longevidad, la última.
+const NOMBRE_GEN = {
+  almacen: 'de almacenamiento', umbral: 'del umbral de reproducción', reserva: 'de energía para la cría',
+  distancia: 'de distancia de nacimiento', longevidad: 'de longevidad',
+};
 
 /** Texto que se añade a la ficha de un organismo cuando el experimento está encendido. */
 export function detalleCapacidades(datos, enMundo) {
@@ -430,6 +451,7 @@ export function detalleCapacidades(datos, enMundo) {
       texto += ` · nivel de movilidad ${nivel((100 * datos.vel) / enMundo.velocidadCromosoma)}`;
     }
     if (enMundo.reproduccionCromosoma === 'si' && datos.cria !== undefined) texto += ` · nivel de reproducción ${nivel(datos.cria)}`;
+    if (datos.sexo !== undefined) texto += ` · nivel de sexo ${nivel(datos.sexo)}`; // experimento 23
     // Sustancias repartidas por el tablero (tercera parte): resistencias y absorciones.
     if (datos.resistencia1 !== undefined) {
       texto += ` · resistencia al tóxico 1: ${datos.resistencia1}`;
@@ -438,6 +460,16 @@ export function detalleCapacidades(datos, enMundo) {
     if (datos.absorcion1 !== undefined) {
       texto += ` · absorción del nutriente 1: ${datos.absorcion1}`;
       if (enMundo.nutrientes >= 2) texto += ` · absorción del nutriente 2: ${datos.absorcion2}`;
+    }
+    // Genes que se leen del cromosoma: su valor ya sale en la ficha; aquí, el nivel que lo da.
+    if (datos.niveles !== undefined) {
+      for (const [clave, nombre] of Object.entries(NOMBRE_GEN)) {
+        if (datos.niveles[clave] !== undefined) texto += ` · nivel ${nombre} ${decimal(datos.niveles[clave], 2)}`;
+      }
+      if (datos.niveles.longevidad !== undefined) {
+        const riesgo = 1 + ((enMundo.riesgoNivelMaximo - 1) * datos.niveles.longevidad) / 14;
+        texto += ` (riesgo de morir al azar: ${decimal(100 * riesgo, 0)} % del normal)`;
+      }
     }
     return `${texto} · desciende del organismo al azar n.º ${datos.fundador + 1} · cromosoma de ${datos.cromosoma.length} letras: ${datos.cromosoma}`;
   }
