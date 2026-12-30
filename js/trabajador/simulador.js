@@ -10,16 +10,25 @@
 //   fotograma   { modo, bufer }           pide el mapa; devuelve el mismo búfer
 //   series      { partes }                pide las estadísticas
 //   inspeccionar { celda }
+//   exportarParametros                    semilla, parámetros y cambios hechos en marcha
 //   guardar     /  cargar { buffer }
 //   barreras    { celdas, valor }         pone (1) o quita (0) barreras en esas casillas
 //   quitarBarreras                        deja el tablero sin barreras
 //   mapaBarreras { mapa }                 deja las barreras como el mapa (Uint8Array, 1 = barrera)
 //
 // Mensajes que envía: creado, estado, parametros, fotograma, series,
-// organismo, guardado, barreras (con el mapa entero), error. Todos los que llevan el resumen traen también las
+// organismo, parametrosEnMarcha, guardado, barreras (con el mapa entero), error. Todos los que llevan el resumen traen también las
 // extinciones de especie anotadas y, si se ha parado sola, el motivo.
 
 import { campoConRgb, histogramaTriangulo } from './capacidades.js';
+import { MODOS_PARASITOS, campoDeParasitos } from './parasitos.js';
+import { MODOS_UNIONES, campoDeUniones } from './uniones.js';
+import { MODOS_LUZ, campoDeLuz } from './luz.js';
+import { MODOS_TRUEQUE, campoDeTrueque } from './trueque.js';
+import { MODOS_SUELO, campoDeSuelo } from './suelo.js';
+import { MODOS_CARRONA, campoDeCarrona } from './carrona.js';
+import { MODOS_RECURSOS, campoDeRecursos } from './recursos.js';
+import { MODOS_RUTAS, campoDeRutas, combinacionesCorrientes } from './rutas.js';
 import { crearMundo, sembrar, cambiarParametros, campo, organismoEn, recalcularLuz } from '../motor/mundo.js';
 import { DEFINICIONES, avisos } from '../motor/parametros.js';
 import { Registro, avanzarConRegistro, muestrearSiToca } from '../motor/estadisticas.js';
@@ -149,6 +158,7 @@ function anunciarMundo(extra = {}) {
   postMessage({
     tipo: 'creado',
     parametros: { ...mundo.p },
+    cambios: mundo.historial.cambios, // los hechos en marcha, si viene de un archivo
     semilla: mundo.semilla,
     columnas: mundo.n,
     filas: mundo.m,
@@ -211,11 +221,19 @@ const ACCIONES = {
     postMessage({ tipo: 'parametros', parametros: { ...mundo.p }, avisos: avisos(mundo.p), ...resultado });
   },
 
-  fotograma({ modo, bufer }) {
+  fotograma({ modo, bufer, colores }) {
     if (!mundo) return;
     const casillas = mundo.n * mundo.m;
     const salida = bufer && bufer.length === casillas ? bufer : new Float32Array(casillas);
-    campoConRgb(mundo, modo, salida);
+    if (MODOS_RUTAS.includes(modo)) campoDeRutas(mundo, modo, salida);
+    else if (MODOS_PARASITOS.includes(modo)) campoDeParasitos(mundo, salida);
+    else if (MODOS_UNIONES.includes(modo)) campoDeUniones(mundo, modo, salida);
+    else if (MODOS_LUZ.includes(modo)) campoDeLuz(mundo, modo, salida);
+    else if (MODOS_TRUEQUE.includes(modo)) campoDeTrueque(mundo, modo, salida);
+    else if (MODOS_SUELO.includes(modo)) campoDeSuelo(mundo, modo, salida);
+    else if (MODOS_CARRONA.includes(modo)) campoDeCarrona(mundo, modo, salida);
+    else if (MODOS_RECURSOS.includes(modo)) campoDeRecursos(mundo, modo, salida);
+    else campoConRgb(mundo, modo, salida, colores);
     // La luz del día en curso puede no estar calculada si aún no se ha avanzado
     // (mundo recién creado o cambio de parámetros). Recalcularla no altera nada.
     const dia = Math.floor(mundo.t / mundo.p.ciclosPorDia);
@@ -223,6 +241,7 @@ const ACCIONES = {
     const semiancho = Float32Array.from(mundo.semiancho);
     postMessage({
       tipo: 'fotograma', modo, bufer: salida, semiancho,
+      combinaciones: modo === 'rutas' ? combinacionesCorrientes(mundo) : null,
       diaLuz: mundo.diaLuz, declinacion: mundo.declinacion, ...resumen(),
     }, [salida.buffer, semiancho.buffer]);
   },
@@ -266,6 +285,13 @@ const ACCIONES = {
     if (!mundo || mapa.length !== mundo.n * mundo.m) throw new Error('Ese mapa de barreras no es de este tablero.');
     const { muertos } = aplicarMapaDeBarreras(mundo, mapa);
     anunciarBarreras({ muertos });
+  },
+
+  // Lo pide la app al exportar en vez de usar su copia: los mensajes se atienden en
+  // orden, así que la respuesta incluye los cambios enviados justo antes.
+  exportarParametros() {
+    if (!mundo) return;
+    postMessage({ tipo: 'parametrosEnMarcha', semilla: mundo.semilla, parametros: { ...mundo.p }, historial: mundo.historial });
   },
 
   guardar() {

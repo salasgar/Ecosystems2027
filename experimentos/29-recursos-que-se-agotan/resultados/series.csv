@@ -1,0 +1,22 @@
+serie;semillas;previstas;dos_grupos_10;dos_grupos_5;testigo;recuperacion;recuperacion_bajo;recuperacion_alto;semillas_con_ramas;presencia;vuelta;veredicto
+completo;8;8;8;8;0;0,967581;0,954324;0,980838;8;sí;sí;oficios estables
+comun;8;8;5;5;0;-0,15321;-0,304634;-0,00178621;5;a veces;no se mira;no concluyente
+completo-2;8;8;8;8;0;0,972834;0,95568;0,989989;8;sí;sí;oficios estables
+comun-2;8;8;8;8;0;-0,255023;-0,353322;-0,156723;8;sí;no;oficios sin equilibrio
+sin-coste;8;8;0;0;0;;;;0;no;no se mira;un oficio
+abundante;8;8;0;0;0;;;;0;no;no se mira;un oficio
+neutro;8;8;0;0;0;;;;0;no;no se mira;un oficio
+radio1;8;8;0;0;0;;;;0;no;no se mira;un oficio
+s1.25;8;8;8;8;0;0,947979;0,929456;0,966502;8;sí;sí;oficios estables
+s1.1;8;8;0;0;0;;;;0;no;no se mira;un oficio
+s1.2;8;8;6;6;0;0,943931;0,913436;0,974425;7;a veces;sí;no concluyente
+radio2;8;8;8;8;0;0,955269;0,942526;0,968011;8;sí;sí;oficios estables
+radio2-s1.2;8;8;0;0;0;;;;0;no;no se mira;un oficio
+radio1-s2;8;8;0;0;0;;;;0;no;no se mira;un oficio
+desde-uno;8;8;8;8;0;0,968643;0,958436;0,978851;8;sí;sí;oficios estables
+comun-desde-uno;8;8;0;0;0;;;;0;no;no se mira;un oficio
+sin-agotar;8;8;4;5;0;-0,0200176;-0,309163;0,269128;4;a veces;no se mira;no concluyente
+comida-x1.5;8;8;8;8;0;0,967759;0,956687;0,978831;8;sí;sí;oficios estables
+comida-x2;8;8;8;8;0;0,976871;0,962778;0,990965;8;sí;sí;oficios estables
+radio1-s2.25;8;8;0;0;0;0,723277;0,506308;0,940246;5;no;no se mira;un oficio
+s2;8;8;8;8;0;0,975503;0,968114;0,982891;8;sí;sí;oficios estables

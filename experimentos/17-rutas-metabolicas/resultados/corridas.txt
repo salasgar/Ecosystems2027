@@ -1,0 +1,132 @@
+# Rutas metabólicas al azar (experimento 17)
+# tablero 64 × 32, población de arranque 125, luz 4 por ciclo, 6 sustancias, 24 rutas y 4 testigos, capacidadRuta 4, costeRuta 0,1, mutacionRuta 0,01, herenciaRutas si, clonesArranque si
+# tablas 4, 7, 14, 88; semillas 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12; años que se espera al arranque, como mucho: 20; años que sigue después: 20
+
+## Tabla 4
+Organismos al azar viables: 1 de cada 38 780 (1 611 subconjuntos de rutas). Sorteando haría falta crear 26 880 para dar con el primero (mediana).
+Maneras mínimas de vivir: 3. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (0,525; 0,997): 1: luz → B (0,69) · 5: B → energía (0,63)
+  M2 (0,175; 0,00317): 5: B → energía (0,63) · 7: luz → C (0,74) · 22: C → B (0,80)
+  M3 (0,0998; 0,000288): 6: C → A (0,83) · 7: luz → C (0,74) · 11: A → D (0,91) · 13: D → energía (0,68)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,993.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;18;1831;978;85;1318;1193;7205;fin;2048;M1;100 %;M1;100 %;98,6 %;4,72;0,944;1;275
+2;0;49;4081;2103;122;2280;2155;7242;fin;2048;M1;100 %;M1;100 %;98,7 %;4,47;1,21;1;207
+3;0;5;867;496;63;751;626;7183;fin;2048;M1;100 %;M1;100 %;98,3 %;4,32;1,32;1;267
+4;0;7;1119;622;44;887;762;7164;fin;2048;M1;100 %;M1;100 %;98,7 %;4,68;1,14;1;233
+5;0;11;1635;880;47;1109;984;7167;fin;2048;M1;100 %;M1;100 %;98,5 %;5,47;0,444;2;234
+6;0;75;6227;3176;160;3512;3387;7280;fin;2048;M1;100 %;M1;100 %;98,7 %;5,16;0,677;1;329
+7;0;396;13337;6731;438;6788;6663;7558;fin;2048;M1;100 %;M1;100 %;97,8 %;4,3;0,968;1;261
+8;0;38;5053;2589;76;2896;2771;7196;fin;2048;M1;100 %;M1;100 %;98,3 %;4,68;0,586;1;237
+9;0;55;4127;2126;107;2286;2161;7227;fin;2048;M1;100 %;M1;100 %;98,6 %;4,77;1,07;1;219
+10;0;7;1123;624;68;961;836;7188;fin;2048;M1;100 %;M1;100 %;98,2 %;4,64;1,25;1;232
+11;0;17;1609;867;99;1336;1211;7219;fin;2048;M1;100 %;M1;100 %;98,4 %;4,86;0,947;1;258
+12;0;16;2085;1105;55;1340;1215;7175;fin;2048;M1;100 %;M1;100 %;98,6 %;4,74;0,997;1;223
+
+Se encienden 12 de 12. Primer nacimiento: en 12 de 12; día 17,5 y 1 958 organismos creados (medianas). Sorteando, 26 880: se crean 0,0728 veces los que harían falta sorteando (1 de cada 13,7).
+Siguen vivas al cabo del tiempo fijado después del arranque (años: 20): 12 de 12.
+Un año después: M1 × 12. Parejas de ejecuciones con la misma manera: 66 de 66 (1; por azar, 0,993). En la de más margen (M1): 12 de 12.
+Al final: M1 × 12. Parejas de ejecuciones con la misma manera: 66 de 66 (1; por azar, 0,993). En la de más margen (M1): 12 de 12.
+Al final llevan de media 4,73 rutas de la tabla (su manera pide 2) y 0,963 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 25,7 %, t1 13,6 %, t2 35,6 %, t3 21,4 %.
+Rutas que lleva más de la mitad de la población, y en cuántas ejecuciones: 1 (luz → B (0,69)) en 12; 2 (C → D (0,12)) en 3; 3 (A → D (0,58)) en 2; 5 (B → energía (0,63)) en 12; 6 (C → A (0,83)) en 3; 9 (C → A (0,48)) en 2; 10 (D → C (0,26)) en 1; 11 (A → D (0,91)) en 2; 13 (D → energía (0,68)) en 2; 14 (D → luz (0,50)) en 2; 15 (C → D (0,35)) en 2; 21 (D → A (0,35)) en 2; 22 (C → B (0,80)) en 2; 23 (C → A (0,53)) en 1.
+
+## Tabla 7
+Organismos al azar viables: 1 de cada 20 754 (1 047 subconjuntos de rutas). Sorteando haría falta crear 14 386 para dar con el primero (mediana).
+Maneras mínimas de vivir: 3. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (0,95; 0,671): 11: luz → B (0,73) · 23: B → energía (0,74)
+  M2 (0,885; 0,3): 5: B → C (0,90) · 11: luz → B (0,73) · 14: C → energía (0,83)
+  M3 (0,205; 0,0282): 9: A → energía (0,77) · 11: luz → B (0,73) · 20: B → A (0,67)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,542.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;12;1345;735;47;860;735;7167;fin;2048;M1;100 %;M1;100 %;97,4 %;5,04;1,36;1;211
+2;0;7;1101;613;47;874;749;7167;fin;2048;M1;100 %;M1;100 %;96,8 %;6,46;0,728;1;244
+3;0;14;1766;1008;49;1164;914;7169;fin;2048;M1;100 %;M1;100 %;97,2 %;6,19;1,14;1;252
+4;0;16;1913;1019;57;1169;1044;7177;fin;2048;M2;99,6 %;M2;97,1 %;96,8 %;5,97;1,96;1;185
+5;0;16;2156;1203;53;1466;1216;7173;fin;2048;M1;100 %;M1;100 %;96,3 %;6,23;1,91;1;216
+6;0;19;2121;1123;55;1261;1136;7175;fin;2048;M1;100 %;M1;100 %;97,3 %;5,43;2,36;1;215
+7;0;1;365;245;38;494;369;7158;fin;2048;M1;90,8 %;M1;83,9 %;97,4 %;6,34;1,05;1;176
+8;0;6;803;464;43;612;487;7163;fin;2048;M1;100 %;M1;100 %;97,8 %;6,02;1,38;1;211
+9;0;—;—;—;—;1005;880;7120;sin encender;125;—;—;M1;100 %;0 %;6,49;1,73;1;14
+10;0;5;843;484;55;707;582;7175;fin;2047;M1;100 %;M1;100 %;96,6 %;6,52;1,59;1;263
+11;0;9;1263;694;46;920;795;7166;fin;2048;M1;100 %;M1;100 %;96,4 %;5,63;2,06;1;227
+12;0;3;627;376;39;629;504;7159;fin;2048;M2;99,9 %;M2;98,1 %;97 %;6,71;2,31;1;186
+
+Se encienden 11 de 12. Primer nacimiento: en 11 de 12; día 9 y 1 263 organismos creados (medianas), contando solo las que lo tienen. Sorteando, 14 386: se crean 0,0878 veces los que harían falta sorteando (1 de cada 11,4).
+Siguen vivas al cabo del tiempo fijado después del arranque (años: 20): 11 de 11.
+Un año después: M1 × 9, M2 × 2. Parejas de ejecuciones con la misma manera: 37 de 55 (0,673; por azar, 0,542). En la de más margen (M1): 9 de 11.
+Al final: M1 × 9, M2 × 2. Parejas de ejecuciones con la misma manera: 37 de 55 (0,673; por azar, 0,542). En la de más margen (M1): 9 de 11.
+Al final llevan de media 6,05 rutas de la tabla (su manera pide 2,18) y 1,62 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 38,5 %, t1 34,8 %, t2 38,3 %, t3 50,6 %.
+Rutas que lleva más de la mitad de la población, y en cuántas ejecuciones: 0 (A → D (0,86)) en 7; 2 (D → luz (0,89)) en 2; 5 (B → C (0,90)) en 3; 6 (A → B (0,54)) en 7; 7 (D → B (0,86)) en 5; 9 (A → energía (0,77)) en 4; 10 (C → energía (0,47)) en 7; 11 (luz → B (0,73)) en 11; 14 (C → energía (0,83)) en 3; 17 (D → B (0,15)) en 4; 19 (A → D (0,55)) en 5; 23 (B → energía (0,74)) en 9.
+
+## Tabla 14
+Organismos al azar viables: 1 de cada 15 512 (1 302 subconjuntos de rutas). Sorteando haría falta crear 10 752 para dar con el primero (mediana).
+Maneras mínimas de vivir: 3. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (1,03; 0,925): 8: B → energía (0,90) · 16: C → B (0,92) · 19: luz → C (0,71)
+  M2 (0,421; 0,0672): 8: B → energía (0,90) · 11: luz → A (0,84) · 14: A → B (0,57)
+  M3 (0,0649; 0,00801): 4: C → D (0,80) · 15: D → energía (0,60) · 19: luz → C (0,71)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,86.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;14;1999;1062;49;1309;1184;7169;fin;2048;M1;100 %;M1;100 %;97,4 %;6,13;0,967;1;226
+2;0;251;7749;3937;381;4126;4001;7501;fin;2048;M3;99,4 %;M3;99,8 %;99 %;3,04;0,0161;1;17
+3;0;30;2729;1427;70;1580;1455;7190;fin;2047;M1;100 %;M1;100 %;97 %;7,85;1,1;1;275
+4;0;5;869;497;44;693;568;7164;fin;2048;M1;100 %;M1;100 %;97,6 %;7,54;1,33;1;247
+5;0;16;2009;1067;51;1199;1074;7171;fin;2048;M1;100 %;M1;100 %;96,8 %;6,85;0,782;1;291
+6;0;1;357;241;35;449;324;7155;fin;2048;M1;100 %;M1;100 %;96,6 %;8,89;1,89;1;238
+7;0;8;1145;635;45;878;753;7165;fin;2048;M1;100 %;M1;100 %;96,7 %;6,45;2,59;1;267
+8;0;3;615;370;38;567;442;7158;fin;2048;M1;100 %;M1;100 %;96,7 %;8,12;1,26;1;263
+9;0;10;1381;753;48;994;869;7168;fin;2048;M1;100 %;M1;100 %;96,8 %;7,61;2,91;1;266
+10;0;—;—;—;—;1508;1383;7120;sin encender;125;—;—;M1;100 %;0 %;9,93;2,97;1;5
+11;0;34;3319;1722;71;1904;1779;7191;fin;2048;M1;100 %;M1;100 %;97 %;7,75;2;1;251
+12;0;13;1887;1006;49;1270;1145;7169;fin;2048;M1;100 %;M1;100 %;96,5 %;8,41;1,97;1;273
+
+Se encienden 11 de 12. Primer nacimiento: en 11 de 12; día 13 y 1 887 organismos creados (medianas), contando solo las que lo tienen. Sorteando, 10 752: se crean 0,176 veces los que harían falta sorteando (1 de cada 5,7).
+Siguen vivas al cabo del tiempo fijado después del arranque (años: 20): 11 de 11.
+Un año después: M1 × 10, M3 × 1. Parejas de ejecuciones con la misma manera: 45 de 55 (0,818; por azar, 0,86). En la de más margen (M1): 10 de 11.
+Al final: M1 × 10, M3 × 1. Parejas de ejecuciones con la misma manera: 45 de 55 (0,818; por azar, 0,86). En la de más margen (M1): 10 de 11.
+Al final llevan de media 7,15 rutas de la tabla (su manera pide 3) y 1,53 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 34,4 %, t1 36,7 %, t2 37,9 %, t3 43,8 %.
+Rutas que lleva más de la mitad de la población, y en cuántas ejecuciones: 0 (A → energía (0,09)) en 5; 2 (A → C (0,23)) en 5; 3 (A → C (0,27)) en 6; 4 (C → D (0,80)) en 1; 6 (D → A (0,36)) en 1; 8 (B → energía (0,90)) en 10; 12 (D → energía (0,47)) en 6; 13 (A → D (0,19)) en 5; 14 (A → B (0,57)) en 4; 15 (D → energía (0,60)) en 6; 16 (C → B (0,92)) en 10; 19 (luz → C (0,71)) en 11; 22 (D → luz (0,92)) en 4; 23 (D → energía (0,29)) en 5.
+
+## Tabla 88
+Organismos al azar viables: 1 de cada 18 572 (1 841 subconjuntos de rutas). Sorteando haría falta crear 12 873 para dar con el primero (mediana).
+Maneras mínimas de vivir: 5. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (1,88; 0,546): 9: C → energía (0,98) · 15: luz → B (0,83) · 18: B → C (0,98)
+  M2 (0,452; 0,241): 9: C → energía (0,98) · 14: luz → C (0,42)
+  M3 (0,301; 0,0324): 7: D → energía (0,94) · 13: C → D (0,56) · 15: luz → B (0,83) · 18: B → C (0,98)
+  M4 (0,184; 0,153): 8: luz → C (0,35) · 9: C → energía (0,98)
+  M5 (0,0343; 0,0282): 7: D → energía (0,94) · 12: B → D (0,43) · 15: luz → B (0,83)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,381.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;39;3367;1746;76;1771;1646;7196;fin;2048;M1;100 %;M1;98,6 %;96,2 %;5,61;1,47;1;301
+2;0;5;855;490;42;741;616;7162;fin;2048;M1;99,7 %;M1;99,6 %;96,6 %;6,79;1,83;1;240
+3;0;20;2371;1373;67;1759;1384;7187;fin;2047;M1;100 %;M1;99,9 %;96,8 %;7;1,38;1;278
+4;0;3;503;314;35;327;202;7155;fin;2048;M1;100 %;M1;99,1 %;96,4 %;6,56;1,85;1;251
+5;0;28;2904;1577;64;1704;1454;7184;fin;2048;M1;100 %;M1;100 %;96,1 %;7,29;1,49;1;276
+6;0;15;1183;654;50;703;578;7170;fin;2048;M1;100 %;M1;99,4 %;96,6 %;7,12;1,36;1;263
+7;0;4;663;394;38;572;447;7158;fin;2048;M1;100 %;M1;100 %;96,6 %;6,76;0,797;1;261
+8;0;23;1697;911;59;940;815;7179;fin;2048;M1;100 %;M1;99 %;96,1 %;6,93;1,16;1;322
+9;0;71;3121;1623;201;1967;1842;7321;fin;2048;M5;97,3 %;M5;99,8 %;99,5 %;3,04;0,00586;1;15
+10;0;13;1557;841;56;1189;1064;7176;fin;2048;M1;99,9 %;M1;99,7 %;96,6 %;6,39;2;1;305
+11;0;11;1503;814;45;897;772;7165;fin;2048;M1;99,8 %;M1;99,4 %;95,8 %;5,89;0,998;2;335
+12;0;5;817;471;37;497;372;7157;fin;2048;M1;100 %;M1;100 %;95,8 %;6,45;1,64;1;275
+
+Se encienden 12 de 12. Primer nacimiento: en 12 de 12; día 14 y 1 530 organismos creados (medianas). Sorteando, 12 873: se crean 0,119 veces los que harían falta sorteando (1 de cada 8,41).
+Siguen vivas al cabo del tiempo fijado después del arranque (años: 20): 12 de 12.
+Un año después: M1 × 11, M5 × 1. Parejas de ejecuciones con la misma manera: 55 de 66 (0,833; por azar, 0,381). En la de más margen (M1): 11 de 12.
+Al final: M1 × 11, M5 × 1. Parejas de ejecuciones con la misma manera: 55 de 66 (0,833; por azar, 0,381). En la de más margen (M1): 11 de 12.
+Al final llevan de media 6,32 rutas de la tabla (su manera pide 3) y 1,33 testigos de 4.
+Fracción de la población que lleva cada testigo (media de las ejecuciones): t0 34,7 %, t1 38,7 %, t2 27 %, t3 32,7 %.
+Rutas que lleva más de la mitad de la población, y en cuántas ejecuciones: 1 (D → C (0,71)) en 1; 3 (D → C (0,06)) en 5; 7 (D → energía (0,94)) en 4; 8 (luz → C (0,35)) en 1; 9 (C → energía (0,98)) en 11; 12 (B → D (0,43)) en 1; 15 (luz → B (0,83)) en 12; 16 (A → D (0,29)) en 6; 17 (A → D (0,58)) en 6; 18 (B → C (0,98)) en 11; 20 (A → B (0,90)) en 5; 21 (D → B (0,19)) en 6.
+
+## Resumen
+tabla;se encienden;creados hasta el primer nacimiento (mediana);harían falta sorteando;cociente
+4;12 de 12;1 958;26 880;0,0728
+7;11 de 12;1 263;14 386;0,0878
+14;11 de 12;1 887;10 752;0,176
+88;12 de 12;1 530;12 873;0,119

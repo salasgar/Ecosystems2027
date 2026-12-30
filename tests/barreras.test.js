@@ -3,6 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 
 import {
   crearMundo, sembrar, colocar, introducir, reponer, CAMPOS_REALES, CAMPOS_ENTEROS, CON_RUMBO, HEREDERO,
@@ -616,4 +617,116 @@ test('nube: pasar dos veces por el mismo sitio en un trazo no añade casillas; u
   assert.equal(segunda.length, 0);
   const otro = casillasDeNube(n, m, [[15, 15]], 9, 30, azar, new Uint8Array(n * m));
   assert.ok(otro.length > 0);
+});
+
+// ------------------------------------------------------------------------------------------------
+// Las barreras con las reglas que se escribieron sin ellas (las de main: cromosoma, armas, rutas,
+// uniones, parásitos, luz por zonas, trueque, suelo, carroña, recursos, tamaño, sexo, distancia
+// heredable…). Una barrera vale -2 en las dos rejillas, y «libre» es -1: si una regla mirase `< 0`
+// para colocar a alguien, o al quitar a uno convirtiese una pared en casilla libre, saldría aquí.
+
+const FICHAS_CON_MOTOR = readdirSync(new URL('../experimentos/', import.meta.url), { withFileTypes: true })
+  .filter((d) => d.isDirectory() && /^\d\d-/.test(d.name))
+  .flatMap((d) => [d.name, ...readdirSync(new URL(`../experimentos/${d.name}/`, import.meta.url), { withFileTypes: true })
+    .filter((s) => s.isDirectory()).map((s) => `${d.name}/${s.name}`)])
+  .filter((c) => existsSync(new URL(`../experimentos/${c}/parametros.json`, import.meta.url)));
+
+const parametrosDe = (carpeta) => JSON.parse(readFileSync(new URL(`../experimentos/${carpeta}/parametros.json`, import.meta.url), 'utf8')).parametros;
+
+/** Nadie en una barrera, y las paredes son las del mapa `paredes` (y nada más). */
+function sinNadieEnLasParedes(m, paredes, etiqueta) {
+  verificarEstado(m, etiqueta);
+  assert.deepEqual(m.barrera, paredes, `las paredes no cambian (${etiqueta})`);
+  for (let i = 0; i < m.N; i++) assert.equal(m.barrera[m.celda[i]], 0, `organismo ${i} en una barrera (${etiqueta})`);
+  for (let c = 0; c < m.n * m.m; c++) {
+    if (paredes[c] !== 1) continue;
+    assert.equal(m.rejilla[c], -2, `rejilla de plantas en la pared ${c} (${etiqueta})`);
+    assert.equal(m.rejillaAnimal[c], -2, `rejilla de animales en la pared ${c} (${etiqueta})`);
+  }
+}
+
+test('barreras: con cada ficha de experimento, nadie entra en una pared y pintar encima de cualquiera deja el mundo sano', () => {
+  assert.ok(FICHAS_CON_MOTOR.length >= 20, `fichas: ${FICHAS_CON_MOTOR.length}`);
+  const n = 32;
+  const m0 = 16;
+  for (const carpeta of FICHAS_CON_MOTOR) {
+    for (const opciones of [{ saltarBarreras: 'no', criasTrasBarrera: 'no' }, { saltarBarreras: 'si', criasTrasBarrera: 'si' }]) {
+      const etiqueta = `${carpeta}, ${opciones.saltarBarreras}`;
+      const p = { ...parametrosDe(carpeta), ...opciones, columnas: n, filas: m0 };
+      const m = crearMundo(p, 7);
+      // Dos paredes antes de sembrar (una vertical y una diagonal gruesa)…
+      pintarBarreras(m, [...casillasDeLinea(n, m0, [10, 0], [10, m0 - 1], 1), ...casillasDeLinea(n, m0, [20, 2], [26, 13], 3)], 1);
+      sembrar(m);
+      const paredes = m.barrera.slice();
+      sinNadieEnLasParedes(m, paredes, `${etiqueta}, al sembrar`);
+      const dia = m.p.ciclosPorDia;
+      avanzar(m, 3 * dia);
+      sinNadieEnLasParedes(m, paredes, `${etiqueta}, día 3`);
+      // …y una tercera encima de los que haya: mueren con sus datos de cada regla y los demás se reordenan.
+      const antes = m.cont.muertesBarrera;
+      pintarBarreras(m, casillasDeLinea(n, m0, [0, 8], [n - 1, 8], 2), 1);
+      const conTercera = m.barrera.slice();
+      sinNadieEnLasParedes(m, conTercera, `${etiqueta}, tras pintar encima`);
+      assert.ok(m.N === 0 || m.cont.muertesBarrera >= antes, etiqueta);
+      avanzar(m, 3 * dia);
+      sinNadieEnLasParedes(m, conTercera, `${etiqueta}, día 6`);
+      // Al borrarla, sus casillas vuelven a estar libres para todas las reglas.
+      // (Borrarla abre también las otras donde se cruzan: se vuelven a pintar enseguida.)
+      pintarBarreras(m, casillasDeLinea(n, m0, [0, 8], [n - 1, 8], 2), 0);
+      pintarBarreras(m, paredes.reduce((lista, b, c) => (b === 1 ? [...lista, c] : lista), []), 1);
+      avanzar(m, 2 * dia);
+      sinNadieEnLasParedes(m, paredes, `${etiqueta}, día 8`);
+      // Guardar y cargar conserva las paredes y los datos de las reglas.
+      const { mundo: copia } = cargarSimulacion(guardarSimulacion(m, null));
+      sinNadieEnLasParedes(copia, paredes, `${etiqueta}, cargado`);
+    }
+  }
+});
+
+test('barreras: con la distancia de cría heredable, ninguna cría nace al otro lado de una pared con \'no\' y alguna sí con \'si\'', () => {
+  const cuentaEnMedio = (criasTrasBarrera) => {
+    const m = mundo({ distanciaHeredable: 'si', criasTrasBarrera, saltarBarreras: 'no', costeMovimiento: 0 });
+    pintarBarreras(m, [...columna(10), ...columna(20)], 1); // el tramo 11..19 queda cerrado
+    for (const f of [4, 8, 12]) colocar(m, f, 9, genes({ umbral: 20, reserva: 10, cap: 1e6, distCria: 4 }), 5e5);
+    avanzar(m, 60);
+    verificarEstado(m, criasTrasBarrera);
+    assert.ok(m.cont.nacimientos > 20, `nacimientos ${m.cont.nacimientos}`);
+    let dentro = 0;
+    for (let i = 0; i < m.N; i++) {
+      assert.equal(m.barrera[m.celda[i]], 0);
+      if (m.col[i] >= 11 && m.col[i] <= 19) dentro++;
+    }
+    return dentro;
+  };
+  assert.equal(cuentaEnMedio('no'), 0);
+  assert.ok(cuentaEnMedio('si') > 0);
+});
+
+test('barreras: la cría que nace unida a su madre mira el camino hasta su casilla vecina, no el del radio de nacimiento', () => {
+  // Con apego 1 todas nacen unidas, en una de las 8 vecinas. Las paredes a dos casillas no
+  // cortan ese camino, así que nace lo mismo que con las paredes lejos (y con el mismo azar).
+  const nacen = (paredes) => {
+    const m = mundo({ uniones: 'si', apegoInicialMin: 1, apegoInicialMax: 1, sigmaApego: 0, radioCria: 3, criasTrasBarrera: 'no', costeMovimiento: 0, ganancia: 0 });
+    pintarBarreras(m, paredes.flatMap(columna), 1);
+    colocar(m, 8, 8, genes({ umbral: 20, reserva: 10, cap: 1e6, apego: 1 }), 5e5);
+    avanzar(m, 40);
+    verificarEstado(m);
+    for (let i = 1; i < m.N; i++) assert.ok(Math.abs(m.col[i] - 8) <= 1 && Math.abs(m.fila[i] - 8) <= 1, 'pegadas a la madre');
+    return m.cont.nacimientos;
+  };
+  const cerca = nacen([6, 10]);
+  assert.ok(cerca >= 8, `nacimientos ${cerca}`);
+  assert.equal(cerca, nacen([1, 15]));
+});
+
+test('barreras: en el selector de la app, `data-barreras` marca justo las carpetas que traen barreras.txt', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const opciones = [...html.matchAll(/<option value="([^"]+)"([^>]*)>/g)]
+    .map(([, carpeta, resto]) => ({ carpeta, marcada: /\bdata-barreras\b/.test(resto) }))
+    .filter(({ carpeta }) => existsSync(new URL(`../experimentos/${carpeta}/parametros.json`, import.meta.url)));
+  assert.ok(opciones.length >= 20);
+  for (const { carpeta, marcada } of opciones) {
+    assert.equal(marcada, existsSync(new URL(`../experimentos/${carpeta}/barreras.txt`, import.meta.url)), carpeta);
+  }
+  assert.ok(opciones.some((o) => o.marcada));
 });

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Disposición junto a la frontera año a año. Con contraste 0,8 acaba en 0,63 a 0,66 empiece en 0 o en 1; con 0,6 acaba en 0,31 en los dos casos">
+<title>Disposición junto a la frontera año a año. Con contraste 0,8 acaba en 0,63 a 0,66 empiece en 0 o en 1; con 0,6 acaba en 0,31 en los dos casos</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .fina { stroke-width: 1.2; stroke-opacity: 0.7; }
+  .media { stroke: #1f2328; stroke-width: 2; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .g { stroke: #5d646d; stroke-dasharray: 5 4; } .fg { fill: #5d646d; }
+  .hueco { fill: none; stroke: #5d646d; stroke-width: 1.5; }
+  .punto { fill-opacity: 0.75; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; } .media { stroke: #e6e3dc; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; } .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .g { stroke: #a0a6ae; } .fg { fill: #a0a6ae; } .hueco { stroke: #a0a6ae; }
+  }
+</style>
+<text x="4" y="14" text-anchor="start" class="suave">disposición al trueque junto a la frontera (media de 12 mundos)</text><line class="eje" x1="48" x2="530" y1="274" y2="274"/><text x="41" y="278" text-anchor="end" class="suave">0</text><line class="rejilla" x1="48" x2="530" y1="213" y2="213"/><text x="41" y="217" text-anchor="end" class="suave">0,25</text><line class="rejilla" x1="48" x2="530" y1="152" y2="152"/><text x="41" y="156" text-anchor="end" class="suave">0,5</text><line class="rejilla" x1="48" x2="530" y1="91" y2="91"/><text x="41" y="95" text-anchor="end" class="suave">0,75</text><line class="rejilla" x1="48" x2="530" y1="30" y2="30"/><text x="41" y="34" text-anchor="end" class="suave">1</text><text x="48" y="291" text-anchor="middle" class="suave">0</text><text x="128.3" y="291" text-anchor="middle" class="suave">2</text><text x="208.7" y="291" text-anchor="middle" class="suave">4</text><text x="289" y="291" text-anchor="middle" class="suave">6</text><text x="369.3" y="291" text-anchor="middle" class="suave">8</text><text x="449.7" y="291" text-anchor="middle" class="suave">10</text><text x="530" y="291" text-anchor="middle" class="suave">12</text><text x="289" y="312" text-anchor="middle" class="suave">años</text><path class="linea a" d="M48,274L68.1,233.5L108.3,191.1L148.4,161L188.6,145.3L228.8,131.8L268.9,128.7L309.1,124L349.3,119.4L389.4,118.1L429.6,119.8L469.8,121L509.9,119.4"/><path class="linea a" d="M48,30L68.1,67.6L108.3,87.6L148.4,99.4L188.6,104.8L228.8,110.4L268.9,112.6L309.1,112L349.3,114.8L389.4,113.7L429.6,115.1L469.8,112.8L509.9,114.5"/><path class="linea b" d="M48,274L68.1,235.8L108.3,213L148.4,205L188.6,199.3L228.8,197.1L268.9,199.6L309.1,201.6L349.3,195.9L389.4,199.9L429.6,203L469.8,199.6L509.9,197.3"/><path class="linea b" d="M48,30L68.1,69.6L108.3,98.9L148.4,129.1L188.6,156.4L228.8,169L268.9,183.4L309.1,191.1L349.3,191.9L389.4,198.3L429.6,201.5L469.8,200.5L509.9,201.8"/><path class="linea g" d="M48,274L68.1,238.2L108.3,218.6L148.4,200.4L188.6,185.5L228.8,174.9L268.9,168.6L309.1,166.6L349.3,160.9L389.4,158.7L429.6,158.9L469.8,155L509.9,157.6"/><text x="518" y="119.4" text-anchor="start">contraste 0,8</text><text x="518" y="168.2" text-anchor="start" class="suave">gen que no hace nada</text><text x="518" y="204.8" text-anchor="start">contraste 0,6</text>
+</svg>

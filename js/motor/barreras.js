@@ -11,6 +11,16 @@
 // la vuelta al cilindro; las filas acaban en los polos.
 
 import { CAMPOS_REALES, CAMPOS_ENTEROS, rejillaDe } from './mundo.js';
+import { moverArmas } from './armas.js';
+import { moverTrueque } from './trueque.js';
+import { moverCromosoma } from './cromosoma.js';
+import { moverCarrona } from './carrona.js';
+import { moverRutas } from './rutas.js';
+import { moverUniones, soltar } from './uniones.js';
+import { moverParasitos, enterrarParasitos } from './parasitos.js';
+import { moverLuz } from './luz.js';
+import { moverSuelo, perderCuerpo } from './suelo.js';
+import { moverRecursos } from './recursos.js';
 
 const EPS = 1e-9;
 
@@ -217,9 +227,15 @@ export function casillasDeNube(n, m, puntos, grosor, densidad, azar, sorteadas) 
 
 /**
  * Quita del todo al organismo `i` poniendo en su lugar al último, como hace la
- * compactación del ciclo. No toca la rejilla de la casilla que deja.
+ * compactación del ciclo (también los datos de cada regla, con sus `mover…`).
+ * Antes hace lo que hace el ciclo al morir uno, salvo dejar carroña o restos: la
+ * casilla va a ser una barrera. Sus uniones se sueltan y sus parásitos mueren con él.
+ * No toca la rejilla de la casilla que deja.
  */
 function quitarOrganismo(mundo, i) {
+  if (mundo.uniones !== null) soltar(mundo, mundo.celda[i]);
+  if (mundo.parasitos !== null) enterrarParasitos(mundo, [i], 1);
+  if (mundo.suelo !== null) perderCuerpo(mundo, i);
   const u = mundo.N - 1;
   if (i < u) {
     for (const c of CAMPOS_REALES) mundo[c][i] = mundo[c][u];
@@ -227,6 +243,16 @@ function quitarOrganismo(mundo, i) {
     const L = mundo.rastroLargo;
     if (mundo.rastro) mundo.rastro.copyWithin(i * L, u * L, (u + 1) * L);
     if (mundo.vida) mundo.vida.copyWithin(4 * i, 4 * u, 4 * u + 4);
+    if (mundo.armas !== null) moverArmas(mundo, i, u);
+    if (mundo.trueque !== null) moverTrueque(mundo, i, u);
+    if (mundo.cromosoma !== null) moverCromosoma(mundo, i, u);
+    if (mundo.carronero !== null) moverCarrona(mundo, i, u);
+    if (mundo.rutasDe !== null) moverRutas(mundo, i, u);
+    if (mundo.uniones !== null) moverUniones(mundo, i, u);
+    if (mundo.parasitos !== null) moverParasitos(mundo, i, u);
+    if (mundo.luz !== null) moverLuz(mundo, i, u);
+    if (mundo.suelo !== null) moverSuelo(mundo, i, u);
+    if (mundo.recursos !== null) moverRecursos(mundo, i, u);
     rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
   }
   mundo.N = u;

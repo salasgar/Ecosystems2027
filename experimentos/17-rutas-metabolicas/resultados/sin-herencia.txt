@@ -1,0 +1,84 @@
+# Rutas metabólicas al azar (experimento 17)
+# tablero 64 × 32, población de arranque 125, luz 4 por ciclo, 6 sustancias, 24 rutas y 4 testigos, capacidadRuta 4, costeRuta 0,1, mutacionRuta 0,01, herenciaRutas no, clonesArranque si
+# tablas 4, 7, 14, 88; semillas 1, 2, 3, 4, 5, 6; años que se espera al arranque, como mucho: 20; años que sigue después: 0
+
+## Tabla 4
+Organismos al azar viables: 1 de cada 38 780 (1 611 subconjuntos de rutas). Sorteando haría falta crear 26 880 para dar con el primero (mediana).
+Maneras mínimas de vivir: 3. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (0,525; 0,997): 1: luz → B (0,69) · 5: B → energía (0,63)
+  M2 (0,175; 0,00317): 5: B → energía (0,63) · 7: luz → C (0,74) · 22: C → B (0,80)
+  M3 (0,0998; 0,000288): 6: C → A (0,83) · 7: luz → C (0,74) · 11: A → D (0,91) · 13: D → energía (0,68)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,993.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;61;14433;7279;—;668072;667947;7120;sin encender;50;—;—;M1;92 %;54 %;5,94;1,2;32;50
+2;0;190;44323;22224;—;689242;689117;7120;sin encender;44;—;—;M1;90,9 %;47,7 %;6,32;1,16;26;43
+3;0;63;14845;7485;—;687505;687380;7120;sin encender;45;—;—;M1;91,1 %;44,4 %;6;1,04;31;44
+4;0;43;10151;5138;—;674737;674612;7120;sin encender;48;—;—;M1;100 %;52,1 %;5,83;1,02;32;48
+5;0;7;1779;952;—;652170;652045;7120;sin encender;52;—;—;M1;94,2 %;59,6 %;5,88;1,04;31;51
+6;0;81;18989;9557;—;626027;625902;7120;sin encender;50;—;—;M1;92 %;40 %;6,3;0,94;32;49
+
+Se encienden 0 de 6. Primer nacimiento: en 6 de 6; día 62 y 14 639 organismos creados (medianas). Sorteando, 26 880: se crean 0,545 veces los que harían falta sorteando (1 de cada 1,84).
+
+## Tabla 7
+Organismos al azar viables: 1 de cada 20 754 (1 047 subconjuntos de rutas). Sorteando haría falta crear 14 386 para dar con el primero (mediana).
+Maneras mínimas de vivir: 3. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (0,95; 0,671): 11: luz → B (0,73) · 23: B → energía (0,74)
+  M2 (0,885; 0,3): 5: B → C (0,90) · 11: luz → B (0,73) · 14: C → energía (0,83)
+  M3 (0,205; 0,0282): 9: A → energía (0,77) · 11: luz → B (0,73) · 20: B → A (0,67)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,542.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;21;5117;2621;—;260881;260756;7120;sin encender;109;—;—;M1;79,8 %;17,4 %;7,62;1,64;61;109
+2;0;217;49231;24678;—;263459;263334;7120;sin encender;115;—;—;M1;80,9 %;9,57 %;7,63;1,77;67;114
+3;0;17;4036;2143;—;304536;304286;7120;sin encender;115;—;—;M1;84,3 %;16,5 %;7,48;1,7;63;112
+4;0;28;6785;3455;—;267610;267485;7120;sin encender;110;—;—;M1;71,8 %;11,8 %;7,46;1,71;63;109
+5;0;95;21796;11023;—;248817;248567;7120;sin encender;119;—;—;M1;78,2 %;12,6 %;7,61;1,82;70;119
+6;0;137;32003;16064;—;267607;267482;7120;sin encender;110;—;—;M1;74,5 %;18,2 %;7,53;1,62;63;109
+
+Se encienden 0 de 6. Primer nacimiento: en 6 de 6; día 61,5 y 14 291 organismos creados (medianas). Sorteando, 14 386: se crean 0,993 veces los que harían falta sorteando (1 de cada 1,01).
+
+## Tabla 14
+Organismos al azar viables: 1 de cada 15 512 (1 302 subconjuntos de rutas). Sorteando haría falta crear 10 752 para dar con el primero (mediana).
+Maneras mínimas de vivir: 3. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (1,03; 0,925): 8: B → energía (0,90) · 16: C → B (0,92) · 19: luz → C (0,71)
+  M2 (0,421; 0,0672): 8: B → energía (0,90) · 11: luz → A (0,84) · 14: A → B (0,57)
+  M3 (0,0649; 0,00801): 4: C → D (0,80) · 15: D → energía (0,60) · 19: luz → C (0,71)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,86.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;8;2015;1070;—;163117;162992;7120;sin encender;120;—;—;M1;93,3 %;13,3 %;8,76;1,89;68;119
+2;0;26;6173;3149;—;179135;179010;7120;sin encender;115;—;—;M1;97,4 %;7,83 %;8,97;1,71;78;115
+3;0;63;14627;7376;—;165755;165630;7120;sin encender;119;—;—;M1;99,2 %;14,3 %;9,15;1,91;69;119
+4;0;41;9763;4944;—;168071;167946;7120;sin encender;121;—;—;M1;100 %;14 %;9,02;1,83;68;120
+5;0;23;5517;2821;—;190048;189923;7120;sin encender;116;—;—;M1;96,6 %;13,8 %;8,95;1,93;64;114
+6;0;227;50855;25490;—;214798;214673;7120;sin encender;118;—;—;M1;97,5 %;9,32 %;8,79;1,98;73;117
+
+Se encienden 0 de 6. Primer nacimiento: en 6 de 6; día 33,5 y 7 968 organismos creados (medianas). Sorteando, 10 752: se crean 0,741 veces los que harían falta sorteando (1 de cada 1,35).
+
+## Tabla 88
+Organismos al azar viables: 1 de cada 18 572 (1 841 subconjuntos de rutas). Sorteando haría falta crear 12 873 para dar con el primero (mediana).
+Maneras mínimas de vivir: 5. Entre paréntesis, lo que le sobra por ciclo y la probabilidad de caer en ella por azar.
+  M1 (1,88; 0,546): 9: C → energía (0,98) · 15: luz → B (0,83) · 18: B → C (0,98)
+  M2 (0,452; 0,241): 9: C → energía (0,98) · 14: luz → C (0,42)
+  M3 (0,301; 0,0324): 7: D → energía (0,94) · 13: C → D (0,56) · 15: luz → B (0,83) · 18: B → C (0,98)
+  M4 (0,184; 0,153): 8: luz → C (0,35) · 9: C → energía (0,98)
+  M5 (0,0343; 0,0282): 7: D → energía (0,94) · 12: B → D (0,43) · 15: luz → B (0,83)
+Dos ejecuciones caerían en la misma manera por azar con probabilidad 0,381.
+
+semilla;viables entre los sembrados;día del primer nacimiento;creados hasta entonces;de ellos, al azar;día en que acaba el arranque;al azar en total;clones en total;días simulados;final;N final;manera al año;la llevan;manera al final;la llevan;viables al final;rutas por organismo;testigos por organismo;linajes;genomas distintos
+1;0;34;8103;4114;—;136616;136491;7120;sin encender;120;—;—;M1;97,5 %;10 %;8,48;1,83;55;120
+2;0;76;18009;9067;—;162031;161906;7120;sin encender;121;—;—;M1;95 %;11,6 %;8,2;1,69;64;119
+3;0;33;7819;4097;—;160437;160062;7120;sin encender;122;—;—;M1;96,7 %;10,7 %;8,4;1,82;63;122
+4;0;40;9523;4824;—;159324;159199;7120;sin encender;121;—;—;M1;97,5 %;4,96 %;8,52;1,79;64;119
+5;0;4;980;615;—;145733;145483;7120;sin encender;124;—;—;M1;96 %;11,3 %;8,52;1,61;63;123
+6;0;23;5591;2858;—;168919;168794;7120;sin encender;119;—;—;M1;95,8 %;10,9 %;8,4;1,71;79;118
+
+Se encienden 0 de 6. Primer nacimiento: en 6 de 6; día 33,5 y 7 961 organismos creados (medianas). Sorteando, 12 873: se crean 0,618 veces los que harían falta sorteando (1 de cada 1,62).
+
+## Resumen
+tabla;se encienden;creados hasta el primer nacimiento (mediana);harían falta sorteando;cociente
+4;0 de 6;14 639;26 880;0,545
+7;0 de 6;14 291;14 386;0,993
+14;0 de 6;7 968;10 752;0,741
+88;0 de 6;7 961;12 873;0,618

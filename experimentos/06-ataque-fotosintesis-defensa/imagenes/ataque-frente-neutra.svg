@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img" aria-label="Ataque medio frente a la característica sin efecto, según la luz">
+<title>Ataque medio frente a la característica sin efecto, según la luz</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
+  }
+</style>
+<line class="rejilla" x1="44" x2="630" y1="220" y2="220"/><text x="38" y="224" text-anchor="end" class="suave">0</text><line class="rejilla" x1="44" x2="630" y1="161.9" y2="161.9"/><text x="38" y="165.9" text-anchor="end" class="suave">5</text><line class="rejilla" x1="44" x2="630" y1="103.8" y2="103.8"/><text x="38" y="107.8" text-anchor="end" class="suave">10</text><line class="rejilla" x1="44" x2="630" y1="45.6" y2="45.6"/><text x="38" y="49.6" text-anchor="end" class="suave">15</text><rect class="fA" x="44" y="6" width="12" height="12" rx="2"/><text x="62" y="16" text-anchor="start">Ataque medio</text><rect class="fgris" x="174" y="6" width="12" height="12" rx="2"/><text x="192" y="16" text-anchor="start">Característica sin efecto (lo que pone la mutación sola)</text><rect class="fA" x="65.6" y="177.5" width="36" height="42.5" rx="3"/><rect class="fgris" x="103.6" y="176.8" width="36" height="43.2" rx="3"/><text x="83.6" y="173.5" text-anchor="middle" class="tinta" font-size="11">3,7</text><text x="121.6" y="172.8" text-anchor="middle" class="suave" font-size="11">3,7</text><text x="102.6" y="236" text-anchor="middle" font-size="11">Luz 3</text><rect class="fA" x="182.8" y="159.8" width="36" height="60.2" rx="3"/><rect class="fgris" x="220.8" y="161.5" width="36" height="58.5" rx="3"/><text x="200.8" y="155.8" text-anchor="middle" class="tinta" font-size="11">5,2</text><text x="238.8" y="157.5" text-anchor="middle" class="suave" font-size="11">5,0</text><text x="219.8" y="236" text-anchor="middle" font-size="11">Luz 4</text><rect class="fA" x="300" y="123.6" width="36" height="96.4" rx="3"/><rect class="fgris" x="338" y="139.2" width="36" height="80.8" rx="3"/><text x="318" y="119.6" text-anchor="middle" class="tinta" font-size="11">8,3</text><text x="356" y="135.2" text-anchor="middle" class="suave" font-size="11">7,0</text><text x="337" y="236" text-anchor="middle" font-size="11">Luz 10</text><rect class="fA" x="417.2" y="57.3" width="36" height="162.8" rx="3"/><rect class="fgris" x="455.2" y="122.6" width="36" height="97.4" rx="3"/><text x="435.2" y="53.3" text-anchor="middle" class="tinta" font-size="11">14,0</text><text x="473.2" y="118.6" text-anchor="middle" class="suave" font-size="11">8,4</text><text x="454.2" y="236" text-anchor="middle" font-size="11">Luz 20</text><rect class="fA" x="534.4" y="175.4" width="36" height="44.6" rx="3"/><rect class="fgris" x="572.4" y="189.1" width="36" height="30.9" rx="3"/><text x="552.4" y="171.4" text-anchor="middle" class="tinta" font-size="11">3,8</text><text x="590.4" y="185.1" text-anchor="middle" class="suave" font-size="11">2,7</text><text x="571.4" y="236" text-anchor="middle" font-size="11">Luz 4,</text><text x="571.4" y="250" text-anchor="middle" class="suave" font-size="11">combate al azar</text><text x="337" y="266" text-anchor="middle" class="suave">Media de seis semillas, años 31-40, tablero de 64 × 32</text>
+</svg>

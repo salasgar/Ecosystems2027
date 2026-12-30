@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { crearMundo, sembrar, activarSeguimiento, ESPECIES, ERRANTE } from '../js/motor/mundo.js';
 import { Registro, avanzarConRegistro, ESCALARES } from '../js/motor/estadisticas.js';
 import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras as f } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 /** Lo que se guarda de cada muerte. */
 const CAMPOS = ['edad', 'dx', 'dy', 'camino', 'cambios', 'vel', 'inanicion', 'especie'];
@@ -91,7 +92,7 @@ function simular({ parametros, semilla, anios, medida, barreras }) {
 }
 
 /** Resumen de un grupo de muertes (índices `idx` sobre las columnas `d`). */
-function resumen(titulo, d, idx, p) {
+export function resumen(titulo, d, idx, p) {
   const n = idx.length;
   if (n === 0) return;
   const D = p.ciclosPorDia;
@@ -126,10 +127,8 @@ function resumen(titulo, d, idx, p) {
   console.log(`  reparto del neto:            ${nombres.map((nombre, k) => `${nombre}: ${f(cuenta(neto, (v) => v >= cortes[k] && v < cortes[k + 1]))} %`).join(' · ')}`);
 }
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones, barreras } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones, barreras } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3],
     anios: 50,
     medida: 10,
@@ -209,3 +208,6 @@ if (!isMainThread) {
   }
   console.error(`Total: ${((performance.now() - inicio) / 1000).toFixed(0)} s`);
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img" aria-label="Fotosíntesis media cuando la luz baja y cuando sube, frente a la que se alcanza con luz fija">
+<title>Fotosíntesis media cuando la luz baja y cuando sube, frente a la que se alcanza con luz fija</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+  .tinta { fill: #1f2328; } .tinta-trazo { stroke: #1f2328; }
+  .fondo { fill: #fbfaf7; } .fondo-trazo { stroke: #fbfaf7; }
+  .casilla { fill: #e2dfd6; stroke: #fbfaf7; stroke-width: 2; }
+  .planta { fill: #b9d4a6; }
+  .sol { fill: #e0b000; }
+  .e0 { stroke: #56B4E9; } .f0 { fill: #56B4E9; }
+  .e1 { stroke: #D55E00; } .f1 { fill: #D55E00; }
+  .e2 { stroke: #009E73; } .f2 { fill: #009E73; }
+  .e3 { stroke: #0072B2; } .f3 { fill: #0072B2; }
+  .e4 { stroke: #6A3D9A; } .f4 { fill: #6A3D9A; }
+  .eCar { stroke: #D55E00; } .fCar { fill: #D55E00; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .gris { stroke: #8f949b; } .fgris { fill: #8f949b; }
+  .fA { fill: #d1495b; } .fF { fill: #4caf50; } .fD { fill: #2f6fdb; }
+  .eA { stroke: #d1495b; } .eD { stroke: #2f6fdb; }
+  .sobre { fill: #ffffff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    text, .tinta { fill: #e6e3dc; } .tinta-trazo { stroke: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; }
+    .fondo { fill: #1d2126; } .fondo-trazo { stroke: #1d2126; }
+    .casilla { fill: #2a2f36; stroke: #1d2126; }
+    .planta { fill: #4f6b45; }
+    .e0 { stroke: #3F9FD8; } .f0 { fill: #3F9FD8; }
+    .e3 { stroke: #3a8fd0; } .f3 { fill: #3a8fd0; }
+    .e4 { stroke: #a585d6; } .f4 { fill: #a585d6; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .fD { fill: #3f7fe6; } .eD { stroke: #3f7fe6; }
+  }
+</style>
+<line class="rejilla" x1="44" x2="624" y1="290" y2="290"/><text x="38" y="294" text-anchor="end" class="suave">0</text><line class="rejilla" x1="44" x2="624" y1="229" y2="229"/><text x="38" y="233" text-anchor="end" class="suave">25</text><line class="rejilla" x1="44" x2="624" y1="168" y2="168"/><text x="38" y="172" text-anchor="end" class="suave">50</text><line class="rejilla" x1="44" x2="624" y1="107" y2="107"/><text x="38" y="111" text-anchor="end" class="suave">75</text><line class="rejilla" x1="44" x2="624" y1="46" y2="46"/><text x="38" y="50" text-anchor="end" class="suave">100</text><line class="eje" x1="44" x2="624" y1="290" y2="290"/><text x="99.2" y="306" text-anchor="middle" class="suave">2</text><text x="154.5" y="306" text-anchor="middle" class="suave">4</text><text x="209.7" y="306" text-anchor="middle" class="suave">6</text><text x="320.2" y="306" text-anchor="middle" class="suave">10</text><text x="458.3" y="306" text-anchor="middle" class="suave">15</text><text x="596.4" y="306" text-anchor="middle" class="suave">20</text><text x="334" y="326" text-anchor="middle" class="suave">Energía por ciclo de luz</text><path d="M99.2,46L106.1,73.1L113,94.8L120,112.5L126.9,127.3L133.8,139.8L140.7,150.6L147.6,159.9L154.5,168L161.4,175.2L168.3,181.6L175.2,187.3L182.1,192.4L189,197L195.9,201.3L202.8,205.1L209.7,208.7L216.6,211.9L223.5,214.9L230.4,217.7L237.3,220.3L244.2,222.7L251.1,224.9L258,227L265,229L271.9,230.8L278.8,232.6L285.7,234.2L292.6,235.8L299.5,237.2L306.4,238.6L313.3,239.9L320.2,241.2L327.1,242.4L334,243.5L340.9,244.6L347.8,245.6L354.7,246.6L361.6,247.6L368.5,248.5L375.4,249.3L382.3,250.2L389.2,251L396.1,251.7L403,252.5L410,253.2L416.9,253.9L423.8,254.5L430.7,255.1L437.6,255.8L444.5,256.3L451.4,256.9L458.3,257.5L465.2,258L472.1,258.5L479,259L485.9,259.5L492.8,260L499.7,260.4L506.6,260.9L513.5,261.3L520.4,261.7L527.3,262.1L534.2,262.5L541.1,262.9L548,263.3L555,263.6L561.9,264L568.8,264.3L575.7,264.6L582.6,265L589.5,265.3L596.4,265.6" class="ref"/><text x="116.3" y="58" text-anchor="start" class="suave" font-size="11">Mínimo para vivir de la luz (F = 200 / luz)</text><path d="M596.4,211.9L596.4,212L596.4,211.9L596.4,212.1L596.4,212.2L593.3,212L587,212L580.8,211.9L574.6,211.4L568.5,211.6L562.3,211.9L556,211.7L549.8,211.8L543.6,211.5L537.4,211L531.2,210.9L524.9,210.9L518.7,210.6L512.5,209.9L506.3,209.8L500.1,209.6L493.8,209.5L487.6,209.3L481.4,209L475.2,208.6L469,208.5L462.8,208L456.6,207.8L450.4,207.4L444.2,207.2L438,206.5L431.7,206.2L425.5,206.2L419.3,206.1L413.1,206.1L406.9,205.8L400.6,205.4L394.4,204.8L388.2,204.6L382,203.9L375.8,203.5L369.5,202.8L363.3,202.3L357.1,201.6L351,201.2L344.8,200.5L338.5,200L332.3,199.5L326.1,198.9L319.9,198.4L313.7,197.7L307.4,197L301.2,196.5L295,196L288.8,195.3L282.6,194.8L276.3,194L270.1,193.2L263.9,192.1L257.7,191.2L251.5,190.3L245.3,189.2L239.1,187.8L232.9,186.5L226.7,184.9L220.5,183.4L214.2,181.8L208,180.2L201.8,178.1L195.6,175.8L189.4,173.2L183.1,170L176.9,166.5L170.7,163.2L164.5,159.5L158.3,155L152,150L145.8,144.4L139.6,137.3L133.5,129.3L127.3,119.6L121,107.7L114.8,93.3L108.6,76.5L102.6,58.8" fill="none" class="a" stroke-width="2.5" stroke-linejoin="round"/><path d="M126.9,105L126.9,105L126.9,105.1L126.9,105.3L126.9,105.2L129.7,105.4L135.7,106.1L141.5,106.9L147.4,108.1L153.2,114.6L159.1,117.7L165,120.5L170.9,125.3L176.7,129.4L182.6,133L188.4,134.1L194.4,135.1L200.2,145.8L206.1,148.5L211.9,149.3L217.8,149.8L223.7,150.2L229.6,150.3L235.4,150.7L241.3,151L247.1,151.1L253.1,151.4L258.9,151.9L264.8,152.5L270.6,152.9L276.5,153.3L282.4,153.7L288.3,154.2L294.1,154.9L300,155.2L305.8,155.6L311.7,155.9L317.6,156.1L323.5,156.4L329.3,157L335.2,157.8L341.1,158.8L346.9,159.5L352.8,160.3L358.7,160.8L364.5,161.2L370.4,162.4L376.3,163.8L382.1,164L388,164.4L393.8,165.5L399.8,166.5L405.6,167.1L411.5,167.2L417.3,167.4L423.2,167.8L429.1,168.4L435,168.8L440.8,169.4L446.7,170.2L452.5,170.9L458.5,171L464.3,171.1L470.2,171.3L476,172L481.9,172.8L487.8,173.6L493.7,174.9L499.5,175.5L505.4,175.6L511.2,176.4L517.2,177.3L523,177.7L528.9,178L534.7,178.4L540.6,178.7L546.5,178.8L552.4,179.2L558.2,179.7L564.1,179.9L569.9,180.5L575.9,180.7L581.7,181.1L587.6,181.4L593.4,181.6L596.4,182.6L596.4,182.6L596.4,182.7L596.4,182.7L596.4,182.7L596.4,182.6L596.4,182.9L596.4,183.9L596.4,184.1L596.4,185L596.4,185.6" fill="none" class="b" stroke-width="2.5" stroke-linejoin="round"/><circle class="tinta" cx="126.9" cy="105.5" r="4.5"/><circle class="tinta" cx="154.5" cy="134.3" r="4.5"/><circle class="tinta" cx="209.7" cy="166.8" r="4.5"/><circle class="tinta" cx="320.2" cy="189" r="4.5"/><circle class="tinta" cx="596.4" cy="210" r="4.5"/><line class="a" x1="54" x2="76" y1="12" y2="12" stroke-width="3"/><text x="82" y="16" text-anchor="start">La luz baja de 20 a 2</text><line class="b" x1="234" x2="256" y1="12" y2="12" stroke-width="3"/><text x="262" y="16" text-anchor="start">La luz sube de 3 a 20</text><circle class="tinta" cx="426" cy="12" r="4.5"/><text x="436" y="16" text-anchor="start">Luz fija, desde el azar</text><text x="10" y="34" text-anchor="start" class="suave">Fotosíntesis media</text>
+</svg>

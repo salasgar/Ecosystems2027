@@ -7,6 +7,6 @@
   "author": "Juan Luis Salas García",
   "scripts": {
     "test": "node --test",
-    "servir": "python3 -m http.server 8027"
+    "servir": "python3 herramientas/servir.py 8027"
   }
 }

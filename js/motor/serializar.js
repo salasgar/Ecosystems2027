@@ -5,11 +5,21 @@
 // JSON y, a continuación, los arrays tipados en binario. En la cabecera, cada
 // array aparece como { __array: tipo, desde, n }.
 
+import { rederivarCromosomas } from './cromosoma.js';
+import { estadoDeTrueque, restaurarTrueque } from './trueque.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
+import { estadoDeArmas, restaurarArmas } from './armas.js';
+import { estadoDeCarrona, restaurarCarrona } from './carrona.js';
+import { derivarRutas } from './rutas.js';
+import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
+import { ponerAmbiente, cambiosDeAmbiente } from './ambiente.js';
+import { CAMPOS_LUZ, derivarLuz } from './luz.js';
+import { estadoDeSuelo, restaurarSuelo } from './suelo.js';
+import { estadoDeRecursos, restaurarRecursos } from './recursos.js';
 
 const TIPOS = {
-  Float64Array, Float32Array, Int32Array, Uint8Array,
+  Float64Array, Float32Array, Int32Array, Uint8Array, Uint32Array,
 };
 const MAGIA = 'ECO1';
 
@@ -25,11 +35,42 @@ export function estadoDeMundo(mundo) {
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     arranque: { ...mundo.arranque },
+    armas: estadoDeArmas(mundo), // experimento 16; null sin armas
+    historial: structuredClone(mundo.historial),
     campos: {},
   };
   if (mundo.nBarreras > 0) e.barrera = mundo.barrera.slice();
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
   for (const c of CAMPOS_ENTEROS) e.campos[c] = mundo[c].slice(0, mundo.N);
+  if (mundo.trueque !== null) e.trueque = estadoDeTrueque(mundo); // experimento 26
+  if (mundo.cromosoma !== null) {
+    // Cromosoma circular (experimento 8): las letras de cada organismo y su fundador.
+    e.cromosoma = mundo.cromosoma.slice(0, mundo.N * mundo.largoCromosoma);
+    e.letras = mundo.letras.slice(0, mundo.N);
+    e.fundador = mundo.fundador.slice(0, mundo.N);
+    e.nFundadores = mundo.nFundadores;
+  }
+  if (mundo.carrona !== null) e.carrona = estadoDeCarrona(mundo); // experimento 28
+  if (mundo.rutasDe !== null) {
+    // Rutas metabólicas (experimento 17): el genoma de cada organismo, sus reservas y su fundador.
+    e.rutasDe = mundo.rutasDe.slice(0, mundo.N);
+    e.sustancias = mundo.sustancias.slice(0, mundo.N * mundo.intermedias);
+    e.fundador = mundo.fundador.slice(0, mundo.N);
+    e.nFundadores = mundo.nFundadores;
+  }
+  if (mundo.uniones !== null) {
+    // Uniones entre madre e hija (experimento 25): las de cada casilla y los genes.
+    e.uniones = mundo.uniones.mascara.slice();
+    for (const c of ['apego', 'testigoApego', 'apegoMadre', 'nacioUnido']) e[c] = mundo[c].slice(0, mundo.N);
+  }
+  if (mundo.parasitos !== null) e.parasitos = estadoDeParasitos(mundo); // experimento 24
+  if (mundo.luz !== null) {
+    // Luz por zonas (experimento 27): los genes, sus testigos y el número del sorteo.
+    e.luz = {};
+    for (const c of CAMPOS_LUZ) e.luz[c] = mundo[c].slice(0, mundo.N);
+  }
+  if (mundo.suelo !== null) e.suelo = estadoDeSuelo(mundo); // experimento 30
+  if (mundo.recursos !== null) e.recursos = estadoDeRecursos(mundo); // experimento 29
   return e;
 }
 
@@ -43,6 +84,9 @@ export function mundoDeEstado(e) {
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
   if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
+  if (e.armas) restaurarArmas(mundo, e.armas, e.N); // experimento 16; un archivo anterior no lo trae
+  // Un archivo anterior no trae los cambios de parámetros: no se sabe si los hubo.
+  mundo.historial = e.historial ? structuredClone(e.historial) : { completo: false, cambios: [] };
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
   // se quedan a 0 (errantes; plantas).
   // El testigo de la velocidad se llamaba `testigo`.
@@ -56,6 +100,38 @@ export function mundoDeEstado(e) {
     }
   }
   for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
+  if (mundo.trueque !== null && e.trueque) restaurarTrueque(mundo, e.trueque); // experimento 26
+  // Cromosoma circular (experimento 8): letras y fundador de cada organismo.
+  if (mundo.cromosoma !== null && e.cromosoma) {
+    mundo.cromosoma.set(e.cromosoma);
+    // Un archivo anterior al experimento 19 no trae las longitudes: todos tienen las del parámetro.
+    if (e.letras) mundo.letras.set(e.letras);
+    else mundo.letras.fill(mundo.p.longitudCromosoma, 0, mundo.N);
+    mundo.fundador.set(e.fundador);
+    mundo.nFundadores = e.nFundadores;
+    if (mundo.cambiosAmbiente !== null) ponerAmbiente(mundo, cambiosDeAmbiente(mundo.p, mundo.diaVisto));
+    rederivarCromosomas(mundo); // lo que sale del cromosoma y no se guarda
+  }
+  if (mundo.carrona !== null && e.carrona) restaurarCarrona(mundo, e.carrona); // experimento 28
+  // Rutas metabólicas (experimento 17). El coste de las rutas es un derivado: se recalcula.
+  if (mundo.rutasDe !== null && e.rutasDe) {
+    mundo.rutasDe.set(e.rutasDe);
+    mundo.sustancias.set(e.sustancias);
+    mundo.fundador.set(e.fundador);
+    mundo.nFundadores = e.nFundadores;
+    for (let i = 0; i < mundo.N; i++) derivarRutas(mundo, i);
+  }
+  if (mundo.uniones !== null && e.uniones) {
+    mundo.uniones.mascara.set(e.uniones);
+    for (const c of ['apego', 'testigoApego', 'apegoMadre', 'nacioUnido']) mundo[c].set(e[c]);
+  }
+  if (mundo.parasitos !== null && e.parasitos) restaurarParasitos(mundo, e.parasitos);
+  if (mundo.luz !== null && e.luz) {
+    for (const c of CAMPOS_LUZ) mundo[c].set(e.luz[c]);
+    for (let i = 0; i < mundo.N; i++) derivarLuz(mundo, i);
+  }
+  if (mundo.suelo !== null && e.suelo) restaurarSuelo(mundo, e.suelo); // experimento 30
+  if (mundo.recursos !== null && e.recursos) restaurarRecursos(mundo, e.recursos); // experimento 29
   return mundo;
 }
 

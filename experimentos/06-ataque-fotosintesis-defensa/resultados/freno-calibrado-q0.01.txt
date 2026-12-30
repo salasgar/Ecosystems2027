@@ -1,0 +1,64 @@
+# Experimento 6: ataque, fotosíntesis y defensa
+# capacidades=proporcionales parentesco=no ganancia=4 mortalidad=0.0000035
+# frecuenciaAtaque=0.05 aprovechamientoPresa=0.5 reservaReferencia=100 sigmaCapacidades=2 sigmaUmbralParentesco=0.5 ataqueInicialMin=0 ataqueInicialMax=100 defensaInicialMin=0 defensaInicialMax=100 umbralParentescoInicialMin=0 umbralParentescoInicialMax=33
+# freno del tamaño: costeReserva=0.01
+# tablero 64x32, 100 ciclos por día, 356 días por año, inclinacion=0
+# arranque: poblacionArranque=125 diasEstablesArranque=30
+# semillas 101,102,103,104,105,106, 20 años, muestra cada 10 días, medias sobre los últimos 5 años
+# tipos: planta F≥80; cazador A mayor; acorazado D mayor; mixto el resto
+
+## Estado final
+(arranque = día en que acabó la fase de arranque; repuestos = organismos añadidos por ella)
+semilla         arranque repuestos              extinción       N ocupación
+    101           día 35       143                     no    2048     100 %
+    102           día 40       230                     no    2047     100 %
+    103           día 36       147                     no    2048     100 %
+    104           día 35       154                     no    2048     100 %
+    105           día 36       178                     no    2048     100 %
+    106           día 37       205                     no    2048     100 %
+
+## Reparto y tipos (media ± desviación temporal de las medias de la población, últimos 5 años)
+semilla              A              F              D    planta   cazador acorazado     mixto
+    101    6.69 ± 0.12    52.6 ± 0.38    40.7 ± 0.35       0 %       0 %    17.3 %    82.7 %
+    102   7.67 ± 0.049    50.5 ± 0.18    41.8 ± 0.19   0.157 % 0.000274 %    27.8 %      72 %
+    103     7.29 ± 0.1     49.4 ± 0.2    43.3 ± 0.15       0 %       0 %      35 %      65 %
+    104   6.47 ± 0.087   51.8 ± 0.077   41.7 ± 0.078       0 %       0 %    21.5 %    78.5 %
+    105    6.41 ± 0.18    56.8 ± 0.43    36.8 ± 0.28 0.000823 %       0 %    7.35 %    92.6 %
+    106   7.05 ± 0.075   49.6 ± 0.099   43.4 ± 0.083       0 % 0.00192 %    31.9 %    68.1 %
+
+## Tamaño (reserva media de la población)
+(años finales = los últimos 5, con su desviación temporal; antes = los 5 anteriores; cambio = de «antes» a «finales»;
+ máxima = la mayor reserva media de todas las muestras; capacidad = media de las medianas; velocidad = media)
+semilla     años finales      antes     cambio     máxima    capacidad    velocidad
+    101        9210 ± 43       9300   -0.911 %       9440        13800       0.0305
+    102        9060 ± 48       8920     1.51 %       9160        14300       0.0292
+    103        8600 ± 32       8510     1.03 %       8700        11400       0.0305
+    104        9040 ± 64       9130   -0.959 %       9370        13300       0.0331
+    105       10100 ± 42      10200   -0.646 %      10300        14100       0.0297
+    106        8680 ± 31       8630    0.513 %       8740        13000       0.0306
+
+## Depredación y paz
+(muertes por organismo y año; pareja comestible = vecinos en que uno puede comerse al otro, sin contar el parentesco;
+ perdonados = encuentros en que no se atacó por parentesco)
+semilla muertes/org/año parejas comestibles umbral parent.  perdonados
+    101          0.335           0.0411 %              —           —
+    102          0.298           0.0317 %              —           —
+    103          0.237           0.0258 %              —           —
+    104          0.276           0.0347 %              —           —
+    105          0.344           0.0369 %              —           —
+    106          0.259           0.0308 %              —           —
+
+## Diagnóstico de ciclos (A media y N, desde el fin del arranque, sin el primer 20 %)
+(ampl. A = desviación típica de la A media, en unidades; ampl. N = desviación típica / media; periodo y valor = primer máximo de la autocorrelación tras el primer cruce por cero;
+ «sin ciclo claro» si ese máximo es < 0.3 o no existe)
+semilla   puntos    ampl. A      periodo A (valor)    ampl. N      periodo N (valor) etiqueta
+    101      568      0.347        sin ciclo claro   0.000142        sin ciclo claro equilibrio
+    102      567      0.644        sin ciclo claro   0.000139        sin ciclo claro equilibrio
+    103      568       0.68        sin ciclo claro   0.000165        sin ciclo claro equilibrio
+    104      568      0.732        sin ciclo claro   0.000111        sin ciclo claro equilibrio
+    105      568      0.141        sin ciclo claro   0.000171        sin ciclo claro equilibrio
+    106      568      0.356        sin ciclo claro   0.000143        sin ciclo claro equilibrio
+
+## Resumen de todas las semillas
+equilibrio: 6
+Media entre las 6 semillas con población al final: A 6.93, F 51.8, D 41.3

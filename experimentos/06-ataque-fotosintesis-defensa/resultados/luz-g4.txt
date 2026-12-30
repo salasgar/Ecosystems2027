@@ -1,0 +1,52 @@
+# Experimento 6: ataque, fotosíntesis y defensa
+# capacidades=absolutas parentesco=no ganancia=4 mortalidad=0.0000035
+# frecuenciaAtaque=0.05 aprovechamientoPresa=0.5 reservaReferencia=100 sigmaCapacidades=2 sigmaUmbralParentesco=0.5 ataqueInicialMin=0 ataqueInicialMax=100 defensaInicialMin=0 defensaInicialMax=100 umbralParentescoInicialMin=0 umbralParentescoInicialMax=33
+# tablero 64x32, 100 ciclos por día, 356 días por año, inclinacion=0
+# arranque: poblacionArranque=125 diasEstablesArranque=30
+# semillas 1,2,3,4,5,6, 40 años, muestra cada 10 días, medias sobre los últimos 10 años
+# tipos: planta F≥80; cazador A mayor; acorazado D mayor; mixto el resto
+
+## Estado final
+(arranque = día en que acabó la fase de arranque; repuestos = organismos añadidos por ella)
+semilla         arranque repuestos              extinción       N ocupación
+      1           día 38       158                     no    2048     100 %
+      2           día 36       151                     no    2048     100 %
+      3           día 37       149                     no    2048     100 %
+      4           día 35       120                     no    2048     100 %
+      5           día 40       268                     no    2048     100 %
+      6           día 38       210                     no    2047     100 %
+
+## Reparto y tipos (media ± desviación temporal de las medias de la población, últimos 10 años)
+semilla              A              F              D    planta   cazador acorazado     mixto
+      1     6.26 ± 0.2      65 ± 0.31    28.7 ± 0.28    0.33 %       0 % 0.000274 %    99.7 %
+      2    6.58 ± 0.15    63.3 ± 0.15    30.2 ± 0.13   0.558 % 0.000137 % 0.000686 %    99.4 %
+      3    6.53 ± 0.37    63.3 ± 0.14    30.2 ± 0.31    1.04 %       0 % 0.000274 %      99 %
+      4   6.57 ± 0.078    64.3 ± 0.34     29.1 ± 0.3   0.819 %       0 %       0 %    99.2 %
+      5    5.78 ± 0.11      64 ± 0.26    30.2 ± 0.33   0.932 %       0 % 0.000411 %    99.1 %
+      6    6.77 ± 0.19    63.2 ± 0.17      30 ± 0.19   0.605 %       0 % 0.00192 %    99.4 %
+
+## Depredación y paz
+(muertes por organismo y año; pareja comestible = vecinos en que uno puede comerse al otro, sin contar el parentesco;
+ perdonados = encuentros en que no se atacó por parentesco)
+semilla muertes/org/año parejas comestibles umbral parent.  perdonados
+      1         0.0515          0.00474 %              —           —
+      2         0.0788          0.00858 %              —           —
+      3         0.0203          0.00225 %              —           —
+      4         0.0313          0.00337 %              —           —
+      5         0.0198          0.00267 %              —           —
+      6          0.031          0.00341 %              —           —
+
+## Diagnóstico de ciclos (A media y N, desde el fin del arranque, sin el primer 20 %)
+(ampl. A = desviación típica de la A media, en unidades; ampl. N = desviación típica / media; periodo y valor = primer máximo de la autocorrelación tras el primer cruce por cero;
+ «sin ciclo claro» si ese máximo es < 0.3 o no existe)
+semilla   puntos    ampl. A      periodo A (valor)    ampl. N      periodo N (valor) etiqueta
+      1     1137      0.454        sin ciclo claro   0.000109        sin ciclo claro equilibrio
+      2     1137      0.223        sin ciclo claro   0.000153        sin ciclo claro equilibrio
+      3     1137       0.77        sin ciclo claro   0.000114        sin ciclo claro equilibrio
+      4     1137       0.45        sin ciclo claro   0.000107        sin ciclo claro equilibrio
+      5     1136      0.406        sin ciclo claro   0.000116        sin ciclo claro equilibrio
+      6     1137      0.673        sin ciclo claro   0.000118        sin ciclo claro equilibrio
+
+## Resumen de todas las semillas
+equilibrio: 6
+Media entre las 6 semillas con población al final: A 6.42, F 63.8, D 29.7

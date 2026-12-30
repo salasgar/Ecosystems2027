@@ -19,8 +19,8 @@
 // extinciones se dan en días desde el principio.
 //
 // Con diasArranque > 0 (reposición en el arranque), las especies de un nivel no
-// cuentan como extinguidas hasta que acaba su arranque: los herbívoros, desde la
-// siembra; los carnívoros, desde que se siembran o se introducen. Durante el
+// cuentan como extinguidas hasta que acaba su arranque: las plantas y los herbívoros, desde
+// la siembra; los carnívoros, desde que se siembran o se introducen. Durante el
 // arranque la simulación no se para aunque se queden sin animales.
 //
 // Por la salida de errores va el seguimiento año a año; por la estándar, el
@@ -40,6 +40,7 @@ import { avanzar } from '../js/motor/ciclo.js';
 import { validar } from '../js/motor/parametros.js';
 import { estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
 import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 /** Las especies que se siguen: [nivel, especie, nombre corto]. */
 const MOVIMIENTOS = [0, 2, 3, 4]; // errante, heredero, por tramos, con giro (no «con rumbo»)
@@ -50,7 +51,7 @@ for (const nv of [HERBIVORO, CARNIVORO]) {
 }
 void CON_RUMBO;
 
-const mediana = (a) => {
+export const mediana = (a) => {
   if (a.length === 0) return NaN;
   a.sort((x, y) => x - y);
   const k = a.length >> 1;
@@ -58,7 +59,7 @@ const mediana = (a) => {
 };
 
 /** Censo y medianas de los genes de cada especie seguida. */
-function resumen(mundo) {
+export function resumen(mundo) {
   const censo = censoCadena(mundo);
   const genes = SEGUIDAS.map(() => ({ vel: [], fid: [], tramo: [], giro: [], fuerza: [], dist: [] }));
   const indice = new Map(SEGUIDAS.map(([nv, e], k) => [nv * 10 + e, k]));
@@ -130,8 +131,10 @@ if (!isMainThread) {
     seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'unica');
   }
   parentPort.postMessage({ tipo: 'fin', semilla, filas, arranque });
-} else {
-  const { parametros, opciones: o, barreras } = leerArgumentos(process.argv.slice(2), {
+}
+
+export async function programa(argumentos) {
+  const { parametros, opciones: o, barreras } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6], anios: 20, hilos: Math.max(1, availableParallelism() - 2),
     salida: null, 'pareja-anio': -1, 'pareja-densidad': 0.01, 'censo-dias': 0,
   });
@@ -226,3 +229,5 @@ if (!isMainThread) {
   }
   void f; void NIVELES; void ESPECIES;
 }
+
+if (isMainThread && esPrograma(import.meta.url)) await programa(process.argv.slice(2));

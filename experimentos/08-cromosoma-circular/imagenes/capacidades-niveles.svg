@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Nivel medio de cada capacidad según las letras del cromosoma">
+<title>Nivel medio de cada capacidad según las letras del cromosoma</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; }
+  .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; }
+  .eje { stroke: #8f949b; stroke-width: 1; }
+  .ref { stroke: #5d646d; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+  .fref { fill: #5d646d; }
+  .anillo { stroke: #fbfaf7; stroke-width: 2; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .fina { fill: none; stroke-width: 1; opacity: 0.4; }
+  .a { stroke: #257de0; } .fa { fill: #257de0; }
+  .b { stroke: #f47230; } .fb { fill: #f47230; }
+  .c1 { stroke: #008a17; } .fc1 { fill: #008a17; }
+  .c2 { stroke: #257de0; } .fc2 { fill: #257de0; }
+  .c3 { stroke: #f47230; } .fc3 { fill: #f47230; }
+  .c4 { stroke: #6a4ce2; } .fc4 { fill: #6a4ce2; }
+  .c5 { stroke: #ec4647; } .fc5 { fill: #ec4647; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; }
+    .suave { fill: #a0a6ae; }
+    .rejilla { stroke: #333941; }
+    .eje { stroke: #6b7179; }
+    .ref { stroke: #a0a6ae; } .fref { fill: #a0a6ae; }
+    .anillo { stroke: #1d2126; }
+    .a { stroke: #338ced; } .fa { fill: #338ced; }
+    .b { stroke: #e76624; } .fb { fill: #e76624; }
+    .c1 { stroke: #0aac23; } .fc1 { fill: #0aac23; }
+    .c2 { stroke: #338ced; } .fc2 { fill: #338ced; }
+    .c3 { stroke: #e76624; } .fc3 { fill: #e76624; }
+    .c4 { stroke: #9887ef; } .fc4 { fill: #9887ef; }
+    .c5 { stroke: #eb6263; } .fc5 { fill: #eb6263; }
+  }
+</style>
+<line class="rejilla" x1="44" x2="512" y1="276" y2="276"/><text x="38" y="280" text-anchor="end" class="suave">0</text><line class="rejilla" x1="44" x2="512" y1="238.9" y2="238.9"/><text x="38" y="242.9" text-anchor="end" class="suave">2</text><line class="rejilla" x1="44" x2="512" y1="201.7" y2="201.7"/><text x="38" y="205.7" text-anchor="end" class="suave">4</text><line class="rejilla" x1="44" x2="512" y1="164.6" y2="164.6"/><text x="38" y="168.6" text-anchor="end" class="suave">6</text><line class="rejilla" x1="44" x2="512" y1="127.4" y2="127.4"/><text x="38" y="131.4" text-anchor="end" class="suave">8</text><line class="rejilla" x1="44" x2="512" y1="90.3" y2="90.3"/><text x="38" y="94.3" text-anchor="end" class="suave">10</text><line class="rejilla" x1="44" x2="512" y1="53.1" y2="53.1"/><text x="38" y="57.1" text-anchor="end" class="suave">12</text><line class="rejilla" x1="44" x2="512" y1="16" y2="16"/><text x="38" y="20" text-anchor="end" class="suave">14</text><line class="eje" x1="44" x2="512" y1="276" y2="276"/><text x="83" y="292" text-anchor="middle">34</text><text x="83" y="307" text-anchor="middle" class="suave">caben 2</text><text x="161" y="292" text-anchor="middle">51</text><text x="161" y="307" text-anchor="middle" class="suave">caben 3</text><text x="239" y="292" text-anchor="middle">68</text><text x="239" y="307" text-anchor="middle" class="suave">caben 4</text><text x="317" y="292" text-anchor="middle">102</text><text x="317" y="307" text-anchor="middle" class="suave">caben todas</text><text x="395" y="292" text-anchor="middle">150</text><text x="395" y="307" text-anchor="middle" class="suave">caben todas</text><text x="473" y="292" text-anchor="middle">300</text><text x="473" y="307" text-anchor="middle" class="suave">caben todas</text><text x="278" y="326" text-anchor="middle" class="suave">Letras del cromosoma (cada capacidad entera ocupa 17)</text><path class="c1 linea" d="M83,86.4L161,70L239,67.1L317,64.2L395,78.6L473,78.1"/><circle class="fc1 anillo" cx="83" cy="86.4" r="4.5"/><circle class="fc1 anillo" cx="161" cy="70" r="4.5"/><circle class="fc1 anillo" cx="239" cy="67.1" r="4.5"/><circle class="fc1 anillo" cx="317" cy="64.2" r="4.5"/><circle class="fc1 anillo" cx="395" cy="78.6" r="4.5"/><circle class="fc1 anillo" cx="473" cy="78.1" r="4.5"/><path class="c2 linea" d="M83,255.1L161,191.8L239,146.5L317,132.7L395,90L473,53.6"/><circle class="fc2 anillo" cx="83" cy="255.1" r="4.5"/><circle class="fc2 anillo" cx="161" cy="191.8" r="4.5"/><circle class="fc2 anillo" cx="239" cy="146.5" r="4.5"/><circle class="fc2 anillo" cx="317" cy="132.7" r="4.5"/><circle class="fc2 anillo" cx="395" cy="90" r="4.5"/><circle class="fc2 anillo" cx="473" cy="53.6" r="4.5"/><path class="c3 linea" d="M83,211.6L161,176.4L239,175.2L317,122L395,124.8L473,91"/><circle class="fc3 anillo" cx="83" cy="211.6" r="4.5"/><circle class="fc3 anillo" cx="161" cy="176.4" r="4.5"/><circle class="fc3 anillo" cx="239" cy="175.2" r="4.5"/><circle class="fc3 anillo" cx="317" cy="122" r="4.5"/><circle class="fc3 anillo" cx="395" cy="124.8" r="4.5"/><circle class="fc3 anillo" cx="473" cy="91" r="4.5"/><path class="c4 linea" d="M83,275.7L161,275.7L239,271.6L317,272.7L395,274.5L473,267.2"/><circle class="fc4 anillo" cx="83" cy="275.7" r="4.5"/><circle class="fc4 anillo" cx="161" cy="275.7" r="4.5"/><circle class="fc4 anillo" cx="239" cy="271.6" r="4.5"/><circle class="fc4 anillo" cx="317" cy="272.7" r="4.5"/><circle class="fc4 anillo" cx="395" cy="274.5" r="4.5"/><circle class="fc4 anillo" cx="473" cy="267.2" r="4.5"/><path class="c5 linea" d="M83,271.4L161,241.5L239,218.7L317,255.1L395,213.2L473,204.3"/><circle class="fc5 anillo" cx="83" cy="271.4" r="4.5"/><circle class="fc5 anillo" cx="161" cy="241.5" r="4.5"/><circle class="fc5 anillo" cx="239" cy="218.7" r="4.5"/><circle class="fc5 anillo" cx="317" cy="255.1" r="4.5"/><circle class="fc5 anillo" cx="395" cy="213.2" r="4.5"/><circle class="fc5 anillo" cx="473" cy="204.3" r="4.5"/><path class="ref" d="M83,275.8L161,275.7L239,273L317,274.1L395,275.4L473,274.5"/><circle class="fref anillo" cx="83" cy="275.8" r="4.5"/><circle class="fref anillo" cx="161" cy="275.7" r="4.5"/><circle class="fref anillo" cx="239" cy="273" r="4.5"/><circle class="fref anillo" cx="317" cy="274.1" r="4.5"/><circle class="fref anillo" cx="395" cy="275.4" r="4.5"/><circle class="fref anillo" cx="473" cy="274.5" r="4.5"/><text x="518" y="57.6" text-anchor="start">Defensa 12,0</text><text x="518" y="82.1" text-anchor="start">Fotosíntesis 10,7</text><text x="518" y="97.1" text-anchor="start">Reproducción 10,0</text><text x="518" y="208.3" text-anchor="start">Ataque 3,9</text><text x="518" y="271.2" text-anchor="start">Movilidad 0,5</text><text x="518" y="286.2" text-anchor="start">Sin efecto 0,1</text><text x="12" y="352" text-anchor="start" class="suave">Nivel medio (0 a 14) de los años 20 a 40, media de seis semillas. A trazos, la capacidad que no hace nada.</text>
+</svg>
