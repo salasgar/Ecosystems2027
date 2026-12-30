@@ -189,7 +189,8 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
   quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4, frente
   a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por parentesco. El
   umbral medio no es robusto: con día y noche salía al revés según la luz. *En revisión: ya comprobado (30-12-2026): los ataques bajan el umbral (6,2 puntos) respecto al
-  control con el gen y sin ataques. La redacción nueva está propuesta y sin aprobar en
+  control con el gen y sin ataques.
+  El 30-75 % de encuentros no mide la paz, porque el parentesco se mira antes que las cifras. La redacción nueva está propuesta y sin aprobar en
   [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 
 ## Experimento 8: cromosoma circular
@@ -524,13 +525,13 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
 Informe: [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md). Simuladas el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular, y redactadas el 30-12-2026. Sin revisar por Juan Luis: las frases de arriba
 **no se han cambiado**, y el informe propone cómo cambiarlas. Entre corchetes, intervalos del 95 %.
 
-- **12. No hace falta que se vacíe una franja entera.** En 64 × 32 y 60 años, los errantes pierden también sin estaciones; con la muerte al azar subida para igualar las muertes por organismo desaparecen en las 12 semillas (entre
+- **12. No hace falta que se vacíe una franja entera.** En 64 × 32 y 60 años, los errantes pierden también sin estaciones, aunque menos (−1,40 frente a −2,97; no se sabe si más o menos de la mitad); con la muerte al azar subida para igualar las muertes por organismo desaparecen en las 12 semillas (entre
   el año 17 y el 57: el mundo se queda con una sola especie, y el cambio deja de poder medirse como velocidad). Hay que cambiar la frase.
 - **14. No concluyente.** En 64 × 32, con 12 semillas, los de rumbo no viven menos que los errantes cuando compiten (84,9 frente a 85,8 días).
-- **4.2. En 256 × 128 no se hunden en 10 años** (0 de 12 parejas; hay que cambiar la frase). En 64 × 32 con luz uniforme, no concluyente: 14 de 24 con carnívoros y 3 de 24 sin ellos (al comprobar las simulaciones se vio parte de este
+- **4.2. En 256 × 128 no se hunden en 10 años** (0 de 12 parejas; hay que cambiar la frase). En 64 × 32 con luz uniforme, no concluyente: 14 de 24 con carnívoros y 3 de 24 sin ellos; quitando las parejas con extinciones el primer año, 4 y 3 de 14 (al comprobar las simulaciones se vio parte de este
   resultado antes de leer el informe, con los criterios ya fijados).
 - **6.11. Los ataques bajan el umbral de parentesco: confirmado,** 6,2 puntos [4,4 a 8,1] menos que con el gen y sin ataques (18 semillas por serie). Que parte de la paz sea porque no se quiere, confirmado con luz 4 y 10.
-- **19. En 64 × 32, empezando arriba la fidelidad baja a 0,75** [0,72 a 0,78] en 150 años y la selección la sostiene; empezando abajo va por 0,34. No se han juntado, y no se sabe dónde se detiene.
+- **19. En 64 × 32, empezando arriba la fidelidad baja a 0,75** [0,72 a 0,78] en 150 años y, según una cuenta aproximada de la mutación sola, sin simular, la selección la sostiene; empezando abajo va por 0,34. No se han juntado, y no se sabe dónde se detiene.
 - **20. Que la fidelidad baje al principio no está confirmado:** −0,023 [−0,055, 0,009] con 12 semillas nuevas.
 
 ## Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo de los callejones
