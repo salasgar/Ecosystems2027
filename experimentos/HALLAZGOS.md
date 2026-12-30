@@ -468,8 +468,8 @@ Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 24 semillas según 
 - **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
   linaje:** 0 salidas de 20, menos de un 0,21 % por año.
 - **18.3. Que las copias se sumen abre la salida, a 10 y a 12 letras.** A 10 salen los 10 linajes en menos de siete años. A 12 va mucho
-  más despacio: a los 40 años no había salido ninguno de 6, y en 100 años salen 12 de 12, entre los años 13 y 74 (contando solo la mejor
-  copia, 0 de 12). Con otras tres tablas, a 10 letras, salen 12 de 12. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
+  más despacio: de 12 linajes, 3 habían salido a los 40 años y los 12 a los 100, entre los años 13 y 74 (contando solo la mejor
+  copia, 0 de 12; a 12 letras solo se ha probado la tabla de la nota). Con otras tres tablas, a 10 letras, salen 12 de 12. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
   la prueba no informa, porque el libre no llega al techo.
 - **18.5. Con la tabla de código 2 el callejón sí se abre, aunque solo cuente la mejor copia:** salen 21 de 24 linajes en 100 años (1,9 %
@@ -615,7 +615,8 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
   que se usaban poco.
 - **En el experimento 18, ¿por qué con la tabla 2 se sale del callejón y con la de la nota no?** Salen 21 linajes de 24 frente a 0 de 20
   (hallazgo 18.5). Puede deberse a lo a menudo que aparece el código por azar, a lo difícil que es que la copia nueva pase del techo, o a
-  las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
+  las dos cosas. Esas dos las separaría comparar las tablas 1 y 5 con muchos linajes. Con la tabla 2, además, cae pronto la
+  reproducción, cosa que no pasa con las otras tres; si eso influye, comparar la 1 y la 5 no lo diría.
 - **En la réplica de la puerta trasera (8.P1 a 8.P5), ¿qué decide si un mundo escapa por la caza, sin dejar de ser planta, o no escapa?** Los 5 que escaparon directamente tenían los dos
   genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9. Es una pista floja: no la cumplen un mundo del artículo
   ni varios casos de estos mismos datos (1038; 1025 y 1047 tapiadas; aperturas de la 1003 y la 1068). Harían falta semillas nuevas y apuntar la disposición de todos.
