@@ -45,8 +45,8 @@ Cifras ya pasadas por revisión. «Posterior» quiere decir que el análisis se 
   pasar del techo es menos probable que en 94 de 100 tablas sorteadas. Si el código ya está, la tabla es
   corriente (60 de 100 la superan); lo raro es su código, que lleva un 4. Que eso haga difícil salir es hipótesis.
 - Cita a Kirsch (2026), que concluye que los solapes no son callejones, y explica la diferencia.
-- **Pendiente:** la tanda `exp18-ampliacion` (tabla 2 y 12 letras). La ficha ya dice qué resultado iría contra
-  cada explicación; lo esperado (de 10 a 18 salidas de 24) no distinguiría entre ellas.
+- **Ampliación a 100 años (30-12):** con la tabla 2 salen 21 de 24 linajes (frente a 0 de 20 con la de la nota), y a 12
+  letras, sumando copias, 12 de 12. No se sabe por qué se sale con la tabla 2.
 - El motor gana `copiasGen` y `nivelLeido`, apagados por defecto, que ya usan las cinco capacidades nuevas que
   subiste el 26-12 (con tope en el nivel 14).
 

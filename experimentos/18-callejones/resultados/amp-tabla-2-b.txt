@@ -1,0 +1,12 @@
+Callejones evolutivos en el cromosoma circular (experimento 18)
+Tablero 64 × 32 · cromosoma de 150 letras · luz 4 · mortalidad 0.000035 · mutación 0.002 por letra
+Semillas 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44 · 100 años · una muestra cada 20 días · resumen: de los años 75 a 100
+Nivel de fotosíntesis que hace falta para cubrir gastos: más de 7.07 de 14.
+Partida: 125 clones; la reproducción empieza 10 letras después de la fotosíntesis (pegado) o en la otra punta (libre).
+  semilla 33, pegado: 310100201113010011020021201111100103231200102210000112012111200001300010021120310222200010212001020012100020130001110121211100020102002120022312100132
+  semilla 33, libre:  310100201110000010000200020111100103231200102210000112012111200001300010021130100110200212012001020012100020130001110121211100020102002120022312100132
+  nivel de partida: fotosíntesis 7.44, reproducción 14
+
+Media de las semillas ± error típico:
+historia | copias | extinguidas | organismos | nivel fotosíntesis | nivel reproducción | suma de los dos | sin efecto | mejor copia de la fotosíntesis | copias de la fotosíntesis | copias de la reproducción
+pegado | mejor | 0 de 12 | 2047 | 11.4 ± 0.19 | 13.1 ± 0.28 | 24.5 ± 0.33 | 0.555 ± 0.078 | 11.4 ± 0.19 | 1.34 ± 0.059 | 1.26 ± 0.031

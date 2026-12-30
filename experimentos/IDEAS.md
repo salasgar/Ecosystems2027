@@ -63,7 +63,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (hecho en el experimento 20; lo que queda está allí) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7). El artículo [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html) analiza 18 mundos guardados del 8: en tres, las plantas que salieron del callejón descendían de cazadores. La [réplica de la «puerta trasera»](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) del artículo del 8, hecha: pasar por cazadora saca de un callejón en 10 de 25 mundos, sin que se haya demostrado que sea la salida habitual ni que haga falta (hallazgos 8.P1 a 8.P5, sin revisar por Juan Luis).
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 y a 12 letras (a 12, mucho más despacio), y con otra tabla de código (la 2) salen 21 de 24 linajes en 100 años aun sin sumarlas (hallazgos 18.1 a 18.7). El artículo [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html) analiza 18 mundos guardados del 8: en tres, las plantas que salieron del callejón descendían de cazadores. La [réplica de la «puerta trasera»](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) del artículo del 8, hecha: pasar por cazadora saca de un callejón en 10 de 25 mundos, sin que se haya demostrado que sea la salida habitual ni que haga falta (hallazgos 8.P1 a 8.P5, sin revisar por Juan Luis).
 
 - Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
@@ -461,7 +461,8 @@ los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no
 #### 🔧 d) Que las copias de un gen se sumen
 
 Hecha: está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md). Con los genes a 10
-letras, salen del callejón los 10 linajes de 10; a 12 letras, a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
+letras, salen del callejón los 10 linajes de 10; a 12 letras van más despacio: de 12 linajes, 3 habían salido a los 40 años y
+los 12 a los 100.
 
 > En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
 > sume (como pasa a veces en la vida real cuando se duplica un gen).
