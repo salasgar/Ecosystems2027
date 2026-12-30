@@ -3,7 +3,7 @@
 // capacidades se pueden poner en cada color de ese mapa.
 
 import { campo } from '../motor/mundo.js';
-import { activas, cifraMovilidad, tiposDeAtaque } from '../motor/cromosoma.js';
+import { activas, cifraDeGen, cifraMovilidad, tiposDeAtaque } from '../motor/cromosoma.js';
 
 /**
  * Cifra del organismo `i` que representa a sus ataques (o a sus defensas) en el mapa RGB y
@@ -69,6 +69,11 @@ export function capacidadesRgb(p) {
     if (hay.includes('reproduccion')) poner('reproduccion', 'Reproducción');
     for (const k of [1, 2]) if (hay.includes(`toxico${k}`)) poner(`toxico${k}`, `Resistencia al tóxico ${k}`, `Resist. tóx. ${k}`);
     for (const k of [1, 2]) if (hay.includes(`nutriente${k}`)) poner(`nutriente${k}`, `Absorción del nutriente ${k}`, `Abs. nutr. ${k}`);
+    if (hay.includes('almacen')) poner('almacen', 'Almacenamiento');
+    if (hay.includes('umbral')) poner('umbral', 'Umbral de reproducción (nivel)', 'Umbral');
+    if (hay.includes('reserva')) poner('reserva', 'Energía para la cría', 'Energía cría');
+    if (hay.includes('distancia')) poner('distancia', 'Distancia de nacimiento', 'Distancia');
+    if (hay.includes('longevidad')) poner('longevidad', 'Longevidad');
   }
   if (conCromosoma || (p && p.capacidades !== 'no' && p.caracteristicaNeutra === 'si')) {
     poner('neutra', conCromosoma ? 'Capacidad sin efecto' : 'Característica sin efecto', 'Sin efecto');
@@ -103,6 +108,8 @@ function lectorDeCifra(mundo, clave) {
   if (clave === 'ataque') return (i) => cifraConjunta(ataques, ataque, ataque2, i);
   if (clave === 'defensa') return (i) => cifraConjunta(defensas, defensa, defensa2, i);
   if (clave === 'movilidad') return (i) => cifraMovilidad(mundo, i);
+  const gen = mundo.genesLeidos.find((g) => g.nombre === clave);
+  if (gen) return (i) => cifraDeGen(mundo, i, gen);
   const deTipo = /^(ataque|defensa)([1-4])$/.exec(clave);
   const deSustancia = /^(toxico|nutriente)([12])$/.exec(clave);
   let cifras = null;

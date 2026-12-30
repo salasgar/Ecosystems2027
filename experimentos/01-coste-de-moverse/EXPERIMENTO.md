@@ -90,10 +90,11 @@ velocidad si no hubiera selección. Medias del periodo de medida, una cifra por 
    Ni los longevos viajan: los que pasan de 100 días se alejan 1,08 casillas de media.
 2. **Andan mucho para no ir a ningún sitio.** El camino que suman sus saltos es de 520
    casillas de media, casi todo vaivén dentro de su casilla.
-3. **No pueden moverse aunque lo intenten: el tablero está lleno donde hay vida.** Solo el
-   1 % de los saltos que caen en otra casilla la encuentran libre (0,0097 · 0,0097 · 0,0091).
-   Con su velocidad y lo que viven, en un tablero vacío se alejarían 11,3 casillas (media
-   cuadrática); en la simulación son 1,37, ocho veces menos.
+3. **No pueden moverse aunque lo intenten: el tablero está lleno donde hay vida.** Solo el 1 % de
+   los saltos que caen en otra casilla la encuentran libre (0,0097 · 0,0097 · 0,0091). Con su
+   velocidad y lo que viven, en un tablero vacío se alejarían 11,3 casillas (media cuadrática); en
+   la simulación son 1,37, ocho veces menos. Lo del tablero vacío es una cuenta, no una
+   simulación.
 4. **Hay selección en contra de moverse, no deriva.** La velocidad queda en 0,058 mientras el
    gen testigo se mantiene en 0,28: casi cinco veces menos, y lo mismo en las tres semillas.
    Se estabiliza ya hacia el año 5 y no cambia en los 45 siguientes.

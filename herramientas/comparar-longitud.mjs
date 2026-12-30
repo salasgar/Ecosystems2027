@@ -8,10 +8,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { cifras as f } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
+// El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
+export async function programa(argumentos) {
 const E = fileURLToPath(new URL('../experimentos/19-longitud-del-cromosoma/', import.meta.url));
-const R = process.argv[2] ?? `${E}resultados`;
-const I = process.argv[3] ?? `${E}imagenes`;
+const R = argumentos[0] ?? `${E}resultados`;
+const I = argumentos[1] ?? `${E}imagenes`;
 
 const SERIES = [
   ['solo-luz', 'Solo fotosíntesis'], ['base', 'Cinco capacidades (base)'], ['toxicos', 'Con dos tóxicos'], ['nutrientes', 'Con dos nutrientes'],
@@ -149,3 +152,6 @@ if (partidas.length > 0) {
   for (const q of finales) s += `<circle cx="${w - m.d + 10}" cy="${r1(q.y)}" r="4" class="f${q.k}"/>${texto(w - m.d + 18, q.y + 4, `desde ${q.L}`)}`;
   guardar('partidas', w, h, 'Longitud media del cromosoma con los años, según la longitud de partida', s);
 }
+}
+
+if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

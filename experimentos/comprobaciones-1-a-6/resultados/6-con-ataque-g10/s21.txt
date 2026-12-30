@@ -1,0 +1,44 @@
+# Experimento 6: ataque, fotosíntesis y defensa
+# capacidades=absolutas parentesco=si ganancia=10 mortalidad=0.0000035
+# frecuenciaAtaque=0.05 aprovechamientoPresa=0.5 reservaReferencia=100 sigmaCapacidades=2 sigmaUmbralParentesco=0.5 ataqueInicialMin=0 ataqueInicialMax=100 defensaInicialMin=0 defensaInicialMax=100 umbralParentescoInicialMin=0 umbralParentescoInicialMax=33
+# tablero 64x32, 100 ciclos por día, 356 días por año, inclinacion=0
+# arranque: poblacionArranque=125 diasEstablesArranque=30
+# semillas 21, 40 años, muestra cada 10 días, medias sobre los últimos 10 años
+# tipos: planta F≥80; cazador A mayor; acorazado D mayor; mixto el resto
+
+## Estado final
+(arranque = día en que acabó la fase de arranque; repuestos = organismos añadidos por ella)
+semilla         arranque repuestos              extinción       N ocupación
+     21           día 29         0                     no    2048     100 %
+
+## Reparto y tipos (media ± desviación temporal de las medias de la población, últimos 10 años)
+semilla              A              F              D    planta   cazador acorazado     mixto
+     21    9.25 ± 0.19    32.6 ± 0.22    58.2 ± 0.25       0 %   0.242 %    95.1 %    4.71 %
+
+## Depredación y paz
+(muertes por organismo y año; pareja comestible = vecinos en que uno puede comerse al otro, sin contar el parentesco;
+ perdonados = encuentros en que no se atacó por parentesco)
+semilla muertes/org/año parejas comestibles umbral parent.  perdonados
+     21        0.00337           0.0658 %           4.75      23.3 %
+
+## Diagnóstico de ciclos (A media y N, desde el fin del arranque, sin el primer 20 %)
+(ampl. A = desviación típica de la A media, en unidades; ampl. N = desviación típica / media; periodo y valor = primer máximo de la autocorrelación tras el primer cruce por cero;
+ «sin ciclo claro» si ese máximo es < 0.3 o no existe)
+semilla   puntos    ampl. A      periodo A (valor)    ampl. N      periodo N (valor) etiqueta
+     21     1138      0.281        sin ciclo claro   0.000135        sin ciclo claro equilibrio
+
+## Resumen de todas las semillas
+equilibrio: 1
+Media entre las 1 semillas con población al final: A 9.25, F 32.6, D 58.2, umbral de parentesco 4.75
+
+## Umbral de parentesco al final (organismos de todas las semillas)
+(sin selección sería uniforme entre 0 y 33; el grado de parentesco es el número de bits distintos: hijo 1, hermano 2, primo hasta 4)
+       tramo organismos         %  significado
+     [0;0,5)        163    7.96 %  ataca a todos (también a copias idénticas)
+   [0,5;1,5)        331    16.2 %  respeta solo a copias idénticas (grado 0)
+   [1,5;2,5)        254    12.4 %  respeta a padres e hijos (grado 1)
+   [2,5;4,5)        432    21.1 %  respeta hasta hermanos y abuelos/nietos (2) y tíos/primos (3-4)
+     [4,5;8)        491      24 %  respeta a parientes lejanos (hasta grado 7)
+      [8;12)        210    10.3 %  respeta hasta grado 11, casi el límite de lo que distingue la cadena
+     [12;20)        166    8.11 %  respeta a casi todos, incluso a muchos sin relación (los no emparentados rondan 16)
+     [20;33]          1  0.0488 %  no ataca a nadie

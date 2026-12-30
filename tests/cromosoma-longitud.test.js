@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   LARGO_MINIMO, CIFRA_POR_NIVEL, letrasDeTexto, textoDeLetras, tablaDeCodigo, nivelDe, posicionDe, nivelViable, balanceEn,
-  mutarLongitud, cromosomaDe, letrasUtiles, distanciaDeEdicion, distanciaGenetica, activas,
+  mutarLongitud, cromosomaDe, letrasUtiles, letraAlAzar, distanciaDeEdicion, distanciaGenetica, activas,
 } from '../js/motor/cromosoma.js';
 import { crearMundo, sembrar, recalcularDerivados } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
@@ -13,6 +13,7 @@ import { crearAzar } from '../js/motor/azar.js';
 import { guardarSimulacion, cargarSimulacion, estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
 import { validar, porDefecto } from '../js/motor/parametros.js';
 import { Registro, avanzarConRegistro, indiceEscalar } from '../js/motor/estadisticas.js';
+import { repartoDelGenoma, genomaMedio } from '../js/motor/genoma.js';
 import { mundoMudo, genes, verificarEstado, instantanea, contCercana, colocar } from './ayudas.js';
 
 const leer = (r) => JSON.parse(readFileSync(new URL(`../experimentos/08-cromosoma-circular/${r}`, import.meta.url))).parametros;
@@ -285,4 +286,100 @@ test('estadísticas: letras media, mínima y máxima, y el gasto en letras separ
   assert.ok(ultimo('letrasMinima') <= ultimo('letrasMedia') && ultimo('letrasMedia') <= ultimo('letrasMaxima'));
   assert.ok(ultimo('gastoCromosoma') > 0);
   cerca(ultimo('gastoBase'), m.p.mantenimiento, 1e-5);
+});
+
+// --- ADN basura y genes que se solapan -------------------------------------------
+
+/** Un organismo con ese cromosoma, en un mundo con las cinco capacidades. */
+function conCromosoma(cromosoma, extra = {}) {
+  const m = mundoMudo({
+    cromosoma: 'si', longitudCromosoma: 20, mutacionLongitud: 0.01, longitudMaxima: 80,
+    ataqueCromosoma: 'si', movilidadCromosoma: 'si', reproduccionCromosoma: 'si', ...extra,
+  });
+  colocar(m, 0, 0, genes({ cromosoma }), 1);
+  return m;
+}
+
+test('genoma: un gen entero y letras sueltas: 17 letras codifican una capacidad y las demás son basura', () => {
+  assert.deepEqual(repartoDelGenoma(conCromosoma(FOTO + '0'.repeat(13)), 0), [13, 17, 0, 0]);
+  assert.deepEqual(repartoDelGenoma(conCromosoma('0'.repeat(25)), 0), [25, 0, 0, 0]);
+  // Con el gen partido por el final del cromosoma, que es circular, sale lo mismo.
+  assert.deepEqual(repartoDelGenoma(conCromosoma(FOTO.slice(9) + '0'.repeat(13) + FOTO.slice(0, 9)), 0), [13, 17, 0, 0]);
+});
+
+test('genoma: una copia repetida y el gen sin efecto son basura', () => {
+  assert.deepEqual(repartoDelGenoma(conCromosoma(FOTO + FOTO), 0), [17, 17, 0, 0]);
+  const neutra = textoDeLetras(tablaDeCodigo(0).neutra);
+  assert.deepEqual(repartoDelGenoma(conCromosoma(FOTO + neutra), 0), [17, 17, 0, 0]);
+});
+
+test('genoma: donde dos genes se solapan, las letras codifican dos capacidades; con tres, tres', () => {
+  // El código de la defensa, cinco letras después del de la fotosíntesis: comparten 12.
+  const tabla = tablaDeCodigo(0);
+  const codigo = (c) => textoDeLetras(tabla[c], 0, 4);
+  const dos = `${FOTO.slice(0, 5)}${codigo('defensa')}${'0'.repeat(31)}`;
+  assert.deepEqual(repartoDelGenoma(conCromosoma(dos), 0), [40 - 22, 10, 12, 0]);
+  const tres = `${FOTO.slice(0, 5)}${codigo('defensa')}0${codigo('reproduccion')}${'0'.repeat(26)}`;
+  // Empiezan en 0, 5 y 10: 0-4 una, 5-9 dos, 10-16 tres, 17-21 dos, 22-26 una.
+  assert.deepEqual(repartoDelGenoma(conCromosoma(tres), 0), [40 - 27, 10, 10, 7]);
+});
+
+test('genoma: en un cromosoma más corto que el gen, cada letra cuenta una vez', () => {
+  assert.deepEqual(repartoDelGenoma(conCromosoma(FOTO.slice(0, 10)), 0), [0, 10, 0, 0]);
+});
+
+test('genoma: lo mismo que buscar gen a gen, con cromosomas al azar de 4 a 600 letras y 14 capacidades', () => {
+  const m = mundoMudo({
+    columnas: 16, filas: 8, cromosoma: 'si', longitudCromosoma: 20, mutacionLongitud: 0.01, longitudMaxima: 600, ataqueCromosoma: 'si',
+    tiposAtaqueCromosoma: 4, movilidadCromosoma: 'si', reproduccionCromosoma: 'si', toxicos: 2, nutrientes: 2,
+  });
+  const caps = activas(m.p).filter((c) => c !== 'neutra');
+  const est = crearAzar(5);
+  let repetidos = 0;
+  for (let i = 0; i < 60; i++) {
+    const largo = i < 20 ? 4 + i : 20 + 10 * (i - 2);
+    colocar(m, Math.floor(i / m.n), i % m.n, genes({ cromosoma: Array.from({ length: largo }, () => letraAlAzar(est)) }), 1);
+    const veces = new Array(largo).fill(0);
+    for (const c of caps) {
+      const pos = posicionDe(m.cromosoma, i * m.largoCromosoma, largo, m.tablaCodigo[c]);
+      if (pos >= 0) for (let k = 0; k < Math.min(17, largo); k++) veces[(pos + k) % largo]++;
+      const texto = cromosomaDe(m, i) + cromosomaDe(m, i).slice(0, 3);
+      if (texto.split(textoDeLetras(m.tablaCodigo[c], 0, 4)).length > 2) repetidos++;
+    }
+    assert.deepEqual(repartoDelGenoma(m, i), [0, 1, 2, 3].map((k) => veces.filter((v) => (k < 3 ? v === k : v >= 3)).length), `${largo} letras`);
+  }
+  assert.ok(repetidos > 0, 'algún gen está repetido');
+});
+
+test('genoma: la basura es lo que no cuenta letrasUtiles, y medir no cambia el mundo', () => {
+  const m = mundo19();
+  avanzar(m, 4000);
+  assert.ok(m.N > 0);
+  const antes = estado(m);
+  let basura = 0;
+  for (let i = 0; i < m.N; i++) {
+    const r = repartoDelGenoma(m, i);
+    assert.equal(r.reduce((a, b) => a + b, 0), m.letras[i]);
+    assert.equal(r[0], m.letras[i] - letrasUtiles(m, i, activas(m.p)));
+    basura += r[0] / m.letras[i] / m.N;
+  }
+  const medio = genomaMedio(m);
+  cerca(medio[0], basura);
+  cerca(medio.reduce((a, b) => a + b, 0), 1);
+  assert.deepEqual(estado(m), antes);
+});
+
+test('estadísticas: el reparto del genoma está en las series, y sin longitud que cambie queda sin dato', () => {
+  const canales4 = ['genomaBasura', 'genomaUna', 'genomaDos', 'genomaTres'];
+  const ultimos = (extra) => {
+    const m = mundo19(extra);
+    const r = new Registro(m);
+    avanzarConRegistro(m, r, 3000);
+    const { datos, canales, longitud } = r.escalares.copia();
+    return canales4.map((nombre) => datos[(longitud - 1) * canales + indiceEscalar(nombre)]);
+  };
+  const con = ultimos();
+  assert.ok(con[1] > 0);
+  cerca(con.reduce((a, b) => a + b, 0), 1, 1e-6);
+  assert.ok(ultimos({ mutacionLongitud: 0 }).every(Number.isNaN));
 });

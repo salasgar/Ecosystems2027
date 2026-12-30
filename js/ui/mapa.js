@@ -4,10 +4,23 @@
 import { tablaDeColor } from './paletas.js';
 import { ESPECIES } from '../motor/mundo.js';
 import { ESCALAS_CAPACIDADES } from './capacidades.js';
+import { ESCALAS_RUTAS } from './rutas.js';
+import { ESCALAS_PARASITOS } from './parasitos.js';
+import { ESCALAS_UNIONES } from './uniones.js';
+import { ESCALAS_LUZ } from './luz.js';
+import { ESCALAS_SUELO } from './suelo.js';
+import { ESCALAS_TRUEQUE } from './trueque.js';
+import { ESCALAS_CARRONA } from './carrona.js';
+import { ESCALAS_CUERPO } from './cuerpo.js';
+import { ESCALAS_RECURSOS } from './recursos.js';
 
 const NIVELES = 256;
 const VACIO_DIA = [226, 223, 214];
 const VACIO_NOCHE = [35, 38, 47];
+// Barrera: marrón tierra con una trama de ajedrez muy suave, para no confundirla con vacío ni con colores de magnitud.
+export const COLOR_BARRERA_DIA = [110, 74, 42];
+export const COLOR_BARRERA_NOCHE = [66, 45, 28];
+const TRAMA_BARRERA = 14;
 const ATENUACION_NOCHE = 0.5; // los organismos de noche se oscurecen
 
 /**
@@ -36,6 +49,15 @@ export const ESCALAS = {
   especie: { nombre: 'Especie', categorias: ESPECIES.map((nombre, i) => ({ nombre, color: COLORES_ESPECIES[i] })) },
   letras: { nombre: 'Letras del cromosoma', min: 4, max: 500, log: true, paleta: 'secuencial' },
   ...ESCALAS_CAPACIDADES,
+  ...ESCALAS_RUTAS,
+  ...ESCALAS_PARASITOS,
+  ...ESCALAS_UNIONES,
+  ...ESCALAS_LUZ,
+  ...ESCALAS_SUELO,
+  ...ESCALAS_TRUEQUE,
+  ...ESCALAS_CARRONA,
+  ...ESCALAS_CUERPO,
+  ...ESCALAS_RECURSOS,
   // Cadena trófica: plantas en verde pálido, de fondo; herbívoros en fríos y carnívoros en
   // cálidos; los errantes de cada nivel, en el color más llamativo (amarillo y naranja).
   cadena: {
@@ -102,8 +124,9 @@ export class Mapa {
    * Pinta un fotograma. `valores`: un valor por casilla (NaN = vacía).
    * `semiancho`: por fila, media anchura en columnas de la franja con luz.
    * `colMediodia`: columna donde es mediodía.
+   * `barreras`: mapa de barreras (1 = barrera), o null.
    */
-  dibujar(valores, semiancho, colMediodia, escala) {
+  dibujar(valores, semiancho, colMediodia, escala, barreras = null) {
     const { n, m } = this;
     if (!this.imagen || valores.length !== n * m) return;
     const px = this.imagen.data;
@@ -131,7 +154,11 @@ export class Mapa {
         const dia = dist[c] < sa;
         const v = valores[k];
         let r, g, b;
-        if (v !== v) {
+        if (barreras && barreras[k] === 1) {
+          [r, g, b] = dia ? COLOR_BARRERA_DIA : COLOR_BARRERA_NOCHE;
+          const d = ((c + f) & 1) === 0 ? TRAMA_BARRERA : 0;
+          r += d; g += d; b += d;
+        } else if (v !== v) {
           [r, g, b] = dia ? VACIO_DIA : VACIO_NOCHE;
           if (dia && this.fondo !== null) { r = this.fondo[3 * k]; g = this.fondo[3 * k + 1]; b = this.fondo[3 * k + 2]; }
         } else {
@@ -146,7 +173,7 @@ export class Mapa {
           r = tabla[t];
           g = tabla[t + 1];
           b = tabla[t + 2];
-          if (escala.rgb) { r = (v >> 16) & 255; g = (v >> 8) & 255; b = v & 255; } // ver ESCALAS_CAPACIDADES
+          if (escala.rgb || escala.colorDirecto) { r = (v >> 16) & 255; g = (v >> 8) & 255; b = v & 255; } // ver ESCALAS_CAPACIDADES y ESCALAS_RUTAS
           if (!dia) {
             r = r * ATENUACION_NOCHE + VACIO_NOCHE[0] * (1 - ATENUACION_NOCHE);
             g = g * ATENUACION_NOCHE + VACIO_NOCHE[1] * (1 - ATENUACION_NOCHE);
@@ -160,6 +187,18 @@ export class Mapa {
       }
     }
     this.ctx.putImageData(this.imagen, 0, 0);
+  }
+
+  /**
+   * Punto bajo un suceso de ratón en coordenadas de casilla con decimales (la casilla
+   * de la columna c y la fila f está centrada en (c, f)), recortado al tablero.
+   */
+  puntoEn(suceso) {
+    const r = this.lienzo.getBoundingClientRect();
+    const x = ((suceso.clientX - r.left) / r.width) * this.n - 0.5;
+    const y = ((suceso.clientY - r.top) / r.height) * this.m - 0.5;
+    const acotar = (v, tope) => Math.min(tope - 0.5 - 1e-6, Math.max(-0.5, v));
+    return [acotar(x, this.n), acotar(y, this.m)];
   }
 
   /** Casilla bajo un suceso de ratón: { fila, col, celda } o null. */

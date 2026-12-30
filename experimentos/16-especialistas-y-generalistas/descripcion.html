@@ -1,0 +1,30 @@
+<!-- Descripción del experimento 16 (especialistas y generalistas), que enseña la app debajo de las gráficas.
+     Rutas relativas a esta carpeta. -->
+<h3>16 · Especialistas y generalistas: ¿pueden convivir?</h3>
+<p class="pregunta">El guepardo está hecho para cazar gacelas; otros cazadores comen de todo. Si todos los organismos parten de las mismas reglas, ¿puede la selección natural dar las dos cosas a la vez?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>Cada organismo reparte 100 puntos</strong> entre hacer la fotosíntesis y tres armas distintas. Cuanto más armado va, menos luz aprovecha.</li>
+    <li><strong>Todos tienen un punto débil.</strong> Otros 100 puntos de vulnerabilidad se reparten entre esas tres armas. Se pueden juntar en una (un talón de Aquiles) o repartir, pero no quitar.</li>
+    <li><strong>No sale lo que se buscaba.</strong> Según lo que cueste repartir el armamento, la selección empuja hacia los especialistas o hacia los generalistas, nunca hacia los dos a la vez.</li>
+    <li><strong>Con estas reglas, casi no podía salir.</strong> Una cuenta hecha después lo explica: repartir el armamento conviene o no conviene, y eso vale igual para todos.</li>
+    <li><strong>Lo que sí sale es una persecución:</strong> cuando muchos tienen el talón en un arma, esa arma se extiende detrás.</li>
+  </ul>
+</div>
+
+<h4>Qué mirar</h4>
+<p>Con los parámetros de esta ficha casi no hay cazadores: las presas se las comen plantas con algo de armamento. Para ver cazadores, pon 10 en «Energía por ciclo de luz» y 0,2 en «Intentos de ataque por ciclo», y reinicia, o abre <a href="https://salasgar.github.io/Ecosystems2027/#exp=16&amp;ganancia=10&amp;frecuenciaAtaque=0.2">este enlace</a>, que ya los lleva. Es la combinación de las simulaciones de abajo.</p>
+<p>El mapa todavía no tiene colores para las armas ni para los talones.</p>
+
+<h4>Qué se ha encontrado</h4>
+<p>60 simulaciones de 40 años: 3 y 5 armas, con cinco valores de lo que cuesta repartir el armamento (γ). Con γ = 1 no cuesta nada, por encima de 1 se castiga y por debajo se premia. Esto es con 3 armas; entre paréntesis, lo que sale en un reparto que se hereda igual y no sirve para nada:</p>
+<table>
+  <tr><th>γ</th><th>Especialistas</th><th>Generalistas</th></tr>
+  <tr><td>0,5</td><td>6 % (11)</td><td>34 % (31)</td></tr>
+  <tr><td>1</td><td>18 % (12)</td><td>20 % (31)</td></tr>
+  <tr><td>1,5</td><td>31 % (12)</td><td>12 % (30)</td></tr>
+</table>
+<p>Son porcentajes de los cazadores, que son los que tienen al menos 50 puntos en armas. El resto son intermedios. Con γ de 1 o 1,5 hay de los dos, pero forman un solo montón continuo y hay menos generalistas de los que habría por azar.</p>
+<p>A los cazadores se los comen en proporción a los que hay, así que no se ve una pirámide de cazadores que vivan de otros cazadores.</p>

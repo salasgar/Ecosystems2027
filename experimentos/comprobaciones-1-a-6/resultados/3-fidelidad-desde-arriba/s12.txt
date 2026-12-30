@@ -1,0 +1,62 @@
+# {"columnas":64,"filas":32,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"aniosCambioLuz":0,"inicioCambioLuz":0,"gananciaFinal":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"expVelocidad":3,"expPeso":2,"rebotePolos":"no","pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"distanciaHeredable":"no","distanciaCriaInicialMin":1,"distanciaCriaInicialMax":8,"mortalidad":0.0000035,"capacidades":"no","frecuenciaAtaque":0.05,"aprovechamientoPresa":0.5,"reservaReferencia":100,"costeReserva":0,"sigmaCapacidades":2,"parentesco":"no","sigmaUmbralParentesco":0.5,"combate":"determinista","tiposAtaque":"uno","eleccionAtaque":"fija","probAtaque1":0.6666666666666666,"sigmaProbAtaque1":0.05,"caracteristicaNeutra":"no","ataqueInicialMin":0,"ataqueInicialMax":100,"defensaInicialMin":0,"defensaInicialMax":100,"umbralParentescoInicialMin":0,"umbralParentescoInicialMax":33,"cromosoma":"no","longitudCromosoma":150,"mutacionLetra":0.002,"mutacionLongitud":0,"costeLetra":0,"longitudMaxima":1000,"herenciaCromosoma":"si","clonesArranque":"si","semillaCodigo":0,"ataqueCromosoma":"no","tiposAtaqueCromosoma":1,"usoAtaques":"azar","movilidadCromosoma":"no","velocidadCromosoma":0.5,"reproduccionCromosoma":"no","probCriaSinCodigo":0.002,"toxicos":0,"costeToxico":1,"nutrientes":0,"gananciaNutriente":1,"repartoSustancias":"zonas","densidadInicial":0.3,"fraccionConRumbo":0,"fraccionHerederos":1,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0.9,"fidelidadInicialMax":1,"poblacionArranque":0,"diasEstablesArranque":30,"rutas":"no","semillaRutas":1,"sustancias":6,"numeroRutas":24,"rutasTestigo":4,"capacidadRuta":4,"costeRuta":0.1,"mutacionRuta":0.01,"herenciaRutas":"si","cadenaTrofica":"no","costeSemilla":1,"expSemilla":2,"mantenimientoHerbivoro":1,"pesoBaseHerbivoro":10,"eficienciaHerbivoro":0.5,"mantenimientoCarnivoro":1,"pesoBaseCarnivoro":10,"eficienciaCarnivoro":0.8,"pesoMusculo":20,"costeAtaque":1,"sigmaFuerza":0.1,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.5,"fraccionTramosAnimales":0,"fraccionGiroAnimales":0,"sigmaGiro":0.02,"distanciaInicialMin":1,"distanciaInicialMax":8,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":1,"tramoInicialMin":10,"tramoInicialMax":1000,"giroInicialMin":0,"giroInicialMax":0.5,"capacidadAnimalInicialMin":80,"capacidadAnimalInicialMax":3000,"umbralAnimalInicialMin":80,"umbralAnimalInicialMax":400,"reservaAnimalInicialMin":30,"reservaAnimalInicialMax":150,"fuerzaInicialMin":0,"fuerzaInicialMax":3,"diasArranque":0,"minimoArranque":10,"testigos":"uno","costeTestigos":"si"}
+# 1 semillas, hasta 150 años de 356 días
+
+semilla  resultado
+     12  tras 150 años conviven: Herederos 1568 (100 %)
+
+Al final de cada semilla (velocidad media; inmóviles = fracción con velocidad 0;
+|sen rumbo| = cuánto tiran al norte o al sur los que se mueven: al azar sería 0,637;
+cos rumbo: mayor que 0 tiran al este, menor al oeste, al azar sería 0)
+     semilla      especie            N    velocidad    inmóviles  |sen rumbo|    cos rumbo
+          12    Herederos         1568       0.0443         0.24        0.632      -0.0049
+
+Fidelidad al rumbo de los herederos al final (sin selección: media 0,5 y un 10 % en cada tramo)
+  semilla     media     0–0,1   0,1–0,2   0,2–0,3   0,3–0,4   0,4–0,5   0,5–0,6   0,6–0,7   0,7–0,8   0,8–0,9     0,9–1
+       12     0.663       0 %       0 %     1.2 %     4.1 %      11 %      20 %      25 %      17 %      12 %     9.7 %
+
+Dónde vive cada especie: franjas de latitud de 22,5°, media de los últimos 5 años de todas las semillas
+(ocupación = casillas ocupadas de la franja; lo demás, reparto de sus organismos entre las especies)
+
+Solsticio de junio (verano en el norte)
+       franja     ocupación      Errantes     Con rumbo     Herederos    Por tramos      Con giro
+   67,5–90° N         100 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° N         100 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° N         100 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° N         100 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° S         100 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° S        92.3 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° S        4.06 %           0 %           0 %         100 %           0 %           0 %
+   67,5–90° S       0.234 %           0 %           0 %         100 %           0 %           0 %
+
+Equinoccio de septiembre
+       franja     ocupación      Errantes     Con rumbo     Herederos    Por tramos      Con giro
+   67,5–90° N         100 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° N         100 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° N         100 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° N         100 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° S         100 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° S        97.4 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° S        12.9 %           0 %           0 %         100 %           0 %           0 %
+   67,5–90° S         1.8 %           0 %           0 %         100 %           0 %           0 %
+
+Solsticio de diciembre (verano en el sur)
+       franja     ocupación      Errantes     Con rumbo     Herederos    Por tramos      Con giro
+   67,5–90° N       0.156 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° N        1.09 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° N        83.7 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° N         100 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° S         100 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° S        99.9 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° S         100 %           0 %           0 %         100 %           0 %           0 %
+   67,5–90° S         100 %           0 %           0 %         100 %           0 %           0 %
+
+Equinoccio de marzo
+       franja     ocupación      Errantes     Con rumbo     Herederos    Por tramos      Con giro
+   67,5–90° N        1.41 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° N        15.3 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° N        98.5 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° N         100 %           0 %           0 %         100 %           0 %           0 %
+    0–22,5° S         100 %           0 %           0 %         100 %           0 %           0 %
+   22,5–45° S         100 %           0 %           0 %         100 %           0 %           0 %
+   45–67,5° S         100 %           0 %           0 %         100 %           0 %           0 %
+   67,5–90° S         100 %           0 %           0 %         100 %           0 %           0 %

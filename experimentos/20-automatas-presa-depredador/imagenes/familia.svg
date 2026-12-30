@@ -1,0 +1,493 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 448" width="722" height="448">
+<style>
+  text { font: 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1f2328; }
+  .suave { fill: #5d646d; } .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; stroke-width: 1; } .fondo { fill: #fbfaf7; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; } .gris { stroke: #b9b7ae; stroke-width: 1.5; }
+  .presa { stroke: #257de0; } .depredador { stroke: #f47230; } .destaca { stroke: #1f2328; } .ref { fill: none; stroke: #5d646d; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .p0 { fill: #ebe8e0; } .p1 { fill: #cde2fb; } .p2 { fill: #86b6ef; } .p3 { fill: #3987e5; } .p4 { fill: #1c5cab; } .p5 { fill: #0d366b; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .fondo { fill: #1d2126; } .gris { stroke: #59606a; }
+    .presa { stroke: #338ced; } .depredador { stroke: #e76624; } .destaca { stroke: #e6e3dc; } .ref { stroke: #a0a6ae; }
+    .p0 { fill: #2a2f36; } .p1 { fill: #104281; } .p2 { fill: #1c5cab; } .p3 { fill: #3987e5; } .p4 { fill: #86b6ef; } .p5 { fill: #cde2fb; }
+  }
+</style>
+<rect class="fondo" width="722" height="448"/>
+<text x="12.0" y="22.0" class="titulo" text-anchor="start">Parte de las 27 reglas (a, b, h) de cada pareja B, S en las que presas y depredadores conviven y siguen activos</text>
+<text x="12.0" y="40.0" class="suave" text-anchor="start">Cuatro sopas en un tablero de 128 × 128, 6 000 pasos; tiene que cumplirse en las cuatro</text>
+<rect class="p0" x="66" y="50" width="12" height="12" rx="2"/>
+<text x="83.0" y="60.0" class="suave" text-anchor="start">ninguna</text>
+<rect class="p1" x="158" y="50" width="12" height="12" rx="2"/>
+<text x="175.0" y="60.0" class="suave" text-anchor="start">hasta 1/5</text>
+<rect class="p2" x="250" y="50" width="12" height="12" rx="2"/>
+<text x="267.0" y="60.0" class="suave" text-anchor="start">hasta 2/5</text>
+<rect class="p3" x="342" y="50" width="12" height="12" rx="2"/>
+<text x="359.0" y="60.0" class="suave" text-anchor="start">hasta 3/5</text>
+<rect class="p4" x="434" y="50" width="12" height="12" rx="2"/>
+<text x="451.0" y="60.0" class="suave" text-anchor="start">hasta 4/5</text>
+<rect class="p5" x="526" y="50" width="12" height="12" rx="2"/>
+<text x="543.0" y="60.0" class="suave" text-anchor="start">más</text>
+<text x="60.0" y="119.0" class="" text-anchor="end">B1</text>
+<rect class="p3" x="67" y="105" width="20" height="20" rx="2"><title>B1/S0: 14 de 27</title></rect>
+<rect class="p3" x="89" y="105" width="20" height="20" rx="2"><title>B1/S01: 14 de 27</title></rect>
+<rect class="p3" x="111" y="105" width="20" height="20" rx="2"><title>B1/S012: 12 de 27</title></rect>
+<rect class="p3" x="133" y="105" width="20" height="20" rx="2"><title>B1/S0123: 14 de 27</title></rect>
+<rect class="p3" x="155" y="105" width="20" height="20" rx="2"><title>B1/S01234: 11 de 27</title></rect>
+<rect class="p3" x="177" y="105" width="20" height="20" rx="2"><title>B1/S012345: 12 de 27</title></rect>
+<rect class="p3" x="199" y="105" width="20" height="20" rx="2"><title>B1/S0123456: 12 de 27</title></rect>
+<rect class="p3" x="221" y="105" width="20" height="20" rx="2"><title>B1/S1: 14 de 27</title></rect>
+<rect class="p3" x="243" y="105" width="20" height="20" rx="2"><title>B1/S12: 12 de 27</title></rect>
+<rect class="p3" x="265" y="105" width="20" height="20" rx="2"><title>B1/S123: 14 de 27</title></rect>
+<rect class="p3" x="287" y="105" width="20" height="20" rx="2"><title>B1/S1234: 11 de 27</title></rect>
+<rect class="p3" x="309" y="105" width="20" height="20" rx="2"><title>B1/S12345: 12 de 27</title></rect>
+<rect class="p3" x="331" y="105" width="20" height="20" rx="2"><title>B1/S123456: 12 de 27</title></rect>
+<rect class="p4" x="353" y="105" width="20" height="20" rx="2"><title>B1/S2: 17 de 27</title></rect>
+<rect class="p4" x="375" y="105" width="20" height="20" rx="2"><title>B1/S23: 17 de 27</title></rect>
+<rect class="p3" x="397" y="105" width="20" height="20" rx="2"><title>B1/S234: 12 de 27</title></rect>
+<rect class="p3" x="419" y="105" width="20" height="20" rx="2"><title>B1/S2345: 12 de 27</title></rect>
+<rect class="p3" x="441" y="105" width="20" height="20" rx="2"><title>B1/S23456: 12 de 27</title></rect>
+<rect class="p4" x="463" y="105" width="20" height="20" rx="2"><title>B1/S3: 17 de 27</title></rect>
+<rect class="p4" x="485" y="105" width="20" height="20" rx="2"><title>B1/S34: 20 de 27</title></rect>
+<rect class="p3" x="507" y="105" width="20" height="20" rx="2"><title>B1/S345: 12 de 27</title></rect>
+<rect class="p3" x="529" y="105" width="20" height="20" rx="2"><title>B1/S3456: 12 de 27</title></rect>
+<rect class="p3" x="551" y="105" width="20" height="20" rx="2"><title>B1/S4: 16 de 27</title></rect>
+<rect class="p3" x="573" y="105" width="20" height="20" rx="2"><title>B1/S45: 16 de 27</title></rect>
+<rect class="p3" x="595" y="105" width="20" height="20" rx="2"><title>B1/S456: 16 de 27</title></rect>
+<rect class="p3" x="617" y="105" width="20" height="20" rx="2"><title>B1/S5: 15 de 27</title></rect>
+<rect class="p3" x="639" y="105" width="20" height="20" rx="2"><title>B1/S56: 16 de 27</title></rect>
+<rect class="p3" x="661" y="105" width="20" height="20" rx="2"><title>B1/S6: 15 de 27</title></rect>
+<text x="60.0" y="141.0" class="" text-anchor="end">B12</text>
+<rect class="p4" x="67" y="127" width="20" height="20" rx="2"><title>B12/S0: 20 de 27</title></rect>
+<rect class="p4" x="89" y="127" width="20" height="20" rx="2"><title>B12/S01: 20 de 27</title></rect>
+<rect class="p4" x="111" y="127" width="20" height="20" rx="2"><title>B12/S012: 21 de 27</title></rect>
+<rect class="p4" x="133" y="127" width="20" height="20" rx="2"><title>B12/S0123: 21 de 27</title></rect>
+<rect class="p4" x="155" y="127" width="20" height="20" rx="2"><title>B12/S01234: 21 de 27</title></rect>
+<rect class="p5" x="177" y="127" width="20" height="20" rx="2"><title>B12/S012345: 22 de 27</title></rect>
+<rect class="p5" x="199" y="127" width="20" height="20" rx="2"><title>B12/S0123456: 22 de 27</title></rect>
+<rect class="p4" x="221" y="127" width="20" height="20" rx="2"><title>B12/S1: 20 de 27</title></rect>
+<rect class="p4" x="243" y="127" width="20" height="20" rx="2"><title>B12/S12: 21 de 27</title></rect>
+<rect class="p5" x="265" y="127" width="20" height="20" rx="2"><title>B12/S123: 22 de 27</title></rect>
+<rect class="p5" x="287" y="127" width="20" height="20" rx="2"><title>B12/S1234: 22 de 27</title></rect>
+<rect class="p4" x="309" y="127" width="20" height="20" rx="2"><title>B12/S12345: 21 de 27</title></rect>
+<rect class="p4" x="331" y="127" width="20" height="20" rx="2"><title>B12/S123456: 21 de 27</title></rect>
+<rect class="p4" x="353" y="127" width="20" height="20" rx="2"><title>B12/S2: 21 de 27</title></rect>
+<rect class="p5" x="375" y="127" width="20" height="20" rx="2"><title>B12/S23: 22 de 27</title></rect>
+<rect class="p5" x="397" y="127" width="20" height="20" rx="2"><title>B12/S234: 23 de 27</title></rect>
+<rect class="p5" x="419" y="127" width="20" height="20" rx="2"><title>B12/S2345: 23 de 27</title></rect>
+<rect class="p4" x="441" y="127" width="20" height="20" rx="2"><title>B12/S23456: 21 de 27</title></rect>
+<rect class="p4" x="463" y="127" width="20" height="20" rx="2"><title>B12/S3: 21 de 27</title></rect>
+<rect class="p5" x="485" y="127" width="20" height="20" rx="2"><title>B12/S34: 23 de 27</title></rect>
+<rect class="p5" x="507" y="127" width="20" height="20" rx="2"><title>B12/S345: 23 de 27</title></rect>
+<rect class="p5" x="529" y="127" width="20" height="20" rx="2"><title>B12/S3456: 23 de 27</title></rect>
+<rect class="p4" x="551" y="127" width="20" height="20" rx="2"><title>B12/S4: 21 de 27</title></rect>
+<rect class="p4" x="573" y="127" width="20" height="20" rx="2"><title>B12/S45: 21 de 27</title></rect>
+<rect class="p5" x="595" y="127" width="20" height="20" rx="2"><title>B12/S456: 23 de 27</title></rect>
+<rect class="p4" x="617" y="127" width="20" height="20" rx="2"><title>B12/S5: 21 de 27</title></rect>
+<rect class="p4" x="639" y="127" width="20" height="20" rx="2"><title>B12/S56: 21 de 27</title></rect>
+<rect class="p4" x="661" y="127" width="20" height="20" rx="2"><title>B12/S6: 21 de 27</title></rect>
+<text x="60.0" y="163.0" class="" text-anchor="end">B123</text>
+<rect class="p4" x="67" y="149" width="20" height="20" rx="2"><title>B123/S0: 19 de 27</title></rect>
+<rect class="p4" x="89" y="149" width="20" height="20" rx="2"><title>B123/S01: 19 de 27</title></rect>
+<rect class="p4" x="111" y="149" width="20" height="20" rx="2"><title>B123/S012: 19 de 27</title></rect>
+<rect class="p4" x="133" y="149" width="20" height="20" rx="2"><title>B123/S0123: 20 de 27</title></rect>
+<rect class="p4" x="155" y="149" width="20" height="20" rx="2"><title>B123/S01234: 21 de 27</title></rect>
+<rect class="p5" x="177" y="149" width="20" height="20" rx="2"><title>B123/S012345: 23 de 27</title></rect>
+<rect class="p5" x="199" y="149" width="20" height="20" rx="2"><title>B123/S0123456: 23 de 27</title></rect>
+<rect class="p4" x="221" y="149" width="20" height="20" rx="2"><title>B123/S1: 19 de 27</title></rect>
+<rect class="p4" x="243" y="149" width="20" height="20" rx="2"><title>B123/S12: 19 de 27</title></rect>
+<rect class="p4" x="265" y="149" width="20" height="20" rx="2"><title>B123/S123: 21 de 27</title></rect>
+<rect class="p5" x="287" y="149" width="20" height="20" rx="2"><title>B123/S1234: 22 de 27</title></rect>
+<rect class="p5" x="309" y="149" width="20" height="20" rx="2"><title>B123/S12345: 22 de 27</title></rect>
+<rect class="p5" x="331" y="149" width="20" height="20" rx="2"><title>B123/S123456: 23 de 27</title></rect>
+<rect class="p4" x="353" y="149" width="20" height="20" rx="2"><title>B123/S2: 19 de 27</title></rect>
+<rect class="p4" x="375" y="149" width="20" height="20" rx="2"><title>B123/S23: 21 de 27</title></rect>
+<rect class="p5" x="397" y="149" width="20" height="20" rx="2"><title>B123/S234: 22 de 27</title></rect>
+<rect class="p5" x="419" y="149" width="20" height="20" rx="2"><title>B123/S2345: 23 de 27</title></rect>
+<rect class="p5" x="441" y="149" width="20" height="20" rx="2"><title>B123/S23456: 24 de 27</title></rect>
+<rect class="p5" x="463" y="149" width="20" height="20" rx="2"><title>B123/S3: 22 de 27</title></rect>
+<rect class="p4" x="485" y="149" width="20" height="20" rx="2"><title>B123/S34: 21 de 27</title></rect>
+<rect class="p5" x="507" y="149" width="20" height="20" rx="2"><title>B123/S345: 23 de 27</title></rect>
+<rect class="p5" x="529" y="149" width="20" height="20" rx="2"><title>B123/S3456: 23 de 27</title></rect>
+<rect class="p4" x="551" y="149" width="20" height="20" rx="2"><title>B123/S4: 21 de 27</title></rect>
+<rect class="p5" x="573" y="149" width="20" height="20" rx="2"><title>B123/S45: 22 de 27</title></rect>
+<rect class="p5" x="595" y="149" width="20" height="20" rx="2"><title>B123/S456: 22 de 27</title></rect>
+<rect class="p4" x="617" y="149" width="20" height="20" rx="2"><title>B123/S5: 21 de 27</title></rect>
+<rect class="p4" x="639" y="149" width="20" height="20" rx="2"><title>B123/S56: 21 de 27</title></rect>
+<rect class="p4" x="661" y="149" width="20" height="20" rx="2"><title>B123/S6: 20 de 27</title></rect>
+<text x="60.0" y="185.0" class="" text-anchor="end">B1234</text>
+<rect class="p4" x="67" y="171" width="20" height="20" rx="2"><title>B1234/S0: 17 de 27</title></rect>
+<rect class="p4" x="89" y="171" width="20" height="20" rx="2"><title>B1234/S01: 17 de 27</title></rect>
+<rect class="p4" x="111" y="171" width="20" height="20" rx="2"><title>B1234/S012: 17 de 27</title></rect>
+<rect class="p4" x="133" y="171" width="20" height="20" rx="2"><title>B1234/S0123: 17 de 27</title></rect>
+<rect class="p4" x="155" y="171" width="20" height="20" rx="2"><title>B1234/S01234: 18 de 27</title></rect>
+<rect class="p4" x="177" y="171" width="20" height="20" rx="2"><title>B1234/S012345: 19 de 27</title></rect>
+<rect class="p4" x="199" y="171" width="20" height="20" rx="2"><title>B1234/S0123456: 19 de 27</title></rect>
+<rect class="p4" x="221" y="171" width="20" height="20" rx="2"><title>B1234/S1: 17 de 27</title></rect>
+<rect class="p4" x="243" y="171" width="20" height="20" rx="2"><title>B1234/S12: 17 de 27</title></rect>
+<rect class="p4" x="265" y="171" width="20" height="20" rx="2"><title>B1234/S123: 17 de 27</title></rect>
+<rect class="p4" x="287" y="171" width="20" height="20" rx="2"><title>B1234/S1234: 18 de 27</title></rect>
+<rect class="p4" x="309" y="171" width="20" height="20" rx="2"><title>B1234/S12345: 19 de 27</title></rect>
+<rect class="p4" x="331" y="171" width="20" height="20" rx="2"><title>B1234/S123456: 19 de 27</title></rect>
+<rect class="p4" x="353" y="171" width="20" height="20" rx="2"><title>B1234/S2: 17 de 27</title></rect>
+<rect class="p4" x="375" y="171" width="20" height="20" rx="2"><title>B1234/S23: 17 de 27</title></rect>
+<rect class="p4" x="397" y="171" width="20" height="20" rx="2"><title>B1234/S234: 18 de 27</title></rect>
+<rect class="p4" x="419" y="171" width="20" height="20" rx="2"><title>B1234/S2345: 19 de 27</title></rect>
+<rect class="p4" x="441" y="171" width="20" height="20" rx="2"><title>B1234/S23456: 19 de 27</title></rect>
+<rect class="p4" x="463" y="171" width="20" height="20" rx="2"><title>B1234/S3: 17 de 27</title></rect>
+<rect class="p4" x="485" y="171" width="20" height="20" rx="2"><title>B1234/S34: 18 de 27</title></rect>
+<rect class="p4" x="507" y="171" width="20" height="20" rx="2"><title>B1234/S345: 19 de 27</title></rect>
+<rect class="p4" x="529" y="171" width="20" height="20" rx="2"><title>B1234/S3456: 18 de 27</title></rect>
+<rect class="p4" x="551" y="171" width="20" height="20" rx="2"><title>B1234/S4: 18 de 27</title></rect>
+<rect class="p4" x="573" y="171" width="20" height="20" rx="2"><title>B1234/S45: 19 de 27</title></rect>
+<rect class="p4" x="595" y="171" width="20" height="20" rx="2"><title>B1234/S456: 19 de 27</title></rect>
+<rect class="p4" x="617" y="171" width="20" height="20" rx="2"><title>B1234/S5: 18 de 27</title></rect>
+<rect class="p4" x="639" y="171" width="20" height="20" rx="2"><title>B1234/S56: 18 de 27</title></rect>
+<rect class="p4" x="661" y="171" width="20" height="20" rx="2"><title>B1234/S6: 17 de 27</title></rect>
+<text x="60.0" y="207.0" class="" text-anchor="end">B12345</text>
+<rect class="p3" x="67" y="193" width="20" height="20" rx="2"><title>B12345/S0: 16 de 27</title></rect>
+<rect class="p3" x="89" y="193" width="20" height="20" rx="2"><title>B12345/S01: 15 de 27</title></rect>
+<rect class="p3" x="111" y="193" width="20" height="20" rx="2"><title>B12345/S012: 15 de 27</title></rect>
+<rect class="p3" x="133" y="193" width="20" height="20" rx="2"><title>B12345/S0123: 16 de 27</title></rect>
+<rect class="p3" x="155" y="193" width="20" height="20" rx="2"><title>B12345/S01234: 16 de 27</title></rect>
+<rect class="p4" x="177" y="193" width="20" height="20" rx="2"><title>B12345/S012345: 17 de 27</title></rect>
+<rect class="p4" x="199" y="193" width="20" height="20" rx="2"><title>B12345/S0123456: 18 de 27</title></rect>
+<rect class="p3" x="221" y="193" width="20" height="20" rx="2"><title>B12345/S1: 15 de 27</title></rect>
+<rect class="p3" x="243" y="193" width="20" height="20" rx="2"><title>B12345/S12: 15 de 27</title></rect>
+<rect class="p3" x="265" y="193" width="20" height="20" rx="2"><title>B12345/S123: 15 de 27</title></rect>
+<rect class="p4" x="287" y="193" width="20" height="20" rx="2"><title>B12345/S1234: 17 de 27</title></rect>
+<rect class="p4" x="309" y="193" width="20" height="20" rx="2"><title>B12345/S12345: 17 de 27</title></rect>
+<rect class="p4" x="331" y="193" width="20" height="20" rx="2"><title>B12345/S123456: 17 de 27</title></rect>
+<rect class="p3" x="353" y="193" width="20" height="20" rx="2"><title>B12345/S2: 15 de 27</title></rect>
+<rect class="p3" x="375" y="193" width="20" height="20" rx="2"><title>B12345/S23: 15 de 27</title></rect>
+<rect class="p3" x="397" y="193" width="20" height="20" rx="2"><title>B12345/S234: 16 de 27</title></rect>
+<rect class="p4" x="419" y="193" width="20" height="20" rx="2"><title>B12345/S2345: 17 de 27</title></rect>
+<rect class="p4" x="441" y="193" width="20" height="20" rx="2"><title>B12345/S23456: 17 de 27</title></rect>
+<rect class="p3" x="463" y="193" width="20" height="20" rx="2"><title>B12345/S3: 14 de 27</title></rect>
+<rect class="p3" x="485" y="193" width="20" height="20" rx="2"><title>B12345/S34: 16 de 27</title></rect>
+<rect class="p4" x="507" y="193" width="20" height="20" rx="2"><title>B12345/S345: 17 de 27</title></rect>
+<rect class="p4" x="529" y="193" width="20" height="20" rx="2"><title>B12345/S3456: 17 de 27</title></rect>
+<rect class="p4" x="551" y="193" width="20" height="20" rx="2"><title>B12345/S4: 17 de 27</title></rect>
+<rect class="p3" x="573" y="193" width="20" height="20" rx="2"><title>B12345/S45: 16 de 27</title></rect>
+<rect class="p3" x="595" y="193" width="20" height="20" rx="2"><title>B12345/S456: 16 de 27</title></rect>
+<rect class="p3" x="617" y="193" width="20" height="20" rx="2"><title>B12345/S5: 15 de 27</title></rect>
+<rect class="p3" x="639" y="193" width="20" height="20" rx="2"><title>B12345/S56: 14 de 27</title></rect>
+<rect class="p3" x="661" y="193" width="20" height="20" rx="2"><title>B12345/S6: 16 de 27</title></rect>
+<text x="60.0" y="229.0" class="" text-anchor="end">B2</text>
+<rect class="p2" x="67" y="215" width="20" height="20" rx="2"><title>B2/S0: 10 de 27</title></rect>
+<rect class="p3" x="89" y="215" width="20" height="20" rx="2"><title>B2/S01: 12 de 27</title></rect>
+<rect class="p3" x="111" y="215" width="20" height="20" rx="2"><title>B2/S012: 14 de 27</title></rect>
+<rect class="p3" x="133" y="215" width="20" height="20" rx="2"><title>B2/S0123: 12 de 27</title></rect>
+<rect class="p1" x="155" y="215" width="20" height="20" rx="2"><title>B2/S01234: 5 de 27</title></rect>
+<rect class="p1" x="177" y="215" width="20" height="20" rx="2"><title>B2/S012345: 5 de 27</title></rect>
+<rect class="p1" x="199" y="215" width="20" height="20" rx="2"><title>B2/S0123456: 3 de 27</title></rect>
+<rect class="p3" x="221" y="215" width="20" height="20" rx="2"><title>B2/S1: 12 de 27</title></rect>
+<rect class="p3" x="243" y="215" width="20" height="20" rx="2"><title>B2/S12: 14 de 27</title></rect>
+<rect class="p3" x="265" y="215" width="20" height="20" rx="2"><title>B2/S123: 11 de 27</title></rect>
+<rect class="p1" x="287" y="215" width="20" height="20" rx="2"><title>B2/S1234: 5 de 27</title></rect>
+<rect class="p1" x="309" y="215" width="20" height="20" rx="2"><title>B2/S12345: 4 de 27</title></rect>
+<rect class="p1" x="331" y="215" width="20" height="20" rx="2"><title>B2/S123456: 3 de 27</title></rect>
+<rect class="p2" x="353" y="215" width="20" height="20" rx="2"><title>B2/S2: 7 de 27</title></rect>
+<rect class="p2" x="375" y="215" width="20" height="20" rx="2"><title>B2/S23: 8 de 27</title></rect>
+<rect class="p2" x="397" y="215" width="20" height="20" rx="2"><title>B2/S234: 6 de 27</title></rect>
+<rect class="p2" x="419" y="215" width="20" height="20" rx="2"><title>B2/S2345: 6 de 27</title></rect>
+<rect class="p1" x="441" y="215" width="20" height="20" rx="2"><title>B2/S23456: 4 de 27</title></rect>
+<rect class="p1" x="463" y="215" width="20" height="20" rx="2"><title>B2/S3: 5 de 27</title></rect>
+<rect class="p2" x="485" y="215" width="20" height="20" rx="2"><title>B2/S34: 7 de 27</title></rect>
+<rect class="p2" x="507" y="215" width="20" height="20" rx="2"><title>B2/S345: 9 de 27</title></rect>
+<rect class="p2" x="529" y="215" width="20" height="20" rx="2"><title>B2/S3456: 10 de 27</title></rect>
+<rect class="p1" x="551" y="215" width="20" height="20" rx="2"><title>B2/S4: 4 de 27</title></rect>
+<rect class="p1" x="573" y="215" width="20" height="20" rx="2"><title>B2/S45: 5 de 27</title></rect>
+<rect class="p1" x="595" y="215" width="20" height="20" rx="2"><title>B2/S456: 5 de 27</title></rect>
+<rect class="p1" x="617" y="215" width="20" height="20" rx="2"><title>B2/S5: 5 de 27</title></rect>
+<rect class="p1" x="639" y="215" width="20" height="20" rx="2"><title>B2/S56: 5 de 27</title></rect>
+<rect class="p1" x="661" y="215" width="20" height="20" rx="2"><title>B2/S6: 5 de 27</title></rect>
+<text x="60.0" y="251.0" class="" text-anchor="end">B23</text>
+<rect class="p2" x="67" y="237" width="20" height="20" rx="2"><title>B23/S0: 10 de 27</title></rect>
+<rect class="p2" x="89" y="237" width="20" height="20" rx="2"><title>B23/S01: 10 de 27</title></rect>
+<rect class="p2" x="111" y="237" width="20" height="20" rx="2"><title>B23/S012: 10 de 27</title></rect>
+<rect class="p3" x="133" y="237" width="20" height="20" rx="2"><title>B23/S0123: 11 de 27</title></rect>
+<rect class="p2" x="155" y="237" width="20" height="20" rx="2"><title>B23/S01234: 10 de 27</title></rect>
+<rect class="p2" x="177" y="237" width="20" height="20" rx="2"><title>B23/S012345: 6 de 27</title></rect>
+<rect class="p2" x="199" y="237" width="20" height="20" rx="2"><title>B23/S0123456: 8 de 27</title></rect>
+<rect class="p2" x="221" y="237" width="20" height="20" rx="2"><title>B23/S1: 10 de 27</title></rect>
+<rect class="p2" x="243" y="237" width="20" height="20" rx="2"><title>B23/S12: 10 de 27</title></rect>
+<rect class="p3" x="265" y="237" width="20" height="20" rx="2"><title>B23/S123: 11 de 27</title></rect>
+<rect class="p2" x="287" y="237" width="20" height="20" rx="2"><title>B23/S1234: 10 de 27</title></rect>
+<rect class="p2" x="309" y="237" width="20" height="20" rx="2"><title>B23/S12345: 7 de 27</title></rect>
+<rect class="p2" x="331" y="237" width="20" height="20" rx="2"><title>B23/S123456: 7 de 27</title></rect>
+<rect class="p2" x="353" y="237" width="20" height="20" rx="2"><title>B23/S2: 10 de 27</title></rect>
+<rect class="p3" x="375" y="237" width="20" height="20" rx="2"><title>B23/S23: 11 de 27</title></rect>
+<rect class="p2" x="397" y="237" width="20" height="20" rx="2"><title>B23/S234: 10 de 27</title></rect>
+<rect class="p2" x="419" y="237" width="20" height="20" rx="2"><title>B23/S2345: 7 de 27</title></rect>
+<rect class="p2" x="441" y="237" width="20" height="20" rx="2"><title>B23/S23456: 7 de 27</title></rect>
+<rect class="p3" x="463" y="237" width="20" height="20" rx="2"><title>B23/S3: 11 de 27</title></rect>
+<rect class="p3" x="485" y="237" width="20" height="20" rx="2"><title>B23/S34: 14 de 27</title></rect>
+<rect class="p3" x="507" y="237" width="20" height="20" rx="2"><title>B23/S345: 14 de 27</title></rect>
+<rect class="p3" x="529" y="237" width="20" height="20" rx="2"><title>B23/S3456: 11 de 27</title></rect>
+<rect class="p3" x="551" y="237" width="20" height="20" rx="2"><title>B23/S4: 11 de 27</title></rect>
+<rect class="p3" x="573" y="237" width="20" height="20" rx="2"><title>B23/S45: 13 de 27</title></rect>
+<rect class="p3" x="595" y="237" width="20" height="20" rx="2"><title>B23/S456: 13 de 27</title></rect>
+<rect class="p2" x="617" y="237" width="20" height="20" rx="2"><title>B23/S5: 10 de 27</title></rect>
+<rect class="p2" x="639" y="237" width="20" height="20" rx="2"><title>B23/S56: 10 de 27</title></rect>
+<rect class="p2" x="661" y="237" width="20" height="20" rx="2"><title>B23/S6: 10 de 27</title></rect>
+<text x="60.0" y="273.0" class="" text-anchor="end">B234</text>
+<rect class="p3" x="67" y="259" width="20" height="20" rx="2"><title>B234/S0: 13 de 27</title></rect>
+<rect class="p3" x="89" y="259" width="20" height="20" rx="2"><title>B234/S01: 14 de 27</title></rect>
+<rect class="p3" x="111" y="259" width="20" height="20" rx="2"><title>B234/S012: 12 de 27</title></rect>
+<rect class="p3" x="133" y="259" width="20" height="20" rx="2"><title>B234/S0123: 14 de 27</title></rect>
+<rect class="p3" x="155" y="259" width="20" height="20" rx="2"><title>B234/S01234: 13 de 27</title></rect>
+<rect class="p3" x="177" y="259" width="20" height="20" rx="2"><title>B234/S012345: 13 de 27</title></rect>
+<rect class="p2" x="199" y="259" width="20" height="20" rx="2"><title>B234/S0123456: 7 de 27</title></rect>
+<rect class="p3" x="221" y="259" width="20" height="20" rx="2"><title>B234/S1: 14 de 27</title></rect>
+<rect class="p3" x="243" y="259" width="20" height="20" rx="2"><title>B234/S12: 12 de 27</title></rect>
+<rect class="p3" x="265" y="259" width="20" height="20" rx="2"><title>B234/S123: 14 de 27</title></rect>
+<rect class="p3" x="287" y="259" width="20" height="20" rx="2"><title>B234/S1234: 12 de 27</title></rect>
+<rect class="p3" x="309" y="259" width="20" height="20" rx="2"><title>B234/S12345: 13 de 27</title></rect>
+<rect class="p2" x="331" y="259" width="20" height="20" rx="2"><title>B234/S123456: 7 de 27</title></rect>
+<rect class="p3" x="353" y="259" width="20" height="20" rx="2"><title>B234/S2: 11 de 27</title></rect>
+<rect class="p3" x="375" y="259" width="20" height="20" rx="2"><title>B234/S23: 12 de 27</title></rect>
+<rect class="p3" x="397" y="259" width="20" height="20" rx="2"><title>B234/S234: 13 de 27</title></rect>
+<rect class="p3" x="419" y="259" width="20" height="20" rx="2"><title>B234/S2345: 13 de 27</title></rect>
+<rect class="p2" x="441" y="259" width="20" height="20" rx="2"><title>B234/S23456: 7 de 27</title></rect>
+<rect class="p3" x="463" y="259" width="20" height="20" rx="2"><title>B234/S3: 14 de 27</title></rect>
+<rect class="p3" x="485" y="259" width="20" height="20" rx="2"><title>B234/S34: 15 de 27</title></rect>
+<rect class="p4" x="507" y="259" width="20" height="20" rx="2"><title>B234/S345: 17 de 27</title></rect>
+<rect class="p2" x="529" y="259" width="20" height="20" rx="2"><title>B234/S3456: 9 de 27</title></rect>
+<rect class="p3" x="551" y="259" width="20" height="20" rx="2"><title>B234/S4: 15 de 27</title></rect>
+<rect class="p3" x="573" y="259" width="20" height="20" rx="2"><title>B234/S45: 13 de 27</title></rect>
+<rect class="p3" x="595" y="259" width="20" height="20" rx="2"><title>B234/S456: 12 de 27</title></rect>
+<rect class="p3" x="617" y="259" width="20" height="20" rx="2"><title>B234/S5: 14 de 27</title></rect>
+<rect class="p3" x="639" y="259" width="20" height="20" rx="2"><title>B234/S56: 13 de 27</title></rect>
+<rect class="p3" x="661" y="259" width="20" height="20" rx="2"><title>B234/S6: 13 de 27</title></rect>
+<text x="60.0" y="295.0" class="" text-anchor="end">B2345</text>
+<rect class="p3" x="67" y="281" width="20" height="20" rx="2"><title>B2345/S0: 16 de 27</title></rect>
+<rect class="p3" x="89" y="281" width="20" height="20" rx="2"><title>B2345/S01: 15 de 27</title></rect>
+<rect class="p3" x="111" y="281" width="20" height="20" rx="2"><title>B2345/S012: 14 de 27</title></rect>
+<rect class="p3" x="133" y="281" width="20" height="20" rx="2"><title>B2345/S0123: 14 de 27</title></rect>
+<rect class="p3" x="155" y="281" width="20" height="20" rx="2"><title>B2345/S01234: 13 de 27</title></rect>
+<rect class="p3" x="177" y="281" width="20" height="20" rx="2"><title>B2345/S012345: 13 de 27</title></rect>
+<rect class="p2" x="199" y="281" width="20" height="20" rx="2"><title>B2345/S0123456: 8 de 27</title></rect>
+<rect class="p3" x="221" y="281" width="20" height="20" rx="2"><title>B2345/S1: 15 de 27</title></rect>
+<rect class="p3" x="243" y="281" width="20" height="20" rx="2"><title>B2345/S12: 14 de 27</title></rect>
+<rect class="p3" x="265" y="281" width="20" height="20" rx="2"><title>B2345/S123: 14 de 27</title></rect>
+<rect class="p3" x="287" y="281" width="20" height="20" rx="2"><title>B2345/S1234: 13 de 27</title></rect>
+<rect class="p3" x="309" y="281" width="20" height="20" rx="2"><title>B2345/S12345: 13 de 27</title></rect>
+<rect class="p2" x="331" y="281" width="20" height="20" rx="2"><title>B2345/S123456: 8 de 27</title></rect>
+<rect class="p3" x="353" y="281" width="20" height="20" rx="2"><title>B2345/S2: 14 de 27</title></rect>
+<rect class="p3" x="375" y="281" width="20" height="20" rx="2"><title>B2345/S23: 14 de 27</title></rect>
+<rect class="p3" x="397" y="281" width="20" height="20" rx="2"><title>B2345/S234: 13 de 27</title></rect>
+<rect class="p3" x="419" y="281" width="20" height="20" rx="2"><title>B2345/S2345: 13 de 27</title></rect>
+<rect class="p2" x="441" y="281" width="20" height="20" rx="2"><title>B2345/S23456: 8 de 27</title></rect>
+<rect class="p3" x="463" y="281" width="20" height="20" rx="2"><title>B2345/S3: 14 de 27</title></rect>
+<rect class="p3" x="485" y="281" width="20" height="20" rx="2"><title>B2345/S34: 15 de 27</title></rect>
+<rect class="p4" x="507" y="281" width="20" height="20" rx="2"><title>B2345/S345: 17 de 27</title></rect>
+<rect class="p3" x="529" y="281" width="20" height="20" rx="2"><title>B2345/S3456: 12 de 27</title></rect>
+<rect class="p3" x="551" y="281" width="20" height="20" rx="2"><title>B2345/S4: 15 de 27</title></rect>
+<rect class="p3" x="573" y="281" width="20" height="20" rx="2"><title>B2345/S45: 16 de 27</title></rect>
+<rect class="p3" x="595" y="281" width="20" height="20" rx="2"><title>B2345/S456: 11 de 27</title></rect>
+<rect class="p3" x="617" y="281" width="20" height="20" rx="2"><title>B2345/S5: 15 de 27</title></rect>
+<rect class="p3" x="639" y="281" width="20" height="20" rx="2"><title>B2345/S56: 12 de 27</title></rect>
+<rect class="p3" x="661" y="281" width="20" height="20" rx="2"><title>B2345/S6: 14 de 27</title></rect>
+<text x="60.0" y="317.0" class="" text-anchor="end">B3</text>
+<rect class="p0" x="67" y="303" width="20" height="20" rx="2"><title>B3/S0: 0 de 27</title></rect>
+<rect class="p0" x="89" y="303" width="20" height="20" rx="2"><title>B3/S01: 0 de 27</title></rect>
+<rect class="p0" x="111" y="303" width="20" height="20" rx="2"><title>B3/S012: 0 de 27</title></rect>
+<rect class="p1" x="133" y="303" width="20" height="20" rx="2"><title>B3/S0123: 4 de 27</title></rect>
+<rect class="p2" x="155" y="303" width="20" height="20" rx="2"><title>B3/S01234: 9 de 27</title></rect>
+<rect class="p1" x="177" y="303" width="20" height="20" rx="2"><title>B3/S012345: 5 de 27</title></rect>
+<rect class="p1" x="199" y="303" width="20" height="20" rx="2"><title>B3/S0123456: 1 de 27</title></rect>
+<rect class="p0" x="221" y="303" width="20" height="20" rx="2"><title>B3/S1: 0 de 27</title></rect>
+<rect class="p0" x="243" y="303" width="20" height="20" rx="2"><title>B3/S12: 0 de 27</title></rect>
+<rect class="p0" x="265" y="303" width="20" height="20" rx="2"><title>B3/S123: 0 de 27</title></rect>
+<rect class="p2" x="287" y="303" width="20" height="20" rx="2"><title>B3/S1234: 7 de 27</title></rect>
+<rect class="p1" x="309" y="303" width="20" height="20" rx="2"><title>B3/S12345: 4 de 27</title></rect>
+<rect class="p1" x="331" y="303" width="20" height="20" rx="2"><title>B3/S123456: 2 de 27</title></rect>
+<rect class="p0" x="353" y="303" width="20" height="20" rx="2"><title>B3/S2: 0 de 27</title></rect>
+<rect class="p0" x="375" y="303" width="20" height="20" rx="2"><title>B3/S23: 0 de 27</title></rect>
+<rect class="p1" x="397" y="303" width="20" height="20" rx="2"><title>B3/S234: 4 de 27</title></rect>
+<rect class="p1" x="419" y="303" width="20" height="20" rx="2"><title>B3/S2345: 2 de 27</title></rect>
+<rect class="p0" x="441" y="303" width="20" height="20" rx="2"><title>B3/S23456: 0 de 27</title></rect>
+<rect class="p0" x="463" y="303" width="20" height="20" rx="2"><title>B3/S3: 0 de 27</title></rect>
+<rect class="p0" x="485" y="303" width="20" height="20" rx="2"><title>B3/S34: 0 de 27</title></rect>
+<rect class="p0" x="507" y="303" width="20" height="20" rx="2"><title>B3/S345: 0 de 27</title></rect>
+<rect class="p0" x="529" y="303" width="20" height="20" rx="2"><title>B3/S3456: 0 de 27</title></rect>
+<rect class="p0" x="551" y="303" width="20" height="20" rx="2"><title>B3/S4: 0 de 27</title></rect>
+<rect class="p0" x="573" y="303" width="20" height="20" rx="2"><title>B3/S45: 0 de 27</title></rect>
+<rect class="p0" x="595" y="303" width="20" height="20" rx="2"><title>B3/S456: 0 de 27</title></rect>
+<rect class="p0" x="617" y="303" width="20" height="20" rx="2"><title>B3/S5: 0 de 27</title></rect>
+<rect class="p0" x="639" y="303" width="20" height="20" rx="2"><title>B3/S56: 0 de 27</title></rect>
+<rect class="p0" x="661" y="303" width="20" height="20" rx="2"><title>B3/S6: 0 de 27</title></rect>
+<text x="60.0" y="339.0" class="" text-anchor="end">B34</text>
+<rect class="p0" x="67" y="325" width="20" height="20" rx="2"><title>B34/S0: 0 de 27</title></rect>
+<rect class="p0" x="89" y="325" width="20" height="20" rx="2"><title>B34/S01: 0 de 27</title></rect>
+<rect class="p1" x="111" y="325" width="20" height="20" rx="2"><title>B34/S012: 1 de 27</title></rect>
+<rect class="p2" x="133" y="325" width="20" height="20" rx="2"><title>B34/S0123: 6 de 27</title></rect>
+<rect class="p2" x="155" y="325" width="20" height="20" rx="2"><title>B34/S01234: 10 de 27</title></rect>
+<rect class="p2" x="177" y="325" width="20" height="20" rx="2"><title>B34/S012345: 8 de 27</title></rect>
+<rect class="p1" x="199" y="325" width="20" height="20" rx="2"><title>B34/S0123456: 3 de 27</title></rect>
+<rect class="p0" x="221" y="325" width="20" height="20" rx="2"><title>B34/S1: 0 de 27</title></rect>
+<rect class="p0" x="243" y="325" width="20" height="20" rx="2"><title>B34/S12: 0 de 27</title></rect>
+<rect class="p1" x="265" y="325" width="20" height="20" rx="2"><title>B34/S123: 3 de 27</title></rect>
+<rect class="p2" x="287" y="325" width="20" height="20" rx="2"><title>B34/S1234: 9 de 27</title></rect>
+<rect class="p2" x="309" y="325" width="20" height="20" rx="2"><title>B34/S12345: 9 de 27</title></rect>
+<rect class="p1" x="331" y="325" width="20" height="20" rx="2"><title>B34/S123456: 3 de 27</title></rect>
+<rect class="p0" x="353" y="325" width="20" height="20" rx="2"><title>B34/S2: 0 de 27</title></rect>
+<rect class="p0" x="375" y="325" width="20" height="20" rx="2"><title>B34/S23: 0 de 27</title></rect>
+<rect class="p2" x="397" y="325" width="20" height="20" rx="2"><title>B34/S234: 7 de 27</title></rect>
+<rect class="p1" x="419" y="325" width="20" height="20" rx="2"><title>B34/S2345: 2 de 27</title></rect>
+<rect class="p1" x="441" y="325" width="20" height="20" rx="2"><title>B34/S23456: 1 de 27</title></rect>
+<rect class="p0" x="463" y="325" width="20" height="20" rx="2"><title>B34/S3: 0 de 27</title></rect>
+<rect class="p0" x="485" y="325" width="20" height="20" rx="2"><title>B34/S34: 0 de 27</title></rect>
+<rect class="p1" x="507" y="325" width="20" height="20" rx="2"><title>B34/S345: 3 de 27</title></rect>
+<rect class="p0" x="529" y="325" width="20" height="20" rx="2"><title>B34/S3456: 0 de 27</title></rect>
+<rect class="p0" x="551" y="325" width="20" height="20" rx="2"><title>B34/S4: 0 de 27</title></rect>
+<rect class="p0" x="573" y="325" width="20" height="20" rx="2"><title>B34/S45: 0 de 27</title></rect>
+<rect class="p0" x="595" y="325" width="20" height="20" rx="2"><title>B34/S456: 0 de 27</title></rect>
+<rect class="p0" x="617" y="325" width="20" height="20" rx="2"><title>B34/S5: 0 de 27</title></rect>
+<rect class="p0" x="639" y="325" width="20" height="20" rx="2"><title>B34/S56: 0 de 27</title></rect>
+<rect class="p0" x="661" y="325" width="20" height="20" rx="2"><title>B34/S6: 0 de 27</title></rect>
+<text x="60.0" y="361.0" class="" text-anchor="end">B345</text>
+<rect class="p0" x="67" y="347" width="20" height="20" rx="2"><title>B345/S0: 0 de 27</title></rect>
+<rect class="p0" x="89" y="347" width="20" height="20" rx="2"><title>B345/S01: 0 de 27</title></rect>
+<rect class="p1" x="111" y="347" width="20" height="20" rx="2"><title>B345/S012: 5 de 27</title></rect>
+<rect class="p2" x="133" y="347" width="20" height="20" rx="2"><title>B345/S0123: 7 de 27</title></rect>
+<rect class="p3" x="155" y="347" width="20" height="20" rx="2"><title>B345/S01234: 11 de 27</title></rect>
+<rect class="p2" x="177" y="347" width="20" height="20" rx="2"><title>B345/S012345: 8 de 27</title></rect>
+<rect class="p1" x="199" y="347" width="20" height="20" rx="2"><title>B345/S0123456: 4 de 27</title></rect>
+<rect class="p0" x="221" y="347" width="20" height="20" rx="2"><title>B345/S1: 0 de 27</title></rect>
+<rect class="p0" x="243" y="347" width="20" height="20" rx="2"><title>B345/S12: 0 de 27</title></rect>
+<rect class="p2" x="265" y="347" width="20" height="20" rx="2"><title>B345/S123: 7 de 27</title></rect>
+<rect class="p2" x="287" y="347" width="20" height="20" rx="2"><title>B345/S1234: 10 de 27</title></rect>
+<rect class="p2" x="309" y="347" width="20" height="20" rx="2"><title>B345/S12345: 8 de 27</title></rect>
+<rect class="p1" x="331" y="347" width="20" height="20" rx="2"><title>B345/S123456: 5 de 27</title></rect>
+<rect class="p0" x="353" y="347" width="20" height="20" rx="2"><title>B345/S2: 0 de 27</title></rect>
+<rect class="p0" x="375" y="347" width="20" height="20" rx="2"><title>B345/S23: 0 de 27</title></rect>
+<rect class="p2" x="397" y="347" width="20" height="20" rx="2"><title>B345/S234: 7 de 27</title></rect>
+<rect class="p1" x="419" y="347" width="20" height="20" rx="2"><title>B345/S2345: 3 de 27</title></rect>
+<rect class="p1" x="441" y="347" width="20" height="20" rx="2"><title>B345/S23456: 1 de 27</title></rect>
+<rect class="p0" x="463" y="347" width="20" height="20" rx="2"><title>B345/S3: 0 de 27</title></rect>
+<rect class="p0" x="485" y="347" width="20" height="20" rx="2"><title>B345/S34: 0 de 27</title></rect>
+<rect class="p0" x="507" y="347" width="20" height="20" rx="2"><title>B345/S345: 0 de 27</title></rect>
+<rect class="p0" x="529" y="347" width="20" height="20" rx="2"><title>B345/S3456: 0 de 27</title></rect>
+<rect class="p0" x="551" y="347" width="20" height="20" rx="2"><title>B345/S4: 0 de 27</title></rect>
+<rect class="p0" x="573" y="347" width="20" height="20" rx="2"><title>B345/S45: 0 de 27</title></rect>
+<rect class="p0" x="595" y="347" width="20" height="20" rx="2"><title>B345/S456: 0 de 27</title></rect>
+<rect class="p0" x="617" y="347" width="20" height="20" rx="2"><title>B345/S5: 0 de 27</title></rect>
+<rect class="p0" x="639" y="347" width="20" height="20" rx="2"><title>B345/S56: 0 de 27</title></rect>
+<rect class="p0" x="661" y="347" width="20" height="20" rx="2"><title>B345/S6: 0 de 27</title></rect>
+<text x="60.0" y="383.0" class="" text-anchor="end">B4</text>
+<rect class="p0" x="67" y="369" width="20" height="20" rx="2"><title>B4/S0: 0 de 27</title></rect>
+<rect class="p0" x="89" y="369" width="20" height="20" rx="2"><title>B4/S01: 0 de 27</title></rect>
+<rect class="p0" x="111" y="369" width="20" height="20" rx="2"><title>B4/S012: 0 de 27</title></rect>
+<rect class="p0" x="133" y="369" width="20" height="20" rx="2"><title>B4/S0123: 0 de 27</title></rect>
+<rect class="p0" x="155" y="369" width="20" height="20" rx="2"><title>B4/S01234: 0 de 27</title></rect>
+<rect class="p0" x="177" y="369" width="20" height="20" rx="2"><title>B4/S012345: 0 de 27</title></rect>
+<rect class="p0" x="199" y="369" width="20" height="20" rx="2"><title>B4/S0123456: 0 de 27</title></rect>
+<rect class="p0" x="221" y="369" width="20" height="20" rx="2"><title>B4/S1: 0 de 27</title></rect>
+<rect class="p0" x="243" y="369" width="20" height="20" rx="2"><title>B4/S12: 0 de 27</title></rect>
+<rect class="p0" x="265" y="369" width="20" height="20" rx="2"><title>B4/S123: 0 de 27</title></rect>
+<rect class="p0" x="287" y="369" width="20" height="20" rx="2"><title>B4/S1234: 0 de 27</title></rect>
+<rect class="p0" x="309" y="369" width="20" height="20" rx="2"><title>B4/S12345: 0 de 27</title></rect>
+<rect class="p0" x="331" y="369" width="20" height="20" rx="2"><title>B4/S123456: 0 de 27</title></rect>
+<rect class="p0" x="353" y="369" width="20" height="20" rx="2"><title>B4/S2: 0 de 27</title></rect>
+<rect class="p0" x="375" y="369" width="20" height="20" rx="2"><title>B4/S23: 0 de 27</title></rect>
+<rect class="p0" x="397" y="369" width="20" height="20" rx="2"><title>B4/S234: 0 de 27</title></rect>
+<rect class="p0" x="419" y="369" width="20" height="20" rx="2"><title>B4/S2345: 0 de 27</title></rect>
+<rect class="p0" x="441" y="369" width="20" height="20" rx="2"><title>B4/S23456: 0 de 27</title></rect>
+<rect class="p0" x="463" y="369" width="20" height="20" rx="2"><title>B4/S3: 0 de 27</title></rect>
+<rect class="p0" x="485" y="369" width="20" height="20" rx="2"><title>B4/S34: 0 de 27</title></rect>
+<rect class="p0" x="507" y="369" width="20" height="20" rx="2"><title>B4/S345: 0 de 27</title></rect>
+<rect class="p0" x="529" y="369" width="20" height="20" rx="2"><title>B4/S3456: 0 de 27</title></rect>
+<rect class="p0" x="551" y="369" width="20" height="20" rx="2"><title>B4/S4: 0 de 27</title></rect>
+<rect class="p0" x="573" y="369" width="20" height="20" rx="2"><title>B4/S45: 0 de 27</title></rect>
+<rect class="p0" x="595" y="369" width="20" height="20" rx="2"><title>B4/S456: 0 de 27</title></rect>
+<rect class="p0" x="617" y="369" width="20" height="20" rx="2"><title>B4/S5: 0 de 27</title></rect>
+<rect class="p0" x="639" y="369" width="20" height="20" rx="2"><title>B4/S56: 0 de 27</title></rect>
+<rect class="p0" x="661" y="369" width="20" height="20" rx="2"><title>B4/S6: 0 de 27</title></rect>
+<text x="60.0" y="405.0" class="" text-anchor="end">B45</text>
+<rect class="p0" x="67" y="391" width="20" height="20" rx="2"><title>B45/S0: 0 de 27</title></rect>
+<rect class="p0" x="89" y="391" width="20" height="20" rx="2"><title>B45/S01: 0 de 27</title></rect>
+<rect class="p0" x="111" y="391" width="20" height="20" rx="2"><title>B45/S012: 0 de 27</title></rect>
+<rect class="p0" x="133" y="391" width="20" height="20" rx="2"><title>B45/S0123: 0 de 27</title></rect>
+<rect class="p0" x="155" y="391" width="20" height="20" rx="2"><title>B45/S01234: 0 de 27</title></rect>
+<rect class="p0" x="177" y="391" width="20" height="20" rx="2"><title>B45/S012345: 0 de 27</title></rect>
+<rect class="p0" x="199" y="391" width="20" height="20" rx="2"><title>B45/S0123456: 0 de 27</title></rect>
+<rect class="p0" x="221" y="391" width="20" height="20" rx="2"><title>B45/S1: 0 de 27</title></rect>
+<rect class="p0" x="243" y="391" width="20" height="20" rx="2"><title>B45/S12: 0 de 27</title></rect>
+<rect class="p0" x="265" y="391" width="20" height="20" rx="2"><title>B45/S123: 0 de 27</title></rect>
+<rect class="p0" x="287" y="391" width="20" height="20" rx="2"><title>B45/S1234: 0 de 27</title></rect>
+<rect class="p0" x="309" y="391" width="20" height="20" rx="2"><title>B45/S12345: 0 de 27</title></rect>
+<rect class="p0" x="331" y="391" width="20" height="20" rx="2"><title>B45/S123456: 0 de 27</title></rect>
+<rect class="p0" x="353" y="391" width="20" height="20" rx="2"><title>B45/S2: 0 de 27</title></rect>
+<rect class="p0" x="375" y="391" width="20" height="20" rx="2"><title>B45/S23: 0 de 27</title></rect>
+<rect class="p0" x="397" y="391" width="20" height="20" rx="2"><title>B45/S234: 0 de 27</title></rect>
+<rect class="p0" x="419" y="391" width="20" height="20" rx="2"><title>B45/S2345: 0 de 27</title></rect>
+<rect class="p0" x="441" y="391" width="20" height="20" rx="2"><title>B45/S23456: 0 de 27</title></rect>
+<rect class="p0" x="463" y="391" width="20" height="20" rx="2"><title>B45/S3: 0 de 27</title></rect>
+<rect class="p0" x="485" y="391" width="20" height="20" rx="2"><title>B45/S34: 0 de 27</title></rect>
+<rect class="p0" x="507" y="391" width="20" height="20" rx="2"><title>B45/S345: 0 de 27</title></rect>
+<rect class="p0" x="529" y="391" width="20" height="20" rx="2"><title>B45/S3456: 0 de 27</title></rect>
+<rect class="p0" x="551" y="391" width="20" height="20" rx="2"><title>B45/S4: 0 de 27</title></rect>
+<rect class="p0" x="573" y="391" width="20" height="20" rx="2"><title>B45/S45: 0 de 27</title></rect>
+<rect class="p0" x="595" y="391" width="20" height="20" rx="2"><title>B45/S456: 0 de 27</title></rect>
+<rect class="p0" x="617" y="391" width="20" height="20" rx="2"><title>B45/S5: 0 de 27</title></rect>
+<rect class="p0" x="639" y="391" width="20" height="20" rx="2"><title>B45/S56: 0 de 27</title></rect>
+<rect class="p0" x="661" y="391" width="20" height="20" rx="2"><title>B45/S6: 0 de 27</title></rect>
+<text x="60.0" y="427.0" class="" text-anchor="end">B5</text>
+<rect class="p0" x="67" y="413" width="20" height="20" rx="2"><title>B5/S0: 0 de 27</title></rect>
+<rect class="p0" x="89" y="413" width="20" height="20" rx="2"><title>B5/S01: 0 de 27</title></rect>
+<rect class="p0" x="111" y="413" width="20" height="20" rx="2"><title>B5/S012: 0 de 27</title></rect>
+<rect class="p0" x="133" y="413" width="20" height="20" rx="2"><title>B5/S0123: 0 de 27</title></rect>
+<rect class="p0" x="155" y="413" width="20" height="20" rx="2"><title>B5/S01234: 0 de 27</title></rect>
+<rect class="p0" x="177" y="413" width="20" height="20" rx="2"><title>B5/S012345: 0 de 27</title></rect>
+<rect class="p0" x="199" y="413" width="20" height="20" rx="2"><title>B5/S0123456: 0 de 27</title></rect>
+<rect class="p0" x="221" y="413" width="20" height="20" rx="2"><title>B5/S1: 0 de 27</title></rect>
+<rect class="p0" x="243" y="413" width="20" height="20" rx="2"><title>B5/S12: 0 de 27</title></rect>
+<rect class="p0" x="265" y="413" width="20" height="20" rx="2"><title>B5/S123: 0 de 27</title></rect>
+<rect class="p0" x="287" y="413" width="20" height="20" rx="2"><title>B5/S1234: 0 de 27</title></rect>
+<rect class="p0" x="309" y="413" width="20" height="20" rx="2"><title>B5/S12345: 0 de 27</title></rect>
+<rect class="p0" x="331" y="413" width="20" height="20" rx="2"><title>B5/S123456: 0 de 27</title></rect>
+<rect class="p0" x="353" y="413" width="20" height="20" rx="2"><title>B5/S2: 0 de 27</title></rect>
+<rect class="p0" x="375" y="413" width="20" height="20" rx="2"><title>B5/S23: 0 de 27</title></rect>
+<rect class="p0" x="397" y="413" width="20" height="20" rx="2"><title>B5/S234: 0 de 27</title></rect>
+<rect class="p0" x="419" y="413" width="20" height="20" rx="2"><title>B5/S2345: 0 de 27</title></rect>
+<rect class="p0" x="441" y="413" width="20" height="20" rx="2"><title>B5/S23456: 0 de 27</title></rect>
+<rect class="p0" x="463" y="413" width="20" height="20" rx="2"><title>B5/S3: 0 de 27</title></rect>
+<rect class="p0" x="485" y="413" width="20" height="20" rx="2"><title>B5/S34: 0 de 27</title></rect>
+<rect class="p0" x="507" y="413" width="20" height="20" rx="2"><title>B5/S345: 0 de 27</title></rect>
+<rect class="p0" x="529" y="413" width="20" height="20" rx="2"><title>B5/S3456: 0 de 27</title></rect>
+<rect class="p0" x="551" y="413" width="20" height="20" rx="2"><title>B5/S4: 0 de 27</title></rect>
+<rect class="p0" x="573" y="413" width="20" height="20" rx="2"><title>B5/S45: 0 de 27</title></rect>
+<rect class="p0" x="595" y="413" width="20" height="20" rx="2"><title>B5/S456: 0 de 27</title></rect>
+<rect class="p0" x="617" y="413" width="20" height="20" rx="2"><title>B5/S5: 0 de 27</title></rect>
+<rect class="p0" x="639" y="413" width="20" height="20" rx="2"><title>B5/S56: 0 de 27</title></rect>
+<rect class="p0" x="661" y="413" width="20" height="20" rx="2"><title>B5/S6: 0 de 27</title></rect>
+<text class="suave" transform="translate(81,99) rotate(-45)" style="font-size:9.5px">S0</text>
+<text class="suave" transform="translate(103,99) rotate(-45)" style="font-size:9.5px">S01</text>
+<text class="suave" transform="translate(125,99) rotate(-45)" style="font-size:9.5px">S012</text>
+<text class="suave" transform="translate(147,99) rotate(-45)" style="font-size:9.5px">S0123</text>
+<text class="suave" transform="translate(169,99) rotate(-45)" style="font-size:9.5px">S01234</text>
+<text class="suave" transform="translate(191,99) rotate(-45)" style="font-size:9.5px">S012345</text>
+<text class="suave" transform="translate(213,99) rotate(-45)" style="font-size:9.5px">S0123456</text>
+<text class="suave" transform="translate(235,99) rotate(-45)" style="font-size:9.5px">S1</text>
+<text class="suave" transform="translate(257,99) rotate(-45)" style="font-size:9.5px">S12</text>
+<text class="suave" transform="translate(279,99) rotate(-45)" style="font-size:9.5px">S123</text>
+<text class="suave" transform="translate(301,99) rotate(-45)" style="font-size:9.5px">S1234</text>
+<text class="suave" transform="translate(323,99) rotate(-45)" style="font-size:9.5px">S12345</text>
+<text class="suave" transform="translate(345,99) rotate(-45)" style="font-size:9.5px">S123456</text>
+<text class="suave" transform="translate(367,99) rotate(-45)" style="font-size:9.5px">S2</text>
+<text class="suave" transform="translate(389,99) rotate(-45)" style="font-size:9.5px">S23</text>
+<text class="suave" transform="translate(411,99) rotate(-45)" style="font-size:9.5px">S234</text>
+<text class="suave" transform="translate(433,99) rotate(-45)" style="font-size:9.5px">S2345</text>
+<text class="suave" transform="translate(455,99) rotate(-45)" style="font-size:9.5px">S23456</text>
+<text class="suave" transform="translate(477,99) rotate(-45)" style="font-size:9.5px">S3</text>
+<text class="suave" transform="translate(499,99) rotate(-45)" style="font-size:9.5px">S34</text>
+<text class="suave" transform="translate(521,99) rotate(-45)" style="font-size:9.5px">S345</text>
+<text class="suave" transform="translate(543,99) rotate(-45)" style="font-size:9.5px">S3456</text>
+<text class="suave" transform="translate(565,99) rotate(-45)" style="font-size:9.5px">S4</text>
+<text class="suave" transform="translate(587,99) rotate(-45)" style="font-size:9.5px">S45</text>
+<text class="suave" transform="translate(609,99) rotate(-45)" style="font-size:9.5px">S456</text>
+<text class="suave" transform="translate(631,99) rotate(-45)" style="font-size:9.5px">S5</text>
+<text class="suave" transform="translate(653,99) rotate(-45)" style="font-size:9.5px">S56</text>
+<text class="suave" transform="translate(675,99) rotate(-45)" style="font-size:9.5px">S6</text>
+</svg>

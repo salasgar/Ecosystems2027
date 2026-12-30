@@ -1,0 +1,117 @@
+# Mide por regiones: 6 semillas, 40 años, muestra cada 30 días, lados 16
+# Parámetros distintos de los de por defecto: columnas=228 filas=164 ciclosPorDia=50 diasPorAnio=656 inclinacion=10 modoLuz=elevacion ganancia=8 gananciaFinal=1.4 mantenimiento=0.8 testigos=cinco costeTestigos=no sigmaVelocidad=0.003 sigmaFidelidad=0.003 sigmaLog=0.05 mortalidad=2.1135e-7 capacidades=absolutas aprovechamientoPresa=0.8 sigmaCapacidades=0.3 parentesco=si sigmaUmbralParentesco=0.01 tiposAtaque=dos eleccionAtaque=hereditaria densidadInicial=0 fraccionConRumbo=0 fraccionHerederos=0 poblacionArranque=500
+
+Semilla 1 · barreras: experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s1.txt · 912 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta 0.823 · cazador — · acorazado — · mixto —
+  lado 16 (140 regiones)
+    estrategias, media de los últimos 10 años: tablero 2.05 · por región 1.12
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.93   0.97   0.94   0.95   0.93
+      testCap        0.85   0.89   0.86   0.78   0.76
+      testUmbral     0.88   0.92   0.83   0.72    0.7
+      testReserva    0.86   0.93   0.93   0.93   0.91
+      testigos       0.88   0.92   0.89   0.84   0.82   (media de los cuatro)
+      vel            0.84   0.86   0.59   0.56    0.6
+      cap            0.77   0.87   0.86   0.81   0.82
+      umbral         0.66    0.8   0.68   0.62   0.65
+      reserva        0.82    0.9   0.76   0.75   0.72
+      ataque         0.86   0.81   0.74   0.68   0.68
+      defensa        0.82   0.91   0.92   0.93   0.95
+      ataque2         0.9   0.97   0.93   0.93    0.9
+      defensa2       0.86   0.94   0.79   0.75   0.71
+
+Semilla 2 · barreras: experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s2.txt · 912 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta 0.0457 · cazador — · acorazado — · mixto —
+  lado 16 (140 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.62 · por región 1.24
+    separación entre regiones, año:        1     10     20     30     40
+      testVel         0.8   0.78   0.94   0.95   0.95
+      testCap        0.89   0.82   0.96   0.94   0.94
+      testUmbral     0.88   0.82   0.89   0.88   0.88
+      testReserva    0.84   0.95   0.96   0.96   0.96
+      testigos       0.85   0.84   0.94   0.93   0.93   (media de los cuatro)
+      vel            0.83   0.79   0.94   0.92   0.92
+      cap             0.9   0.81    0.9    0.9   0.91
+      umbral         0.88   0.73   0.89   0.86   0.86
+      reserva        0.91   0.65   0.86   0.84   0.83
+      ataque          0.9   0.87   0.98   0.98   0.98
+      defensa        0.96   0.89   0.96   0.97   0.96
+      ataque2        0.69   0.95   0.97   0.97   0.97
+      defensa2       0.84   0.89   0.98   0.98   0.98
+
+Semilla 3 · barreras: experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s3.txt · 912 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta 0.229 · cazador 29.8 · acorazado — · mixto —
+  lado 16 (140 regiones)
+    estrategias, media de los últimos 10 años: tablero 6.8 · por región 1.5
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.95   0.92   0.91   0.88   0.94
+      testCap        0.91   0.91   0.73   0.87   0.93
+      testUmbral     0.86   0.87    0.9   0.92   0.93
+      testReserva    0.84   0.87   0.93   0.95   0.93
+      testigos       0.89    0.9   0.87   0.91   0.93   (media de los cuatro)
+      vel            0.86   0.85   0.86   0.89    0.9
+      cap            0.86   0.78   0.81   0.88   0.87
+      umbral         0.84   0.89   0.87   0.89   0.87
+      reserva        0.84   0.67    0.7    0.7   0.71
+      ataque         0.82   0.87    0.7   0.72   0.71
+      defensa        0.94   0.89   0.94    0.9   0.93
+      ataque2        0.86   0.83   0.78   0.79   0.76
+      defensa2       0.93   0.72   0.71   0.75   0.75
+
+Semilla 4 · barreras: experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s4.txt · 912 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta 0.0457 · cazador — · acorazado — · mixto —
+  lado 16 (140 regiones)
+    estrategias, media de los últimos 10 años: tablero 4.98 · por región 1.17
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.86   0.86   0.87   0.94   0.97
+      testCap        0.91   0.95   0.96   0.96   0.97
+      testUmbral     0.91   0.93   0.94   0.94   0.96
+      testReserva    0.86   0.91   0.91   0.96   0.98
+      testigos       0.88   0.91   0.92   0.95   0.97   (media de los cuatro)
+      vel            0.89   0.97   0.91   0.98   0.98
+      cap            0.87    0.9   0.89   0.88   0.91
+      umbral         0.78   0.86   0.92   0.91   0.91
+      reserva        0.84   0.79   0.72   0.65   0.63
+      ataque         0.91   0.94   0.84   0.92   0.94
+      defensa        0.74   0.92   0.95   0.96   0.99
+      ataque2        0.91   0.99   0.96   0.98   0.99
+      defensa2       0.91   0.99   0.96   0.99   0.99
+
+Semilla 5 · barreras: experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s5.txt · 912 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta 24.2 · cazador 30.7 · acorazado — · mixto —
+  lado 16 (140 regiones)
+    estrategias, media de los últimos 10 años: tablero 3.82 · por región 1.23
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.91   0.82   0.89   0.94   0.91
+      testCap        0.91   0.93   0.94   0.93   0.93
+      testUmbral     0.85   0.87   0.86   0.93   0.91
+      testReserva    0.77   0.88   0.88   0.87   0.91
+      testigos       0.86   0.88   0.89   0.92   0.91   (media de los cuatro)
+      vel            0.84   0.92   0.88   0.93   0.91
+      cap            0.81   0.91   0.87   0.88   0.87
+      umbral         0.82   0.91   0.91   0.94   0.95
+      reserva        0.78   0.48   0.69   0.63    0.6
+      ataque         0.94   0.91   0.96   0.99   0.98
+      defensa        0.89   0.78   0.95   0.98   0.97
+      ataque2        0.86   0.68   0.83   0.93    0.9
+      defensa2       0.87   0.93   0.93    0.9   0.88
+
+Semilla 6 · barreras: experimentos/05-barreras-geograficas/barreras-tanda-2/r16-h04-s6.txt · 912 muestras, hasta el año 40
+  año en que baja del 0.1 % y no vuelve a superarlo: planta 0.0457 · cazador — · acorazado — · mixto —
+  lado 16 (140 regiones)
+    estrategias, media de los últimos 10 años: tablero 7.95 · por región 1.44
+    separación entre regiones, año:        1     10     20     30     40
+      testVel        0.96   0.62   0.69   0.77   0.82
+      testCap        0.95   0.89   0.95   0.93   0.95
+      testUmbral     0.89   0.74   0.83   0.91   0.91
+      testReserva     0.9   0.92   0.91   0.77   0.88
+      testigos       0.93   0.79   0.84   0.84   0.89   (media de los cuatro)
+      vel            0.94   0.86   0.78    0.8   0.88
+      cap            0.82    0.7   0.61   0.67   0.69
+      umbral         0.79   0.77    0.8    0.9   0.92
+      reserva        0.83   0.61   0.62   0.59   0.45
+      ataque         0.95   0.81   0.77   0.85   0.84
+      defensa        0.92   0.89   0.78    0.7   0.78
+      ataque2        0.97   0.96   0.96   0.89   0.69
+      defensa2       0.85   0.76   0.89   0.82   0.83
+

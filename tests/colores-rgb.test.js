@@ -2,7 +2,7 @@
 // cada mundo, el cambio de una por otra y el color que sale en la casilla.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CAPACIDADES_CROMOSOMA, tablaDeCodigo, letrasDeTexto } from '../js/motor/cromosoma.js';
+import { CAPACIDADES_CROMOSOMA, tablaDeCodigo, letrasDeTexto, nivelDe } from '../js/motor/cromosoma.js';
 import { porDefecto } from '../js/motor/parametros.js';
 import { COLORES_RGB, campoConRgb, capacidadesRgb, coloresEnMundo, ponerColor } from '../js/trabajador/capacidades.js';
 import { mundoMudo, genes, colocar } from './ayudas.js';
@@ -13,6 +13,7 @@ const CROMOSOMA = {
   columnas: 32, filas: 16, cromosoma: 'si', ataqueCromosoma: 'si', tiposAtaqueCromosoma: 4, movilidadCromosoma: 'si',
   velocidadCromosoma: 0.5, reproduccionCromosoma: 'si', toxicos: 2, nutrientes: 2, longitudCromosoma: 60,
   modoLuz: 'uniforme', inclinacion: 0, mutacionLetra: 0,
+  almacenCromosoma: 'si', umbralCromosoma: 'si', reservaCromosoma: 'si', distanciaCromosoma: 'si', longevidadCromosoma: 'si',
 };
 
 /** Rojo, verde y azul (0 a 255) de la casilla (1, 1). */
@@ -26,8 +27,10 @@ function colorDe(m, colores) {
 /** Mundo con un organismo en (1, 1) que tiene a nivel 14 la capacidad `nombre` del cromosoma, y ninguna otra. */
 function conUna(nombre) {
   const m = mundoMudo(CROMOSOMA);
-  const letras = Array(60).fill(3);
-  tablaDeCodigo(0)[nombre].forEach((letra, k) => { letras[k + 2] = letra; });
+  // El relleno, una letra repetida con la que ningún empalme forme el código de otra.
+  const tabla = tablaDeCodigo(0);
+  const conRelleno = (r) => Array.from({ length: 60 }, (_, k) => tabla[nombre][k - 2] ?? r);
+  const letras = [3, 4, 0, 1, 2].map(conRelleno).find((v) => CAPACIDADES_CROMOSOMA.every((c) => nivelDe(v, 0, 60, tabla[c]) === (c === nombre ? 14 : 0)));
   colocar(m, 1, 1, genes({ cromosoma: letrasDeTexto(letras.join('')) }), 100);
   return m;
 }
@@ -40,10 +43,10 @@ test('se ofrecen las capacidades que tiene el mundo, y las tres de siempre en to
   const crom = { ...exp6, cromosoma: 'si' };
   assert.deepEqual(claves({ ...crom, ataqueCromosoma: 'no' }), [...SIEMPRE, 'neutra']);
   assert.equal(capacidadesRgb({ ...crom, ataqueCromosoma: 'no' })[0].nombre, 'Ataque (apagado)');
-  // Con todo encendido están las 16 del cromosoma: las de tipo 1 llevan su número, porque «ataque» es la conjunta.
+  // Con todo encendido están las 21 del cromosoma: las de tipo 1 llevan su número, porque «ataque» es la conjunta.
   const todas = new Set(claves({ ...crom, ...CROMOSOMA }));
   for (const c of CAPACIDADES_CROMOSOMA) assert.ok(todas.has(c), c);
-  assert.equal(todas.size, 18);
+  assert.equal(todas.size, 23);
 });
 
 test('sin elegir nada, el mapa sale como siempre', () => {

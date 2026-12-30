@@ -1,0 +1,143 @@
+Experimento 24, medidas y criterios de la ficha
+Corridas: 180 en 26 series
+
+serie | con parásitos al final | años que duran | población | infectados | nivel | tipos | linajes a 10 años | relevos | ritmo | ventaja de los raros, mismo nivel | robo | testigo
+grande-sin | 3 de 3 | — | 8190 | — | 11,2 | 19,1 | 4,69 | 0 | 1 | -0,0137 | — | —
+grande-u0.2 | 0 de 3 | 19,2 | — | — | — | — | — | — | — | — | — | —
+sin | 12 de 12 | — | 2050 | — | 11,6 | 7,23 | 6,97 | 0 | 1 | -0,00151 | — | —
+todos | 12 de 12 | 45 | 1880 | 0,996 | 14 | 4,63 | 5,63 | 0,00208 | 1,01 | -0,0124 | 0,0164 | 0,00338
+todos-cantidad | 6 de 6 | 25 | 2040 | 0,995 | 13,9 | 3,26 | 5,91 | 0 | 1,01 | 0,00968 | 1,46 | 0,209
+todos-constante | 4 de 6 | 16,8 | 1240 | 0,995 | 13,9 | 1,21 | 1,17 | 0,313 | 0,957 | 0,0163 | 0,015 | 0,000276
+todos-m0.25 | 6 de 6 | 45 | 1990 | 0,999 | 13,9 | 1,12 | 7,39 | 0 | 1 | -0,0302 | 0,0162 | 0,00302
+todos-m0.5 | 6 de 6 | 25 | 1960 | 0,998 | 14 | 1,13 | 4,59 | 0 | 0,996 | -0,0471 | 0,0165 | 0,00325
+todos-m2 | 6 de 6 | 25 | 1690 | 0,991 | 14 | 4,43 | 3,37 | 0 | 1,01 | -0,102 | 0,0159 | 0,00124
+todos-m4 | 5 de 6 | 25 | 1270 | 0,97 | 14 | 3,51 | 1,79 | 0,02 | 0,995 | 0,0331 | 0,0147 | 0,00183
+todos-mucho | 5 de 6 | 20,9 | 1880 | 0,996 | 14 | 3,81 | 5,2 | 0 | 1 | -0,0161 | 0,0164 | 0,00885
+todos-poco | 6 de 6 | 25 | 1880 | 0,997 | 14 | 3,27 | 4,51 | 0 | 1,01 | 0,015 | 0,0164 | 0,000681
+todos-poco-r2 | 6 de 6 | 25 | 1980 | 0,999 | 14 | 3,07 | 5,2 | 0 | 0,976 | -0,0433 | 0,0152 | 0,000884
+todos-poco-r4 | 6 de 6 | 25 | 2000 | 0,999 | 14 | 3,08 | 5,22 | 0 | 1 | -0,0266 | 0,015 | 0,00115
+todos-poco-tablero | 6 de 6 | 25 | 2020 | 0,999 | 14 | 3,58 | 5,62 | 0 | 0,996 | -0,0618 | 0,0135 | 0,000969
+todos-r4 | 4 de 6 | 16,9 | 2000 | 0,999 | 14 | 3,18 | 5,25 | 0 | 0,973 | 0,0221 | 0,0148 | 0,00328
+u0.05 | 0 de 8 | 6,03 | — | — | — | — | — | — | — | — | — | —
+u0.1 | 0 de 8 | 8,83 | — | — | — | — | — | — | — | — | — | —
+u0.1-muta | 0 de 8 | 11,1 | — | — | — | — | — | — | — | — | — | —
+u0.15 | 0 de 8 | 13 | — | — | — | — | — | — | — | — | — | —
+u0.2 | 0 de 12 | 22,4 | — | — | — | — | — | — | — | — | — | —
+u0.2-fijo | 0 de 8 | 7,79 | — | — | — | — | — | — | — | — | — | —
+u0.2-m0.25 | 6 de 6 | 25 | 2010 | 0,998 | 12,7 | 1,17 | 3,81 | 0 | 1,05 | 0,136 | 0,00953 | 0,00411
+u0.2-m4 | 0 de 6 | 0,985 | — | — | — | — | — | — | — | — | — | —
+u0.2-r2 | 0 de 6 | 17,3 | — | — | — | — | — | — | — | — | — | —
+u0.3 | 4 de 8 | 41,5 | 2050 | 0,92 | 13,8 | 6,19 | 5,66 | 0,0313 | 1,18 | 0,356 | 0,00521 | 0,0122
+
+1. ¿Se mantienen? (parásitos vivos al final en el 75 % de las semillas o más)
+   grande-u0.2: 0 de 3, 0 sin hospedadores → no
+   todos: 12 de 12, 0 sin hospedadores → SE MANTIENEN
+   todos-cantidad: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-constante: 4 de 6, 2 sin hospedadores → no
+   todos-m0.25: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-m0.5: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-m2: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-m4: 5 de 6, 1 sin hospedadores → SE MANTIENEN
+   todos-mucho: 5 de 6, 1 sin hospedadores → SE MANTIENEN
+   todos-poco: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-poco-r2: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-poco-r4: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-poco-tablero: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   todos-r4: 4 de 6, 2 sin hospedadores → no
+   u0.05: 0 de 8, 0 sin hospedadores → no
+   u0.1: 0 de 8, 0 sin hospedadores → no
+   u0.1-muta: 0 de 8, 0 sin hospedadores → no
+   u0.15: 0 de 8, 0 sin hospedadores → no
+   u0.2: 0 de 12, 0 sin hospedadores → no
+   u0.2-fijo: 0 de 8, 0 sin hospedadores → no
+   u0.2-m0.25: 6 de 6, 0 sin hospedadores → SE MANTIENEN
+   u0.2-m4: 0 de 6, 1 sin hospedadores → no
+   u0.2-r2: 0 de 6, 2 sin hospedadores → no
+   u0.3: 4 de 8, 0 sin hospedadores → no
+
+2. ¿Ser raro protege? (u0.2; descendencia de los raros menos la de los comunes, entre los del mismo nivel de fotosíntesis)
+   ventajaMismoNivel, u0.2 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 0,3 o más)
+   ventajaMismoNivel, u0.2 frente a todos: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 0,3 o más)
+   → SIN CONTESTAR
+   Al lado, sin separar por nivel (no decide):
+   ventajaRaros, u0.2 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 0,3 o más)
+   ventajaRaros, u0.2 frente a todos: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 0,3 o más)
+3. ¿Más diversidad de cromosomas? (u0.2; tipos efectivos, años 25 al final)
+   tipos, u0.2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 1,5 o más)
+   tipos, u0.2 frente a todos: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 1,5 o más)
+   → SIN CONTESTAR
+   Al lado, con todas las semillas, también las que han perdido los parásitos (no decide):
+   tiposTodas, u0.2 frente a sin: cociente 0,886 (95 %: 0,803 a 0,978; 12 semillas) → NO pasa (pide 1,5 o más)
+   tiposTodas, u0.2 frente a todos: cociente 1,38 (95 %: 1,28 a 1,5; 12 semillas) → NO pasa (pide 1,5 o más)
+   tiposTodas, u0.1 frente a sin: cociente 1,03 (95 %: 0,885 a 1,2; 8 semillas) → NO pasa (pide 1,5 o más)
+   tiposTodas, u0.1 frente a todos: cociente 1,56 (95 %: 1,28 a 1,9; 8 semillas) → pasa (pide 1,5 o más)
+4. ¿Carrera? (u0.2; ritmo de cambio de las letras que no son de la fotosíntesis, años 11 a 50 y también 31 a 50 por separado)
+   ritmo, u0.2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 1,15 o más)
+   ritmo, u0.2 frente a todos: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 1,15 o más)
+   ritmoTarde, u0.2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 1,15 o más)
+   ritmoTarde, u0.2 frente a todos: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 6) (pide 1,15 o más)
+   → SIN CONTESTAR
+   Ritmo por décadas (11-20, 21-30, 31-40, 41-50):
+   sin: 1 · 1 · 1 · 0,996
+   todos: 0,997 · 1,03 · 0,994 · 1,01
+   u0.2: — · — · — · —
+5. ¿Valor intermedio del robo? (serie todos)
+   robo parado (último tercio entre el del medio, de 0,8 a 1,25): 1 → pasa
+   las semillas coinciden (máximo entre mínimo, menos de 1,5): 1,01 → pasa
+   el testigo se dispersa (máximo entre mínimo, más de 2): 200 → pasa
+   empezando en 0,001 se acaba igual (cociente entre 0,67 y 1,5): 1 → pasa
+   robo final de todos: 0,0164 → SÍ
+5b. ¿Más robo a más mortalidad? (todos-m4 frente a todos-m0.25; solo si el robo está parado en las dos)
+   todos-m0.25: robo 0,0162, nivel 13,9, último tercio entre el del medio 1,04
+   todos-m0.5: robo 0,0165, nivel 14, último tercio entre el del medio 1,06
+   todos: robo 0,0164, nivel 14, último tercio entre el del medio 1
+   todos-m2: robo 0,0159, nivel 14, último tercio entre el del medio 1
+   todos-m4: robo 0,0147, nivel 14, último tercio entre el del medio 1
+   robo, todos-m4 frente a todos-m0.25: cociente 0,91 (95 %: 0,888 a 0,932; 5 semillas) → NO pasa (pide 1,1 o más)
+   → NO DEMOSTRADO
+6. ¿Más robo cuanto más lejos llega el contagio? (Boots y Sasaki; desde todos-poco, que tiene radio 1)
+   robo, todos-poco-r2 frente a todos-poco: cociente 0,926 (95 %: 0,922 a 0,93; 6 semillas) → NO pasa (pide 1,1 o más)
+   robo, todos-poco-r4 frente a todos-poco: cociente 0,914 (95 %: 0,908 a 0,92; 6 semillas) → NO pasa (pide 1,1 o más)
+   robo, todos-poco-tablero frente a todos-poco: cociente 0,823 (95 %: 0,816 a 0,83; 6 semillas) → NO pasa (pide 1,1 o más)
+
+Las demás comparaciones, exploratorias (son muchas: alguna puede salir por azar)
+   ventajaMismoNivel, u0.2 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.2 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.05 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.05 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.05 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.05 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.1 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.1 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.1 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.1 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.15 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.15 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.15 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.15 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.3 frente a sin: diferencia 0,307 (95 %: 0,139 a 0,474; 4 semillas) → SIN SEMILLAS SUFICIENTES (4 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.3 frente a sin: diferencia 0,352 (95 %: 0,214 a 0,489; 4 semillas) → SIN SEMILLAS SUFICIENTES (4 de 5) (pide 0,3 o más)
+   tipos, u0.3 frente a sin: cociente 0,886 (95 %: 0,694 a 1,13; 4 semillas) → SIN SEMILLAS SUFICIENTES (4 de 5) (pide 1,5 o más)
+   ritmo, u0.3 frente a sin: cociente 1,18 (95 %: 1,09 a 1,28; 4 semillas) → SIN SEMILLAS SUFICIENTES (4 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.2-fijo frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.2-fijo frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.2-fijo frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.2-fijo frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.2-r2 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.2-r2 frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.2-r2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.2-r2 frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, u0.1-muta frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, u0.1-muta frente a sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, u0.1-muta frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, u0.1-muta frente a sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)
+   ventajaMismoNivel, todos frente a sin: diferencia -0,0109 (95 %: -0,0808 a 0,059; 12 semillas) → NO pasa (pide 0,3 o más)
+   ventajaRarosTipo, todos frente a sin: diferencia 0,045 (95 %: -0,0025 a 0,0926; 12 semillas) → NO pasa (pide 0,3 o más)
+   tipos, todos frente a sin: cociente 0,64 (95 %: 0,587 a 0,698; 12 semillas) → NO pasa (pide 1,5 o más)
+   ritmo, todos frente a sin: cociente 1,01 (95 %: 0,995 a 1,02; 12 semillas) → NO pasa (pide 1,15 o más)
+   ventajaMismoNivel, grande-u0.2 frente a grande-sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   ventajaRarosTipo, grande-u0.2 frente a grande-sin: diferencia  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 0,3 o más)
+   tipos, grande-u0.2 frente a grande-sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,5 o más)
+   ritmo, grande-u0.2 frente a grande-sin: cociente  (95 %:  a ; 0 semillas) → SIN SEMILLAS SUFICIENTES (0 de 5) (pide 1,15 o más)

@@ -1,0 +1,267 @@
+PRIMERA COMPROBACIÓN: tercera parte (tóxicos por zonas) con las tablas de código 1 y 2
+Semillas completas: 201, 202, 203, 204, 205, 206, 207, 208
+
+Tabla 1, 34 letras, tóxicos por zonas, años 50 a 100
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 0 % (0 %) | 0,06 (0,12, −0,01; −0,13) | 1,00 | 1,13 | 0 % | 100 % / 1 % / 1 % / 0 % | —, — | 0 | sí | 2,5, 1,2 | 517 | 4 %
+202 | 56 % (0 %) | 2,63 (2,85, 2,41; −0,04) | 2,27 | 2,18 | 1 % | 100 % / 55 % / 72 % / 1 % | 71, 64 | 0 | sí | 3,0, 2,4 | 1166 | 13 %
+203 | 38 % (0 %) | 1,60 (1,38, 1,83; −0,99) | 2,11 | 2,03 | 0 % | 100 % / 46 % / 70 % / 1 % | 55, 66 | 1 | sí | 1,5, 1,9 | 1109 | 5 %
+204 | 93 % (0 %) | 5,12 (4,59, 5,64; 0,30) | 2,84 | 2,93 | 1 % | 100 % / 83 % / 93 % / 2 % | 4, 16 | 1 | sí | 4,6, 5,7 | 1424 | 17 %
+205 | 91 % (0 %) | 2,18 (2,55, 1,80; −0,09) | 3,20 | 3,12 | 7 % | 100 % / 100 % / 91 % / 2 % | 8, 54 | 0 | sí | 2,9, 1,9 | 1495 | 6 %
+206 | 0 % (0 %) | 0,82 (1,65, −0,01; −0,09) | 2,00 | 1,68 | 0 % | 100 % / 97 % / 4 % / 1 % | 16, — | 0 | sí | 2,6, 1,4 | 1032 | 11 %
+207 | 90 % (0 %) | 2,72 (3,04, 2,39; 0,29) | 3,04 | 2,93 | 4 % | 99 % / 98 % / 95 % / 2 % | 17, 20 | 0 | sí | 3,1, 2,5 | 1508 | 18 %
+208 | 0 % (0 %) | 0,04 (0,11, −0,03; −0,23) | 1,00 | 1,09 | 0 % | 100 % / 2 % / 2 % / 0 % | 26, — | 1 | sí | 2,6, 1,6 | 536 | 2 %
+medias [IC 95 %]: especialización 1,90 [0,49 a 3,30] · nichos 2,18 [1,47 a 2,89] · clases 2,14 [1,46 a 2,81] · distancia entre/dentro 1,78 [1,28 a 2,28]
+los dos especialistas más de la mitad del tiempo: 4 de 8 (IC 16 %-84 %) · alguna zona con un tóxico poblada: 6 de 8 (IC 35 %-97 %) · el cuarto con los dos: 0 de 8 (IC 0 %-37 %)
+
+Tabla 1, 75 letras, tóxicos por zonas, años 50 a 100
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 91 % (0 %) | 5,49 (4,77, 6,20; 0,70) | 2,86 | 2,80 | 4 % | 100 % / 100 % / 92 % / 3 % | 9, 21 | 1 | sí | 4,5, 6,1 | 1512 | 5 %
+202 | 100 % (0 %) | 4,27 (4,57, 3,98; −0,39) | 3,41 | 3,22 | 10 % | 100 % / 100 % / 100 % / 4 % | 28, 35 | 1 | sí | 4,2, 3,8 | 1551 | 3 %
+203 | 100 % (0 %) | 5,25 (7,18, 3,31; −0,13) | 3,11 | 2,82 | 7 % | 100 % / 100 % / 100 % / 3 % | 2, 2 | 0 | sí | 6,1, 3,2 | 1551 | 3 %
+204 | 93 % (0 %) | 5,21 (5,22, 5,20; 0,74) | 3,12 | 3,34 | 20 % | 100 % / 96 % / 100 % / 4 % | 6, 18 | 1 | sí | 4,8, 4,8 | 1534 | 7 %
+205 | 65 % (0 %) | 2,74 (2,73, 2,74; 0,51) | 3,11 | 2,95 | 13 % | 100 % / 98 % / 87 % / 2 % | 35, 54 | 1 | sí | 2,7, 2,7 | 1471 | 10 %
+206 | 96 % (0 %) | 3,26 (3,96, 2,56; −0,14) | 3,18 | 3,23 | 9 % | 99 % / 93 % / 81 % / 2 % | 25, 30 | 1 | sí | 4,3, 2,7 | 1411 | 34 %
+207 | 100 % (0 %) | 3,65 (3,89, 3,40; −1,01) | 3,15 | 2,92 | 6 % | 100 % / 99 % / 99 % / 3 % | 37, 44 | 0 | sí | 3,8, 3,3 | 1543 | 5 %
+208 | 79 % (0 %) | 2,36 (2,66, 2,05; −0,14) | 2,93 | 3,08 | 9 % | 100 % / 94 % / 80 % / 2 % | 51, 61 | 0 | sí | 2,9, 2,2 | 1409 | 11 %
+medias [IC 95 %]: especialización 4,03 [3,01 a 5,04] · nichos 3,11 [2,97 a 3,25] · clases 3,04 [2,87 a 3,22] · distancia entre/dentro 1,48 [1,35 a 1,61]
+los dos especialistas más de la mitad del tiempo: 8 de 8 (IC 63 %-100 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 0 de 8 (IC 0 %-37 %)
+
+Tabla 1, 150 letras, tóxicos por zonas, años 50 a 100
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 93 % (0 %) | 4,49 (4,14, 4,85; 0,05) | 3,44 | 3,28 | 22 % | 99 % / 98 % / 97 % / 3 % | 29, 39 | 0 | sí | 4,2, 4,6 | 1520 | 20 %
+202 | 99 % (0 %) | 4,33 (4,38, 4,28; −0,07) | 4,42 | 2,72 | 52 % | 100 % / 100 % / 100 % / 98 % | 3, 3 | 0 | sí | 8,0, 5,5 | 2036 | 11 %
+203 | 99 % (0 %) | 4,71 (3,67, 5,75; 0,40) | 4,30 | 3,01 | 45 % | 100 % / 100 % / 100 % / 92 % | 13, 13 | 0 | sí | 5,0, 8,1 | 2004 | 7 %
+204 | 100 % (0 %) | 5,63 (4,82, 6,44; −0,29) | 3,50 | 3,39 | 24 % | 100 % / 100 % / 100 % / 5 % | 14, 8 | 0 | sí | 4,4, 5,2 | 1559 | 4 %
+205 | 99 % (0 %) | 3,52 (4,03, 3,01; −0,11) | 3,54 | 3,32 | 15 % | 100 % / 99 % / 100 % / 3 % | 20, 38 | 0 | sí | 4,0, 2,9 | 1547 | 6 %
+206 | 98 % (0 %) | 4,37 (5,24, 3,50; 0,26) | 3,40 | 3,20 | 15 % | 100 % / 100 % / 97 % / 4 % | 44, 52 | 0 | sí | 4,9, 3,3 | 1538 | 5 %
+207 | 97 % (0 %) | 4,83 (6,41, 3,24; −0,52) | 4,11 | 3,37 | 34 % | 100 % / 100 % / 100 % / 67 % | 22, 21 | 0 | sí | 6,0, 6,1 | 1879 | 7 %
+208 | 100 % (0 %) | 3,74 (5,27, 2,22; 0,57) | 3,56 | 3,22 | 23 % | 100 % / 99 % / 99 % / 3 % | 31, 29 | 0 | sí | 4,8, 2,6 | 1538 | 7 %
+medias [IC 95 %]: especialización 4,45 [3,91 a 5,00] · nichos 3,78 [3,43 a 4,13] · clases 3,19 [3,00 a 3,38] · distancia entre/dentro 1,39 [1,29 a 1,49]
+los dos especialistas más de la mitad del tiempo: 8 de 8 (IC 63 %-100 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 3 de 8 (IC 9 %-76 %)
+
+Tabla 1, 150 letras, tóxicos por zonas, años 30 a 60 (para compararla con el control)
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 70 % (0 %) | 4,81 (5,87, 3,74; 0,39) | 2,80 | 3,01 | 9 % | 100 % / 99 % / 71 % / 3 % | 29, 39 | 0 | sí | 5,8, 3,6 | 1394 | 7 %
+202 | 91 % (0 %) | 3,81 (4,23, 3,39; −0,32) | 4,25 | 2,56 | 51 % | 100 % / 100 % / 100 % / 88 % | 3, 3 | 0 | sí | 8,0, 4,9 | 1984 | 9 %
+203 | 100 % (0 %) | 5,32 (4,18, 6,46; 0,80) | 3,55 | 3,30 | 22 % | 100 % / 100 % / 100 % / 21 % | 13, 13 | 0 | sí | 4,6, 6,7 | 1642 | 5 %
+204 | 72 % (0 %) | 4,81 (4,18, 5,44; 0,11) | 3,52 | 3,03 | 37 % | 100 % / 100 % / 100 % / 4 % | 14, 8 | 0 | sí | 4,1, 4,3 | 1556 | 5 %
+205 | 57 % (0 %) | 3,58 (4,14, 3,02; 0,33) | 3,08 | 3,45 | 24 % | 100 % / 100 % / 75 % / 3 % | 20, 38 | 0 | sí | 5,2, 2,8 | 1422 | 4 %
+206 | 28 % (0 %) | 4,61 (6,08, 3,13; 0,19) | 2,09 | 2,67 | 8 % | 100 % / 56 % / 31 % / 2 % | 44, 52 | 0 | sí | 5,9, 3,0 | 971 | 5 %
+207 | 94 % (0 %) | 4,26 (6,26, 2,26; −0,88) | 3,51 | 3,55 | 23 % | 100 % / 98 % / 99 % / 3 % | 22, 21 | 0 | sí | 5,7, 2,4 | 1539 | 6 %
+208 | 92 % (0 %) | 2,82 (3,65, 1,99; 0,22) | 3,59 | 3,34 | 20 % | 100 % / 95 % / 97 % / 3 % | 31, 29 | 0 | sí | 3,6, 2,5 | 1511 | 12 %
+medias [IC 95 %]: especialización 4,25 [3,57 a 4,93] · nichos 3,30 [2,76 a 3,84] · clases 3,11 [2,81 a 3,41] · distancia entre/dentro 1,42 [1,36 a 1,47]
+los dos especialistas más de la mitad del tiempo: 7 de 8 (IC 47 %-100 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 1 de 8 (IC 0 %-53 %)
+
+Tabla 1, 150 letras, CONTROL con los tóxicos por igual, años 30 a 60
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 0 % (0 %) | −0,06 (0,29, −0,40; −0,10) | 1,00 | 1,51 | 73 % | 100 % / 100 % / 100 % / 100 % | 4, 4 | 0 | sí | 6,8, 3,1 | 2046 | 7 %
+202 | 0 % (0 %) | 0,10 (0,19, 0,02; 0,24) | 1,00 | 1,52 | 79 % | 100 % / 100 % / 100 % / 100 % | 2, 2 | 0 | sí | 3,7, 2,1 | 2047 | 5 %
+203 | 0 % (0 %) | −0,35 (−0,26, −0,44; 0,19) | 1,00 | 1,48 | 81 % | 100 % / 100 % / 100 % / 100 % | 2, 2 | 0 | sí | 4,2, 2,6 | 2043 | 6 %
+204 | 0 % (0 %) | 0,19 (0,37, 0,01; −0,24) | 1,00 | 1,94 | 37 % | 100 % / 100 % / 100 % / 100 % | 3, 3 | 0 | sí | 5,9, 1,8 | 2047 | 6 %
+205 | 0 % (0 %) | −0,15 (0,02, −0,33; −0,09) | 1,00 | 2,01 | 58 % | 100 % / 100 % / 100 % / 100 % | 5, 5 | 0 | sí | 5,3, 2,3 | 2047 | 5 %
+206 | 0 % (0 %) | 0,28 (0,41, 0,15; −0,02) | 1,00 | 1,85 | 64 % | 100 % / 100 % / 100 % / 100 % | 2, 2 | 0 | sí | 5,3, 1,9 | 2045 | 5 %
+207 | 0 % (0 %) | −0,32 (−0,54, −0,10; −0,05) | 1,00 | 1,89 | 65 % | 100 % / 100 % / 100 % / 100 % | 3, 3 | 0 | sí | 5,7, 2,2 | 2045 | 5 %
+208 | 0 % (0 %) | −0,23 (−0,24, −0,22; 0,53) | 1,00 | 1,77 | 29 % | 100 % / 100 % / 100 % / 100 % | 3, 3 | 0 | sí | 6,0, 1,8 | 2046 | 6 %
+medias [IC 95 %]: especialización −0,07 [−0,27 a 0,13] · nichos 1,00 [1,00 a 1,00] · clases 1,75 [1,57 a 1,92] · distancia entre/dentro 1,13 [1,11 a 1,14]
+los dos especialistas más de la mitad del tiempo: 0 de 8 (IC 0 %-37 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 8 de 8 (IC 63 %-100 %)
+
+Tabla 2, 34 letras, tóxicos por zonas, años 50 a 100
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 0 % (0 %) | 0,05 (0,07, 0,02; −0,13) | 1,00 | 1,22 | 0 % | 100 % / 2 % / 2 % / 0 % | —, — | 0 | sí | 1,9, 1,2 | 531 | 1 %
+202 | 30 % (0 %) | 1,15 (0,42, 1,88; −0,03) | 3,20 | 3,10 | 31 % | 93 % / 94 % / 98 % / 1 % | 34, 34 | 0 | sí | 2,0, 2,1 | 1470 | 31 %
+203 | 0 % (0 %) | 1,69 (0,53, 2,84; −0,69) | 3,02 | 2,81 | 34 % | 100 % / 98 % / 96 % / 2 % | 46, 51 | 0 | sí | 1,8, 2,9 | 1514 | 13 %
+204 | 0 % (0 %) | 0,32 (0,20, 0,44; −0,21) | 1,90 | 1,93 | 61 % | 100 % / 99 % / 89 % / 2 % | 15, 55 | 0 | sí | 2,0, 3,0 | 1484 | 9 %
+205 | 0 % (0 %) | — (—, —; —) | 1,00 | 1,83 | 0 % | 5 % / 0 % / 0 % / 0 % | —, — | 0 | sí | 2,0, — | 26 | 6 %
+206 | 0 % (0 %) | 1,44 (0,70, 2,17; −0,72) | 1,96 | 1,47 | 12 % | 99 % / 62 % / 31 % / 1 % | 67, 85 | 0 | sí | 1,8, 2,4 | 989 | 15 %
+207 | 0 % (0 %) | 0,00 (0,01, 0,00; −0,00) | 1,00 | 1,05 | 0 % | 100 % / 3 % / 2 % / 0 % | —, — | 0 | sí | 2,3, 1,7 | 537 | 2 %
+208 | 100 % (0 %) | 2,76 (1,90, 3,62; 0,07) | 3,10 | 3,11 | 2 % | 100 % / 96 % / 93 % / 2 % | 24, 27 | 0 | sí | 2,0, 3,8 | 1487 | 21 %
+medias [IC 95 %]: especialización 1,06 [0,12 a 1,99] (n = 7) · nichos 2,02 [1,21 a 2,84] · clases 2,07 [1,37 a 2,76] · distancia entre/dentro 1,71 [1,15 a 2,28] (n = 7)
+los dos especialistas más de la mitad del tiempo: 1 de 8 (IC 0 %-53 %) · alguna zona con un tóxico poblada: 5 de 8 (IC 24 %-91 %) · el cuarto con los dos: 0 de 8 (IC 0 %-37 %)
+
+Tabla 2, 75 letras, tóxicos por zonas, años 50 a 100
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 98 % (0 %) | 5,36 (6,69, 4,03; −0,11) | 4,61 | 2,56 | 57 % | 100 % / 100 % / 100 % / 100 % | 2, 6 | 0 | sí | 9,2, 3,4 | 2045 | 5 %
+202 | 0 % (0 %) | 0,09 (0,16, 0,02; −0,09) | 1,00 | 1,67 | 8 % | 100 % / 1 % / 1 % / 0 % | —, — | 0 | sí | 1,8, 1,3 | 518 | 4 %
+203 | 94 % (0 %) | 3,48 (3,20, 3,76; −0,00) | 3,60 | 3,22 | 23 % | 100 % / 100 % / 100 % / 3 % | 29, 31 | 0 | sí | 3,2, 3,6 | 1551 | 4 %
+204 | 65 % (0 %) | 3,76 (3,27, 4,26; −0,07) | 3,37 | 2,76 | 41 % | 100 % / 99 % / 99 % / 4 % | 8, 6 | 0 | sí | 3,1, 3,8 | 1545 | 7 %
+205 | 40 % (0 %) | 2,08 (2,10, 2,06; −0,08) | 3,27 | 3,11 | 37 % | 100 % / 100 % / 100 % / 2 % | 9, 11 | 1 | sí | 2,9, 2,3 | 1547 | 4 %
+206 | 57 % (0 %) | 3,21 (3,00, 3,42; −0,01) | 3,48 | 3,04 | 34 % | 100 % / 100 % / 100 % / 3 % | 8, 15 | 0 | sí | 3,5, 3,3 | 1551 | 3 %
+207 | 62 % (0 %) | 2,75 (2,64, 2,86; −0,08) | 3,39 | 3,08 | 30 % | 100 % / 100 % / 97 % / 3 % | 45, 46 | 0 | sí | 2,8, 2,7 | 1532 | 7 %
+208 | 100 % (0 %) | 3,37 (3,30, 3,44; −0,11) | 3,67 | 3,30 | 18 % | 100 % / 100 % / 100 % / 3 % | 11, 11 | 0 | sí | 3,3, 3,2 | 1549 | 4 %
+medias [IC 95 %]: especialización 3,01 [1,75 a 4,27] · nichos 3,30 [2,45 a 4,15] · clases 2,84 [2,40 a 3,28] · distancia entre/dentro 1,27 [1,15 a 1,40]
+los dos especialistas más de la mitad del tiempo: 6 de 8 (IC 35 %-97 %) · alguna zona con un tóxico poblada: 7 de 8 (IC 47 %-100 %) · el cuarto con los dos: 1 de 8 (IC 0 %-53 %)
+
+Tabla 2, 150 letras, tóxicos por zonas, años 50 a 100
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 93 % (0 %) | 3,44 (3,07, 3,81; 0,03) | 3,59 | 3,01 | 44 % | 100 % / 100 % / 100 % / 4 % | 11, 11 | 0 | sí | 3,1, 3,8 | 1556 | 5 %
+202 | 83 % (0 %) | 4,30 (3,79, 4,81; 0,07) | 4,28 | 1,94 | 69 % | 100 % / 100 % / 100 % / 100 % | 10, 7 | 0 | sí | 5,5, 8,3 | 2047 | 7 %
+203 | 79 % (0 %) | 4,36 (4,28, 4,45; 0,04) | 4,29 | 2,72 | 52 % | 100 % / 100 % / 100 % / 82 % | 9, 8 | 0 | sí | 5,1, 6,8 | 1953 | 8 %
+204 | 81 % (0 %) | 2,97 (2,99, 2,94; −0,33) | 3,31 | 2,67 | 48 % | 100 % / 99 % / 100 % / 3 % | 3, 3 | 0 | sí | 3,0, 3,0 | 1547 | 5 %
+205 | 85 % (0 %) | 2,93 (2,88, 2,99; 0,23) | 3,61 | 3,04 | 35 % | 100 % / 97 % / 99 % / 3 % | 7, 7 | 0 | sí | 2,8, 3,3 | 1532 | 5 %
+206 | 91 % (0 %) | 3,24 (2,20, 4,28; −0,13) | 4,27 | 2,81 | 47 % | 100 % / 100 % / 100 % / 62 % | 4, 6 | 0 | sí | 3,6, 6,3 | 1851 | 5 %
+207 | 91 % (0 %) | 4,83 (3,85, 5,82; −0,25) | 4,34 | 2,21 | 63 % | 100 % / 100 % / 100 % / 100 % | 8, 7 | 0 | sí | 5,7, 8,5 | 2046 | 7 %
+208 | 27 % (0 %) | 4,85 (5,88, 3,82; −0,02) | 4,10 | 2,06 | 65 % | 100 % / 100 % / 100 % / 88 % | 7, 6 | 0 | sí | 7,4, 4,4 | 1984 | 7 %
+medias [IC 95 %]: especialización 3,87 [3,19 a 4,54] · nichos 3,97 [3,63 a 4,31] · clases 2,56 [2,20 a 2,92] · distancia entre/dentro 1,28 [1,21 a 1,36]
+los dos especialistas más de la mitad del tiempo: 7 de 8 (IC 47 %-100 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 5 de 8 (IC 24 %-91 %)
+
+Tabla 2, 150 letras, tóxicos por zonas, años 30 a 60 (para compararla con el control)
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 87 % (0 %) | 3,53 (3,40, 3,67; 0,11) | 3,53 | 2,93 | 45 % | 100 % / 100 % / 100 % / 4 % | 11, 11 | 0 | sí | 3,3, 3,5 | 1555 | 4 %
+202 | 85 % (0 %) | 4,37 (4,13, 4,62; 0,18) | 4,05 | 1,95 | 69 % | 100 % / 99 % / 100 % / 99 % | 10, 7 | 0 | sí | 6,1, 8,7 | 2035 | 14 %
+203 | 38 % (0 %) | 3,48 (3,04, 3,91; 0,26) | 3,99 | 2,37 | 57 % | 100 % / 100 % / 100 % / 61 % | 9, 8 | 0 | sí | 4,9, 4,5 | 1843 | 10 %
+204 | 68 % (0 %) | 2,45 (2,92, 1,97; 0,28) | 2,92 | 2,46 | 59 % | 100 % / 99 % / 99 % / 3 % | 3, 3 | 0 | sí | 2,9, 2,8 | 1544 | 6 %
+205 | 77 % (0 %) | 3,22 (2,77, 3,67; −0,06) | 3,27 | 2,50 | 53 % | 100 % / 100 % / 100 % / 4 % | 7, 7 | 0 | sí | 2,9, 3,3 | 1554 | 4 %
+206 | 100 % (0 %) | 3,68 (2,51, 4,86; −0,16) | 3,78 | 3,28 | 35 % | 100 % / 99 % / 100 % / 3 % | 4, 6 | 0 | sí | 2,9, 4,4 | 1549 | 5 %
+207 | 49 % (0 %) | 2,70 (2,01, 3,38; −0,17) | 3,74 | 2,23 | 62 % | 100 % / 96 % / 99 % / 75 % | 8, 7 | 0 | sí | 4,3, 6,4 | 1891 | 17 %
+208 | 68 % (0 %) | 3,76 (3,93, 3,60; 0,10) | 3,66 | 2,78 | 47 % | 100 % / 100 % / 100 % / 15 % | 7, 6 | 0 | sí | 3,8, 3,5 | 1611 | 7 %
+medias [IC 95 %]: especialización 3,40 [2,89 a 3,91] · nichos 3,62 [3,30 a 3,93] · clases 2,56 [2,21 a 2,92] · distancia entre/dentro 1,34 [1,24 a 1,44]
+los dos especialistas más de la mitad del tiempo: 6 de 8 (IC 35 %-97 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 3 de 8 (IC 9 %-76 %)
+
+Tabla 2, 150 letras, CONTROL con los tóxicos por igual, años 30 a 60
+semilla | los dos especialistas (dudosas) | especialización (r1, r2; neutra) | n.º ef. nichos | n.º ef. clases | generalistas | ocupación NO / NE / SO / SE | año en que se puebla NE, SO | zonas que se vacían | código al 5 % | nivel de quien lleva la resistencia 1, 2 | organismos | muertes dep.
+201 | 0 % (0 %) | −0,51 (−0,62, −0,41; 0,09) | 1,00 | 1,56 | 77 % | 100 % / 100 % / 100 % / 100 % | 3, 3 | 0 | sí | 5,2, 1,8 | 2047 | 6 %
+202 | 0 % (0 %) | 0,53 (0,29, 0,77; 0,17) | 1,00 | 1,91 | 65 % | 100 % / 100 % / 100 % / 100 % | 4, 4 | 0 | sí | 5,6, 3,1 | 2047 | 4 %
+203 | 0 % (0 %) | −0,62 (−0,93, −0,31; −0,08) | 1,00 | 1,24 | 90 % | 100 % / 100 % / 100 % / 100 % | 2, 2 | 0 | sí | 3,2, 3,7 | 2043 | 8 %
+204 | 0 % (0 %) | 0,38 (0,11, 0,66; −0,25) | 1,00 | 1,13 | 94 % | 100 % / 100 % / 100 % / 100 % | 3, 4 | 0 | sí | 2,2, 5,0 | 2047 | 5 %
+205 | 0 % (0 %) | 0,37 (0,38, 0,37; 0,12) | 1,00 | 1,45 | 81 % | 100 % / 100 % / 100 % / 100 % | 2, 2 | 0 | sí | 4,5, 2,4 | 2046 | 5 %
+206 | 0 % (0 %) | −1,49 (−1,75, −1,23; 0,71) | 1,00 | 1,55 | 79 % | 100 % / 100 % / 100 % / 100 % | 1, 1 | 0 | sí | 3,7, 3,6 | 2046 | 6 %
+207 | 0 % (0 %) | −0,91 (−0,10, −1,71; −0,30) | 1,00 | 1,43 | 83 % | 100 % / 100 % / 100 % / 100 % | 2, 2 | 0 | sí | 3,6, 4,7 | 2046 | 6 %
+208 | 0 % (0 %) | −0,56 (−0,10, −1,02; −0,03) | 1,00 | 1,24 | 89 % | 99 % / 99 % / 99 % / 98 % | 3, 3 | 0 | sí | 1,5, 7,4 | 2025 | 19 %
+medias [IC 95 %]: especialización −0,35 [−0,95 a 0,25] · nichos 1,00 [1,00 a 1,00] · clases 1,44 [1,23 a 1,65] · distancia entre/dentro 1,14 [1,12 a 1,15]
+los dos especialistas más de la mitad del tiempo: 0 de 8 (IC 0 %-37 %) · alguna zona con un tóxico poblada: 8 de 8 (IC 63 %-100 %) · el cuarto con los dos: 8 de 8 (IC 63 %-100 %)
+
+>> 1A (8.21). Con 34 letras y códigos corrientes, ¿se puebla alguna zona con tóxico?
+   tabla 1: 34 letras 6 de 8 (IC 35 %-97 %); 150 letras 8 de 8 (IC 63 %-100 %); con 34 letras el código llega al 5 % en 8 de 8, y quien lleva una resistencia la tiene de nivel 2,9 (la 1) y 2,3 (la 2)
+   tabla 2: 34 letras 5 de 8 (IC 24 %-91 %); 150 letras 8 de 8 (IC 63 %-100 %); con 34 letras el código llega al 5 % en 8 de 8, y quien lleva una resistencia la tiene de nivel 2,0 (la 1) y 2,4 (la 2)
+   VEREDICTO: NO CONCLUYENTE (tabla 1: HAY QUE CAMBIAR la frase: con códigos corrientes, 34 letras sí bastan / tabla 2: no se puede decidir)
+
+>> 1B (8.21). Número efectivo de nichos: 150 letras menos 34
+   tabla 1: 1,60 [0,86 a 2,35]; aparte, 150 menos 75: 0,68 [0,32 a 1,04]
+   tabla 2: 1,95 [1,11 a 2,79]; aparte, 150 menos 75: 0,68 [−0,20 a 1,55]
+   VEREDICTO: SE CONFIRMA que con más letras hay más nichos
+
+>> 1C (8.19). 75 letras: los dos especialistas a la vez, más de la mitad del tiempo (estimación)
+   tabla 1: 8 de 8 (IC 63 %-100 %)
+   tabla 2: 6 de 8 (IC 35 %-97 %)
+   las dos juntas: 14 de 16 (IC 62 %-98 %); con la tabla de la nota, 3 de 6
+   VEREDICTO: es lo normal también con otras tablas
+
+>> 1C (8.19). 150 letras: los dos especialistas a la vez, más de la mitad del tiempo (estimación)
+   tabla 1: 8 de 8 (IC 63 %-100 %)
+   tabla 2: 7 de 8 (IC 47 %-100 %)
+   las dos juntas: 15 de 16 (IC 70 %-100 %); con la tabla de la nota, 4 de 6
+   VEREDICTO: es lo normal también con otras tablas
+
+>> 1D (8.20). Especialización por zonas con 150 letras: tóxicos por zonas (años 50 a 100) menos por igual (30 a 60)
+   tabla 1: diferencia 4,52 [3,96 a 5,08]; el control solo, −0,07 [−0,27 a 0,13]; sobre la capacidad sin efecto, 4,17 [3,62 a 4,72]
+            secundario, años 30 a 60 en los dos: especialización 4,32 [3,63 a 5,00]; clases efectivas 1,37 [1,04 a 1,69]; en el control conviven dos clases o más en 8 de 8
+   tabla 2: diferencia 4,22 [3,40 a 5,04]; el control solo, −0,35 [−0,95 a 0,25]; sobre la capacidad sin efecto, 3,73 [3,05 a 4,41]
+            secundario, años 30 a 60 en los dos: especialización 3,75 [3,04 a 4,46]; clases efectivas 1,13 [0,75 a 1,50]; en el control conviven dos clases o más en 5 de 8
+   VEREDICTO: SE CONFIRMA: la especialización por zonas sale con el tablero desigual y es mucho mayor que el ruido del control
+
+>> 1E (8.23). El cuarto con los dos tóxicos, con 75 y 150 letras
+   tabla 1: poblado en 0 de 8 con 75 letras y en 3 de 8 con 150
+   tabla 2: poblado en 1 de 8 con 75 letras y en 5 de 8 con 150
+   las dos juntas: 75 letras, 1 de 16 (IC 0 %-30 %); 150 letras, 8 de 16 (IC 25 %-75 %)
+   la mayor ocupación media: 100 %
+   VEREDICTO: HAY QUE CAMBIAR la frase: «solo con 300 letras» vale solo para la tabla de la nota
+
+
+SEGUNDA COMPROBACIÓN: segunda parte (sin tóxicos) con las tablas de código 1 y 2
+Semillas completas: 201, 202, 203, 204, 205, 206, 207, 208
+
+Tabla 1, 34 letras, años 20 a 40
+semilla | suma de niveles | fotosíntesis | ataque | defensa | movilidad | reproducción | n.º ef. tipos | cazadores | tiempo con 10 % de cazadores | cubren gastos con la luz | energía de presas | organismos | muertes dep.
+201 | 22,8 | 11,2 | 0,1 | 3,1 | 0,00 | 8,4 | 1,34 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 2 %
+202 | 22,5 | 11,1 | 0,2 | 3,9 | 0,00 | 7,3 | 1,55 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+203 | 21,3 | 11,3 | 0,1 | 4,2 | 0,00 | 5,7 | 1,30 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 1 %
+204 | 19,7 | 10,8 | 0,1 | 3,5 | 0,00 | 5,3 | 1,34 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 2 %
+205 | 18,7 | 10,1 | 0,1 | 3,5 | 0,01 | 5,0 | 1,27 | 0,0 % | 0 % | 100 % | 0 % | 2043 | 15 %
+206 | 20,2 | 11,0 | 0,5 | 3,1 | 0,00 | 5,7 | 1,87 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 1 %
+207 | 18,9 | 9,0 | 0,6 | 3,0 | 0,00 | 6,4 | 1,89 | 0,1 % | 0 % | 100 % | 0 % | 2045 | 7 %
+208 | 18,7 | 9,5 | 1,0 | 2,2 | 0,32 | 5,7 | 2,24 | 14,9 % | 56 % | 85 % | 6 % | 1575 | 70 %
+medias [IC 95 %]: suma 20,34 [18,95 a 21,74] · fotosíntesis 10,50 [9,77 a 11,22] · ataque 0,32 [0,04 a 0,59] · defensa 3,30 [2,79 a 3,82] · movilidad 0,04 [−0,05 a 0,14] · reproducción 6,18 [5,22 a 7,14] · tipos 1,60 [1,30 a 1,90]
+
+Tabla 1, 51 letras, años 20 a 40
+semilla | suma de niveles | fotosíntesis | ataque | defensa | movilidad | reproducción | n.º ef. tipos | cazadores | tiempo con 10 % de cazadores | cubren gastos con la luz | energía de presas | organismos | muertes dep.
+201 | 25,7 | 10,5 | 5,7 | 5,0 | 2,64 | 1,9 | 1,59 | 1,2 % | 1 % | 99 % | 13 % | 471 | 96 %
+202 | 21,3 | 9,0 | 0,3 | 3,7 | 0,01 | 8,3 | 1,28 | 0,1 % | 0 % | 100 % | 0 % | 2044 | 3 %
+203 | 23,8 | 10,6 | 0,3 | 5,6 | 0,01 | 7,3 | 1,44 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 4 %
+204 | 24,0 | 10,2 | 0,0 | 2,7 | 0,00 | 11,0 | 1,30 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+205 | 22,5 | 10,6 | 0,7 | 5,6 | 0,08 | 5,6 | 2,08 | 0,1 % | 0 % | 100 % | 0 % | 2040 | 6 %
+206 | 26,3 | 11,6 | 0,2 | 5,0 | 0,01 | 9,5 | 1,66 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+207 | 26,1 | 11,9 | 0,1 | 6,1 | 0,39 | 7,6 | 1,90 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+208 | 21,5 | 10,8 | 0,7 | 5,8 | 0,02 | 4,2 | 1,47 | 0,0 % | 0 % | 100 % | 0 % | 2045 | 1 %
+medias [IC 95 %]: suma 23,90 [22,21 a 25,58] · fotosíntesis 10,66 [9,93 a 11,38] · ataque 0,99 [−0,61 a 2,59] · defensa 4,93 [3,96 a 5,91] · movilidad 0,39 [−0,37 a 1,16] · reproducción 6,92 [4,46 a 9,38] · tipos 1,59 [1,35 a 1,82]
+
+Tabla 1, 150 letras, años 20 a 40
+semilla | suma de niveles | fotosíntesis | ataque | defensa | movilidad | reproducción | n.º ef. tipos | cazadores | tiempo con 10 % de cazadores | cubren gastos con la luz | energía de presas | organismos | muertes dep.
+201 | 41,6 | 10,8 | 7,0 | 13,9 | 1,81 | 8,1 | 3,00 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 2 %
+202 | 29,9 | 10,1 | 0,4 | 7,1 | 0,33 | 11,8 | 2,12 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 2 %
+203 | 37,9 | 11,4 | 3,5 | 13,6 | 0,28 | 9,2 | 2,58 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 3 %
+204 | 38,1 | 11,0 | 6,4 | 11,9 | 0,11 | 8,8 | 1,68 | 0,3 % | 0 % | 100 % | 0 % | 2041 | 14 %
+205 | 38,5 | 9,4 | 5,2 | 13,5 | 1,20 | 9,2 | 3,22 | 0,2 % | 0 % | 100 % | 0 % | 2047 | 3 %
+206 | 32,4 | 11,1 | 2,5 | 10,2 | 0,33 | 8,3 | 2,51 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 2 %
+207 | 33,5 | 11,2 | 1,7 | 11,5 | 0,26 | 8,7 | 2,29 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+208 | 36,8 | 11,1 | 4,3 | 8,7 | 1,20 | 11,6 | 1,69 | 0,2 % | 0 % | 100 % | 0 % | 2039 | 20 %
+medias [IC 95 %]: suma 36,09 [32,86 a 39,31] · fotosíntesis 10,77 [10,20 a 11,34] · ataque 3,87 [1,97 a 5,77] · defensa 11,29 [9,23 a 13,35] · movilidad 0,69 [0,17 a 1,21] · reproducción 9,47 [8,27 a 10,68] · tipos 2,39 [1,92 a 2,85]
+
+Tabla 2, 34 letras, años 20 a 40
+semilla | suma de niveles | fotosíntesis | ataque | defensa | movilidad | reproducción | n.º ef. tipos | cazadores | tiempo con 10 % de cazadores | cubren gastos con la luz | energía de presas | organismos | muertes dep.
+201 | 22,2 | 9,7 | 1,7 | 8,5 | 0,04 | 2,3 | 1,76 | 0,0 % | 0 % | 100 % | 0 % | 2043 | 4 %
+202 | 21,9 | 10,9 | 1,8 | 6,2 | 0,01 | 3,0 | 1,99 | 0,1 % | 0 % | 100 % | 0 % | 2043 | 8 %
+203 | 22,8 | 11,0 | 0,6 | 6,1 | 0,02 | 5,2 | 1,39 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 3 %
+204 | 22,8 | 9,8 | 0,6 | 6,5 | 0,47 | 5,5 | 2,09 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 1 %
+205 | 22,5 | 10,8 | 0,7 | 8,4 | 0,00 | 2,6 | 1,39 | 0,0 % | 0 % | 100 % | 0 % | 2044 | 2 %
+206 | 27,2 | 9,7 | 2,8 | 5,7 | 0,21 | 8,8 | 1,71 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 1 %
+207 | 21,6 | 9,9 | 0,4 | 3,3 | 0,02 | 7,9 | 1,56 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+208 (extinguida: fuera de las medias) | 12,1 | 7,5 | 1,2 | 1,0 | 0,00 | 2,4 | 1,00 | 0,0 % | 0 % | 100 % | 3 % | 1 | 100 %
+medias [IC 95 %]: suma 23,00 [21,23 a 24,77] (n = 7) · fotosíntesis 10,25 [9,70 a 10,81] (n = 7) · ataque 1,22 [0,40 a 2,05] (n = 7) · defensa 6,38 [4,77 a 7,99] (n = 7) · movilidad 0,11 [−0,05 a 0,27] (n = 7) · reproducción 5,03 [2,62 a 7,44] (n = 7) · tipos 1,70 [1,45 a 1,96] (n = 7)
+
+Tabla 2, 51 letras, años 20 a 40
+semilla | suma de niveles | fotosíntesis | ataque | defensa | movilidad | reproducción | n.º ef. tipos | cazadores | tiempo con 10 % de cazadores | cubren gastos con la luz | energía de presas | organismos | muertes dep.
+201 | 27,9 | 11,3 | 0,5 | 6,8 | 2,47 | 6,9 | 2,24 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+202 | 26,8 | 11,0 | 0,6 | 5,9 | 0,13 | 9,2 | 1,78 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 4 %
+203 | 26,7 | 11,4 | 0,5 | 7,0 | 2,43 | 5,5 | 2,06 | 0,0 % | 0 % | 100 % | 0 % | 2046 | 2 %
+204 | 28,1 | 9,0 | 0,4 | 7,4 | 0,13 | 11,1 | 1,37 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 2 %
+205 | 33,8 | 9,3 | 5,9 | 11,6 | 3,00 | 4,0 | 1,62 | 0,0 % | 0 % | 100 % | 0 % | 2041 | 8 %
+206 | 25,5 | 9,1 | 2,5 | 7,7 | 0,01 | 6,1 | 1,49 | 1,6 % | 4 % | 98 % | 2 % | 1938 | 52 %
+207 | 21,9 | 9,5 | 2,2 | 5,8 | 0,10 | 4,3 | 1,35 | 0,2 % | 1 % | 100 % | 0 % | 2034 | 14 %
+208 | 26,9 | 10,9 | 0,7 | 7,1 | 0,29 | 7,9 | 2,40 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 2 %
+medias [IC 95 %]: suma 27,20 [24,46 a 29,95] · fotosíntesis 10,19 [9,32 a 11,06] · ataque 1,65 [0,07 a 3,24] · defensa 7,41 [5,91 a 8,92] · movilidad 1,07 [−0,02 a 2,17] · reproducción 6,88 [4,85 a 8,91] · tipos 1,79 [1,45 a 2,12]
+
+Tabla 2, 150 letras, años 20 a 40
+semilla | suma de niveles | fotosíntesis | ataque | defensa | movilidad | reproducción | n.º ef. tipos | cazadores | tiempo con 10 % de cazadores | cubren gastos con la luz | energía de presas | organismos | muertes dep.
+201 | 35,6 | 11,0 | 0,9 | 7,9 | 2,39 | 13,4 | 2,96 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 1 %
+202 | 32,5 | 9,3 | 0,4 | 9,4 | 1,91 | 11,5 | 2,20 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+203 | 32,0 | 9,9 | 0,4 | 7,8 | 1,38 | 12,6 | 2,55 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 1 %
+204 | 33,3 | 10,2 | 2,7 | 8,1 | 0,42 | 12,0 | 2,49 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 1 %
+205 | 33,5 | 11,6 | 0,5 | 8,3 | 1,59 | 11,6 | 2,41 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 3 %
+206 | 34,2 | 10,3 | 1,1 | 9,3 | 1,21 | 12,4 | 3,45 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 2 %
+207 | 31,5 | 11,0 | 0,6 | 6,7 | 2,58 | 10,6 | 2,29 | 0,0 % | 0 % | 100 % | 0 % | 2047 | 2 %
+208 | 38,3 | 10,8 | 1,8 | 11,5 | 1,26 | 13,0 | 3,21 | 0,1 % | 0 % | 100 % | 0 % | 2047 | 1 %
+medias [IC 95 %]: suma 33,87 [32,04 a 35,71] · fotosíntesis 10,49 [9,87 a 11,11] · ataque 1,05 [0,38 a 1,72] · defensa 8,63 [7,43 a 9,83] · movilidad 1,59 [1,01 a 2,17] · reproducción 12,12 [11,37 a 12,86] · tipos 2,70 [2,31 a 3,08]
+
+>> 2A (8.10). Suma de los niveles (estimación, sin veredicto). Con la tabla de la nota, 15,1 con 34 letras y 32,2 con 150
+   tabla 1: 34 letras 20,3 [19,0 a 21,7]; 51 letras 23,9 [22,2 a 25,6]; 150 menos 34: 15,7 [12,4 a 19,1]
+            150 menos 34, capacidad a capacidad: fotosíntesis 0,3 [−0,6 a 1,1] · ataque 3,6 [1,6 a 5,5] · defensa 8,0 [5,9 a 10,1] · movilidad 0,6 [0,1 a 1,2] · reproducción 3,3 [1,9 a 4,7]
+   tabla 2: 34 letras 23,0 [21,2 a 24,8] (n = 7); 51 letras 27,2 [24,5 a 30,0]; 150 menos 34: 10,9 [8,6 a 13,2] (n = 7)
+            150 menos 34, capacidad a capacidad: fotosíntesis 0,2 [−0,5 a 1,0] (n = 7) · ataque −0,2 [−1,1 a 0,8] (n = 7) · defensa 2,2 [0,4 a 4,1] (n = 7) · movilidad 1,5 [0,9 a 2,1] (n = 7) · reproducción 7,1 [4,7 a 9,5] (n = 7)
+
+>> 2B (8.11). Con 34 letras, la defensa
+   tabla 1: fotosíntesis 10,5 [9,8 a 11,2], la menor 9,0 (sin 7,07 no se vive: no se juzga); mitad de la defensa con 150 letras menos la defensa con 34: 2,34 [1,26 a 3,42]; reproducción de más de 5 en 8 y de menos de 2 en 0
+   tabla 2: fotosíntesis 10,3 [9,7 a 10,8] (n = 7), la menor 9,7 (sin 7,07 no se vive: no se juzga); mitad de la defensa con 150 letras menos la defensa con 34: −2,07 [−3,71 a −0,43] (n = 7); reproducción de más de 5 en 4 y de menos de 2 en 0
+   VEREDICTO: DEPENDE DE LA TABLA (tabla 1: SE CONFIRMA: se queda en menos de la mitad de la que hay con 150 letras / tabla 2: HAY QUE CAMBIAR la frase: conserva más de la mitad). La tabla 1 es la que cambia casi solo lo raro del código: apoyarse en ella
+
+>> 2B (8.11). Con 34 letras, la reproducción
+   VEREDICTO: NO CONCLUYENTE (tabla 1: la conservan casi todas las poblaciones / tabla 2: no se puede decidir)
+
+>> 2C (8.12). Cazadores (10 % o más de la población) durante más de la mitad del tiempo
+   1 de 48 (IC 0 %-11 %) simulaciones: tabla 1, 34 letras: 1 · tabla 1, 51 letras: 0 · tabla 1, 150 letras: 0 · tabla 2, 34 letras: 0 · tabla 2, 51 letras: 0 · tabla 2, 150 letras: 0
+   VEREDICTO: NO CONCLUYENTE
+
+>> 2D (8.13). Número efectivo de tipos: 150 letras menos 34
+   tabla 1: 0,78 [0,27 a 1,30]
+   tabla 2: 0,99 [0,57 a 1,41] (n = 7)
+   VEREDICTO: SE CONFIRMA: hay más tipos con el cromosoma largo (la medida cuenta códigos)

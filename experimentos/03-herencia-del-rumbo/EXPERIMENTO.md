@@ -159,26 +159,32 @@ En el año 0 todas las franjas están entre 0,39 y 0,56.
 
 ## Hallazgos
 
-1. **A la larga ganan los herederos.** En el tablero pequeño, donde da tiempo a verlo, quedan
-   solos en las seis semillas: primero desaparecen los errantes (años 30 a 117) y después
-   los que tienen rumbo (años 255 a 370). Si entre estas dos últimas no hubiera diferencia,
-   lo esperable sería que ganara cada una en la mitad de las semillas.
-2. **La ventaja de heredar el rumbo es pequeña y lenta.** En el tablero por defecto, a los 60
-   años hay empate entre los que tienen rumbo y los herederos (tres semillas para cada uno).
-   En el tablero pequeño, los que tienen rumbo tardan entre dos y diez veces más en
-   extinguirse que los errantes.
-3. **La fidelidad evoluciona hacia valores altos.** Con solo herederos pasa de 0,50 a 0,64 en
-   200 años y sube en las seis semillas; en el tablero pequeño acaba entre 0,64 y 0,81. Los
-   herederos de fidelidad baja van desapareciendo.
-4. **No se sabe todavía dónde se detiene.** A los 200 años la fidelidad sigue subiendo, a
-   razón de una décima por siglo. Estos datos no distinguen entre que tienda a 1 (heredar
-   siempre) o a un valor intermedio alto.
-5. **Al principio pasa lo contrario.** En los primeros 10 años la fidelidad baja a 0,44, y lo
-   hace en las seis semillas. Es la fase en que la población inicial, que parte con
-   velocidades altas, se reparte por el tablero. Después se recupera y sigue subiendo.
-6. **En 60 años este efecto no se ve.** Con el experimento principal la fidelidad parece un
-   gen sin efecto (media 0,49, reparto plano). Hacen falta siglos para que asome: sirve de
-   aviso para no dar por neutro un gen con una sola tanda corta.
+1. **A la larga ganan los herederos, en el tablero pequeño.** Allí, donde da tiempo a verlo,
+   quedan solos en las seis semillas: primero desaparecen los errantes (años 30 a 117) y después
+   los que tienen rumbo (años 255 a 370). Si entre estas dos últimas no hubiera diferencia, lo
+   esperable sería que ganara cada una en la mitad de las semillas.
+2. **La ventaja de heredar el rumbo tarda en verse.** En el tablero por defecto, a los 60 años no
+   se distingue: los que tienen rumbo y los herederos ganan en tres semillas cada uno, y los
+   herederos son el 47 % de los dos (intervalo del 95 %, del 36 % al 58 %). En el tablero pequeño,
+   los que tienen rumbo tardan entre dos y diez veces más en extinguirse que los errantes.
+3. **La fidelidad evoluciona hacia valores altos.** Con solo herederos pasa de 0,50 a 0,64 en 200
+   años y sube en las seis semillas; en el tablero pequeño acaba entre 0,64 y 0,81. Los herederos
+   de fidelidad baja van desapareciendo. La referencia de 0,5 es la que daría la teoría sin
+   selección: no hay un gen testigo de la fidelidad.
+4. **No se sabe todavía dónde se detiene.** A los 200 años la fidelidad sigue subiendo, a razón de
+   una décima por siglo. Estos datos no distinguen entre que tienda a 1 (heredar siempre) o a un
+   valor intermedio alto. *En revisión: ya comprobado (30-12-2026): en 64 × 32, empezando arriba baja a 0,75 y empezando
+   abajo va por 0,34 a los 150 años; no se sabe dónde se detiene. La redacción nueva está propuesta
+   y sin aprobar en [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
+5. **Al principio pasa lo contrario.** En los primeros 10 años la fidelidad baja a 0,44, y lo hace
+   en las seis semillas. Es la fase en que la población inicial, que parte con velocidades altas,
+   se reparte por el tablero. Después se recupera y sigue subiendo. *En revisión: ya comprobado (30-12-2026): con 12 semillas nuevas, no concluyente (−0,023 [−0,055,
+   0,009]). La redacción nueva está propuesta y sin aprobar en
+   [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
+6. **En 60 años este efecto no se ve.** Con las tres especies la fidelidad no se distingue de la
+   de un gen sin efecto (media 0,49, intervalo del 95 % de 0,40 a 0,58; reparto plano). Hacen
+   falta siglos para que asome: sirve de aviso para no dar por neutro un gen con una sola tanda
+   corta.
 7. **Los errantes pierden igual que en el experimento 2**, con tres especies y al mismo
    ritmo: del 34 % al 6 % en 60 años.
 8. **Sin estaciones, la fidelidad baja.** En el tablero pequeño, con estaciones sube en todas
@@ -196,8 +202,9 @@ En el año 0 todas las franjas están entre 0,39 y 0,56.
   se toma siempre en el equinoccio de marzo; habría que mirar el rumbo respecto al polo más
   cercano, por hemisferio y por estación.
 - Tampoco está explicada la bajada inicial de la fidelidad (hallazgo 5).
-- El hallazgo 1 sale de seis semillas en el tablero pequeño. Que ganen los herederos en las
-  seis tendría una probabilidad de 1 entre 64 si las dos especies con rumbo fueran
-  equivalentes; es un indicio fuerte, no una certeza. En el tablero por defecto no se ha
-  simulado lo bastante para ver extinguirse a los que tienen rumbo.
+- El hallazgo 1 sale de seis semillas en el tablero pequeño. Que ganen los herederos en las seis
+  tendría una probabilidad de 1 entre 64 si las dos especies con rumbo fueran equivalentes (que
+  ganara la misma en las seis, fuera la que fuera, 1 entre 32: p = 0,03); es un indicio, no una
+  certeza. En el tablero por defecto no se ha simulado lo bastante para ver extinguirse a los que
+  tienen rumbo.
 - No se ha medido el desplazamiento en vida de los herederos por separado.

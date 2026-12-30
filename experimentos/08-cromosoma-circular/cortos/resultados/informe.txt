@@ -1,0 +1,28 @@
+¿Por qué los cromosomas cortos no pueblan las zonas con tóxico?
+
+serie | terminadas | cruzan | año del cruce | años en total | cruces por siglo | nacimientos (millones) | cruces por millón | nacidos viables nuevos | cruces por cada uno | se extinguen
+base-L34 | 8 | 6 | 45,2 9,78 >300 >300 127 53,5 35,5 25,3 | 887 | 0,68 | 13 | 0,48 | 36 | 0,17 | 0
+alivio-L34 | 8 | 8 | 99,9 28,5 80,4 47,4 29 124 163 199 | 762 | 1 | 9,9 | 0,81 | 100 | 0,08 | 0
+exigente-L34 | 8 | 6 | 295 >300 65,7 >300 89,7 144 85,8 7,02 | 1260 | 0,48 | 8,6 | 0,7 | 86 | 0,07 | 0
+base-L51 | 8 | 7 | 65,6 165 58 23,1 >22,8 144 50 46,9 | 562 | 1,2 | 7,1 | 0,99 | 115 | 0,061 | 1
+base-L150 | 8 | 8 | 12,5 66,1 23,2 27,6 32,8 16,5 23,5 62,9 | 255 | 3,1 | 3,3 | 2,5 | 59 | 0,14 | 0
+alivio-L150 | 8 | 8 | 16,6 29,1 35,1 3,2 1,57 12,5 21,2 20,8 | 129 | 6,2 | 1,7 | 4,6 | 95 | 0,084 | 0
+
+Crías capaces de vivir con un tóxico que se esperan al año, hasta el año 100 o el cruce
+serie | por ganar el código | nacimientos al año | códigos ganados por millón | con madre de fotosíntesis bastante | y sin romperla | letras libres | fotosíntesis de las madres | madres con 13 o más | parte que viene de ganar el código | nacidos viables: contados / esperados | sin perder reproducción ni defensa | códigos ganados / dos sin efecto
+base-L34 | 0,018 | 12200 | 720 | 0 % | 59 % | 8,91 | 10,4 | 2 % | 24 % | 32 / 33 | 24 % | 2
+alivio-L34 | 0,058 | 12900 | 140 | 13 % | 25 % | 19,2 | 11,2 | 26 % | 63 % | 40 / 51 | 100 % | 0,71
+exigente-L34 | 0,029 | 7000 | 320 | 2 % | 57 % | 7,61 | 12,5 | 61 % | 33 % | 52 / 52 | 55 % | 1,5
+base-L51 | 0,077 | 12400 | 780 | 1 % | 68 % | 21,5 | 10,3 | 6 % | 46 % | 95 / 71 | 53 % | 1,1
+base-L150 | 0,2 | 12800 | 1600 | 1 % | 87 % | 116 | 9,98 | 5 % | 75 % | 59 / 63 | 94 % | 0,89
+alivio-L150 | 0,51 | 13400 | 970 | 5 % | 85 % | 136 | 11 | 13 % | 80 % | 95 / 79 | 100 % | 0,74
+
+Veredictos (criterios fijados antes de simular)
+1 (tiempo, 34 letras). no concluyente: cruzan 6 de 8 en 300 años ([35 a 97] %)
+1 (tiempo, 51 letras). BASTA CON ESPERAR 300 años: cruzan 7 de 8 en 300 años ([47 a 100] %)
+2 (sitio: 34 letras sin ataque, movilidad ni reproducción). no concluyente: 8 frente a 6 cruces; p = 0,35; por año, × 1,6 [0,47 a 5,4]; por nacimiento, × 1,7 [0,62 a 4,9] (90 %)
+2, control (150 letras). no se ve que acelere donde sobra sitio, pero el intervalo no descarta que lo doble: 8 frente a 8 cruces; p = 0,072; por año, × 2 [0,65 a 6,1]; por nacimiento, × 1,9 [0,73 a 4,9] (90 %)
+3 (qué falta: 150 frente a 34 letras). no concluyente: no está claro que con 150 letras salgan más crías capaces: × 11 [1,9 a 230]; de esa diferencia, sitio 0,5 [0,31 a 1,8] · foto 0,48 [-0,85 a 0,69] · ritmo 0,018 [-0,062 a 0,17]. Por separado: nacimientos × 1, códigos ganados × 2,2, madre con fotosíntesis × 3,1, sin romper × 1,5
+3 bis (madres con fotosíntesis de 13 o más, 34 letras). LA FOTOSÍNTESIS SUBE CUANDO NO COMPITE con otras capacidades: 23 % con el alivio y 5 % sin él; p = 0,0014. Por simulación: 42 % 19 % 8 % 12 % 12 % 28 % 37 % 24 % frente a 2 % 15 % 0 % 0 % 1 % 1 % 10 % 12 %
+4 (fotosíntesis: zona limpia más exigente). no concluyente (fotosíntesis +2,1): 6 frente a 6 cruces; p = 0,73; por año, × 0,7 [0,19 a 2,6]; por nacimiento, × 1,5 [0,48 a 4,5] (90 %)
+5 (¿nacen y no prosperan?). no concluyente: 36 nacidos capaces con 34 letras y 59 con 150; cruces por cada uno, × 1,2 [0,35 a 4]

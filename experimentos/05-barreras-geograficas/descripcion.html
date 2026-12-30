@@ -1,0 +1,89 @@
+<!-- Descripción del experimento 5 que enseña la app debajo de las gráficas.
+     Las rutas son relativas a esta carpeta. Mapas: herramientas/capturas.mjs.
+     Gráficas: node experimentos/05-barreras-geograficas/analisis/graficas.mjs -->
+<h3>5 · Barreras geográficas</h3>
+<p class="pregunta">Si se divide el ecosistema en regiones casi aisladas, ¿se vuelve más estable o más inestable? ¿Favorecen las barreras la deriva genética, es decir, que cada región cambie por azar a su manera?</p>
+
+<div class="resumen">
+  <h4>En resumen</h4>
+  <ul>
+    <li><strong>El mismo mundo del experimento 6, con paredes.</strong> Cada organismo reparte 100 unidades entre atacar, hacer la fotosíntesis y defenderse. Las paredes forman una cuadrícula, y solo se pasa de una región a otra por unos pocos huecos.</li>
+    <li><strong>Cada tablero con paredes se compara con el mismo tablero sin ellas:</strong> regiones de 32, 16 u 8 casillas de lado, con más o menos huecos, seis semillas y 40 años.</li>
+    <li><strong>Las regiones se separan más con barreras, siempre.</strong> Pero la mayor parte de la diferencia ya está en el primer año: depende de quién le tocó a cada región al empezar.</li>
+    <li><strong>Que convivan más o menos estrategias depende del mundo.</strong> Sin estaciones, casi lo mismo con barreras que sin ellas. Con estaciones, bastantes menos: unas 5 en vez de 8.</li>
+    <li><strong>No se ha podido medir si así se tarda más en extinguirse:</strong> en 40 años no se extinguió nadie en ningún tablero.</li>
+  </ul>
+</div>
+
+<h4>Las reglas</h4>
+<p>Todo lo demás es como en el <a href="https://github.com/salasgar/Ecosystems2027/blob/main/experimentos/06-ataque-fotosintesis-defensa/EXPERIMENTO.md">experimento 6</a>. Lo nuevo:</p>
+<ul>
+  <li><strong>Las paredes</strong> son casillas prohibidas. Nadie puede saltar por encima ni tener crías al otro lado: solo se cruza por los huecos. Sí se puede atacar a un vecino en diagonal junto a la esquina de una pared.</li>
+  <li><strong>Los huecos</strong> están repartidos al azar y ocupan el 4, el 8 o el 16 % de la pared. Desde cualquier región se puede llegar a cualquier otra, aunque sea dando un rodeo.</li>
+  <li><strong>Los genes testigo</strong> mutan como los demás y no hacen nada. Sirven para medir el azar: si dos regiones se diferencian en ellos, no es porque a una le convenga ser distinta.</li>
+</ul>
+
+<h4>Dos mundos</h4>
+<p>Primero se probó en el mundo que carga la app, sin estaciones ni latitud: todas las regiones reciben la misma luz. Después, en otro más grande (228 × 164), con estaciones, latitud, dos tipos de ataque y organismos que reconocen a sus parientes. En el primero la guerra se apaga en unos años; en el segundo no se apaga nunca.</p>
+
+<h4>Así se ve</h4>
+<p>Cada organismo se pinta con tres colores a la vez: rojo según su ataque, verde según su fotosíntesis y azul según su defensa. Las paredes son las líneas marrones.</p>
+<div class="pareja">
+  <figure>
+    <img class="mapa" src="imagenes/sin-estaciones-control-5.png" alt="Mapa lleno en verdes y verdes azulados, en manchas de bordes difusos" width="512" height="256">
+    <figcaption>Sin estaciones, sin barreras, año 5.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/sin-estaciones-r08-h08-5.png" alt="El mismo mapa con paredes marrones en cuadrícula: casi todas las cuadrículas tienen un tono propio, unas verde vivo y otras verde azulado" width="512" height="256">
+    <figcaption>El mismo mundo con regiones de 8 × 8 y un 8 % de huecos, año 5.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/con-estaciones-control-3.png" alt="Mapa con los polos vacíos y el centro en manchas grandes y mezcladas de verdes, azules, morados y rojos" width="684" height="492">
+    <figcaption>Con estaciones, sin barreras, año 3.</figcaption>
+  </figure>
+  <figure>
+    <img class="mapa" src="imagenes/con-estaciones-r16-h04-3.png" alt="El mismo mundo con paredes: cada cuadrícula es casi de un solo color, y varias cuadrículas vecinas comparten el mismo" width="684" height="492">
+    <figcaption>El mismo mundo con regiones de 16 × 16 y un 4 % de huecos, año 3.</figcaption>
+  </figure>
+</div>
+
+<h4>¿Más estable?</h4>
+<p>Aquí se llamó estable al ecosistema que tarda más en extinguirse y en el que conviven muchas estrategias distintas. Lo primero no se ha podido medir, porque nadie se extinguió. Lo segundo sale distinto en cada mundo:</p>
+<figure>
+  <img src="imagenes/estrategias.svg" alt="Dos gráficas de líneas con las estrategias que conviven en el tablero. Sin estaciones, entre 4,7 y 5 al final en todos los casos. Con estaciones, sin barreras sube de 6 a 8 y con barreras baja a 5" width="680" height="336">
+  <figcaption>El «número efectivo» cuenta las estrategias según lo abundantes que son: 5 quiere decir tanta variedad como cinco estrategias igual de frecuentes. Medias de seis semillas.</figcaption>
+</figure>
+<ol>
+  <li><strong>Sin estaciones, casi igual.</strong> Solo hay más estrategias con las regiones más pequeñas y cerradas: 5,0 en vez de 4,7.</li>
+  <li><strong>Con estaciones, menos.</strong> Con regiones de 16, 5,0 en vez de 8,2, en las seis semillas. Con regiones de 8, 5,2 en vez de 8,2, en cinco de las seis.</li>
+  <li><strong>Dentro de cada región hay menos variedad.</strong> Con estaciones, cada región se queda casi con una sola estrategia, y en el mapa de arriba se ve que varias regiones vecinas comparten la misma.</li>
+  <li><strong>La guerra es más suave.</strong> Con regiones de 8 hay unas cuatro veces menos muertes por depredación, en los dos mundos. En el mundo sin estaciones, eso sí, la paz tarda más en llegar a todas partes.</li>
+</ol>
+
+<h4>¿Más deriva?</h4>
+<figure>
+  <img src="imagenes/separacion.svg" alt="Dos gráficas de líneas con la separación entre regiones del año 1 al 40. Con barreras es siempre mayor. Sin estaciones baja con los años; con estaciones se queda cerca de 0,9 con barreras y de 0,4 sin ellas" width="680" height="354">
+  <figcaption>Medias de seis semillas. Las líneas de trazos son las mismas regiones, medidas en el tablero sin paredes.</figcaption>
+</figure>
+<ol start="5">
+  <li><strong>Sí: las regiones acaban más distintas con barreras</strong> en las 60 parejas de simulaciones, y más cuanto más pequeñas son las regiones y menos huecos hay.</li>
+  <li><strong>Pero casi todo viene del principio.</strong> Cada región se llena con los descendientes de los pocos que cayeron en ella. Después, sin estaciones, la diferencia con el tablero sin paredes ya no crece. Con estaciones sí crece algo, porque las paredes conservan lo que sin ellas se va mezclando.</li>
+  <li><strong>Las regiones acaban con estrategias distintas, pero no hay señal clara de que sea por adaptarse a su clima.</strong> En el mundo con estaciones, el ataque y la defensa se diferencian de una región a otra casi lo mismo que los genes que no hacen nada.</li>
+</ol>
+
+<h4>Qué mirar en la app</h4>
+<ul>
+  <li>Al cargar el experimento salen las paredes de regiones de 16 con un 8 % de huecos. Con las herramientas de dibujo puedes borrar un trozo de pared o pintar otra; quien esté en una casilla que pintas, muere.</li>
+  <li>En «Color», elige un testigo: se ve cómo cada región tiene su propio tono desde muy pronto.</li>
+  <li>Prueba a quitar todas las barreras a mitad de la simulación.</li>
+</ul>
+
+<h4>Lo que no se sabe todavía</h4>
+<ul>
+  <li><strong>Qué pasaría en mucho más tiempo.</strong> 40 años no bastan para saber en cuánto se queda la separación.</li>
+  <li><strong>Qué parte se debe a aislar y cuál a quitar sitio.</strong> Las paredes ocupan entre el 4 y el 22 % del tablero.</li>
+  <li><strong>Qué diferencia de los dos mundos cambia el resultado.</strong> No solo cambian las estaciones: también el tamaño, los tipos de ataque y el parentesco.</li>
+  <li><strong>Qué pasa si se quitan las paredes al cabo de los años.</strong> ¿Invade una región a las demás?</li>
+</ul>
+
+<p class="pie-desc">Conclusiones redactadas por Claude y dadas por buenas el 30-12-2026 por encargo de Juan Luis. Todas las cifras, las decisiones y las órdenes para repetirlo están en la ficha, <code>experimentos/05-barreras-geograficas/EXPERIMENTO.md</code>.</p>
