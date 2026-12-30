@@ -40,16 +40,46 @@ semilla | arranque (años) | conviven los dos | y dependen de su nutriente | sep
 conviven los dos especialistas: 1 de 8 (IC 0 % a 53 %) · además dependen de su nutriente: 0 de 8 (IC 0 % a 37 %)
 medias de 8: separación 0,31 [0,17 a 0,45] · formas efectivas 2,26 [1,69 a 2,82] · nivel sobre la sin efecto: absorción 1 1,40 [0,59 a 2,20], absorción 2 1,00 [0,28 a 1,72]
 
-Por zonas, luz 4, 75 letras (zonas-l4-L75), 1 de 8 simulaciones
+Por zonas, luz 4, 75 letras (zonas-l4-L75), 8 de 8 simulaciones
 semilla | arranque (años) | conviven los dos | y dependen de su nutriente | separación | ninguno / solo 1 / solo 2 / ambos | formas ef. | en el NO: ambos, uno | nivel sobre la sin efecto (1, 2) | «aprovechan» la sin efecto | fotosíntesis NO/NE/SO/SE | ocupación | códigos al 5 % (años 1, 2) | energía de nutrientes | muertes dep. | min
 301 | 1,2 | 0 % | 0 % | −0,01 | 96 % / 3 % / 2 % / 0 % | 1,09 | 0 %, 6 % | −0,0, 0,0 | 1 % | 10,4/10,7/10,5/10,4 | 100 %/100 %/100 %/100 % | 10,6, 3,6 | 0 % | 5 % | 94
-conviven los dos especialistas: 0 de 1 (IC 0 % a 98 %) · además dependen de su nutriente: 0 de 1 (IC 0 % a 98 %)
+302 | 0,6 | 0 % | 0 % | 0,00 | 98 % / 1 % / 1 % / 0 % | 1,04 | 0 %, 3 % | 0,0, 0,0 | 0 % | 10,6/10,5/10,4/10,5 | 100 %/100 %/100 %/100 % | 0,2, 23,8 | 0 % | 7 % | 8
+303 | 1,3 | 0 % | 0 % | −0,01 | 97 % / 1 % / 2 % / 0 % | 1,05 | 0 %, 2 % | −0,0, 0,0 | 1 % | 9,8/9,6/9,8/9,8 | 100 %/100 %/100 %/100 % | 1,5, 36,1 | 0 % | 5 % | 8
+304 | 1,0 | 0 % | 0 % | 0,00 | 99 % / 0 % / 0 % / 0 % | 1,01 | 0 %, 1 % | 0,0, −0,0 | 0 % | 10,4/10,2/10,0/10,0 | 100 %/100 %/100 %/100 % | 5,4, 10,2 | 0 % | 3 % | 8
+305 | 1,5 | 0 % | 0 % | 0,12 | 64 % / 1 % / 35 % / 0 % | 1,86 | 0 %, 50 % | 0,0, 1,3 | 1 % | 9,9/10,0/9,9/10,0 | 100 %/100 %/100 %/100 % | 7,5, 0,2 | 3 % | 7 % | 8
+306 | 0,5 | 0 % | 0 % | −0,03 | 93 % / 0 % / 6 % / 0 % | 1,15 | 0 %, 8 % | 0,0, 0,1 | 0 % | 9,8/10,1/10,0/10,2 | 100 %/100 %/100 %/100 % | 9,0, 12,9 | 0 % | 4 % | 8
+307 | 1,5 | 0 % | 0 % | 0,00 | 86 % / 13 % / 0 % / 0 % | 1,31 | 0 %, 22 % | 0,3, 0,0 | 0 % | 10,7/10,8/10,8/10,5 | 100 %/100 %/100 %/100 % | 2,1, 1,0 | 1 % | 3 % | 8
+308 | 0,9 | 0 % | 0 % | 0,06 | 90 % / 8 % / 2 % / 0 % | 1,24 | 0 %, 18 % | 0,4, −0,0 | 0 % | 9,8/9,8/9,8/10,0 | 100 %/100 %/100 %/100 % | 0,8, 35,4 | 1 % | 4 % | 8
+conviven los dos especialistas: 0 de 8 (IC 0 % a 37 %) · además dependen de su nutriente: 0 de 8 (IC 0 % a 37 %)
+medias de 8: separación 0,02 [−0,02 a 0,06] · formas efectivas 1,22 [0,98 a 1,45] · nivel sobre la sin efecto: absorción 1 0,09 [−0,04 a 0,22], absorción 2 0,18 [−0,19 a 0,56]
 
-Apoyo: por zonas, luz 2,4, 51 letras (zonas-l2.4-L51): sin simulaciones
+Apoyo: por zonas, luz 2,4, 51 letras (zonas-l2.4-L51), 8 de 8 simulaciones
+semilla | arranque (años) | conviven los dos | y dependen de su nutriente | separación | ninguno / solo 1 / solo 2 / ambos | formas ef. | en el NO: ambos, uno | nivel sobre la sin efecto (1, 2) | «aprovechan» la sin efecto | fotosíntesis NO/NE/SO/SE | ocupación | códigos al 5 % (años 1, 2) | energía de nutrientes | muertes dep. | min
+301 | 1,1 | 0 % | 0 % | 0,05 | 90 % / 7 % / 3 % / 0 % | 1,22 | 0 %, 18 % | 0,2, 0,1 | 1 % | 13,8/13,8/13,9/13,9 | 99 %/99 %/99 %/99 % | 30,1, 32,9 | 1 % | 12 % | 7
+302 | 1,2 | 0 % | 0 % | 0,16 | 87 % / 0 % / 13 % / 0 % | 1,30 | 0 %, 16 % | −0,0, 0,7 | 3 % | 13,6/13,3/13,9/13,8 | 100 %/100 %/100 %/100 % | 16,5, 14,2 | 2 % | 3 % | 7
+303 | 2,2 | 0 % | 0 % | 0,01 | 88 % / 0 % / 12 % / 0 % | 1,28 | 0 %, 35 % | 0,0, 0,2 | 0 % | 13,5/13,9/13,9/13,9 | 100 %/100 %/100 %/100 % | 0,0, 18,0 | 2 % | 3 % | 7
+304 | 2,7 | 14 % | 8 % | 0,54 | 12 % / 65 % / 5 % / 19 % | 2,13 | 9 %, 85 % | 7,3, 2,3 | 2 % | 7,6/11,2/7,5/13,1 | 99 %/51 %/97 %/38 % | 0,2, 1,0 | 33 % | 17 % | 4
+305 | 3,4 | 0 % | 0 % | 0,00 | 99 % / 1 % / 0 % / 0 % | 1,02 | 0 %, 2 % | 0,0, −0,1 | 0 % | 13,9/13,9/13,9/13,9 | 100 %/99 %/99 %/100 % | 0,0, — | 0 % | 9 % | 7
+306 | 1,3 | 77 % | 0 % | 0,53 | 38 % / 35 % / 27 % / 0 % | 2,96 | 0 %, 78 % | 4,4, 1,4 | 0 % | 11,7/13,6/11,2/13,8 | 91 %/91 %/91 %/93 % | 3,5, 27,9 | 13 % | 54 % | 7
+307 | 2,0 | 0 % | 0 % | 0,00 | 100 % / 0 % / 0 % / 0 % | 1,01 | 0 %, 0 % | 0,0, 0,0 | 0 % | 13,9/13,9/13,9/13,9 | 100 %/100 %/100 %/100 % | 0,3, 12,9 | 0 % | 2 % | 7
+308 | 0,7 | 0 % | 0 % | 0,17 | 59 % / 0 % / 41 % / 0 % | 1,95 | 0 %, 47 % | 0,0, 2,1 | 0 % | 13,1/13,6/13,9/13,9 | 100 %/100 %/100 %/100 % | 6,6, 20,6 | 5 % | 3 % | 7
+conviven los dos especialistas: 1 de 8 (IC 0 % a 53 %) · además dependen de su nutriente: 0 de 8 (IC 0 % a 37 %)
+medias de 8: separación 0,18 [−0,01 a 0,37] · formas efectivas 1,61 [1,03 a 2,18] · nivel sobre la sin efecto: absorción 1 1,48 [−0,85 a 3,82], absorción 2 0,83 [0,04 a 1,63]
 
-Apoyo: nutrientes y tóxicos por zonas, luz 4, 75 letras (toxicos-l4-L75): sin simulaciones
+Apoyo: nutrientes y tóxicos por zonas, luz 4, 75 letras (toxicos-l4-L75), 8 de 8 simulaciones
+semilla | arranque (años) | conviven los dos | y dependen de su nutriente | separación | ninguno / solo 1 / solo 2 / ambos | formas ef. | en el NO: ambos, uno | nivel sobre la sin efecto (1, 2) | «aprovechan» la sin efecto | fotosíntesis NO/NE/SO/SE | ocupación | códigos al 5 % (años 1, 2) | energía de nutrientes | muertes dep. | min
+301 | 0,7 | 51 % | 100 % | 0,62 | 57 % / 33 % / 10 % / 0 % | 2,24 | 0 %, 4 % | 3,8, 0,7 | 0 % | 11,5/12,9/13,5/13,1 | 100 %/100 %/99 %/3 % | 5,2, 26,8 | 6 % | 4 % | 5
+302 | 1,2 | 0 % | 9 % | 0,27 | 59 % / 4 % / 27 % / 9 % | 2,29 | 0 %, 9 % | 1,0, 2,9 | 1 % | 10,3/12,7/12,9/12,8 | 100 %/53 %/18 %/1 % | 18,2, 20,7 | 6 % | 6 % | 3
+303 | 1,0 | 0 % | 89 % | 0,48 | 68 % / 31 % / 1 % / 0 % | 1,80 | 0 %, 2 % | 3,3, 0,0 | 0 % | 11,0/14,0/13,6/13,5 | 99 %/96 %/92 %/1 % | 18,1, 47,6 | 4 % | 19 % | 4
+304 | 2,1 | 0 % | 61 % | 0,46 | 75 % / 0 % / 24 % / 1 % | 1,61 | 0 %, 8 % | 0,0, 3,4 | 1 % | 10,6/12,9/12,9/12,8 | 100 %/61 %/100 %/2 % | 0,1, 0,4 | 4 % | 4 % | 4
+305 | 1,1 | 1 % | 9 % | 0,19 | 53 % / 45 % / 2 % / 0 % | 2,06 | 0 %, 7 % | 4,8, 0,0 | 0 % | 10,5/13,5/13,0/12,8 | 100 %/23 %/72 %/0 % | 10,7, 43,6 | 8 % | 2 % | 3
+306 | 3,2 | 0 % | 100 % | 0,50 | 65 % / 35 % / 0 % / 0 % | 1,84 | 0 %, 4 % | 6,9, −0,0 | 1 % | 9,9/14,0/12,0/12,7 | 100 %/96 %/100 %/1 % | 6,4, 13,7 | 9 % | 4 % | 5
+307 | 1,0 | 88 % | 13 % | 0,28 | 20 % / 53 % / 21 % / 7 % | 2,75 | 15 %, 54 % | 2,8, 0,2 | 3 % | 8,4/13,7/13,9/13,7 | 100 %/27 %/98 %/1 % | 8,8, 0,1 | 9 % | 6 % | 3
+308 | 1,0 | 81 % | 79 % | 0,76 | 18 % / 24 % / 47 % / 11 % | 3,12 | 1 %, 51 % | 2,8, 2,8 | 1 % | 11,5/14,0/14,0/13,7 | 100 %/99 %/95 %/1 % | 4,9, 4,6 | 8 % | 7 % | 4
+conviven los dos especialistas: 3 de 8 (IC 9 % a 76 %) · además dependen de su nutriente: 5 de 8 (IC 24 % a 91 %)
+medias de 8: separación 0,44 [0,28 a 0,60] · formas efectivas 2,21 [1,79 a 2,64] · nivel sobre la sin efecto: absorción 1 3,18 [1,40 a 4,96], absorción 2 1,25 [−0,01 a 2,51]
 
 VEREDICTOS
 N1. ¿Dan formas de vida distintas los nutrientes desiguales? NO CONCLUYENTE (conviven en 2 de 8 por zonas y 1 de 8 por igual, p = 1,000; separación 0,17 [−0,01 a 0,35]; los dos códigos encontrados en 8 de 8)
-N2. ¿Hace más la escasez de luz? (luz 2,4 menos luz 4) faltan simulaciones
+N2. ¿Hace más la escasez de luz? (luz 2,4 menos luz 4) NO CONCLUYENTE: en ninguna de las dos series la separación se distingue de 0
 N3. ¿Lo favorece que falte sitio? (75 menos 300 letras) NO CONCLUYENTE (diferencia de separación −0,14 [−0,35 a 0,07])
