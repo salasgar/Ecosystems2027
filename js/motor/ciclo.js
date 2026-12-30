@@ -585,7 +585,8 @@ export function avanzar(mundo, nCiclos) {
             } else {
               cIntentados++;
               const destino = nf * n + nc;
-              if (rej[destino] === -1 && !(cortaSalto && segmentoToca(barrera, n, m, x[i], y[i], dx, dy))) {
+              // `< 0` primero: sin barreras basta, y es más rápido que `=== -1` (una barrera vale -2).
+              if (rej[destino] < 0 && (!hayBarreras || (rej[destino] === -1 && !(cortaSalto && segmentoToca(barrera, n, m, x[i], y[i], dx, dy))))) {
                 if (uniones !== null) soltar(mundo, celda[i]);
                 rej[celda[i]] = -1;
                 rej[destino] = i;
@@ -760,7 +761,7 @@ export function avanzar(mundo, nCiclos) {
                 if (hc >= n) { hc = 0; sx -= n; }
                 const de = hf * n + hc;
                 // Ocupada también si cae en la suya. La semilla es una cría: `criasTrasBarrera` dice si cruza barreras.
-                if (rejilla[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, x[i], y[i], sdx, sdy))) destino = de;
+                if (rejilla[de] < 0 && (!hayBarreras || (rejilla[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, x[i], y[i], sdx, sdy))))) destino = de;
               }
               if (destino < 0) cSemPerdidas += dada;
             }
@@ -786,7 +787,7 @@ export function avanzar(mundo, nCiclos) {
                 if (hc >= n) { hc = 0; sx -= n; }
                 const de = hf * n + hc;
                 // Ocupada también si cae en la suya; una barrera (-2) no es libre, y `criasTrasBarrera` dice si cruza barreras.
-                if (rej[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, x[i], y[i], d * TABLA_COSENO[ang], d * TABLA_SENO[ang]))) destino = de;
+                if (rej[de] < 0 && (!hayBarreras || (rej[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, x[i], y[i], d * TABLA_COSENO[ang], d * TABLA_SENO[ang]))))) destino = de;
               }
             }
           } else if (E >= dada + coste + costeT) {
@@ -825,7 +826,7 @@ export function avanzar(mundo, nCiclos) {
               else if (hc >= n) hc -= n;
               if (hc < 0 || hc >= n) hc = ((hc % n) + n) % n; // radios mayores que el tablero
               const de = hf * n + hc;
-              if (rej[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, dc[idx], df[idx]))) destino = de; // dc y df: las de la que nace unida, si es el caso
+              if (rej[de] < 0 && (!hayBarreras || (rej[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, dc[idx], df[idx]))))) destino = de; // dc y df: las de la que nace unida, si es el caso
             }
           }
           // Reproducción sexual (experimento 23): con quién se cruza, si se cruza, y lo que cuesta.
