@@ -147,8 +147,9 @@ Muertes de los años 21 a 30, tres semillas: 121 361 errantes y 609 491 con rumb
    45° de latitud no queda casi nadie en invierno y está todo lleno en verano: medio tablero se
    repuebla cada año. Los casquetes polares, que es adonde hay que llegar desde más lejos, son
    casi solo de los que tienen rumbo (99,5 % en el norte y 98,3 % en el sur); los errantes
-   resisten mejor cuanto más cerca del ecuador, donde nada se vacía. *En revisión (auditoría del
-   26-12-2026): falta el control, la misma competencia sin estaciones.*
+   resisten mejor cuanto más cerca del ecuador, donde nada se vacía. *En revisión: ya comprobado (30-12-2026): los errantes pierden también sin estaciones; con huecos
+   sueltos desaparecen. La redacción nueva está propuesta y sin aprobar en
+   [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
 5. **Lo que distingue a los que tienen rumbo no es el organismo típico, sino unos pocos que llegan
    lejos.** La mediana del desplazamiento no llega a una casilla en ninguna de las dos especies.
    Pero uno de cada 33 con rumbo se aleja más de 10 casillas; entre los errantes, uno de cada mil.
@@ -159,10 +160,9 @@ Muertes de los años 21 a 30, tres semillas: 121 361 errantes y 609 491 con rumb
    para alejarse 1,61. El errante suma 559 casillas de vaivén para alejarse 0,67.
 7. **Colonizar tiene un precio: nacen y mueren mucho más.** Los que tienen rumbo viven menos (88
    días de media frente a 115) y mueren más de inanición (76 % frente a 69 %). Crían mucho en
-   terreno que no aguanta el invierno. *En revisión (auditoría del 26-12-2026): los errantes solos
-   del experimento 1 dan casi lo mismo (92 días y 75 %), así que la diferencia puede venir del
-   sitio en que vive cada especie. Falta medir a cada una sola en el mismo tablero (tanda
-   `comprobaciones-1-a-6`).*
+   terreno que no aguanta el invierno. *En revisión: ya comprobado (30-12-2026): en 64 × 32, con 12 semillas, la diferencia no aparece
+   (no concluyente). La redacción nueva está propuesta y sin aprobar en
+   [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
 8. **Ninguna de las dos especies evoluciona hacia moverse más.** Las dos acaban con la misma
    velocidad, baja, y la misma proporción de inmóviles que en el experimento 1.
 9. **No hay rumbos mejores que otros entre los supervivientes.** Apuntan por igual en todas

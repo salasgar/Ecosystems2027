@@ -173,18 +173,14 @@ En el año 0 todas las franjas están entre 0,39 y 0,56.
    selección: no hay un gen testigo de la fidelidad.
 4. **No se sabe todavía dónde se detiene.** A los 200 años la fidelidad sigue subiendo, a razón de
    una décima por siglo. Estos datos no distinguen entre que tienda a 1 (heredar siempre) o a un
-   valor intermedio alto. *En revisión (auditoría del 26-12-2026): en el tablero de 64 × 32 los
-   datos de `latitud/` parecen pararse en torno a 0,70 desde el año 100 (pendiente de 0,015 por
-   siglo, intervalo del 95 % de −0,08 a 0,11: no se descarta que siga subiendo). Falta ver si allí
-   baja cuando empieza cerca de 1 (tanda `comprobaciones-1-a-6`).*
+   valor intermedio alto. *En revisión: ya comprobado (30-12-2026): en 64 × 32, empezando arriba baja a 0,75 y empezando
+   abajo va por 0,34 a los 150 años; no se sabe dónde se detiene. La redacción nueva está propuesta
+   y sin aprobar en [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
 5. **Al principio pasa lo contrario.** En los primeros 10 años la fidelidad baja a 0,44, y lo hace
    en las seis semillas. Es la fase en que la población inicial, que parte con velocidades altas,
-   se reparte por el tablero. Después se recupera y sigue subiendo. *En revisión (auditoría del
-   26-12-2026): solo se ha visto en este montaje (−0,059, intervalo del 95 % de −0,075 a −0,044).
-   En los otros tres no se puede decir, porque sus intervalos incluyen tanto el cero como una
-   bajada igual: con las tres especies, de −0,138 a 0,057 en 128 × 64 y de −0,206 a 0,177 en
-   64 × 32; con solo herederos en 64 × 32, de −0,070 a 0,085. Falta repetirlo con 12 semillas
-   nuevas (tanda `comprobaciones-1-a-6`).*
+   se reparte por el tablero. Después se recupera y sigue subiendo. *En revisión: ya comprobado (30-12-2026): con 12 semillas nuevas, no concluyente (−0,023 [−0,055,
+   0,009]). La redacción nueva está propuesta y sin aprobar en
+   [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
 6. **En 60 años este efecto no se ve.** Con las tres especies la fidelidad no se distingue de la
    de un gen sin efecto (media 0,49, intervalo del 95 % de 0,40 a 0,58; reparto plano). Hacen
    falta siglos para que asome: sirve de aviso para no dar por neutro un gen con una sola tanda

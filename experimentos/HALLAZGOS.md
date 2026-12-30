@@ -10,7 +10,7 @@ auditoría de los datos; la mayoría de las cifras que se han vuelto a calcular 
 demás, de los guiones de los auditores: los intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y
 los ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el 19. Las tandas `comprobaciones-…`
 son las simulaciones que tienen que resolver los avisos: las de los experimentos 8 (menos el 8.26) y
-19 ya lo han hecho, y sus hallazgos no llevan aviso. De la
+19 ya lo han hecho, y sus hallazgos no llevan aviso; la de los experimentos 1 a 6 está hecha y sus avisos esperan a que se apruebe la redacción. De la
 característica 12 (callejones evolutivos) están los hallazgos 18.1 a 18.7 y 8.P1 a 8.P5, y el artículo
 [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html).
 
@@ -49,16 +49,16 @@ Ficha: [02-dos-especies/EXPERIMENTO.md](02-dos-especies/EXPERIMENTO.md)
 11. **Medio tablero se vacía y se repuebla cada año.** Por encima de 45° de latitud, la
     ocupación pasa de menos del 3 % en invierno al 100 % en verano.
 12. **Los que tienen rumbo ganan colonizando esa tierra.** Son el 99,5 % y el 98,3 % de los
-    casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador. *En revisión:
-    se apoya en el reparto por latitud; falta el control, la misma competencia sin estaciones.*
+    casquetes polares en verano; los errantes resisten sobre todo cerca del ecuador. *En revisión: ya comprobado (30-12-2026): los errantes pierden también sin estaciones; con
+    huecos sueltos desaparecen. La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 13. **Lo que distingue a los que tienen rumbo son unos pocos que llegan lejos, no el organismo
     típico.** La mediana del desplazamiento no llega a una casilla en ninguna especie, pero se
     aleja más de 10 casillas el 3,0 % de los que tienen rumbo y el 0,09 % de los errantes.
 14. **Colonizar tiene un precio.** Los que tienen rumbo viven menos (88 días frente a 115) y
-    mueren más de inanición (76 % frente a 69 %). *En revisión: los errantes solos del experimento
-    1 dan casi lo mismo (92 días y 75 %), así que puede deberse al sitio en que vive cada uno y no
-    a colonizar. Falta medir a cada especie sola en el mismo tablero (tanda
-    `comprobaciones-1-a-6`).*
+    mueren más de inanición (76 % frente a 69 %). *En revisión: ya comprobado (30-12-2026): en 64 × 32, con 12 semillas, la diferencia no aparece
+    (no concluyente). La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 15. **Ninguna especie evoluciona hacia moverse más.** Las dos acaban con velocidad media de
     0,05 y un 20 % de inmóviles, como en el experimento 1.
 
@@ -77,16 +77,13 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
     años, subiendo en las seis semillas; en el tablero pequeño acaba entre 0,64 y 0,81. Se compara
     con 0,5, que es lo que daría la teoría sin selección: este experimento no lleva un gen testigo
     de la fidelidad.
-19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo. *En
-    revisión: en el tablero de 64 × 32 los datos guardados parecen pararse en torno a 0,70 desde
-    el año 100, aunque no descartan que siga subiendo despacio. Falta ver si allí baja cuando
-    empieza cerca de 1 (tanda `comprobaciones-1-a-6`) y alargar la simulación del tablero por
-    defecto, que no está previsto.*
+19. **No se sabe dónde se detiene.** A los 200 años sigue subiendo una décima por siglo. *En revisión: ya comprobado (30-12-2026): en 64 × 32, empezando arriba baja a 0,75 y empezando
+    abajo va por 0,34 a los 150 años; no se sabe dónde se detiene. La redacción nueva está propuesta
+    y sin aprobar en [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 20. **Al principio baja.** En los primeros 10 años la fidelidad cae a 0,44 en las seis semillas, y
-    luego se recupera. *En revisión: solo se ha visto en este montaje, con solo herederos en el
-    tablero por defecto; en los otros tres no se puede decir, porque sus intervalos incluyen tanto
-    el cero como una bajada parecida. Falta repetirlo con 12 semillas nuevas (tanda
-    `comprobaciones-1-a-6`).*
+    luego se recupera. *En revisión: ya comprobado (30-12-2026): con 12 semillas nuevas, no concluyente (−0,023
+    [−0,055, 0,009]). La redacción nueva está propuesta y sin aprobar en
+    [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 21. **En 60 años, con las tres especies, el efecto no se ve.** La fidelidad no se distingue de la
     de un gen sin efecto (media 0,49; intervalo del 95 %, de 0,40 a 0,58; reparto plano). Hacen
     falta siglos.
@@ -113,9 +110,9 @@ cada uno. Van numerados aparte (4.1, 4.2…). Las cifras son medianas de las par
 - **4.2. Con día y noche y luz 3,6, los carnívoros acaban con los herbívoros.** Se extinguen en
   las 40 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos (p ≈ 7 · 10⁻¹²). Después
   mueren los carnívoros. Es un punto elegido sabiendo por la calibración que ahí se hundían: no
-  dice lo frecuente que es. *En revisión: en la calibración, en un tablero de 64 × 32, también se
-  hunden con luz uniforme (en 5 o 6 de 6 parejas con carnívoros y en 0 o 1 sin ellos); falta
-  separar el efecto del día y la noche del del tamaño del tablero.*
+  dice lo frecuente que es. *En revisión: ya comprobado (30-12-2026): en 256 × 128 no se hunden en 10 años; en 64 × 32 con luz
+  uniforme, unas veces sí y otras no. La redacción nueva está propuesta y sin aprobar en
+  [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 - **4.3. Con carnívoros, los herbívoros oscilan más.** Pasa en 39 de las 40 parejas del punto base
   y en las 65 que se pueden medir con luz 4,8, con carnívoros que aprovechan toda la presa y con
   día y noche. En el punto base el efecto es pequeño (de 1,45 a 1,91, donde 1 es el azar de contar
@@ -191,11 +188,9 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
 - **6.11. El umbral de parentesco no llega a un grado concreto, y parte de la paz es porque no se
   quiere.** Hay menos organismos que no atacan a nadie que sin selección (29,6 % con luz 4, frente
   a 39,4 %), y entre el 30 % y el 75 % de los encuentros acaban sin ataque por parentesco. El
-  umbral medio no es robusto: con día y noche salía al revés según la luz. *En revisión: con luz 4
-  el umbral medio (15,2; intervalo de 10,2 a 20,2) no se distingue del que daría el azar (16,5), y
-  falta el control sin ataques. Y el 30-75 % de encuentros no mide la paz, porque el parentesco se
-  mira antes que las cifras; la mide mejor que con el gen haya entre un 0,4 % y un 3,3 % de
-  parejas comestibles con luz 4, frente a menos del 0,01 % sin él.*
+  umbral medio no es robusto: con día y noche salía al revés según la luz. *En revisión: ya comprobado (30-12-2026): los ataques bajan el umbral (6,2 puntos) respecto al
+  control con el gen y sin ataques. La redacción nueva está propuesta y sin aprobar en
+  [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md).*
 
 ## Experimento 8: cromosoma circular
 
@@ -522,6 +517,20 @@ tres semillas por partida y 8000 generaciones. Sin revisar por Juan Luis.
   frente a 100, y con menos letras útiles y menos organismos. Con luz 6 también queda más corto (46). Por qué, no está
   comprobado.
 
+## Comprobaciones de los hallazgos 4.2, 6.11, 12, 14, 19 y 20
+
+Informe: [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md). Simuladas el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular, y redactadas el 30-12-2026. Sin revisar por Juan Luis: las frases de arriba
+**no se han cambiado**, y el informe propone cómo cambiarlas. Entre corchetes, intervalos del 95 %.
+
+- **12. No hace falta que se vacíe una franja entera.** En 64 × 32 y 60 años, los errantes pierden también sin estaciones; con la muerte al azar subida para igualar las muertes por organismo desaparecen en las 12 semillas (entre
+  el año 17 y el 57: el mundo se queda con una sola especie, y el cambio deja de poder medirse como velocidad). Hay que cambiar la frase.
+- **14. No concluyente.** En 64 × 32, con 12 semillas, los de rumbo no viven menos que los errantes cuando compiten (84,9 frente a 85,8 días).
+- **4.2. En 256 × 128 no se hunden en 10 años** (0 de 12 parejas; hay que cambiar la frase). En 64 × 32 con luz uniforme, no concluyente: 14 de 24 con carnívoros y 3 de 24 sin ellos (al comprobar las simulaciones se vio parte de este
+  resultado antes de leer el informe, con los criterios ya fijados).
+- **6.11. Los ataques bajan el umbral de parentesco: confirmado,** 6,2 puntos [4,4 a 8,1] menos que con el gen y sin ataques (18 semillas por serie). Que parte de la paz sea porque no se quiere, confirmado con luz 4 y 10.
+- **19. En 64 × 32, empezando arriba la fidelidad baja a 0,75** [0,72 a 0,78] en 150 años y la selección la sostiene; empezando abajo va por 0,34. No se han juntado, y no se sabe dónde se detiene.
+- **20. Que la fidelidad baje al principio no está confirmado:** −0,023 [−0,055, 0,009] con 12 semillas nuevas.
+
 ## Comprobaciones de los hallazgos 19.1 y 19.5, del experimento 16 y del artículo de los callejones
 
 Informe: [RESULTADOS.md](comprobaciones-16-19/RESULTADOS.md). Hechas el 27 y el 28-12-2026 con semillas nuevas y los criterios escritos antes de simular. Juan Luis aprobó el 28-12-2026 los cambios
@@ -574,7 +583,8 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
   cercano, por hemisferio y por estación.
 - **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? En el tablero de 64 ×
   32 parece pararse en torno a 0,70 desde el año 100; en el tablero por defecto hacen falta más de
-  200 años de simulación (en revisión).
+  200 años de simulación (en revisión: ya comprobado, redacción propuesta en
+  [RESULTADOS.md](comprobaciones-1-a-6/RESULTADOS.md)).
 - **¿Por qué baja la fidelidad al principio?**
 - **¿Por qué perjudica el salto a ciegas aunque sea gratis?** Lo más probable es que aleje a
   las crías del sitio donde su progenitor ha demostrado que se puede vivir; no está medido.

@@ -640,8 +640,9 @@ en `resumen.txt`. Tardó 5 horas con 6 hilos.
 - **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. Con
   luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
   Que con más luz crezcan los carnívoros y casi nada los herbívoros encaja con la «paradoja del
-  enriquecimiento». *En revisión (auditoría del 26-12-2026): en la calibración, el tablero de 64 ×
-  32 se hunde también con luz uniforme, así que falta separar el efecto del tamaño del tablero.*
+  enriquecimiento». *En revisión: ya comprobado (30-12-2026): en 256 × 128 no se hunden en 10 años; en 64 × 32 con luz
+  uniforme, unas veces sí y otras no. La redacción nueva está propuesta y sin aprobar en
+  [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
 - **Reservas:**
   - Son cuatro puntos elegidos a mano, y el de día y noche se eligió sabiendo por la calibración
     que ahí se hundían. El resultado confirma el efecto en ese punto, no dice lo frecuente que es.
