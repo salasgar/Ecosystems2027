@@ -462,24 +462,26 @@ tres formas de vida, ni los linajes duraderos de cazadores, ni los parámetros d
 
 ## Experimento 18: callejones evolutivos en el cromosoma
 
-Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 16 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
+Ficha: [18-callejones](18-callejones/EXPERIMENTO.md). De 4 a 24 semillas según la corrida, de 40 a 100 años. Sin revisar por Juan Luis.
 
 - **18.1. Un gen pegado a otro se queda en el techo que le pone el solape.** A 10 letras, la fotosíntesis pegada no pasa de
   7,5 y la libre llega a 11,1 en 40 años y a 11,8 en 100.
 - **18.2. Con la tabla de la nota, a 10 letras y con unos 2 000 organismos, el callejón no se abrió en 1 400 años de
   linaje:** 0 salidas de 20, menos de un 0,21 % por año.
-- **18.3. Que las copias se sumen abre la salida a 10 letras:** salen los 10 linajes en menos de siete años. A 12 letras va más
-  despacio: a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo. Con otras tres tablas, a 10 letras, salen 12 de 12.
+- **18.3. Que las copias se sumen abre la salida, a 10 y a 12 letras.** A 10 salen los 10 linajes en menos de siete años. A 12 va mucho
+  más despacio: de 12 linajes, 3 habían salido a los 40 años y los 12 a los 100, entre los años 13 y 74 (contando solo la mejor
+  copia, 0 de 12; a 12 letras solo se ha probado la tabla de la nota). Con otras tres tablas, a 10 letras, salen 12 de 12. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.4. El hueco es lo que falta desde el techo del solape hasta donde llega el gen libre.** Se cumple a 10 y a 12 letras. A 14
   la prueba no informa, porque el libre no llega al techo.
-- **18.5. Con la tabla de código 2 salió 1 linaje de 4,** y en otros 2 el gen ya había cambiado de sitio sin recuperar la
-  reproducción (visto después de mirar los datos). Con las tablas 1 y 5, ninguno de 4 en cada una. El estorbo se ve en las tres; con 4 semillas y
-  40 años no se puede decir que la tasa de salida sea distinta.
+- **18.5. Con la tabla de código 2 el callejón sí se abre, aunque solo cuente la mejor copia:** salen 21 de 24 linajes en 100 años (1,9 %
+  por año; intervalo del 95 %, de 1,2 a 2,8), frente a 0 salidas en 1 400 años de linaje con la tabla de la nota. A 10 letras. Así que lo
+  cerrado que está un callejón depende de la tabla de código; no se sabe por qué. Con las tablas 1 y 5 no salió ninguno de 4 en cada una,
+  en 40 años: el estorbo se ve, pero son pocos para hablar de su tasa. *(Cambiado el 30-12 con la ampliación; sin revisar por Juan Luis.)*
 - **18.6. Sembrando al azar, los callejones salen solos en 5 de 16 semillas.** En 4 de las 5 el gen que se queda corto es la
   reproducción, que es el que va delante.
 - **18.7. (Calculado sin simular, después de ver los datos.) Con la tabla de la nota, un gen nuevo que pase del techo aparece por azar menos a menudo
-  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. Si la salida depende de eso, que es una hipótesis, el 18.2 no
-  vale para otras tablas; en todo caso, solo está medido con la de la nota.
+  que en 94 de 100 tablas sorteadas.** Es sobre todo porque su código lleva un 4, la letra más rara. El 18.2 no vale para la tabla 2 (18.5); que sea por
+  esto es una hipótesis que la ampliación no decide.
 
 ## Experimento 19: la longitud del cromosoma
 
@@ -613,10 +615,10 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
   encontrarlo, sitio o las dos cosas.
 - **¿Pasa lo mismo con nutrientes repartidos de forma desigual?** Solo hay pilotos de 20 años, en los
   que se usaban poco.
-- **En el experimento 18, ¿depende de la tabla de código que se salga del callejón?** Con la de la nota salieron 0 linajes de 20; con la 2,
-  1 de 4. Son pocos para saber si la tasa es distinta. Si lo es, puede deberse a lo a menudo que aparece el código por azar, a lo difícil
-  que es que la copia nueva pase del techo, o a las dos cosas. Lo separaría comparar las tablas 1 y 5 con muchos linajes.
-- **En el experimento 18, ¿acaban saliendo los linajes con los genes a 12 letras si las copias se suman?** A los 40 años, 5 de 6 subían.
+- **En el experimento 18, ¿por qué con la tabla 2 se sale del callejón y con la de la nota no?** Salen 21 linajes de 24 frente a 0 de 20
+  (hallazgo 18.5). Puede deberse a lo a menudo que aparece el código por azar, a lo difícil que es que la copia nueva pase del techo, o a
+  las dos cosas. Esas dos las separaría comparar las tablas 1 y 5 con muchos linajes. Con la tabla 2, además, cae pronto la
+  reproducción, cosa que no pasa con las otras tres; si eso influye, comparar la 1 y la 5 no lo diría.
 - **En la réplica de la puerta trasera (8.P1 a 8.P5), ¿qué decide si un mundo escapa por la caza, sin dejar de ser planta, o no escapa?** Los 5 que escaparon directamente tenían los dos
   genes a 2 letras, y los 10 que escaparon por la caza, a entre 4 y 9. Es una pista floja: no la cumplen un mundo del artículo
   ni varios casos de estos mismos datos (1038; 1025 y 1047 tapiadas; aperturas de la 1003 y la 1068). Harían falta semillas nuevas y apuntar la disposición de todos.
