@@ -386,6 +386,20 @@ son lecturas hechas después de ver los datos.
   entre 22 simulaciones con cuatro tipos (con las dos reglas de uso), sin contar dos que no
   llegaron a arrancar. Un solo caso no da una frecuencia.
 
+## Experimento 16: especialistas y generalistas
+
+Ficha: [16-especialistas-y-generalistas/EXPERIMENTO.md](16-especialistas-y-generalistas/EXPERIMENTO.md). **Cerrado con resultado negativo** (Juan Luis, 29-12-2026).
+Cada organismo reparte 100 puntos entre la fotosíntesis y varias armas, y otros 100 de vulnerabilidad entre esas mismas armas: puede concentrarla en una (un talón de Aquiles) o repartirla, pero no quitársela. γ es lo que se pierde por repartir el armamento: con 1, nada; con más de 1, repartir se castiga.
+«Cazador» es quien tiene 50 puntos o más en armas; «especialista», el cazador con el 80 % en una sola, y «generalista», el que las tiene casi igualadas. El testigo es un reparto que muta igual y no hace nada. Son 3 y 5 armas con cinco valores de γ, 6 semillas y 40 años, en 64 × 32 casillas.
+Los textos se corrigieron con una auditoría y Juan Luis los aprobó el 28-12-2026; 16.2 es posterior y no lo ha revisado con detalle.
+
+- **16.1. La selección no favorece a la vez a especialistas y generalistas** en ninguna de las diez combinaciones (0 semillas de 6 en todas). Al subir γ ganan unos y pierden otros. Con 3 armas, los especialistas pasan del 6 % (γ = 0,5) al 18 % (1) y al 31 % (1,5), con un 11-12 % en el testigo; los generalistas, del 34 al 20 y al 12 %, con un 30-31 %. Con γ de 1 a 1,5 los dos están presentes (más del 10 % de los cazadores cada uno en casi todas las semillas), pero hay menos generalistas de los que habría sin selección.
+- **16.2 (cuenta posterior a los datos). Con estas reglas, el criterio casi no se podía cumplir.** Según un modelo sencillo, en el que la ventaja de un arma es solo lo que caza, con γ ≥ 1 (8 de las 10 combinaciones) los generalistas no pueden superar a su testigo. Con γ entre 0,5 y 1 es posible, pero con una selección como la de las corridas saldría casi lo mismo que por azar. El resultado negativo dice más de las reglas que de si pueden convivir los dos.
+- **16.3. Las armas persiguen a los talones,** con 3 armas y γ = 1 o 1,5 (12 semillas nuevas cada uno): el arma sube después de que suba el talón que aprovecha. El giro, que vale 0 si no hay orden en el tiempo, es de 0,70 y 0,69; en los testigos, −0,01 y 0,00. En las otras ocho combinaciones no se ha comprobado.
+- **16.4. Los cazadores tienden a no tener el talón en su propia arma:** correlación de −0,36 a −0,69, negativa en las 60 simulaciones.
+- **16.5. No hay señal de niveles tróficos.** A los cazadores se los comen en proporción a los que hay: razones de 0,81 a 1,16; con 12 semillas nuevas, 1,00 [0,99, 1,01] con γ = 1 y 0,94 [0,92, 0,95] con 1,5.
+- **16.6. La caza aporta más del 10 % de la energía en todas las semillas solo con γ ≤ 1.** Con γ = 0,5 la hacen casi toda plantas armadas: solo hay un 2 % de cazadores.
+
 ## Experimento 17: rutas metabólicas al azar
 
 Ficha: [17-rutas-metabolicas](17-rutas-metabolicas/EXPERIMENTO.md). Tablero de 64 × 32, cuatro
@@ -584,6 +598,8 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
   a 1 000 años.
 - **En la variante de capacidades proporcionales con freno, ¿el ataque que queda es selección o
   solo mutación?** Falta simularla con la característica sin efecto.
+- **¿Qué reglas hacen que convivan especialistas y generalistas?** Las del experimento 16, no (16.1 y 16.2). La continuación, en
+  [IDEAS.md](IDEAS.md#premiar-ser-distinto-especialistas-y-generalistas-segundo-intento).
 - **En la segunda parte del experimento 8, ¿qué mantiene juntos a los que llevan el código del
   ataque y a los que no?** No es solo deriva (lo lleva del 20 % al 52 %, y el de la capacidad sin
   efecto, del 1 % al 12 %). Lo más probable es que vivan en parte de los que pierden la defensa

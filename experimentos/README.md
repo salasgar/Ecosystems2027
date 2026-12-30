@@ -21,6 +21,7 @@ cambia: es el de su carpeta, y va por orden de creación.
 | Característica | Nº | Experimento | Pregunta | Etiqueta de git |
 |---|---|---|---|---|
 | **1. Biodiversidad** | 6 | [Ataque, fotosíntesis y defensa](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) | Tres capacidades que suman 100: ¿equilibrio, ciclos o autodestrucción? | sin etiqueta; está en `main` |
+|  | 16 | [Especialistas y generalistas](16-especialistas-y-generalistas/EXPERIMENTO.md) (cerrado, con resultado negativo) | Con varias armas y un talón de Aquiles obligado, ¿conviven cazadores especialistas y generalistas? | — |
 |  | 24 | [Parásitos con un hospedador modelo](24-parasitos/EXPERIMENTO.md) (también de la 6 y de la D) | Si cada parásito solo infecta a los que se parecen a su modelo, ¿ser raro protege y da biodiversidad? | — |
 |  | 29 | [Recursos que se agotan](29-recursos-que-se-agotan/EXPERIMENTO.md) | Si hay tres recursos y cada uno se agota por su lado, ¿se parte una población de iguales en varios oficios que conviven? | — |
 | **2. Cooperación y comercio** | 26 | [¿Evoluciona el trueque?](26-trueque/EXPERIMENTO.md) (la tocan también el 6, con el gen de parentesco, y el 27, que mira si se deja pasar luz a los parientes) | Si hacen falta dos minerales y cada uno abunda en una mitad del tablero, ¿acaban cambiándolos con los vecinos, aunque ofrecer cueste? | — |

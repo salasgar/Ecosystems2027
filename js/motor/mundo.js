@@ -2,6 +2,7 @@
 // (estructura de arrays). Sin DOM: funciona igual en el navegador y en Node.
 
 import { validar } from './parametros.js';
+import { crearArmas, sortearArmas, colocarArmas, derivarArmas, invariantesArmas } from './armas.js';
 import { crearAzar, uniforme, geometrica } from './azar.js';
 import { luzDelDia, diasDeSolsticio } from './astronomia.js';
 import { prepararTrueque, sortearTrueque, ponerTrueque, datosTrueque, fallosDeTrueque } from './trueque.js';
@@ -114,6 +115,7 @@ export function contabilidadVacia() {
     gastoFijo: 0,        // mantenimiento + capacidad + tamaño de la reserva + rutas metabólicas
     gastoCapacidad: 0,   // la parte del gasto fijo debida a la capacidad
     gastoReserva: 0,     // la parte del gasto fijo debida al tamaño de la reserva (costeReserva)
+    gastoDefensa: 0,     // la parte del gasto fijo debida a la defensa de pago (experimento 16)
     movimiento: 0,       // coste de los saltos
     testigos: 0,         // lo que cuestan los genes testigo (capacidad, salto y cría); 0 si son gratis
     reproduccion: 0,     // coste de reproducirse (sin contar lo que recibe la cría)
@@ -208,6 +210,8 @@ export function crearMundo(parametros, semilla = 1) {
     diaVisto: -1,      // último día cuyos sucesos (solsticios) se han atendido
     declinacion: 0,
     cont: contabilidadVacia(),
+    // Armas y talones de Aquiles (experimento 16): null si `armas` = 0. Ver armas.js.
+    armas: crearArmas(p, capacidad),
     // Reposición del arranque: ciclo hasta el que se repone cada nivel (-1: nunca).
     finArranque: [-1, -1, -1],
     // Rastro de linaje (opcional, para análisis): ver activarRastro.
@@ -359,6 +363,7 @@ export function derivar(mundo, i) {
   const conRumbo = mundo.especie[i] !== ERRANTE;
   mundo.pasoX[i] = conRumbo ? v * Math.cos(mundo.rumbo[i]) : 0;
   mundo.pasoY[i] = conRumbo ? v * Math.sin(mundo.rumbo[i]) : 0;
+  if (mundo.armas !== null) derivarArmas(mundo, i);
   // Rutas metabólicas: lo que cuestan las que tiene va dentro de su gasto fijo.
   if (mundo.rutasDe !== null) {
     derivarRutas(mundo, i);
@@ -460,6 +465,8 @@ export function colocar(mundo, fila, col, genes, energia) {
   mundo.preferenciaAtaque1[i] = genes.preferenciaAtaque1 ?? mundo.p.probAtaque1;
   mundo.parentesco[i] = (genes.parentesco ?? 0) >>> 0;
   mundo.umbralParentesco[i] = genes.umbralParentesco ?? 0;
+  // Armas (experimento 16): sus genes y, con ellos, la fotosíntesis.
+  if (mundo.armas !== null) colocarArmas(mundo, i, genes);
   mundo.nivel[i] = nivel;
   mundo.fuerza[i] = nivel === CARNIVORO ? (genes.fuerza ?? 0) : 0;
   mundo.distSemilla[i] = nivel === PLANTA ? (genes.distSemilla ?? 0) : 0;
@@ -604,6 +611,14 @@ export function genesAlAzar(mundo) {
     genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
   }
   sortearTestigos(mundo, genes, false);
+  // Armas (experimento 16): lo último, para que sin ellas la siembra gaste los mismos números al azar.
+  if (p.armas > 0) {
+    Object.assign(genes, sortearArmas(p, s));
+    if (p.parentesco === 'si') {
+      genes.parentesco = Math.floor(uniforme(s) * 4294967296);
+      genes.umbralParentesco = entre(p.umbralParentescoInicialMin, p.umbralParentescoInicialMax);
+    }
+  }
   if (p.uniones === 'si') {
     genes.apego = entre(p.apegoInicialMin, p.apegoInicialMax);
     genes.testigoApego = entre(p.apegoInicialMin, p.apegoInicialMax);
@@ -1028,6 +1043,7 @@ export function comprobarInvariantes(mundo) {
     }
     if (mundo.nivel[i] === PLANTA && mundo.p.cadenaTrofica === 'si' && mundo.vel[i] !== 0) fallos.push(`organismo ${i}: planta con velocidad`);
   }
+  if (mundo.armas !== null) invariantesArmas(mundo, fallos);
   if (mundo.uniones !== null) fallos.push(...fallosDeUniones(mundo));
   if (mundo.parasitos !== null) for (const fallo of fallosDeParasitos(mundo)) fallos.push(fallo);
   if (mundo.luz !== null) fallos.push(...fallosDeLuz(mundo));

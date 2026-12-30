@@ -15,7 +15,7 @@
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import { CIFRAS } from '../motor/cifras.js';
 import {
-  conCromosoma, conRutas, conMedio, conReparto, conDosTipos, conAtaque, conParentesco,
+  conCromosoma, conRutas, conMedio, conReparto, conDosTipos, conAtaque, conCaza, conParentesco,
   testigosPagan, varia, velocidadEsGen, seMueven, conHerederos, conRumbo,
 } from './visibles.js';
 
@@ -36,7 +36,7 @@ const testigoVelocidad = (p) => seMueven(p) && velocidadEsGen(p);
 const REGLAS = {
   // Población
   muertesAzar: (p) => p.mortalidad > 0,
-  muertesDepredacion: conAtaque,
+  muertesDepredacion: conCaza,
 
   // Genes. Uno que es igual en todos y no muta no enseña nada.
   'g-gen-vel': seMueven,

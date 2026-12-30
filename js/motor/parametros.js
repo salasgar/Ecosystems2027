@@ -27,6 +27,7 @@ export const GRUPOS = [
   { clave: 'carrona', nombre: 'Carroña (experimento 28)' },
   { clave: 'siembra', nombre: 'Población inicial' },
   { clave: 'cadena', nombre: 'Cadena trófica (experimento 4)' },
+  { clave: 'armas', nombre: 'Armas y talones de Aquiles (experimento 16)' },
 ];
 
 export const DEFINICIONES = [
@@ -224,7 +225,7 @@ export const DEFINICIONES = [
     ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de una de las capacidades a otra, elegidas al azar. La suma sigue siendo 100.' },
   { clave: 'parentesco', grupo: 'capacidades', nombre: 'Gen de parentesco', defecto: 'no', cambio: 'reiniciar',
     opciones: [['no', 'No: se ataca a cualquiera'], ['si', 'Sí: no se ataca a los parientes cercanos']],
-    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen. Con el cromosoma circular (experimento 8) también vale, si están encendidos su ataque y su defensa: la cadena y el umbral se heredan aparte y no ocupan sitio en el cromosoma.' },
+    ayuda: 'Cada organismo lleva una cadena de 32 bits; a cada cría le cambia un bit. El grado de parentesco entre dos es el número de bits distintos (1 entre progenitor y cría, 2 entre hermanos, unos 16 entre extraños). Nadie ataca a otro cuyo grado esté por debajo de su umbral, que es un gen. Con el cromosoma circular (experimento 8) también vale, si están encendidos su ataque y su defensa: la cadena y el umbral se heredan aparte y no ocupan sitio en el cromosoma. Vale también con las armas del experimento 16.' },
   { clave: 'sigmaUmbralParentesco', grupo: 'capacidades', nombre: 'Mutación del umbral de parentesco (σ)', defecto: 0.5, min: 0, max: 33, cambio: 'nada',
     ayuda: 'Se suma una normal de esta desviación; lo que se salga de 0 o de 33 rebota hacia dentro.' },
   { clave: 'combate', grupo: 'capacidades', nombre: 'Resultado de un ataque', defecto: 'determinista', cambio: 'nada',
@@ -553,6 +554,29 @@ export const DEFINICIONES = [
     ayuda: 'Durante estos días, al empezar cada día, cada especie (las plantas, y cada nivel y modalidad de movimiento de los animales) que tenga menos individuos que el mínimo de abajo se repone hasta ese mínimo, con genes nuevos de los rangos iniciales. Solo se reponen las que se han sembrado. Cuenta desde la siembra (desde que se introducen, para los animales añadidos en marcha). Con 0, no se repone nunca.' },
   { clave: 'minimoArranque', grupo: 'cadena', nombre: 'Arranque: mínimo de cada especie', defecto: 10, min: 0, max: 100000, entero: true, cambio: 'nada',
     ayuda: 'Hasta cuántos individuos se repone, durante el arranque, una especie que se haya quedado por debajo, sea de plantas o de animales.' },
+
+  // --- Armas y talones de Aquiles (experimento 16). Con 0 armas, nada de este grupo interviene.
+  { clave: 'armas', grupo: 'armas', nombre: 'Tipos de arma', defecto: 0, min: 0, max: 8, entero: true, cambio: 'reiniciar',
+    ayuda: 'Con 0, no hay armas. Con n, cada organismo reparte 100 unidades entre la fotosíntesis y n armas, y otras 100 entre sus n vulnerabilidades, una por arma: puede concentrarlas en un arma (un talón de Aquiles) o repartirlas, pero no ser invulnerable a todo. Se come a un vecino con probabilidad igual a la suma, arma por arma, de la eficacia de su arma por la vulnerabilidad del otro. Usa los intentos de ataque por ciclo, la parte de la presa que se aprovecha y la mutación del reparto del grupo anterior, y apaga el reparto en ataque, fotosíntesis y defensa, la cadena trófica, el cromosoma, las rutas metabólicas y las uniones.' },
+  { clave: 'exponenteArmas', grupo: 'armas', nombre: 'Lo que cuesta repartir el armamento (γ)', defecto: 1, min: 0.1, max: 10, cambio: 'derivados',
+    ayuda: 'La eficacia de un arma es la parte del armamento que va a ella, elevada a γ. Con γ = 1, tres armas iguales valen un tercio cada una; con γ = 2, un noveno (gana el especialista); con γ = 0,5, 0,58 (gana el generalista).' },
+  { clave: 'exponenteFotosintesis', grupo: 'armas', nombre: 'Lo que cuesta ser planta y cazador a la vez (γF)', defecto: 1, min: 0.1, max: 10, cambio: 'derivados',
+    ayuda: 'De la luz se recibe (F/100) elevado a γF, y la eficacia de todas las armas se multiplica por (armamento total/100) elevado a γF. Con 1, cada unidad vale lo mismo; con más de 1, ser medio planta y medio cazador rinde menos que la media de los dos.' },
+  { clave: 'sigmaVulnerabilidad', grupo: 'armas', nombre: 'Mutación de las vulnerabilidades (σ, en unidades)', defecto: 2, min: 0, max: 100, cambio: 'nada',
+    ayuda: 'Al nacer, se pasa una cantidad normal de esta desviación de una vulnerabilidad a otra, elegidas al azar. La suma sigue siendo 100. La fotosíntesis y las armas mutan igual, con la mutación del reparto.' },
+  { clave: 'siembraArmas', grupo: 'armas', nombre: 'Armas al empezar', defecto: 'uniforme', cambio: 'reiniciar',
+    opciones: [['uniforme', 'Al azar: fotosíntesis y armas, todas las combinaciones'], ['plantas', 'Ninguna: todos empiezan como plantas']],
+    ayuda: 'Las vulnerabilidades se sortean siempre al azar entre todas las combinaciones. Empezar solo con plantas sirve para ver si los cazadores aparecen por mutación.' },
+  { clave: 'testigosArmas', grupo: 'armas', nombre: 'Repartos testigo', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No'], ['si', 'Sí: dos repartos más que no sirven para nada']],
+    ayuda: 'Cada organismo lleva además dos repartos que suman 100, mutan igual que el reparto entre armas y que las vulnerabilidades, y no hacen nada: lo que los de verdad se aparten de ellos es selección. Cada cría sortea más números al azar, así que la simulación no es la misma que sin ellos.' },
+  { clave: 'defensaDePago', grupo: 'armas', nombre: 'Defensa de pago', defecto: 'no', cambio: 'reiniciar',
+    opciones: [['no', 'No: la vulnerabilidad total es siempre 1'], ['si', 'Sí: un gen decide cuánta energía se gasta en defensa']],
+    ayuda: 'Con «Sí», cada organismo gasta en cada ciclo la energía m que diga su gen, y la probabilidad de que se lo coman se multiplica por 1/(1 + m/k). Nunca llega a 0. Todos empiezan con m = 0.' },
+  { clave: 'costeDefensaMitad', grupo: 'armas', nombre: 'Defensa de pago: energía por ciclo que reduce la vulnerabilidad a la mitad (k)', defecto: 0.2, min: 1e-6, max: 1000, cambio: 'derivados',
+    ayuda: 'Con k pequeño la defensa sale barata.' },
+  { clave: 'sigmaGastoDefensa', grupo: 'armas', nombre: 'Defensa de pago: mutación del gasto (σ)', defecto: 0.02, min: 0, max: 100, cambio: 'nada',
+    ayuda: 'Se suma una normal de esta desviación; si sale negativo, rebota en 0.' },
 ];
 
 const POR_CLAVE = new Map(DEFINICIONES.map((d) => [d.clave, d]));
@@ -607,6 +631,15 @@ export function validar(entrada = {}) {
   }
   if (p.pedirInicialMin > p.pedirInicialMax) [p.pedirInicialMin, p.pedirInicialMax] = [p.pedirInicialMax, p.pedirInicialMin];
   if (p.ataqueInicialMin + p.defensaInicialMin > 100) p.defensaInicialMin = 100 - p.ataqueInicialMin;
+  // Armas (experimento 16): sustituyen al reparto del experimento 6 y no hay capa de animales. Tampoco
+  // están pensadas para el cromosoma, las rutas ni las uniones. Va antes que lo demás, que mira si están.
+  if (p.armas > 0) {
+    p.capacidades = 'no';
+    p.cadenaTrofica = 'no';
+    p.cromosoma = 'no';
+    p.rutas = 'no';
+    p.uniones = 'no';
+  }
   // Cromosoma (experimento 8): las cifras del reparto se leen del cromosoma. Valen tal
   // cual, con la característica sin efecto, y no hay nada de lo que el cromosoma no codifica.
   if (p.cromosoma === 'si') {

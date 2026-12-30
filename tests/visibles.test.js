@@ -18,7 +18,7 @@ const ficha = (carpeta) => validar(JSON.parse(readFileSync(new URL(`../experimen
 // ataca a nadie. Estos no se pueden comparar número a número.
 const SOLO_GASTAN_AZAR = new Set(['parentesco', 'fraccionConRumbo', 'fraccionHerederos', 'sigmaFidelidad', 'fidelidadInicialMin', 'fidelidadInicialMax']);
 // Interruptores que se esconden porque su mecanismo no se combina con el que está encendido.
-const INCOMPATIBLES = new Set(['cromosoma', 'cadenaTrofica', 'capacidades', 'poblacionArranque']);
+const INCOMPATIBLES = new Set(['cromosoma', 'cadenaTrofica', 'capacidades', 'poblacionArranque', 'armas']);
 
 /** Un valor distinto del que tiene, lejos de él. */
 function otroValor(d, valor) {
@@ -74,6 +74,8 @@ const COMBINACIONES = {
   'rutas sin herencia': { rutas: 'si', herenciaRutas: 'no', poblacionArranque: 80 },
   'rutas con cromosoma': { rutas: 'si', cromosoma: 'si', poblacionArranque: 80 },
   'distancia heredable': { distanciaHeredable: 'si' },
+  'armas con parentesco y defensa de pago': { armas: 3, parentesco: 'si', defensaDePago: 'si', testigosArmas: 'si', frecuenciaAtaque: 0.2, poblacionArranque: 80 },
+  'armas sin defensa de pago': { armas: 2, frecuenciaAtaque: 0.2, poblacionArranque: 80 },
   'luz que cambia': { aniosCambioLuz: 1, gananciaFinal: 6 },
 };
 for (const [nombre, cambios] of Object.entries(COMBINACIONES)) {
@@ -95,6 +97,18 @@ test('visibles: en el 8, sin ataque en el cromosoma, no queda nada de «Ataque, 
 test('visibles: en la segunda parte del 8 queda del grupo solo lo que decide los ataques', () => {
   assert.deepEqual(delGrupo(ficha('08-cromosoma-circular/capacidades'), 'capacidades'),
     ['frecuenciaAtaque', 'aprovechamientoPresa', 'parentesco', 'combate']);
+});
+
+test('visibles: con armas se ven los parámetros de cazar que usan, y no los mecanismos que apagan', () => {
+  const p = ficha('16-especialistas-y-generalistas');
+  assert.deepEqual(delGrupo(p, 'capacidades'), ['frecuenciaAtaque', 'aprovechamientoPresa', 'sigmaCapacidades', 'parentesco']);
+  assert.ok(delGrupo(p, 'armas').includes('exponenteArmas') && !delGrupo(p, 'armas').includes('costeDefensaMitad'));
+  assert.ok(delGrupo({ ...p, defensaDePago: 'si' }, 'armas').includes('costeDefensaMitad'));
+  for (const clave of ['cromosoma', 'cadenaTrofica', 'rutas', 'uniones']) assert.ok(!interviene(clave, p), clave);
+  assert.deepEqual(delGrupo(ficha('01-coste-de-moverse'), 'armas'), ['armas']);
+  for (const carpeta of ['06-ataque-fotosintesis-defensa', '08-cromosoma-circular', '17-rutas-metabolicas', '04-depredadores']) {
+    assert.deepEqual(delGrupo(ficha(carpeta), 'armas'), [], carpeta);
+  }
 });
 
 test('visibles: de los mecanismos apagados solo se ve el interruptor', () => {

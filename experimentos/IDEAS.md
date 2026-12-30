@@ -15,9 +15,9 @@ Estado a 2026-12-25. Las características son las numeradas en [FILOSOFIA.md](..
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
-**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: con el combate determinista, toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero tampoco salen formas de vida distintas que duren. El criterio de biodiversidad fijado se cumple con cinco de las seis longitudes, aunque los tipos que cuenta son la misma planta con el código del ataque o sin él (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven organismos especializados en zonas distintas, más cuanto más largo es el cromosoma; los dos tipos de especialista a la vez y la mayor parte del tiempo, en la mitad de las semillas con la tabla de código de la nota y en casi todas con otras dos (hallazgos 8.19 a 8.23). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios. En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md), con las mismas reglas para todos y un tablero igual en todas partes, una población de generalistas se parte sola en tres oficios que conviven en equilibrio, si cada recurso se agota por su lado; los que viven de un solo recurso no pueden ser más de tres, porque los recursos están puestos (hallazgos 29.1-29.5, sin revisar por Juan Luis).
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: con el combate determinista, toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero tampoco salen formas de vida distintas que duren. El criterio de biodiversidad fijado se cumple con cinco de las seis longitudes, aunque los tipos que cuenta son la misma planta con el código del ataque o sin él (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven organismos especializados en zonas distintas, más cuanto más largo es el cromosoma; los dos tipos de especialista a la vez y la mayor parte del tiempo, en la mitad de las semillas con la tabla de código de la nota y en casi todas con otras dos (hallazgos 8.19 a 8.23). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios. En el [experimento 16](16-especialistas-y-generalistas/EXPERIMENTO.md), con varias armas y un talón de Aquiles obligado, la selección no favorece a la vez a especialistas y generalistas (hallazgos 16.1 a 16.6). En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md), con las mismas reglas para todos y un tablero igual en todas partes, una población de generalistas se parte sola en tres oficios que conviven en equilibrio, si cada recurso se agota por su lado; los que viven de un solo recurso no pueden ser más de tres, porque los recursos están puestos (hallazgos 29.1-29.5, sin revisar por Juan Luis).
 
-- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
+- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo) · [Especialistas y generalistas: armas y talones de Aquiles](#-especialistas-y-generalistas-armas-y-talones-de-aquiles-experimento-16) (hecho en el [16](16-especialistas-y-generalistas/EXPERIMENTO.md)) · [Premiar ser distinto](#premiar-ser-distinto-especialistas-y-generalistas-segundo-intento). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
 - Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2 y la mortalidad normal, los parásitos especializados se extinguen, y queda sin contestar si ser raro protege; hallazgos 24.1-24.6, sin revisar por Juan Luis).
 
@@ -141,6 +141,85 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
+
+### ✅ Especialistas y generalistas: armas y talones de Aquiles (experimento 16)
+
+**Característica:** 1.
+
+*Conversación del 2026-12-25. Idea de Juan Luis; las reglas concretas las propuso Claude y están
+en la ficha, [16-especialistas-y-generalistas/EXPERIMENTO.md](16-especialistas-y-generalistas/EXPERIMENTO.md).*
+
+> ¿Qué reglas tenemos que poner en el ecosistema para que haya organismos generalistas
+> conviviendo con organismos especializados? Quiero que todos los organismos partan de las mismas
+> reglas y las mismas restricciones y que, sin embargo, por selección natural, vayan surgiendo
+> diferentes especies, unas más generalistas, otras más especializadas, otras intermedias. […] He
+> pensado que haya diferentes armas y diferentes defensas. Desarrollar mucho un arma te impide
+> desarrollar el resto. En cuanto a las defensas, quizás sea mejor al revés: ser muy vulnerable a
+> un arma concreta te permite ser inexpugnable en el resto.
+
+Juan Luis propuso conseguirlo con la función de costes (un gasto proporcional a `A + (F·A)²`
+castiga tener a la vez fotosíntesis y ataque) o con una restricción (`F = 1/(1+A)²`).
+
+**Por qué no basta con el experimento 6.** Ya probó dos armas con sus dos defensas y no salió
+ningún especialista: las dos defensas quedan iguales (hallazgo 6.8) y, como defenderse de todo es
+asequible, se llega a la paz armada (6.2), en la que no hay caza en que especializarse.
+
+**El diseño**, en tres piezas:
+
+- **La curvatura del reparto.** Las dos fórmulas de Juan Luis hacen lo mismo: la mezcla rinde
+  menos que la media de los extremos. Se deja en un exponente `γ` sobre el reparto del armamento
+  entre las armas: con `γ > 1` gana el especialista; con `γ < 1`, el generalista; con `γ = 1` no
+  cuesta nada repartir. Sola, la curvatura da una población toda igual, no convivencia.
+- **Vulnerabilidades que suman 100.** Es la idea de Juan Luis para las defensas, como
+  restricción: la vulnerabilidad se puede concentrar en un arma (un talón de Aquiles) o repartir,
+  pero no eliminar. La paz armada queda prohibida por construcción, y lo que conviene pasa a
+  depender de lo que hagan los vecinos.
+- **Combate por probabilidad:** la suma, arma por arma, de la eficacia del atacante por la
+  vulnerabilidad de la presa.
+
+**Lo que se esperaba:** persecución entre armas y talones en vez de paz; los
+especialistas dentro de las manchas de presas con su talón y los generalistas en las fronteras;
+cazadores que comen cazadores sin una regla propia para los niveles tróficos.
+
+**La defensa de pago** (idea de Juan Luis, del mismo día): mantener la defensa cuesta energía en
+cada ciclo, y cuánto se gasta lo decide un gen. Va como fase 3 del experimento. No sirve de
+remedio si nadie vive de cazar, porque en este diseño la defensa ya no puede ser completa; lo
+que añade es la carrera de «más arma, más escudo».
+
+**Hecho en el [experimento 16](16-especialistas-y-generalistas/EXPERIMENTO.md) y cerrado el 2026-12-29 con resultado negativo:** la
+selección no favorece a la vez a los dos (hallazgos 16.1 a 16.6). Hay persecución entre armas y talones, y no hay señal de niveles
+tróficos. La defensa de pago está programada y sin probar. Sigue en la idea de abajo. Antecedente en las notas
+antiguas: «n armas y n escudos», en [Armas y escudos](#armas-y-escudos).
+
+### Premiar ser distinto: especialistas y generalistas, segundo intento
+
+**Característica:** 1.
+
+*Sale del cierre del [experimento 16](16-especialistas-y-generalistas/EXPERIMENTO.md) (propuesta por Claude; Juan Luis pidió apuntarla
+el 2026-12-29). Las reglas concretas están sin decidir.*
+
+La pregunta sigue siendo la de Juan Luis: que, con las mismas reglas para todos, salgan por selección especialistas, generalistas e
+intermedios que convivan. En el 16, el precio de repartir el armamento empuja a todos hacia el mismo lado. Falta una regla con la que a
+cada tipo le vaya mejor cuando escasea.
+
+**Lo que ya se sabe.** En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md) esa ventaja sale de que cada recurso se
+agote por su lado (hallazgos 29.1 y 29.2). Pero allí la población acaba en tres oficios que viven cada uno de un recurso, sin
+generalistas. Premiar al raro puede bastar para que convivan varios especialistas; el generalista necesita además un sitio en
+el que ganar.
+
+**Reglas posibles** (hipótesis, sin calcular ni simular):
+
+- **Que cada arma se agote.** Lo que rinde un arma baja cuantos más cazadores la usen alrededor. Daría ventaja al arma rara.
+- **Zonas estables y zonas revueltas.** Donde las presas tienen casi todas el mismo talón gana el especialista; donde están mezcladas
+  o cambian deprisa, el generalista, si repartir el armamento se premia (`γ < 1`). En el modelo del 16, los dos ganan a la vez solo
+  con `γ < 1` y con zonas de las dos clases.
+- **Las dos juntas.**
+
+**Antes de simular:**
+
+1. Comprobar con una cuenta, como `herramientas/armas-talones-criterio.mjs`, que el criterio se puede alcanzar y con cuántas semillas.
+2. Medir la convivencia como en el 29: reducir un grupo a la cuarta parte y ver si vuelve.
+3. Mirar si son grupos separados y si los hijos de un especialista siguen siéndolo, no solo cuántos hay de cada clase.
 
 ### ✅ Variantes deterministas del Juego de la Vida
 

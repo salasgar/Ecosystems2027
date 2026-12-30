@@ -9,6 +9,7 @@ import { rederivarCromosomas } from './cromosoma.js';
 import { estadoDeTrueque, restaurarTrueque } from './trueque.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
+import { estadoDeArmas, restaurarArmas } from './armas.js';
 import { estadoDeCarrona, restaurarCarrona } from './carrona.js';
 import { derivarRutas } from './rutas.js';
 import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
@@ -34,6 +35,7 @@ export function estadoDeMundo(mundo) {
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     arranque: { ...mundo.arranque },
+    armas: estadoDeArmas(mundo), // experimento 16; null sin armas
     historial: structuredClone(mundo.historial),
     campos: {},
   };
@@ -81,6 +83,7 @@ export function mundoDeEstado(e) {
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
   if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
+  if (e.armas) restaurarArmas(mundo, e.armas, e.N); // experimento 16; un archivo anterior no lo trae
   // Un archivo anterior no trae los cambios de parámetros: no se sabe si los hubo.
   mundo.historial = e.historial ? structuredClone(e.historial) : { completo: false, cambios: [] };
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
