@@ -498,7 +498,8 @@ se cumplen: con `suma` salen al menos 10 (12) y las cinco que subían; con `mejo
 
 *Análisis posterior, hecho después de ver los datos.* Con la tabla 2, las 21 salidas llegan entre los años 4,7 y 85 (mediana, 36); antes del año 40 habían salido 12 de
 los 24, así que los 40 años de la tanda principal se quedaban cortos para verlo (allí salió 1 de 4). De los tres que no salen, dos tienen la reproducción en 10,7 y
-10,8, a menos de un nivel del mínimo que pide la definición (11,6), y el tercero en 7,6.
+10,8, a menos de un nivel del mínimo que pide la definición (11,6), y el tercero en 7,6. De las 21 salidas, en 18 la reproducción había bajado
+de 10 antes de salir.
 
 ## Hallazgos
 
