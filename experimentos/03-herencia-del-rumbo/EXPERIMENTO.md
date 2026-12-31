@@ -171,16 +171,12 @@ En el año 0 todas las franjas están entre 0,39 y 0,56.
    años y sube en las seis semillas; en el tablero pequeño acaba entre 0,64 y 0,81. Los herederos
    de fidelidad baja van desapareciendo. La referencia de 0,5 es la que daría la teoría sin
    selección: no hay un gen testigo de la fidelidad.
-4. **No se sabe todavía dónde se detiene.** A los 200 años la fidelidad sigue subiendo, a razón de
-   una décima por siglo. Estos datos no distinguen entre que tienda a 1 (heredar siempre) o a un
-   valor intermedio alto. *En revisión: ya comprobado (30-12-2026): en 64 × 32, empezando arriba baja a 0,75 y empezando
-   abajo va por 0,34 a los 150 años; no se sabe dónde se detiene. La redacción nueva está propuesta
-   y sin aprobar en [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
-5. **Al principio pasa lo contrario.** En los primeros 10 años la fidelidad baja a 0,44, y lo hace
-   en las seis semillas. Es la fase en que la población inicial, que parte con velocidades altas,
-   se reparte por el tablero. Después se recupera y sigue subiendo. *En revisión: ya comprobado (30-12-2026): con 12 semillas nuevas, no concluyente (−0,023 [−0,055,
-   0,009]). La redacción nueva está propuesta y sin aprobar en
-   [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
+4. **No se sabe dónde se detiene.** En el tablero por defecto, a los 200 años sigue subiendo una
+   décima por siglo. En 64 × 32, empezando arriba baja a 0,75 [0,72 a 0,78] en 150 años, por
+   encima de lo que daría la mutación sola según una cuenta aproximada, sin simular; empezando
+   abajo sube más despacio y va por 0,34. No se han juntado. ([Comprobación](../comprobaciones-1-a-6/RESULTADOS.md).)
+5. **No está confirmado que baje al principio.** En las seis primeras semillas cae a 0,44 en 10
+   años; con 12 nuevas el cambio es de −0,023 [−0,055, 0,009] y baja en 9. ([Comprobación](../comprobaciones-1-a-6/RESULTADOS.md).)
 6. **En 60 años este efecto no se ve.** Con las tres especies la fidelidad no se distingue de la
    de un gen sin efecto (media 0,49, intervalo del 95 % de 0,40 a 0,58; reparto plano). Hacen
    falta siglos para que asome: sirve de aviso para no dar por neutro un gen con una sola tanda
@@ -201,7 +197,8 @@ En el año 0 todas las franjas están entre 0,39 y 0,56.
   tanto sin tierra que se vacíe, la fidelidad no sube sino que baja (hallazgo 8). Esa medida junta los dos hemisferios y
   se toma siempre en el equinoccio de marzo; habría que mirar el rumbo respecto al polo más
   cercano, por hemisferio y por estación.
-- Tampoco está explicada la bajada inicial de la fidelidad (hallazgo 5).
+- La bajada inicial de la fidelidad en las seis primeras semillas tampoco está explicada, ni
+  confirmada con otras (hallazgo 5).
 - El hallazgo 1 sale de seis semillas en el tablero pequeño. Que ganen los herederos en las seis
   tendría una probabilidad de 1 entre 64 si las dos especies con rumbo fueran equivalentes (que
   ganara la misma en las seis, fuera la que fuera, 1 entre 32: p = 0,03); es un indicio, no una

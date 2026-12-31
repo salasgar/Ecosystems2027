@@ -136,7 +136,7 @@ Todo vale para 64 × 32; en el tablero por defecto no se ha comprobado nada.
 
 ## Cambios que propongo en los hallazgos
 
-**No he cambiado ninguna frase publicada.** Solo he actualizado los avisos «En revisión» para que digan que la comprobación está hecha y remitan aquí. Las propuestas, con todos los sitios donde sale cada frase (rutas dentro de `experimentos/`):
+**Aplicadas el 31-12-2026, con el visto bueno de Juan Luis de ese día.** Las frases publicadas ya son las nuevas, y los avisos «En revisión» se han quitado. La columna «Frase actual» es la de antes de aplicarlas. Las propuestas, con todos los sitios donde sale cada frase (rutas dentro de `experimentos/`):
 
 | | Frase actual | Propuesta | Sitios |
 |---|---|---|---|

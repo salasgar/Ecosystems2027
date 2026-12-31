@@ -158,7 +158,9 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 **Límites.** Solo uno y cuatro tipos: las cifras de dos y tres siguen siendo la estimación de la auditoría, y la regla `mejor` no se ha repetido. Una sola tabla de código. Pasar de uno a cuatro tipos añade a la vez ataques posibles y defensas que mantener. 100 años son un plazo.
 
-### Propuesta de redacción (sin aplicar: lo decide Juan Luis)
+### Propuesta de redacción (aplicada)
+
+**Aplicada el 31-12-2026, con el visto bueno de Juan Luis de ese día:** 8.26, final del 8.30 y línea del 8.27. Lo que dice «la frase actual» se refiere a la de antes.
 
 **8.26**, en lugar de la frase actual y de su aviso:
 
