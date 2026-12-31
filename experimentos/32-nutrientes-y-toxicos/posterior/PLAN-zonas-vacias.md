@@ -21,3 +21,10 @@ En las cinco tablas de especialistas queda siempre vacía alguna zona. Dos expli
 - Cualquier otra cosa es no concluyente. Con menos mortalidad también hay menos huecos y menos nacimientos por año: si no se ocupan, no quedará descartada la pobreza.
 
 **Lo que espero:** la pobreza, en las dos series.
+
+---
+
+**Corrección, escrita después de simular.** La cuenta de arriba está mal en un punto: la probabilidad de morir no es 0,002 por ciclo, sino 0,002 por cada casilla vecina ocupada, y un organismo aislado no muere por azar. El límite de 0,31 vale con una vecina; con dos es 0,63 (y 0,08 y 0,16 con
+mortalidad 0,0005). Ni las zonas elegidas ni los criterios cambian: 0,0005 deja el límite cuatro veces más bajo en cualquier caso.
+
+**Resultado:** 41 de 48 con menos mortalidad y 0 de 48 con 25 años. Según el criterio, es la pobreza. Detalle en `zonas-vacias.txt`.

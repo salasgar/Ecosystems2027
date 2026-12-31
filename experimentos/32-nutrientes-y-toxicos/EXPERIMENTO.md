@@ -234,18 +234,18 @@ posibles de hasta 5 rutas. Lo que falla es otra cosa, y son dos:
    simular, tres de las cinco de contraste (2, 8 y 81) ya tenían pares de zonas que se separan. En la 71 el cálculo da un 18 % de pérdida, casi en el 20 % del
    umbral, y lo pasa porque los organismos llevan alguna ruta de más. Solo la 14 era un contraste de verdad, y es la única que da «no».
 2. **En las de especialistas hay zonas demasiado pobres para poblarse.** Las parejas de zonas que deberían distinguirse no aparecen porque falta una de las dos. En el mundo `completo`, si al mejor conjunto de una zona le sobra 0,8 o más por ciclo, la zona se ocupa en 223
-   casos de 224; si le sobra menos de 0,5, en 3 de 56. Sale de una cuenta: con la mortalidad de la tanda, a un organismo tiene que sobrarle 0,31 para dejar de media una cría. Las cinco tablas de especialistas tienen alguna zona por debajo de eso o justo en el límite. **El 0,15 que se pidió al elegir las
+   casos de 224; si le sobra menos de 0,5, en 3 de 56. Cuadra con una cuenta aproximada: la muerte al azar crece con las vecinas y la cría nace al lado, así que un organismo tiene al menos una; con una, tiene que sobrarle 0,31 para dejar de media una cría, y con dos, 0,63. Las cinco tablas de especialistas tienen alguna zona por debajo de 0,31 o justo ahí. **El 0,15 que se pidió al elegir las
    tablas era poco.**
 
 **Se ha puesto a prueba con semillas nuevas,** con el criterio escrito antes de simular ([PLAN-zonas-vacias.md](posterior/PLAN-zonas-vacias.md)): 80 simulaciones más de las cinco tablas de especialistas. La otra explicación era que nadie pudiera cruzar, porque lo que sirve allí está a varios cambios de ruta.
 
-| Serie (mundo `completo`) | Límite para dejar una cría | Zonas pobres ocupadas | Tablas 23, 60, 87, 168 y 203: semillas, de 8, con adaptación local |
+| Serie (mundo `completo`) | Límite para dejar una cría, con una vecina y con dos | Zonas pobres ocupadas | Tablas 23, 60, 87, 168 y 203: semillas, de 8, con adaptación local |
 |---|---|---|---|
-| La tanda: 5 años, mortalidad 0,002 | 0,31 | 0 de 48 | 8, 2, 4, 4, 7 |
-| 25 años, mortalidad 0,002 | 0,31 | 0 de 48 | 8, 2, 6, 3, 7 |
-| 5 años, mortalidad 0,0005 | 0,08 | **41 de 48** | **8, 8, 8, 8, 8** |
+| La tanda: 5 años, mortalidad 0,002 | 0,31 y 0,63 | 0 de 48 | 8, 2, 4, 4, 7 |
+| 25 años, mortalidad 0,002 | 0,31 y 0,63 | 0 de 48 | 8, 2, 6, 3, 7 |
+| 5 años, mortalidad 0,0005 | 0,08 y 0,16 | **41 de 48** | **8, 8, 8, 8, 8** |
 
-**Es la pobreza.** Dar más tiempo no sirve de nada y bajar la mortalidad las puebla, así que cruzar se puede. Y con las zonas pobladas, las cinco tablas de especialistas dan adaptación local en todas las semillas, como decía el cálculo. Falta hacer lo mismo con las de contraste y con `uniforme`: sin ellas no se puede
+**Es la pobreza.** Dar más tiempo no sirve de nada y bajar la mortalidad las puebla, así que cruzar se puede. Tampoco es que con menos mortalidad haya más intentos: en 25 años nacen más organismos en cuatro de las cinco tablas (todas menos la 60). Y con las zonas pobladas, las cinco tablas de especialistas dan adaptación local en todas las semillas, como decía el cálculo. Falta hacer lo mismo con las de contraste y con `uniforme`: sin ellas no se puede
 decir que, con esa mortalidad, el cálculo acierte.
 
 **¿Depende del 20 %?** Qué tablas pasan, sí; el veredicto de la medida 2, no. Con el 10 % darían «sí» 3 de especialistas y 4 de contraste; con el 30 %, 1 y 1. El control da 0 de 80 con todos los umbrales probados, hasta el 50 %.
@@ -261,7 +261,7 @@ decir que, con esa mortalidad, el cálculo acierte.
 - **32.1. Si el suelo cambia de un sitio a otro, se separan metabolismos por zonas en la mitad de las químicas probadas.** «Sí» en 5 tablas de 10, a veces en 4 y «no» en una. Con las mismas sustancias
   repartidas por igual, en ninguna de 80 simulaciones.
 - **32.2 (descripción posterior a los datos). Donde hay vida, gana el metabolismo que mejor le va al sitio.** En 214 de 241 zonas ocupadas (89 %), el conjunto más corriente es el mejor de los calculados sin simular.
-- **32.3. Una zona se queda vacía si es demasiado pobre para criar en ella, no porque nadie sepa llegar.** Con la mortalidad de la tanda hace falta que sobren unos 0,31 de energía por ciclo. Las seis zonas que no llegan siguen vacías a los 25 años (0 de 48); con la cuarta parte de mortalidad se pueblan (41 de 48).
+- **32.3. Una zona se queda vacía si es demasiado pobre para criar en ella, no porque nadie sepa llegar.** Las seis zonas en que menos energía sobra (0,31 o menos por ciclo) siguen vacías a los 25 años (0 de 48); con la cuarta parte de mortalidad se pueblan (41 de 48).
   Entonces las cinco tablas en que más debían separarse los metabolismos lo hacen en las 8 semillas. La prueba es posterior a la tanda, con semillas nuevas y el criterio escrito antes.
 - **32.4. El veneno acaba siendo comida.** El 95 % o más de los que viven donde lo hay sacan energía de él, y en las cuatro tablas en que se predijo vive más gente en la mitad envenenada (32 de 32). En parte sale de las reglas: quien no lo gasta, muere.
 - **32.5. El cálculo previo no predijo en qué tablas se separarían.** «Sí» en 2 de 5 de las que decía y en 3 de 5 de las que no.
