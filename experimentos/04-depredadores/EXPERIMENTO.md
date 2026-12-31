@@ -5,6 +5,7 @@
 **Estado (2026-12-25): fase 4 hecha; la medida principal no distingue nada en el punto base (ver
 «Resultados»). Fase 5 (robustez) hecha: en ningún punto se cumple la hipótesis, y con día y noche y luz
 3,6 ocurre lo contrario en las 40 parejas (ver «Fase 5: robustez» en «Resultados»).**
+**En 128 × 64,** con día y noche y luz 3,6, los carnívoros acaban con los herbívoros (40 de 40). En 256 × 128 no pasa en 10 años (0 de 12). En 64 × 32 pasa también con luz uniforme, pero solo en parte: 14 de 24 con carnívoros y 3 de 24 sin ellos, y 4 y 3 de 14 quitando las que tienen extinciones el primer año. ([Comprobación](../comprobaciones-1-a-6/RESULTADOS.md), 30-12-2026.)
 El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
 mismo, número a número. Juan Luis fijó la medida principal y los parámetros de los carnívoros
 (mantenimiento 0,5 y coste del intento 0,5) a propuesta de Claude, tras el punto 8 de la
@@ -637,15 +638,14 @@ en `resumen.txt`. Tardó 5 horas con 6 hilos.
 - **Análisis añadido después de ver los datos** (no estaba en el plan): en ese punto, la extinción
   llega antes con carnívoros en 22 parejas y antes sin ellos en 18 (signos, p = 0,64). El primer
   año, sin embargo, se extinguen 6 ramas con carnívoros y ninguna sin ellos.
-- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. Con
-  luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
+- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. En
+  128 × 64, con luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
   Que con más luz crezcan los carnívoros y casi nada los herbívoros encaja con la «paradoja del
-  enriquecimiento». *En revisión: ya comprobado (30-12-2026): en 256 × 128 no se hunden en 10 años; en 64 × 32 con luz
-  uniforme, unas veces sí y otras no. La redacción nueva está propuesta y sin aprobar en
-  [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
+  enriquecimiento».
 - **Reservas:**
   - Son cuatro puntos elegidos a mano, y el de día y noche se eligió sabiendo por la calibración
     que ahí se hundían. El resultado confirma el efecto en ese punto, no dice lo frecuente que es.
+  - **En 128 × 64,** con día y noche y luz 3,6, los carnívoros acaban con los herbívoros (40 de 40). En 256 × 128 no pasa en 10 años (0 de 12). En 64 × 32 pasa también con luz uniforme, pero solo en parte: 14 de 24 con carnívoros y 3 de 24 sin ellos, y 4 y 3 de 14 quitando las que tienen extinciones el primer año. ([Comprobación](../comprobaciones-1-a-6/RESULTADOS.md), 30-12-2026.)
   - «Más estable» se mide aquí por la extinción de los herbívoros y por su oscilación. Otras
     definiciones podrían dar otra cosa; por ejemplo, con carnívoros hay más plantas.
   - No hay un punto en que los herbívoros solos se extingan a veces y los carnívoros duren, que

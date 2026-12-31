@@ -1352,7 +1352,9 @@ y 150 letras da 1,45 % pesada y 1,45 % sin pesar, en las mismas muestras. Las de
 tablas no dependen de esto: son partes de las muestras o de la población.
 
 **Comprobado ya** (tanda del 28-12-2026, analizada el 30): uno y cuatro tipos con semillas nuevas y los
-totales exactos. Las cifras y el cambio de redacción que se propone, sin aplicar, están en
+totales exactos. De uno a cuatro tipos, las muertes por depredación pasan del 6,1 al 44,3 %
+[38,5 a 50,1] con 150 letras y del 6,4 al 42,4 % [34,3 a 50,5] con 300. El cambio de redacción que
+salió de ahí lo aprobó Juan Luis el 31-12-2026 y está aplicado. Las cifras están en
 [las comprobaciones](../comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826).
 
 **Extinciones.** Tres de las 60 simulaciones con ataques, todas con 4 tipos y la regla `azar`; con
@@ -1362,9 +1364,9 @@ desaparece el año 23. Las otras dos, con 300 letras, son arranques fallidos: la
 antes del primer año, y la 3 vive cinco años con un solo linaje cuya fotosíntesis, 7,06, no llega
 a los 7,07 que hacen falta. Que esas dos son arranques fallidos se decidió después de ver los
 datos: para la herramienta, las 12 de `azar` acaban el arranque. Las medias de 4 tipos son, por
-eso, de 5 y de 4 semillas. Un caso entre 22 es compatible con una frecuencia de entre el 0,1 % y
+eso, de 5 y de 4 semillas. En estas series, un caso entre 22 es compatible con una frecuencia de entre el 0,1 % y
 el 23 %, y no permite decir que con más tipos haya más extinciones (0 de 36 con uno a tres tipos,
-p = 0,38).
+p = 0,38). Van dos casos: uno entre 22 simulaciones y otro entre las 24 de una comprobación con semillas nuevas, los dos con 150 letras y la regla `azar`. Son pocos para dar una frecuencia.
 
 **Las cuatro preguntas**
 
@@ -1383,14 +1385,17 @@ p = 0,38).
    depredación con 150 letras y 10 ± 1 con 300, según la estimación del aviso (8,2 ± 0,8 y
    6,5 ± 0,3 con las cifras de las tablas). De uno a cuatro tipos, los comidos por día pasan de
    3,4 a 52 con 150 letras y de 4,4 a 33 con 300 (también estimado), y las demás muertes se quedan
-   en 57 o 58: la depredación se suma a las otras, no las sustituye. Ataca más gente (del 32 % de
+   en 57 o 58: la depredación se suma a las otras, no las sustituye. Con semillas nuevas y totales
+   exactos, de uno a cuatro tipos son 38 y 36 puntos más, y los comidos pasan de 3,7 a 49 y de 4,0
+   a 47 al día; los pasos intermedios no se han repetido. Ataca más gente (del 32 % de
    la población al 81-84 %) y cada atacante puede con más presas (del 7 % de las parejas al 12 %
    con 150 letras y al 9,5 % con 300).
 3. **¿Depende del sitio?** La respuesta a la primera pregunta es «no» con 150 y con 300, pero con
    150 se cumple la mitad del criterio (más armamentos que en el control) y con 300, ninguna. Con
    4 tipos, además, las armas conviven más con 150 letras (23,6 % frente a 14,9 %, 2,3 veces el
    error), aunque es una diferencia floja: p = 0,08, y con la regla `mejor` desaparece (17 % y
-   15,5 %). Con 2 y con 3 no se ve.
+   15,5 %). Con semillas nuevas no se
+   repite: 18,7 y 18,5 %. Con 2 y con 3 no se ve.
 4. **¿Cambia el ataque que más mata?** Sí, de 6 a 12 veces en cien años con dos tipos o más. No basta para
    decir que la población se defiende del que manda: con dos tipos, si cada año mandara uno al azar, saldrían
    unos 10 cambios, y salen 9,7 ± 1,8 y 6,2 ± 0,9.
@@ -1402,20 +1407,19 @@ el aviso de arriba.)
 
 #### Hallazgos de los tipos de ataque
 
-- **8.26. Cada tipo de ataque añade depredación.** Con cuatro tipos, los comidos por día se
-  multiplican por 15 con 150 letras y por 7 con 300, y las demás muertes no cambian. La parte de
-  las muertes que son por depredación pasa del 6-7 % a cerca del 46 % y del 36 % (todo ello,
-  estimado con una muestra de cada 20). Casi todos, el 99 % de media, siguen viviendo de la luz, y
-  las presas dan como mucho el 1,4 % de la energía; en muestras sueltas los cazadores llegan al
-  20 %, y al 27 % con tres tipos. *En revisión: esos porcentajes son una estimación. Los
-  publicados al principio, del 5-6 % al 31 ± 3 % y al 25 ± 1 %, eran medias de los cocientes de
-  cada muestra y estaban rebajados. La comprobación con semillas nuevas y los totales exactos ya
-  está hecha, y [propone otra redacción](../comprobaciones-8/RESULTADOS.md#cuarta-comprobación-la-depredación-con-uno-y-con-cuatro-tipos-de-ataque-826),
-  sin aplicar.*
+- **8.26. Cada tipo de ataque añade depredación.** De uno a cuatro tipos, las muertes por depredación
+  pasan del 6 % al 44 % [39 a 50] con 150 letras, y del 6 % al 42 % [34 a 51] con 300. Los comidos
+  por día se multiplican por 12 [10 a 16] y por 11 [7 a 15], y las demás muertes no cambian. Casi
+  todos, el 99 % de media, siguen viviendo de la luz, y las presas dan de media el 1,4 % de la
+  energía. Son medias de las simulaciones que sobreviven (con un tipo, 8 de 8 y 7 de 8; con cuatro,
+  11 de 12 y 12 de 12), y las que se extinguen pueden ser las de más depredación. Una sola tabla de
+  código, años 50 a 100. Los pasos de dos y tres tipos solo se han medido en las primeras series;
+  con 300 letras, el de tres a cuatro no se distingue. (Las cifras publicadas al principio, 31 % y
+  25 %, promediaban porcentajes y se quedaban cortas.)
 - **8.27. No dan una biodiversidad de armas que dure.** Dos armamentos distintos conviven en el
   24 ± 3 % de las muestras con cuatro tipos y 150 letras, y en el 15 ± 2 % con 300; el criterio
   pedía más de la mitad, y ninguna de las 21 simulaciones con cuatro tipos que sobreviven pasa del
-  32 %. Con más tipos conviven más a menudo, pero a ratos: la racha más larga dura unos ocho años.
+  32 %. En una comprobación con semillas nuevas, una superviviente llega al 36 %, y 150 y 300 letras dan lo mismo. Con más tipos conviven más a menudo, pero a ratos: la racha más larga dura unos ocho años.
   Con 300 letras, además, no se ven más armamentos que en el control sin ataques (que no es una
   referencia limpia; ver los límites). Lo que sí conviven son los códigos: de 9 a 10 tipos
   efectivos, frente a 2 o 3 en el control, casi todos la misma planta con distintos ataques y
@@ -1436,13 +1440,10 @@ el aviso de arriba.)
   biodiversidad de armas.*
 - **8.30. Una población ya asentada puede extinguirse por la depredación,** como en 8.18. Con
   cuatro tipos, 150 letras y la regla `azar`, un tablero que llevaba diez años lleno se vacía en
-  cuatro. Es un caso entre 22 simulaciones con cuatro tipos (10 con `azar` y 12 con `mejor`), sin
-  contar los dos arranques fallidos. Un solo caso no da una frecuencia.
+  cuatro. Van dos casos: uno entre 22 simulaciones y otro entre las 24 de una comprobación con semillas nuevas, los dos con 150 letras y la regla `azar`. Son pocos para dar una frecuencia.
 
-**Las predicciones.** Más depredación con más tipos: sí. Más con 150 letras que con 300: solo
-apunta a ello, y solo con cuatro tipos. La paz armada con 300 letras: no; casi todos llevan todas
-las defensas, pero una de cada cuatro muertes es por depredación (más, según la estimación por
-totales). Que con 300 no convivan armas: sí, según el criterio. Defensas más flojas y menos
+**Las predicciones.** Más depredación con más tipos: sí. Más con 150 letras que con 300: con semillas nuevas no asoma. La paz armada con 300 letras: no; casi todos llevan todas
+las defensas, pero cerca de cuatro de cada diez muertes son por depredación. Que con 300 no convivan armas: sí, según el criterio. Defensas más flojas y menos
 reproducción con 150: sí en las defensas con cuatro tipos; en la reproducción, apunta a ello. Que
 `mejor` dé más depredación: con 300 sí, con 150 no (con la estimación por totales, en ninguna).
 

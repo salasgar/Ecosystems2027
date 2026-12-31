@@ -591,9 +591,14 @@ las seis semillas al final.
 - Con las dos luces hay menos organismos que no atacan a nadie que sin selección (29,6 % y
   21,6 % frente a 39,4 %). Con luz 4 casi nadie ataca a sus parientes más cercanos (3,7 % frente a
   7,6 %); con luz 10, más que sin selección (11,6 %).
-- Parte de la paz puede ser porque no se quiere: entre el 30 % y el 75 % de los encuentros acaban
-  sin ataque por parentesco, y hay muchas más parejas comestibles que sin el gen (hasta el 3,3 %
-  con luz 4, frente a menos del 0,009 %).
+- Parte de la paz es porque no se quiere: hay muchas más parejas comestibles que sin el gen
+  (hasta el 3,3 % con luz 4, frente a menos del 0,009 %). El porcentaje de encuentros sin ataque
+  por parentesco no mide la paz, porque el parentesco se mira antes que las cifras.
+- Comprobado con 18 semillas por serie ([comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md),
+  30-12-2026): con el gen y sin ataques el umbral queda como al azar; con ataques baja 6,2 puntos
+  [4,4 a 8,1] (luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 % (29,6 % en las seis semillas de
+  la tabla), frente al 42,9 % sin ataques; la mediana de parejas comestibles es del 1,07 %. El
+  10,7 % no coincide con el 29,6 % y no se sabe por qué.
 - Con parentesco hay más defensa y menos fotosíntesis, con las dos luces y sin que los intervalos
   entre semillas se solapen: D de 33,7 a 37,1 (sin el gen, de 28,7 a 30,2) con luz 4, y de 53,3 a
   59,3 (de 45,4 a 50,3) con luz 10. Con luz 10 hay también más cazadores: del 0,03 % al 5,2 %,
@@ -697,16 +702,15 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
     los 40 años: son los ataques los que empujan a ser grande (`proporcionales-freno-*.csv`). El
     reparto depende de lo fuerte que sea el freno: de F 52 y D 41 con 0,01 a F 65 y D 31 con 0,16
     (`freno-calibrado-*.txt`).
-11. **Variante 2: el umbral de parentesco no se fija en un grado, y parte de la paz es porque no
-    se quiere.** El umbral medio queda en 15,2 con luz 4 y 12,2 con luz 10, muy distinto entre
-    semillas; con las dos luces hay menos organismos que no atacan a nadie que sin selección
-    (29,6 % y 21,6 % frente a 39,4 %). Entre el 30 % y el 75 % de los encuentros acaban sin ataque
-    por parentesco, y hay hasta un 3,3 % de parejas comestibles. Con el gen hay más defensa (D
-    35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10; `parentesco-g*.txt`). Lo del
-    umbral no es robusto: con día y noche salía al revés (11,5 con luz 4 y 15,1 con luz 10). *En revisión: ya comprobado (30-12-2026): los ataques bajan el umbral (6,2 puntos) respecto al
-    control con el gen y sin ataques.
-    El 30-75 % de encuentros no mide la paz, porque el parentesco se mira antes que las cifras. La redacción nueva está propuesta y sin aprobar en
-    [RESULTADOS.md](../comprobaciones-1-a-6/RESULTADOS.md).*
+11. **Variante 2: el umbral de parentesco no llega a un grado concreto, pero los ataques lo bajan,** y parte de
+    la paz es porque no se quiere. Con el gen y sin ataques queda como al azar; con ataques baja 6,2
+    puntos [4,4 a 8,1] (18 semillas por serie, luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 %
+    (29,6 % en las seis semillas primeras), frente al 42,9 % sin ataques. Y hay parejas vecinas en
+    que uno podría comerse al otro (mediana 1,07 % con luz 4) donde sin el gen había como mucho el
+    0,009 %. El umbral medio no es robusto: con día y noche salía al revés según la luz
+    (11,5 con luz 4 y 15,1 con luz 10; sin día y noche, en las seis semillas primeras, 15,2 y 12,2).
+    Con el gen hay más defensa (D 35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10;
+    `parentesco-g*.txt`). ([Comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md).)
 
 ## Notas y límites
 

@@ -27,8 +27,8 @@ capacidades que compiten. Tercera: tóxicos (y nutrientes) repartidos de forma d
 - **Varios tipos de ataque, cada uno con su defensa** (`tiposAtaqueCromosoma`, `usoAtaques`): opción
   terminada, en `main` y en la web, apagada por defecto.
 - **Comparación de 1, 2, 3 y 4 tipos: hecha y analizada (2026-12-26).** 12 series de 100 años con
-  6 semillas. Más tipos dan más depredación (del 6-7 % a cerca del 36-46 % de las muertes,
-  estimado; en revisión), pero no una biodiversidad de armas que dure. Hallazgos 8.26 a 8.30,
+  6 semillas. Más tipos dan más depredación (del 6 % a cerca del 42-44 % de las muertes,
+  con uno y cuatro tipos), pero no una biodiversidad de armas que dure. Hallazgos 8.26 a 8.30,
   **sin revisar por Juan Luis**; en la ficha, «Resultados de los tipos de ataque».
 
 ## Siguiente paso

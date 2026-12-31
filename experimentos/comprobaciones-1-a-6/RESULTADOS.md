@@ -1,7 +1,7 @@
 # Comprobaciones de los hallazgos de los experimentos 1, 2, 3, 4 y 6: resultados
 
 **Simuladas el 28-12-2026 y redactadas el 30-12-2026.** Preguntas, criterios y predicciones: [PLAN.md](PLAN.md), comiteado antes de simular (`729ef522`, corregido en `f2887d62` y `a8960139`, también antes de
-simular; la tercera tanda, con la serie desde abajo del 19, en `0aaf057a`). Son 228 simulaciones, todas enteras, con semillas que no habían dado los hallazgos. Sin revisar por Juan Luis.
+simular; la tercera tanda, con la serie desde abajo del 19, en `0aaf057a`). Son 228 simulaciones, todas enteras, con semillas que no habían dado los hallazgos. Sin revisar por Juan Luis (el 31-12-2026 aprobó los cambios de redacción que se proponen).
 
 De las comprobaciones, ninguna es del experimento 1: la que se propuso para él quedó fuera por presupuesto.
 
@@ -136,7 +136,7 @@ Todo vale para 64 × 32; en el tablero por defecto no se ha comprobado nada.
 
 ## Cambios que propongo en los hallazgos
 
-**No he cambiado ninguna frase publicada.** Solo he actualizado los avisos «En revisión» para que digan que la comprobación está hecha y remitan aquí. Las propuestas, con todos los sitios donde sale cada frase (rutas dentro de `experimentos/`):
+**Aplicadas el 31-12-2026, con el visto bueno de Juan Luis de ese día.** Las frases publicadas ya son las nuevas, y los avisos «En revisión» se han quitado. La columna «Frase actual» es la de antes de aplicarlas. Las propuestas, con todos los sitios donde sale cada frase (rutas dentro de `experimentos/`):
 
 | | Frase actual | Propuesta | Sitios |
 |---|---|---|---|

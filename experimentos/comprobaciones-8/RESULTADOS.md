@@ -134,7 +134,7 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 ## Cuarta comprobación: la depredación con uno y con cuatro tipos de ataque (8.26)
 
-**Medido** (30-12-2026). 40 simulaciones con semillas nuevas, todas terminadas: un tipo, 201 a 208; cuatro, 201 a 212; con 150 y 300 letras, tabla de la nota, 100 años, medias de los años 50 a 100. Las muertes son los totales exactos entre la primera y la última muestra de la ventana. Sin revisar por Juan Luis. Criterios y predicciones, en [PLAN.md](PLAN.md), comiteados antes de simular; las cifras salen con `ataques.mjs` ([informe](resultados/ataques/informe.txt)).
+**Medido** (30-12-2026). 40 simulaciones con semillas nuevas, todas terminadas: un tipo, 201 a 208; cuatro, 201 a 212; con 150 y 300 letras, tabla de la nota, 100 años, medias de los años 50 a 100. Las muertes son los totales exactos entre la primera y la última muestra de la ventana. Sin revisar por Juan Luis (el 31-12-2026 aprobó el cambio de redacción). Criterios y predicciones, en [PLAN.md](PLAN.md), comiteados antes de simular; las cifras salen con `ataques.mjs` ([informe](resultados/ataques/informe.txt)).
 
 | | Pregunta | 150 letras | 300 letras |
 |---|---|---|---|
@@ -158,7 +158,9 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 **Límites.** Solo uno y cuatro tipos: las cifras de dos y tres siguen siendo la estimación de la auditoría, y la regla `mejor` no se ha repetido. Una sola tabla de código. Pasar de uno a cuatro tipos añade a la vez ataques posibles y defensas que mantener. 100 años son un plazo.
 
-### Propuesta de redacción (sin aplicar: lo decide Juan Luis)
+### Propuesta de redacción (aplicada)
+
+**Aplicada el 31-12-2026, con el visto bueno de Juan Luis de ese día:** 8.26, final del 8.30 y línea del 8.27. Lo que dice «la frase actual» se refiere a la de antes.
 
 **8.26**, en lugar de la frase actual y de su aviso:
 
