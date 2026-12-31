@@ -4,11 +4,11 @@ Lo que se ha encontrado hasta ahora, en orden. Cada hallazgo lleva la cifra que 
 ficha donde están los datos y la orden para repetirlo. Todo es con los parámetros por defecto
 (tablero de 128 × 64, luz todo o nada) salvo que se diga otra cosa. Las cifras son medias de
 varias semillas: 3 en el experimento 1 y en los hallazgos 13 y 14; 6 en los demás de los
-experimentos 2 y 3. Las correcciones del 26-12-2026 y los avisos «en revisión» que se pusieron entonces vienen de una
+experimentos 2 y 3, salvo donde un hallazgo diga otra cosa. Las correcciones del 26-12-2026 y los avisos «en revisión» que se pusieron entonces vienen de una
 auditoría de los datos; la mayoría de las cifras que se han vuelto a calcular salen de
 `herramientas/recalcula-auditoria.mjs` ([salida](RECALCULO-AUDITORIA-2026-12-26.txt)), y las
-demás, de los guiones de los auditores: los intervalos de 6.8, 6.9, 6.11 y 8.4, los recuentos y
-los ahorros de 8.1, 8.2 y 8.6, y lo que se dice de 64 × 32 en el 19. Las tandas `comprobaciones-…`
+demás, de los guiones de los auditores: los intervalos de 6.8, 6.9 y 8.4, los recuentos y
+los ahorros de 8.1, 8.2 y 8.6. Las tandas `comprobaciones-…`
 son las simulaciones que tenían que resolver los avisos: ya están hechas, sus cambios están
 aplicados (los de los experimentos 1 a 6 y el del 8.26, el 31-12-2026) y no queda ningún aviso. De la
 característica 12 (callejones evolutivos) están los hallazgos 18.1 a 18.7 y 8.P1 a 8.P5, y el artículo
@@ -53,14 +53,16 @@ Ficha: [02-dos-especies/EXPERIMENTO.md](02-dos-especies/EXPERIMENTO.md)
     errantes pierden también sin estaciones, aunque menos (−1,40 frente a −2,97 en el cambio del
     logaritmo de la razón; no se sabe si más o menos de la mitad), y con la muerte al azar subida
     para dejar huecos sueltos desaparecen antes del año 60 en las 12 (entre el 17 y el 57). En verano, los errantes resisten
-    sobre todo cerca del ecuador.
+    sobre todo cerca del ecuador
+    ([comprobación](comprobaciones-1-a-6/RESULTADOS.md)).
 13. **Lo que distingue a los que tienen rumbo son unos pocos que llegan lejos, no el organismo
     típico.** La mediana del desplazamiento no llega a una casilla en ninguna especie, pero se
     aleja más de 10 casillas el 3,0 % de los que tienen rumbo y el 0,09 % de los errantes.
 14. **No está claro que colonizar tenga un precio.** En el tablero por defecto, los que tienen rumbo
     viven menos (88 días frente a 115; 3 semillas). En 64 × 32, con 12 semillas nuevas, la
     diferencia no aparece: 84,9 frente a 85,8 (−0,8 [−6,4, 4,8]); y cada especie sola, los de rumbo
-    viven más (85,5 frente a 75,8). Tampoco sale que mueran más de hambre (77,0 % frente a 77,3 %).
+    viven más (85,5 frente a 75,8). Tampoco sale que mueran más de hambre (77,0 % frente a 77,3 %)
+    ([comprobación](comprobaciones-1-a-6/RESULTADOS.md)).
 15. **Ninguna especie evoluciona hacia moverse más.** Las dos acaban con velocidad media de
     0,05 y un 20 % de inmóviles, como en el experimento 1.
 
@@ -82,9 +84,11 @@ Ficha: [03-herencia-del-rumbo/EXPERIMENTO.md](03-herencia-del-rumbo/EXPERIMENTO.
 19. **No se sabe dónde se detiene.** En el tablero por defecto, a los 200 años sigue subiendo una
     décima por siglo. En 64 × 32, empezando arriba baja a 0,75 [0,72 a 0,78] en 150 años, por
     encima de lo que daría la mutación sola según una cuenta aproximada, sin simular; empezando
-    abajo sube más despacio y va por 0,34. No se han juntado.
+    abajo sube más despacio y va por 0,34. No se han juntado
+    ([comprobación](comprobaciones-1-a-6/RESULTADOS.md)).
 20. **No está confirmado que baje al principio.** En las seis primeras semillas cae a 0,44 en 10
-    años; con 12 nuevas el cambio es de −0,023 [−0,055, 0,009] y baja en 9.
+    años; con 12 nuevas el cambio es de −0,023 [−0,055, 0,009] y baja en 9
+    ([comprobación](comprobaciones-1-a-6/RESULTADOS.md)).
 21. **En 60 años, con las tres especies, el efecto no se ve.** La fidelidad no se distingue de la
     de un gen sin efecto (media 0,49; intervalo del 95 %, de 0,40 a 0,58; reparto plano). Hacen
     falta siglos.
@@ -111,7 +115,8 @@ cada uno. Van numerados aparte (4.1, 4.2…). Las cifras son medianas de las par
 - **4.2. En 128 × 64, con día y noche y luz 3,6, los carnívoros acaban con los herbívoros (40 de 40).**
   Se extinguen en las 40 parejas con carnívoros (hacia el día 710) y en ninguna sin ellos
   (p ≈ 7 · 10⁻¹²). Después mueren los carnívoros. Es un punto elegido sabiendo por la calibración
-  que ahí se hundían: no dice lo frecuente que es. En 256 × 128 no pasa en 10 años (0 de 12). En 64 × 32 pasa también con luz uniforme, pero solo en parte: 14 de 24 con carnívoros y 3 de 24 sin ellos, y 4 y 3 de 14 quitando las que tienen extinciones el primer año.
+  que ahí se hundían: no dice lo frecuente que es. En 256 × 128 no pasa en 10 años (0 de 12). En 64 × 32 pasa también con luz uniforme, pero solo en parte: 14 de 24 con carnívoros y 3 de 24 sin ellos, y 4 y 3 de 14 quitando las que tienen extinciones el primer año
+    ([comprobación](comprobaciones-1-a-6/RESULTADOS.md)).
 - **4.3. Con carnívoros, los herbívoros oscilan más.** Pasa en 39 de las 40 parejas del punto base
   y en las 65 que se pueden medir con luz 4,8, con carnívoros que aprovechan toda la presa y con
   día y noche. En el punto base el efecto es pequeño (de 1,45 a 1,91, donde 1 es el azar de contar
@@ -217,7 +222,8 @@ bases, en su apartado «La base anterior, con día y noche». Van numerados apar
   puntos [4,4 a 8,1] (18 semillas por serie, luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 %
   (29,6 % en las seis semillas primeras), frente al 42,9 % sin ataques. Y hay parejas vecinas en
   que uno podría comerse al otro (mediana 1,07 % con luz 4) donde sin el gen había como mucho el
-  0,009 %. El umbral medio no es robusto: con día y noche salía al revés según la luz.
+  0,009 %. El umbral medio no es robusto: con día y noche salía al revés según la luz
+  ([comprobación](comprobaciones-1-a-6/RESULTADOS.md)).
 
 ## Experimento 8: cromosoma circular
 
@@ -618,7 +624,8 @@ que proponía el informe, y los hallazgos de arriba ya los llevan. Entre corchet
 - **¿Por qué perjudica el salto a ciegas aunque sea gratis?** Lo más probable es que aleje a
   las crías del sitio donde su progenitor ha demostrado que se puede vivir; no está medido.
 - **¿Cuántas crías deja el que llega primero a tierra vacía?** Sería una prueba directa de cuánto
-  pesa llegar el primero: los de rumbo ganan también sin tierra que se vacíe (hallazgo 12).
+  pesa llegar el primero, que por ahora se apoya en el reparto por latitud. No hace falta que se
+  vacíe una franja entera (hallazgo 12): también cuentan los huecos sueltos.
 - **¿Qué pasa con la luz según la altura del sol**, con otros costes o con otro tamaño de
   día? Todo lo anterior es con los parámetros por defecto.
 - **¿Hay algún caso, en el experimento 4, en que los carnívoros eviten la extinción de los

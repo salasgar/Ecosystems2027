@@ -597,7 +597,8 @@ las seis semillas al final.
 - Comprobado con 18 semillas por serie ([comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md),
   30-12-2026): con el gen y sin ataques el umbral queda como al azar; con ataques baja 6,2 puntos
   [4,4 a 8,1] (luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 % (29,6 % en las seis semillas de
-  la tabla), frente al 42,9 % sin ataques; la mediana de parejas comestibles es del 1,07 %.
+  la tabla), frente al 42,9 % sin ataques; la mediana de parejas comestibles es del 1,07 %. El
+  10,7 % no coincide con el 29,6 % y no se sabe por qué.
 - Con parentesco hay más defensa y menos fotosíntesis, con las dos luces y sin que los intervalos
   entre semillas se solapen: D de 33,7 a 37,1 (sin el gen, de 28,7 a 30,2) con luz 4, y de 53,3 a
   59,3 (de 45,4 a 50,3) con luz 10. Con luz 10 hay también más cazadores: del 0,03 % al 5,2 %,
@@ -706,10 +707,10 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
     puntos [4,4 a 8,1] (18 semillas por serie, luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 %
     (29,6 % en las seis semillas primeras), frente al 42,9 % sin ataques. Y hay parejas vecinas en
     que uno podría comerse al otro (mediana 1,07 % con luz 4) donde sin el gen había como mucho el
-    0,009 %. El umbral medio no es robusto: con día y noche salía al revés según la luz. Con el
-    gen hay más defensa (D 35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10;
-    `parentesco-g*.txt`). Con día y noche, el umbral medio era de 11,5 con luz 4 y 15,1 con luz 10
-    ([comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md)).
+    0,009 %. El umbral medio no es robusto: con día y noche salía al revés según la luz
+    (11,5 con luz 4 y 15,1 con luz 10; sin día y noche, en las seis semillas primeras, 15,2 y 12,2).
+    Con el gen hay más defensa (D 35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10;
+    `parentesco-g*.txt`). ([Comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md).)
 
 ## Notas y límites
 

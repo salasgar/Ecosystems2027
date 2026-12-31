@@ -638,8 +638,8 @@ en `resumen.txt`. Tardó 5 horas con 6 hilos.
 - **Análisis añadido después de ver los datos** (no estaba en el plan): en ese punto, la extinción
   llega antes con carnívoros en 22 parejas y antes sin ellos en 18 (signos, p = 0,64). El primer
   año, sin embargo, se extinguen 6 ramas con carnívoros y ninguna sin ellos.
-- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. Con
-  luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
+- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. En
+  128 × 64, con luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
   Que con más luz crezcan los carnívoros y casi nada los herbívoros encaja con la «paradoja del
   enriquecimiento».
 - **Reservas:**

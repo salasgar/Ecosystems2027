@@ -1394,7 +1394,8 @@ p = 0,38). Van dos casos: uno entre 22 simulaciones y otro entre las 24 de una c
    150 se cumple la mitad del criterio (más armamentos que en el control) y con 300, ninguna. Con
    4 tipos, además, las armas conviven más con 150 letras (23,6 % frente a 14,9 %, 2,3 veces el
    error), aunque es una diferencia floja: p = 0,08, y con la regla `mejor` desaparece (17 % y
-   15,5 %). Con 2 y con 3 no se ve.
+   15,5 %). Con semillas nuevas no se
+   repite: 18,7 y 18,5 %. Con 2 y con 3 no se ve.
 4. **¿Cambia el ataque que más mata?** Sí, de 6 a 12 veces en cien años con dos tipos o más. No basta para
    decir que la población se defiende del que manda: con dos tipos, si cada año mandara uno al azar, saldrían
    unos 10 cambios, y salen 9,7 ± 1,8 y 6,2 ± 0,9.

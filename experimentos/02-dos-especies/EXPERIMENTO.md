@@ -163,7 +163,8 @@ Muertes de los años 21 a 30, tres semillas: 121 361 errantes y 609 491 con rumb
 7. **No está claro que colonizar tenga un precio.** En el tablero por defecto, los que tienen rumbo
    viven menos (88 días frente a 115; 3 semillas). En 64 × 32, con 12 semillas nuevas, la
    diferencia no aparece: 84,9 frente a 85,8 (−0,8 [−6,4, 4,8]); y cada especie sola, los de rumbo
-   viven más (85,5 frente a 75,8). Tampoco sale que mueran más de hambre (77,0 % frente a 77,3 %).
+   viven más (85,5 frente a 75,8). Tampoco sale que mueran más de hambre (77,0 % frente a 77,3 %)
+   ([comprobación](../comprobaciones-1-a-6/RESULTADOS.md)).
 8. **Ninguna de las dos especies evoluciona hacia moverse más.** Las dos acaban con la misma
    velocidad, baja, y la misma proporción de inmóviles que en el experimento 1.
 9. **No hay rumbos mejores que otros entre los supervivientes.** Apuntan por igual en todas

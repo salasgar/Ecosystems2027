@@ -134,7 +134,7 @@ sin tóxicos». Que con más letras hay más nichos se repite con las tres tabla
 
 ## Cuarta comprobación: la depredación con uno y con cuatro tipos de ataque (8.26)
 
-**Medido** (30-12-2026). 40 simulaciones con semillas nuevas, todas terminadas: un tipo, 201 a 208; cuatro, 201 a 212; con 150 y 300 letras, tabla de la nota, 100 años, medias de los años 50 a 100. Las muertes son los totales exactos entre la primera y la última muestra de la ventana. Sin revisar por Juan Luis. Criterios y predicciones, en [PLAN.md](PLAN.md), comiteados antes de simular; las cifras salen con `ataques.mjs` ([informe](resultados/ataques/informe.txt)).
+**Medido** (30-12-2026). 40 simulaciones con semillas nuevas, todas terminadas: un tipo, 201 a 208; cuatro, 201 a 212; con 150 y 300 letras, tabla de la nota, 100 años, medias de los años 50 a 100. Las muertes son los totales exactos entre la primera y la última muestra de la ventana. Sin revisar por Juan Luis (el 31-12-2026 aprobó el cambio de redacción). Criterios y predicciones, en [PLAN.md](PLAN.md), comiteados antes de simular; las cifras salen con `ataques.mjs` ([informe](resultados/ataques/informe.txt)).
 
 | | Pregunta | 150 letras | 300 letras |
 |---|---|---|---|
