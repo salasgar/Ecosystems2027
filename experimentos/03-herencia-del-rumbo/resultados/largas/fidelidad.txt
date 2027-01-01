@@ -1,0 +1,394 @@
+# tanda.mjs · commit c292ec1f · 6 semillas, 1000 años, muestra cada 89 días
+# Tablero simulado: 64 × 32 (2048 casillas), 356 días por año, 100 ciclos por día
+# Parámetros:
+#   columnas=64
+#   filas=32
+#   ciclosPorDia=100
+#   diasPorAnio=356
+#   inclinacion=23.44
+#   modoLuz=binaria
+#   ganancia=2.4
+#   aniosCambioLuz=0
+#   inicioCambioLuz=0
+#   gananciaFinal=2.4
+#   mantenimiento=1
+#   costeCapacidad=0.00002
+#   testigos=cinco
+#   costeTestigos=no
+#   trueque=no
+#   contrasteMinerales=0.8
+#   franjasMinerales=1
+#   aporteMineral=0.1
+#   mineralPorCria=10
+#   reservaMineral=40
+#   frecuenciaTrueque=0.1
+#   loteTrueque=2
+#   turnoTrueque=si
+#   truequeMueve=si
+#   tipoCambio=fijo
+#   precioInicial=0.5
+#   sigmaTrueque=0.05
+#   truequeInicialMin=0
+#   truequeInicialMax=0
+#   costeMovimiento=0.0005
+#   expVelocidad=3
+#   expPeso=2
+#   rebotePolos=no
+#   pesoCapacidad=0.1
+#   pesoBase=10
+#   costeCriaFijo=30
+#   costeCriaProporcional=0.1
+#   radioCria=1
+#   sigmaVelocidad=0.03
+#   sigmaFidelidad=0.03
+#   sigmaLog=0.1
+#   distanciaHeredable=no
+#   distanciaCriaInicialMin=1
+#   distanciaCriaInicialMax=8
+#   tamano=no
+#   expCaptacion=2
+#   expMantenimiento=3
+#   expCria=3
+#   expFuerza=3
+#   reservaCriaTamano=50
+#   almacenTamano=1.2
+#   sigmaTamano=0.05
+#   tamanoInicialMin=0.5
+#   tamanoInicialMax=2
+#   mortalidad=0.0000035
+#   vecinasMinimas=0
+#   zonasLuz=no
+#   ladoZona=4
+#   ordenLuz=altura
+#   suerteAltura=0
+#   aprovechamientoLuz=4
+#   excesoLuz=pierde
+#   costeAltura=0.1
+#   costeCaptura=0
+#   capturaFija=0
+#   sigmaCaptura=0.05
+#   sigmaAltura=0.1
+#   capturaInicialMin=0
+#   capturaInicialMax=1
+#   alturaInicialMin=0
+#   alturaInicialMax=0
+#   recursos=0
+#   agotamientoRecursos=si
+#   reposicionRecurso=0.2
+#   topeRecurso=20
+#   voracidadRecurso=0.25
+#   exponenteRecursos=1.5
+#   radioRecurso=1
+#   sigmaRecursos=0.05
+#   efectoRecursos=si
+#   aptitudInicial=generalista
+#   capacidades=no
+#   frecuenciaAtaque=0.05
+#   aprovechamientoPresa=0.5
+#   reservaReferencia=100
+#   costeReserva=0
+#   sigmaCapacidades=2
+#   parentesco=no
+#   sigmaUmbralParentesco=0.5
+#   combate=determinista
+#   tiposAtaque=uno
+#   eleccionAtaque=fija
+#   probAtaque1=0.6666666666666666
+#   sigmaProbAtaque1=0.05
+#   caracteristicaNeutra=no
+#   ataqueInicialMin=0
+#   ataqueInicialMax=100
+#   defensaInicialMin=0
+#   defensaInicialMax=100
+#   umbralParentescoInicialMin=0
+#   umbralParentescoInicialMax=33
+#   uniones=no
+#   defensaUnida=no
+#   probDefensaUnida=1
+#   anclaUnida=no
+#   sigmaApego=0.05
+#   apegoInicialMin=0
+#   apegoInicialMax=0
+#   cromosoma=no
+#   longitudCromosoma=150
+#   mutacionLetra=0.002
+#   mutacionLongitud=0
+#   costeLetra=0
+#   longitudMaxima=1000
+#   herenciaCromosoma=si
+#   semillaCodigo=0
+#   sexo=no
+#   parejaSexo=cualquiera
+#   radioPareja=1
+#   costeSexo=0
+#   mezclaSexo=arco
+#   aniosAmbiente=0
+#   letrasAmbiente=1
+#   ataqueCromosoma=no
+#   tiposAtaqueCromosoma=1
+#   usoAtaques=azar
+#   movilidadCromosoma=no
+#   velocidadCromosoma=0.5
+#   almacenCromosoma=no
+#   almacenSinCodigo=500
+#   almacenNivelMaximo=3000
+#   umbralCromosoma=no
+#   umbralSinCodigo=400
+#   umbralNivelMaximo=110
+#   reservaCromosoma=no
+#   reservaSinCodigo=30
+#   reservaNivelMaximo=150
+#   distanciaCromosoma=no
+#   distanciaSinCodigo=1
+#   distanciaNivelMaximo=8
+#   longevidadCromosoma=no
+#   riesgoNivelMaximo=0.1
+#   reproduccionCromosoma=no
+#   probCriaSinCodigo=0.002
+#   copiasGen=mejor
+#   toxicos=0
+#   costeToxico=1
+#   inicioToxicos=0
+#   aniosSubidaToxicos=0
+#   nutrientes=0
+#   gananciaNutriente=1
+#   repartoSustancias=zonas
+#   rutas=no
+#   semillaRutas=1
+#   sustancias=6
+#   numeroRutas=24
+#   rutasTestigo=4
+#   capacidadRuta=4
+#   costeRuta=0.1
+#   mutacionRuta=0.01
+#   herenciaRutas=si
+#   probRutaInicial=0.5
+#   medio=no
+#   aporteNutriente=2
+#   aporteToxico=1
+#   toxicidad=0.02
+#   parasitos=no
+#   umbralInfeccion=0.1
+#   energiaCriaParasito=50
+#   radioContagio=1
+#   parasitosPorHospedador=1
+#   tipoRobo=fraccion
+#   roboInicialMin=0.0003
+#   roboInicialMax=0.03
+#   sigmaRobo=0.1
+#   mutacionModelo=0.002
+#   anioParasitos=5
+#   parasitosIniciales=100
+#   transmisionVertical=0
+#   suelo=no
+#   rocaPorCiclo=0.1
+#   restosSuelo=0.9
+#   rendimientoSuelo=1
+#   luzSinSuelo=0.4
+#   costePedir=0.5
+#   sigmaPedir=0.05
+#   pedirInicialMin=0
+#   pedirInicialMax=1.8
+#   tierraNueva=0
+#   restosTierraNueva=0.9
+#   restosDesde=0
+#   sueloInicial=0
+#   sueloTierraNueva=0
+#   carrona=no
+#   fraccionCarrona=1
+#   cuerpoCarrona=0
+#   descomposicion=0.01
+#   exponenteCarronero=1
+#   densidadInicial=0.3
+#   fraccionConRumbo=0
+#   fraccionHerederos=1
+#   diaInicial=0
+#   velocidadInicialMin=0
+#   velocidadInicialMax=0.5
+#   capacidadInicialMin=80
+#   capacidadInicialMax=3000
+#   umbralInicialMin=80
+#   umbralInicialMax=400
+#   reservaInicialMin=30
+#   reservaInicialMax=150
+#   fidelidadInicialMin=0
+#   fidelidadInicialMax=1
+#   poblacionArranque=0
+#   diasEstablesArranque=30
+#   clonesArranque=si
+#   cadenaTrofica=no
+#   costeSemilla=1
+#   expSemilla=2
+#   mantenimientoHerbivoro=1
+#   pesoBaseHerbivoro=10
+#   eficienciaHerbivoro=0.5
+#   mantenimientoCarnivoro=1
+#   pesoBaseCarnivoro=10
+#   eficienciaCarnivoro=0.8
+#   pesoMusculo=20
+#   costeAtaque=1
+#   sigmaFuerza=0.1
+#   densidadHerbivoros=0.02
+#   densidadCarnivoros=0
+#   fraccionHerederosAnimales=0.5
+#   fraccionTramosAnimales=0
+#   fraccionGiroAnimales=0
+#   sigmaGiro=0.02
+#   distanciaInicialMin=1
+#   distanciaInicialMax=8
+#   velocidadAnimalInicialMin=0
+#   velocidadAnimalInicialMax=1
+#   tramoInicialMin=10
+#   tramoInicialMax=1000
+#   giroInicialMin=0
+#   giroInicialMax=0.5
+#   capacidadAnimalInicialMin=80
+#   capacidadAnimalInicialMax=3000
+#   umbralAnimalInicialMin=80
+#   umbralAnimalInicialMax=400
+#   reservaAnimalInicialMin=30
+#   reservaAnimalInicialMax=150
+#   fuerzaInicialMin=0
+#   fuerzaInicialMax=3
+#   diasArranque=0
+#   minimoArranque=10
+
+Semilla 1 · población final 1546
+  todos · 1545 organismos de media en los últimos 10 años
+    energia 674.7 · edad 226.3 · vel 0.04186 · inmoviles 0.2407 · cap 6.641 · umbral 5.359 · reserva 4.464 · fidelidad 0.7287 · testVel 1.602 · testCap 3.335 · testUmbral 5.002 · testReserva -2.197 · testFidelidad 0.2706 · fotosintesis 100 · preferenciaAtaque 0.6667
+  esp:Herederos · 1545 organismos de media en los últimos 10 años
+    energia 674.7 · edad 226.3 · vel 0.04186 · inmoviles 0.2407 · cap 6.641 · umbral 5.359 · reserva 4.464 · fidelidad 0.7287 · testVel 1.602 · testCap 3.335 · testUmbral 5.002 · testReserva -2.197 · testFidelidad 0.2706 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:0 · 167.8 organismos de media en los últimos 10 años
+    energia 486.2 · edad 80.12 · vel 0.05172 · inmoviles 0.1088 · cap 6.562 · umbral 5.233 · reserva 4.399 · fidelidad 0.7794 · testVel 1.507 · testCap 3.332 · testUmbral 4.795 · testReserva -2.093 · testFidelidad 0.2783 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:1 · 138.8 organismos de media en los últimos 10 años
+    energia 389.9 · edad 61.03 · vel 0.03481 · inmoviles 0.2627 · cap 6.637 · umbral 5.412 · reserva 4.562 · fidelidad 0.7734 · testVel 1.501 · testCap 3.293 · testUmbral 5.083 · testReserva -2.247 · testFidelidad 0.2289 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:2 · 247.3 organismos de media en los últimos 10 años
+    energia 606.3 · edad 237.3 · vel 0.02897 · inmoviles 0.3374 · cap 6.689 · umbral 5.565 · reserva 4.551 · fidelidad 0.7715 · testVel 1.548 · testCap 3.344 · testUmbral 5.141 · testReserva -2.252 · testFidelidad 0.2174 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 731.4 · edad 347.3 · vel 0.04283 · inmoviles 0.2179 · cap 6.704 · umbral 5.291 · reserva 4.595 · fidelidad 0.6669 · testVel 1.598 · testCap 3.235 · testUmbral 5.204 · testReserva -2.276 · testFidelidad 0.2805 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 723.8 · edad 364.6 · vel 0.04655 · inmoviles 0.193 · cap 6.693 · umbral 5.328 · reserva 4.482 · fidelidad 0.6798 · testVel 1.642 · testCap 3.147 · testUmbral 5.213 · testReserva -2.091 · testFidelidad 0.3284 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:5 · 247.2 organismos de media en los últimos 10 años
+    energia 593.4 · edad 229.2 · vel 0.03223 · inmoviles 0.3001 · cap 6.674 · umbral 5.495 · reserva 4.41 · fidelidad 0.7511 · testVel 1.658 · testCap 3.347 · testUmbral 4.814 · testReserva -2.194 · testFidelidad 0.2774 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:6 · 140.7 organismos de media en los últimos 10 años
+    energia 394.4 · edad 54.22 · vel 0.03918 · inmoviles 0.2223 · cap 6.638 · umbral 5.3 · reserva 4.384 · fidelidad 0.7179 · testVel 1.695 · testCap 3.402 · testUmbral 5.013 · testReserva -2.219 · testFidelidad 0.2669 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:7 · 156.7 organismos de media en los últimos 10 años
+    energia 502.3 · edad 71.84 · vel 0.05139 · inmoviles 0.1014 · cap 6.657 · umbral 5.27 · reserva 4.421 · fidelidad 0.6561 · testVel 1.639 · testCap 3.464 · testUmbral 5.286 · testReserva -2.295 · testFidelidad 0.2414 · fotosintesis 100 · preferenciaAtaque 0.6667
+
+Semilla 2 · población final 1542
+  todos · 1547 organismos de media en los últimos 10 años
+    energia 744.7 · edad 231.9 · vel 0.04017 · inmoviles 0.2496 · cap 6.736 · umbral 5.37 · reserva 4.463 · fidelidad 0.5636 · testVel 0.9715 · testCap 3.42 · testUmbral 6.179 · testReserva 7.053 · testFidelidad 0.6207 · fotosintesis 100 · preferenciaAtaque 0.6667
+  esp:Herederos · 1547 organismos de media en los últimos 10 años
+    energia 744.7 · edad 231.9 · vel 0.04017 · inmoviles 0.2496 · cap 6.736 · umbral 5.37 · reserva 4.463 · fidelidad 0.5636 · testVel 0.9715 · testCap 3.42 · testUmbral 6.179 · testReserva 7.053 · testFidelidad 0.6207 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:0 · 163 organismos de media en los últimos 10 años
+    energia 618.4 · edad 67.68 · vel 0.04853 · inmoviles 0.1023 · cap 6.871 · umbral 5.295 · reserva 4.508 · fidelidad 0.4751 · testVel 1.104 · testCap 3.611 · testUmbral 5.218 · testReserva 7.008 · testFidelidad 0.6824 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:1 · 139.9 organismos de media en los últimos 10 años
+    energia 486.5 · edad 54.7 · vel 0.03214 · inmoviles 0.2936 · cap 6.902 · umbral 5.37 · reserva 4.529 · fidelidad 0.5497 · testVel 1.134 · testCap 3.892 · testUmbral 5.777 · testReserva 6.946 · testFidelidad 0.6525 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:2 · 250.3 organismos de media en los últimos 10 años
+    energia 700.9 · edad 238.6 · vel 0.02547 · inmoviles 0.3623 · cap 6.864 · umbral 5.539 · reserva 4.527 · fidelidad 0.5731 · testVel 1.099 · testCap 3.589 · testUmbral 5.542 · testReserva 6.927 · testFidelidad 0.6438 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 861.4 · edad 372.6 · vel 0.0405 · inmoviles 0.2226 · cap 6.916 · umbral 5.31 · reserva 4.513 · fidelidad 0.5102 · testVel 1.004 · testCap 3.546 · testUmbral 5.714 · testReserva 7.279 · testFidelidad 0.6222 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 808.2 · edad 364 · vel 0.04115 · inmoviles 0.2376 · cap 6.792 · umbral 5.363 · reserva 4.507 · fidelidad 0.5172 · testVel 0.8029 · testCap 3.123 · testUmbral 6.499 · testReserva 7.431 · testFidelidad 0.6156 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:5 · 244.6 organismos de media en los últimos 10 años
+    energia 586.7 · edad 235.9 · vel 0.03464 · inmoviles 0.2712 · cap 6.617 · umbral 5.55 · reserva 4.417 · fidelidad 0.6597 · testVel 0.8539 · testCap 3.061 · testUmbral 6.964 · testReserva 7.003 · testFidelidad 0.5774 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:6 · 147.4 organismos de media en los últimos 10 años
+    energia 382.5 · edad 76.58 · vel 0.0405 · inmoviles 0.2206 · cap 6.507 · umbral 5.348 · reserva 4.386 · fidelidad 0.6168 · testVel 0.9822 · testCap 3.697 · testUmbral 6.929 · testReserva 6.721 · testFidelidad 0.5758 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:7 · 167 organismos de media en los últimos 10 años
+    energia 459.7 · edad 73.07 · vel 0.05369 · inmoviles 0.1057 · cap 6.448 · umbral 5.2 · reserva 4.335 · fidelidad 0.5594 · testVel 1.053 · testCap 3.843 · testUmbral 6.796 · testReserva 6.541 · testFidelidad 0.5797 · fotosintesis 100 · preferenciaAtaque 0.6667
+
+Semilla 3 · población final 1545
+  todos · 1538 organismos de media en los últimos 10 años
+    energia 699 · edad 233.4 · vel 0.04055 · inmoviles 0.2396 · cap 6.675 · umbral 5.494 · reserva 4.541 · fidelidad 0.6202 · testVel 1.641 · testCap 2.237 · testUmbral 5.636 · testReserva 3.798 · testFidelidad 0.5999 · fotosintesis 100 · preferenciaAtaque 0.6667
+  esp:Herederos · 1538 organismos de media en los últimos 10 años
+    energia 699 · edad 233.4 · vel 0.04055 · inmoviles 0.2396 · cap 6.675 · umbral 5.494 · reserva 4.541 · fidelidad 0.6202 · testVel 1.641 · testCap 2.237 · testUmbral 5.636 · testReserva 3.798 · testFidelidad 0.5999 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:0 · 161.8 organismos de media en los últimos 10 años
+    energia 465.8 · edad 71.61 · vel 0.05352 · inmoviles 0.1005 · cap 6.539 · umbral 5.307 · reserva 4.518 · fidelidad 0.583 · testVel 1.688 · testCap 1.508 · testUmbral 5.088 · testReserva 3.967 · testFidelidad 0.5679 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:1 · 137 organismos de media en los últimos 10 años
+    energia 389 · edad 57.46 · vel 0.0368 · inmoviles 0.2368 · cap 6.67 · umbral 5.421 · reserva 4.471 · fidelidad 0.5981 · testVel 1.657 · testCap 1.564 · testUmbral 5.211 · testReserva 4.048 · testFidelidad 0.5741 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:2 · 246.1 organismos de media en los últimos 10 años
+    energia 626 · edad 238.7 · vel 0.0291 · inmoviles 0.3225 · cap 6.711 · umbral 5.655 · reserva 4.448 · fidelidad 0.6407 · testVel 1.655 · testCap 1.779 · testUmbral 5.452 · testReserva 4.03 · testFidelidad 0.5669 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 715.4 · edad 356.3 · vel 0.04611 · inmoviles 0.1776 · cap 6.72 · umbral 5.516 · reserva 4.503 · fidelidad 0.59 · testVel 1.56 · testCap 2.014 · testUmbral 5.836 · testReserva 4.014 · testFidelidad 0.5583 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 773.9 · edad 368.1 · vel 0.04142 · inmoviles 0.2234 · cap 6.772 · umbral 5.48 · reserva 4.627 · fidelidad 0.5777 · testVel 1.606 · testCap 2.423 · testUmbral 5.783 · testReserva 3.961 · testFidelidad 0.5639 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:5 · 248 organismos de media en los últimos 10 años
+    energia 667.2 · edad 253.8 · vel 0.02773 · inmoviles 0.3149 · cap 6.792 · umbral 5.759 · reserva 4.671 · fidelidad 0.6981 · testVel 1.675 · testCap 2.928 · testUmbral 5.654 · testReserva 3.602 · testFidelidad 0.6543 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:6 · 136.3 organismos de media en los últimos 10 años
+    energia 415.9 · edad 61.22 · vel 0.03257 · inmoviles 0.2446 · cap 6.722 · umbral 5.497 · reserva 4.599 · fidelidad 0.6892 · testVel 1.666 · testCap 2.91 · testUmbral 5.738 · testReserva 3.458 · testFidelidad 0.6597 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:7 · 162 organismos de media en los últimos 10 años
+    energia 527.9 · edad 71.27 · vel 0.04972 · inmoviles 0.1066 · cap 6.667 · umbral 5.436 · reserva 4.63 · fidelidad 0.5893 · testVel 1.522 · testCap 2.797 · testUmbral 6.256 · testReserva 3.457 · testFidelidad 0.6701 · fotosintesis 100 · preferenciaAtaque 0.6667
+
+Semilla 4 · población final 1541
+  todos · 1542 organismos de media en los últimos 10 años
+    energia 651.7 · edad 228.7 · vel 0.04776 · inmoviles 0.2162 · cap 6.588 · umbral 5.36 · reserva 4.423 · fidelidad 0.7715 · testVel 0.3783 · testCap 2.242 · testUmbral 5.004 · testReserva 4.355 · testFidelidad 0.5645 · fotosintesis 100 · preferenciaAtaque 0.6667
+  esp:Herederos · 1542 organismos de media en los últimos 10 años
+    energia 651.7 · edad 228.7 · vel 0.04776 · inmoviles 0.2162 · cap 6.588 · umbral 5.36 · reserva 4.423 · fidelidad 0.7715 · testVel 0.3783 · testCap 2.242 · testUmbral 5.004 · testReserva 4.355 · testFidelidad 0.5645 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:0 · 152.6 organismos de media en los últimos 10 años
+    energia 407.5 · edad 110.2 · vel 0.05483 · inmoviles 0.08172 · cap 6.487 · umbral 5.357 · reserva 4.432 · fidelidad 0.773 · testVel 0.325 · testCap 1.738 · testUmbral 5.445 · testReserva 3.879 · testFidelidad 0.5712 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:1 · 138.1 organismos de media en los últimos 10 años
+    energia 408.3 · edad 56.24 · vel 0.03384 · inmoviles 0.2691 · cap 6.734 · umbral 5.386 · reserva 4.429 · fidelidad 0.8095 · testVel 0.3604 · testCap 1.827 · testUmbral 5.34 · testReserva 3.701 · testFidelidad 0.5905 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:2 · 246.9 organismos de media en los últimos 10 años
+    energia 619.6 · edad 237.2 · vel 0.03171 · inmoviles 0.2972 · cap 6.715 · umbral 5.594 · reserva 4.492 · fidelidad 0.8022 · testVel 0.3315 · testCap 2.033 · testUmbral 5.508 · testReserva 3.944 · testFidelidad 0.5343 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 625.7 · edad 366.4 · vel 0.05513 · inmoviles 0.1687 · cap 6.527 · umbral 5.266 · reserva 4.609 · fidelidad 0.7688 · testVel 0.3647 · testCap 2.619 · testUmbral 4.97 · testReserva 4.461 · testFidelidad 0.5263 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 630.4 · edad 343.5 · vel 0.05735 · inmoviles 0.1734 · cap 6.56 · umbral 5.305 · reserva 4.478 · fidelidad 0.7662 · testVel 0.3908 · testCap 2.378 · testUmbral 4.733 · testReserva 4.538 · testFidelidad 0.5647 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:5 · 245.7 organismos de media en los últimos 10 años
+    energia 602.9 · edad 244.5 · vel 0.03714 · inmoviles 0.2614 · cap 6.663 · umbral 5.502 · reserva 4.325 · fidelidad 0.7772 · testVel 0.4094 · testCap 2.425 · testUmbral 4.746 · testReserva 4.688 · testFidelidad 0.5843 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:6 · 140.3 organismos de media en los últimos 10 años
+    energia 423.2 · edad 55.39 · vel 0.03766 · inmoviles 0.2541 · cap 6.782 · umbral 5.313 · reserva 4.283 · fidelidad 0.755 · testVel 0.4691 · testCap 2.443 · testUmbral 4.786 · testReserva 4.499 · testFidelidad 0.5858 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:7 · 166.5 organismos de media en los últimos 10 años
+    energia 560.7 · edad 69.92 · vel 0.05565 · inmoviles 0.1177 · cap 6.668 · umbral 5.278 · reserva 4.32 · fidelidad 0.6978 · testVel 0.455 · testCap 1.59 · testUmbral 4.626 · testReserva 4.328 · testFidelidad 0.6033 · fotosintesis 100 · preferenciaAtaque 0.6667
+
+Semilla 5 · población final 1546
+  todos · 1544 organismos de media en los últimos 10 años
+    energia 629.6 · edad 222.8 · vel 0.04676 · inmoviles 0.2102 · cap 6.574 · umbral 5.368 · reserva 4.494 · fidelidad 0.7507 · testVel 0.4757 · testCap 10.35 · testUmbral 3.485 · testReserva 5.832 · testFidelidad 0.808 · fotosintesis 100 · preferenciaAtaque 0.6667
+  esp:Herederos · 1544 organismos de media en los últimos 10 años
+    energia 629.6 · edad 222.8 · vel 0.04676 · inmoviles 0.2102 · cap 6.574 · umbral 5.368 · reserva 4.494 · fidelidad 0.7507 · testVel 0.4757 · testCap 10.35 · testUmbral 3.485 · testReserva 5.832 · testFidelidad 0.808 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:0 · 152.3 organismos de media en los últimos 10 años
+    energia 450.6 · edad 71.16 · vel 0.05948 · inmoviles 0.08412 · cap 6.526 · umbral 5.245 · reserva 4.425 · fidelidad 0.6749 · testVel 0.5235 · testCap 10.49 · testUmbral 2.626 · testReserva 4.951 · testFidelidad 0.7771 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:1 · 147.1 organismos de media en los últimos 10 años
+    energia 375.4 · edad 69.02 · vel 0.03927 · inmoviles 0.229 · cap 6.584 · umbral 5.313 · reserva 4.429 · fidelidad 0.7592 · testVel 0.4425 · testCap 10.38 · testUmbral 3.456 · testReserva 5.347 · testFidelidad 0.7662 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:2 · 245.2 organismos de media en los últimos 10 años
+    energia 547.3 · edad 228.3 · vel 0.03726 · inmoviles 0.264 · cap 6.588 · umbral 5.519 · reserva 4.466 · fidelidad 0.7753 · testVel 0.4882 · testCap 10.5 · testUmbral 3.745 · testReserva 5.596 · testFidelidad 0.8085 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 645.7 · edad 341.7 · vel 0.05231 · inmoviles 0.1682 · cap 6.589 · umbral 5.35 · reserva 4.526 · fidelidad 0.7658 · testVel 0.4224 · testCap 10.66 · testUmbral 3.461 · testReserva 5.674 · testFidelidad 0.8148 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 660.3 · edad 360.1 · vel 0.04987 · inmoviles 0.1787 · cap 6.624 · umbral 5.346 · reserva 4.625 · fidelidad 0.7609 · testVel 0.4055 · testCap 10.6 · testUmbral 3.646 · testReserva 5.961 · testFidelidad 0.8305 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:5 · 246.7 organismos de media en los últimos 10 años
+    energia 586.4 · edad 227.2 · vel 0.03419 · inmoviles 0.276 · cap 6.669 · umbral 5.527 · reserva 4.49 · fidelidad 0.7644 · testVel 0.4999 · testCap 10.08 · testUmbral 3.456 · testReserva 6.385 · testFidelidad 0.8023 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:6 · 149.1 organismos de media en los últimos 10 años
+    energia 401.2 · edad 61.23 · vel 0.03613 · inmoviles 0.2025 · cap 6.634 · umbral 5.306 · reserva 4.454 · fidelidad 0.7596 · testVel 0.522 · testCap 9.73 · testUmbral 3.285 · testReserva 6.648 · testFidelidad 0.7927 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:7 · 148.3 organismos de media en los últimos 10 años
+    energia 458.9 · edad 70.15 · vel 0.05396 · inmoviles 0.09786 · cap 6.581 · umbral 5.337 · reserva 4.541 · fidelidad 0.7025 · testVel 0.5391 · testCap 10 · testUmbral 3.408 · testReserva 6.101 · testFidelidad 0.8035 · fotosintesis 100 · preferenciaAtaque 0.6667
+
+Semilla 6 · población final 1550
+  todos · 1541 organismos de media en los últimos 10 años
+    energia 646.8 · edad 229.6 · vel 0.04062 · inmoviles 0.2485 · cap 6.596 · umbral 5.385 · reserva 4.435 · fidelidad 0.6766 · testVel 0.5411 · testCap 5.907 · testUmbral 6.361 · testReserva 3.031 · testFidelidad 0.6698 · fotosintesis 100 · preferenciaAtaque 0.6667
+  esp:Herederos · 1541 organismos de media en los últimos 10 años
+    energia 646.8 · edad 229.6 · vel 0.04062 · inmoviles 0.2485 · cap 6.596 · umbral 5.385 · reserva 4.435 · fidelidad 0.6766 · testVel 0.5411 · testCap 5.907 · testUmbral 6.361 · testReserva 3.031 · testFidelidad 0.6698 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:0 · 157.4 organismos de media en los últimos 10 años
+    energia 463 · edad 71.66 · vel 0.05057 · inmoviles 0.1067 · cap 6.573 · umbral 5.286 · reserva 4.429 · fidelidad 0.6045 · testVel 0.4268 · testCap 5.78 · testUmbral 6.122 · testReserva 3.377 · testFidelidad 0.5973 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:1 · 140.9 organismos de media en los últimos 10 años
+    energia 411.1 · edad 67 · vel 0.03526 · inmoviles 0.2131 · cap 6.653 · umbral 5.379 · reserva 4.482 · fidelidad 0.6399 · testVel 0.4112 · testCap 5.793 · testUmbral 6.103 · testReserva 3.506 · testFidelidad 0.6069 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:2 · 246.6 organismos de media en los últimos 10 años
+    energia 607.7 · edad 240.3 · vel 0.02928 · inmoviles 0.322 · cap 6.701 · umbral 5.624 · reserva 4.478 · fidelidad 0.6932 · testVel 0.3598 · testCap 5.817 · testUmbral 5.989 · testReserva 3.611 · testFidelidad 0.6333 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 716.7 · edad 352 · vel 0.04546 · inmoviles 0.1961 · cap 6.69 · umbral 5.282 · reserva 4.428 · fidelidad 0.7045 · testVel 0.4127 · testCap 5.632 · testUmbral 6.287 · testReserva 3.426 · testFidelidad 0.6612 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 654.4 · edad 361.7 · vel 0.04568 · inmoviles 0.2065 · cap 6.572 · umbral 5.252 · reserva 4.449 · fidelidad 0.7143 · testVel 0.5632 · testCap 5.79 · testUmbral 6.528 · testReserva 2.651 · testFidelidad 0.6847 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:5 · 246.9 organismos de media en los últimos 10 años
+    energia 558.4 · edad 240.8 · vel 0.02737 · inmoviles 0.3552 · cap 6.6 · umbral 5.574 · reserva 4.397 · fidelidad 0.7236 · testVel 0.6688 · testCap 6.31 · testUmbral 6.517 · testReserva 2.779 · testFidelidad 0.7093 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:6 · 149.4 organismos de media en los últimos 10 años
+    energia 394 · edad 61.79 · vel 0.03543 · inmoviles 0.2256 · cap 6.531 · umbral 5.393 · reserva 4.42 · fidelidad 0.6653 · testVel 0.7359 · testCap 6.167 · testUmbral 6.593 · testReserva 2.751 · testFidelidad 0.7197 · fotosintesis 100 · preferenciaAtaque 0.6667
+  franja:7 · 162.4 organismos de media en los últimos 10 años
+    energia 471.6 · edad 72.12 · vel 0.04622 · inmoviles 0.1102 · cap 6.548 · umbral 5.384 · reserva 4.478 · fidelidad 0.6039 · testVel 0.8972 · testCap 6.045 · testUmbral 6.701 · testReserva 2.152 · testFidelidad 0.7196 · fotosintesis 100 · preferenciaAtaque 0.6667
+
+Tiempo por año simulado, en segundos (según la máquina y su carga; lo único que cambia entre corridas partidas y de un tirón)
+  semilla 1: 1000 años, media 5.62 s, total 5620 s
+  semilla 2: 1000 años, media 5.66 s, total 5660 s
+  semilla 3: 1000 años, media 6.05 s, total 6050 s
+  semilla 4: 1000 años, media 6.08 s, total 6080 s
+  semilla 5: 1000 años, media 6.08 s, total 6080 s
+  semilla 6: 1000 años, media 6.07 s, total 6070 s

@@ -1,0 +1,56 @@
+# Simulación larga «fidelidad» · resumen (analiza.mjs), sin interpretar
+# Origen: fidelidad.csv, grupo esp:Herederos (fidelidad y testigo de la fidelidad), grupo todos (población), grupos franja:k
+# Semillas con datos: 1, 2, 3, 4, 5, 6 (esperadas: 6). Año final A = 1000.
+# Media de 20 años en el año Y = media de las medias anuales de Y−19 a Y; la media de un año es la de sus muestras. Desviación = típica entre semillas (n−1).
+# Pendiente: recta de mínimos cuadrados sobre las medias anuales de los años 701 a 1000; «por siglo» = 100 × pendiente por año; «décimas por siglo» = 10 × eso.
+
+## Fidelidad: media de 20 años
+semilla     año 200     año 400     año 600     año 800    año 1000
+      1      0,6994      0,5820      0,7583      0,7846      0,7260
+      2      0,5776      0,7351      0,7378      0,7513      0,5581
+      3      0,5619      0,6193      0,7520      0,8138      0,6169
+      4      0,6199      0,5317      0,7576      0,7718      0,7698
+      5      0,6162      0,7043      0,8111      0,7853      0,7589
+      6      0,7108      0,7168      0,7500      0,7716      0,6864
+  media      0,6310      0,6482      0,7611      0,7797      0,6860
+     sd      0,0617      0,0827      0,0256      0,0208      0,0838
+
+## Testigo de la fidelidad: media de 20 años
+semilla     año 200     año 400     año 600     año 800    año 1000
+      1      0,7714      0,5847      0,4031      0,5020      0,2919
+      2      0,6279      0,5111      0,6969      0,6399      0,6239
+      3      0,4971      0,4633      0,6581      0,4684      0,5782
+      4      0,6958      0,7616      0,5926      0,6897      0,5734
+      5      0,5816      0,5679      0,3797      0,4846      0,8172
+      6      0,4610      0,2777      0,6770      0,8001      0,6574
+  media      0,6058      0,5278      0,5679      0,5974      0,5903
+     sd      0,1178      0,1591      0,1413      0,1341      0,1712
+
+## Pendiente de la fidelidad, años 701 a 1000
+semilla   por siglo   décimas por siglo
+      1    -0,01505             -0,1505
+      2    -0,09185             -0,9185
+      3    -0,04563             -0,4563
+      4    -0,00258             -0,0258
+      5    -0,00129             -0,0129
+      6    -0,04815             -0,4815
+  media    -0,03409             -0,3409
+     sd     0,03493              0,3493
+
+## Fidelidad por franjas de latitud: media de 20 años en el año 1000
+semilla   franja 0   franja 1   franja 2   franja 3   franja 4   franja 5   franja 6   franja 7
+      1     0,7495     0,7335     0,7337     0,6720     0,6939     0,7726     0,7538     0,6831
+      2     0,4768     0,5627     0,5768     0,5301     0,5296     0,6271     0,5945     0,5082
+      3     0,5872     0,6137     0,6372     0,5896     0,5825     0,6951     0,6532     0,5611
+      4     0,7422     0,7854     0,7890     0,7762     0,7659     0,7920     0,7736     0,7205
+      5     0,6844     0,7498     0,7841     0,7752     0,7745     0,7705     0,7618     0,7100
+      6     0,6305     0,6976     0,7188     0,7047     0,7028     0,7192     0,6524     0,6023
+  media     0,6451     0,6904     0,7066     0,6747     0,6749     0,7294     0,6982     0,6309
+     sd     0,1037     0,0856     0,0841     0,0995     0,0990     0,0620     0,0744     0,0869
+
+## Criterios del diseño (lectura mecánica)
+semillas con media de 20 años en el año 1000 por encima de 0,95: 0 de 6   (llega a 1 si ≥ 5)
+semillas con pendiente entre −0,01 y +0,01 por siglo y media ≤ 0,95: 2 de 6   (valor intermedio si ≥ 5)
+semillas con pendiente positiva: 0 de 6   (sigue subiendo si son las 6 y no se cumple lo anterior)
+lectura: no concluyente
+testigo en el año 1000: media 0,5903; semillas a más de 0,1 de 0,5: 1, 2, 5, 6  → el testigo se aleja de 0,5
