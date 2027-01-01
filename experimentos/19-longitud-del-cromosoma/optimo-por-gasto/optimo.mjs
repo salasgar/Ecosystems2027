@@ -10,7 +10,8 @@ import { activas, nivelesDe } from '../../../js/motor/cromosoma.js';
 import { repartoDelGenoma } from '../../../js/motor/genoma.js';
 
 const [salida, semilla, generaciones, segundos, ...resto] = process.argv.slice(2);
-const p = JSON.parse(readFileSync(new URL('../parametros.json', import.meta.url))).parametros;
+// PARAMETROS=parametros.json para la regla nueva (mutacionLongitudCiclo=…); por defecto, los de la antigua, que es la de resultados/.
+const p = JSON.parse(readFileSync(new URL(`../${process.env.PARAMETROS ?? 'parametros-por-letra.json'}`, import.meta.url))).parametros;
 Object.assign(p, { mortalidad: 0.001, ganancia: 12, mutacionLetra: 0.001 });
 for (const r of resto) {
   const [k, v] = r.split('=');
