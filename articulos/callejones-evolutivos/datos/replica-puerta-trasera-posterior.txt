@@ -1,0 +1,148 @@
+Réplica de la «puerta trasera»: cuentas hechas después de ver los datos (exploración), copiadas sin retocar debajo de esta cabecera.
+Origen: experimentos/08-cromosoma-circular/replica-puerta-trasera/resultados/posterior.txt (commit aab7d7f, en main). Umbral de luz de la fila de cada organismo.
+
+POSTERIOR: todo lo de este archivo se ha mirado después de ver los datos.
+
+A. Otros listones que el 5 % (máximo de escapadas en cada brazo, y por la caza en el brazo «caza»)
+  1 % | escapan con caza 16, de ellos la mayoría por la caza 10; tapiada 10; solo con caza 6, solo tapiada 0, p = 0,016
+  2 % | escapan con caza 15, de ellos la mayoría por la caza 10; tapiada 8; solo con caza 7, solo tapiada 0, p = 0,008
+  5 % | escapan con caza 15, de ellos la mayoría por la caza 10; tapiada 7; solo con caza 8, solo tapiada 0, p = 0,004
+ 10 % | escapan con caza 11, de ellos la mayoría por la caza 7; tapiada 6; solo con caza 6, solo tapiada 1, p = 0,063
+ 20 % | escapan con caza 8, de ellos la mayoría por la caza 5; tapiada 5; solo con caza 4, solo tapiada 1, p = 0,188
+ 40 % | escapan con caza 7, de ellos la mayoría por la caza 5; tapiada 2; solo con caza 5, solo tapiada 0, p = 0,031
+
+B. ¿Se queda? Escapadas al acabar el brazo (los que escapan siguen dos años y paran, o hasta el año 10)
+caza: escaparon 15; al final siguen en el 5 % o más 13, en el 20 % o más 8
+tapiada: escaparon 7; al final siguen en el 5 % o más 6, en el 20 % o más 5
+
+C. Cuándo: años desde la bifurcación hasta el 5 %
+por la caza: 3,1 · 8,5 · 5,0 · 7,5 · 4,8 · 7,3 · 9,9 · 8,4 · 8,3 · 6,7 (mediana 7,4)
+directo: 1,5 · 1,9 · 2,6 · 2,2 · 2,6 (mediana 2,2)
+
+D. Qué gen se mueve, en la apertura que más creció de cada mundo que escapa, y de dónde a dónde (fotosíntesis-defensa)
+caza    s1001 directo    mueve D  21-19 → 21-13 · separación 2 · techo 3,75 → 8,25 · máximo 42 %
+caza    s1003 directo    mueve D  5-3 → 5-18 · separación 2 · techo 3,75 → 14,00 · máximo 9 %
+caza    s1006 caza       mueve F  6-27 → 15-27 · separación 9 · techo 6,75 → 14,00 · máximo 62 % · 1,1 años seguidos sin el gen
+caza    s1009 caza       mueve F  21-16 → 13-16 · separación 5 · techo 6,00 → 14,00 · máximo 9 % · 1,8 años seguidos sin el gen
+caza    s1016 directo    mueve D  7-5 → 7-20 · separación 2 · techo 3,75 → 14,00 · máximo 27 %
+caza    s1022 caza       mueve F  23-19 → 27-19 · separación 4 · techo 3,13 → 8,25 · máximo 67 % · 1,6 años seguidos sin el gen
+caza    s1025 caza       mueve F  5-1 → 17-1 · separación 4 · techo 3,13 → 13,00 · máximo 75 % · 4,1 años seguidos sin el gen
+caza    s1030 directo    mueve D  8-6 → 8-28 · separación 2 · techo 3,75 → 7,19 · máximo 45 %
+caza    s1035 caza       mueve F  0-26 → 4-26 · separación 4 · techo 3,13 → 8,25 · máximo 76 % · 3,4 años seguidos sin el gen
+caza    s1039 caza       mueve F  9-0 → 19-0 · separación 9 · techo 6,75 → 14,00 · máximo 6 % · 2,0 años seguidos sin el gen
+caza    s1046 caza       mueve F  14-8 → 22-8 · separación 6 · techo 4,38 → 12,00 · máximo 7 % · 2,1 años seguidos sin el gen
+caza    s1047 caza       mueve F  18-14 → 22-14 · separación 4 · techo 3,13 → 8,25 · máximo 97 % · 2,0 años seguidos sin el gen
+caza    s1056 directo    mueve D  1-29 → 1-18 · separación 2 · techo 3,75 → 10,25 · máximo 12 %
+caza    s1074 caza       mueve F  19-14 → 11-14 · separación 5 · techo 6,00 → 14,00 · máximo 11 % · 0,5 años seguidos sin el gen
+caza    s1079 caza       mueve F  8-3 → 0-3 · separación 5 · techo 6,00 → 14,00 · máximo 13 % · 1,2 años seguidos sin el gen
+tapiada s1001 directo    mueve D  21-19 → 21-13 · separación 2 · techo 3,75 → 8,25 · máximo 42 % (copia de caza)
+tapiada s1003 directo    mueve D  5-3 → 5-21 · separación 2 · techo 3,75 → 12,00 · máximo 21 %
+tapiada s1016 directo    mueve D  7-5 → 7-20 · separación 2 · techo 3,75 → 14,00 · máximo 27 % (copia de caza)
+tapiada s1025 directo    mueve F  5-1 → 17-1 · separación 4 · techo 3,13 → 13,00 · máximo 44 %
+tapiada s1030 sinDefensa mueve D  8-6 → 8-28 · separación 2 · techo 3,75 → 7,19 · máximo 40 %
+tapiada s1047 directo    mueve D  18-14 → 18-8 · separación 4 · techo 3,13 → 7,19 · máximo 9 %
+tapiada s1056 directo    mueve D  1-29 → 1-18 · separación 2 · techo 3,75 → 10,25 · máximo 12 % (copia de caza)
+
+E. Aperturas del 0,5 % o más por camino y gen que se mueve, brazo «caza»
+directo D: 18 · sinDefensa D: 2 · caza F: 68 · directo F: 3 · debil F: 3
+años seguidos sin el gen de la fotosíntesis en las 64 aperturas por la caza de los mundos que escapan por ella: de 0,08 a 4,55, mediana 1,43
+
+F. Dieta: ¿comen más las que abren sin dejar de ser plantas que las topadas en general? (brazo «caza», topadas de toda la serie)
+mundos que escapan directo (5): ataque medio de las topadas 0,89, con algo de ataque 71 %, dieta 0,39 (medianas de los mundos)
+mundos que escapan por la caza (10): ataque medio de las topadas 0,92, con algo de ataque 59 %, dieta 0,16 (medianas de los mundos)
+mundos que no escapan (10): ataque medio de las topadas 0,83, con algo de ataque 48 %, dieta 0,14 (medianas de los mundos)
+
+G. Descendencia (como en el informe) en los mundos que escapan por la caza y en los demás
+escapan por la caza · recien: 0,01 0,03 0,05 0,07 0,16 0,19 0,20 0,25 0,25 0,44 · mediana 0,18 · menos en 10, más en 0
+escapan por la caza · cazadoras: 0,99 0,99 1,00 1,00 1,00 1,01 1,01 1,01 1,01 1,02 · mediana 1,00 · menos en 4, más en 6
+escapan por la caza · toda la etapa: 0,91 0,93 0,94 0,97 0,98 0,99 0,99 0,99 0,99 1,00 · mediana 0,98 · menos en 9, más en 1
+los demás · recien: 0,01 0,01 0,01 0,04 0,05 0,23 0,25 0,28 0,28 0,38 0,44 0,45 0,46 0,49 0,81 · mediana 0,28 · menos en 15, más en 0
+los demás · cazadoras: 0,86 0,87 0,92 0,94 0,94 0,94 0,95 0,96 0,96 0,97 0,97 0,99 1,00 · mediana 0,95 · menos en 13, más en 0
+los demás · toda la etapa: 0,01 0,02 0,04 0,14 0,16 0,69 0,80 0,80 0,82 0,84 0,89 0,91 0,92 0,95 0,97 · mediana 0,80 · menos en 15, más en 0
+parte de la etapa que es «recién perdido»: mediana 11,0 % (de 1,1 % a 99,3 %)
+
+H. Cazadoras (parte de la población, media de los dos últimos años de cada brazo) en los mundos que solo escapan con la puerta abierta
+s1006: caza 21 % · tapiada 46 % · muertos por tapiar 858, 0,002 % de las muertes
+s1009: caza 26 % · tapiada 33 % · muertos por tapiar 22427, 0,068 % de las muertes
+s1022: caza 24 % · tapiada 64 % · muertos por tapiar 51923, 0,223 % de las muertes
+s1035: caza 15 % · tapiada 48 % · muertos por tapiar 35170, 0,151 % de las muertes
+s1039: caza 6 % · tapiada 59 % · muertos por tapiar 15643, 0,043 % de las muertes
+s1046: caza 39 % · tapiada 40 % · muertos por tapiar 332, 0,002 % de las muertes
+s1074: caza 22 % · tapiada 27 % · muertos por tapiar 6798, 0,029 % de las muertes
+s1079: caza 32 % · tapiada 34 % · muertos por tapiar 18233, 0,068 % de las muertes
+
+I. Aperturas por la caza y sin dejar de ser planta: cuántas nacen y qué parte prospera (brazo «caza»; las de un mundo no son independientes)
+caza: 2530; llegan al 0,1 % 6,4 %, al 1 % 1,3 %, al 5 % 0,5 %
+directo: 1683; llegan al 0,1 % 0,8 %, al 1 % 0,7 %, al 5 % 0,5 %
+
+J. Predicciones: raíces
+llegan a la mitad topada 26 de 79 (33 %)
+sin ataque (8): máximo de abiertas 0,20 %, de escapadas 0,00 %; aperturas que llegan al 1 %, contando las que no se defienden: 0
+
+AÑADIDO tras la primera pasada de la revisión independiente (28-12-2026).
+
+K. La etapa sin el gen, contando también al propio organismo si sigue vivo (lo que decide) y solo a los nacidos en esos diez días
+los 25 mundos · recien: vivos 0,23 (menos en 25, más en 0; p de menos 0,000, de más 1,000) · nacidos 0,29 (menos en 24, más en 1; p de menos 0,000, de más 1,000)
+los 25 mundos · cazadoras: vivos 0,99 (menos en 17, más en 6; p de menos 0,017, de más 0,995) · nacidos 1,35 (menos en 1, más en 22; p de menos 1,000, de más 0,000)
+los 25 mundos · toda la etapa: vivos 0,91 (menos en 24, más en 1; p de menos 0,000, de más 1,000) · nacidos 1,22 (menos en 6, más en 19; p de menos 0,998, de más 0,007)
+los 25 mundos · escapadas: vivos 1,04 (menos en 1, más en 16; p de menos 1,000, de más 0,000) · nacidos 0,90 (menos en 14, más en 3; p de menos 0,006, de más 0,999)
+los que escapan por la caza · recien: vivos 0,18 (menos en 10, más en 0; p de menos 0,001, de más 1,000) · nacidos 0,24 (menos en 10, más en 0; p de menos 0,001, de más 1,000)
+los que escapan por la caza · cazadoras: vivos 1,00 (menos en 4, más en 6; p de menos 0,828, de más 0,377) · nacidos 1,23 (menos en 1, más en 9; p de menos 0,999, de más 0,011)
+los que escapan por la caza · toda la etapa: vivos 0,98 (menos en 9, más en 1; p de menos 0,011, de más 0,999) · nacidos 1,19 (menos en 1, más en 9; p de menos 0,999, de más 0,011)
+los que escapan por la caza · escapadas: vivos 1,03 (menos en 0, más en 10; p de menos 1,000, de más 0,001) · nacidos 0,82 (menos en 10, más en 0; p de menos 0,001, de más 1,000)
+los demás · recien: vivos 0,28 (menos en 15, más en 0; p de menos 0,000, de más 1,000) · nacidos 0,40 (menos en 14, más en 1; p de menos 0,000, de más 1,000)
+los demás · cazadoras: vivos 0,95 (menos en 13, más en 0; p de menos 0,000, de más 1,000) · nacidos 1,50 (menos en 0, más en 13; p de menos 1,000, de más 0,000)
+los demás · toda la etapa: vivos 0,80 (menos en 15, más en 0; p de menos 0,000, de más 1,000) · nacidos 1,25 (menos en 5, más en 10; p de menos 0,941, de más 0,151)
+los demás · escapadas: vivos 1,05 (menos en 1, más en 6; p de menos 0,992, de más 0,063) · nacidos 0,98 (menos en 4, más en 3; p de menos 0,500, de más 0,773)
+las topadas dejan por organismo entre 0,97 y 1,01 vivos a los diez días, contándose ellas
+
+L. De dónde venían las aperturas por la caza del 0,5 % o más (brazo «caza»): cómo era su última antepasada topada
+68 aperturas, en 12 mundos: dieta de topada de 1 o más, 61; mediana 2,94; ataque de topada de 2 o más, 60; mediana 4,50
+s1006, la que más creció: dieta de topada 2,98, ataque de topada 6,6
+s1009, la que más creció: dieta de topada 4,43, ataque de topada 4,5
+s1022, la que más creció: dieta de topada 2,24, ataque de topada 2,6
+s1025, la que más creció: dieta de topada 3,92, ataque de topada 4,1
+s1035, la que más creció: dieta de topada 0,04, ataque de topada 1,1
+s1039, la que más creció: dieta de topada 2,96, ataque de topada 7,0
+s1046, la que más creció: dieta de topada 0,55, ataque de topada 5,3
+s1047, la que más creció: dieta de topada 4,14, ataque de topada 3,6
+s1074, la que más creció: dieta de topada 2,77, ataque de topada 5,0
+s1079, la que más creció: dieta de topada 1,59, ataque de topada 5,0
+
+M. Separación entre los genes: los casos que no encajan en «a 2 letras, directo; a 4 o más, por la caza»
+caza    s1003: caza, a 2 letras, mueve F: 1 aperturas; la mayor llega al 6,4 % (escapadas, 0,0 %) · el mundo escapa
+caza    s1025: directo, a 4 letras, mueve F: 1 aperturas; la mayor llega al 13,7 % (escapadas, 0,6 %) · el mundo escapa
+caza    s1038: directo, a 5 letras, mueve F: 2 aperturas; la mayor llega al 44,5 % (escapadas, 1,0 %) · el mundo no escapa
+caza    s1068: caza, a 2 letras, mueve F: 3 aperturas; la mayor llega al 14,7 % (escapadas, 0,1 %) · el mundo no escapa
+tapiada s1009: directo, a 5 letras, mueve F: 1 aperturas; la mayor llega al 2,5 % (escapadas, 2,3 %) · el mundo no escapa
+tapiada s1025: directo, a 4 letras, mueve F: 1 aperturas; la mayor llega al 45,6 % (escapadas, 44,0 %) · el mundo escapa
+tapiada s1047: directo, a 4 letras, mueve D: 1 aperturas; la mayor llega al 10,4 % (escapadas, 9,3 %) · el mundo escapa
+tapiada s1074: directo, a 5 letras, mueve F: 1 aperturas; la mayor llega al 0,6 % (escapadas, 0,1 %) · el mundo no escapa
+s1038, brazo caza: máximo de abiertas 44,6 % (caza 0,0 %, debil 0,0 %, sinDefensa 0,0 %, directo 44,6 %, latitud 0,0 %); de escapadas 1,0 %
+
+N. Otras comprobaciones
+mundos en que «tapiada» es copia de «caza» porque nadie abrió por la caza: 1001, 1016, 1042, 1049, 1054, 1056, 1067
+s1006 tapiada, media de los dos últimos años: topadas 8 %, sin defensa 45 %, cazadoras 46 %, libres 0 %
+s1009 tapiada, media de los dos últimos años: topadas 20 %, sin defensa 45 %, cazadoras 33 %, libres 0 %
+s1022 tapiada, media de los dos últimos años: topadas 12 %, sin defensa 22 %, cazadoras 64 %, libres 0 %
+s1035 tapiada, media de los dos últimos años: topadas 43 %, sin defensa 5 %, cazadoras 48 %, libres 0 %
+s1039 tapiada, media de los dos últimos años: topadas 2 %, sin defensa 39 %, cazadoras 59 %, libres 0 %
+s1046 tapiada, media de los dos últimos años: topadas 3 %, sin defensa 56 %, cazadoras 40 %, libres 0 %
+s1074 tapiada, media de los dos últimos años: topadas 55 %, sin defensa 10 %, cazadoras 27 %, libres 6 %
+s1079 tapiada, media de los dos últimos años: topadas 39 %, sin defensa 26 %, cazadoras 34 %, libres 0 %
+escapes por la caza de menos del 20 %: s1009 máximo 8,8 %, al final 7,9 % · s1039 máximo 5,8 %, al final 5,3 % · s1046 máximo 6,6 %, al final 6,6 % · s1074 máximo 10,5 %, al final 8,3 % · s1079 máximo 13,1 %, al final 11,6 %
+caza: 21 aperturas directas del 0,5 % o más; abren sin comer (dieta menor del 5 %), ponderadas por su tamaño, 6 %
+tapiada: 21 aperturas directas del 0,5 % o más; abren sin comer (dieta menor del 5 %), ponderadas por su tamaño, 20 %
+s1025 tapiada, la apertura directa mayor: dieta 0,00 de topada y 0,00 al abrir
+s1047 tapiada, la apertura directa mayor: dieta 0,00 de topada y 0,00 al abrir
+0 de 8: intervalo del 95 %, de 0 % a 32 %
+no escapa s1010: al final topadas 68 %, libres 9 %, sin defensa 21 %, cazadoras 0 %, abiertas 0 %; máximo de abiertas 0,0 %
+no escapa s1021: al final topadas 56 %, libres 23 %, sin defensa 18 %, cazadoras 1 %, abiertas 0 %; máximo de abiertas 0,0 %
+no escapa s1029: al final topadas 80 %, libres 0 %, sin defensa 4 %, cazadoras 14 %, abiertas 0 %; máximo de abiertas 0,0 %
+no escapa s1038: al final topadas 56 %, libres 0 %, sin defensa 7 %, cazadoras 1 %, abiertas 36 %; máximo de abiertas 44,6 %
+no escapa s1042: al final topadas 93 %, libres 1 %, sin defensa 5 %, cazadoras 0 %, abiertas 0 %; máximo de abiertas 0,0 %
+no escapa s1049: al final topadas 83 %, libres 0 %, sin defensa 17 %, cazadoras 0 %, abiertas 0 %; máximo de abiertas 0,1 %
+no escapa s1054: al final topadas 32 %, libres 24 %, sin defensa 39 %, cazadoras 5 %, abiertas 0 %; máximo de abiertas 0,0 %
+no escapa s1058: al final topadas 0 %, libres 85 %, sin defensa 11 %, cazadoras 1 %, abiertas 0 %; máximo de abiertas 0,0 %
+no escapa s1067: al final topadas 12 %, libres 71 %, sin defensa 16 %, cazadoras 0 %, abiertas 0 %; máximo de abiertas 0,1 %
+no escapa s1068: al final topadas 73 %, libres 0 %, sin defensa 10 %, cazadoras 0 %, abiertas 15 %; máximo de abiertas 15,0 %

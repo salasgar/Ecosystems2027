@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  crearMundo, sembrar, colocar, introducir, censoCadena, energiaTotal,
+  crearMundo, sembrar, colocar, introducir, reponer, censoCadena, energiaTotal,
   PLANTA, HERBIVORO, CARNIVORO, ERRANTE, HEREDERO, POR_TRAMOS, CON_GIRO,
 } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
@@ -378,6 +378,37 @@ test('cadena: en el arranque, cada especie de animal por debajo del mínimo se r
   avanzar(m, 299);
   assert.equal(m.cont.repuestos, 30 - N0);
   verificarEstado(m);
+});
+
+test('cadena: en el arranque, las plantas también se reponen hasta el mínimo, por muchos animales que haya', () => {
+  const m = conArranque({
+    densidadInicial: 1e-9, densidadHerbivoros: 0.5, distanciaInicialMin: 2, distanciaInicialMax: 5,
+  });
+  sembrar(m);
+  const total = (censo) => censo.map((fila) => fila.reduce((a, b) => a + b, 0));
+  const [plantas0, herbivoros0] = total(censoCadena(m));
+  assert.equal(plantas0, 0);
+  assert.ok(herbivoros0 > 100, `herbívoros: ${herbivoros0}`);
+  const N0 = m.N;
+  reponer(m);
+  assert.deepEqual(total(censoCadena(m)), [10, herbivoros0, 0]);
+  for (let i = N0; i < m.N; i++) {
+    assert.equal(m.nivel[i], PLANTA);
+    assert.equal(m.vel[i], 0);
+    assert.ok(m.distSemilla[i] >= 2 && m.distSemilla[i] <= 5);
+  }
+  assert.equal(reponer(m), 0, 'con el mínimo cumplido no se añade a nadie');
+  verificarEstado(m);
+  m.t = m.finArranque[PLANTA];
+  assert.equal(reponer(m), 0, 'acabado el arranque no se repone');
+});
+
+test('cadena: si no se siembran plantas, no se reponen', () => {
+  const m = conArranque({ densidadInicial: 0 });
+  sembrar(m);
+  assert.equal(m.finArranque[PLANTA], -1);
+  reponer(m);
+  assert.deepEqual(censoCadena(m)[PLANTA], [0, 0, 0, 0, 0]);
 });
 
 test('cadena: la reposición es al empezar cada día del arranque, y después ya no', () => {

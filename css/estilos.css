@@ -139,6 +139,20 @@ body {
   background: #20242e;
 }
 
+#mapa-previa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+#mapa.dibujando { cursor: cell; }
+.barreras label[hidden] { display: none; }
+.barreras input[type="number"] { width: 4.5em; }
+
 .rotulo-polo {
   position: absolute;
   left: 6px;
@@ -175,6 +189,13 @@ body {
 
 .leyenda-extremo { font-variant-numeric: tabular-nums; }
 #leyenda-triangulo[hidden] { display: none; }
+.leyenda-colores { display: grid; gap: 6px; }
+.leyenda-colores[hidden] { display: none; }
+.leyenda-colores label { display: grid; grid-template-columns: 12px 3em 1fr; align-items: center; gap: 6px; }
+.leyenda-colores i { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--borde); }
+.leyenda-colores .rojo { background: #f00; }
+.leyenda-colores .verde { background: #0f0; }
+.leyenda-colores .azul { background: #00f; }
 .marcador dd.arranque { min-width: 0; font-size: 0.7rem; font-weight: 400; color: var(--tinta-suave); }
 .marcador dd.arranque[hidden] { display: none; }
 .leyenda-nota { margin-left: auto; }
@@ -213,6 +234,35 @@ body {
   border-top: 1px solid var(--borde);
 }
 
+.barreras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.barreras label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.barreras button { font-size: 0.8rem; padding: 4px 8px; }
+.barreras output { min-width: 1.5em; font-variant-numeric: tabular-nums; }
+.barreras #barreras-info { flex-basis: 100%; margin: 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+.leyenda-barrera { display: inline-flex; align-items: center; gap: 5px; }
+.leyenda-barrera i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid var(--borde);
+  background: rgb(110, 74, 42);
+}
+
 .paradas {
   display: flex;
   flex-wrap: wrap;
@@ -249,7 +299,7 @@ body {
   border-radius: 2px;
 }
 
-.titulo a { color: var(--acento); }
+.titulo a, .panel-parametros .nota a { color: var(--acento); }
 .titulo .estado-experimento { color: var(--aviso); }
 
 .mandos label,
@@ -487,6 +537,8 @@ summary:focus-visible {
 
 .campo.ancho { grid-template-columns: minmax(0, 1fr); }
 
+.campo[hidden] { display: none; }
+
 .campo .pendiente {
   grid-column: 1 / -1;
   font-size: 0.75rem;
@@ -509,6 +561,8 @@ summary:focus-visible {
 }
 
 .botones-archivo button { font-size: 0.8rem; padding: 5px 6px; }
+.botones-archivo .todo-el-ancho { grid-column: 1 / -1; }
+#t-enlace { width: 100%; box-sizing: border-box; padding: 4px 6px; font-size: 0.8rem; }
 
 .pie {
   padding: 0 20px 20px;

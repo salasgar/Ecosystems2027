@@ -1,0 +1,62 @@
+
+Tabla 23 (especialistas) · pares esperados: A y B; A y B+C; B y A+C; A+C y B+C · pasan la medida 1: 8 de 8 · con las cuatro zonas ocupadas: 0
+  A    mejor: 0,72 [C → energía (0,90); luz → C (0,37); A → C (0,96)] · en las otras zonas 0,72 / -0,96 / 1,60 / -0,08 · viables: 95 · ocupada en 8; el más corriente es el mejor en 8
+  B    mejor: 0,13 [C → energía (0,90); B → C (0,62); luz → C (0,37)] · en las otras zonas -0,96 / 0,13 / -0,08 / 1,01 · viables: 1 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 2, 2, 2, 2, 2, 2, 2, 2 cambios
+  A+C  mejor: 1,60 [C → energía (0,90); luz → C (0,37); A → C (0,96)] · en las otras zonas 0,72 / -0,96 / 1,60 / -0,08 · viables: 629 · ocupada en 8; el más corriente es el mejor en 8
+  B+C  mejor: 1,01 [C → energía (0,90); B → C (0,62); luz → C (0,37)] · en las otras zonas -0,96 / 0,13 / -0,08 / 1,01 · viables: 299 · ocupada en 8; el más corriente es el mejor en 8
+
+Tabla 60 (especialistas) · pares esperados: A y B; A y A+C; A y B+C; B y A+C; B y B+C; A+C y B+C · pasan la medida 1: 2 de 8 · con las cuatro zonas ocupadas: 0
+  A    mejor: 0,31 [A → energía (0,50); luz → energía (0,35)] · en las otras zonas 0,31 / -0,70 / -9,69 / -10,70 · viables: 14 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 2, 2, 2, 1, 2, 2, 2, 2 cambios
+  B    mejor: 0,56 [B → energía (0,63); luz → energía (0,35)] · en las otras zonas -0,70 / 0,56 / -10,70 / -9,44 · viables: 124 · ocupada en 1; el más corriente es el mejor en 1 · vacía en 7, a 3, 0, 0, 0, 0, 0, 0 cambios
+  A+C  mejor: 0,69 [A → energía (0,50); luz → energía (0,35); C → energía (0,60)] · en las otras zonas 0,11 / -0,90 / 0,69 / -0,32 · viables: 207 · ocupada en 2; el más corriente es el mejor en 1 · vacía en 6, a 1, 1, 0, 1, 1, 1 cambios
+  B+C  mejor: 0,94 [B → energía (0,63); luz → energía (0,35); C → energía (0,60)] · en las otras zonas -0,90 / 0,36 / -0,32 / 0,94 · viables: 350 · ocupada en 7; el más corriente es el mejor en 6 · vacía en 1, a 2 cambios
+
+Tabla 87 (especialistas) · pares esperados: A y B; A y A+C; A y B+C; B y A+C; B y B+C; A+C y B+C · pasan la medida 1: 4 de 8 · con las cuatro zonas ocupadas: 0
+  A    mejor: 0,19 [D → energía (0,83); luz → D (0,77); A → energía (0,26)] · en las otras zonas 0,19 / -0,34 / -9,81 / -10,34 · viables: 2 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 2, 3, 3, 2, 2, 3, 2, 2 cambios
+  B    mejor: 0,81 [B → D (0,70); D → energía (0,83); luz → D (0,77)] · en las otras zonas -0,34 / 0,81 / -10,34 / -9,19 · viables: 31 · ocupada en 8; el más corriente es el mejor en 8
+  A+C  mejor: 0,20 [D → energía (0,83); luz → D (0,77); A → energía (0,26); C → energía (0,23)] · en las otras zonas -0,01 / -0,54 / 0,20 / -0,32 · viables: 5 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 2, 1, 1, 2, 2, 1, 2, 2 cambios
+  B+C  mejor: 0,83 [B → D (0,70); D → energía (0,83); luz → D (0,77); C → energía (0,23)] · en las otras zonas -0,54 / 0,61 / -0,32 / 0,83 · viables: 17 · ocupada en 8; el más corriente es el mejor en 8
+
+Tabla 168 (especialistas) · pares esperados: A y B; A y B+C; B y A+C; B y B+C; A+C y B+C · pasan la medida 1: 4 de 8 · con las cuatro zonas ocupadas: 0
+  A    mejor: 1,41 [A → energía (0,84); luz → energía (0,57)] · en las otras zonas 1,41 / -0,26 / -8,59 / -10,26 · viables: 1303 · ocupada en 8; el más corriente es el mejor en 8
+  B    mejor: 0,23 [B → D (0,92); luz → energía (0,57); D → energía (0,38)] · en las otras zonas -0,46 / 0,23 / -10,46 / -9,77 · viables: 11 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 3, 3, 3, 3, 3, 4, 3, 3 cambios
+  A+C  mejor: 1,96 [C → energía (0,76); A → energía (0,84); luz → energía (0,57)] · en las otras zonas 1,21 / -0,46 / 1,96 / 0,28 · viables: 1871 · ocupada en 8; el más corriente es el mejor en 7
+  B+C  mejor: 0,78 [C → energía (0,76); B → D (0,92); luz → energía (0,57); D → energía (0,38)] · en las otras zonas -0,66 / 0,03 / 0,08 / 0,78 · viables: 310 · ocupada en 4; el más corriente es el mejor en 3 · vacía en 4, a 0, 0, 0, 0 cambios
+
+Tabla 203 (especialistas) · pares esperados: A y B; A y B+C; B y A+C; B y B+C; A+C y B+C · pasan la medida 1: 7 de 8 · con las cuatro zonas ocupadas: 0
+  A    mejor: 0,17 [A → C (0,96); C → energía (0,47); luz → energía (0,46)] · en las otras zonas 0,17 / -0,69 / 0,62 / -0,24 · viables: 5 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 4, 4, 4, 4, 2, 4, 4, 4 cambios
+  B    mejor: 0,87 [luz → D (0,55); B → D (0,85); D → energía (0,88)] · en las otras zonas -0,63 / 0,87 / -10,63 / -9,13 · viables: 197 · ocupada en 8; el más corriente es el mejor en 6
+  A+C  mejor: 0,62 [A → C (0,96); C → energía (0,47); luz → energía (0,46)] · en las otras zonas 0,17 / -0,69 / 0,62 / -0,24 · viables: 165 · ocupada en 0; el más corriente es el mejor en 0 · vacía en 8, a 1, 1, 1, 1, 1, 1, 1, 1 cambios
+  B+C  mejor: 1,17 [luz → D (0,55); B → D (0,85); D → energía (0,88); C → B (0,70)] · en las otras zonas -0,83 / 0,67 / -0,33 / 1,17 · viables: 230 · ocupada en 8; el más corriente es el mejor en 7
+
+Tabla 2 (contraste) · pares esperados: A y B; A y B+C; B y A+C; A+C y B+C · pasan la medida 1: 8 de 8 · con las cuatro zonas ocupadas: 8
+  A    mejor: 0,99 [A → C (0,80); luz → energía (0,89); C → D (0,99); D → energía (0,66)] · en las otras zonas 0,99 / -0,04 / 1,63 / 0,60 · viables: 155 · ocupada en 8; el más corriente es el mejor en 8
+  B    mejor: 1,31 [luz → energía (0,89); B → energía (0,47)] · en las otras zonas 0,36 / 1,31 / -9,64 / -8,69 · viables: 780 · ocupada en 8; el más corriente es el mejor en 3
+  A+C  mejor: 1,63 [A → C (0,80); luz → energía (0,89); C → D (0,99); D → energía (0,66)] · en las otras zonas 0,99 / -0,04 / 1,63 / 0,60 · viables: 193 · ocupada en 8; el más corriente es el mejor en 8
+  B+C  mejor: 1,85 [luz → energía (0,89); C → D (0,99); B → C (0,97); D → energía (0,66)] · en las otras zonas -0,04 / 1,21 / 0,60 / 1,85 · viables: 564 · ocupada en 8; el más corriente es el mejor en 8
+
+Tabla 8 (contraste) · pares esperados: A y B+C · pasan la medida 1: 8 de 8 · con las cuatro zonas ocupadas: 8
+  A    mejor: 1,75 [B → energía (0,98); A → B (0,78); luz → B (0,94)] · en las otras zonas 1,75 / 2,18 / -8,25 / -7,82 · viables: 641 · ocupada en 8; el más corriente es el mejor en 6
+  B    mejor: 2,38 [B → energía (0,98); luz → B (0,94)] · en las otras zonas 0,43 / 2,38 / -9,57 / -7,62 · viables: 3751 · ocupada en 8; el más corriente es el mejor en 6
+  A+C  mejor: 2,18 [C → energía (0,65); B → energía (0,98); A → B (0,78); luz → B (0,94)] · en las otras zonas 1,55 / 1,98 / 2,18 / 2,61 · viables: 1102 · ocupada en 8; el más corriente es el mejor en 6
+  B+C  mejor: 2,81 [C → energía (0,65); B → energía (0,98); luz → B (0,94)] · en las otras zonas 0,23 / 2,18 / 0,86 / 2,81 · viables: 4901 · ocupada en 8; el más corriente es el mejor en 3
+
+Tabla 14 (contraste) · pares esperados: ninguno · pasan la medida 1: 0 de 8 · con las cuatro zonas ocupadas: 3
+  A    mejor: 0,36 [B → energía (0,90); A → B (0,57); C → B (0,92); luz → C (0,71)] · en las otras zonas 0,36 / 1,13 / 1,16 / 1,73 · viables: 16 · ocupada en 3; el más corriente es el mejor en 3 · vacía en 5, a 1, 1, 1, 2, 1 cambios
+  B    mejor: 1,33 [B → energía (0,90); C → B (0,92); luz → C (0,71)] · en las otras zonas -0,47 / 1,33 / 0,33 / 1,93 · viables: 1035 · ocupada en 8; el más corriente es el mejor en 7
+  A+C  mejor: 1,16 [B → energía (0,90); A → B (0,57); C → B (0,92); luz → C (0,71)] · en las otras zonas 0,36 / 1,13 / 1,16 / 1,73 · viables: 91 · ocupada en 8; el más corriente es el mejor en 8
+  B+C  mejor: 1,93 [B → energía (0,90); C → B (0,92); luz → C (0,71)] · en las otras zonas -0,47 / 1,33 / 0,33 / 1,93 · viables: 1159 · ocupada en 8; el más corriente es el mejor en 7
+
+Tabla 71 (contraste) · pares esperados: ninguno · pasan la medida 1: 8 de 8 · con las cuatro zonas ocupadas: 8
+  A    mejor: 1,22 [A → energía (0,80); B → A (0,92); luz → B (0,82)] · en las otras zonas 1,22 / 1,09 / -8,78 / -8,91 · viables: 720 · ocupada en 8; el más corriente es el mejor en 8
+  B    mejor: 1,09 [A → energía (0,80); B → A (0,92); luz → B (0,82)] · en las otras zonas 1,22 / 1,09 / -8,78 / -8,91 · viables: 55 · ocupada en 8; el más corriente es el mejor en 8
+  A+C  mejor: 1,39 [A → energía (0,80); B → A (0,92); luz → B (0,82); C → B (0,64)] · en las otras zonas 1,02 / 0,89 / 1,39 / 1,13 · viables: 185 · ocupada en 8; el más corriente es el mejor en 8
+  B+C  mejor: 1,13 [A → energía (0,80); B → A (0,92); luz → B (0,82); C → B (0,64)] · en las otras zonas 1,02 / 0,89 / 1,39 / 1,13 · viables: 29 · ocupada en 8; el más corriente es el mejor en 8
+
+Tabla 81 (contraste) · pares esperados: A y A+C; A y B+C; B y A+C; B y B+C · pasan la medida 1: 5 de 8 · con las cuatro zonas ocupadas: 8
+  A    mejor: 1,64 [B → energía (0,97); A → B (0,96); luz → A (0,73)] · en las otras zonas 1,64 / 1,71 / -8,36 / -8,29 · viables: 252 · ocupada en 8; el más corriente es el mejor en 8
+  B    mejor: 1,71 [B → energía (0,97); A → B (0,96); luz → A (0,73)] · en las otras zonas 1,64 / 1,71 / -8,36 / -8,29 · viables: 1462 · ocupada en 8; el más corriente es el mejor en 6
+  A+C  mejor: 2,12 [B → energía (0,97); C → A (0,96); luz → D (0,98); A → B (0,96); D → energía (0,69)] · en las otras zonas 1,23 / 1,30 / 2,12 / 2,18 · viables: 176 · ocupada en 8; el más corriente es el mejor en 8
+  B+C  mejor: 2,18 [B → energía (0,97); C → A (0,96); luz → D (0,98); A → B (0,96); D → energía (0,69)] · en las otras zonas 1,23 / 1,30 / 2,12 / 2,18 · viables: 1049 · ocupada en 8; el más corriente es el mejor en 8
+
+En total, el genoma más corriente es el mejor calculado en 214 de 241 zonas ocupadas (89 %).

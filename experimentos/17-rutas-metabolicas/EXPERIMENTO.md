@@ -2,12 +2,14 @@
 
 **Característica:** 5, orden a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)).
 
-**Estado (2026-12-26): programado, simulado y juzgado con los criterios fijados de antemano.** La
-vida se enciende en 46 de 48 ejecuciones y dura 20 años sin siembra en las 46. Se enciende antes que
-sorteando (de 5 a 15 veces menos organismos), pero menos de lo que pedía el criterio. Aparecieron
-organismos que ni mueren ni crían y que a veces atascan el arranque; Juan Luis decidió el
-2026-12-26 dejar la regla como está y contarlo como resultado (ver «Lo que no estaba previsto»).
-Los resultados están en [«Resultados»](#resultados).
+**Estado (2026-12-26): programado, simulado y juzgado con los criterios fijados de antemano** (en
+git no se puede comprobar: diseño y resultados entraron en el mismo commit, `d36fb52`). La vida se
+enciende en 46 de 48 ejecuciones y dura 20 años sin siembra en las 46. Se enciende antes que
+sorteando (de 5 a 15 veces menos organismos), pero con estas semillas no se puede decir si se
+llega a las 10 veces que pedía el criterio. Aparecieron organismos que ni mueren ni crían y que a
+veces atascan el arranque; Juan Luis decidió el 2026-12-26 dejar la regla como está y contarlo
+como resultado (ver «Lo que no estaba previsto»). Los resultados están en
+[«Resultados»](#resultados).
 
 La idea es de Juan Luis, del 2026-12-25, sobre su nota de 2011
 (`DESCRIPCION DE EXPERIMENTOS/Sustancias.doc`, apartado 3, resumida en
@@ -184,8 +186,10 @@ De las 32 que solo admiten cadenas, 4 tienen tres o más maneras mínimas y una 
 | 14 | 1 de cada 15 500 | 3, de 3 rutas | luz → C → B → energía (1,03) | por A y B (0,42); por C y D (0,06) |
 | 88 | 1 de cada 18 600 | 5, de 2 a 4 rutas | luz → B → C → energía (1,88), de 3 rutas | dos de 2 rutas por C (0,45 y 0,18) y dos más |
 
-Entre paréntesis, el margen: la energía que sobra por ciclo después de pagar los gastos. En la tabla
-88 la manera más fácil de encontrar (2 rutas) da cuatro veces menos margen que la mejor (3 rutas).
+Entre paréntesis, el margen: la energía que sobra por ciclo después de pagar los gastos. En la
+tabla 88 la mejor manera pide 3 rutas y hay otras dos más cortas, de 2, con cuatro y diez veces
+menos margen. Aun así, la mejor es también la que más genomas viables contienen: por azar se
+caería en ella el 55 % de las veces, y en las de 2 rutas, el 24 y el 15 %.
 
 ### Lo que cambia con la luz y con el coste
 
@@ -275,7 +279,7 @@ rutas se numeran desde 0, como en `al-azar.txt.gz`.
 | Nº | Criterio | Resultado | ¿Se cumple? |
 |---|---|---|---|
 | 1 | Menos de 1 de cada 10 000 organismos al azar es viable | De 1 de cada 15 500 a 1 de cada 38 800. En las 48 ejecuciones, ninguno de los 125 sembrados es viable | Sí |
-| 2 | Hasta el primer nacimiento, menos de la décima parte de los organismos que harían falta sorteando, en 3 de las 4 tablas | 0,064, 0,13, 0,19 y 0,14 (tablas 4, 7, 14 y 88; semillas 1 a 6) | **No:** solo en 1 de 4. Hay selección, pero de 5 a 15 veces, no de 10 en adelante |
+| 2 | Hasta el primer nacimiento, menos de la décima parte de los organismos que harían falta sorteando, en 3 de las 4 tablas | 0,064, 0,13, 0,19 y 0,14 (tablas 4, 7, 14 y 88; semillas 1 a 6) | **No:** solo en 1 de 4. Hay selección, de 5 a 15 veces; si son 10 o más no se puede decir (ver los intervalos en «Medida 2») |
 | 2, controles | Sin clones, como sortear; sin herencia, no se enciende | Sin clones: 1,29, 1,32, 0,96 y 1,26 veces lo de sortear. Sin herencia: 0 de 24 se encienden en 20 años | Sí, los dos |
 | 3 | Población viva 20 años después del arranque | 46 de 46 de las que se encienden | Sí |
 | 4 | Parejas de ejecuciones con la misma manera, frente al azar, y cuántas acaban en la de más margen | 42 de 46 acaban en la de más margen. Solo en la tabla 88 se distingue del azar | Ver abajo |
@@ -295,7 +299,11 @@ cociente con los que harían falta sorteando.
 - **Con clones se enciende antes que sorteando, de 5 a 15 veces.** El primer nacimiento llega entre
   los días 9 y 18 (medianas) y el arranque acaba entre los días 47 y 81.
 - **El criterio no se cumple.** Pedía la décima parte en 3 de las 4 tablas, y con las semillas 1 a
-  6 solo baja de ahí la tabla 4. Con las 12 semillas bajan dos (la 4 y la 7).
+  6 solo baja de ahí la tabla 4. Con las 12 semillas bajan dos (la 4 y la 7). Pero no llegar a
+  cumplirlo no es lo mismo que demostrar que la ventaja sea menor: los intervalos del 95 % de los
+  cocientes con 12 semillas (remuestreo, `herramientas/recalcula-auditoria.mjs`) son [0,05; 0,17],
+  [0,06; 0,13], [0,08; 0,25] y [0,06; 0,20], y los cuatro contienen el 0,1. Que se adelanta sí
+  está claro: 46 de las 48 ejecuciones quedan por debajo de la mediana del sorteo.
 - **Los controles salen como tenían que salir.** Sin clones hace falta crear lo mismo que sorteando
   (se encienden 24 de 24, pero tarde: el primer nacimiento, entre los días 85 y 286). Sin herencia
   hay algún nacimiento, cuando el sorteo da con un viable, pero la cría es otro organismo al azar y
@@ -326,9 +334,12 @@ en una manera con probabilidad proporcional al número de genomas viables que la
   en la tabla 4, el 92,5 % en la 14, el 67 % en la 7): es donde se cae por azar. En la tabla 7, 9
   de 11 frente a 7,4 esperadas sale así o más por azar una vez de cada cuatro.
 - **Solo la tabla 88 deja distinguirlo, y ahí sí se va a la mejor:** 11 de 12 en M1, cuando por
-  azar se esperaban 6,6 (probabilidad de 11 o más por azar: 0,008). Las dos maneras de 2 rutas
-  (M2 y M4), que juntas se llevarían por azar 4 de cada 10 ejecuciones, no quedan en ninguna. Es
-  una sola tabla: no da para decir que pase siempre.
+  azar se esperaban 6,6 (probabilidad de 11 o más por azar: 0,008). Las dos maneras de 2 rutas (M2
+  y M4), que juntas se llevarían por azar 4 de cada 10 ejecuciones, no quedan en ninguna. Es una
+  sola tabla: no da para decir que pase siempre. M1 es también la más fácil por azar en la 88; lo
+  que ocurre es que el azar la da menos veces que en las otras y queda sitio para ver una
+  diferencia. Los controles sin clones acaban también en M1 (6 de 6 en la 88 y 24 de 24 en total),
+  así que no se debe a la clonación del arranque.
 - **La manera se decide durante el arranque y no cambia después.** En las 46, la manera al año es
   la misma que a los 20 años. Durante el arranque sí cambia en 6: en la tabla 88, las semillas 1, 5
   y 10 llevaban el día 20 una manera de 2 rutas (M4, M2 y M2) y el día 40 ya llevaban M1; en la
@@ -351,9 +362,10 @@ necesita, y de las rutas testigo, que solo cuestan, entre 1 y 1,6 de las 4 (al a
 | 14 | 7,15 | 3 | 1,53 |
 | 88 | 6,32 | 3 | 1,33 |
 
-La selección no limpia lo que sobra mientras haya margen para pagarlo. Donde no lo hay, sí: las
-dos poblaciones que viven en la peor manera llevan 3,04 rutas (las 3 de su manera) y 0,016 y 0,006
-testigos por organismo. Cada ruta de sobra cuesta 0,1 por ciclo, más que todo su margen.
+En 20 años, la selección no limpia lo que sobra mientras haya margen para pagarlo. Donde no lo
+hay, sí: las dos poblaciones que viven en la peor manera llevan 3,04 rutas (las 3 de su manera) y
+0,016 y 0,006 testigos por organismo. Cada ruta de sobra cuesta 0,1 por ciclo, más que todo su
+margen.
 
 Como cada testigo lo lleva entre el 14 % y el 51 % de la población (media de las ejecuciones de
 una tabla), que una ruta de la tabla aparezca en más de la mitad de una población no quiere decir
@@ -366,18 +378,21 @@ Semillas 1 a 6. La fila de luz 4 es la base, de la tanda principal.
 
 | Luz | Viables al azar | Se encienden | Creados hasta el primer nacimiento (mediana) | Sorteando | Cociente |
 |---|---|---|---|---|---|
-| 6 | 1 de cada 2 630 | 3 de 6 | 561 | 1 826 | 0,31 |
-| 5 | 1 de cada 6 530 | 4 de 6 | 551 | 4 529 | 0,12 |
+| 6 | 1 de cada 2 630 | 3 de 6 | 561 (*) | 1 826 | 0,31 |
+| 5 | 1 de cada 6 530 | 4 de 6 | 551 (*) | 4 529 | 0,12 |
 | 4 | 1 de cada 18 600 | 6 de 6 | 1 777 | 12 873 | 0,14 |
-| 3 | 1 de cada 91 300 | 5 de 6 | 1 599 | 63 309 | 0,025 |
+| 3 | 1 de cada 91 300 | 5 de 6 | 1 599 (*) | 63 309 | 0,025 |
 | 2,5 | 1 de cada 179 000 | 6 de 6 | 2 377 | 124 044 | 0,019 |
 | 2 | 1 de cada 4 millones | 6 de 6 | 9 446 | 2 777 094 | 0,0034 |
 
+(*) Mediana solo de las que se encienden. Las otras no crían en 20 años; contándolas, con luz 6 la
+mediana no existe.
+
 - **Cuanto más improbable es la vida, más se nota la selección.** De luz 6 a luz 2,5, lo que haría
   falta sorteando se multiplica por 68 y lo que de verdad hace falta crear, por 4. Con luz 2 se
-  enciende en las 6 semillas con 9 446 organismos creados (día 129), 294 veces menos que sorteando.
-  El criterio de la décima parte se cumple de sobra con luz 3 o menos; la base, con luz 4, se queda
-  en el borde.
+  enciende en las 6 semillas con 9 446 organismos creados (día 129), 294 veces menos que sorteando
+  (intervalo del 95 %, de 145 a 675). El criterio de la décima parte se cumple de sobra con luz 3
+  o menos; la base, con luz 4, se queda en el borde. Es una sola tabla.
 - **Con más luz se encienden menos**, y no por improbabilidad: las que no se encienden se atascan.
   Es lo que sigue.
 
@@ -415,9 +430,9 @@ que quema reserva:
 Salvo en la tabla 4, son varias veces más corrientes que los que crían, y con más luz, más.
 
 **Por qué atascan.** La reposición con clones copia a los que siguen vivos. Si un linaje de estos
-llega a 125 antes de que un clon suyo pierda lo que le estorba, ya no muere nadie, no se repone y no
-entra nadie más. Pasa en 2 de 48 ejecuciones con la base, y en la tabla 88 en 3 de 6 con luz 6, 2
-de 6 con luz 5, 1 de 6 con luz 3 y ninguna con menos.
+llega a 125 antes de que un clon suyo pierda lo que le estorba, ya no muere nadie, no se repone y
+no entra nadie más. Pasa en 2 de 48 ejecuciones con la base, y en la tabla 88 en 3 de 6 con luz 6
+(intervalo del 95 %, del 12 al 88 %), 2 de 6 con luz 5, 1 de 6 con luz 3 y ninguna con menos.
 
 **El camino a la vida pasa por organismos parecidos** (medido en parte, interpretado en parte). Lo
 medido: el día 20, 15 de las 48 ejecuciones de la tanda principal aún no han tenido ningún
@@ -440,8 +455,8 @@ mueran).
 1. **¿Qué fracción al azar es viable?** De 1 de cada 15 500 a 1 de cada 38 800 en las cuatro
    tablas, con la base.
 2. **¿Se enciende, y cuánto tarda?** Sí, en 46 de 48, con entre 5 y 15 veces menos organismos que
-   sorteando. Menos de lo que se fijó como criterio. Con menos luz, la ventaja crece hasta 294
-   veces.
+   sorteando. No se puede decir si se llega a las 10 veces del criterio. Con menos luz, en la
+   tabla 88, la ventaja crece hasta 294 veces.
 3. **¿Dura sin siembra?** Sí: 46 de 46, 20 años.
 4. **¿Se llega al mismo subconjunto?** A la misma manera mínima, casi siempre (42 de 46 en la de
    más margen), pero solo la tabla 88 permite decir que es más que el azar. Al mismo subconjunto
@@ -464,8 +479,9 @@ mueran).
 
 - **Seguir la genealogía del primer organismo que cría**, para comprobar si desciende de uno de los
   que ni mueren ni crían.
-- **Más tablas como la 88**, en las que la manera de más margen no sea la que más genomas contienen:
-  es la única forma de saber si lo de la medida 4 pasa siempre.
+- **Más tablas como la 88**, en las que por azar se caiga poco en la manera de más margen, y mejor
+  aún si no es la que más genomas contienen (en la 88 sí lo es, con el 55 %): es la única forma de
+  saber si lo de la medida 4 pasa siempre.
 - **Mezclarlo con el cromosoma circular del experimento 8** (apunte de Juan Luis, 2026-12-25): que
   tener una ruta dependa de que su código aparezca en el cromosoma, y su capacidad, del nivel.
 - **Sustancias elementales y núcleo de la matriz de composición**, como en la nota de 2011: rutas

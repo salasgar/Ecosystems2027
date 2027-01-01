@@ -1,0 +1,50 @@
+# Experimento 16: ¿se podía cumplir el criterio de convivencia?
+# Cuenta posterior a los datos (29-12-2026). La parte 2 es un modelo sencillo, no una simulación.
+
+## 3 armas
+
+1. Sin selección: 11,9 % de especialistas y 30,3 % de generalistas.
+
+2. Modelo. Combinaciones de talón, fuerza y zonas en que los dos grupos llegan al 10 % y superan a lo que sale sin selección
+   (en más de 0,3 puntos, para no contar redondeos):
+   γ      cumplen    fuerza mínima
+   0,5    26 de 594   8
+   0,6    28 de 594   8
+   0,7    25 de 594   8
+   0,8    20 de 594   8
+   0,9    23 de 594   10
+   1       0 de 594   —
+   1,5     0 de 594   —
+   2       0 de 594   —
+   3       0 de 594   —
+
+   Los tres casos del modelo que más se parecen a lo medido con γ = 0,5, 1 y 1,5 (especialistas / generalistas, en %):
+   medido: γ 0,5: 5,9 / 34,4   γ 1: 17,6 / 20,2   γ 1,5: 31,2 / 12,2
+   talón 0,6, fuerza 10, zonas parejas 0,2: γ 0,5: 9,7 / 34,0   γ 0,6: 11,4 / 31,6   γ 0,7: 13,5 / 29,1   γ 0,8: 15,7 / 26,7   γ 0,9: 18,1 / 24,5   γ 1: 20,6 / 22,5   γ 1,5: 32,7 / 15,4
+   talón 0,6, fuerza 10, zonas parejas 0,3: γ 0,5: 9,3 / 34,8   γ 0,6: 10,9 / 32,5   γ 0,7: 12,8 / 30,0   γ 0,8: 14,9 / 27,7   γ 0,9: 17,1 / 25,5   γ 1: 19,5 / 23,4   γ 1,5: 31,1 / 16,3
+   talón 0,6, fuerza 10, zonas parejas 0,1: γ 0,5: 10,2 / 33,2   γ 0,6: 12,0 / 30,7   γ 0,7: 14,2 / 28,2   γ 0,8: 16,5 / 25,7   γ 0,9: 19,1 / 23,5   γ 1: 21,7 / 21,5   γ 1,5: 34,3 / 14,6
+
+3. Diferencia con el testigo entre semillas: desviación de 5,1 puntos en los especialistas y 6,7 en los generalistas (correlación −0,64).
+   Probabilidad de superar a los dos testigos en al menos 5 de 6 semillas, según la ventaja real (puntos, igual en los dos grupos):
+   0: 0 %   2: 1 %   4: 12 %   6: 41 %   8: 71 %   9: 82 %   10: 90 %   12: 97 %
+
+## 5 armas
+
+1. Sin selección: 0,8 % de especialistas y 13,2 % de generalistas.
+
+2. Modelo. Combinaciones de talón, fuerza y zonas en que los dos grupos llegan al 10 % y superan a lo que sale sin selección
+   (en más de 0,3 puntos, para no contar redondeos):
+   γ      cumplen    fuerza mínima
+   0,5    19 de 594   40
+   0,6    18 de 594   40
+   0,7    17 de 594   40
+   0,8     8 de 594   40
+   0,9     5 de 594   80
+   1       0 de 594   —
+   1,5     0 de 594   —
+   2       0 de 594   —
+   3       0 de 594   —
+
+3. Diferencia con el testigo entre semillas: desviación de 3,2 puntos en los especialistas y 4,6 en los generalistas (correlación −0,38).
+   Probabilidad de superar a los dos testigos en al menos 5 de 6 semillas, según la ventaja real (puntos, igual en los dos grupos):
+   0: 0 %   2: 7 %   4: 44 %   6: 83 %   8: 97 %   9: 99 %   10: 100 %   12: 100 %

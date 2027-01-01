@@ -1,0 +1,70 @@
+# {"columnas":64,"filas":32,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"aniosCambioLuz":0,"inicioCambioLuz":0,"gananciaFinal":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"expVelocidad":3,"expPeso":2,"rebotePolos":"no","pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"distanciaHeredable":"no","distanciaCriaInicialMin":1,"distanciaCriaInicialMax":8,"mortalidad":0.0000035,"capacidades":"no","frecuenciaAtaque":0.05,"aprovechamientoPresa":0.5,"reservaReferencia":100,"costeReserva":0,"sigmaCapacidades":2,"parentesco":"no","sigmaUmbralParentesco":0.5,"combate":"determinista","tiposAtaque":"uno","eleccionAtaque":"fija","probAtaque1":0.6666666666666666,"sigmaProbAtaque1":0.05,"caracteristicaNeutra":"no","ataqueInicialMin":0,"ataqueInicialMax":100,"defensaInicialMin":0,"defensaInicialMax":100,"umbralParentescoInicialMin":0,"umbralParentescoInicialMax":33,"cromosoma":"no","longitudCromosoma":150,"mutacionLetra":0.002,"mutacionLongitud":0,"costeLetra":0,"longitudMaxima":1000,"herenciaCromosoma":"si","clonesArranque":"si","semillaCodigo":0,"ataqueCromosoma":"no","tiposAtaqueCromosoma":1,"usoAtaques":"azar","movilidadCromosoma":"no","velocidadCromosoma":0.5,"reproduccionCromosoma":"no","probCriaSinCodigo":0.002,"toxicos":0,"costeToxico":1,"nutrientes":0,"gananciaNutriente":1,"repartoSustancias":"zonas","densidadInicial":0.3,"fraccionConRumbo":0.5,"fraccionHerederos":0,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1,"poblacionArranque":0,"diasEstablesArranque":30,"rutas":"no","semillaRutas":1,"sustancias":6,"numeroRutas":24,"rutasTestigo":4,"capacidadRuta":4,"costeRuta":0.1,"mutacionRuta":0.01,"herenciaRutas":"si","cadenaTrofica":"no","costeSemilla":1,"expSemilla":2,"mantenimientoHerbivoro":1,"pesoBaseHerbivoro":10,"eficienciaHerbivoro":0.5,"mantenimientoCarnivoro":1,"pesoBaseCarnivoro":10,"eficienciaCarnivoro":0.8,"pesoMusculo":20,"costeAtaque":1,"sigmaFuerza":0.1,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.5,"fraccionTramosAnimales":0,"fraccionGiroAnimales":0,"sigmaGiro":0.02,"distanciaInicialMin":1,"distanciaInicialMax":8,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":1,"tramoInicialMin":10,"tramoInicialMax":1000,"giroInicialMin":0,"giroInicialMax":0.5,"capacidadAnimalInicialMin":80,"capacidadAnimalInicialMax":3000,"umbralAnimalInicialMin":80,"umbralAnimalInicialMax":400,"reservaAnimalInicialMin":30,"reservaAnimalInicialMax":150,"fuerzaInicialMin":0,"fuerzaInicialMax":3,"diasArranque":0,"minimoArranque":10,"testigos":"uno","costeTestigos":"si"}
+# 1 semillas (12), 30 años; muertes de los últimos 10 años
+# Una casilla son 5.63° de latitud y 5.63° de longitud. Un día son 100 ciclos.
+
+Media de los últimos 10 años (la velocidad se compara con el gen testigo, que muta igual y no hace nada)
+     semilla    ocupación      v media    v mediana      testigo    inmóviles éxito saltos  mov/ingreso    C mediana
+          12        0.773       0.0448        0.032        0.237        0.242     0.000678       0.0474          484
+
+Muertes medidas
+  semilla 12: 59855 (y 0 fundadores, que no cuentan); desplazamiento neto medio 1.3 casillas
+
+TODOS: 59855 organismos
+  vida (días):                 media 94.4   mediana 8.43   percentil 90: 235
+  mueren de inanición:         74.5 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 1.3   mediana 0.527   percentil 90: 3.33   percentil 99: 11.4   máximo 108
+  solo en latitud:             media 0.832 filas = 4.68°
+  camino recorrido (casillas): media 130   mediana 0.924   percentil 90: 61.5
+  cambios de casilla:          media 3.62   no salen de su casilla: 59.2 %
+  velocidad (gen):             media 0.0417   inmóviles (v = 0): 23.9 %
+  media cuadrática del neto:   2.81   (sin estorbos, con su velocidad y su vida: 1050)
+  reparto del neto:            nulo: 25.4 % · menos de 0,5: 23.3 % · de 0,5 a 1: 19.5 % · de 1 a 2: 14.7 % · de 2 a 5: 10.6 % · de 5 a 10: 4.84 % · más de 10: 1.52 %
+
+Los que viven menos de 1 día: 6596 organismos
+  vida (días):                 media 0.608   mediana 0.58   percentil 90: 0.87
+  mueren de inanición:         98.2 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0.741   mediana 0.37   percentil 90: 1.9   percentil 99: 5.91   máximo 13.1
+  solo en latitud:             media 0.499 filas = 2.81°
+  camino recorrido (casillas): media 1.44   mediana 0.611   percentil 90: 4.28
+  cambios de casilla:          media 0.856   no salen de su casilla: 69.6 %
+  velocidad (gen):             media 0.0462   inmóviles (v = 0): 20.3 %
+  media cuadrática del neto:   1.39   (sin estorbos, con su velocidad y su vida: 3.53)
+  reparto del neto:            nulo: 22.7 % · menos de 0,5: 35.1 % · de 0,5 a 1: 21.8 % · de 1 a 2: 11.3 % · de 2 a 5: 7.6 % · de 5 a 10: 1.43 % · más de 10: 0.106 %
+
+Los que viven 100 días o más: 18830 organismos
+  vida (días):                 media 271   mediana 196   percentil 90: 498
+  mueren de inanición:         53.2 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 1.5   mediana 0.706   percentil 90: 3.79   percentil 99: 11.9   máximo 54.6
+  solo en latitud:             media 0.941 filas = 5.29°
+  camino recorrido (casillas): media 371   mediana 1.18   percentil 90: 1240
+  cambios de casilla:          media 4.91   no salen de su casilla: 52.8 %
+  velocidad (gen):             media 0.046   inmóviles (v = 0): 23 %
+  media cuadrática del neto:   2.92   (sin estorbos, con su velocidad y su vida: 1860)
+  reparto del neto:            nulo: 24.3 % · menos de 0,5: 17.3 % · de 0,5 a 1: 18.5 % · de 1 a 2: 18.3 % · de 2 a 5: 14.7 % · de 5 a 10: 5.22 % · más de 10: 1.64 %
+
+Especie: Errantes: 19574 organismos
+  vida (días):                 media 85.4   mediana 5.98   percentil 90: 228
+  mueren de inanición:         76.9 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0.689   mediana 0.399   percentil 90: 1.75   percentil 99: 4.73   máximo 11.5
+  solo en latitud:             media 0.492 filas = 2.77°
+  camino recorrido (casillas): media 395   mediana 13.1   percentil 90: 1220
+  cambios de casilla:          media 7.6   no salen de su casilla: 62.2 %
+  velocidad (gen):             media 0.0404   inmóviles (v = 0): 25.1 %
+  media cuadrática del neto:   1.2   (sin estorbos, con su velocidad y su vida: 8.98)
+  reparto del neto:            nulo: 25.1 % · menos de 0,5: 31 % · de 0,5 a 1: 22.3 % · de 1 a 2: 13.6 % · de 2 a 5: 7.07 % · de 5 a 10: 0.863 % · más de 10: 0.0102 %
+
+Especie: Con rumbo: 40281 organismos
+  vida (días):                 media 98.8   mediana 10.9   percentil 90: 238
+  mueren de inanición:         73.3 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 1.6   mediana 0.622   percentil 90: 4.59   percentil 99: 12.9   máximo 108
+  solo en latitud:             media 0.997 filas = 5.61°
+  camino recorrido (casillas): media 1.6   mediana 0.622   percentil 90: 4.59
+  cambios de casilla:          media 1.68   no salen de su casilla: 57.8 %
+  velocidad (gen):             media 0.0424   inmóviles (v = 0): 23.3 %
+  media cuadrática del neto:   3.33   (sin estorbos, con su velocidad y su vida: 1280)
+  reparto del neto:            nulo: 25.6 % · menos de 0,5: 19.6 % · de 0,5 a 1: 18.1 % · de 1 a 2: 15.3 % · de 2 a 5: 12.3 % · de 5 a 10: 6.77 % · más de 10: 2.25 %

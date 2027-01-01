@@ -5,7 +5,10 @@
 // el final (sirve para ver evolucionar sus genes sin competencia).
 //
 //   node herramientas/especies.mjs [--parametros archivo.json] [--semillas 1,2,3,4,5,6]
-//        [--anios 60] [--media 5] [--hilos 6] [--salida archivo.csv] [clave=valor ...]
+//        [--anios 60] [--media 5] [--hilos 6] [--salida archivo.csv] [--barreras archivo.txt|ninguna]
+//        [clave=valor ...]
+//
+// Barreras: las del --barreras, o el barreras.txt junto al --parametros (si lo hay).
 //
 // Al final da también dónde vive cada especie: su reparto por latitud en cada
 // estación, promediado sobre los últimos `--media` años.
@@ -23,7 +26,9 @@ import { fileURLToPath } from 'node:url';
 import { crearMundo, sembrar, ESPECIES, ERRANTE, HEREDERO } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { diasDeSolsticio } from '../js/motor/astronomia.js';
-import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { cargarBarrerasTexto } from '../js/motor/barreras.js';
+import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 const E = ESPECIES.length;
 const DECILES = 10;
@@ -36,14 +41,14 @@ const ESTACIONES = [
 ];
 
 /** Organismos de cada especie en cada franja de latitud: perfil[franja][especie]. */
-function perfil(mundo) {
+export function perfil(mundo) {
   const p = Array.from({ length: BANDAS }, () => new Array(E).fill(0));
   for (let i = 0; i < mundo.N; i++) p[Math.floor((mundo.fila[i] * BANDAS) / mundo.m)][mundo.especie[i]]++;
   return p;
 }
 
 /** Recuento por especie en el estado actual. */
-function recuento(mundo) {
+export function recuento(mundo) {
   const r = {
     n: new Array(E).fill(0),        // organismos
     vel: new Array(E).fill(0),      // velocidad media
@@ -87,8 +92,9 @@ function recuento(mundo) {
 }
 
 /** Simula hasta `anios` años y avisa al acabar cada uno. Para cuando queda una sola especie. */
-function simular({ parametros, semilla, anios }) {
+function simular({ parametros, semilla, anios, barreras }) {
   const mundo = crearMundo(parametros, semilla);
+  ponerBarreras(mundo, barreras);
   sembrar(mundo);
   const A = mundo.p.diasPorAnio;
   const D = mundo.p.ciclosPorDia;
@@ -124,10 +130,8 @@ function simular({ parametros, semilla, anios }) {
   }
 }
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones, barreras } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6],
     anios: 60,
     media: 5,
@@ -155,7 +159,7 @@ if (!isMainThread) {
       if (siguiente >= semillas.length) { if (activos === 0) resolver(); return; }
       const semilla = semillas[siguiente++];
       activos++;
-      const hilo = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, semilla, anios } });
+      const hilo = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, semilla, anios, barreras: barreras?.texto ?? null } });
       hilo.on('message', (m) => {
         historia.get(m.semilla).push(m);
         console.error([
@@ -172,7 +176,7 @@ if (!isMainThread) {
   });
 
   // Resumen: qué pasó en cada semilla.
-  console.log(`# ${JSON.stringify(parametros)}`);
+  console.log(`# ${JSON.stringify(parametros)}  barreras: ${nombreDeBarreras(barreras)}`);
   console.log(`# ${semillas.length} semillas, hasta ${anios} años de ${diasPorAnio} días`);
   console.log('\nsemilla  resultado');
   for (const s of semillas) {
@@ -245,19 +249,22 @@ if (!isMainThread) {
 
   if (salida) {
     // CSV para hoja de cálculo en español: «;» y coma decimal. Una fila por semilla y año.
-    const clave = ['errantes', 'conRumbo', 'herederos'];
+    const clave = ['errantes', 'conRumbo', 'herederos', 'porTramos', 'conGiro']; // en el orden de ESPECIES
     const filas = [['semilla', 'anio', 'dia',
       ...clave.map((c) => `n_${c}`), ...clave.map((c) => `vel_${c}`), ...clave.map((c) => `inmoviles_${c}`),
       'senAbs_conRumbo', 'senAbs_herederos', 'cos_conRumbo', 'cos_herederos', 'fidelidad',
-      ...Array.from({ length: DECILES }, (_, k) => `fidelidad_decil${k + 1}`)].join(';')];
+      ...Array.from({ length: DECILES }, (_, k) => `fidelidad_decil${k + 1}`), 'barreras'].join(';')];
     for (const s of semillas) {
       for (const m of historia.get(s)) {
         filas.push([m.semilla, m.anio, m.dia, ...m.n, ...m.vel.map(num), ...m.inmoviles.map(num),
           num(m.senAbs[1]), num(m.senAbs[2]), num(m.cos[1]), num(m.cos[2]), num(m.fidelidad),
-          ...m.fidelidadDeciles.map(num)].join(';'));
+          ...m.fidelidadDeciles.map(num), nombreDeBarreras(barreras)].join(';'));
       }
     }
     writeFileSync(salida, filas.join('\n') + '\n');
     console.error(`Escrito ${salida}`);
   }
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

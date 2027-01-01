@@ -20,8 +20,10 @@ import { writeFileSync } from 'node:fs';
 import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { definicion } from '../js/motor/parametros.js';
+import { esPrograma } from './programa.mjs';
 
-const argumentos = process.argv.slice(2);
+// El cuerpo va sin sangrar para que se lea igual que cuando era el guion entero.
+export async function programa(argumentos) {
 let semilla = 1;
 let anios = 60;
 let salida = null;
@@ -123,6 +125,7 @@ const resultado = { semilla, cambios, anios, periodos: [] };
 }
 
 let ac = acumuladorVacio();
+let ultimo = 0; // último año simulado
 const t0 = performance.now();
 for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
   for (let c = 1; c <= 4; c++) {
@@ -132,6 +135,7 @@ for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
     avanzar(mundo, objetivo - mundo.t);
     muestrear(ac, c % 4);
   }
+  ultimo = anio;
   if (anio % PERIODO === 0 || anio === anios) {
     resultado.periodos.push({ nombre: `años ${anio - ac.muestras / 4 + 1}-${anio}`, ...resumir(ac) });
     ac = acumuladorVacio();
@@ -139,6 +143,11 @@ for (let anio = 1; anio <= anios && mundo.N > 0; anio++) {
   }
   console.error(`semilla ${semilla} año ${anio} N=${mundo.N} ${((performance.now() - t0) / 1000).toFixed(0)} s`);
 }
+// Si la población se ha extinguido a mitad de un periodo, lo medido de él también se guarda.
+if (ac.muestras > 0) resultado.periodos.push({ nombre: `años ${ultimo - ac.muestras / 4 + 1}-${ultimo}`, ...resumir(ac) });
 resultado.extinguida = mundo.N === 0;
 resultado.cont = { ...mundo.cont };
 writeFileSync(salida, JSON.stringify(resultado));
+}
+
+if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

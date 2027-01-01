@@ -5,6 +5,7 @@
 **Estado (2026-12-25): fase 4 hecha; la medida principal no distingue nada en el punto base (ver
 «Resultados»). Fase 5 (robustez) hecha: en ningún punto se cumple la hipótesis, y con día y noche y luz
 3,6 ocurre lo contrario en las 40 parejas (ver «Fase 5: robustez» en «Resultados»).**
+**En 128 × 64,** con día y noche y luz 3,6, los carnívoros acaban con los herbívoros (40 de 40). En 256 × 128 no pasa en 10 años (0 de 12). En 64 × 32 pasa también con luz uniforme, pero solo en parte: 14 de 24 con carnívoros y 3 de 24 sin ellos, y 4 y 3 de 14 quitando las que tienen extinciones el primer año. ([Comprobación](../comprobaciones-1-a-6/RESULTADOS.md), 30-12-2026.)
 El motor tiene todo lo de esta ficha y pasa sus tests; los experimentos 1-3 siguen dando lo
 mismo, número a número. Juan Luis fijó la medida principal y los parámetros de los carnívoros
 (mantenimiento 0,5 y coste del intento 0,5) a propuesta de Claude, tras el punto 8 de la
@@ -49,12 +50,14 @@ desplazamiento prevalece.
 | por tramos (3) | nace con un rumbo al azar; cada `tramo` ciclos sortea otro | `tramo` (ciclos); muta multiplicando, como la capacidad |
 | con giro (4) | en cada ciclo su rumbo gira un ángulo normal de desviación `giro` | `giro` (radianes por ciclo); muta sumando `sigmaGiro · N(0,1)` y no baja de 0 |
 
-Todas avanzan `v` casillas por ciclo (la errante, en promedio) y rebotan en los polos salvo la
-errante. Casos límite: un heredero con fidelidad 0, uno «por tramos» con tramo enorme y uno
-«con giro» con giro 0 se mueven igual que la especie «con rumbo» del experimento 2; con giro
-muy grande, el rumbo de cada ciclo es casi independiente del anterior. La especie se hereda
-sin cambios; la de cada animal sembrado se sortea con `fraccionHerederosAnimales`,
-`fraccionTramosAnimales` y `fraccionGiroAnimales` (el resto, errantes).
+Todas avanzan `v` casillas por ciclo y rebotan en los polos, salvo la errante: su salto mide de
+media 1,25 · `v` (una normal de desviación `v` en cada eje) y paga lo mismo, así que, con la misma
+`v`, recorre un 25 % más por el mismo precio. Casos límite: un heredero con fidelidad 0, uno «por
+tramos» con tramo enorme y uno «con giro» con giro 0 se mueven igual que la especie «con rumbo»
+del experimento 2; con giro muy grande, el rumbo de cada ciclo es casi independiente del anterior.
+La especie se hereda sin cambios; la de cada animal sembrado se sortea con
+`fraccionHerederosAnimales`, `fraccionTramosAnimales` y `fraccionGiroAnimales` (el resto,
+errantes).
 
 ### Plantas
 
@@ -264,7 +267,9 @@ baje de 10, para que ninguna se extinga antes de que el ecosistema eche a andar.
 - El arranque de cada nivel cuenta desde que se siembra o, si se añade en marcha
   (`introducir`), desde ese momento. En las parejas desde el instante 0 es el mismo para
   herbívoros y carnívoros.
-- Los repuestos van a casillas libres de la capa animal elegidas al azar, con la energía de un
+- **Desde el 2026-12-29, también las plantas** (Juan Luis: «hay que añadir organismos de cualquier especie que
+  no llegue a un mínimo de individuos, da igual si son plantas o animales»). Antes solo se reponían animales.
+- Los repuestos van a casillas libres de su capa (la de plantas o la de animales) elegidas al azar, con la energía de un
   sembrado (su umbral, recortado a su capacidad), y actúan ya en ese ciclo. Se cuentan en
   `cont.repuestos`.
 - `herramientas/cadena.mjs` no da por extinguida una especie mientras dure el arranque de su
@@ -550,7 +555,9 @@ configuración, porque el sistema sin carnívoros no tiende a la extinción.
 | Oscilación de las plantas (últimos 10 años) | 0,0093 | 0,0090 |
 
 (Oscilación: desviación típica del logaritmo de la población dividida por su media, con un censo
-cada 10 días.)
+cada 10 días. **No es la misma medida que la de la fase 5**, que no depende del tamaño de la
+población: con aquella, en estas 40 parejas sale 1,48 sin carnívoros y 1,94 con ellos en los
+últimos 10 años, también más con carnívoros en 39 de 40.)
 
 - **Medido:** en las dos ramas queda una sola modalidad de herbívoros hacia el día 40, diez días
   después del arranque (como mucho, el día 120 sin carnívoros y el 60 con ellos). Gana «con
@@ -564,8 +571,9 @@ cada 10 días.)
   los signos, p < 10⁻⁹). Las plantas oscilan igual (más en 15 parejas, menos en 25).
 - **Medido:** con carnívoros hay un 55 % más de plantas y un 17 % menos de herbívoros.
 - **Medido, preguntas secundarias:**
-  - **Fidelidad:** en los herbívoros herederos baja a ≈0,085, tanto con carnívoros como sin
-    ellos, como en el modelo de juguete (≈0,1). En los carnívoros herederos, a 0,066.
+  - **Fidelidad:** en los herbívoros herederos baja a ≈0,085, tanto con carnívoros (13 ramas en
+    que ganan) como sin ellos (8), como en el modelo de juguete (≈0,1). En los carnívoros
+    herederos, a 0,066.
   - **Fuerza de los carnívoros:** sube sin pararse: de 1,9 en el día 40 a 2,6 en el año 5, 3,5 en
     el 25 y 4,1 en el 50. Todavía no se ve dónde se detiene.
   - **Velocidad de los herbívoros:** sube de 0-0,2 al sembrarlos a ≈0,79 casillas por ciclo,
@@ -597,7 +605,8 @@ en `resumen.txt`. Tardó 5 horas con 6 hilos.
 | Carnívoros al 100 % | 20 | 0 | 1 | 0 | 19 | 1 | no concluyente |
 | Luz 4,8 uniforme | 20 | 0 | 0 | 0 | 20 | 1 | no concluyente |
 
-**Oscilación** de los herbívoros (≈1 = solo azar de recuento; medianas):
+**Oscilación** de los herbívoros, con la medida de «Fase 5: plan», distinta de la de la fase 4 (≈1
+= solo azar de recuento; medianas):
 
 | Punto | Parejas con ventana | Sin carnívoros | Con carnívoros | Más con carnívoros | p (signos) |
 |---|---|---|---|---|---|
@@ -616,27 +625,34 @@ en `resumen.txt`. Tardó 5 horas con 6 hilos.
   herbívoros baja mucho con carnívoros: de 209 a 46 con luz 4,8, y de 65 a 21 con carnívoros al
   100 % (medianas).
 - **Medido, el doble de luz (frente a la fase 4):** sin carnívoros, los herbívoros pasan de 110 a
-  288. Con ellos, de 91 a 111, mientras los carnívoros pasan de 52 a 129 (medianas).
+  288. Con ellos, de 91 a 111, mientras los carnívoros pasan de 52 a 129 y las plantas, de 3 920 a
+  6 243 (sin carnívoros, las plantas se quedan en 2 520). Son medianas del número de organismos,
+  no energía; esta comparación no estaba en el plan y usa semillas distintas.
 - **Medido, estaciones a 45°:** los herbívoros se extinguen en las 80 ramas, así que la medida
   principal no puede distinguir nada. Los carnívoros duran poco (mediana, día 210; como mucho, el
-  760).
+  760). Por eso la oscilación de la tabla tampoco compara nada en este punto: los carnívoros están
+  vivos en el 4,8 % de la ventana de medida (mediana; como mucho, en el 37 %).
 - **Fallo de diseño en ese punto:** se eligió porque en la calibración, de 10 años, solo se
   extinguían 3 de 6 ramas sin carnívoros. A 50 años se extinguen todas. Había que haber calibrado
   con el mismo plazo que el experimento.
 - **Análisis añadido después de ver los datos** (no estaba en el plan): en ese punto, la extinción
   llega antes con carnívoros en 22 parejas y antes sin ellos en 18 (signos, p = 0,64). El primer
   año, sin embargo, se extinguen 6 ramas con carnívoros y ninguna sin ellos.
-- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. Con
-  luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
-  Que con más luz los carnívoros se lleven casi toda la ganancia encaja con la «paradoja del
+- **Hipótesis, sin comprobar:** los carnívoros amplifican las oscilaciones de los herbívoros. En
+  128 × 64, con luz uniforme no bastan para llevarlos a cero; con día y noche, que ya los hacen oscilar más, sí.
+  Que con más luz crezcan los carnívoros y casi nada los herbívoros encaja con la «paradoja del
   enriquecimiento».
 - **Reservas:**
   - Son cuatro puntos elegidos a mano, y el de día y noche se eligió sabiendo por la calibración
     que ahí se hundían. El resultado confirma el efecto en ese punto, no dice lo frecuente que es.
+  - **En 128 × 64,** con día y noche y luz 3,6, los carnívoros acaban con los herbívoros (40 de 40). En 256 × 128 no pasa en 10 años (0 de 12). En 64 × 32 pasa también con luz uniforme, pero solo en parte: 14 de 24 con carnívoros y 3 de 24 sin ellos, y 4 y 3 de 14 quitando las que tienen extinciones el primer año. ([Comprobación](../comprobaciones-1-a-6/RESULTADOS.md), 30-12-2026.)
   - «Más estable» se mide aquí por la extinción de los herbívoros y por su oscilación. Otras
     definiciones podrían dar otra cosa; por ejemplo, con carnívoros hay más plantas.
   - No hay un punto en que los herbívoros solos se extingan a veces y los carnívoros duren, que
-    sería la prueba más justa para la hipótesis. En la calibración (30 puntos) no apareció.
+    sería la prueba más justa para la hipótesis. En la calibración (30 puntos) no apareció
+    ninguno. Sí hay parejas sueltas en que los herbívoros se extinguen solo sin carnívoros: una de
+    las 264 con datos guardados (luz 1,2, semilla 111: día 40 sin ellos; con ellos queda uno a los
+    diez años) y dos de las primeras pruebas, sin datos guardados (punto 6 de la calibración).
 
 ### Primera prueba del motor (2026-12-09, parámetros provisionales)
 
@@ -671,4 +687,5 @@ salida en [juguete/fidelidad/](juguete/fidelidad/) (`analiza.mjs` saca las cifra
   franja pegada a la suya, donde la madre y las hermanas ya se han comido las plantas.
 - **Reservas:** un solo juego de parámetros; la variante de comida inagotable es otro régimen
   (casi no hay muertes) y no es un control limpio; no se ha medido la comida que encuentra cada
-  cría. No explica por qué en los autótrofos la fidelidad sube. Falta repetirlo con el motor.
+  cría. No explica por qué en los autótrofos, con estaciones, la fidelidad sube. Falta repetirlo
+  con el motor.

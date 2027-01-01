@@ -1,0 +1,35 @@
+# Revisión del diseño del experimento 28 (carroña)
+
+26-12-2026. Revisado: rama `experimento-28` hasta `02203ca`, más los pilotos guardados en `scratchpad/exp28/` (`p`, `p3`, `res4`). No he lanzado ninguna simulación.
+
+**Veredicto: conviene corregir antes de correr.** El motor está bien. Falla lo que se podría concluir: tal como está, un «SÍ, es un oficio» puede ser un cazador que se termina sus presas.
+
+## Problemas serios
+
+1. **El grupo «carroñero» de los pilotos es el que más caza, y ningún criterio lo mira** (`carrona-analisis.mjs` 284-287; ficha, criterio 3). *Verificado* en `s3-102`, `s3-103` y `s3-tarde-102` (últimos 2,5 años): los de G ≥ 25 son el 8-12 % de la población y hacen el **37-39 % de las capturas**; su ataque es 14-17, frente a 3 en los demás. *Cuenta mía, es un tope:* si se comieran todos los restos de sus presas, serían el 51-55 % de la carroña comida; sumada la caza (14-15 %), en las dos semillas de `s3` hasta el 55-56 % de su energía saldría de sus propias capturas. Lo real será menos, pero no se guarda y no se puede saber después.
+   *Arreglo (cambia lo que se guarda, no la dinámica):* anotar en cada casilla quién mató al último muerto (un identificador que no cambie al compactar) y sumar aparte la carroña de presas propias. Criterio 3: SÍ solo si la **ajena** pasa de la mitad. Si no se toca el motor, dar al menos ese tope con `cazadores`, que ya se guarda, y no escribir «distinto de los que atacan».
+2. **En esta base casi nadie vive de atacar.** *Verificado:* viven sobre todo de la caza el 0,1-0,2 % de los organismos (`res4/informe.txt`). La ficha (líneas 44-45) dice que se parte del 6 «porque ahí conviven la luz y la caza». La comparación con «los que viven de atacar» no tiene con quién hacerse. *Arreglo (ficha):* decirlo y dejar la pregunta en «distinto de los que viven de la luz».
+3. **El criterio 5 («hace falta quien ataque») no aísla el ataque** (`lanza.sh` 28; análisis 309-314). La ficha admite dos cambios, pero hay un tercero, *verificado* en los pilotos: sin ataques queda **1,7 veces más carroña** (0,40 por organismo y ciclo frente a 0,22-0,24), porque el muerto al azar deja la reserva entera (114 por muerto frente a 61-63). *Arreglo (tanda):* añadir `s3-sin-ataque` con `fraccionCarrona≈0.55`, que iguala la carroña; si no, que el veredicto diga «con esta mortalidad y esta cantidad de carroña».
+4. **Las escaleras solo pueden repetir lo ya visto.** Tienen veredicto propio (4a y 4b), no son adorno; pero s = 1, 1,5, 2 y 3 y 0,1, 0,3 y 1 % ya se habían pilotado, y el umbral «entre 2 y 3» se predice sin ningún valor en medio. *Arreglo (tanda):* cambiar `s1.5` por **`s2.5`** con 12 semillas y escribir antes qué se espera. Predicción honrada queda en `s3-d0.002` y `s3-mitad` (sin piloto; en la primera el autor no se moja y de la segunda no dice nada). Lo demás es una réplica con semillas nuevas y tablero doble: vale, pero hay que llamarlo así.
+5. **El cuerpo de 30 es condición del resultado, y su control es de apoyo.** *Verificado* con un piloto: con s = 3 y sin cuerpo no hay grupo (exceso 0,25), y queda la tercera parte de carroña (0,084). `minima` vale para decir qué hace la regla literal, pero cambia tres cosas a la vez (s, cuerpo y descomposición) y no dice cuál importa. La que aísla el cuerpo es `s3-cuerpo0`, con 6 semillas y la 13.ª en el orden. *Arreglo (tanda):* 12 semillas, subirla detrás de `minima` y escribir como conclusión propia «sin el cuerpo no sale», si se confirma.
+6. **El presupuesto va justo.** Son 27 rondas (20 de las series de 12, 1 por la bifurcación y 6 de apoyo). Los pilotos de 32 × 32 tardaron unos 11 s por año (de 8 a 16 sin contar el de estaciones, con la máquina compartida). Con el doble de casillas salen unos 220 s por simulación y **unos 100 minutos**, no 75 (*estimación*). El informe no peligra: se rehace tras cada serie y a los 100 minutos no empieza otra; se perderían las últimas. *Arreglo:* ampliar según 3, 4 y 5 son 4 rondas más; para compensarlas y dejar margen, pasar a otra tanda `s2-tarde`, las dos de estaciones, `s3-mitad` y `s3-d0.01` (6 rondas): quedan 25, unos 92 minutos.
+
+## Observaciones menores
+
+- **Criterio 2 (umbral).** Está fijado antes de la tanda, pero después de los pilotos que separa. `s3` aguanta casi cualquier umbral (hueco 0,3-0,8; con lado del 5 %, `s3-103` baja al 76 % y ya no contaría). `s2` no: pasa del 0 al 48 % de las muestras si el hueco se pone en 0,7. Conviene dar esa sensibilidad junto al veredicto de s = 2.
+- **Potencia.** Con 12 mundos, SÍ exige 10: si cada mundo tuviera dos grupos con probabilidad 0,8, saldría SÍ el 56 % de las veces; con 0,9, el 89 %. De `s3` cuelgan los criterios 3, 5 y 6. En `s3-103` el grupo bajó al 1,2 %: conviene contar también los mundos que lo tuvieron y lo perdieron. La ficha dice «del 4 al 17 %».
+- **Criterio 0.** Sin carroña, G y la cifra sin efecto son intercambiables por construcción: es una comprobación del programa, no un control. No bloqueará por azar (desviación entre mundos de unas 0,27 unidades). La cifra sin efecto tampoco prueba los falsos positivos en repartos anchos; eso lo hacen `s1` y `s1.5`.
+- **Criterio 6.** El corte (10 %) coincide con el piloto (−10,9 % en `s3-102`), así que el SÍ será casi a cara o cruz. Y si se va quien hace el 37 % de las capturas, que a los demás se los coman menos es lo esperable: dar `cazadores` por rama antes de hablar de Holt.
+- **Ficha.** «3 % (unos 30 organismos)»: en 64 × 32 son unos 61. «Se cuentan los de un día o más»: `porTramo` los cuenta a todos (`carrona.mjs` 108-111). No he encontrado guardado el piloto de la «regla mínima» (3,8).
+
+## Comprobado y bien
+
+- **Energía** (leído): no se crea. La cría cuesta 30 fijos a su progenitor y el muerto deja 30 más lo no aprovechado; quien muere de hambre deja solo el cuerpo. Excepción sin importancia: los sembrados en el arranque dejan un cuerpo que nadie pagó.
+- **Regla apagada** (leído todo el diff del motor): ninguna rama nueva se ejecuta, el sorteo y las parejas de mutación son los de antes y solo se resta un 0. No gasta azar. El autor comparó además todos los `parametros.json`, no solo uno; con una semilla basta.
+- **No fija tipos:** agrupa por el gen, pero el hueco lo pone cada mundo y el criterio 3 mira lo ingresado de verdad. El corte fijo de G = 25 solo se usa para «los demás».
+- **Lección 12:** Welch entre series y parejas solo en las ramas bifurcadas. **Lección 13:** los de G alta no se refugian en los polos (17 % en las franjas polares, frente al 25 % de todos).
+- **Deriva o autoestop:** la rama sin carroña lo descarta bien; en los dos pilotos bifurcados el grupo desaparece en pocos meses. Merece ser criterio, no dato «sin veredicto».
+- **Diez años** parecen bastar para que aparezca (en los pilotos, antes del año 1, o en torno a un año después de llegar la carroña). No dicen si dura.
+- **Sin comprobar:** tiempos con la máquina libre, los tests (no los he pasado) y qué parte real de la carroña es de presas propias.
+
+Mis cuentas: `/private/tmp/claude-501/s/779390949202/scratchpad/revisor28/cuentas.mjs` y `ver.mjs`.

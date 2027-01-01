@@ -22,8 +22,8 @@ energía, ¿cuál es la longitud óptima en cada ecosistema?
 
 ## Siguiente paso
 
-**Repetir las corridas con la regla nueva** (`mutacionLongitudCiclo`, por individuo y ciclo), pedido por Juan Luis el
-2026-12-26: órdenes y avisos en `notas/pendiente-corridas-19-regla-nueva.md` del árbol principal.
+**Hecho (2027-01-01):** las corridas con la regla nueva (`mutacionLongitudCiclo`) están analizadas y fusionadas en `main`
+(ficha, «Resultados con la regla nueva», hallazgos 19.R1 a 19.R3). Queda por repetir con ella la longitud según el gasto (19.6).
 
 Otras ideas, sin proponer todavía fecha (ficha, «Lo que queda»): ver por qué las tres series no se
 juntan; `gratis` con más semillas; otra tasa de `mutacionLongitud`.

@@ -32,6 +32,7 @@ import {
   distanciaGenetica, distanciaAlAzar, CIFRA_POR_NIVEL, LARGO_CODIGO, LARGO_NIVEL, NIVEL_MAXIMO, FRECUENCIAS,
 } from '../js/motor/cromosoma.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 // ---------------------------------------------------------------------------
 // Constantes que se pueden cambiar
@@ -60,7 +61,7 @@ const mediana = (v) => {
  * el del mundo: medir no cambia la simulación), para elegir las parejas con que
  * se estima la distancia genética.
  */
-function medir(mundo, azar) {
+export function medir(mundo, azar) {
   const N = mundo.N;
   let sumaF = 0, maxF = 0, conF = 0, viables = 0;
   let sumaNe = 0, maxNe = 0, conNe = 0;
@@ -109,7 +110,7 @@ function medir(mundo, azar) {
  * (sus 17 letras y dónde empiezan) y, letra a letra de las 13 del nivel, qué
  * fracción de los organismos que tienen el código acierta esa letra.
  */
-function genFinal(mundo) {
+export function genFinal(mundo) {
   const L = mundo.largoCromosoma;
   const sec = mundo.tablaCodigo.fotosintesis;
   const total = sec.length;
@@ -150,7 +151,7 @@ function genFinal(mundo) {
  * hereda la de su progenitor. Devuelve su fundador y su nivel de fotosíntesis (el
  * fundador −1 si no se le encuentra, porque ya ha muerto).
  */
-function primerNacido(mundo, desde) {
+export function primerNacido(mundo, desde) {
   let primero = -1;
   for (let i = 0; i < mundo.N; i++) {
     if (mundo.nacimiento[i] < desde || mundo.yRef[i] === mundo.y[i]) continue;
@@ -242,10 +243,8 @@ function referencia(secuencia, L, cuantos, nivelMinimo, est) {
 // Hilo principal
 // ---------------------------------------------------------------------------
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6],
     anios: 20,
     despues: -1,
@@ -428,3 +427,6 @@ if (!isMainThread) {
     console.error(`Serie guardada en ${salida}`);
   }
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));
