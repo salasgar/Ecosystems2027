@@ -1,0 +1,23 @@
+# Longitud del cromosoma (experimento 19)
+# 64×32, 120 años, semillas 1,2,3,4,5,6, muestra cada 20 días
+# longitudCromosoma=40 mutacionLetra=0.005 mutacionLongitudCiclo=0.0002 mutacionLongitud=0 costeLetra=0.01 longitudMaxima=1000
+# ganancia=6 mortalidad=0.0001 capacidades: fotosíntesis, sin efecto, ataque, defensa, movilidad, reproducción toxicos=0 nutrientes=0 repartoSustancias=zonas
+
+Segunda mitad de la simulación. deriva = último cuarto menos tercero.
+semilla | letras | útiles | de más | desv. en la población | cuartos 1 / 2 / 3 / 4 | deriva | ocupación | muertes por depredación | nacim. por organismo y año | fin arranque (día) | extinción (día)
+1 | 71.59 | 51.1 | 20.5 | 5.06 | 48.23 / 62.28 / 66.01 / 77.17 | 11.2 | 0.997 | 0.118 | 33.5 | 120 | —
+2 | 88.74 | 53.6 | 35.2 | 4 | 56.78 / 72.45 / 88.19 / 89.29 | 1.09 | 0.998 | 0.107 | 33.1 | 175 | —
+3 | 48.5 | 45.5 | 2.98 | 1.55 | 51.23 / 64.82 / 52.55 / 44.46 | -8.09 | 0.51 | 0.886 | 190 | 250 | —
+4 | 89.58 | 54.3 | 35.3 | 4.84 | 52.07 / 69.9 / 89.58 / 89.59 | 0.00226 | 0.998 | 0.11 | 33.1 | 106 | —
+5 | 75.4 | 54.3 | 21.1 | 4.24 | 46.54 / 61.33 / 76.62 / 74.18 | -2.43 | 0.998 | 0.111 | 33.2 | 96 | —
+6 | 78.96 | 53.3 | 25.7 | 4.54 | 48.48 / 65.26 / 72.37 / 85.56 | 13.2 | 0.995 | 0.176 | 35.8 | 178 | —
+
+Letras: 75.46 ± 6.1   Útiles: 52.01 ± 1.4   De más: 23.45 ± 4.9   Deriva: 2.49 ± 3.3
+
+capacidad | nivel medio (0 a 14) | organismos que la tienen
+fotosíntesis | 11.5 ± 0.32 | 0.997 ± 0.00066
+sin efecto | 0.0427 ± 0.0059 | 0.0223 ± 0.0032
+ataque | 2.5 ± 0.63 | 0.394 ± 0.089
+defensa | 9.33 ± 0.57 | 0.958 ± 0.0061
+movilidad | 0.0609 ± 0.012 | 0.0399 ± 0.0051
+reproducción | 10.2 ± 1.4 | 0.974 ± 0.0026

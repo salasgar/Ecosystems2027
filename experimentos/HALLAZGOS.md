@@ -284,8 +284,13 @@ simular.
 Ficha: [19-longitud-del-cromosoma](19-longitud-del-cromosoma/EXPERIMENTO.md). Seis semillas y 40 años por
 ecosistema. Sin revisar por Juan Luis.
 
-Hallazgos obtenidos con la regla antigua (letras insertadas o borradas al nacer, con probabilidad por letra). Con
-la nueva, por individuo y ciclo, no se han repetido.
+Los hallazgos 19.1 a 19.5 son de la regla antigua (letras insertadas o borradas al nacer, con probabilidad por letra). Con la nueva,
+por individuo y ciclo, se repitieron las mismas series el 30-12-2026 ([resultados](19-longitud-del-cromosoma/EXPERIMENTO.md#resultados-con-la-regla-nueva)):
+
+- **19.R1. Con la regla nueva, el cromosoma queda más largo, sobre todo si solo sirve un gen.** Con solo fotosíntesis, 57 letras en vez de 32 a los 40 años, y 72 en vez de 19,5 a los 120. Lo que se gana son letras
+  que no hacen nada. Cuadra con que protegen a los genes, porque se llevan parte de los cambios; se había calculado antes, pero falta un control en que no protejan.
+- **19.R2. Se mantienen el 19.1, el orden del 19.2 y el 19.3.** Desde 20, 40 y 80 letras se llega a 86, 77 y 109 en los años 90 a 120, y las tres siguen subiendo. Con un solo gen, 71, 57 y 43,5 letras con gastos de 0, 0,01 y 0,02.
+- **19.R3. El 19.4 deja de pasar:** con un solo gen, la semilla más corta se queda en 63 letras. **El 19.5 sigue sin confirmar:** con tóxicos, 7,8 letras menos [−0,5, 16,1].
 
 - **19.1. No aparece una longitud óptima única, ni en 120 años.** Con cinco capacidades, desde 20, 40 y 80 letras se
   llega a 57, 71 y 84. La diferencia está sobre todo en las letras de más: la longitud de partida deja huella.

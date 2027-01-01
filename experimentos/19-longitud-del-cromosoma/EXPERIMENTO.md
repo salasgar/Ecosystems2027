@@ -4,8 +4,8 @@
 cromosoma sale de la mutación y del coste. Es una variante del
 [experimento 8](../08-cromosoma-circular/EXPERIMENTO.md), propuesta por Juan Luis el 2026-12-26.
 
-**Estado (2026-12-26): hecho.** Motor, tests, trece series de 40 años y cuatro de 120. Con 120 años tampoco
-aparece una longitud óptima única ([corridas largas](#corridas-de-120-años)).
+**Estado (2026-12-31): hecho con las dos reglas de mutación.** Con la regla antigua (al nacer y por letra), trece series de 40 años y cuatro de 120. Con la nueva (por individuo y ciclo),
+las mismas, analizadas el 31 y sin revisar por Juan Luis ([resultados con la regla nueva](#resultados-con-la-regla-nueva)). Con ninguna de las dos aparece una longitud óptima única.
 
 **La pregunta.** Se añade una mutación que inserta o borra una letra del cromosoma, y un gasto de energía
 por cada letra. ¿Cuál es la longitud óptima del cromosoma en cada ecosistema?
@@ -31,7 +31,7 @@ Todo lo del experimento 8, segunda parte, sigue igual. Lo nuevo:
 
 Con las dos mutaciones y el gasto a 0, los experimentos anteriores dan lo mismo, número a número.
 
-**Aviso: los resultados de abajo son de la regla antigua.** Con la nueva no se han repetido. El valor 0,0002
+**Hay resultados de las dos reglas,** cada uno en su apartado. El valor 0,0002
 está elegido para que haya más o menos los mismos cambios que en la base: 34 nacimientos por organismo y año
 (35 600 ciclos), con 40 letras a 0,005 cada una, dan 0,00019 cambios por organismo y ciclo.
 
@@ -194,7 +194,75 @@ como digo, y los aciertos en las demás series no valdrían como apoyo de esta e
 velocidad: si varía la mitad, irá hacia el mismo sitio más despacio. Tampoco sé cómo afecta que el cambio sea en vida, y
 no al nacer; he supuesto que da igual.
 
+## Resultados con la regla nueva
+
+Tandas del 29 y el 30-12-2026, analizadas el 31 con las medidas, el criterio y las predicciones de arriba, sin cambiarlos. Las 78 simulaciones de 40 años y las 24 de 120 siguen vivas al acabar. Tablas
+completas: `node herramientas/comparar-longitud.mjs` con `resultados-por-ciclo` y `resultados-por-ciclo-120`.
+
+**En una frase:** los cromosomas quedan más largos que con la regla antigua, sobre todo cuando solo sirve un gen, y se cumple lo que decía la cuenta: con esta regla, las letras de más protegen a los genes.
+
+Letras en los años 30 a 40, media de seis semillas ± error típico:
+
+| Serie | Antigua | Nueva | Intervalo predicho | |
+|---|---|---|---|---|
+| `base` | 64,6 ± 2,7 | 62,6 ± 2,5 | 65-90 | ✗ |
+| `desde-80` | 72,2 ± 4,5 | 87,2 ± 2,4 | 78-100 | ✓ |
+| `desde-20` | 37,8 ± 1,7 | 47,4 ± 2,8 | 42-65 | ✓ |
+| `solo-luz` | 32,4 ± 1,4 | 57,0 ± 1,7 | 45-70 | ✓ |
+| `toxicos` | 44,2 ± 2,5 | 54,8 ± 2,7 | 46-68 | ✓ |
+| `nutrientes` | 53,5 ± 2,2 | 61,8 ± 1,6 | 54-78 | ✓ |
+| `mas-luz` | 65,1 ± 4,2 | 60,9 ± 2,6 | 62-90 | ✗ |
+| `poco-recambio` | 43,1 ± 1,8 | 61,1 ± 0,9 | 58-95 | ✓ |
+| `coste-0.02` | 46,3 ± 2,2 | 57,5 ± 0,8 | 48-70 | ✓ |
+| `coste-0.005` | 56,0 ± 1,1 | 64,6 ± 2,8 | 58-85 | ✓ |
+| `gratis` | 59,7 ± 5,7 | 70,9 ± 3,9 | 62-100 | ✓ |
+| `solo-luz-coste-0.02` | 23,1 ± 0,8 | 43,5 ± 1,0 | 36-58 | ✓ |
+| `solo-luz-gratis` | 43,0 ± 1,3 | 70,8 ± 2,0 | 55-85 | ✓ |
+
+Y en los años 90 a 120:
+
+| Serie | Antigua | Nueva | Intervalo predicho | |
+|---|---|---|---|---|
+| `base` | 71,3 ± 3,6 | 76,7 ± 7,0 | 75-110 | ✓ |
+| `desde-20` | 57,1 ± 3,7 | 85,6 ± 5,8 | 60-95 | ✓ |
+| `desde-80` | 83,5 ± 3,5 | 108,7 ± 3,9 | 85-120 | ✓ |
+| `solo-luz` | 19,5 ± 1,1 | 71,7 ± 2,4 | 50-85 | ✓ |
+
+![Longitud según la de partida, 120 años, regla nueva](imagenes-por-ciclo-120/partidas.svg)
+
+Aciertan 15 intervalos de 17, y se esperaban cuatro de cada cinco. Pero con cinco capacidades las diez series de 40 años quedan por debajo del valor central que se predijo, entre 0,2 y 14 letras: ahí la cuenta se pasa de largo. Que
+la que más cambiaría sería `poco-recambio` también falla: son las tres de solo fotosíntesis, con 20 a 28 letras más.
+
+**Que la base no se alargue engaña un poco.** Las seis semillas antiguas de la base salieron más largas de lo normal, como se vio el 28-12 con doce nuevas (51 letras en los años 20 a 40, y no 62; informe `comprobaciones-16-19`,
+en `main`). Con la regla nueva son 60 en esos mismos años.
+
+### La prueba más limpia: solo fotosíntesis
+
+Con la regla antigua, un cromosoma de 40 letras con un solo gen útil se acortaba, y más cuanto más costaba la letra. Con la nueva crece aunque cueste: 71, 57 y 43,5 letras con gastos de 0, 0,01 y 0,02. Las útiles siguen siendo 17, así que todo lo que se
+gana son letras que no hacen nada. La ficha decía que, si `solo-luz` acababa en 40 o menos y `solo-luz-gratis` por debajo de 50, la explicación de que las letras de más protegen no valía. Salen 57 y 71: **la explicación
+aguanta**. No es una demostración, porque no se ha simulado un control en que las letras de más no protejan.
+
+### Los hallazgos, uno a uno
+
+- **19.1 (no hay una longitud óptima única): se mantiene.** En los años 90 a 120, desde 20, 40 y 80 letras hay 86, 77 y 109. Coinciden las dos primeras; la de 80, con ninguna. **Y nada está quieto:** en los últimos diez años van por 88, 80 y 110, subiendo. La distancia entre
+  la de 20 y la de 80 baja de 40 letras a 23, como se predijo. Lo que falla es qué pareja coincide (se esperaba la de 40 y la de 80) y que la de 80 estaría casi quieta.
+- **19.2 (con un solo gen, más gasto, más corto): se mantiene el orden,** pero ninguna baja de las 40 de partida. Como se predijo.
+- **19.3 (con cinco capacidades se alarga aunque cueste): se mantiene.** 71, 65, 63 y 57,5 letras con gastos de 0, 0,005, 0,01 y 0,02, y el nivel de fotosíntesis sube de 8,4 a 12,7. Como se predijo.
+- **19.4 (el cromosoma puede acabar más corto que el gen): deja de pasar.** La semilla más corta de `solo-luz` se queda en 63 letras a los 120 años; con la regla antigua la media era de 19,5. Como se predijo.
+- **19.5 (con tóxicos, más corto): sin confirmar.** 7,8 letras menos que la base, y el intervalo del 95 % incluye el cero [−0,5, 16,1]. Se había predicho que no lo incluiría. Coincide con lo que ya se vio con la regla antigua y doce semillas nuevas.
+
+### Fuera de criterio
+
+**La semilla 3 de la base va por otro camino.** Hacia el año 35 se dispara la depredación y la población baja de 2 000 a unos 1 000 organismos hasta el final, con un ataque medio de 5,6 niveles, frente a unos 2 en las demás (años 60 a 120). El cromosoma llega a 75 letras y vuelve a 45. Por eso
+la base de 120 años tiene tanto error. Sin esa semilla serían 83 letras (contado después), más cerca de la de 20.
+
+### Qué no se ha repetido con la regla nueva
+
+Los hallazgos 19.6 a 19.8 (longitud según el gasto, en `main`) son de la regla antigua, en otro mundo. El 19.6 decía que con letras caras sí hay una longitud óptima: **con la regla nueva es lo primero que habría que mirar.**
+
 ## Resultados
+
+**Todo lo que sigue, hasta el final de «Hallazgos», es de la regla antigua.**
 
 Las 78 simulaciones se encienden y ninguna se extingue. «Letras», «útiles» y «de más» son de los años 20 a
 40; «años 30-40», del último cuarto. Tabla completa: `resultados/comparacion.txt`; cada serie, en
@@ -355,8 +423,7 @@ medio 9,6).
 
 ## Lo que queda
 
-1. **Repetir las corridas con la regla nueva** (`mutacionLongitudCiclo`): los hallazgos 19.1 a 19.5 son de la
-   antigua y pueden cambiar.
+1. **Longitud según el gasto (19.6) con la regla nueva,** y un control en que las letras de más no protejan a los genes.
 2. **Por qué no se juntan:** ver si las letras de más se mueven al azar una vez que la población está en una
    longitud, o si hay algo que las sujeta. Las corridas largas de 120 años ya están hechas.
 3. `gratis` con más semillas, para separar las dos explicaciones de por qué crece.
