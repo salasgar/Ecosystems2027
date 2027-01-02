@@ -1,0 +1,394 @@
+# tanda.mjs · commit 3403fed5 · 6 semillas, 1000 años, muestra cada 89 días
+# Tablero simulado: 64 × 32 (2048 casillas), 356 días por año, 100 ciclos por día
+# Parámetros:
+#   columnas=64
+#   filas=32
+#   ciclosPorDia=100
+#   diasPorAnio=356
+#   inclinacion=0
+#   modoLuz=uniforme
+#   ganancia=10
+#   aniosCambioLuz=0
+#   inicioCambioLuz=0
+#   gananciaFinal=2.4
+#   mantenimiento=1
+#   costeCapacidad=0.00002
+#   testigos=uno
+#   costeTestigos=si
+#   trueque=no
+#   contrasteMinerales=0.8
+#   franjasMinerales=1
+#   aporteMineral=0.1
+#   mineralPorCria=10
+#   reservaMineral=40
+#   frecuenciaTrueque=0.1
+#   loteTrueque=2
+#   turnoTrueque=si
+#   truequeMueve=si
+#   tipoCambio=fijo
+#   precioInicial=0.5
+#   sigmaTrueque=0.05
+#   truequeInicialMin=0
+#   truequeInicialMax=0
+#   costeMovimiento=0.0005
+#   expVelocidad=3
+#   expPeso=2
+#   rebotePolos=no
+#   pesoCapacidad=0.1
+#   pesoBase=10
+#   costeCriaFijo=30
+#   costeCriaProporcional=0.1
+#   radioCria=1
+#   sigmaVelocidad=0.03
+#   sigmaFidelidad=0.03
+#   sigmaLog=0.1
+#   distanciaHeredable=no
+#   distanciaCriaInicialMin=1
+#   distanciaCriaInicialMax=8
+#   tamano=no
+#   expCaptacion=2
+#   expMantenimiento=3
+#   expCria=3
+#   expFuerza=3
+#   reservaCriaTamano=50
+#   almacenTamano=1.2
+#   sigmaTamano=0.05
+#   tamanoInicialMin=0.5
+#   tamanoInicialMax=2
+#   mortalidad=0.0000035
+#   vecinasMinimas=0
+#   zonasLuz=no
+#   ladoZona=4
+#   ordenLuz=altura
+#   suerteAltura=0
+#   aprovechamientoLuz=4
+#   excesoLuz=pierde
+#   costeAltura=0.1
+#   costeCaptura=0
+#   capturaFija=0
+#   sigmaCaptura=0.05
+#   sigmaAltura=0.1
+#   capturaInicialMin=0
+#   capturaInicialMax=1
+#   alturaInicialMin=0
+#   alturaInicialMax=0
+#   recursos=0
+#   agotamientoRecursos=si
+#   reposicionRecurso=0.2
+#   topeRecurso=20
+#   voracidadRecurso=0.25
+#   exponenteRecursos=1.5
+#   radioRecurso=1
+#   sigmaRecursos=0.05
+#   efectoRecursos=si
+#   aptitudInicial=generalista
+#   capacidades=absolutas
+#   frecuenciaAtaque=0.05
+#   aprovechamientoPresa=0.5
+#   reservaReferencia=100
+#   costeReserva=0
+#   sigmaCapacidades=2
+#   parentesco=no
+#   sigmaUmbralParentesco=0.5
+#   combate=determinista
+#   tiposAtaque=uno
+#   eleccionAtaque=fija
+#   probAtaque1=0.6666666666666666
+#   sigmaProbAtaque1=0.05
+#   caracteristicaNeutra=si
+#   ataqueInicialMin=0
+#   ataqueInicialMax=100
+#   defensaInicialMin=0
+#   defensaInicialMax=100
+#   umbralParentescoInicialMin=0
+#   umbralParentescoInicialMax=33
+#   uniones=no
+#   defensaUnida=no
+#   probDefensaUnida=1
+#   anclaUnida=no
+#   sigmaApego=0.05
+#   apegoInicialMin=0
+#   apegoInicialMax=0
+#   cromosoma=no
+#   longitudCromosoma=150
+#   mutacionLetra=0.002
+#   mutacionLongitud=0
+#   costeLetra=0
+#   longitudMaxima=1000
+#   herenciaCromosoma=si
+#   semillaCodigo=0
+#   sexo=no
+#   parejaSexo=cualquiera
+#   radioPareja=1
+#   costeSexo=0
+#   mezclaSexo=arco
+#   aniosAmbiente=0
+#   letrasAmbiente=1
+#   ataqueCromosoma=no
+#   tiposAtaqueCromosoma=1
+#   usoAtaques=azar
+#   movilidadCromosoma=no
+#   velocidadCromosoma=0.5
+#   almacenCromosoma=no
+#   almacenSinCodigo=500
+#   almacenNivelMaximo=3000
+#   umbralCromosoma=no
+#   umbralSinCodigo=400
+#   umbralNivelMaximo=110
+#   reservaCromosoma=no
+#   reservaSinCodigo=30
+#   reservaNivelMaximo=150
+#   distanciaCromosoma=no
+#   distanciaSinCodigo=1
+#   distanciaNivelMaximo=8
+#   longevidadCromosoma=no
+#   riesgoNivelMaximo=0.1
+#   reproduccionCromosoma=no
+#   probCriaSinCodigo=0.002
+#   copiasGen=mejor
+#   toxicos=0
+#   costeToxico=1
+#   inicioToxicos=0
+#   aniosSubidaToxicos=0
+#   nutrientes=0
+#   gananciaNutriente=1
+#   repartoSustancias=zonas
+#   rutas=no
+#   semillaRutas=1
+#   sustancias=6
+#   numeroRutas=24
+#   rutasTestigo=4
+#   capacidadRuta=4
+#   costeRuta=0.1
+#   mutacionRuta=0.01
+#   herenciaRutas=si
+#   probRutaInicial=0.5
+#   medio=no
+#   aporteNutriente=2
+#   aporteToxico=1
+#   toxicidad=0.02
+#   parasitos=no
+#   umbralInfeccion=0.1
+#   energiaCriaParasito=50
+#   radioContagio=1
+#   parasitosPorHospedador=1
+#   tipoRobo=fraccion
+#   roboInicialMin=0.0003
+#   roboInicialMax=0.03
+#   sigmaRobo=0.1
+#   mutacionModelo=0.002
+#   anioParasitos=5
+#   parasitosIniciales=100
+#   transmisionVertical=0
+#   suelo=no
+#   rocaPorCiclo=0.1
+#   restosSuelo=0.9
+#   rendimientoSuelo=1
+#   luzSinSuelo=0.4
+#   costePedir=0.5
+#   sigmaPedir=0.05
+#   pedirInicialMin=0
+#   pedirInicialMax=1.8
+#   tierraNueva=0
+#   restosTierraNueva=0.9
+#   restosDesde=0
+#   sueloInicial=0
+#   sueloTierraNueva=0
+#   carrona=no
+#   fraccionCarrona=1
+#   cuerpoCarrona=0
+#   descomposicion=0.01
+#   exponenteCarronero=1
+#   densidadInicial=0
+#   fraccionConRumbo=0
+#   fraccionHerederos=0
+#   diaInicial=0
+#   velocidadInicialMin=0
+#   velocidadInicialMax=0.5
+#   capacidadInicialMin=80
+#   capacidadInicialMax=3000
+#   umbralInicialMin=80
+#   umbralInicialMax=400
+#   reservaInicialMin=30
+#   reservaInicialMax=150
+#   fidelidadInicialMin=0
+#   fidelidadInicialMax=1
+#   poblacionArranque=125
+#   diasEstablesArranque=30
+#   clonesArranque=si
+#   cadenaTrofica=no
+#   costeSemilla=1
+#   expSemilla=2
+#   mantenimientoHerbivoro=1
+#   pesoBaseHerbivoro=10
+#   eficienciaHerbivoro=0.5
+#   mantenimientoCarnivoro=1
+#   pesoBaseCarnivoro=10
+#   eficienciaCarnivoro=0.8
+#   pesoMusculo=20
+#   costeAtaque=1
+#   sigmaFuerza=0.1
+#   densidadHerbivoros=0.02
+#   densidadCarnivoros=0
+#   fraccionHerederosAnimales=0.5
+#   fraccionTramosAnimales=0
+#   fraccionGiroAnimales=0
+#   sigmaGiro=0.02
+#   distanciaInicialMin=1
+#   distanciaInicialMax=8
+#   velocidadAnimalInicialMin=0
+#   velocidadAnimalInicialMax=1
+#   tramoInicialMin=10
+#   tramoInicialMax=1000
+#   giroInicialMin=0
+#   giroInicialMax=0.5
+#   capacidadAnimalInicialMin=80
+#   capacidadAnimalInicialMax=3000
+#   umbralAnimalInicialMin=80
+#   umbralAnimalInicialMax=400
+#   reservaAnimalInicialMin=30
+#   reservaAnimalInicialMax=150
+#   fuerzaInicialMin=0
+#   fuerzaInicialMax=3
+#   diasArranque=0
+#   minimoArranque=10
+
+Semilla 1 · población final 2048
+  todos · 2048 organismos de media en los últimos 10 años
+    energia 152.1 · edad 375.8 · vel 0.4278 · inmoviles 0.01057 · cap 5.118 · umbral 1.311 · reserva 0.7347 · testVel 0.6477 · ataque 9.162 · fotosintesis 40.74 · defensa 41.99 · neutra 8.105 · preferenciaAtaque 0.6667
+  esp:Errantes · 2048 organismos de media en los últimos 10 años
+    energia 152.1 · edad 375.8 · vel 0.4278 · inmoviles 0.01057 · cap 5.118 · umbral 1.311 · reserva 0.7347 · testVel 0.6477 · ataque 9.162 · fotosintesis 40.74 · defensa 41.99 · neutra 8.105 · preferenciaAtaque 0.6667
+  franja:0 · 256 organismos de media en los últimos 10 años
+    energia 91.12 · edad 409.9 · vel 0.5124 · inmoviles 0.0008789 · cap 4.938 · umbral 1.182 · reserva 0.5141 · testVel 0.637 · ataque 10.29 · fotosintesis 38.75 · defensa 43.22 · neutra 7.737 · preferenciaAtaque 0.6667
+  franja:1 · 256 organismos de media en los últimos 10 años
+    energia 88.91 · edad 361.5 · vel 0.5066 · inmoviles 0.001367 · cap 4.964 · umbral 1.295 · reserva 0.6844 · testVel 0.6848 · ataque 8.08 · fotosintesis 38.96 · defensa 44.33 · neutra 8.632 · preferenciaAtaque 0.6667
+  franja:2 · 256 organismos de media en los últimos 10 años
+    energia 107.9 · edad 362.8 · vel 0.4525 · inmoviles 0.01651 · cap 4.871 · umbral 1.077 · reserva 0.7997 · testVel 0.7202 · ataque 7.538 · fotosintesis 40.19 · defensa 43.76 · neutra 8.513 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 120.9 · edad 363.8 · vel 0.4343 · inmoviles 0.001074 · cap 4.947 · umbral 0.9591 · reserva 0.7917 · testVel 0.6596 · ataque 7.809 · fotosintesis 43.43 · defensa 41.76 · neutra 6.996 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 140.9 · edad 369.8 · vel 0.4041 · inmoviles 0.004297 · cap 5.215 · umbral 1.342 · reserva 0.9914 · testVel 0.5741 · ataque 8.672 · fotosintesis 43.02 · defensa 42.17 · neutra 6.136 · preferenciaAtaque 0.6667
+  franja:5 · 256 organismos de media en los últimos 10 años
+    energia 153.6 · edad 342.3 · vel 0.3851 · inmoviles 0.009668 · cap 5.355 · umbral 1.754 · reserva 1.015 · testVel 0.5724 · ataque 11.3 · fotosintesis 40.5 · defensa 41.81 · neutra 6.387 · preferenciaAtaque 0.6667
+  franja:6 · 256 organismos de media en los últimos 10 años
+    energia 227 · edad 369.4 · vel 0.3977 · inmoviles 0.01719 · cap 5.304 · umbral 1.434 · reserva 0.5838 · testVel 0.6577 · ataque 10.48 · fotosintesis 40.72 · defensa 39.67 · neutra 9.133 · preferenciaAtaque 0.6667
+  franja:7 · 256 organismos de media en los últimos 10 años
+    energia 286.1 · edad 426.7 · vel 0.3293 · inmoviles 0.03359 · cap 5.35 · umbral 1.445 · reserva 0.4973 · testVel 0.6761 · ataque 9.128 · fotosintesis 40.36 · defensa 39.21 · neutra 11.31 · preferenciaAtaque 0.6667
+
+Semilla 2 · población final 2048
+  todos · 2048 organismos de media en los últimos 10 años
+    energia 88.99 · edad 371.1 · vel 0.4952 · inmoviles 0.01588 · cap 4.671 · umbral 0.3261 · reserva -0.05753 · testVel 0.8054 · ataque 9.92 · fotosintesis 41.34 · defensa 40.32 · neutra 8.418 · preferenciaAtaque 0.6667
+  esp:Errantes · 2048 organismos de media en los últimos 10 años
+    energia 88.99 · edad 371.1 · vel 0.4952 · inmoviles 0.01588 · cap 4.671 · umbral 0.3261 · reserva -0.05753 · testVel 0.8054 · ataque 9.92 · fotosintesis 41.34 · defensa 40.32 · neutra 8.418 · preferenciaAtaque 0.6667
+  franja:0 · 256 organismos de media en los últimos 10 años
+    energia 90.54 · edad 400.7 · vel 0.5127 · inmoviles 0.007228 · cap 4.498 · umbral 0.6035 · reserva 0.6043 · testVel 0.7745 · ataque 9.607 · fotosintesis 42.35 · defensa 40.39 · neutra 7.654 · preferenciaAtaque 0.6667
+  franja:1 · 256 organismos de media en los últimos 10 años
+    energia 116.5 · edad 366.8 · vel 0.4382 · inmoviles 0.01895 · cap 4.777 · umbral 0.7142 · reserva 0.7733 · testVel 0.8669 · ataque 8.92 · fotosintesis 40.38 · defensa 41.59 · neutra 9.111 · preferenciaAtaque 0.6667
+  franja:2 · 256 organismos de media en los últimos 10 años
+    energia 100.8 · edad 355.3 · vel 0.4528 · inmoviles 0.007716 · cap 4.747 · umbral 0.4376 · reserva 0.6579 · testVel 0.8878 · ataque 10.36 · fotosintesis 39.53 · defensa 41.22 · neutra 8.886 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 102.9 · edad 363.4 · vel 0.4954 · inmoviles 0.005371 · cap 4.769 · umbral 0.2642 · reserva 0.1785 · testVel 0.8062 · ataque 10.17 · fotosintesis 42 · defensa 39.5 · neutra 8.331 · preferenciaAtaque 0.6667
+  franja:4 · 255.9 organismos de media en los últimos 10 años
+    energia 78.06 · edad 353.5 · vel 0.5449 · inmoviles 0.01192 · cap 4.625 · umbral 0.3656 · reserva -0.1326 · testVel 0.8802 · ataque 9.984 · fotosintesis 42.28 · defensa 40.02 · neutra 7.709 · preferenciaAtaque 0.6667
+  franja:5 · 256 organismos de media en los últimos 10 años
+    energia 72.63 · edad 364.7 · vel 0.514 · inmoviles 0.02832 · cap 4.67 · umbral 0.4491 · reserva -0.9945 · testVel 0.821 · ataque 10.54 · fotosintesis 40.46 · defensa 40.41 · neutra 8.588 · preferenciaAtaque 0.6667
+  franja:6 · 256 organismos de media en los últimos 10 años
+    energia 70.22 · edad 354.4 · vel 0.51 · inmoviles 0.02129 · cap 4.612 · umbral -0.05893 · reserva -0.8775 · testVel 0.7409 · ataque 10.25 · fotosintesis 40.71 · defensa 40.24 · neutra 8.796 · preferenciaAtaque 0.6667
+  franja:7 · 256 organismos de media en los últimos 10 años
+    energia 80.23 · edad 409.5 · vel 0.4939 · inmoviles 0.02627 · cap 4.67 · umbral -0.1666 · reserva -0.6697 · testVel 0.6659 · ataque 9.525 · fotosintesis 43 · defensa 39.21 · neutra 8.269 · preferenciaAtaque 0.6667
+
+Semilla 3 · población final 2048
+  todos · 2048 organismos de media en los últimos 10 años
+    energia 92.62 · edad 363.1 · vel 0.4346 · inmoviles 0.01455 · cap 4.719 · umbral 1.009 · reserva 0.2903 · testVel 1.818 · ataque 9.038 · fotosintesis 40.39 · defensa 43.15 · neutra 7.423 · preferenciaAtaque 0.6667
+  esp:Errantes · 2048 organismos de media en los últimos 10 años
+    energia 92.62 · edad 363.1 · vel 0.4346 · inmoviles 0.01455 · cap 4.719 · umbral 1.009 · reserva 0.2903 · testVel 1.818 · ataque 9.038 · fotosintesis 40.39 · defensa 43.15 · neutra 7.423 · preferenciaAtaque 0.6667
+  franja:0 · 256 organismos de media en los últimos 10 años
+    energia 96.23 · edad 398.7 · vel 0.4623 · inmoviles 0.01094 · cap 4.741 · umbral 0.3309 · reserva 0.3242 · testVel 1.91 · ataque 8.118 · fotosintesis 41.15 · defensa 42.67 · neutra 8.061 · preferenciaAtaque 0.6667
+  franja:1 · 256 organismos de media en los últimos 10 años
+    energia 77.17 · edad 371.2 · vel 0.4148 · inmoviles 0.0458 · cap 4.551 · umbral 0.6261 · reserva 0.4039 · testVel 1.953 · ataque 8.934 · fotosintesis 39.87 · defensa 43.34 · neutra 7.852 · preferenciaAtaque 0.6667
+  franja:2 · 256 organismos de media en los últimos 10 años
+    energia 98.35 · edad 342.5 · vel 0.4108 · inmoviles 0.017 · cap 4.803 · umbral 0.8417 · reserva 0.2132 · testVel 1.937 · ataque 9.747 · fotosintesis 38.64 · defensa 45 · neutra 6.606 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 102.1 · edad 338.3 · vel 0.4004 · inmoviles 0.01494 · cap 4.617 · umbral 1.096 · reserva 0.1327 · testVel 1.784 · ataque 10.45 · fotosintesis 37.7 · defensa 43.83 · neutra 8.021 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 102.6 · edad 349.9 · vel 0.3835 · inmoviles 0.007715 · cap 4.651 · umbral 1.159 · reserva 0.105 · testVel 1.724 · ataque 10.23 · fotosintesis 39.13 · defensa 43.35 · neutra 7.29 · preferenciaAtaque 0.6667
+  franja:5 · 256 organismos de media en los últimos 10 años
+    energia 89.68 · edad 349.3 · vel 0.4284 · inmoviles 0.0123 · cap 4.734 · umbral 0.8855 · reserva 0.2896 · testVel 1.716 · ataque 8.536 · fotosintesis 41.42 · defensa 44.34 · neutra 5.704 · preferenciaAtaque 0.6667
+  franja:6 · 256 organismos de media en los últimos 10 años
+    energia 82.29 · edad 343.6 · vel 0.5 · inmoviles 0.007031 · cap 4.715 · umbral 1.22 · reserva 0.5046 · testVel 1.72 · ataque 9.006 · fotosintesis 42.39 · defensa 41.66 · neutra 6.94 · preferenciaAtaque 0.6667
+  franja:7 · 256 organismos de media en los últimos 10 años
+    energia 92.51 · edad 411 · vel 0.4764 · inmoviles 0.0006836 · cap 4.938 · umbral 1.911 · reserva 0.3496 · testVel 1.797 · ataque 7.286 · fotosintesis 42.8 · defensa 41 · neutra 8.909 · preferenciaAtaque 0.6667
+
+Semilla 4 · población final 2048
+  todos · 2048 organismos de media en los últimos 10 años
+    energia 88.53 · edad 369.7 · vel 0.4697 · inmoviles 0.01379 · cap 4.668 · umbral 0.9993 · reserva -0.8112 · testVel 0.4956 · ataque 8.877 · fotosintesis 41.88 · defensa 40.07 · neutra 9.169 · preferenciaAtaque 0.6667
+  esp:Errantes · 2048 organismos de media en los últimos 10 años
+    energia 88.53 · edad 369.7 · vel 0.4697 · inmoviles 0.01379 · cap 4.668 · umbral 0.9993 · reserva -0.8112 · testVel 0.4956 · ataque 8.877 · fotosintesis 41.88 · defensa 40.07 · neutra 9.169 · preferenciaAtaque 0.6667
+  franja:0 · 256 organismos de media en los últimos 10 años
+    energia 78.76 · edad 419.2 · vel 0.5269 · inmoviles 0.00293 · cap 4.738 · umbral 1.652 · reserva -0.2078 · testVel 0.3925 · ataque 8.173 · fotosintesis 42.55 · defensa 39.43 · neutra 9.849 · preferenciaAtaque 0.6667
+  franja:1 · 256 organismos de media en los últimos 10 años
+    energia 89.74 · edad 356.5 · vel 0.4833 · inmoviles 0.01543 · cap 4.79 · umbral 1.551 · reserva -0.5584 · testVel 0.357 · ataque 9.612 · fotosintesis 41.64 · defensa 40.46 · neutra 8.282 · preferenciaAtaque 0.6667
+  franja:2 · 256 organismos de media en los últimos 10 años
+    energia 101 · edad 360.1 · vel 0.5095 · inmoviles 0.01416 · cap 4.798 · umbral 1.058 · reserva -0.5993 · testVel 0.3953 · ataque 9.376 · fotosintesis 43.29 · defensa 39.11 · neutra 8.225 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 86.17 · edad 357.5 · vel 0.5351 · inmoviles 0.029 · cap 4.729 · umbral 0.5594 · reserva -0.7032 · testVel 0.5184 · ataque 9.21 · fotosintesis 42.79 · defensa 38.44 · neutra 9.567 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 76.82 · edad 357.7 · vel 0.5365 · inmoviles 0.009375 · cap 4.553 · umbral 0.6735 · reserva -0.8184 · testVel 0.5735 · ataque 9.09 · fotosintesis 41.27 · defensa 39.54 · neutra 10.1 · preferenciaAtaque 0.6667
+  franja:5 · 256 organismos de media en los últimos 10 años
+    energia 79.62 · edad 363.5 · vel 0.4856 · inmoviles 0.009083 · cap 4.516 · umbral 0.813 · reserva -1.121 · testVel 0.5014 · ataque 9.081 · fotosintesis 42.39 · defensa 39.85 · neutra 8.683 · preferenciaAtaque 0.6667
+  franja:6 · 256 organismos de media en los últimos 10 años
+    energia 88.11 · edad 358.6 · vel 0.3709 · inmoviles 0.01074 · cap 4.541 · umbral 0.8101 · reserva -1.165 · testVel 0.6058 · ataque 8.443 · fotosintesis 41.1 · defensa 41.08 · neutra 9.38 · preferenciaAtaque 0.6667
+  franja:7 · 256 organismos de media en los últimos 10 años
+    energia 108 · edad 384.4 · vel 0.31 · inmoviles 0.01963 · cap 4.681 · umbral 0.8774 · reserva -1.317 · testVel 0.6208 · ataque 8.032 · fotosintesis 40.01 · defensa 42.69 · neutra 9.267 · preferenciaAtaque 0.6667
+
+Semilla 5 · población final 2048
+  todos · 2048 organismos de media en los últimos 10 años
+    energia 119.5 · edad 362.9 · vel 0.4571 · inmoviles 0.009741 · cap 4.991 · umbral -0.3628 · reserva -0.8765 · testVel 0.5487 · ataque 9.798 · fotosintesis 40.08 · defensa 41.97 · neutra 8.151 · preferenciaAtaque 0.6667
+  esp:Errantes · 2048 organismos de media en los últimos 10 años
+    energia 119.5 · edad 362.9 · vel 0.4571 · inmoviles 0.009741 · cap 4.991 · umbral -0.3628 · reserva -0.8765 · testVel 0.5487 · ataque 9.798 · fotosintesis 40.08 · defensa 41.97 · neutra 8.151 · preferenciaAtaque 0.6667
+  franja:0 · 256 organismos de media en los últimos 10 años
+    energia 113.1 · edad 387.1 · vel 0.4051 · inmoviles 0.0004883 · cap 5.095 · umbral -0.223 · reserva -1.571 · testVel 0.3959 · ataque 12.21 · fotosintesis 37.38 · defensa 43.32 · neutra 7.093 · preferenciaAtaque 0.6667
+  franja:1 · 256 organismos de media en los últimos 10 años
+    energia 116 · edad 366 · vel 0.4053 · inmoviles 0.006348 · cap 5.159 · umbral -0.3043 · reserva -1.581 · testVel 0.4417 · ataque 11.35 · fotosintesis 37.6 · defensa 42.92 · neutra 8.128 · preferenciaAtaque 0.6667
+  franja:2 · 256 organismos de media en los últimos 10 años
+    energia 94.98 · edad 355.4 · vel 0.4923 · inmoviles 0.001661 · cap 5.014 · umbral -0.7745 · reserva -1.053 · testVel 0.5256 · ataque 9.38 · fotosintesis 39.14 · defensa 42.86 · neutra 8.618 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 125.1 · edad 346.3 · vel 0.4818 · inmoviles 0.005762 · cap 5.078 · umbral -0.637 · reserva -0.6224 · testVel 0.5354 · ataque 9.399 · fotosintesis 38.43 · defensa 42.02 · neutra 10.15 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 110 · edad 347.9 · vel 0.4497 · inmoviles 0.03184 · cap 4.971 · umbral -0.6856 · reserva -0.689 · testVel 0.5319 · ataque 9.953 · fotosintesis 40.35 · defensa 40.93 · neutra 8.759 · preferenciaAtaque 0.6667
+  franja:5 · 256 organismos de media en los últimos 10 años
+    energia 154.3 · edad 353.8 · vel 0.3873 · inmoviles 0.02783 · cap 5.047 · umbral -0.4943 · reserva -0.7126 · testVel 0.5706 · ataque 10.25 · fotosintesis 40.58 · defensa 41.16 · neutra 8.008 · preferenciaAtaque 0.6667
+  franja:6 · 256 organismos de media en los últimos 10 años
+    energia 130.3 · edad 350.9 · vel 0.4665 · inmoviles 0.00332 · cap 4.934 · umbral -0.09553 · reserva -0.3325 · testVel 0.6396 · ataque 7.617 · fotosintesis 43.52 · defensa 40.57 · neutra 8.298 · preferenciaAtaque 0.6667
+  franja:7 · 256 organismos de media en los últimos 10 años
+    energia 112.4 · edad 395.4 · vel 0.5692 · inmoviles 0.0006836 · cap 4.632 · umbral 0.3115 · reserva -0.4506 · testVel 0.7492 · ataque 8.222 · fotosintesis 43.67 · defensa 41.95 · neutra 6.156 · preferenciaAtaque 0.6667
+
+Semilla 6 · población final 2048
+  todos · 2048 organismos de media en los últimos 10 años
+    energia 107.6 · edad 372.1 · vel 0.4958 · inmoviles 0.005689 · cap 4.924 · umbral 1.626 · reserva -2.085 · testVel 0.7475 · ataque 8.694 · fotosintesis 40.86 · defensa 41.57 · neutra 8.879 · preferenciaAtaque 0.6667
+  esp:Errantes · 2048 organismos de media en los últimos 10 años
+    energia 107.6 · edad 372.1 · vel 0.4958 · inmoviles 0.005689 · cap 4.924 · umbral 1.626 · reserva -2.085 · testVel 0.7475 · ataque 8.694 · fotosintesis 40.86 · defensa 41.57 · neutra 8.879 · preferenciaAtaque 0.6667
+  franja:0 · 256 organismos de media en los últimos 10 años
+    energia 141.5 · edad 398.4 · vel 0.4598 · inmoviles 0.006055 · cap 4.925 · umbral 2.013 · reserva -2.9 · testVel 0.6372 · ataque 7.169 · fotosintesis 39.35 · defensa 42.66 · neutra 10.82 · preferenciaAtaque 0.6667
+  franja:1 · 256 organismos de media en los últimos 10 años
+    energia 100.7 · edad 376.3 · vel 0.4929 · inmoviles 0.002051 · cap 4.889 · umbral 1.929 · reserva -2.712 · testVel 0.7259 · ataque 7.982 · fotosintesis 39.46 · defensa 42.32 · neutra 10.24 · preferenciaAtaque 0.6667
+  franja:2 · 256 organismos de media en los últimos 10 años
+    energia 124.3 · edad 358 · vel 0.4816 · inmoviles 0.009277 · cap 4.993 · umbral 1.749 · reserva -2.196 · testVel 0.7421 · ataque 10.54 · fotosintesis 39.99 · defensa 41.08 · neutra 8.397 · preferenciaAtaque 0.6667
+  franja:3 · 256 organismos de media en los últimos 10 años
+    energia 110.4 · edad 370.7 · vel 0.5073 · inmoviles 0.007227 · cap 4.945 · umbral 1.685 · reserva -1.725 · testVel 0.7042 · ataque 11.1 · fotosintesis 39.42 · defensa 41.13 · neutra 8.362 · preferenciaAtaque 0.6667
+  franja:4 · 256 organismos de media en los últimos 10 años
+    energia 93.25 · edad 350.8 · vel 0.5222 · inmoviles 0.003516 · cap 4.857 · umbral 1.448 · reserva -1.858 · testVel 0.7587 · ataque 9.573 · fotosintesis 40.73 · defensa 41.33 · neutra 8.364 · preferenciaAtaque 0.6667
+  franja:5 · 256 organismos de media en los últimos 10 años
+    energia 102.6 · edad 369.2 · vel 0.5083 · inmoviles 0.01123 · cap 4.998 · umbral 1.305 · reserva -1.631 · testVel 0.7969 · ataque 8.06 · fotosintesis 43.81 · defensa 40.74 · neutra 7.389 · preferenciaAtaque 0.6667
+  franja:6 · 256 organismos de media en los últimos 10 años
+    energia 101.4 · edad 346.6 · vel 0.4935 · inmoviles 0.003419 · cap 4.945 · umbral 1.526 · reserva -1.704 · testVel 0.7171 · ataque 8.076 · fotosintesis 42.27 · defensa 41.33 · neutra 8.332 · preferenciaAtaque 0.6667
+  franja:7 · 256 organismos de media en los últimos 10 años
+    energia 86.47 · edad 406.6 · vel 0.5012 · inmoviles 0.002734 · cap 4.842 · umbral 1.351 · reserva -1.955 · testVel 0.8981 · ataque 7.062 · fotosintesis 41.86 · defensa 41.94 · neutra 9.131 · preferenciaAtaque 0.6667
+
+Tiempo por año simulado, en segundos (según la máquina y su carga; lo único que cambia entre corridas partidas y de un tirón)
+  semilla 1: 1000 años, media 7.28 s, total 7280 s
+  semilla 2: 1000 años, media 7.23 s, total 7230 s
+  semilla 3: 1000 años, media 7.99 s, total 7990 s
+  semilla 4: 1000 años, media 8.05 s, total 8050 s
+  semilla 5: 1000 años, media 7.51 s, total 7510 s
+  semilla 6: 1000 años, media 7.4 s, total 7400 s

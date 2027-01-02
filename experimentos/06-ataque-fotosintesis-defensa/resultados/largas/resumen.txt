@@ -1,0 +1,221 @@
+# Simulaciones largas de la paz armada · resumen (analiza.mjs), sin interpretar
+
+################################################################ paz-g4
+# Semillas con datos: 1, 2, 3, 4, 5, 6 (esperadas: 6). Año final A = 1000.
+# Grupo «todos». Media de 20 años en el año Y = media de las medias anuales de Y−19 a Y; la media de un año es la de sus muestras. Desviación = típica entre semillas (n−1).
+# Pendiente: recta de mínimos cuadrados sobre las medias anuales de los años 701 a 1000; «por siglo» = 100 × pendiente por año.
+
+## Ataque: media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1       4,950       6,496       5,555       5,836       5,901
+      2       5,170       5,413       5,635       5,578       5,803
+      3       5,250       5,721       4,997       5,435       5,862
+      4       5,037       5,469       5,249       5,537       5,932
+      5       5,052       5,418       5,702       6,164       5,302
+      6       5,008       5,534       6,586       5,334       5,263
+  media       5,078       5,675       5,621       5,647       5,677
+     sd       0,111       0,418       0,542       0,304       0,309
+
+## Fotosíntesis: media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1      62,787      61,578      62,339      60,923      61,331
+      2      62,378      61,637      62,525      61,681      61,494
+      3      61,656      62,330      62,843      62,785      62,383
+      4      62,801      62,809      62,596      62,001      62,287
+      5      63,532      63,016      62,343      61,600      62,731
+      6      63,283      61,469      61,094      63,203      62,977
+  media      62,740      62,140      62,290      62,032      62,201
+     sd       0,668       0,674       0,615       0,834       0,660
+
+## Defensa: media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1      27,170      25,771      26,468      27,619      27,365
+      2      27,841      26,315      26,404      26,381      26,751
+      3      27,822      26,586      26,542      26,674      25,626
+      4      27,387      25,905      25,911      27,004      26,122
+      5      26,362      26,365      26,032      26,469      26,306
+      6      27,100      26,659      26,821      25,318      25,926
+  media      27,280      26,267      26,363      26,578      26,349
+     sd       0,549       0,359       0,337       0,763       0,624
+
+## Característica sin efecto (neutra): media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1       5,093       6,155       5,638       5,621       5,403
+      2       4,612       6,635       5,436       6,360       5,951
+      3       5,272       5,363       5,618       5,105       6,129
+      4       4,775       5,817       6,244       5,458       5,659
+      5       5,054       5,201       5,923       5,767       5,660
+      6       4,609       6,339       5,499       6,145       5,834
+  media       4,902       5,918       5,726       5,743       5,773
+     sd       0,277       0,562       0,304       0,457       0,255
+
+## Ataque − neutra: media de 20 años (diferencia por semilla)
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1      -0,143       0,341      -0,083       0,215       0,498
+      2       0,558      -1,222       0,199      -0,782      -0,148
+      3      -0,022       0,358      -0,620       0,330      -0,268
+      4       0,262      -0,349      -0,995       0,079       0,273
+      5      -0,002       0,218      -0,221       0,397      -0,358
+      6       0,400      -0,805       1,087      -0,811      -0,572
+  media       0,175      -0,243      -0,105      -0,095      -0,096
+     sd       0,274       0,663       0,719       0,554       0,404
+
+## Años 31 a 40 (para cotejar con neutra-g4.txt / neutra-g10.txt del experimento 6: «últimos 10 años» de 40)
+semilla      ataque  fotosíntesis    defensa      neutra
+      1       4,985      62,574      26,966       5,475
+      2       5,430      62,199      27,702       4,669
+      3       5,366      61,617      27,687       5,329
+      4       5,139      63,058      26,900       4,904
+      5       5,061      63,631      26,032       5,277
+      6       5,102      63,039      27,309       4,550
+
+## Muertes por depredación por cada 1 000 organismos y año (suma de las muestras de los años / años / población media de las muestras)
+semilla      años 21-40    años 181-200   años 981-1000
+      1            13,3            40,0            13,2
+      2            16,4            19,3            22,6
+      3            17,3            33,6            33,0
+      4            18,9            26,5            21,6
+      5            18,3            22,4            19,1
+      6            79,9            25,1            13,9
+  media            27,4            27,8            20,6
+     sd            25,8             7,6             7,2
+
+## Fracción de las muertes que son por depredación (depredación / (inanición + azar + depredación))
+semilla      años 21-40    años 181-200   años 981-1000
+      1          0,0134          0,0393          0,0133
+      2          0,0164          0,0193          0,0225
+      3          0,0174          0,0330          0,0329
+      4          0,0188          0,0264          0,0214
+      5          0,0182          0,0224          0,0191
+      6          0,0751          0,0251          0,0139
+  media          0,0265          0,0276          0,0205
+
+## Pendiente, años 701 a 1000 (unidades por siglo)
+semilla      ataque  fotosíntesis    defensa
+      1     -0,0124      0,2226     -0,2260
+      2     -0,2115      0,5134      0,1016
+      3     -0,0868      0,2991     -0,5025
+      4      0,0824      0,0044     -0,2653
+      5     -0,3700      0,5779     -0,1713
+      6     -0,2216      0,3058     -0,1002
+  media     -0,1366      0,3205     -0,1939
+     sd      0,1632      0,2067      0,1990
+
+## Pregunta 2 · ¿es definitiva la paz armada?  (criterio del diseño)
+razón depredación años 981-1000 / años 21-40, por semilla: 1: 0,991 · 2: 1,379 · 3: 1,903 · 4: 1,140 · 5: 1,045 · 6: 0,174
+semillas con razón ≤ 2: 6 de 6   («la paz sigue» si ≥ 5)
+semillas con razón ≥ 10: 0   («se rompe» si ≥ 2)
+lectura: la paz sigue
+
+################################################################ paz-g10
+# Semillas con datos: 1, 2, 3, 4, 5, 6 (esperadas: 6). Año final A = 1000.
+# Grupo «todos». Media de 20 años en el año Y = media de las medias anuales de Y−19 a Y; la media de un año es la de sus muestras. Desviación = típica entre semillas (n−1).
+# Pendiente: recta de mínimos cuadrados sobre las medias anuales de los años 701 a 1000; «por siglo» = 100 × pendiente por año.
+
+## Ataque: media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1       6,749       8,094      10,180       8,320       9,203
+      2      11,847       8,516       9,246       8,365       9,608
+      3       7,599      10,097       8,681       8,191       9,031
+      4       9,091       8,663       8,503       9,052       8,839
+      5       7,727       8,671       8,018       7,350       9,755
+      6       7,260       8,672      10,118       9,078       8,693
+  media       8,379       8,786       9,124       8,393       9,188
+     sd       1,870       0,680       0,886       0,639       0,422
+
+## Fotosíntesis: media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1      40,616      40,273      39,716      41,177      40,962
+      2      36,163      40,331      37,868      41,776      41,846
+      3      38,906      40,003      40,563      41,155      40,412
+      4      37,063      37,709      43,205      41,138      41,920
+      5      43,362      40,761      40,292      44,619      39,996
+      6      40,179      42,515      37,797      39,578      40,572
+  media      39,381      40,265      39,907      41,574      40,952
+     sd       2,607       1,544       2,005       1,663       0,786
+
+## Defensa: media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1      46,766      43,914      40,749      41,417      41,708
+      2      42,836      42,763      42,004      41,426      40,217
+      3      46,759      42,651      42,034      42,080      43,191
+      4      47,228      45,669      38,208      41,307      39,779
+      5      42,902      43,550      43,599      39,222      42,007
+      6      45,992      40,277      43,221      41,806      41,850
+  media      45,414      43,137      41,636      41,210      41,459
+     sd       2,011       1,774       1,959       1,016       1,255
+
+## Característica sin efecto (neutra): media de 20 años
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1       5,869       7,719       9,355       9,087       8,128
+      2       9,155       8,390      10,882       8,433       8,329
+      3       6,735       7,250       8,722       8,574       7,365
+      4       6,619       7,960      10,084       8,503       9,462
+      5       6,009       7,018       8,091       8,809       8,242
+      6       6,568       8,536       8,864       9,538       8,884
+  media       6,826       7,812       9,333       8,824       8,402
+     sd       1,194       0,606       1,010       0,424       0,712
+
+## Ataque − neutra: media de 20 años (diferencia por semilla)
+semilla      año 40     año 200     año 400     año 700    año 1000
+      1       0,880       0,376       0,826      -0,766       1,075
+      2       2,692       0,126      -1,636      -0,067       1,279
+      3       0,864       2,847      -0,041      -0,383       1,666
+      4       2,472       0,703      -1,581       0,549      -0,624
+      5       1,717       1,653      -0,073      -1,459       1,513
+      6       0,692       0,136       1,254      -0,459      -0,191
+  media       1,553       0,973      -0,209      -0,431       0,786
+     sd       0,876       1,079       1,198       0,673       0,956
+
+## Años 31 a 40 (para cotejar con neutra-g4.txt / neutra-g10.txt del experimento 6: «últimos 10 años» de 40)
+semilla      ataque  fotosíntesis    defensa      neutra
+      1       6,994      40,810      46,033       6,162
+      2      11,619      36,362      42,785       9,234
+      3       7,519      38,964      46,634       6,882
+      4       9,136      37,453      46,690       6,721
+      5       7,384      43,803      42,765       6,048
+      6       7,087      40,280      45,972       6,661
+
+## Muertes por depredación por cada 1 000 organismos y año (suma de las muestras de los años / años / población media de las muestras)
+semilla      años 21-40    años 181-200   años 981-1000
+      1             3,1             5,9             4,9
+      2            12,0            15,7            31,7
+      3             5,4            14,8            10,1
+      4             7,6             5,7            13,6
+      5             4,3            14,2             9,9
+      6             4,4            15,6            17,8
+  media             6,1            12,0            14,7
+     sd             3,2             4,8             9,4
+
+## Fracción de las muertes que son por depredación (depredación / (inanición + azar + depredación))
+semilla      años 21-40    años 181-200   años 981-1000
+      1          0,0032          0,0060          0,0050
+      2          0,0122          0,0158          0,0315
+      3          0,0055          0,0150          0,0102
+      4          0,0077          0,0058          0,0138
+      5          0,0045          0,0144          0,0100
+      6          0,0045          0,0156          0,0180
+  media          0,0062          0,0121          0,0147
+
+## Pendiente, años 701 a 1000 (unidades por siglo)
+semilla      ataque  fotosíntesis    defensa
+      1     -0,0189     -0,2130     -0,1394
+      2     -0,1353      0,3824     -0,4370
+      3     -0,3691     -0,3597      1,0634
+      4     -0,3833     -0,0788     -0,1275
+      5      0,4467     -0,8924      0,1182
+      6     -0,3348      0,7977     -0,6577
+  media     -0,1325     -0,0607     -0,0300
+     sd      0,3188      0,5895      0,5998
+
+## Pregunta 2 · ¿es definitiva la paz armada?  (criterio del diseño)
+razón depredación años 981-1000 / años 21-40, por semilla: 1: 1,555 · 2: 2,647 · 3: 1,856 · 4: 1,803 · 5: 2,281 · 6: 4,006
+semillas con razón ≤ 2: 3 de 6   («la paz sigue» si ≥ 5)
+semillas con razón ≥ 10: 0   («se rompe» si ≥ 2)
+lectura: ninguna de las dos
+
+## Pregunta 3 · ¿selección de ahora o resto de los primeros años?  (solo paz-g10; criterio del diseño)
+d40 (año 40) y d1000 (año 1000) = ataque − neutra, por semilla: 1: 0,880 → 1,075 · 2: 2,692 → 1,279 · 3: 0,864 → 1,666 · 4: 2,472 → -0,624 · 5: 1,717 → 1,513 · 6: 0,692 → -0,191
+semillas con d1000 < 0,25 · d40: 2 de 6   («resto de los primeros años» si ≥ 5)
+semillas con d1000 > 0,75 · d40: 3 de 6   («selección de ahora» si ≥ 5)
+lectura: no concluyente
