@@ -34,9 +34,11 @@
     "rebotePolos": "si",
     "pesoCapacidad": 0.1,
     "pesoBase": 10,
+    "saltarBarreras": "no",
     "costeCriaFijo": 30,
     "costeCriaProporcional": 0.1,
     "radioCria": 1,
+    "criasTrasBarrera": "no",
     "sigmaVelocidad": 0.03,
     "sigmaFidelidad": 0.03,
     "sigmaLog": 0.1,
@@ -110,6 +112,7 @@
     "cromosoma": "no",
     "longitudCromosoma": 150,
     "mutacionLetra": 0.002,
+    "mutacionLongitudCiclo": 0,
     "mutacionLongitud": 0,
     "costeLetra": 0,
     "longitudMaxima": 1000,
@@ -251,6 +254,15 @@
     "diasArranque": 30,
     "minimoArranque": 10,
     "testigos": "uno",
-    "costeTestigos": "si"
+    "costeTestigos": "si",
+    "armas": 0,
+    "exponenteArmas": 1,
+    "exponenteFotosintesis": 1,
+    "sigmaVulnerabilidad": 2,
+    "siembraArmas": "uniforme",
+    "testigosArmas": "no",
+    "defensaDePago": "no",
+    "costeDefensaMitad": 0.2,
+    "sigmaGastoDefensa": 0.02
   }
 }

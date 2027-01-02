@@ -367,14 +367,16 @@ apartado dice de qué informes de `resultados/` sale.
 | Informe | Luz | A | Sin efecto | A − sin efecto | D | F |
 |---|---|---|---|---|---|---|
 | `neutra-g3` | 3 | 3,66 | 3,72 | −0,06 ± 0,06 | 17,6 | 75,0 |
-| `neutra-g4` | 4 | 5,18 | 5,03 | 0,15 ± 0,17 | 27,1 | 62,7 |
-| `neutra-g10` | 10 | 8,29 | 6,95 | 1,34 ± 0,33 | 45,1 | 39,6 |
-| `neutra-g20` | 20 | 14,0 | 8,38 | 5,64 ± 1,3 | 50,0 | 27,6 |
-| `neutra-sin-ataque-g4` | 4, sin ataques | 7,59 | 9,16 | −1,57 ± 1,6 | 7,39 | 75,9 |
-| `azar-neutra-g4` | 4, combate al azar | 3,84 | 2,66 | 1,18 ± 0,013 | 32,1 | 61,4 |
+| `neutra-g4` | 4 | 5,18 | 5,03 | 0,15 ± 0,19 | 27,1 | 62,7 |
+| `neutra-g10` | 10 | 8,29 | 6,95 | 1,34 ± 0,36 | 45,1 | 39,6 |
+| `neutra-g20` | 20 | 14,0 | 8,38 | 5,64 ± 1,4 | 50,0 | 27,6 |
+| `neutra-sin-ataque-g4` | 4, sin ataques | 7,59 | 9,16 | −1,57 ± 1,7 | 7,39 | 75,9 |
+| `azar-neutra-g4` | 4, combate al azar | 3,84 | 2,66 | 1,18 ± 0,015 | 32,1 | 61,4 |
 
 «A − sin efecto» es la media de las diferencias de cada semilla ± su error típico (desviación
-entre semillas / √6), como lo da el informe.
+entre semillas, con n − 1, partida por √6). **Los informes `.txt` dan un error un 9 % menor**:
+dividen la varianza por n y no por n − 1. Corregido aquí el 26-12-2026
+(`herramientas/recalcula-auditoria.mjs`).
 
 - Con luz 3 y 4 el ataque queda al nivel de la cifra sin efecto: la diferencia no se distingue
   de 0 y cambia de signo de una semilla a otra (de −0,27 a 0,08 con luz 3; de −0,48 a 0,76 con
@@ -403,8 +405,8 @@ entre semillas / √6), como lo da el informe.
   ejecuciones. Con luz 4 hay 126 muertes por depredación por organismo y año, unas mil veces más
   que las muertes por `mortalidad` (0,12), y un organismo vive de media menos de 3 días.
 - Las seis semillas salen casi iguales (con luz 4, A entre 4,64 y 4,67).
-- Aquí el ataque sí se selecciona: queda 1,18 ± 0,013 por encima de la cifra sin efecto (de
-  1,11 a 1,21 en las seis semillas).
+- Aquí el ataque sí se selecciona: queda 1,18 ± 0,015 por encima de la cifra sin efecto (de 1,11 a
+  1,21 en las seis semillas).
 - Y, aun así, hay menos ataque que con el combate determinista, porque **todas** las cifras que
   no sirven quedan más bajas: la cifra sin efecto, en 2,66 frente a 5,03. Explicación probable
   (Claude, sin comprobar): hay muchísimas más muertes que dependen del reparto (126 por
@@ -427,14 +429,15 @@ entre semillas / √6), como lo da el informe.
 | Muertes por depredación, por organismo y año | 0,08 a 0,27 | 0,02 a 0,13 | 0,11 a 0,33 | 0,08 a 0,41 | 0,04 a 0,27 |
 | Preferencia media por el ataque 1 | — | — | — | 0,56 (0,47 a 0,66) | 0,54 (0,47 a 0,64) |
 
-- Las dos defensas quedan iguales aunque el ataque 1 se use el doble que el 2: 17,8 y 18,0 con
-  luz 4; 29,3 y 29,5 con luz 10.
+- Las dos defensas no se distinguen aunque el ataque 1 se use el doble que el 2: 17,8 y 18,0 con
+  luz 4 (diferencia −0,2; intervalo del 95 %, de −1,4 a 1,0); 29,3 y 29,5 con luz 10 (de −3,1 a
+  2,8).
 - Defenderse de dos ataques cuesta fotosíntesis: las dos defensas suman 35,8 con luz 4 (29,7
   con un solo tipo) y 58,8 con luz 10 (48,5), y la F baja de 63,8 a 57,1 y de 41,4 a 29,6.
-- Los dos ataques quedan al nivel de la cifra sin efecto o muy poco por encima (luz 4):
-  A1 − sin efecto = 0,16 ± 0,09 y A2 − sin efecto = 0,25 ± 0,10. Paz armada otra vez: en todas
-  las ejecuciones, entre el 99,5 % y el 100 % de los organismos no tiene ningún ataque que supere
-  la mediana de la defensa de ese tipo.
+- Los dos ataques quedan al nivel de la cifra sin efecto o muy poco por encima (luz 4): A1 − sin
+  efecto = 0,16 ± 0,10 y A2 − sin efecto = 0,25 ± 0,11. Paz armada otra vez: en todas las
+  ejecuciones, entre el 99,5 % y el 100 % de los organismos no tiene ningún ataque que supere la
+  mediana de la defensa de ese tipo.
 - Las muertes por cada tipo varían mucho de una semilla a otra, porque hay muy pocas (menos de
   0,5 por organismo y año). De media, el ataque 2 causa la mitad de las muertes (47,6 % y
   49,2 %) aunque se use en un tercio de las peleas, y por pelea acierta más que el 1 en 10 de las
@@ -512,8 +515,9 @@ sumando las muestras de `tablero-grande-g4.csv`, con los años contados desde 0:
 | 3 | 211 725 | 39 615 | el año 3 | 62 a 321 | ninguno |
 | 4 | 188 642 | 27 283 | el año 4 | 91 a 399 | ninguno |
 
-En los últimos 10 años, de 0,020 a 0,114 muertes por organismo y año. El brote más fuerte
-(semilla 2, año 35) es de 0,74 por organismo, y se apaga al año siguiente.
+En los últimos 10 años, de 0,020 a 0,114 muertes por organismo y año. El brote más fuerte (semilla
+2, año 35) es de 0,74 por organismo, y se apaga al año siguiente. Por organismo hay 1,3 veces la
+depredación del tablero pequeño, pero con 4 semillas frente a 6 el intervalo va de 0,35 a 4,9.
 
 ### Variante 1: cifras proporcionales a la reserva (órdenes 4 y 5; 5 años)
 
@@ -587,9 +591,14 @@ las seis semillas al final.
 - Con las dos luces hay menos organismos que no atacan a nadie que sin selección (29,6 % y
   21,6 % frente a 39,4 %). Con luz 4 casi nadie ataca a sus parientes más cercanos (3,7 % frente a
   7,6 %); con luz 10, más que sin selección (11,6 %).
-- Parte de la paz es porque no se quiere: entre el 30 % y el 75 % de los encuentros acaban sin
-  ataque por parentesco, y hay muchas más parejas comestibles que sin el gen (hasta el 3,3 % con
-  luz 4, frente a menos del 0,009 %).
+- Parte de la paz es porque no se quiere: hay muchas más parejas comestibles que sin el gen
+  (hasta el 3,3 % con luz 4, frente a menos del 0,009 %). El porcentaje de encuentros sin ataque
+  por parentesco no mide la paz, porque el parentesco se mira antes que las cifras.
+- Comprobado con 18 semillas por serie ([comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md),
+  30-12-2026): con el gen y sin ataques el umbral queda como al azar; con ataques baja 6,2 puntos
+  [4,4 a 8,1] (luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 % (29,6 % en las seis semillas de
+  la tabla), frente al 42,9 % sin ataques; la mediana de parejas comestibles es del 1,07 %. El
+  10,7 % no coincide con el 29,6 % y no se sabe por qué.
 - Con parentesco hay más defensa y menos fotosíntesis, con las dos luces y sin que los intervalos
   entre semillas se solapen: D de 33,7 a 37,1 (sin el gen, de 28,7 a 30,2) con luz 4, y de 53,3 a
   59,3 (de 45,4 a 50,3) con luz 10. Con luz 10 hay también más cazadores: del 0,03 % al 5,2 %,
@@ -635,46 +644,50 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
 
 ## Hallazgos
 
-1. **Con la luz fija, ni ciclos ni autodestrucción.** En las 130 ejecuciones con cifras
-   absolutas y luz fija en que el ecosistema arranca (órdenes 1-3 y 6-11), ninguna se extingue y
-   ninguna tiene ciclos: «equilibrio» en 120 y «oscilación irregular» (una deriva de la A media
-   de más de 1 unidad) en 10.
+1. **Con la luz fija, ni ciclos ni autodestrucción.** En las 130 ejecuciones con cifras absolutas
+   y luz fija en que el ecosistema arranca (órdenes 1-3 y 6-11), ninguna se extingue y ninguna
+   tiene ciclos que el análisis detecte: «equilibrio» en 120 y «oscilación irregular» (una deriva
+   de la A media de más de 1 unidad) en 10. Ninguna tiene un ciclo de más de 1,4 unidades de
+   amplitud; los de varios años no se pueden descartar.
 2. **Con el combate determinista hay paz armada, y lo que se selecciona es la defensa, no el
-   ataque.** El tablero se llena y casi nadie puede comerse a sus vecinos: menos del 0,03 % de
-   las parejas, con luz 3 o más (`luz-gG.txt`). Con luz 3 y 4 el ataque queda al nivel de una
-   cifra que no sirve para nada (diferencia −0,06 ± 0,06 y 0,15 ± 0,17), mientras la defensa
-   queda muy por encima (17,6 y 27,1 frente a 3,7 y 5,0; `neutra-g3.txt`, `neutra-g4.txt`): el
-   ataque que queda lo repone la mutación.
-3. **Con mucha luz, el ataque sí queda por encima de esa cifra**: 1,34 ± 0,33 unidades con luz
-   10 y 5,64 ± 1,3 con luz 20, en las 12 semillas (`neutra-g10.txt`, `neutra-g20.txt`). Falta
-   saber si es selección de ahora o un resto de los primeros años (ver «Notas y límites»).
+   ataque.** El tablero se llena y casi nadie puede comerse a sus vecinos: menos del 0,03 % de las
+   parejas, con luz 3 o más (`luz-gG.txt`). Con luz 3 y 4 el ataque queda al nivel de una cifra
+   que no sirve para nada (diferencia −0,06 ± 0,06 y 0,15 ± 0,19), mientras la defensa queda muy
+   por encima (17,6 y 27,1 frente a 3,7 y 5,0; `neutra-g3.txt`, `neutra-g4.txt`): el ataque que
+   queda lo repone la mutación.
+3. **Con mucha luz, el ataque sí queda por encima de esa cifra**: 1,34 ± 0,36 unidades con luz 10
+   y 5,64 ± 1,4 con luz 20, en las 12 semillas (`neutra-g10.txt`, `neutra-g20.txt`). Falta saber
+   si es selección de ahora o un resto de los primeros años (ver «Notas y límites»).
 4. **Con más luz, menos fotosíntesis, más defensa y más cifras inútiles.** De luz 3 a luz 20 la
    F baja de 75,6 a 32,8 y la D sube de 20,0 a 54,8 (`luz-gG.txt`), y la cifra sin efecto sube
    de 3,7 a 8,4 (`neutra-gG.txt`): con luz de sobra, un punto que no sirve cuesta menos.
 5. **Arrancar exige más luz que mantenerse.** Con luz 2,4 fija el ecosistema no arranca desde el
-   azar en 40 años (`luz-g2.4.txt`). Con la luz bajando desde 20, el tablero sigue lleno a 2,43 y
-   la población se extingue en las seis semillas con la luz entre 2,03 y 2,00, cuando ni un
-   organismo con toda la fotosíntesis cubre ya sus gastos (`luz-baja-20a2.txt` y `.csv`).
-6. **El reparto va por detrás de la luz, y depende de la historia.** Con la luz cambiando unas
-   0,2 unidades al año, el reparto se retrasa en los dos sentidos. Al subir de 3 a 20 cambia a
-   saltos, con uno o dos brotes de depredación por semilla (de 7 a 16 muertes por organismo en el
-   peor año) cuando la luz pasa de 3,8 a 6, y después se queda atrás: en los diez años después de
+   azar en 40 años (`luz-g2.4.txt`). Con la luz bajando desde 20, el tablero sigue lleno cuando
+   pasa por 2,43 (no se ha dejado quieta ahí) y la población se extingue en las seis semillas con
+   la luz entre 2,03 y 2,00, cuando ni un organismo con toda la fotosíntesis cubre ya sus gastos
+   (`luz-baja-20a2.txt` y `.csv`).
+6. **El reparto va por detrás de la luz, y depende de la historia.** Con la luz cambiando unas 0,2
+   unidades al año, el reparto se retrasa en los dos sentidos. Al subir de 3 a 20 cambia a saltos,
+   con uno o dos brotes de depredación por semilla (de 7 a 16 muertes por organismo en el peor
+   año) cuando la luz pasa de 3,8 a 6, y después se queda atrás: en los diez años después de
    llegar a 20, F 43,8, frente a 32,8 con luz 20 desde el principio (`luz-sube-3a20.txt` y
-   `.csv`).
-7. **Con el combate al azar no hay paz, pero sí equilibrio, y el ataque se selecciona.** Con luz
-   4 hay 126 muertes por depredación por organismo y año, sin ciclos en ninguna de las 18
-   ejecuciones, y el ataque queda 1,18 ± 0,013 por encima de la cifra sin efecto. Hay menos
-   ataque que con el combate determinista porque todas las cifras inútiles quedan más bajas: la
-   sin efecto, en 2,66 frente a 5,03 (`azar-*.txt`, `neutra-g4.txt`).
-8. **Con dos tipos de ataque, las dos defensas quedan iguales** aunque un ataque se use el doble
+   `.csv`). Los 43,8 son la media de esos diez años (43,0 en el último): no se sabe si acabaría
+   alcanzándola.
+7. **Con el combate al azar no hay paz, pero sí equilibrio, y el ataque se selecciona.** Con luz 4
+   hay 126 muertes por depredación por organismo y año, sin ciclos en ninguna de las 18
+   ejecuciones, y el ataque queda 1,18 ± 0,015 por encima de la cifra sin efecto. Hay menos ataque
+   que con el combate determinista, y también quedan más bajas las cifras inútiles: la sin efecto,
+   en 2,66 frente a 5,03 (`azar-*.txt`, `neutra-g4.txt`).
+8. **Con dos tipos de ataque, las dos defensas no se distinguen** aunque un ataque se use el doble
    que el otro (17,8 y 18,0 con luz 4; 29,3 y 29,5 con luz 10), y defenderse de dos cuesta
    fotosíntesis: la F baja de 63,8 a 57,1 con luz 4 y de 41,4 a 29,6 con luz 10. Los dos ataques
    quedan al nivel de la cifra sin efecto, y si el tipo lo decide un gen, se queda cerca de 0,5
    (`dos-tipos-*.txt`).
-9. **Sin día y noche, la paz no depende del tamaño del tablero ni del recambio.** En el de
-   128 × 64 el reparto es el mismo y la depredación se apaga en 3-5 años
-   (`tablero-grande-g4.csv`); con diez veces más muerte al azar crece casi en la misma
-   proporción (de 0,039 a 0,36 muertes por organismo y año) y sigue siendo poca
+9. **Sin día y noche, también hay paz en el tablero grande y con más recambio.** En el de 128 × 64
+   (4 semillas) el reparto es el mismo y la depredación cae a unos cientos de muertes al año en
+   3-5 años, con rebrotes de hasta 6 059 en dos de las cuatro semillas (`tablero-grande-g4.csv`);
+   no se puede decir si depende del tamaño; con diez veces más muerte al azar crece casi en la
+   misma proporción (de 0,039 a 0,36 muertes por organismo y año) y sigue siendo poca
    (`mortalidad-x10-g4.txt`). Con día y noche, en los dos casos la depredación duraba mucho más.
 10. **Variante 1: carrera de tamaño sin techo.** Con las tres cifras proporcionales a la reserva
     y ataques, la reserva media llega en cinco años a entre 6 · 10⁹ y 1,4 · 10¹² en las seis
@@ -684,23 +697,25 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
     **Con un gasto que crece como el cuadrado de la reserva, la carrera tiene techo** y acaba en
     otra paz armada: con `costeReserva = 0,04` la reserva media se queda entre 2 380 y 2 590 en
     las seis semillas durante 40 años, al 90-93 % de lo máximo que un organismo solo podría
-    mantener, y la depredación baja a 0,19-0,32 muertes por organismo y año. Sin ataques nadie se
-    acerca a ese techo (17-39 %): son los ataques los que empujan a ser grande
-    (`proporcionales-freno-*.csv`). El reparto depende de lo fuerte que sea el freno: de F 52 y
-    D 41 con 0,01 a F 65 y D 31 con 0,16 (`freno-calibrado-*.txt`).
-11. **Variante 2: el umbral de parentesco no se fija en un grado, y parte de la paz es porque no
-    se quiere.** El umbral medio queda en 15,2 con luz 4 y 12,2 con luz 10, muy distinto entre
-    semillas; con las dos luces hay menos organismos que no atacan a nadie que sin selección
-    (29,6 % y 21,6 % frente a 39,4 %). Entre el 30 % y el 75 % de los encuentros acaban sin
-    ataque por parentesco, y hay hasta un 3,3 % de parejas comestibles. Con el gen hay más
-    defensa (D 35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10;
-    `parentesco-g*.txt`). Lo del umbral no es robusto: con día y noche salía al revés (11,5 con
-    luz 4 y 15,1 con luz 10).
+    mantener, y la depredación baja a 0,19-0,32 muertes por organismo y año. Sin ataques la
+    reserva media se queda lejos de ese techo (17-39 %), aunque en cuatro semillas aún crecía a
+    los 40 años: son los ataques los que empujan a ser grande (`proporcionales-freno-*.csv`). El
+    reparto depende de lo fuerte que sea el freno: de F 52 y D 41 con 0,01 a F 65 y D 31 con 0,16
+    (`freno-calibrado-*.txt`).
+11. **Variante 2: el umbral de parentesco no llega a un grado concreto, pero los ataques lo bajan,** y parte de
+    la paz es porque no se quiere. Con el gen y sin ataques queda como al azar; con ataques baja 6,2
+    puntos [4,4 a 8,1] (18 semillas por serie, luz 4 y 10). Con luz 4 no ataca a nadie el 10,7 %
+    (29,6 % en las seis semillas primeras), frente al 42,9 % sin ataques. Y hay parejas vecinas en
+    que uno podría comerse al otro (mediana 1,07 % con luz 4) donde sin el gen había como mucho el
+    0,009 %. El umbral medio no es robusto: con día y noche salía al revés según la luz
+    (11,5 con luz 4 y 15,1 con luz 10; sin día y noche, en las seis semillas primeras, 15,2 y 12,2).
+    Con el gen hay más defensa (D 35,2 frente a 29,7 con luz 4; 56,9 frente a 48,5 con luz 10;
+    `parentesco-g*.txt`). ([Comprobaciones](../comprobaciones-1-a-6/RESULTADOS.md).)
 
 ## Notas y límites
 
-- **Casi todo es en un tablero de 64 × 32.** El de 128 × 64 da lo mismo con luz 4 (hallazgo 9);
-  las demás opciones no se han probado en él.
+- **Casi todo es en un tablero de 64 × 32.** El de 128 × 64 da el mismo reparto con luz 4
+  (hallazgo 9); las demás opciones no se han probado en él.
 - **40 años son pocas generaciones en la paz armada**, y con mucha luz la A media sigue
   derivando: 5 de las 12 ejecuciones de `luz-g20` y `neutra-g20` salen «oscilación irregular».
 - **El hallazgo 3 está sin resolver.** Con mucha luz la selección es floja (la cifra sin efecto
@@ -729,6 +744,8 @@ El texto de resultados y hallazgos de la base anterior, tal como estaba, va al f
 - **No se ha variado** `frecuenciaAtaque`, `aprovechamientoPresa` ni `sigmaCapacidades`, ni se
   ha probado con estaciones (`inclinacion=23.44`), con las otras especies ni con la luz según
   la altura del sol. La luz que cambia solo se ha probado a un ritmo (80 años de cambio).
+- **El análisis de ciclos tiene un límite:** no vería uno de menos de 1,4 unidades de amplitud en
+  la A media ni uno cuyo periodo no quepa varias veces en los 40 años.
 - La tabla «Evolución con la luz» del informe da la población con tres cifras significativas
   (2 050 en un tablero de 2 048 casillas).
 - Con el mecanismo apagado, el motor iba igual de rápido en tres de los cuatro casos de

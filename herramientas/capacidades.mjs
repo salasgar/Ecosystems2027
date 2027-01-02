@@ -4,10 +4,12 @@
 // quién puede comerse a quién y, con parentesco, a qué umbral se llega.
 //
 //   node herramientas/capacidades.mjs [--parametros archivo.json] [--semillas 1,2,3,4,5,6]
-//        [--anios 30] [--muestra 5] [--media 5] [--hilos N] [--salida archivo.csv] [clave=valor ...]
+//        [--anios 30] [--muestra 5] [--media 5] [--hilos N] [--salida archivo.csv]
+//        [--barreras archivo.txt|ninguna] [clave=valor ...]
 //
 //   --muestra  cada cuántos días simulados se toma una muestra (la dinámica puede ser rápida)
 //   --media    años finales sobre los que se promedia el resumen
+//   --barreras mapa de barreras; sin ella, el barreras.txt junto al --parametros (si lo hay)
 //
 // Ejemplo: node herramientas/capacidades.mjs --parametros experimentos/06-ataque-fotosintesis-defensa/parametros.json
 //
@@ -27,7 +29,8 @@ import { fileURLToPath } from 'node:url';
 import { crearMundo, sembrar, gananciaEnDia } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { DEFINICIONES } from '../js/motor/parametros.js';
-import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 // ---------------------------------------------------------------------------
 // Constantes que se pueden cambiar
@@ -77,7 +80,7 @@ const TRAMOS_UMBRAL = [
  *   mixto     el resto: F es la mayor, pero menor que FOTOSINTESIS_PLANTA
  * Devuelve el índice en TIPOS.
  */
-function tipoDe(a, fo, d) {
+export function tipoDe(a, fo, d) {
   if (fo >= FOTOSINTESIS_PLANTA) return 0;
   if (a >= d && a >= fo) return 1;
   if (d > a && d >= fo) return 2;
@@ -85,7 +88,7 @@ function tipoDe(a, fo, d) {
 }
 
 /** Fracción de parejas de casillas vecinas (8 vecinas) ocupadas en que uno puede comerse al otro. */
-function fraccionComestibles(mundo) {
+export function fraccionComestibles(mundo) {
   const { n, m, rejilla, ataque, defensa, ataque2, defensa2, energia } = mundo;
   const prop = mundo.p.capacidades === 'proporcionales';
   const dos = mundo.p.tiposAtaque === 'dos';
@@ -114,13 +117,13 @@ function fraccionComestibles(mundo) {
   return parejas > 0 ? comestibles / parejas : NaN;
 }
 
-const media = (v) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN);
-const desviacion = (v) => {
+export const media = (v) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN);
+export const desviacion = (v) => {
   if (!v.length) return NaN;
   const mu = media(v);
   return Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / v.length);
 };
-const mediana = (v) => {
+export const mediana = (v) => {
   if (!v.length) return NaN;
   const o = Float64Array.from(v).sort();
   const k = o.length >> 1;
@@ -130,8 +133,11 @@ const mediana = (v) => {
 const CONTADORES = ['nacimientos', 'muertesInanicion', 'muertesAzar', 'muertesDepredacion', 'encuentros', 'perdonados', 'repuestos',
   'peleasTipo2', 'muertesTipo2'];
 
+/** Error típico de la media de una lista: desviación con n − 1 / raíz de n (NaN con menos de dos). */
+export const errorTipicoDe = (d) => (d.length > 1 ? desviacion(d) / Math.sqrt(d.length - 1) : NaN);
+
 /** Correlación lineal entre dos listas de la misma longitud (NaN si alguna no varía). */
-function correlacion(x, y) {
+export function correlacion(x, y) {
   const n = x.length;
   if (n < 2) return NaN;
   const mx = media(x), my = media(y);
@@ -146,7 +152,7 @@ function correlacion(x, y) {
  * la población podría comerse a un organismo corriente con cada ataque (su ataque de ese tipo
  * supera la mediana de la defensa de ese tipo): solo con el 1, solo con el 2, con los dos o con ninguno.
  */
-function medirAmpliacion(mundo) {
+export function medirAmpliacion(mundo) {
   const N = mundo.N;
   const a1 = [], d1 = [], a2 = [], d2 = [], ne = [], pr = [];
   for (let i = 0; i < N; i++) {
@@ -169,7 +175,7 @@ function medirAmpliacion(mundo) {
 }
 
 /** Todas las medidas del estado actual. `dif` son los contadores acumulados desde la muestra anterior. */
-function medir(mundo, semilla, dia, dif, diasIntervalo, nAnterior) {
+export function medir(mundo, semilla, dia, dif, diasIntervalo, nAnterior) {
   const N = mundo.N;
   const A = mundo.p.diasPorAnio;
   const conParentesco = mundo.p.parentesco === 'si';
@@ -212,8 +218,9 @@ function histogramaUmbral(mundo) {
 }
 
 /** Simula `anios` años día a día; manda una muestra cada `muestra` días y un aviso cada año. */
-function simular({ parametros, semilla, anios, muestra }) {
+function simular({ parametros, semilla, anios, muestra, barreras }) {
   const mundo = crearMundo(parametros, semilla);
+  ponerBarreras(mundo, barreras);
   sembrar(mundo);
   const A = mundo.p.diasPorAnio;
   const D = mundo.p.ciclosPorDia;
@@ -257,7 +264,7 @@ function simular({ parametros, semilla, anios, muestra }) {
  * Autocorrelación de una serie para los retardos 0..maxRetardo (normalizada: r[0] = 1).
  * Coste n · maxRetardo, bien para unos miles de puntos.
  */
-function autocorrelacion(serie, maxRetardo) {
+export function autocorrelacion(serie, maxRetardo) {
   const n = serie.length;
   const mu = media(serie);
   const x = serie.map((v) => v - mu);
@@ -274,7 +281,7 @@ function autocorrelacion(serie, maxRetardo) {
  * Periodo dominante: primer máximo local de la autocorrelación tras su primer cruce
  * por cero. Devuelve { retardo, valor } o null si no hay cruce ni máximo.
  */
-function primerMaximo(r) {
+export function primerMaximo(r) {
   let k = 1;
   while (k < r.length && r[k] > 0) k++;       // primer cruce por cero
   for (k += 1; k < r.length - 1; k++) {
@@ -283,19 +290,33 @@ function primerMaximo(r) {
   return null;
 }
 
+/** La serie menos su recta de mínimos cuadrados. */
+export function sinTendencia(serie) {
+  const n = serie.length;
+  const mx = (n - 1) / 2, my = media(serie);
+  let sxy = 0, sxx = 0;
+  for (let i = 0; i < n; i++) { sxy += (i - mx) * (serie[i] - my); sxx += (i - mx) ** 2; }
+  const pendiente = sxx > 0 ? sxy / sxx : 0;
+  const resto = serie.map((v, i) => v - my - pendiente * (i - mx));
+  // Una recta exacta deja solo restos de redondeo: serie constante, sin ciclo.
+  const escala = Math.max(1, Math.abs(my)) * 1e-9;
+  return resto.every((v) => Math.abs(v) < escala) ? resto.fill(0) : resto;
+}
+
 /** Amplitud relativa y ciclo de una serie con una muestra cada `paso` días. */
-function analizarSerie(serie, paso) {
+export function analizarSerie(serie, paso) {
   const mu = media(serie);
   const absoluta = desviacion(serie);
   const amplitud = mu > 0 ? absoluta / mu : NaN;
-  const r = autocorrelacion(serie, Math.floor(serie.length / 2));
+  // La autocorrelación, sobre la serie sin su tendencia: una deriva lenta tapa los ciclos.
+  const r = autocorrelacion(sinTendencia(serie), Math.floor(serie.length / 2));
   const max = primerMaximo(r);
   const claro = max !== null && max.valor >= AUTOCORRELACION_CLARA;
   return { amplitud, absoluta, periodo: max ? max.retardo * paso : NaN, valor: max ? max.valor : NaN, claro };
 }
 
 /** Etiqueta y medidas de una semilla a partir de sus muestras. */
-function diagnostico(muestras, extinguida, paso) {
+export function diagnostico(muestras, extinguida, paso) {
   const posteriores = muestras.filter((m) => !m.arranque && m.N > 0);
   const serie = posteriores.slice(Math.floor(posteriores.length * FRACCION_TRANSITORIO));
   if (extinguida) return { etiqueta: 'extinción', puntos: serie.length };
@@ -319,10 +340,8 @@ const claseDe = (etiqueta) => (etiqueta.startsWith('ciclos') ? 'ciclos' : etique
 // Programa principal
 // ---------------------------------------------------------------------------
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones, barreras } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6],
     anios: 30,
     muestra: 5,
@@ -358,7 +377,7 @@ if (!isMainThread) {
       if (siguiente >= semillas.length) { if (activos === 0) resolver(); return; }
       const semilla = semillas[siguiente++];
       activos++;
-      const hilo = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, semilla, anios, muestra } });
+      const hilo = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, semilla, anios, muestra, barreras: barreras?.texto ?? null } });
       hilo.on('message', (m) => {
         if (m.tipo === 'muestra') muestras.get(m.semilla).push(m);
         else if (m.tipo === 'fin') fines.set(m.semilla, m);
@@ -418,6 +437,7 @@ if (!isMainThread) {
   });
 
   console.log(`# Experimento 6: ataque, fotosíntesis y defensa`);
+  if (barreras) console.log(`# barreras: ${nombreDeBarreras(barreras)}`);
   console.log(`# capacidades=${p.capacidades} parentesco=${p.parentesco} ganancia=${p.ganancia} mortalidad=${p.mortalidad}`);
   const claves = DEFINICIONES.filter((d) => d.grupo === 'capacidades' && !['capacidades', 'parentesco', CLAVE_FRENO, ...CLAVES_AMPLIACION].includes(d.clave)).map((d) => d.clave);
   console.log(`# ${claves.map((c) => `${c}=${p[c]}`).join(' ')}`);
@@ -500,7 +520,7 @@ if (!isMainThread) {
     for (const r of conGente) console.log(fila([r.s, f(r.A - r.Ne), ...(dosTipos ? [f(r.A2 - r.Ne)] : [])], anchos));
     const resumenDif = (k) => {
       const d = conGente.map((r) => r[k] - r.Ne);
-      return `${f(media(d))} ± ${f(desviacion(d) / Math.sqrt(Math.max(1, d.length)), 2)}`;
+      return `${f(media(d))} ± ${f(errorTipicoDe(d), 2)}`;
     };
     console.log(fila(['media', resumenDif('A'), ...(dosTipos ? [resumenDif('A2')] : [])], anchos));
   }
@@ -616,3 +636,6 @@ if (!isMainThread) {
     console.error(`Escrito ${salida}`);
   }
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

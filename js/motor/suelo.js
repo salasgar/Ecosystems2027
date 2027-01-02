@@ -173,6 +173,13 @@ export function nacerConSuelo(mundo, i, j, est) {
   derivarSuelo(mundo, j);
 }
 
+/** Un organismo que muere sin dejar restos (al pintar una barrera encima): su cuerpo se pierde. */
+export function perderCuerpo(mundo, i) {
+  const s = mundo.suelo;
+  s.sumas[PERDIDO] += s.cuerpo[i];
+  s.cuerpo[i] = 0;
+}
+
 /** Copia los datos del organismo `u` en el hueco `h` (compactación, en ciclo.js). */
 export function moverSuelo(mundo, h, u) {
   const s = mundo.suelo;

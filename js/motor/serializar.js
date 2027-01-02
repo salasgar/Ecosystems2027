@@ -9,6 +9,7 @@ import { rederivarCromosomas } from './cromosoma.js';
 import { estadoDeTrueque, restaurarTrueque } from './trueque.js';
 import { crearMundo, rejillaDe, CAMPOS_REALES, CAMPOS_ENTEROS } from './mundo.js';
 import { Registro } from './estadisticas.js';
+import { estadoDeArmas, restaurarArmas } from './armas.js';
 import { estadoDeCarrona, restaurarCarrona } from './carrona.js';
 import { derivarRutas } from './rutas.js';
 import { estadoDeParasitos, restaurarParasitos } from './parasitos.js';
@@ -34,9 +35,11 @@ export function estadoDeMundo(mundo) {
     cont: { ...mundo.cont },
     azar: mundo.azar.slice(),
     arranque: { ...mundo.arranque },
+    armas: estadoDeArmas(mundo), // experimento 16; null sin armas
     historial: structuredClone(mundo.historial),
     campos: {},
   };
+  if (mundo.nBarreras > 0) e.barrera = mundo.barrera.slice();
   for (const c of CAMPOS_REALES) e.campos[c] = mundo[c].slice(0, mundo.N);
   for (const c of CAMPOS_ENTEROS) e.campos[c] = mundo[c].slice(0, mundo.N);
   if (mundo.trueque !== null) e.trueque = estadoDeTrueque(mundo); // experimento 26
@@ -81,6 +84,7 @@ export function mundoDeEstado(e) {
   mundo.cont = { ...mundo.cont, ...e.cont };
   mundo.azar.set(e.azar);
   if (e.arranque) mundo.arranque = { ...mundo.arranque, ...e.arranque }; // un archivo anterior no lo trae
+  if (e.armas) restaurarArmas(mundo, e.armas, e.N); // experimento 16; un archivo anterior no lo trae
   // Un archivo anterior no trae los cambios de parámetros: no se sabe si los hubo.
   mundo.historial = e.historial ? structuredClone(e.historial) : { completo: false, cambios: [] };
   // Un archivo anterior a las especies o a la cadena trófica no trae sus campos:
@@ -88,6 +92,13 @@ export function mundoDeEstado(e) {
   // El testigo de la velocidad se llamaba `testigo`.
   const campos = e.campos.testigoVel || !e.campos.testigo ? e.campos : { ...e.campos, testigoVel: e.campos.testigo };
   for (const c of [...CAMPOS_REALES, ...CAMPOS_ENTEROS]) if (campos[c]) mundo[c].set(campos[c]);
+  // Un archivo anterior a las barreras no trae mapa: se carga sin barreras.
+  if (e.barrera) {
+    mundo.barrera.set(e.barrera);
+    for (let c = 0; c < mundo.barrera.length; c++) {
+      if (mundo.barrera[c] === 1) { mundo.rejilla[c] = -2; mundo.rejillaAnimal[c] = -2; mundo.nBarreras++; }
+    }
+  }
   for (let i = 0; i < mundo.N; i++) rejillaDe(mundo, mundo.nivel[i])[mundo.celda[i]] = i;
   if (mundo.trueque !== null && e.trueque) restaurarTrueque(mundo, e.trueque); // experimento 26
   // Cromosoma circular (experimento 8): letras y fundador de cada organismo.

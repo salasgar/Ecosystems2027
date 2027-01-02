@@ -1,8 +1,9 @@
 # Comprobaciones de los hallazgos de los experimentos 1, 2, 3, 4 y 6
 
-**Estado (26-12, 21:10):** plan, criterios, lanzador y análisis comiteados antes de simular, y corregidos tras una revisión
-independiente (`revisiones/diseno-compA.md`), también antes de simular. Las dos tandas (`compA-1` y `compA-2`, 120 minutos de tope
-cada una) están en la cola, con la misma orden. Todavía no hay resultados.
+**Estado (28-12, 16:25):** hechas 192 simulaciones en `compA-1` y `compA-2`, enteras y sin analizar. No cupieron 24 porque el Mac iba muy cargado.
+`compA-3` está en la cola (90 minutos de tope): termina esas 24 y añade las 12 de la fidelidad desde abajo (hallazgo 19), con criterio y
+predicción comiteados antes. Yo no he leído todavía los veredictos.
+El programa de análisis se ha repasado rehaciendo las cuentas por otro camino, y todo coincide.
 
 ## Qué se ha hecho
 
@@ -29,8 +30,8 @@ Los seis problemas serios, aceptados. La tabla «Qué cambió tras la revisión�
 
 - **La serie de 64 × 32 con el arranque de 10 por especie no va al final como apoyo: se quita.** Ese caso ya está en los datos
   guardados (5 de 6 parejas se hunden entre los días 40 y 60) y no cabía.
-- **No pido una tercera tanda.** El encargo era de dos. La fidelidad desde abajo no se hace, y la ampliación del 6.11 solo corre
-  si la máquina va más deprisa que en los pilotos.
+- **No pido una tercera tanda.** El encargo era de dos. (El 28-12 la coordinadora pidió una tercera: con ella se hacen la fidelidad
+  desde abajo y la ampliación del 6.11.)
 
 De las observaciones menores: la mitad se exige ya con intervalo en los dos sentidos (12 y 14), y las demás están escritas en el plan.
 
@@ -47,7 +48,6 @@ hallazgo 12 habría mezclado «no hay tierra que colonizar» con «todo va más 
 - Contar como «confirmado» que sin estaciones pierdan menos de la mitad que con ellas. Alternativa: exigir que no pierdan nada.
 - Hacer los hallazgos 12 y 14 solo en 64 × 32, a 60 y 30 años. El tablero por defecto costaba unos 50 minutos más.
 - En 256 × 128, 10 años en vez de los 20 de la auditoría (en 128 × 64 la última extinción fue en el año 7).
-- Dejar fuera la fidelidad desde abajo (la mitad del 19): 35 minutos que no caben. Alternativa: una tercera tanda corta.
 - Poner el 19 el último de los que deciden: si el coste sube un 25 % sobre los pilotos, es el que se queda sin veredicto.
 - Bajar de 50 a 25 años la serie de 64 × 32 con luz uniforme, para ganar 9 minutos.
 - Una serie que quede a medias no da veredicto, aunque sus cifras apunten claro.
@@ -65,9 +65,9 @@ hallazgo 12 habría mezclado «no hay tierra que colonizar» con «todo va más 
 
 ## Pendiente
 
-- Cuando acabe `compA-2`: leer `resultados/informe.txt`, comitear los resultados y escribir aquí la propuesta de redacción
-  de cada hallazgo. Si `compA-1` lo hiciera todo, `compA-2` acabará en segundos.
-- Si se corta algo, la misma orden sigue donde se quedó: `bash experimentos/comprobaciones-1-a-6/lanza.sh 6 114`, por la cola. Con otra
-  fecha límite, `HASTA="2026-12-29 10:45:00"` delante; si no, a partir del lunes 28 a las 10:45 no empieza nada.
+- Cuando acabe `compA-3`: pasar `enteras.py` y `repaso.py`, leer `resultados/informe.txt`, comitear los resultados y escribir aquí la propuesta de redacción
+  de cada hallazgo.
+- Si se corta algo, la misma orden sigue donde se quedó: `bash experimentos/comprobaciones-1-a-6/lanza.sh 6 114`, por la cola. A partir del
+  miércoles 30-12 a las 13:30 no empieza nada; con otra fecha límite, `HASTA="2027-01-02 10:00:00"` delante.
 - Fuera por presupuesto, de las nueve de la auditoría: el ataque con mucha luz (6.3), la población con luz 2,4 (6.5), más semillas para la
   victoria de los herederos (16) y el experimento 1 con más semillas (4, 5 y 6).

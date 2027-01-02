@@ -45,6 +45,11 @@ depredación dentro de una sola especie; el 8, un cromosoma de letras del que se
 capacidades; el 17, rutas metabólicas. Los cuatro mecanismos están apagados por defecto (ver la
 ficha del 4, «Ataque, fotosíntesis y defensa», «Cromosoma circular» y «Rutas metabólicas al azar»).
 
+El experimento 16 (especialistas y generalistas) es otra forma de depredación dentro de una sola
+especie: varias armas y una vulnerabilidad que se reparte entre ellas pero no se puede eliminar.
+¿Conviven cazadores especialistas y generalistas? También está apagado por defecto (ver «Armas y
+talones de Aquiles»).
+
 ## El mundo
 
 - Tablero de `columnas` × `filas` casillas, con forma de cilindro: la última columna es
@@ -179,9 +184,10 @@ El turno de un organismo, en este orden:
    `peso = E + pesoCapacidad · C + pesoBase` (la `E` ya actualizada). Si los testigos pagan,
    `costeMovimiento · (v³ + v'³) · peso²`, con `pesoCapacidad · (C + C')` en el peso.
 4. **Inanición.** Si `E < 0`, muere.
-5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de
-   casillas ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5). Un
-   organismo sin vecinos no muere por azar.
+5. **Muerte al azar.** Muere con probabilidad `mortalidad · k`, donde `k` es el número de casillas
+   ocupadas entre las 8 que lo rodean (en las filas de los polos solo hay 5: allí se muere y se es
+   atacado algo menos, así que los polos son un pequeño refugio). Un organismo sin vecinos no
+   muere por azar.
 6. **Salto.** Si `v > 0`, su posición candidata es:
    - errante: `(x + v·N(0,1), y + v·N(0,1))`;
    - con rumbo y heredero: `(x + v·cos θ, y + v·sen θ)`, sin azar. Avanza `v` casillas por
@@ -345,12 +351,19 @@ decisiones y quién las tomó, está en la
 - **Herencia y mutación.** La cría lleva el cromosoma del progenitor, y cada letra cambia con
   probabilidad `mutacionLetra` (la nueva se sortea con las frecuencias). Con
   `herenciaCromosoma = no` (control), recibe uno nuevo al azar.
-- **Longitud que cambia** (`mutacionLongitud`, por defecto 0; experimento 19). En cada nacimiento y en
-  cada clon, después de las mutaciones de letra, cada letra tiene esa probabilidad de provocar un
-  cambio: la mitad de las veces se borra y la otra mitad se inserta delante de ella una letra al azar.
-  Las dos cosas son igual de probables, así que la mutación sola no alarga ni acorta de media. Los
-  organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`.
-  Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Longitud que cambia** (`mutacionLongitudCiclo`, por defecto 0; experimento 19). Al empezar cada ciclo,
+  antes de los turnos, cada organismo vivo tiene esa probabilidad de que su cromosoma cambie en una letra,
+  tenga las que tenga: la mitad de las veces se inserta una al azar en un sitio cualquiera y la otra mitad se
+  borra una de las suyas, elegida al azar. Cambia el propio organismo (sus capacidades y su gasto se vuelven a
+  calcular en ese momento) y lo heredan las crías que tenga después. Si con ello baja su capacidad de almacenar
+  (`almacenCromosoma`), la energía que ya no le cabe se pierde, como en los cambios de ambiente. Al nacer no hay
+  cambios de longitud.
+  Los organismos al azar nacen con `longitudCromosoma` letras; nadie baja de 4 ni pasa de `longitudMaxima`:
+  lo que se saldría no se hace. Un cromosoma de menos de 17 letras se lee dando más de una vuelta.
+- **Regla antigua de la longitud** (`mutacionLongitud`, por defecto 0), con la que se hicieron las corridas del
+  experimento 19 del 2026-12-26. En cada nacimiento y en cada clon, después de las mutaciones de letra, cada
+  letra tiene esa probabilidad de provocar un cambio: la mitad de las veces se borra y la otra mitad se
+  inserta delante de ella una letra al azar. Los límites son los mismos.
 - **Coste por letra** (`costeLetra`, por defecto 0). El gasto fijo de cada ciclo sube en `costeLetra` por
   cada letra del cromosoma, haga algo o no. Vale también con la longitud fija.
 - **Reposición con clones** (`clonesArranque = si`, sobre la fase de arranque): cada día, si
@@ -512,6 +525,37 @@ número al azar por ciclo al comer, y ocho por nacimiento (con dos recursos o m�
   exactamente la misma simulación, y una simulación guardada continúa idéntica.
 - **Sondeo único.** En la reproducción se prueba una sola casilla por ciclo. En una zona
   medio llena, la tasa de nacimientos es proporcional a la fracción de casillas libres.
+
+## Armas y talones de Aquiles (experimento 16)
+
+Apagado por defecto (`armas = 0`): entonces nada de este apartado interviene ni se gasta azar, y
+el motor hace lo mismo que sin él, número a número. Con `armas > 0` quedan apagados el reparto
+del experimento 6, la cadena trófica, el cromosoma, las rutas metabólicas y las uniones. La descripción completa, con las decisiones y quién las
+tomó, está en la
+[ficha del experimento 16](experimentos/16-especialistas-y-generalistas/EXPERIMENTO.md). En resumen,
+con `armas = n`:
+
+- **Dos repartos** de cifras no negativas por organismo: fotosíntesis y armas,
+  `F + w₁ + … + wₙ = 100`, y vulnerabilidades, `v₁ + … + vₙ = 100`. Al nacer, en cada uno se pasan
+  unidades entre una pareja de cifras elegida al azar (`sigmaCapacidades · N(0,1)` en el primero y
+  `sigmaVulnerabilidad · N(0,1)` en el segundo), rebotando en 0.
+- **Luz** (paso 1): se multiplica por `(F / 100)^γF` (`γF` = `exponenteFotosintesis`).
+- **Eficacia** del arma `i`: `eᵢ = (W / 100)^γF · (wᵢ / W)^γ`, con `W` el armamento total y `γ` =
+  `exponenteArmas`.
+- **Ataque** (paso 6b): con probabilidad `frecuenciaAtaque`, el organismo con `W > 0` prueba una
+  de las 8 casillas vecinas; si hay alguien, se lo come con probabilidad `Σ eᵢ · v′ᵢ / 100` y gana
+  `aprovechamientoPresa · E′`, sin pasar de su capacidad. La presa muere en el acto.
+- **Defensa de pago** (`defensaDePago = si`): el gen `gasto` (`m ≥ 0`) es energía que se paga en
+  cada ciclo (paso 2), y la probabilidad de ser comido se multiplica por
+  `1 / (1 + m / costeDefensaMitad)`. Muta sumando `sigmaGastoDefensa · N(0,1)`, con rebote en 0.
+- **Gen de parentesco** (`parentesco = si`, apagado por defecto): el del experimento 6, con sus
+  mismos parámetros. No se ataca a quien tenga un grado menor que el umbral propio.
+- **Repartos testigo** (`testigosArmas = si`): dos repartos más de `n` cifras que mutan igual y no
+  hacen nada.
+- **Siembra**: los repartos, uniformes sobre todas las combinaciones; con `siembraArmas = plantas`,
+  todos sin armas.
+- Contabilidad: usa `encuentros`, `muertesDepredacion` e `ingresoPresas`, y añade `gastoDefensa`
+  (que va también dentro del gasto fijo).
 
 ## Reproducción sexual y ambiente que cambia (experimento 23)
 

@@ -1,6 +1,6 @@
 # Traspaso — Artículo «Callejones con puerta trasera» (Ecosystems2027)
 
-Actualizado: 2026-12-28 (07:48, hora de Madrid) · Sesiones previas: 3 (la última, EXP T33 del lanzador, s-20261228T063853-53632904)
+Actualizado: 2026-12-28 (18:20, hora de Madrid) · Sesiones previas: 3 (la última, EXP T33 del lanzador, s-20261228T063853-53632904)
 
 El traspaso general del proyecto es `traspaso-ecosystems2027.md`, y el del experimento 8,
 `traspaso-experimento-8.md`. Este archivo lleva solo el artículo.
@@ -27,20 +27,19 @@ bajas defensas y plantas muy defendidas), sacar conclusiones y contarlo en un ar
   - Citas añadidas: Steinberg y Ostermeier (2016) y de Vos y otros (2015), comprobadas en Crossref. Ofria y Adami (1999) y Weissman y otros
     (2009) no hacían falta para lo que dice el texto.
   - Título y cabecera se sostienen (la puerta trasera existe): no se ha propuesto otro.
-- **Artifact privado SIN ACTUALIZAR**: sigue con la segunda versión. https://claude.ai/artifact/AETHdJuyxKE6YtDKBd2Y7q
-  (slug `4ac31dde-8973-42fc-ac8b-8b367b094510`, versión `1798324835-0a0c`). La sesión de la tarea 33 no tenía `publish_files` ni `get_artifact`.
+- **Artifact privado, al día** con la tercera versión (2026-12-28, 18:19): https://claude.ai/artifact/AETHdJuyxKE6YtDKBd2Y7q
+  (slug `4ac31dde-8973-42fc-ac8b-8b367b094510`, versión `1798478345-9ace`).
 - Comprobado: claro, oscuro y 375 px (sin desbordamiento); 767 tests en verde; el motor (`js/`) no cambia.
 - La cola ya no tiene nada del artículo. La rama `articulo-callejones` (worktree `.claude/worktrees/articulo-callejones`) queda igual que `main`.
 
 ## Siguiente paso
 
-1. **Publicar la tercera versión en el artifact**, desde una sesión que tenga `publish_files`: comprobar con `get_artifact` que la versión
-   sigue siendo `1798324835-0a0c` y subir `articulos/callejones-evolutivos/index.html` de `origin/main` al mismo slug. No crear otro ni cambiar quién lo ve.
+1. Hecho (2026-12-28): tercera versión subida al artifact.
 2. Que Juan Luis lea la tercera versión (los hallazgos 8.P y C1 a C5 siguen «sin revisar por Juan Luis»).
 3. Al fusionar `tests-herramientas`: quitar de «Cómo repetirlo» que la versión de `analizar-genealogia.mjs` del umbral por latitud no está en
    la rama principal (lo de `puerta-trasera-genealogia.mjs` ya se quitó: está en `main`).
 
-Banda de modelo para retomar: MEDIO para publicar el artifact; ALTO (Opus, esfuerzo Alto) si hay que reescribir conclusiones.
+Banda de modelo para retomar: ALTO (Opus, esfuerzo Alto) si hay que reescribir conclusiones.
 
 ## Decisiones tomadas
 

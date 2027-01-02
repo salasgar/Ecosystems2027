@@ -1,6 +1,6 @@
 # Traspaso — Ecosystems2027, experimento 18 (callejones evolutivos en el cromosoma)
 
-Actualizado: 2026-12-27
+Actualizado: 2026-12-30
 
 Se trabaja en el worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/worktrees/experimento-18` (rama `experimento-18`).
 
@@ -9,14 +9,12 @@ Se trabaja en el worktree `/Users/salasgar/Documents/git/Ecosystems2027/.claude/
 - **Fusionado en `main` y subido** el 2026-12-27.
 - Hecho: motor (`copiasGen`), tests, los ocho bloques, análisis, ficha, hallazgos 18.1 a 18.7 (sin revisar por Juan Luis), descripción de la app y el
   cálculo sin simular (`herramientas/callejones-estatico.mjs`, `resultados/estatico.txt`).
-- En la cola de la jornada, `exp18-ampliacion` (unos 115 minutos): 12 letras y tabla 2 durante 100 años. Es un añadido: irá en un commit aparte. Hasta que empiece no hay que
-  tocar `js/` en este worktree, porque copia el código al empezar.
+- Ampliación de 100 años corrida (28-12) y escrita en la ficha (30-12), con los hallazgos 18.3, 18.5 y 18.7 ajustados; sin revisar por Juan Luis.
 
 ## Siguiente paso
 
-Cuando acabe `exp18-ampliacion`: leer `resultados/ampliacion.txt` (en el worktree), aplicar los criterios del apartado «Ampliación» de la ficha, que están escritos de
-antes, contar el resultado allí y ajustar los hallazgos 18.3 y 18.5. Para por qué se sale (manda el código o pasar del techo), leer antes «Qué puede decir la ampliación de por qué se sale»: lo
-normal es que no lo distinga.
+Revisión por otro agente y fusión en `main`. Para después, en la ficha: «Lo que queda para después» (¿es la caza lo que abre la puerta?; ¿por qué se sale
+con la tabla 2?, que se separaría comparando las tablas 1 y 5 con muchos linajes).
 
 ## Decisiones que no hay que rehacer
 

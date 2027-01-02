@@ -287,7 +287,7 @@ if (!isMainThread) {
   });
   if (!o.serie || !o.salida) { console.error('Faltan --serie y --salida.'); process.exit(1); }
   const p = crearMundo(parametros, 1).p;
-  if (p.cromosoma !== 'si' || p.reproduccionCromosoma !== 'si' || p.mutacionLongitud > 0) {
+  if (p.cromosoma !== 'si' || p.reproduccionCromosoma !== 'si' || p.mutacionLongitud > 0 || p.mutacionLongitudCiclo > 0) {
     console.error('Hacen falta cromosoma = si, reproduccionCromosoma = si y longitud fija.'); process.exit(1);
   }
   mkdirSync(o.salida, { recursive: true });

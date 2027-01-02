@@ -73,6 +73,43 @@ y abrir <http://localhost:8027>. No hay nada que instalar ni que compilar.
   ciclo exacto desde el que actúa, y en `parametrosIniciales`, los del principio. Al importar
   se ponen los últimos valores (`parametros`); los cambios no se repiten solos.
 
+## Enlaces a una configuración
+
+Un enlace puede abrir la app con un experimento, unos parámetros cambiados y una semilla ya
+puestos. Al final del panel de parámetros hay dos botones que copian el de lo que hay en ese
+momento en el panel:
+
+- «Copiar enlace a esta configuración» da uno corto, con lo que cambia respecto a la ficha del
+  experimento. Si más adelante se cambia la ficha, el enlace abre otra cosa, y la app lo avisa.
+- «Copiar enlace completo, para publicar» da uno de unos 4700 caracteres, con todos los
+  parámetros: abre siempre los mismos, aunque se cambie la ficha.
+
+También se pueden escribir a mano. Tres ejemplos:
+
+- El experimento 6, tal como está en su ficha:
+  <https://salasgar.github.io/Ecosystems2027/#exp=06>
+- El 8 con cinco veces más mutación y otra semilla:
+  <https://salasgar.github.io/Ecosystems2027/#exp=08&semilla=7&mutacionLetra=0.01>
+- La segunda parte del 8 con otra semilla, que se pone en marcha sola a la máxima velocidad:
+  <https://salasgar.github.io/Ecosystems2027/#exp=08/capacidades&semilla=2&auto=1&ritmo=max>
+
+Detrás de `#` van pares `clave=valor` separados por `&`, en cualquier orden:
+
+| Clave | Qué es |
+|---|---|
+| `exp` | El número del experimento, y su parte si la tiene (`08/capacidades`). Sin ella, parámetros libres, a partir de los valores por defecto. |
+| `ficha` | Huella de la ficha con la que se hizo el enlace, para avisar si ha cambiado. La pone el botón; a mano no hace falta. |
+| `semilla` | Un entero entre 0 y 4294967295. Sin ella, la de la ficha. |
+| `auto` | `1` para que se ponga en marcha sola. Los botones no lo escriben: se añade a mano. |
+| `ritmo` | `20`, `100`, `1000` o `max`, como en el selector «Ritmo». También se añade a mano. |
+| cualquier parámetro | Su clave en `js/motor/parametros.js`, con punto decimal. Solo hacen falta los que cambian respecto a la ficha. |
+
+Lo que el enlace no dice sale de la ficha del experimento, así que un enlace antiguo sigue
+valiendo cuando se añaden parámetros nuevos. `auto` y `ritmo` solos no abren nada: hace falta un
+experimento, una semilla o algún parámetro. Un parámetro desconocido o un valor que no vale se
+ignora, y se avisa encima de los parámetros. En cuanto se cambia algo en el panel, el enlace
+desaparece de la barra de direcciones, porque ya no dice lo que hay.
+
 ## Herramientas sin interfaz
 
 ```
@@ -174,6 +211,8 @@ js/ui/           mapa, panel de parámetros y gráficas en canvas
   visibles.js      qué parámetros y qué colores del mapa se enseñan: solo los que hacen algo
                    con lo que hay puesto (al añadir un parámetro, ponerle aquí su regla)
   visibles-graficas.js  lo mismo para las gráficas, sus líneas y las pestañas
+  enlaces.js       direcciones que abren la app con una configuración: escribirlas y leerlas
+  direccion.js     cuándo se abre el enlace de la dirección y cuándo se quita
 tests/           node --test
 herramientas/    rendimiento, calibración, lotes, linajes, especies, desplazamiento,
                  muertes y cría

@@ -1,0 +1,79 @@
+
+150 letras, 1 tipo de ataque, años 50 a 100
+semilla | muertes por depredación | ídem, con la medida antigua | comidos al día | otras muertes al día | viven de la luz | energía de presas | organismos
+201 | 5,8 % | 5,4 % | 3,5 | 57,7 | 99,6 % | 0,1 % | 2047
+202 | 5,9 % | 5,7 % | 3,6 | 57,5 | 99,6 % | 0,1 % | 2046
+203 | 4,4 % | 4,2 % | 2,7 | 57,7 | 99,7 % | 0,1 % | 2047
+204 | 6,6 % | 5,7 % | 4,1 | 57,6 | 99,4 % | 0,1 % | 2046
+205 | 5,7 % | 5,2 % | 3,5 | 57,7 | 99,5 % | 0,1 % | 2047
+206 | 7,2 % | 6,7 % | 4,5 | 57,6 | 99,5 % | 0,1 % | 2046
+207 | 6,1 % | 5,9 % | 3,7 | 57,5 | 99,5 % | 0,1 % | 2047
+208 | 6,7 % | 6,2 % | 4,2 | 57,6 | 99,5 % | 0,1 % | 2047
+medias de 8 [IC 95 %]: depredación 6,1 [5,3 a 6,8] % · con la medida antigua 5,6 [5,0 a 6,2] % · comidos 3,7 [3,3 a 4,2] · otras 57,6 [57,6 a 57,7] · de la luz 99,5 [99,4 a 99,6] % · energía de presas 0,11 [0,10 a 0,12] %
+extinguidas ya asentadas: 0 de 8 (IC 0-37 %) · arranques fallidos: 0 de 8
+
+150 letras, 4 tipos de ataque, años 50 a 100
+semilla | muertes por depredación | ídem, con la medida antigua | comidos al día | otras muertes al día | viven de la luz | energía de presas | organismos
+201 | 39,9 % | 31,0 % | 38,3 | 57,5 | 99,3 % | 1,1 % | 2031
+202 | 35,8 % | 25,4 % | 32,4 | 58,0 | 99,1 % | 1,0 % | 2039
+203 | 44,3 % | 27,1 % | 46,9 | 59,1 | 98,6 % | 1,3 % | 2025
+204 | 34,8 % | 23,7 % | 30,9 | 58,0 | 98,9 % | 0,9 % | 2029
+205 | 33,3 % | 23,9 % | 28,8 | 57,9 | 99,2 % | 0,9 % | 2042
+206 | 54,4 % | 36,7 % | 68,5 | 57,3 | 98,6 % | 2,0 % | 2010
+207 | 45,6 % | 28,6 % | 48,3 | 57,5 | 99,2 % | 1,4 % | 2035
+208 | EXTINGUIDA ya asentada: última muestra, año 64,6; llegó a 2048 organismos
+209 | 60,4 % | 45,1 % | 87,7 | 57,6 | 98,7 % | 2,6 % | 2003
+210 | 52,9 % | 35,4 % | 64,7 | 57,6 | 98,5 % | 1,9 % | 2009
+211 | 44,9 % | 28,1 % | 47,2 | 58,0 | 99,1 % | 1,4 % | 2033
+212 | 41,0 % | 27,0 % | 40,1 | 57,8 | 99,1 % | 1,2 % | 2030
+medias de 11 [IC 95 %]: depredación 44,3 [38,5 a 50,1] % · con la medida antigua 30,2 [25,8 a 34,6] % · comidos 48,5 [36,3 a 60,8] · otras 57,8 [57,5 a 58,2] · de la luz 98,9 [98,7 a 99,1] % · energía de presas 1,43 [1,08 a 1,79] %
+extinguidas ya asentadas: 1 de 12 (IC 0-38 %) · arranques fallidos: 0 de 12
+
+300 letras, 1 tipo de ataque, años 50 a 100
+semilla | muertes por depredación | ídem, con la medida antigua | comidos al día | otras muertes al día | viven de la luz | energía de presas | organismos
+201 | 6,0 % | 5,5 % | 3,7 | 57,7 | 99,5 % | 0,1 % | 2047
+202 | 6,0 % | 5,4 % | 3,7 | 57,6 | 99,5 % | 0,1 % | 2047
+203 | 6,6 % | 6,0 % | 4,1 | 57,5 | 99,6 % | 0,1 % | 2047
+204 | arranque fallido: última muestra, año 10,1; llegó a 125 organismos
+205 | 7,6 % | 6,5 % | 4,7 | 57,6 | 99,4 % | 0,1 % | 2047
+206 | 5,9 % | 5,3 % | 3,6 | 57,8 | 99,6 % | 0,1 % | 2047
+207 | 6,7 % | 5,4 % | 4,2 | 57,9 | 99,7 % | 0,1 % | 2047
+208 | 6,1 % | 6,0 % | 3,8 | 57,5 | 99,6 % | 0,1 % | 2046
+medias de 7 [IC 95 %]: depredación 6,4 [5,9 a 7,0] % · con la medida antigua 5,7 [5,3 a 6,2] % · comidos 4,0 [3,6 a 4,3] · otras 57,7 [57,5 a 57,8] · de la luz 99,5 [99,5 a 99,6] % · energía de presas 0,12 [0,11 a 0,13] %
+extinguidas ya asentadas: 0 de 7 (IC 0-41 %) · arranques fallidos: 1 de 8
+
+300 letras, 4 tipos de ataque, años 50 a 100
+semilla | muertes por depredación | ídem, con la medida antigua | comidos al día | otras muertes al día | viven de la luz | energía de presas | organismos
+201 | 43,0 % | 29,0 % | 43,7 | 57,9 | 99,0 % | 1,3 % | 2032
+202 | 36,0 % | 23,4 % | 32,5 | 57,7 | 99,2 % | 1,0 % | 2041
+203 | 48,0 % | 29,0 % | 53,1 | 57,6 | 98,9 % | 1,6 % | 2020
+204 | 47,7 % | 32,7 % | 52,6 | 57,6 | 98,8 % | 1,5 % | 2021
+205 | 60,3 % | 44,6 % | 86,8 | 57,1 | 98,6 % | 2,5 % | 1995
+206 | 30,1 % | 21,9 % | 25,0 | 58,0 | 99,1 % | 0,8 % | 2042
+207 | 31,9 % | 24,3 % | 26,5 | 56,6 | 98,8 % | 0,8 % | 2001
+208 | 35,2 % | 26,2 % | 31,5 | 57,8 | 99,1 % | 0,9 % | 2037
+209 | 59,0 % | 39,5 % | 82,7 | 57,5 | 98,5 % | 2,4 % | 2004
+210 | 20,2 % | 17,5 % | 14,6 | 57,8 | 99,4 % | 0,4 % | 2046
+211 | 59,1 % | 44,3 % | 83,9 | 58,1 | 98,5 % | 2,4 % | 2016
+212 | 38,6 % | 27,0 % | 36,5 | 58,0 | 98,8 % | 1,1 % | 2035
+medias de 12 [IC 95 %]: depredación 42,4 [34,3 a 50,5] % · con la medida antigua 29,9 [24,4 a 35,5] % · comidos 47,5 [31,6 a 63,3] · otras 57,6 [57,4 a 57,9] · de la luz 98,9 [98,7 a 99,1] % · energía de presas 1,39 [0,93 a 1,85] %
+extinguidas ya asentadas: 0 de 12 (IC 0-26 %) · arranques fallidos: 0 de 12
+
+>> 4A. Puntos que añaden cuatro tipos sobre uno, 150 letras: 38,2 [32,4 a 44,1]
+   VEREDICTO: SE CONFIRMA: añaden depredación
+>> 4B. Parte de las muertes con cuatro tipos, 150 letras: 44,3 [38,5 a 50,1] %; publicado, 31 %; estimado por la auditoría, 46 %
+   VEREDICTO: la cifra publicada SE QUEDA CORTA; la de la auditoría cabe en el intervalo
+   De dónde sale la distancia con lo publicado, 150 letras (sin veredicto): con la medida antigua, estas simulaciones dan 30,2 [25,8 a 34,6] % (publicado, 31 %); dividiendo totales sale 14,1 [11,8 a 16,5] puntos más
+>> 4C. Comidos al día, veces, 150 letras: 12,4 [9,6 a 16,1]
+   VEREDICTO: la estimación de la auditoría (por 15) cabe en el intervalo
+>> 4D. Las demás muertes al día, veces, 150 letras: 1,00 [1,00 a 1,01]
+   VEREDICTO: NO CAMBIAN
+>> 4A. Puntos que añaden cuatro tipos sobre uno, 300 letras: 36,0 [27,9 a 44,1]
+   VEREDICTO: SE CONFIRMA: añaden depredación
+>> 4B. Parte de las muertes con cuatro tipos, 300 letras: 42,4 [34,3 a 50,5] %; publicado, 25 %; estimado por la auditoría, 36 %
+   VEREDICTO: la cifra publicada SE QUEDA CORTA; la de la auditoría cabe en el intervalo
+   De dónde sale la distancia con lo publicado, 300 letras (sin veredicto): con la medida antigua, estas simulaciones dan 29,9 [24,4 a 35,5] % (publicado, 25 %); dividiendo totales sale 12,5 [9,4 a 15,6] puntos más
+>> 4C. Comidos al día, veces, 300 letras: 10,6 [7,4 a 15,1]
+   VEREDICTO: la estimación de la auditoría (por 7) NO cabe en el intervalo
+>> 4D. Las demás muertes al día, veces, 300 letras: 1,00 [0,99 a 1,00]
+   VEREDICTO: NO CAMBIAN

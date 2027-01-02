@@ -15,8 +15,8 @@
 import { conDistanciaHeredable } from '../motor/mundo.js';
 import { CIFRAS } from '../motor/cifras.js';
 import {
-  conCromosoma, conRutas, conMedio, conReparto, conDosTipos, conAtaque, conParentesco,
-  testigosPagan, varia, velocidadEsGen, seMueven, conHerederos, conRumbo,
+  conCromosoma, conRutas, conMedio, conReparto, conDosTipos, conAtaque, conCaza, conParentesco,
+  conLongitudVariable, testigosPagan, varia, velocidadEsGen, seMueven, conHerederos, conRumbo,
 } from './visibles.js';
 
 /** La luz depende de la latitud. */
@@ -36,7 +36,7 @@ const testigoVelocidad = (p) => seMueven(p) && velocidadEsGen(p);
 const REGLAS = {
   // Población
   muertesAzar: (p) => p.mortalidad > 0,
-  muertesDepredacion: conAtaque,
+  muertesDepredacion: conCaza,
 
   // Genes. Uno que es igual en todos y no muta no enseña nada.
   'g-gen-vel': seMueven,
@@ -89,8 +89,8 @@ const REGLAS = {
   defensa2Media: conDosTipos,
   preferenciaAtaque1Media: (p) => conDosTipos(p) && p.eleccionAtaque === 'hereditaria',
   neutraMedia: (p) => p.capacidades !== 'no' && p.caracteristicaNeutra === 'si',
-  'g-cap-letras': (p) => conCromosoma(p) && p.herenciaCromosoma === 'si' && p.mutacionLongitud > 0,
-  'g-cap-genoma': (p) => conCromosoma(p) && p.herenciaCromosoma === 'si' && p.mutacionLongitud > 0,
+  'g-cap-letras': conLongitudVariable,
+  'g-cap-genoma': conLongitudVariable,
   'g-cap-muertes': conAtaque,
   // En el triángulo, la fotosíntesis es lo que les falta al ataque y a la defensa para sumar
   // 100. Con cromosoma son niveles sueltos, que no suman 100: diría una fotosíntesis falsa.

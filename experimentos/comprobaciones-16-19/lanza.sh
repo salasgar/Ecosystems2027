@@ -21,7 +21,7 @@ longitud() {
   local n=$1-$2 semillas=7,8,9,10,11,12 min=$3 anios=$4; [ "$2" = b ] && semillas=13,14,15,16,17,18; shift 4
   [ -s "$R/longitud/$n.json" ] && return
   cabe "$min" || { dicho "$n: no cabe en lo que queda de tanda"; return; }
-  if nice -n 5 "$NODO" herramientas/longitud-cromosoma.mjs --parametros experimentos/19-longitud-del-cromosoma/parametros.json --hilos "$H" \
+  if nice -n 5 "$NODO" herramientas/longitud-cromosoma.mjs --parametros experimentos/19-longitud-del-cromosoma/parametros-por-letra.json --hilos "$H" \
       --semillas $semillas --anios "${ANIOS_LONGITUD:-$anios}" --salida "$R/longitud/$n.csv" --resumenes "$T/$n.json" "$@" > "$R/longitud/$n.txt" 2> "$T/$n.log"; then
     mv "$T/$n.json" "$R/longitud/$n.json"; dicho "$n: $(grep '^Letras:' "$R/longitud/$n.txt")" # el .json, el último: dice que está entera
   else dicho "$n: ha fallado; ver $T/$n.log"; fi

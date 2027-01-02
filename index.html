@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ecosystems 2027</title>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -25,6 +27,7 @@
       <div class="panel panel-mapa">
         <div class="marco-mapa">
           <canvas id="mapa" aria-label="Mapa del tablero: el norte está arriba y la longitud da la vuelta"></canvas>
+          <canvas id="mapa-previa" aria-hidden="true"></canvas>
           <div class="rotulo-polo norte">N</div>
           <div class="rotulo-polo sur">S</div>
         </div>
@@ -41,6 +44,7 @@
           </span>
           <span class="leyenda-categorias" id="leyenda-categorias" hidden></span>
           <span class="leyenda-categorias" id="leyenda-sustancias" hidden></span>
+          <span class="leyenda-barrera"><i></i>Barrera</span>
           <span class="leyenda-nota" id="leyenda-noche">Lo sombreado es de noche.</span>
         </div>
         <p class="ficha" id="ficha">Pulsa en una casilla para ver el organismo que la ocupa.</p>
@@ -113,6 +117,27 @@
           </label>
           <label title="Sin marcar, el mapa se limita en altura para que se vean las gráficas a la vez."><input type="checkbox" id="c-mapa-grande"> Mapa a todo el ancho</label>
           <label title="Pinta todo el tablero como de día. Solo cambia el dibujo: la simulación sigue teniendo noches."><input type="checkbox" id="c-sin-noche"> Mapa sin día ni noche</label>
+        </div>
+        <div class="barreras">
+          <label title="Con «Ninguna», pulsar en el mapa enseña el organismo de la casilla. Con las demás se dibuja con el ratón; en las líneas, Escape cancela.">Barreras
+            <select id="s-herramienta">
+              <option value="ninguna">Herramienta: ninguna</option>
+              <option value="mano">A mano alzada</option>
+              <option value="recta">Línea recta</option>
+              <option value="discontinua">Línea discontinua</option>
+              <option value="nube">Nube de puntos</option>
+              <option value="borrar">Borrar</option>
+            </select>
+          </label>
+          <label>Grosor <input type="range" id="r-grosor" min="1" max="15" step="1" value="3"> <output id="o-grosor">3</output></label>
+          <label class="solo-discontinua" hidden>Raya <input type="number" id="i-raya" min="1" max="100" step="1" value="7"></label>
+          <label class="solo-discontinua" hidden>Hueco <input type="number" id="i-hueco" min="1" max="100" step="1" value="1"></label>
+          <label class="solo-nube" hidden title="Porcentaje de casillas del círculo del pincel que se vuelven barrera.">Densidad (%) <input type="number" id="i-densidad" min="1" max="100" step="1" value="10"></label>
+          <button id="b-quitar-barreras" type="button" title="Quita todas las barreras. Los organismos no se tocan.">Quitar todas</button>
+          <button id="b-exportar-barreras" type="button" title="Descarga barreras.txt, el formato que leen los experimentos.">Exportar barreras</button>
+          <button id="b-importar-barreras" type="button">Importar barreras</button>
+          <input type="file" id="f-barreras" accept=".txt,text/plain" hidden>
+          <p class="nota" id="barreras-info" role="status"></p>
         </div>
         <div class="paradas">
           <label>Parar a los
@@ -242,7 +267,7 @@
         </div>
       </div>
 
-      <section class="panel panel-descripcion" id="descripcion" aria-labelledby="descripcion-titulo" hidden>
+      <section class="panel panel-descripcion" id="descripcion" tabindex="-1" aria-labelledby="descripcion-titulo" hidden>
         <h2 id="descripcion-titulo">Sobre este experimento</h2>
         <div class="descripcion" id="descripcion-contenido"></div>
       </section>
@@ -286,6 +311,7 @@
             <!-- Una parte de un experimento con entrada propia: su subcarpeta, con sus parámetros y su descripción. -->
             <option value="08-cromosoma-circular/capacidades" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma">8 · Segunda parte: capacidades que compiten por el cromosoma</option>
             <option value="08-cromosoma-circular/sustancias" data-ficha="08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes">8 · Tercera parte: tóxicos en medio tablero</option>
+            <option value="16-especialistas-y-generalistas">16 · Especialistas y generalistas</option>
             <option value="24-parasitos">24 · Parásitos con un hospedador modelo</option>
             <option value="29-recursos-que-se-agotan">29 · Recursos que se agotan</option>
           </optgroup>
@@ -293,6 +319,8 @@
             <option value="26-trueque">26 · ¿Evoluciona el trueque?</option>
           </optgroup>
           <optgroup label="El medio físico">
+            <!-- data-barreras: la carpeta trae barreras.txt (sin él, no se pide y no sale un 404 en la consola). -->
+            <option value="05-barreras-geograficas" data-barreras>5 · Barreras geográficas</option>
             <option value="27-competencia-por-la-luz">27 · Competencia por la luz</option>
           </optgroup>
           <optgroup label="Tamaño y forma del cuerpo">
@@ -321,6 +349,12 @@
         <button id="b-exportar-csv" type="button">Exportar series (CSV)</button>
         <button id="b-guardar" type="button">Guardar simulación</button>
         <button id="b-cargar" type="button">Cargar simulación</button>
+        <button id="b-copiar-enlace" class="todo-el-ancho" type="button" title="Copia una dirección que abre la app con el experimento, los parámetros y la semilla que hay ahora en el panel.">Copiar enlace a esta configuración</button>
+        <button id="b-copiar-enlace-completo" class="todo-el-ancho" type="button" title="Como el anterior, pero con todos los parámetros: abre siempre lo mismo, aunque se cambie la ficha del experimento. Es mucho más largo.">Copiar enlace completo, para publicar</button>
+        <div id="enlace-copiado" class="todo-el-ancho" hidden>
+          <input type="text" id="t-enlace" readonly aria-label="Enlace a esta configuración">
+          <p class="nota" id="mensaje-enlace" role="status"></p>
+        </div>
         <input type="file" id="f-parametros" accept="application/json,.json" hidden>
         <input type="file" id="f-simulacion" accept=".eco" hidden>
       </div>

@@ -28,6 +28,7 @@ import { crearMundo, sembrar } from '../js/motor/mundo.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { activas, nivelesDe, letrasUtiles } from '../js/motor/cromosoma.js';
 import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 const NOMBRES = {
   fotosintesis: 'fotosíntesis', neutra: 'sin efecto', ataque: 'ataque', defensa: 'defensa',
@@ -37,19 +38,26 @@ const NOMBRES = {
   almacen: 'almacén', umbral: 'umbral', reserva: 'dote', distancia: 'distancia', longevidad: 'longevidad',
 };
 
-const media = (v) => {
+export const media = (v) => {
   const w = v.filter(Number.isFinite);
   return w.length ? w.reduce((a, b) => a + b, 0) / w.length : NaN;
 };
-const errorTipico = (v) => {
+export const errorTipico = (v) => {
   const w = v.filter(Number.isFinite);
   if (w.length < 2) return NaN;
   const m = media(w);
   return Math.sqrt(w.reduce((a, b) => a + (b - m) * (b - m), 0) / (w.length - 1) / w.length);
 };
 
+/** «media ± error típico» de los valores de las semillas, con `n` cifras en la media. */
+export const mediaConError = (v, n = 4) => {
+  const con = v.filter(Number.isFinite).length;
+  const falta = con > 0 && con < v.length ? ` (n = ${con} de ${v.length})` : '';
+  return `${f(media(v), n)} ± ${f(errorTipico(v), 2)}${falta}`;
+};
+
 /** Medidas del estado actual. No gasta azar ni cambia nada del mundo. */
-function medir(mundo, caps) {
+export function medir(mundo, caps) {
   const N = mundo.N;
   const letras = Array.from(mundo.letras.subarray(0, N)).sort((a, b) => a - b);
   const cuantil = (q) => (N > 0 ? letras[Math.min(N - 1, Math.floor(q * N))] : NaN);
@@ -102,10 +110,34 @@ function simular({ parametros, semilla, anios, muestra }) {
   parentPort.postMessage({ tipo: 'fin', semilla, finArranque: mundo.arranque.activo ? null : mundo.arranque.diaFin });
 }
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+/** Resumen de una semilla (segunda mitad de la simulación) a partir de sus muestras. `A`: días por año. */
+export function resumirSemilla(semilla, serie, anios, A, caps) {
+  const entre = (muestras, desde, hasta) => muestras.filter((x) => x.dia > desde * A && x.dia <= hasta * A && x.N > 0);
+  const { muestras, extincion, finArranque } = serie;
+  const encendida = finArranque !== null;
+  const vale = encendida && extincion === null;
+  const m = vale ? entre(muestras, anios / 2, anios) : [];
+  const de = (g) => media(m.map(g));
+  const ultima = muestras[muestras.length - 1];
+  const primera = m.length ? m[0] : null;
+  const muertes = primera ? ['depredacion', 'inanicion', 'azar'].map((k) => ultima[k] - primera[k]) : [NaN, NaN, NaN];
+  const enTramo = (a, b) => (vale ? media(entre(muestras, anios * a, anios * b).map((x) => x.letras)) : NaN);
+  return {
+    semilla, extincion, finArranque,
+    letras: de((x) => x.letras), utiles: de((x) => x.utiles), deMas: de((x) => x.letras - x.utiles),
+    desviacion: de((x) => x.desviacion), p10: de((x) => x.p10), p90: de((x) => x.p90), tope: de((x) => x.tope),
+    cuartos: [enTramo(0, 0.25), enTramo(0.25, 0.5), enTramo(0.5, 0.75), enTramo(0.75, 1)],
+    deriva: enTramo(0.75, 1) - enTramo(0.5, 0.75),
+    ocupacion: de((x) => x.ocupacion), energia: de((x) => x.energia),
+    depredacion: muertes[0] / (muertes[0] + muertes[1] + muertes[2]),
+    nacimientosPorAnio: primera ? ((ultima.nacimientos - primera.nacimientos) / (de((x) => x.N) * (ultima.dia - primera.dia))) * A : NaN,
+    nivel: Object.fromEntries(caps.map((c) => [c, de((x) => x.nivel[c])])),
+    con: Object.fromEntries(caps.map((c) => [c, de((x) => x.con[c])])),
+  };
+}
+
+export async function programa(argumentos) {
+  const { parametros, opciones } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6], anios: 100, muestra: 20, cadaCsv: 5,
     hilos: Math.max(1, Math.min(availableParallelism() - 2, 6)), salida: null, resumenes: null,
   });
@@ -147,36 +179,13 @@ if (!isMainThread) {
   });
 
   // --- Resumen de cada semilla.
-  const entre = (muestras, desde, hasta) => muestras.filter((x) => x.dia > desde * A && x.dia <= hasta * A && x.N > 0);
-  const resumenes = semillas.map((semilla) => {
-    const { muestras, extincion, finArranque } = series.get(semilla);
-    const encendida = finArranque !== null;
-    const vale = encendida && extincion === null;
-    const m = vale ? entre(muestras, anios / 2, anios) : [];
-    const de = (g) => media(m.map(g));
-    const ultima = muestras[muestras.length - 1];
-    const primera = m.length ? m[0] : null;
-    const muertes = primera ? ['depredacion', 'inanicion', 'azar'].map((k) => ultima[k] - primera[k]) : [NaN, NaN, NaN];
-    const enTramo = (a, b) => (vale ? media(entre(muestras, anios * a, anios * b).map((x) => x.letras)) : NaN);
-    return {
-      semilla, extincion, finArranque,
-      letras: de((x) => x.letras), utiles: de((x) => x.utiles), deMas: de((x) => x.letras - x.utiles),
-      desviacion: de((x) => x.desviacion), p10: de((x) => x.p10), p90: de((x) => x.p90), tope: de((x) => x.tope),
-      cuartos: [enTramo(0, 0.25), enTramo(0.25, 0.5), enTramo(0.5, 0.75), enTramo(0.75, 1)],
-      deriva: enTramo(0.75, 1) - enTramo(0.5, 0.75),
-      ocupacion: de((x) => x.ocupacion), energia: de((x) => x.energia),
-      depredacion: muertes[0] / (muertes[0] + muertes[1] + muertes[2]),
-      nacimientosPorAnio: primera ? ((ultima.nacimientos - primera.nacimientos) / (de((x) => x.N) * (ultima.dia - primera.dia))) * A : NaN,
-      nivel: Object.fromEntries(caps.map((c) => [c, de((x) => x.nivel[c])])),
-      con: Object.fromEntries(caps.map((c) => [c, de((x) => x.con[c])])),
-    };
-  });
+  const resumenes = semillas.map((semilla) => resumirSemilla(semilla, series.get(semilla), anios, A, caps));
 
   // --- Informe.
   const lineas = [];
   lineas.push('# Longitud del cromosoma (experimento 19)');
   lineas.push(`# ${p.columnas}×${p.filas}, ${anios} años, semillas ${semillas.join(',')}, muestra cada ${muestra} días`);
-  lineas.push(`# longitudCromosoma=${p.longitudCromosoma} mutacionLetra=${p.mutacionLetra} mutacionLongitud=${p.mutacionLongitud} costeLetra=${p.costeLetra} longitudMaxima=${p.longitudMaxima}`);
+  lineas.push(`# longitudCromosoma=${p.longitudCromosoma} mutacionLetra=${p.mutacionLetra} mutacionLongitudCiclo=${p.mutacionLongitudCiclo} mutacionLongitud=${p.mutacionLongitud} costeLetra=${p.costeLetra} longitudMaxima=${p.longitudMaxima}`);
   lineas.push(`# ganancia=${p.ganancia} mortalidad=${p.mortalidad} capacidades: ${caps.map((c) => NOMBRES[c]).join(', ')} toxicos=${p.toxicos} nutrientes=${p.nutrientes} repartoSustancias=${p.repartoSustancias}`);
   lineas.push('');
   lineas.push('Segunda mitad de la simulación. deriva = último cuarto menos tercero.');
@@ -185,7 +194,7 @@ if (!isMainThread) {
     lineas.push([r.semilla, f(r.letras, 4), f(r.utiles), f(r.deMas), f(r.desviacion), r.cuartos.map((x) => f(x, 4)).join(' / '), f(r.deriva),
       f(r.ocupacion), f(r.depredacion), f(r.nacimientosPorAnio), r.finArranque ?? 'no acaba', r.extincion ?? '—'].join(' | '));
   }
-  const conError = (g, n = 4) => `${f(media(resumenes.map(g)), n)} ± ${f(errorTipico(resumenes.map(g)), 2)}`;
+  const conError = (g, n = 4) => mediaConError(resumenes.map(g), n);
   lineas.push('');
   lineas.push(`Letras: ${conError((r) => r.letras)}   Útiles: ${conError((r) => r.utiles)}   De más: ${conError((r) => r.deMas)}   Deriva: ${conError((r) => r.deriva, 3)}`);
   lineas.push('');
@@ -210,3 +219,6 @@ if (!isMainThread) {
     writeFileSync(opciones.resumenes, JSON.stringify({ parametros: p, anios, muestra, resumenes }, null, 1) + '\n');
   }
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

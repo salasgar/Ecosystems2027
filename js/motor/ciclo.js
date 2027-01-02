@@ -32,6 +32,7 @@
 //      el salto; quien cambia de casilla se suelta de los que tuviera unidos.
 //   6b. (reparto en ataque, fotosíntesis y defensa) ataque a una casilla vecina;
 //       ver capacidades.js
+//   6b. (armas, experimento 16) ataque a una casilla vecina; ver armas.js
 //   6c. (con carroña, experimento 28) prueba una casilla y come de su carroña; ver
 //       carrona.js. Los que mueren en 5 y en 6b dejan la suya en su casilla, y al
 //       principio de cada ciclo se descompone una parte de toda la que haya.
@@ -65,13 +66,15 @@ import { nacerConUniones, moverUniones, soltar } from './uniones.js';
 import { vivirParasitos, nacerConParasitos, enterrarParasitos, moverParasitos } from './parasitos.js';
 import { repartirLuz, anotarLuz, nacerConLuz, moverLuz } from './luz.js';
 import { conTamano, nacerConTamano, ponerCuerpo } from './tamano.js';
-import { reponerArranque, gananciaEnDia } from './mundo.js';
+import { reponerArranque, gananciaEnDia, mutarLongitudEnVida } from './mundo.js';
+import { atacarConArmas, nacerConArmas, moverArmas } from './armas.js';
 import { comerciarTodos, puedeCriar, nacerConTrueque, moverTrueque } from './trueque.js';
 import { cogerSuelo, dejarRestos, nacerConSuelo, moverSuelo, gastoPorPedir } from './suelo.js';
 import { comerTodos, nacerConRecursos, moverRecursos } from './recursos.js';
 import { TABLA_NORMAL, entero32, geometrica } from './azar.js';
 import { conDistanciaHeredable } from './mundo.js';
 import { recalcularLuz, alEmpezarDia, reponer, PLANTA, HERBIVORO, CARNIVORO } from './mundo.js';
+import { segmentoToca } from './barreras.js';
 
 const DOS32 = 4294967296;
 const DOS_PI = 6.283185307179586;
@@ -120,7 +123,7 @@ export function avanzar(mundo, nCiclos) {
     testigoCap, testigoUmbral, testigoReserva, testigoFidelidad, gastoTestigo, kv3Testigo, pesoTestigo,
     candidato, nacimiento, yRef, movAcum, especie, rumbo, pasoX, pasoY, fidelidad,
     nivel, fuerza, distSemilla, tramo, finTramo, giro,
-    celda, fila, col, rejilla, rejillaAnimal, muertos,
+    celda, fila, col, rejilla, rejillaAnimal, muertos, barrera,
     semiancho, senSen, cosCos, distCol, cosHora, cont,
   } = mundo;
   const rastro = mundo.rastro || null; // rastro de linaje, si está activado
@@ -209,6 +212,7 @@ export function avanzar(mundo, nCiclos) {
   const cLetra = conCromosoma ? p.costeLetra : 0;
   const letras = mundo.letras;
   let cGastoCrom = 0;
+  const mutaEnVida = conCromosoma && p.mutacionLongitudCiclo > 0;
   // Uniones entre madre e hija (experimento 25). Apagadas, las dos valen `null`.
   const uniones = mundo.uniones === null ? null : mundo.uniones.mascara;
   const ancla = p.anclaUnida === 'si' ? uniones : null;
@@ -220,6 +224,12 @@ export function avanzar(mundo, nCiclos) {
   // Carroña (experimento 28). Apagada, `null`, y no se ejecuta ninguna de sus ramas.
   const { carronero, luzGanada } = mundo;
   const p8 = 8 * p.mortalidad;
+  // Armas y talones de Aquiles (experimento 16): con 0 armas, ninguna de las ramas
+  // `conArmas` se ejecuta ni se gasta azar.
+  const conArmas = mundo.armas !== null;
+  const armTotal = conArmas ? mundo.armas.total : null;
+  const armLuz = conArmas ? mundo.armas.factorLuz : null;
+  const armGasto = conArmas && p.defensaDePago === 'si' ? mundo.armas.gasto : null;
   const kMinimo = p.vecinasMinimas;
   const alfa = p.expVelocidad;
   const beta = p.expPeso;
@@ -242,6 +252,10 @@ export function avanzar(mundo, nCiclos) {
   const presas = new Int32Array(8); // herbívoros vecinos de un carnívoro
   const mitad = n / 2;
   const dosPiSobreN = DOS_PI / n;
+  // Barreras: en las dos rejillas valen -2 (ni libres ni ocupadas). Sin barreras no se hace ningún trabajo extra.
+  const hayBarreras = mundo.nBarreras > 0;
+  const cortaSalto = hayBarreras && p.saltarBarreras === 'no';
+  const cortaCria = hayBarreras && p.criasTrasBarrera === 'no';
 
   // Estado del generador sfc32 en variables locales. En los dos puntos calientes
   // (salto y sondeo de casilla) las cuentas van escritas en línea, sin llamadas:
@@ -258,6 +272,7 @@ export function avanzar(mundo, nCiclos) {
   let cNacimientos = 0, cInanicion = 0, cAzar = 0;
   let cSaltos = 0, cIntentados = 0, cLogrados = 0;
   let cComida = 0, cAtaque = 0, cSemPerdidas = 0, cPlantasComidas = 0, cAtaques = 0, cCazas = 0, cSemillas = 0;
+  let cGastoDefensa = 0;
 
   let N = mundo.N;
   let t = mundo.t;
@@ -291,7 +306,7 @@ export function avanzar(mundo, nCiclos) {
       }
       // Reposición del arranque (cadena trófica): los repuestos entran al final de
       // la lista, como las crías, y actúan ya en este ciclo.
-      if (cadena && (t < mundo.finArranque[HERBIVORO] || t < mundo.finArranque[CARNIVORO])) {
+      if (cadena && mundo.finArranque.some((fin) => t < fin)) {
         est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
         mundo.t = t;
         mundo.N = N;
@@ -320,6 +335,8 @@ export function avanzar(mundo, nCiclos) {
     if (conParasitos) vivirParasitos(mundo, N0, t);
     let i = Math.floor((entero32(est) / DOS32) * N0);
     const sentido = (entero32(est) & 1) === 1 ? 1 : -1;
+    // Letras que se insertan o se borran en vida (experimento 19), antes de los turnos.
+    if (mutaEnVida) mutarLongitudEnVida(mundo, N0, est);
     if (conTrueque) comerciarTodos(mundo, N0, i, sentido, est);
     if (conRecursos) { mundo.t = t; comerTodos(mundo, N0, i, sentido, est); }
     ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
@@ -364,6 +381,8 @@ export function avanzar(mundo, nCiclos) {
       }
       // Con capacidades, de la luz solo se recibe la parte que diga la fotosíntesis.
       if (hayCap && gan > 0) gan *= capProporcional ? porReserva * fotosintesis[i] * E : 0.01 * fotosintesis[i];
+      // Con armas, lo mismo: la parte (F/100)^γF.
+      if (conArmas && gan > 0) gan *= armLuz[i];
       if (conSuelo) gan = cogerSuelo(mundo, i, f * n + cl, gan);
       if (conCuerpo) gan *= captacion[i]; // la luz, según la superficie del cuerpo
       // Nutrientes de la casilla: se suman a la luz, según lo que el organismo absorba.
@@ -408,6 +427,13 @@ export function avanzar(mundo, nCiclos) {
         E -= gr;
         cGastoFijo += gr;
         cGastoReserva += gr;
+      }
+      // Defensa de pago (experimento 16): lo que el gen de cada uno diga, en cada ciclo.
+      if (armGasto !== null) {
+        const gd = armGasto[i];
+        E -= gd;
+        cGastoFijo += gd;
+        cGastoDefensa += gd;
       }
       // Lo que cuestan los genes de la captura y de la altura.
       if (luzDe !== null && nv === PLANTA) {
@@ -562,7 +588,8 @@ export function avanzar(mundo, nCiclos) {
             } else {
               cIntentados++;
               const destino = nf * n + nc;
-              if (rej[destino] < 0) {
+              // `< 0` primero: sin barreras basta, y es más rápido que `=== -1` (una barrera vale -2).
+              if (rej[destino] < 0 && (!hayBarreras || (rej[destino] === -1 && !(cortaSalto && segmentoToca(barrera, n, m, x[i], y[i], dx, dy))))) {
                 if (uniones !== null) soltar(mundo, celda[i]);
                 rej[celda[i]] = -1;
                 rej[destino] = i;
@@ -577,7 +604,7 @@ export function avanzar(mundo, nCiclos) {
                 cc = nc;
                 cLogrados++;
               }
-              // Si está ocupada, el salto se revierte: energía gastada para nada.
+              // Si está ocupada o hay una barrera, el salto se revierte: energía gastada para nada.
             }
           } else {
             cIntentados++; // se salía por un polo: también se revierte
@@ -607,6 +634,24 @@ export function avanzar(mundo, nCiclos) {
           }
         }
 
+        // 6b. Ataque con armas (experimento 16). Con probabilidad `frecuenciaAtaque` prueba
+        // una de las 8 casillas vecinas; si hay alguien, se lo come con la probabilidad
+        // que den sus armas y las vulnerabilidades del otro (armas.js, atacarConArmas).
+        if (conArmas && armTotal[i] > 0) {
+          tt = (((ra + rb) | 0) + rd) | 0;
+          rd = (rd + 1) | 0;
+          ra = rb ^ (rb >>> 9);
+          rb = (rc + (rc << 3)) | 0;
+          rc = (rc << 21) | (rc >>> 11);
+          rc = (rc + tt) | 0;
+          if ((tt >>> 3) < umbralAtaque) {
+            mundo.nMuertosCiclo = nMuertos;
+            est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
+            E = atacarConArmas(mundo, i, tt & 7, ff, cc, E, C, t, est);
+            ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
+            nMuertos = mundo.nMuertosCiclo;
+          }
+        }
         // 6c. Comer carroña (experimento 28).
         if (carronero !== null && carronero[i] > 0) {
           est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
@@ -708,15 +753,18 @@ export function avanzar(mundo, nCiclos) {
               est[0] = ra; est[1] = rb; est[2] = rc; est[3] = rd;
               const ang = (DOS_PI * entero32(est)) / DOS32;
               ra = est[0]; rb = est[1]; rc = est[2]; rd = est[3];
-              sy = y[i] + d * Math.sin(ang);
+              const sdy = d * Math.sin(ang);
+              sy = y[i] + sdy;
               hf = Math.floor(sy + 0.5);
               if (hf >= 0 && hf < m) {
-                sx = x[i] + d * Math.cos(ang);
+                const sdx = d * Math.cos(ang);
+                sx = x[i] + sdx;
                 if (sx < -0.5 || sx >= n - 0.5) sx -= n * Math.floor((sx + 0.5) / n);
                 hc = Math.floor(sx + 0.5);
                 if (hc >= n) { hc = 0; sx -= n; }
                 const de = hf * n + hc;
-                if (rejilla[de] < 0) destino = de; // ocupada también si cae en la suya
+                // Ocupada también si cae en la suya. La semilla es una cría: `criasTrasBarrera` dice si cruza barreras.
+                if (rejilla[de] < 0 && (!hayBarreras || (rejilla[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, x[i], y[i], sdx, sdy))))) destino = de;
               }
               if (destino < 0) cSemPerdidas += dada;
             }
@@ -741,7 +789,8 @@ export function avanzar(mundo, nCiclos) {
                 hc = Math.floor(sx + 0.5);
                 if (hc >= n) { hc = 0; sx -= n; }
                 const de = hf * n + hc;
-                if (rej[de] < 0) destino = de; // ocupada también si cae en la suya
+                // Ocupada también si cae en la suya; una barrera (-2) no es libre, y `criasTrasBarrera` dice si cruza barreras.
+                if (rej[de] < 0 && (!hayBarreras || (rej[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, x[i], y[i], d * TABLA_COSENO[ang], d * TABLA_SENO[ang]))))) destino = de;
               }
             }
           } else if (E >= dada + coste + costeT) {
@@ -780,7 +829,7 @@ export function avanzar(mundo, nCiclos) {
               else if (hc >= n) hc -= n;
               if (hc < 0 || hc >= n) hc = ((hc % n) + n) % n; // radios mayores que el tablero
               const de = hf * n + hc;
-              if (rej[de] < 0) destino = de;
+              if (rej[de] < 0 && (!hayBarreras || (rej[de] === -1 && !(cortaCria && segmentoToca(barrera, n, m, cc, ff, dc[idx], df[idx]))))) destino = de; // dc y df: las de la que nace unida, si es el caso
             }
           }
           // Reproducción sexual (experimento 23): con quién se cruza, si se cruza, y lo que cuesta.
@@ -892,6 +941,7 @@ export function avanzar(mundo, nCiclos) {
                   ataque2[j] = ataque2[i]; defensa2[j] = defensa2[i]; neutra[j] = neutra[i];
                   preferenciaAtaque1[j] = preferenciaAtaque1[i];
                 }
+                if (conArmas) nacerConArmas(mundo, i, j, est);
                 if (conTrueque) nacerConTrueque(mundo, i, j, hc, est);
                 if (carronero !== null) nacerConCarrona(mundo, i, j);
                 if (conRutas) nacerConRutas(mundo, i, j, est);
@@ -1001,6 +1051,7 @@ export function avanzar(mundo, nCiclos) {
         celda[hueco] = celda[u]; fila[hueco] = fila[u]; col[hueco] = col[u];
         if (rastro !== null) rastro.copyWithin(hueco * largoRastro, u * largoRastro, (u + 1) * largoRastro);
         if (vida !== null) vida.copyWithin(4 * hueco, 4 * u, 4 * u + 4);
+        if (conArmas) moverArmas(mundo, hueco, u);
         ataque[hueco] = ataque[u]; fotosintesis[hueco] = fotosintesis[u]; defensa[hueco] = defensa[u];
         parentesco[hueco] = parentesco[u]; umbralParentesco[hueco] = umbralParentesco[u];
         ataque2[hueco] = ataque2[u]; defensa2[hueco] = defensa2[u]; neutra[hueco] = neutra[u];
@@ -1058,6 +1109,7 @@ export function avanzar(mundo, nCiclos) {
   cont.ataques += cAtaques;
   cont.cazas += cCazas;
   cont.semillas += cSemillas;
+  cont.gastoDefensa += cGastoDefensa;
   if (luzDe !== null) {
     cont.gastoLuz += cGenesLuz;
     anotarLuz(mundo);

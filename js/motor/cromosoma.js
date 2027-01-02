@@ -68,11 +68,13 @@
 // sexual; ver sexo.js), y las secuencias de la tabla pueden cambiar con los años (ver
 // ambiente.js). Las dos cosas están apagadas por defecto.
 //
-// La longitud puede cambiar al heredarse (experimento 19). Con `mutacionLongitud`
-// mayor que 0, en cada nacimiento cada letra tiene esa probabilidad de sufrir un
-// cambio de longitud: la mitad de las veces se borra y la otra mitad se inserta
-// delante de ella una letra nueva al azar. Y con `costeLetra` mayor que 0, cada
-// letra cuesta esa energía por ciclo. Con los dos a 0 (por defecto) todos tienen
+// La longitud puede cambiar (experimento 19). Con `mutacionLongitudCiclo` mayor que
+// 0, cada organismo vivo tiene en cada ciclo esa probabilidad de que se le inserte
+// una letra al azar o se le borre una de las suyas (la mitad de las veces cada cosa),
+// tenga las letras que tenga. Le cambia a él, en vida, y lo heredan sus crías.
+// `mutacionLongitud` es la regla con la que se hicieron las primeras corridas: solo
+// al nacer, y con una probabilidad por letra. Y con `costeLetra` mayor que 0, cada
+// letra cuesta esa energía por ciclo. Con los tres a 0 (por defecto) todos tienen
 // `longitudCromosoma` letras, gratis, y no se gasta ni un número al azar.
 //
 // Aquí está lo que ocurre pocas veces (sembrar, nacer, clonar, medir). En el
@@ -609,12 +611,17 @@ export function nivelViable(p, capacidad, letras = p.longitudCromosoma) {
 // El cromosoma de cada organismo del mundo
 // ---------------------------------------------------------------------------
 
+/** Si con los parámetros `p` se insertan y borran letras del cromosoma, con cualquiera de las dos reglas. */
+export function puedeCambiarLongitud(p) {
+  return p.cromosoma === 'si' && (p.mutacionLongitudCiclo > 0 || p.mutacionLongitud > 0);
+}
+
 /** Reserva en el mundo el sitio de los cromosomas. Se llama al crear el mundo, solo con `cromosoma` = «si». */
 export function prepararCromosomas(mundo) {
   // Sitio que se reserva para cada organismo: si la longitud puede cambiar, el de la mayor permitida.
-  const L = mundo.p.mutacionLongitud > 0 ? mundo.p.longitudMaxima : mundo.p.longitudCromosoma;
+  mundo.cambiaLongitud = puedeCambiarLongitud(mundo.p);
+  const L = mundo.cambiaLongitud ? mundo.p.longitudMaxima : mundo.p.longitudCromosoma;
   mundo.largoCromosoma = L;
-  mundo.cambiaLongitud = mundo.p.mutacionLongitud > 0;
   mundo.letras = new Int32Array(mundo.capacidad);        // cuántas letras tiene cada organismo (nunca más de L)
   mundo.cromosoma = new Uint8Array(mundo.capacidad * L); // las letras del organismo i, desde la posición i·L
   mundo.fundador = new Int32Array(mundo.capacidad);       // número del organismo al azar del que desciende
@@ -874,7 +881,7 @@ export function ponerCromosoma(mundo, i, letras, fundador) {
     mundo.letras[i] = L;
   } else {
     const v = typeof letras === 'string' ? letrasDeTexto(letras) : letras;
-    if (mundo.p.mutacionLongitud > 0) {
+    if (mundo.cambiaLongitud) {
       if (v.length < LARGO_MINIMO || v.length > mundo.largoCromosoma) {
         throw new Error(`El cromosoma tiene ${v.length} letras y tiene que tener entre ${LARGO_MINIMO} y ${mundo.largoCromosoma}.`);
       }
@@ -909,7 +916,43 @@ export function mutarCromosoma(letras, desde, L, mu, est) {
 }
 
 /**
- * Mutación de la longitud (experimento 19): cada una de las `L` letras sufre un
+ * Un cambio de longitud en un cromosoma de `largo` letras: la mitad de las veces se
+ * borra la letra de la posición `pos`; la otra mitad se inserta delante de ella una
+ * letra nueva, sorteada con las frecuencias de las letras. Lo que dejaría menos de
+ * `LARGO_MINIMO` letras o más de `maximo` no se hace. Devuelve las letras que quedan.
+ */
+function insertarOBorrar(letras, desde, pos, largo, maximo, est) {
+  const k = desde + pos;
+  if (entero32(est) < DOS32 / 2) {
+    if (largo <= LARGO_MINIMO) return largo;
+    letras.copyWithin(k, k + 1, desde + largo);
+    return largo - 1;
+  }
+  if (largo >= maximo) return largo;
+  letras.copyWithin(k + 1, k, desde + largo);
+  letras[k] = letraAlAzar(est);
+  return largo + 1;
+}
+
+/**
+ * Cambio de longitud del organismo `i` en vida (`mutacionLongitudCiclo`): inserta una
+ * letra o borra una de las suyas, en un sitio al azar, y vuelve a leer su cromosoma.
+ * Devuelve si ha cambiado (no, si ya tenía el mínimo o el máximo de letras). Quien
+ * llama tiene que recalcular después los derivados del organismo.
+ */
+export function cambiarLongitudDe(mundo, i, est) {
+  const L = mundo.largoCromosoma;
+  const n = mundo.letras[i];
+  const pos = Math.floor((entero32(est) / DOS32) * n);
+  const largo = insertarOBorrar(mundo.cromosoma, i * L, pos, n, L, est);
+  if (largo === n) return false;
+  mundo.letras[i] = largo;
+  leerCromosoma(mundo, i);
+  return true;
+}
+
+/**
+ * Mutación de la longitud al nacer (`mutacionLongitud`): cada una de las `L` letras sufre un
  * cambio con probabilidad `mu`. La mitad de las veces la letra se borra; la otra
  * mitad se inserta delante de ella una letra nueva, sorteada con las frecuencias
  * de las letras. Como el cromosoma es circular, delante de la primera es también
@@ -927,18 +970,9 @@ export function mutarLongitud(letras, desde, L, maximo, mu, est) {
   let cambios = 0;
   // `pos` recorre las letras que había; las ya tratadas han corrido a las demás largo − L sitios.
   for (let pos = geometrica(est, mu) - 1; pos < L; pos += geometrica(est, mu)) {
-    const k = desde + pos + (largo - L);
-    if (entero32(est) < DOS32 / 2) {
-      if (largo <= LARGO_MINIMO) continue;
-      letras.copyWithin(k, k + 1, desde + largo);
-      largo--;
-    } else {
-      if (largo >= maximo) continue;
-      letras.copyWithin(k + 1, k, desde + largo);
-      letras[k] = letraAlAzar(est);
-      largo++;
-    }
-    cambios++;
+    const antes = largo;
+    largo = insertarOBorrar(letras, desde, pos + (largo - L), largo, maximo, est);
+    if (largo !== antes) cambios++;
   }
   return [largo, cambios];
 }

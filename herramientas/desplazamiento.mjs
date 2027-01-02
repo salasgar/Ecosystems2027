@@ -6,7 +6,9 @@
 // empezar) no cuentan. De paso da, año a año, la velocidad frente al gen testigo.
 //
 //   node herramientas/desplazamiento.mjs [--parametros archivo.json] [--semillas 1,2,3]
-//        [--anios 50] [--medida 10] [--hilos 3] [clave=valor ...]
+//        [--anios 50] [--medida 10] [--hilos 3] [--barreras archivo.txt|ninguna] [clave=valor ...]
+//
+// Barreras: las del --barreras, o el barreras.txt junto al --parametros (si lo hay).
 //
 // Ejemplo: node herramientas/desplazamiento.mjs --parametros experimentos/01-coste-de-moverse/parametros.json
 //
@@ -18,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 
 import { crearMundo, sembrar, activarSeguimiento, ESPECIES, ERRANTE } from '../js/motor/mundo.js';
 import { Registro, avanzarConRegistro, ESCALARES } from '../js/motor/estadisticas.js';
-import { leerArgumentos, cifras as f } from './argumentos.mjs';
+import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras as f } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 /** Lo que se guarda de cada muerte. */
 const CAMPOS = ['edad', 'dx', 'dy', 'camino', 'cambios', 'vel', 'inanicion', 'especie'];
@@ -37,8 +40,9 @@ class Lista {
   recortada() { return this.datos.slice(0, this.n); }
 }
 
-function simular({ parametros, semilla, anios, medida }) {
+function simular({ parametros, semilla, anios, medida, barreras }) {
   const mundo = crearMundo(parametros, semilla);
+  ponerBarreras(mundo, barreras);
   const A = mundo.p.diasPorAnio;
   const D = mundo.p.ciclosPorDia;
   const t0 = mundo.t;
@@ -88,7 +92,7 @@ function simular({ parametros, semilla, anios, medida }) {
 }
 
 /** Resumen de un grupo de muertes (índices `idx` sobre las columnas `d`). */
-function resumen(titulo, d, idx, p) {
+export function resumen(titulo, d, idx, p) {
   const n = idx.length;
   if (n === 0) return;
   const D = p.ciclosPorDia;
@@ -123,10 +127,8 @@ function resumen(titulo, d, idx, p) {
   console.log(`  reparto del neto:            ${nombres.map((nombre, k) => `${nombre}: ${f(cuenta(neto, (v) => v >= cortes[k] && v < cortes[k + 1]))} %`).join(' · ')}`);
 }
 
-if (!isMainThread) {
-  simular(workerData);
-} else {
-  const { parametros, opciones } = leerArgumentos(process.argv.slice(2), {
+export async function programa(argumentos) {
+  const { parametros, opciones, barreras } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3],
     anios: 50,
     medida: 10,
@@ -146,7 +148,7 @@ if (!isMainThread) {
       if (siguiente >= semillas.length) { if (activos === 0) resolver(); return; }
       const semilla = semillas[siguiente++];
       activos++;
-      const hilo = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, semilla, anios, medida } });
+      const hilo = new Worker(fileURLToPath(import.meta.url), { workerData: { parametros, semilla, anios, medida, barreras: barreras?.texto ?? null } });
       hilo.on('message', (m) => {
         if (m.tipo === 'fin') { finales.set(m.semilla, m); return; }
         porAnio.get(m.semilla).push(m);
@@ -164,7 +166,7 @@ if (!isMainThread) {
   });
 
   const p = finales.get(semillas[0]).p;
-  console.log(`# ${JSON.stringify(parametros)}`);
+  console.log(`# ${JSON.stringify(parametros)}  barreras: ${nombreDeBarreras(barreras)}`);
   console.log(`# ${semillas.length} semillas (${semillas.join(', ')}), ${anios} años; muertes de los últimos ${medida} años`);
   console.log(`# Una casilla son ${f(180 / p.filas)}° de latitud y ${f(360 / p.columnas)}° de longitud. Un día son ${p.ciclosPorDia} ciclos.`);
 
@@ -206,3 +208,6 @@ if (!isMainThread) {
   }
   console.error(`Total: ${((performance.now() - inicio) / 1000).toFixed(0)} s`);
 }
+
+if (!isMainThread) simular(workerData);
+else if (esPrograma(import.meta.url)) await programa(process.argv.slice(2));

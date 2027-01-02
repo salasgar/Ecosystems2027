@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 158" width="720" height="158" role="img" aria-label="Letras útiles y de más del cromosoma en cada ecosistema">
+<title>Letras útiles y de más del cromosoma en cada ecosistema</title>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #1f2328; }
+  .suave { fill: #5d646d; } .titulo { font-size: 13px; font-weight: 600; }
+  .rejilla { stroke: #dcd8ce; } .eje { stroke: #8f949b; } .error { stroke: #1f2328; stroke-width: 1.5; }
+  .linea { fill: none; stroke-width: 2; stroke-linejoin: round; } .fina { fill: none; stroke-width: 1; opacity: 0.35; }
+  .util { fill: #257de0; } .mas { fill: #b9bec5; }
+  .p0 { stroke: #257de0; } .p1 { stroke: #f47230; } .p2 { stroke: #008a17; } .f0 { fill: #257de0; } .f1 { fill: #f47230; } .f2 { fill: #008a17; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e6e3dc; } .suave { fill: #a0a6ae; } .rejilla { stroke: #333941; } .eje { stroke: #6b7179; } .error { stroke: #e6e3dc; }
+    .util { fill: #338ced; } .mas { fill: #5b626b; }
+    .p0 { stroke: #338ced; } .p1 { stroke: #e76624; } .p2 { stroke: #0aac23; } .f0 { fill: #338ced; } .f1 { fill: #e76624; } .f2 { fill: #0aac23; }
+  }</style>
+<text x="10" y="20" text-anchor="start" class="titulo">Letras del cromosoma en cada ecosistema (años 60 a 120)</text><rect x="200" y="32" width="11" height="11" class="util"/><text x="216" y="42" text-anchor="start" class="">útiles</text><rect x="270" y="32" width="11" height="11" class="mas"/><text x="286" y="42" text-anchor="start" class="">de más</text><line x1="200" x2="200" y1="52" y2="112" class="rejilla"/><text x="200" y="128" text-anchor="middle" class="suave">0</text><line x1="304.4" x2="304.4" y1="52" y2="112" class="rejilla"/><text x="304.4" y="128" text-anchor="middle" class="suave">20</text><line x1="408.8" x2="408.8" y1="52" y2="112" class="rejilla"/><text x="408.8" y="128" text-anchor="middle" class="suave">40</text><line x1="513.2" x2="513.2" y1="52" y2="112" class="rejilla"/><text x="513.2" y="128" text-anchor="middle" class="suave">60</text><line x1="617.6" x2="617.6" y1="52" y2="112" class="rejilla"/><text x="617.6" y="128" text-anchor="middle" class="suave">80</text><text x="192" y="72" text-anchor="end" class="">Solo fotosíntesis</text><rect x="200" y="59" width="88.5" height="18" class="util"/><rect x="289.5" y="59" width="271.6" height="18" class="mas"/><line x1="549.9" x2="572.4" y1="68" y2="68" class="error"/><text x="578.4" y="72" text-anchor="start" class="">69,2</text><text x="192" y="100" text-anchor="end" class="">Cinco capacidades (base)</text><rect x="200" y="87" width="271.5" height="18" class="util"/><rect x="472.5" y="87" width="121.4" height="18" class="mas"/><line x1="561.9" x2="625.9" y1="96" y2="96" class="error"/><text x="631.9" y="100" text-anchor="start" class="">75,5</text><text x="430" y="145" text-anchor="middle" class="suave">letras</text>
+</svg>

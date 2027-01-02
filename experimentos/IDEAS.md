@@ -15,31 +15,31 @@ Estado a 2026-12-25. Las características son las numeradas en [FILOSOFIA.md](..
 dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea, la línea
 «Característica» dice a cuál sirve; al añadir una idea, se le pone la suya y se apunta aquí.
 
-**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero con poco sitio todos renuncian a lo mismo y tampoco sale diversidad (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven especialistas de cada zona, más cuanto más largo es el cromosoma (hallazgos 8.19 a 8.22). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios. En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md), con las mismas reglas para todos y un tablero igual en todas partes, una población de generalistas se parte sola en tres oficios que conviven en equilibrio, si cada recurso se agota por su lado; los que viven de un solo recurso no pueden ser más de tres, porque los recursos están puestos (hallazgos 29.1-29.5, sin revisar por Juan Luis).
+**1. Biodiversidad.** El [experimento 6](06-ataque-fotosintesis-defensa/EXPERIMENTO.md) es el único con reglas iguales para todos y la estrategia en los genes (ataque, fotosíntesis y defensa que suman 100). Todavía no da diversidad: con el combate determinista, toda la población acaba en la misma «paz armada» (hallazgo 6.2). La segunda parte del [experimento 8](08-cromosoma-circular/EXPERIMENTO.md#segunda-parte-varias-capacidades-que-compiten-por-el-cromosoma) hace competir a cinco capacidades por el sitio del cromosoma: compiten, pero tampoco salen formas de vida distintas que duren. El criterio de biodiversidad fijado se cumple con cinco de las seis longitudes, aunque los tipos que cuenta son la misma planta con el código del ataque o sin él (hallazgos 8.10 a 8.13). La [tercera parte](08-cromosoma-circular/EXPERIMENTO.md#tercera-parte-un-biotopo-que-no-es-igual-en-todas-partes) pone tóxicos en unas zonas del tablero y no en otras, y ahí sí conviven organismos especializados en zonas distintas, más cuanto más largo es el cromosoma; los dos tipos de especialista a la vez y la mayor parte del tiempo, en la mitad de las semillas con la tabla de código de la nota y en casi todas con otras dos (hallazgos 8.19 a 8.23). En los experimentos 2, 3 y 4 hay varias especies, pero la especie viene dada y se hereda sin cambios. En el [experimento 16](16-especialistas-y-generalistas/EXPERIMENTO.md), con varias armas y un talón de Aquiles obligado, la selección no favorece a la vez a especialistas y generalistas (hallazgos 16.1 a 16.6). En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md), con las mismas reglas para todos y un tablero igual en todas partes, una población de generalistas se parte sola en tres oficios que conviven en equilibrio, si cada recurso se agota por su lado; los que viven de un solo recurso no pueden ser más de tres, porque los recursos están puestos (hallazgos 29.1-29.5, sin revisar por Juan Luis).
 
-- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
+- Ideas: [Ataque, fotosíntesis y defensa que suman 100](#-ataque-fotosíntesis-y-defensa-que-suman-100) (la velocidad dentro del reparto) · [La biodiversidad como criterio para fijar los costes](#-la-biodiversidad-como-criterio-para-fijar-los-costes) · [Evolución gradual](#evolución-gradual) · [Exclusión competitiva](#exclusión-competitiva) · [Armas y escudos](#armas-y-escudos) · [Que el músculo cueste también en reposo](#-que-el-músculo-cueste-también-en-reposo) · [Especialistas y generalistas: armas y talones de Aquiles](#-especialistas-y-generalistas-armas-y-talones-de-aquiles-experimento-16) (hecho en el [16](16-especialistas-y-generalistas/EXPERIMENTO.md)) · [Premiar ser distinto](#premiar-ser-distinto-especialistas-y-generalistas-segundo-intento). Para la consistencia de las estrategias: [Inercia genética](#inercia-genética) · [Las dos estrategias de adaptación](#-las-dos-estrategias-de-adaptación).
 
 - Ideas del 2026-12-25: [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (varios códigos por capacidad y atacantes especializados en su víctima) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [experimento 24](24-parasitos/EXPERIMENTO.md): con umbrales de hasta 0,2 y la mortalidad normal, los parásitos especializados se extinguen, y queda sin contestar si ser raro protege; hallazgos 24.1-24.6, sin revisar por Juan Luis).
 
 - Ideas del 2026-12-28: [Recursos que se agotan: lo que queda](#-recursos-que-se-agotan-lo-que-queda) (continuaciones del 29).
 
-**2. Cooperación y comercio.** El gen de parentesco del experimento 6: parte de la paz es porque no se quiere atacar, pero el umbral no se fija en un grado de parentesco concreto (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando las crías nacen al lado y la sombra cae sobre parientes, aunque no está separado de dónde se compite por el sitio (hallazgo 27.2, sin revisar por Juan Luis). De comercio, un primer paso: en el [experimento 26](26-trueque/EXPERIMENTO.md) la disposición al trueque sube desde cero junto a la frontera entre dos zonas con minerales distintos, si la diferencia es grande. La ventaja de cambiar está puesta en las reglas: el resultado dice que basta para que la disposición se extienda. Con huecos, los minerales cruzan a pie y parte se cambia después al otro lado; no se ha medido si alguien se especializa en llevarlos (hallazgos 26.1-26.6, sin revisar por Juan Luis).
+**2. Cooperación y comercio.** El gen de parentesco del experimento 6: el umbral no llega a un grado de parentesco concreto, pero los ataques lo bajan, y parte de la paz es porque no se quiere atacar (hallazgo 6.11). En el [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) se captura menos luz cuando las crías nacen al lado y la sombra cae sobre parientes, aunque no está separado de dónde se compite por el sitio (hallazgo 27.2, sin revisar por Juan Luis). De comercio, un primer paso: en el [experimento 26](26-trueque/EXPERIMENTO.md) la disposición al trueque sube desde cero junto a la frontera entre dos zonas con minerales distintos, si la diferencia es grande. La ventaja de cambiar está puesta en las reglas: el resultado dice que basta para que la disposición se extienda. Con huecos, los minerales cruzan a pie y parte se cambia después al otro lado; no se ha medido si alguien se especializa en llevarlos (hallazgos 26.1-26.6, sin revisar por Juan Luis).
 
 - Ideas: [Altruismo y sectarismo](#altruismo-y-sectarismo) · [Parasitismo, simbiosis y cooperación entre especies](#parasitismo-simbiosis-y-cooperación-entre-especies) · [Armas y escudos](#armas-y-escudos) (el pacto de no agresión) · [Competencia por la luz](#-competencia-por-la-luz) (las plantas que dejan luz a sus congéneres; hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md)) · [Comercio y aparición del dinero](#comercio-y-aparición-del-dinero) (el trueque, hecho en el [26](26-trueque/EXPERIMENTO.md); el dinero, las empresas y los seguros van más allá).
 
-**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas tienen el código hecho y el experimento 5 diseñado, sin ejecutar. El [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) reparte la luz por zonas: se acapara mucho más de lo que conviene a todos, y la carrera por ser el más alto se come el 99 % de lo que sobra (hallazgos 27.1-27.6, sin revisar por Juan Luis).
+**3. Medio físico.** Las estaciones y la latitud son la base de los experimentos 1-3, que son de la característica 10, y el 6 compara con y sin día y noche. Las barreras geográficas son el [experimento 5](05-barreras-geograficas/EXPERIMENTO.md), terminado: separan las regiones, sobre todo por los fundadores, y con estaciones conservan esa separación; suavizan la depredación; que haya más o menos variedad depende del mundo, y en 40 años no se extingue nada (hallazgos 5.1-5.7, redactados por Claude y dados por buenos el 30-12-2026 por encargo de Juan Luis). El [experimento 27](27-competencia-por-la-luz/EXPERIMENTO.md) reparte la luz por zonas: se acapara mucho más de lo que conviene a todos, y la carrera por ser el más alto se come el 99 % de lo que sobra (hallazgos 27.1-27.6, sin revisar por Juan Luis).
 
-- Ideas: [Barreras geográficas](#-barreras-geográficas) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#-competencia-por-la-luz) (hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md); quedan sus continuaciones) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
+- Ideas: [Barreras geográficas](#-barreras-geográficas) (hecho en el [5](05-barreras-geograficas/EXPERIMENTO.md)) · [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales) · [Sustancias, agua y relieve](#sustancias-agua-y-relieve) · [Competencia por la luz](#-competencia-por-la-luz) (hecho en el [27](27-competencia-por-la-luz/EXPERIMENTO.md); quedan sus continuaciones) · [Ecosistema lacustre](#ecosistema-lacustre) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos) · [Experimentos abstractos](#experimentos-abstractos) (topología).
 
 **4. Pluricelularidad.** El [experimento 25](25-colonias/EXPERIMENTO.md) da el primer paso, vivir en colonia: si los unidos se defienden unos a otros, quedarse pegado a la madre evoluciona desde cero, y tanto más cuanto más defienden. Con que cada unido defienda el 10 % de las veces ya se cumple el criterio fijado, por poco (hallazgos 25.1-25.6, sin revisar por Juan Luis). No hay reparto del trabajo ni diferencias entre el borde y el interior.
 
 - Ideas: [Superorganismos y pluricelulares](#superorganismos-y-pluricelulares) (el primer paso, en el [25](25-colonias/EXPERIMENTO.md); quedan sus continuaciones) · [Colonia de hormigas](#colonia-de-hormigas) · [Soldados ciegos](#soldados-ciegos) · [Ecosistema lacustre](#ecosistema-lacustre) (anclados que se encadenan).
 
-**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas. El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md) la toca de paso: en un autómata sin azar, del caos salen solas naves de presas y depredadores en algunas reglas (hallazgos 20.3 y 20.5, sin revisar por Juan Luis).
+**5. Orden a partir del caos.** El [experimento 8](08-cromosoma-circular/EXPERIMENTO.md): con cromosomas de letras sorteadas, la vida se enciende sola aunque solo valga 1 cromosoma al azar de cada 99 600, y hasta de cada 34 millones (hallazgos 8.1-8.3). Con una sola capacidad útil: no puede dar formas de vida distintas. En el [experimento 17](17-rutas-metabolicas/EXPERIMENTO.md) lo que se sortea es la química: en las cuatro tablas probadas, donde vivir es muy improbable, la vida se enciende en 46 de 48 ejecuciones y casi todas acaban en la cadena de rutas de más margen (hallazgos 17.1 a 17.4). El [experimento 20](20-automatas-presa-depredador/EXPERIMENTO.md) la toca de paso: en un autómata sin azar, del caos salen solas naves de presas y depredadores en algunas reglas (hallazgos 20.3 y 20.5, sin revisar por Juan Luis).
 
 - Ideas: [Código genético multifunción](#-código-genético-multifunción) (trae justo este experimento: sembrar organismos al azar hasta que alguno prospere solo) · [Rutas metabólicas al azar](#rutas-metabólicas-al-azar) (organismos inviables que se quedan con las rutas que los hacen viables) · [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (el orden que sale del caos que dan unas reglas simples).
 
-**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. Con carnívoros, los herbívoros oscilan más. En el [experimento 30](30-sucesion-ecologica/EXPERIMENTO.md) la roca pelada la ocupan primero los que piden poco suelo y después los que piden mucho (con el criterio fijado, no concluyente en la serie principal); los primeros ayudan por el suelo que dejan, pero solo a los que piden bastante (hallazgos 30.1-30.7, sin revisar por Juan Luis). En el [experimento 28](28-carrona/EXPERIMENTO.md) los muertos se pueden comer: si especializarse compensa poco o nada y hay bastante carroña, la mayoría come un poco; si compensa mucho y la carroña dura días, sale un grupo que vive de ella sin dejar de cazar (hallazgos 28.1-28.7, sin revisar por Juan Luis).
+**6. Complejidad.** El [experimento 4](04-depredadores/EXPERIMENTO.md) (plantas, herbívoros y carnívoros) buscaba que quitar los carnívoros llevara a extinciones. En su experimento principal no salió: sin carnívoros tampoco se extingue nadie, así que la hipótesis quedó sin poder ponerse a prueba. En la robustez, con día y noche y luz 3,6, salió lo contrario: en 128 × 64, los carnívoros acaban con los herbívoros en las 40 parejas, y sin ellos duran los 50 años (hallazgo 4.2; en 256 × 128 no pasa en 10 años, y en 64 × 32 con luz uniforme pasa solo en parte). Con carnívoros, los herbívoros oscilan más. En el [experimento 30](30-sucesion-ecologica/EXPERIMENTO.md) la roca pelada la ocupan primero los que piden poco suelo y después los que piden mucho (con el criterio fijado, no concluyente en la serie principal); los primeros ayudan por el suelo que dejan, pero solo a los que piden bastante (hallazgos 30.1-30.7, sin revisar por Juan Luis). En el [experimento 28](28-carrona/EXPERIMENTO.md) los muertos se pueden comer: si especializarse compensa poco o nada y hay bastante carroña, la mayoría come un poco; si compensa mucho y la carroña dura días, sale un grupo que vive de ella sin dejar de cazar (hallazgos 28.1-28.7, sin revisar por Juan Luis).
 
 - Ideas: [Especies invasoras](#especies-invasoras) · [Exclusión competitiva](#exclusión-competitiva) · [Sucesión ecológica en tierra nueva](#-sucesión-ecológica-en-tierra-nueva) (hecho en el [30](30-sucesion-ecologica/EXPERIMENTO.md); quedan sus continuaciones) · [Carroñeros](#carroñeros) (hecho en el [28](28-carrona/EXPERIMENTO.md); quedan sus continuaciones) · [Parásitos con un hospedador modelo](#parásitos-con-un-hospedador-modelo) (hecho en el [24](24-parasitos/EXPERIMENTO.md); quedan sus continuaciones) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (atacantes especializados en su víctima).
 
@@ -55,7 +55,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Muerte súbita](#-muerte-súbita) (la versión en la que reducirla cuesta energía) · [Código genético multifunción](#-código-genético-multifunción) (el envejecimiento por mutaciones acumuladas) · [Ciclos de vida con fases](#ciclos-de-vida-con-fases).
 
-**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos (hallazgos 11-13). Heredar el rumbo da una ventaja pequeña, que tarda siglos en verse (hallazgos 16-21) y desaparece sin estaciones (hallazgo 22).
+**10. Dispersión y migración.** Es lo más trabajado: los experimentos [1](01-coste-de-moverse/EXPERIMENTO.md), [2](02-dos-especies/EXPERIMENTO.md) y [3](03-herencia-del-rumbo/EXPERIMENTO.md). Moverse a ciegas se selecciona en contra incluso cuando es casi gratis (hallazgos 4 y 5). Con rumbo sí compensa: medio tablero se vacía en invierno y lo repueblan los pocos que llegan lejos; los casquetes polares son casi solo de los de rumbo, pero ganan también sin tierra que se vacíe (hallazgos 11-13). Heredar el rumbo da una ventaja que tarda siglos en verse, comprobada solo en el tablero pequeño (hallazgos 16-21). Sin estaciones, la fidelidad al rumbo baja en vez de subir (hallazgo 22).
 
 - Ideas: [Preguntas abiertas de los experimentos 1-3](#preguntas-abiertas-de-los-experimentos-1-3) · [El frente de expansión: biotopos infinitos](#el-frente-de-expansión-biotopos-infinitos).
 
@@ -63,7 +63,7 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 
 - Ideas: [Variantes deterministas del Juego de la Vida](#-variantes-deterministas-del-juego-de-la-vida) (hecho en el experimento 20; lo que queda está allí) · [Red de colonias](#red-de-colonias) (una red regular que sale de una sola regla: las crías nacen a una distancia fija) · [Experimentos abstractos](#experimentos-abstractos) (el algoritmo genético mínimo: organismos inmóviles, uno por casilla).
 
-**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 letras; a 12 va más despacio (hallazgos 18.1 a 18.7). La [réplica de la «puerta trasera»](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) del artículo del 8, hecha: pasar por cazadora saca de un callejón en 10 de 25 mundos, sin que se haya demostrado que sea la salida habitual ni que haga falta (hallazgos 8.P1 a 8.P5, sin revisar por Juan Luis).
+**12. Callejones evolutivos sin salida.** El [experimento 18](18-callejones/EXPERIMENTO.md), hecho: en el cromosoma del 8, un gen pegado a otro se queda corto. Que las copias se sumen le abre la salida con los genes a 10 y a 12 letras (a 12, mucho más despacio), y con otra tabla de código (la 2) salen 21 de 24 linajes en 100 años aun sin sumarlas (hallazgos 18.1 a 18.7). El artículo [Callejones con puerta trasera](../articulos/callejones-evolutivos/index.html) analiza 18 mundos guardados del 8: en tres, las plantas que salieron del callejón descendían de cazadores. La [réplica de la «puerta trasera»](08-cromosoma-circular/replica-puerta-trasera/REPLICA.md) del artículo del 8, hecha: pasar por cazadora saca de un callejón en 10 de 25 mundos, sin que se haya demostrado que sea la salida habitual ni que haga falta (hallazgos 8.P1 a 8.P5, sin revisar por Juan Luis).
 
 - Ideas: [Callejones evolutivos sin salida](#-callejones-evolutivos-sin-salida) (en qué experimentos puede pasar y cómo medirlo) · [Variantes del cromosoma circular](#variantes-del-cromosoma-circular) (tres salidas: que las copias se sumen, copiar trozos y recombinar).
 
@@ -91,8 +91,8 @@ dice también cómo se sabrá que cada una se ha conseguido. Debajo de cada idea
 > vuelve el ecosistema más estable o más inestable? ¿favorecen las barreras geográficas la deriva
 > genética?
 
-Estado: la herramienta se está haciendo en el reparto ECO ([../reparto/proyecto.md](../reparto/proyecto.md),
-tareas 01-04). La tarea 04 es el diseño del experimento. La idea ya aparecía en 2006 con más
+Estado: hecho en el [experimento 5](05-barreras-geograficas/EXPERIMENTO.md), terminado (hallazgos 5.1-5.7). Se
+abre en la app con sus paredes, y el pincel de barreras sirve para cualquier otro. La idea ya aparecía en 2006 con más
 variantes (ver [Barreras, zonas climáticas y reservas naturales](#barreras-zonas-climáticas-y-reservas-naturales)).
 
 ### 🔧 Plantas, herbívoros y carnívoros (experimento 4)
@@ -105,7 +105,8 @@ variantes (ver [Barreras, zonas climáticas y reservas naturales](#barreras-zona
 que se extinga alguna especie». También pregunta qué modalidad de movimiento prevalece y hacia
 dónde evolucionan la fidelidad, la fuerza de los carnívoros y la distancia de la semilla.
 
-Estado: está en marcha en la rama `experimento-4`, sin fusionar con `main`.
+Estado: hecho, y en `main` desde el 2026-12-24 (la robustez, desde el 2026-12-25):
+[ficha](04-depredadores/EXPERIMENTO.md) y hallazgos 4.1 a 4.8.
 
 ### Ventaja de la velocidad
 
@@ -140,6 +141,85 @@ de fuerza (parámetro nuevo, 0 por defecto). Preguntas:
 
 Es una regla nueva, así que va como experimento aparte y no en la fase 5 (robustez) del 4. En las
 notas antiguas ya había músculos que «cuestan en reposo» (ver [Evolución gradual](#evolución-gradual)).
+
+### ✅ Especialistas y generalistas: armas y talones de Aquiles (experimento 16)
+
+**Característica:** 1.
+
+*Conversación del 2026-12-25. Idea de Juan Luis; las reglas concretas las propuso Claude y están
+en la ficha, [16-especialistas-y-generalistas/EXPERIMENTO.md](16-especialistas-y-generalistas/EXPERIMENTO.md).*
+
+> ¿Qué reglas tenemos que poner en el ecosistema para que haya organismos generalistas
+> conviviendo con organismos especializados? Quiero que todos los organismos partan de las mismas
+> reglas y las mismas restricciones y que, sin embargo, por selección natural, vayan surgiendo
+> diferentes especies, unas más generalistas, otras más especializadas, otras intermedias. […] He
+> pensado que haya diferentes armas y diferentes defensas. Desarrollar mucho un arma te impide
+> desarrollar el resto. En cuanto a las defensas, quizás sea mejor al revés: ser muy vulnerable a
+> un arma concreta te permite ser inexpugnable en el resto.
+
+Juan Luis propuso conseguirlo con la función de costes (un gasto proporcional a `A + (F·A)²`
+castiga tener a la vez fotosíntesis y ataque) o con una restricción (`F = 1/(1+A)²`).
+
+**Por qué no basta con el experimento 6.** Ya probó dos armas con sus dos defensas y no salió
+ningún especialista: las dos defensas quedan iguales (hallazgo 6.8) y, como defenderse de todo es
+asequible, se llega a la paz armada (6.2), en la que no hay caza en que especializarse.
+
+**El diseño**, en tres piezas:
+
+- **La curvatura del reparto.** Las dos fórmulas de Juan Luis hacen lo mismo: la mezcla rinde
+  menos que la media de los extremos. Se deja en un exponente `γ` sobre el reparto del armamento
+  entre las armas: con `γ > 1` gana el especialista; con `γ < 1`, el generalista; con `γ = 1` no
+  cuesta nada repartir. Sola, la curvatura da una población toda igual, no convivencia.
+- **Vulnerabilidades que suman 100.** Es la idea de Juan Luis para las defensas, como
+  restricción: la vulnerabilidad se puede concentrar en un arma (un talón de Aquiles) o repartir,
+  pero no eliminar. La paz armada queda prohibida por construcción, y lo que conviene pasa a
+  depender de lo que hagan los vecinos.
+- **Combate por probabilidad:** la suma, arma por arma, de la eficacia del atacante por la
+  vulnerabilidad de la presa.
+
+**Lo que se esperaba:** persecución entre armas y talones en vez de paz; los
+especialistas dentro de las manchas de presas con su talón y los generalistas en las fronteras;
+cazadores que comen cazadores sin una regla propia para los niveles tróficos.
+
+**La defensa de pago** (idea de Juan Luis, del mismo día): mantener la defensa cuesta energía en
+cada ciclo, y cuánto se gasta lo decide un gen. Va como fase 3 del experimento. No sirve de
+remedio si nadie vive de cazar, porque en este diseño la defensa ya no puede ser completa; lo
+que añade es la carrera de «más arma, más escudo».
+
+**Hecho en el [experimento 16](16-especialistas-y-generalistas/EXPERIMENTO.md) y cerrado el 2026-12-29 con resultado negativo:** la
+selección no favorece a la vez a los dos (hallazgos 16.1 a 16.6). Hay persecución entre armas y talones, y no hay señal de niveles
+tróficos. La defensa de pago está programada y sin probar. Sigue en la idea de abajo. Antecedente en las notas
+antiguas: «n armas y n escudos», en [Armas y escudos](#armas-y-escudos).
+
+### Premiar ser distinto: especialistas y generalistas, segundo intento
+
+**Característica:** 1.
+
+*Sale del cierre del [experimento 16](16-especialistas-y-generalistas/EXPERIMENTO.md) (propuesta por Claude; Juan Luis pidió apuntarla
+el 2026-12-29). Las reglas concretas están sin decidir.*
+
+La pregunta sigue siendo la de Juan Luis: que, con las mismas reglas para todos, salgan por selección especialistas, generalistas e
+intermedios que convivan. En el 16, el precio de repartir el armamento empuja a todos hacia el mismo lado. Falta una regla con la que a
+cada tipo le vaya mejor cuando escasea.
+
+**Lo que ya se sabe.** En el [experimento 29](29-recursos-que-se-agotan/EXPERIMENTO.md) esa ventaja sale de que cada recurso se
+agote por su lado (hallazgos 29.1 y 29.2). Pero allí la población acaba en tres oficios que viven cada uno de un recurso, sin
+generalistas. Premiar al raro puede bastar para que convivan varios especialistas; el generalista necesita además un sitio en
+el que ganar.
+
+**Reglas posibles** (hipótesis, sin calcular ni simular):
+
+- **Que cada arma se agote.** Lo que rinde un arma baja cuantos más cazadores la usen alrededor. Daría ventaja al arma rara.
+- **Zonas estables y zonas revueltas.** Donde las presas tienen casi todas el mismo talón gana el especialista; donde están mezcladas
+  o cambian deprisa, el generalista, si repartir el armamento se premia (`γ < 1`). En el modelo del 16, los dos ganan a la vez solo
+  con `γ < 1` y con zonas de las dos clases.
+- **Las dos juntas.**
+
+**Antes de simular:**
+
+1. Comprobar con una cuenta, como `herramientas/armas-talones-criterio.mjs`, que el criterio se puede alcanzar y con cuántas semillas.
+2. Medir la convivencia como en el 29: reducir un grupo a la cuarta parte y ver si vuelve.
+3. Mirar si son grupos separados y si los hijos de un especialista siguen siéndolo, no solo cuántos hay de cada clase.
 
 ### ✅ Variantes deterministas del Juego de la Vida
 
@@ -273,9 +353,9 @@ Notas de Claude, **en qué experimentos puede pasar:**
   apareciendo letra a letra, pero la selección no la ayuda: como solo cuenta la copia de más nivel, no
   da ninguna ventaja hasta superar a la primera. Las variantes [d, e y f](#variantes-del-cromosoma-circular)
   son tres maneras de abrir la salida.
-- **Experimento 17 (rutas metabólicas al azar), en diseño: puede ser.** Una de sus preguntas es ya si
-  ejecuciones distintas llegan al mismo subconjunto de rutas, y si es el mejor o el primero que
-  encontraron.
+- **Experimento 17 (rutas metabólicas al azar), hecho: puede ser.** 42 de 46 poblaciones acaban en
+  la cadena de más margen, pero dos llevan 20 años en la peor de su tabla (hallazgos 17.4 y 17.5).
+  No se ha estudiado como callejón.
 - **Experimentos 1 a 4 y 6: no se espera.** Los genes son unas pocas cifras que suben y bajan poco a
   poco, y se puede deshacer lo andado. Sirven de comparación.
 
@@ -381,7 +461,8 @@ los [parásitos](#parásitos-con-un-hospedador-modelo): serían atacantes que no
 #### 🔧 d) Que las copias de un gen se sumen
 
 Hecha: está en el motor (`copiasGen = suma`) y la prueba el [experimento 18](18-callejones/EXPERIMENTO.md). Con los genes a 10
-letras, salen del callejón los 10 linajes de 10; a 12 letras, a los 40 años no había salido ninguno de 6, pero 5 estaban subiendo.
+letras, salen del callejón los 10 linajes de 10; a 12 letras van más despacio: de 12 linajes, 3 habían salido a los 40 años y
+los 12 a los 100.
 
 > En el experimento 8 podemos hacer que, si hay dos copias de un gen, la capacidad de ambos genes se
 > sume (como pasa a veces en la vida real cuando se duplica un gen).
@@ -468,13 +549,16 @@ final, porque piden cambios grandes en el motor. La a, cuando haga falta para un
   estaciones, y por tanto sin tierra que se vacíe, la fidelidad baja (hallazgo 22). Los rumbos
   se miden juntando los dos hemisferios y siempre en marzo; falta mirarlos respecto al polo más
   cercano, por hemisferio y por estación.
-- **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? Hacen falta más de
-  200 años de simulación.
-- **¿Por qué baja la fidelidad al principio?**
+- **¿Hasta dónde sube la fidelidad?** ¿Hasta 1 o hasta un valor intermedio? En el tablero por
+  defecto, a los 200 años sigue subiendo. En 64 × 32, a los 150 años, empezando arriba va por 0,75
+  y empezando abajo por 0,34: no se han juntado (hallazgo 19).
+- **¿Baja la fidelidad al principio y, si baja, por qué?** Con 12 semillas nuevas no está
+  confirmado (hallazgo 20).
 - **¿Por qué perjudica el salto a ciegas aunque sea gratis?** Lo más probable es que aleje a las
   crías del sitio donde su progenitor ha demostrado que se puede vivir; no está medido.
-- **¿Cuántas crías deja el que llega primero a tierra vacía?** Sería la prueba directa del
-  hallazgo 12, que por ahora se apoya en el reparto por latitud.
+- **¿Cuántas crías deja el que llega primero a tierra vacía?** Sería una prueba directa de cuánto
+  pesa llegar el primero, que por ahora se apoya en el reparto por latitud. No hace falta que se
+  vacíe una franja entera (hallazgo 12): también cuentan los huecos sueltos.
 - **¿Qué pasa con la luz según la altura del sol**, con otros costes o con otro tamaño de día?
   Todo lo anterior es con los parámetros por defecto.
 

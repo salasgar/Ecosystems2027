@@ -4,8 +4,9 @@
 //
 //   node herramientas/capturas.mjs --parametros experimentos/02-dos-especies/parametros.json \
 //        --semilla 1 --fechas 30.25,30.75 --color especie --escala 4 \
-//        --salida experimentos/02-dos-especies/imagenes/mapa [clave=valor ...]
+//        --salida experimentos/02-dos-especies/imagenes/mapa [--barreras archivo.txt|ninguna] [clave=valor ...]
 //
+// Barreras: las del --barreras, o el barreras.txt junto al --parametros (si lo hay).
 // --fechas: años (con decimales) en que se hace cada captura, contados como en el eje
 //   de las gráficas de la app: 30,25 es el día 89 del año 30 (solsticio de junio).
 // --semilla: por defecto, la de la ficha si --parametros la trae; si no, 1.
@@ -25,10 +26,10 @@ import { MODOS_RECURSOS, campoDeRecursos } from '../js/trabajador/recursos.js';
 import { avanzar } from '../js/motor/ciclo.js';
 import { Mapa, ESCALAS } from '../js/ui/mapa.js';
 import { fondoSustancias } from '../js/ui/capacidades.js';
-import { leerArgumentos } from './argumentos.mjs';
+import { leerArgumentos, ponerBarreras } from './argumentos.mjs';
 
 const argumentos = process.argv.slice(2);
-const { parametros, opciones } = leerArgumentos(argumentos, {
+const { parametros, opciones, barreras } = leerArgumentos(argumentos, {
   semilla: -1, fechas: [10], color: 'vel', escala: 4, salida: 'mapa',
 });
 let semilla = opciones.semilla;
@@ -107,6 +108,7 @@ const lienzo = {
 };
 
 const mundo = crearMundo(parametros, semilla);
+ponerBarreras(mundo, barreras?.texto);
 sembrar(mundo);
 const mapa = new Mapa(lienzo);
 mapa.configurar(mundo.n, mundo.m);
@@ -125,7 +127,7 @@ for (const fecha of [...opciones.fechas].sort((a, b) => a - b)) {
   else if (MODOS_CARRONA.includes(opciones.color)) campoDeCarrona(mundo, opciones.color, valores);
   else if (MODOS_RECURSOS.includes(opciones.color)) campoDeRecursos(mundo, opciones.color, valores);
   else campoConRgb(mundo, opciones.color, valores); // como campo, y además el modo 'rgb' del experimento 6
-  mapa.dibujar(valores, sinNoche, 0, escala);
+  mapa.dibujar(valores, sinNoche, 0, escala, mundo.nBarreras > 0 ? mundo.barrera : null);
   const archivo = `${opciones.salida}-${String(fecha).replace('.', '_')}.png`;
   writeFileSync(archivo, png(ultimaImagen.data, mundo.n, mundo.m, opciones.escala));
   let recuento = '';

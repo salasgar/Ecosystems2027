@@ -5,6 +5,9 @@
 #
 # Va de una en una y salta las terminadas: se puede cortar y volver a lanzar. Cada serie tiene un
 # tope de 40 minutos (TOPE, en segundos). SOLAS="base solo-luz" lanza solo esas. Prueba en miniatura: ANIOS=1 SALIDA=/ruta/de/prueba bash …
+# Las corridas hechas usan la regla antigua (insertar o borrar al nacer, con probabilidad por letra);
+# `parametros.json` lleva la nueva, por individuo y ciclo. Para correr con la nueva, sin tocar los resultados antiguos:
+#   PARAMETROS=parametros.json SALIDA=experimentos/19-longitud-del-cromosoma/resultados-por-ciclo bash herramientas/series-longitud.sh
 set -u
 cd "$(dirname "$0")/.." || exit 1
 export PATH="/opt/homebrew/bin:$PATH"
@@ -14,6 +17,7 @@ R="${SALIDA:-$E/resultados}"
 ANIOS="${ANIOS:-40}"
 TOPE="${TOPE:-2400}"
 SOLAS="${SOLAS:-}"
+PARAMETROS="${PARAMETROS:-parametros-por-letra.json}"
 mkdir -p "$R"
 SOLO="ataqueCromosoma=no movilidadCromosoma=no reproduccionCromosoma=no"
 
@@ -21,7 +25,7 @@ serie() {
   local n="$1"; shift
   if [ -n "$SOLAS" ] && [[ " $SOLAS " != *" $n "* ]]; then return; fi
   if [ -s "$R/$n.json" ]; then echo "$n: ya estaba"; return; fi
-  if nice -n 5 perl -e 'alarm shift; exec @ARGV' "$TOPE" node herramientas/longitud-cromosoma.mjs --parametros "$E/parametros.json" \
+  if nice -n 5 perl -e 'alarm shift; exec @ARGV' "$TOPE" node herramientas/longitud-cromosoma.mjs --parametros "$E/$PARAMETROS" \
       --hilos "$HILOS" --semillas 1,2,3,4,5,6 --anios "$ANIOS" --salida "$R/$n.csv" --resumenes "$R/$n.json.parcial" "$@" \
       > "$R/$n.txt" 2> "$R/$n.log"; then
     mv "$R/$n.json.parcial" "$R/$n.json"   # el .json va el último: dice que la serie está entera

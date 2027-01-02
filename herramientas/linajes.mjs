@@ -1,7 +1,9 @@
 // Sigue la línea de antepasados de cada organismo: ¿por qué latitudes pasó?
 //
 //   node herramientas/linajes.mjs [--semilla 1] [--calentamiento 10] [--anios 10]
-//        [--muestras 16] [clave=valor ...]
+//        [--muestras 16] [--barreras archivo.txt] [clave=valor ...]
+//
+// Con --barreras, el mapa de barreras del fichero (sin él, o con «ninguna», no hay barreras).
 //
 // Tras unos años de calentamiento, se anota la fila de todos los organismos
 // `muestras` veces por año. Las crías heredan las anotaciones de su progenitor,
@@ -14,12 +16,15 @@ import { crearMundo, sembrar, activarRastro, anotarRastro } from '../js/motor/mu
 import { avanzar } from '../js/motor/ciclo.js';
 import { definicion } from '../js/motor/parametros.js';
 import { latitudDeFila } from '../js/motor/astronomia.js';
+import { cargarBarrerasTexto } from '../js/motor/barreras.js';
+import { cargarBarreras, anunciarBarreras } from './argumentos.mjs';
 
 const argumentos = process.argv.slice(2);
 let semilla = 1;
 let calentamiento = 10;
 let anios = 10;
 let muestras = 16;
+let archivoBarreras = null;
 const cambios = {};
 for (let i = 0; i < argumentos.length; i++) {
   const a = argumentos[i];
@@ -27,6 +32,7 @@ for (let i = 0; i < argumentos.length; i++) {
   else if (a === '--calentamiento') calentamiento = Number(argumentos[++i]);
   else if (a === '--anios') anios = Number(argumentos[++i]);
   else if (a === '--muestras') muestras = Number(argumentos[++i]);
+  else if (a === '--barreras') archivoBarreras = argumentos[++i];
   else if (a.includes('=')) {
     const [clave, valor] = a.split('=');
     if (!definicion(clave)) { console.error(`Parámetro desconocido: ${clave}`); process.exit(1); }
@@ -34,7 +40,10 @@ for (let i = 0; i < argumentos.length; i++) {
   }
 }
 
+const barreras = archivoBarreras && archivoBarreras !== 'ninguna' ? cargarBarreras(archivoBarreras, cambios) : null;
+anunciarBarreras(barreras);
 const mundo = crearMundo({ ...cambios, diaInicial: 0 }, semilla);
+if (barreras) cargarBarrerasTexto(mundo, barreras.texto);
 sembrar(mundo);
 const p = mundo.p;
 const ciclosPorAnio = p.diasPorAnio * p.ciclosPorDia;

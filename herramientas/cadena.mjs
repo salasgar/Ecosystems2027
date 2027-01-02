@@ -4,7 +4,10 @@
 //
 //   node herramientas/cadena.mjs [--parametros archivo.json] [--semillas 1,2,3,4,5,6]
 //        [--anios 20] [--censo-dias 0] [--hilos 6] [--salida archivo.csv]
-//        [--pareja-anio -1] [--pareja-densidad 0.01] [clave=valor ...]
+//        [--pareja-anio -1] [--pareja-densidad 0.01]
+//        [--barreras archivo.txt|ninguna] [clave=valor ...]
+//
+// Barreras: las del --barreras, o el barreras.txt junto al --parametros (si lo hay).
 //
 // Diseño por parejas (--pareja-anio Y ≥ 0): cada semilla se simula Y años tal
 // cual (sin carnívoros, si densidadCarnivoros = 0) y desde ese mismo estado
@@ -16,8 +19,8 @@
 // extinciones se dan en días desde el principio.
 //
 // Con diasArranque > 0 (reposición en el arranque), las especies de un nivel no
-// cuentan como extinguidas hasta que acaba su arranque: los herbívoros, desde la
-// siembra; los carnívoros, desde que se siembran o se introducen. Durante el
+// cuentan como extinguidas hasta que acaba su arranque: las plantas y los herbívoros, desde
+// la siembra; los carnívoros, desde que se siembran o se introducen. Durante el
 // arranque la simulación no se para aunque se queden sin animales.
 //
 // Por la salida de errores va el seguimiento año a año; por la estándar, el
@@ -36,7 +39,8 @@ import {
 import { avanzar } from '../js/motor/ciclo.js';
 import { validar } from '../js/motor/parametros.js';
 import { estadoDeMundo, mundoDeEstado } from '../js/motor/serializar.js';
-import { leerArgumentos, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { leerArgumentos, ponerBarreras, nombreDeBarreras, cifras as f, numeroCsv as num } from './argumentos.mjs';
+import { esPrograma } from './programa.mjs';
 
 /** Las especies que se siguen: [nivel, especie, nombre corto]. */
 const MOVIMIENTOS = [0, 2, 3, 4]; // errante, heredero, por tramos, con giro (no «con rumbo»)
@@ -47,7 +51,7 @@ for (const nv of [HERBIVORO, CARNIVORO]) {
 }
 void CON_RUMBO;
 
-const mediana = (a) => {
+export const mediana = (a) => {
   if (a.length === 0) return NaN;
   a.sort((x, y) => x - y);
   const k = a.length >> 1;
@@ -55,7 +59,7 @@ const mediana = (a) => {
 };
 
 /** Censo y medianas de los genes de cada especie seguida. */
-function resumen(mundo) {
+export function resumen(mundo) {
   const censo = censoCadena(mundo);
   const genes = SEGUIDAS.map(() => ({ vel: [], fid: [], tramo: [], giro: [], fuerza: [], dist: [] }));
   const indice = new Map(SEGUIDAS.map(([nv, e], k) => [nv * 10 + e, k]));
@@ -103,11 +107,12 @@ function seguir(mundo, anios, cicloAnio, cicloCenso, filas, etiqueta) {
 }
 
 if (!isMainThread) {
-  const { parametros, semilla, anios, parejaAnio, parejaDensidad, censoDias } = workerData;
+  const { parametros, semilla, anios, parejaAnio, parejaDensidad, censoDias, barreras } = workerData;
   const p = validar(parametros);
   const cicloAnio = p.ciclosPorDia * p.diasPorAnio;
   const cicloCenso = censoDias > 0 ? censoDias * p.ciclosPorDia : cicloAnio;
   const mundo = crearMundo(p, semilla);
+  ponerBarreras(mundo, barreras);
   sembrar(mundo);
   const filas = [{ rama: parejaAnio >= 0 ? 'comun' : 'unica', dia: mundo.t / p.ciclosPorDia, r: resumen(mundo), cont: { ...mundo.cont } }];
   // Día en que acaba el arranque de cada nivel, por rama (negativo: no hay arranque).
@@ -126,8 +131,10 @@ if (!isMainThread) {
     seguir(mundo, anios, cicloAnio, cicloCenso, filas, 'unica');
   }
   parentPort.postMessage({ tipo: 'fin', semilla, filas, arranque });
-} else {
-  const { parametros, opciones: o } = leerArgumentos(process.argv.slice(2), {
+}
+
+export async function programa(argumentos) {
+  const { parametros, opciones: o, barreras } = leerArgumentos(argumentos, {
     semillas: [1, 2, 3, 4, 5, 6], anios: 20, hilos: Math.max(1, availableParallelism() - 2),
     salida: null, 'pareja-anio': -1, 'pareja-densidad': 0.01, 'censo-dias': 0,
   });
@@ -145,6 +152,7 @@ if (!isMainThread) {
         workerData: {
           parametros: p, semilla, anios: o.anios, parejaAnio: o['pareja-anio'],
           parejaDensidad: o['pareja-densidad'], censoDias: o['censo-dias'],
+          barreras: barreras?.texto ?? null,
         },
       });
       w.on('message', (m) => {
@@ -161,6 +169,7 @@ if (!isMainThread) {
   // --- Resumen: día de extinción de cada especie que había al empezar (o al introducirla).
   const parejas = o['pareja-anio'] >= 0;
   console.log(`# ${JSON.stringify(parametros)}`);
+  if (barreras) console.log(`# barreras: ${nombreDeBarreras(barreras)}`);
   console.log(`# años: ${o.anios}${parejas ? `, por parejas desde el año ${o['pareja-anio']} (carnívoros ${o['pareja-densidad']})` : ''}`);
   if (p.diasArranque > 0) console.log(`# arranque: ${p.diasArranque} días con reposición hasta ${p.minimoArranque} por especie; las extinciones cuentan desde que acaba`);
   console.log(['semilla', 'rama', ...SEGUIDAS.map((s) => s[2])].join('\t'));
@@ -220,3 +229,5 @@ if (!isMainThread) {
   }
   void f; void NIVELES; void ESPECIES;
 }
+
+if (isMainThread && esPrograma(import.meta.url)) await programa(process.argv.slice(2));

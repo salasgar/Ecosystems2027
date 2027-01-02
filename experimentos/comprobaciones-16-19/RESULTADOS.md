@@ -172,7 +172,7 @@ ficha era correcta en estas dos combinaciones, pero no por el motivo que daba. L
 
 ## Cambios que propongo en los hallazgos 16.x a 19.x
 
-No he tocado ninguno: lo decide Juan Luis. «Auditoría» es `notas/jornada-2026-12-26/auditoria-hallazgos-16-17-19.md`, que da las cifras completas.
+**Aprobados por Juan Luis el 28-12-2026 y aplicados.** Los del 16, en su rama (`experimento-16`), que sigue sin fusionar. «Auditoría» es `notas/jornada-2026-12-26/auditoria-hallazgos-16-17-19.md`, que da las cifras completas.
 
 ### Experimento 16 (ficha sin fusionar; el resultado del barrido está sin comitear en su worktree)
 

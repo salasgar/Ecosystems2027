@@ -393,7 +393,7 @@ if (!isMainThread) {
   });
   const p = crearMundo(parametros, 1).p;
   if (p.parasitos !== 'si') { console.error('Hace falta cromosoma = si y parasitos = si (el control sin ellos es parasitosIniciales = 0).'); process.exit(1); }
-  if (p.mutacionLongitud > 0) { console.error('Las distancias se miden posición a posición: hace falta mutacionLongitud = 0.'); process.exit(1); }
+  if (p.mutacionLongitud > 0 || p.mutacionLongitudCiclo > 0) { console.error('Las distancias se miden posición a posición: hacen falta mutacionLongitud = 0 y mutacionLongitudCiclo = 0.'); process.exit(1); }
   if (o.arranque > 0) {
     const valen = [];
     for (const semilla of o.semillas) {

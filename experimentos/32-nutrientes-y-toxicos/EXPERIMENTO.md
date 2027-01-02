@@ -2,7 +2,7 @@
 
 **Característica:** 5, orden a partir del caos ([FILOSOFIA.md](../../FILOSOFIA.md)), con un pie en la 1, la biodiversidad.
 
-**Estado (2026-12-26): programado y publicado en la web; falta la tanda.** Juan Luis ha aprobado el diseño. El mecanismo está en la app, apagado por defecto. La tanda de 320 simulaciones (`lanza.sh`) está en la cola común desde el 27 de diciembre y dejará sus resultados en `resultados/`.
+**Estado (2026-12-31): hecho; resultados sin revisar por Juan Luis.** 320 simulaciones. Donde hay vida, cada zona acaba casi siempre con el metabolismo que mejor le va, pero el cálculo previo no acierta en qué tablas se separan ([resultados](#resultados)). El mecanismo está en la app, apagado por defecto. Juan Luis aprobó el diseño.
 
 La idea es de Juan Luis, del 2026-12-26, después de probar el [experimento 17](../17-rutas-metabolicas/EXPERIMENTO.md):
 
@@ -182,6 +182,96 @@ Al escribir la herramienta que mide, con el mecanismo ya programado y sin haber 
 **Lo que se ha visto antes de fijar esto.** Para comprobar que el programa funcionaba se han mirado las cinco tablas de especialistas en el mundo `completo`, uno o dos años y con las semillas 101 y 102, que
 no están en la tanda, y la tabla 23, además, 20 años en la app. No cuentan como resultado, pero conviene saberlo: había zonas con menos de 20 organismos en las cinco. No se ha cambiado ningún umbral.
 
+## Resultados
+
+Tanda del 2026-12-30, 320 simulaciones de 5 años, con los criterios de arriba sin cambiarlos. El informe completo está en `resultados/informe.md`. Seis de ellas,
+repetidas con el motor de `main` del 31, salen idénticas.
+
+### Lo que dicen los criterios
+
+Semillas, de 8, en las que hay dos zonas donde los de casa ganan a los de la otra:
+
+| Tabla | Grupo | `completo` | `uniforme` | `nutrientes` | `toxico` | Veredicto | Simulaciones con las cuatro zonas ocupadas |
+|---|---|---|---|---|---|---|---|
+| 23 | especialistas | 8 | 0 | 0 | 0 | **sí** | 0 |
+| 60 | especialistas | 2 | 0 | 0 | 0 | a veces | 0 |
+| 87 | especialistas | 4 | 0 | 0 | 0 | a veces | 0 |
+| 168 | especialistas | 4 | 0 | 0 | 0 | a veces | 0 |
+| 203 | especialistas | 7 | 0 | 0 | 0 | **sí** | 0 |
+| 2 | contraste | 8 | 0 | 6 | 0 | **sí** | 8 |
+| 8 | contraste | 8 | 0 | 0 | 0 | **sí** | 8 |
+| 14 | contraste | 0 | 0 | 0 | 0 | no | 3 |
+| 71 | contraste | 8 | 0 | 0 | 0 | **sí** | 8 |
+| 81 | contraste | 5 | 0 | 0 | 0 | a veces | 8 |
+
+- **Medida 1. Hay adaptación local en 5 tablas de 10, a veces en 4 y en una no.** En el control, con lo mismo en todas partes, no la hay en ninguna de 80.
+- **Medida 2. El cálculo NO acierta.** Pedía «sí» en 4 o más de especialistas y en 1 o ninguna de contraste; salen 2 y 3.
+- **Medida 3. En las tablas de especialistas siempre queda alguna zona vacía** (menos de 20 organismos al acabar): 40 simulaciones de 40. En las de contraste se
+  ocupan las cuatro en 35 de 40.
+- **Medida 4. El tóxico se come.** En el mundo `completo`, entre el 95 y el 99 % de los del sur, según la tabla, sacan energía de C, que da entre el 11 y el 30 % de la que ganan.
+- **Medida 5. La selección ha tenido fuerza:** de 0,29 a 0,46 testigos de 4. El «no» de la tabla 14 se puede interpretar.
+
+### Las predicciones
+
+1. *«Sí» en 4 o 5 de especialistas y en 1 o ninguna de contraste:* **fallada** en las dos.
+2. *En `uniforme` gana un solo conjunto y no se distinguen las zonas:* **a medias.** No se distinguen (0 de 80), pero el conjunto más corriente es el mismo en todas las zonas ocupadas solo en 46 de las 74
+   que se encendieron.
+3. *Con `toxico` solo, menos diferencias que con `nutrientes` solos:* **no se puede decir.** Con C como único alimento, 64 de 80 simulaciones no se encendieron en 5 años: lo que hay en ellas son organismos de la siembra. Solo se
+   encienden las tablas 2 y 8. Con nutrientes solos pasa la medida 1 la tabla 2, en 6 semillas, y ninguna otra.
+4. *En las tablas 23, 60, 168 y 203 vive más gente en el sur:* **acertada**, en 32 simulaciones de 32.
+5. *No todas las zonas se llenan a la vez:* **acertada, y se quedó corta.** Algunas no se llenan nunca.
+
+**De lo que se vería si la idea fuera falsa, una cosa ha pasado:** zonas vacías durante los 5 años en las tablas de especialistas. La otra, el mismo conjunto en todas partes, no.
+
+### Por qué falla el cálculo
+
+**Mirado después de ver los datos, sin criterio previo** (`posterior/pares-y-genomas.mjs`).
+
+**Lo que vive en cada zona lo acierta.** En 214 de las 241 zonas ocupadas del mundo `completo` (89 %), el conjunto de rutas más corriente es justo el mejor de los que daba el cálculo para esa zona, entre los 55 454
+posibles de hasta 5 rutas. Lo que falla es otra cosa, y son dos:
+
+1. **Los dos grupos no medían lo mismo que la medida 1.** Una tabla era de contraste si el generalista perdía poco en *alguna* zona; la medida 1 se conforma con que *dos* zonas se distingan. Haciendo la cuenta de la medida 1 con los mejores conjuntos del cálculo, sin
+   simular, tres de las cinco de contraste (2, 8 y 81) ya tenían pares de zonas que se separan. En la 71 el cálculo da un 18 % de pérdida, casi en el 20 % del
+   umbral, y lo pasa porque los organismos llevan alguna ruta de más. Solo la 14 era un contraste de verdad, y es la única que da «no».
+2. **En las de especialistas hay zonas demasiado pobres para poblarse.** Las parejas de zonas que deberían distinguirse no aparecen porque falta una de las dos. En el mundo `completo`, si al mejor conjunto de una zona le sobra 0,8 o más por ciclo, la zona se ocupa en 223
+   casos de 224; si le sobra menos de 0,5, en 3 de 56. Cuadra con una cuenta aproximada: la muerte al azar crece con las vecinas y la cría nace al lado, así que un organismo tiene al menos una; con una, tiene que sobrarle 0,31 para dejar de media una cría, y con dos, 0,63. Las cinco tablas de especialistas tienen alguna zona por debajo de 0,31 o justo ahí. **El 0,15 que se pidió al elegir las
+   tablas era poco.**
+
+**Se ha puesto a prueba con semillas nuevas,** con el criterio escrito antes de simular ([PLAN-zonas-vacias.md](posterior/PLAN-zonas-vacias.md)): 80 simulaciones más de las cinco tablas de especialistas. La otra explicación era que nadie pudiera cruzar, porque lo que sirve allí está a varios cambios de ruta.
+
+| Serie (mundo `completo`) | Límite para dejar una cría, con una vecina y con dos | Zonas pobres ocupadas | Tablas 23, 60, 87, 168 y 203: semillas, de 8, con adaptación local |
+|---|---|---|---|
+| La tanda: 5 años, mortalidad 0,002 | 0,31 y 0,63 | 0 de 48 | 8, 2, 4, 4, 7 |
+| 25 años, mortalidad 0,002 | 0,31 y 0,63 | 0 de 48 | 8, 2, 6, 3, 7 |
+| 5 años, mortalidad 0,0005 | 0,08 y 0,16 | **41 de 48** | **8, 8, 8, 8, 8** |
+
+**Es la pobreza.** Dar más tiempo no sirve de nada y bajar la mortalidad las puebla, así que cruzar se puede. Tampoco es que con menos mortalidad haya más intentos: en 25 años nacen más organismos en cuatro de las cinco tablas (todas menos la 60). Y con las zonas pobladas, las cinco tablas de especialistas dan adaptación local en todas las semillas, como decía el cálculo. Falta hacer lo mismo con las de contraste y con `uniforme`: sin ellas no se puede
+decir que, con esa mortalidad, el cálculo acierte.
+
+**¿Depende del 20 %?** Qué tablas pasan, sí; el veredicto de la medida 2, no. Con el 10 % darían «sí» 3 de especialistas y 4 de contraste; con el 30 %, 1 y 1. El control da 0 de 80 con todos los umbrales probados, hasta el 50 %.
+
+### Qué no dice
+
+- Tableros de 64 × 32, con entre 125 y 1 336 organismos de media según la tabla. Quién se separa depende de la mortalidad, y solo se han probado dos.
+- El reparto que haría un cálculo mejor (el de la medida 1 hecho por pares) se ha visto después: habría que comprobarlo con tablas nuevas.
+- Las zonas están puestas a mano, como se advertía.
+
+## Hallazgos
+
+- **32.1. Si el suelo cambia de un sitio a otro, se separan metabolismos por zonas en la mitad de las químicas probadas.** «Sí» en 5 tablas de 10, a veces en 4 y «no» en una. Con las mismas sustancias
+  repartidas por igual, en ninguna de 80 simulaciones.
+- **32.2 (descripción posterior a los datos). Donde hay vida, gana el metabolismo que mejor le va al sitio.** En 214 de 241 zonas ocupadas (89 %), el conjunto más corriente es el mejor de los calculados sin simular.
+- **32.3. Una zona se queda vacía si es demasiado pobre para criar en ella, no porque nadie sepa llegar.** Las seis zonas en que menos energía sobra (0,31 o menos por ciclo) siguen vacías a los 25 años (0 de 48); con la cuarta parte de mortalidad se pueblan (41 de 48).
+  Entonces las cinco tablas en que más debían separarse los metabolismos lo hacen en las 8 semillas. La prueba es posterior a la tanda, con semillas nuevas y el criterio escrito antes.
+- **32.4. El veneno acaba siendo comida.** El 95 % o más de los que viven donde lo hay sacan energía de él, y en las cuatro tablas en que se predijo vive más gente en la mitad envenenada (32 de 32). En parte sale de las reglas: quien no lo gasta, muere.
+- **32.5. El cálculo previo no predijo en qué tablas se separarían.** «Sí» en 2 de 5 de las que decía y en 3 de 5 de las que no.
+
+## Lo que queda
+
+1. **La tanda entera con mortalidad 0,0005,** con las tablas de contraste y los controles: ¿acierta entonces el cálculo? Son unos minutos.
+2. **Repetir la medida 2 con tablas nuevas,** elegidas por pares de zonas.
+3. La segunda fase, los residuos: el diseño la dejaba para cuando la primera saliera bien. Es decisión de Juan Luis.
+
 ## Cómo repetirlo
 
 ```
@@ -191,4 +281,6 @@ python3 experimentos/32-nutrientes-y-toxicos/previo/elige-tablas.py             
 node herramientas/rutas-medio.mjs --costes 0.2 --detalle si --tablas 1-100      # y 101-200, 201-300: previo/detalle-*.txt
 node herramientas/rutas-medio.mjs --luz 2 --nutriente 2                         # y 4 2, 1 3, 0 4: previo/barrido.txt
 node herramientas/rutas-medio.mjs --azar 5000 --prob 0.5 --costes 0.2           # y --prob 0.125: previo/al-azar.txt
+node experimentos/32-nutrientes-y-toxicos/posterior/pares-y-genomas.mjs         # lo mirado después: posterior/pares-y-genomas.txt
+node experimentos/32-nutrientes-y-toxicos/posterior/zonas-vacias.mjs            # la prueba de las zonas vacías: posterior/zonas-vacias.txt
 ```

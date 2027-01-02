@@ -1,0 +1,46 @@
+# {"columnas":64,"filas":32,"ciclosPorDia":100,"diasPorAnio":356,"inclinacion":23.44,"modoLuz":"binaria","ganancia":2.4,"aniosCambioLuz":0,"inicioCambioLuz":0,"gananciaFinal":2.4,"mantenimiento":1,"costeCapacidad":0.00002,"costeMovimiento":0.0005,"expVelocidad":3,"expPeso":2,"rebotePolos":"no","pesoCapacidad":0.1,"pesoBase":10,"costeCriaFijo":30,"costeCriaProporcional":0.1,"radioCria":1,"sigmaVelocidad":0.03,"sigmaFidelidad":0.03,"sigmaLog":0.1,"distanciaHeredable":"no","distanciaCriaInicialMin":1,"distanciaCriaInicialMax":8,"mortalidad":0.0000035,"capacidades":"no","frecuenciaAtaque":0.05,"aprovechamientoPresa":0.5,"reservaReferencia":100,"costeReserva":0,"sigmaCapacidades":2,"parentesco":"no","sigmaUmbralParentesco":0.5,"combate":"determinista","tiposAtaque":"uno","eleccionAtaque":"fija","probAtaque1":0.6666666666666666,"sigmaProbAtaque1":0.05,"caracteristicaNeutra":"no","ataqueInicialMin":0,"ataqueInicialMax":100,"defensaInicialMin":0,"defensaInicialMax":100,"umbralParentescoInicialMin":0,"umbralParentescoInicialMax":33,"cromosoma":"no","longitudCromosoma":150,"mutacionLetra":0.002,"mutacionLongitud":0,"costeLetra":0,"longitudMaxima":1000,"herenciaCromosoma":"si","clonesArranque":"si","semillaCodigo":0,"ataqueCromosoma":"no","tiposAtaqueCromosoma":1,"usoAtaques":"azar","movilidadCromosoma":"no","velocidadCromosoma":0.5,"reproduccionCromosoma":"no","probCriaSinCodigo":0.002,"toxicos":0,"costeToxico":1,"nutrientes":0,"gananciaNutriente":1,"repartoSustancias":"zonas","densidadInicial":0.3,"fraccionConRumbo":0,"fraccionHerederos":0,"diaInicial":0,"velocidadInicialMin":0,"velocidadInicialMax":0.5,"capacidadInicialMin":80,"capacidadInicialMax":3000,"umbralInicialMin":80,"umbralInicialMax":400,"reservaInicialMin":30,"reservaInicialMax":150,"fidelidadInicialMin":0,"fidelidadInicialMax":1,"poblacionArranque":0,"diasEstablesArranque":30,"rutas":"no","semillaRutas":1,"sustancias":6,"numeroRutas":24,"rutasTestigo":4,"capacidadRuta":4,"costeRuta":0.1,"mutacionRuta":0.01,"herenciaRutas":"si","cadenaTrofica":"no","costeSemilla":1,"expSemilla":2,"mantenimientoHerbivoro":1,"pesoBaseHerbivoro":10,"eficienciaHerbivoro":0.5,"mantenimientoCarnivoro":1,"pesoBaseCarnivoro":10,"eficienciaCarnivoro":0.8,"pesoMusculo":20,"costeAtaque":1,"sigmaFuerza":0.1,"densidadHerbivoros":0.02,"densidadCarnivoros":0,"fraccionHerederosAnimales":0.5,"fraccionTramosAnimales":0,"fraccionGiroAnimales":0,"sigmaGiro":0.02,"distanciaInicialMin":1,"distanciaInicialMax":8,"velocidadAnimalInicialMin":0,"velocidadAnimalInicialMax":1,"tramoInicialMin":10,"tramoInicialMax":1000,"giroInicialMin":0,"giroInicialMax":0.5,"capacidadAnimalInicialMin":80,"capacidadAnimalInicialMax":3000,"umbralAnimalInicialMin":80,"umbralAnimalInicialMax":400,"reservaAnimalInicialMin":30,"reservaAnimalInicialMax":150,"fuerzaInicialMin":0,"fuerzaInicialMax":3,"diasArranque":0,"minimoArranque":10,"testigos":"uno","costeTestigos":"si"}
+# 1 semillas (19), 30 años; muertes de los últimos 10 años
+# Una casilla son 5.63° de latitud y 5.63° de longitud. Un día son 100 ciclos.
+
+Media de los últimos 10 años (la velocidad se compara con el gen testigo, que muta igual y no hace nada)
+     semilla    ocupación      v media    v mediana      testigo    inmóviles éxito saltos  mov/ingreso    C mediana
+          19        0.791       0.0429       0.0284        0.228        0.259       0.0115       0.0775          866
+
+Muertes medidas
+  semilla 19: 84911 (y 0 fundadores, que no cuentan); desplazamiento neto medio 0.573 casillas
+
+TODOS: 84911 organismos
+  vida (días):                 media 68.1   mediana 3.93   percentil 90: 208
+  mueren de inanición:         81.5 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0.573   mediana 0.331   percentil 90: 1.4   percentil 99: 4.11   máximo 14.5
+  solo en latitud:             media 0.401 filas = 2.26°
+  camino recorrido (casillas): media 297   mediana 8.15   percentil 90: 970
+  cambios de casilla:          media 5.23   no salen de su casilla: 67.8 %
+  velocidad (gen):             media 0.0379   inmóviles (v = 0): 26 %
+  media cuadrática del neto:   1.03   (sin estorbos, con su velocidad y su vida: 7.48)
+  reparto del neto:            nulo: 26 % · menos de 0,5: 35.7 % · de 0,5 a 1: 22 % · de 1 a 2: 11 % · de 2 a 5: 4.78 % · de 5 a 10: 0.551 % · más de 10: 0.0271 %
+
+Los que viven menos de 1 día: 11003 organismos
+  vida (días):                 media 0.62   mediana 0.59   percentil 90: 0.9
+  mueren de inanición:         98.4 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0.322   mediana 0.22   percentil 90: 0.779   percentil 99: 1.62   máximo 3.55
+  solo en latitud:             media 0.206 filas = 1.16°
+  camino recorrido (casillas): media 3.01   mediana 2.36   percentil 90: 7.05
+  cambios de casilla:          media 0.893   no salen de su casilla: 77.7 %
+  velocidad (gen):             media 0.0443   inmóviles (v = 0): 20.2 %
+  media cuadrática del neto:   0.486   (sin estorbos, con su velocidad y su vida: 0.685)
+  reparto del neto:            nulo: 20.2 % · menos de 0,5: 56.2 % · de 0,5 a 1: 18.6 % · de 1 a 2: 4.54 % · de 2 a 5: 0.436 % · de 5 a 10: 0 % · más de 10: 0 %
+
+Los que viven 100 días o más: 18882 organismos
+  vida (días):                 media 273   mediana 199   percentil 90: 505
+  mueren de inanición:         52 %
+  desplazamiento neto (casillas, del nacimiento a la muerte):
+                               media 0.859   mediana 0.539   percentil 90: 2.11   percentil 99: 5.87   máximo 14.5
+  solo en latitud:             media 0.619 filas = 3.48°
+  camino recorrido (casillas): media 1190   mediana 780   percentil 90: 2510
+  cambios de casilla:          media 9.85   no salen de su casilla: 62.5 %
+  velocidad (gen):             media 0.0462   inmóviles (v = 0): 23.5 %
+  media cuadrática del neto:   1.46   (sin estorbos, con su velocidad y su vida: 15)
+  reparto del neto:            nulo: 23.5 % · menos de 0,5: 24.1 % · de 0,5 a 1: 27 % · de 1 a 2: 14.6 % · de 2 a 5: 9.27 % · de 5 a 10: 1.55 % · más de 10: 0.0688 %
